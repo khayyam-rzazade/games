@@ -30,12 +30,13 @@
    Kept: see api.js and db.js. Never kept: an IP address, a user agent, the device id itself. Workers Logs stay off. */
 import { json, bad, readJson, brake, isLocal, showNums, showVote } from "./util.js";
 import { indexNowKey } from "./indexnow.js";
+import { PDL_CHECKED } from "./playdle.js";
 import { ensure, one, all, openSet, langData, wallData, gameBySlug, gameData, gameNumbers, makerData, indexable, insideOf, railData, KINDS } from "./db.js";
 import { originOf } from "./check.js";
 import { LANG, isLang, CODES } from "./langs.js";
 import { WORDS, bestLang } from "./words.js";
 import { lgRowLang, lgShown, lgOfKind, lgForGame, lgEn, EN_LINE, LG_HOME } from "./logicers.js";
-import { pageWall, pageLang, pageKind, pageGame, pageInside, cspInside, setLook, pageAbout, pageNotFound, pageAdmin, pageClaim, pageClaimLink, pageMaker, pageMakerPublic, CSP, CSP_PUBLIC, CSP_ADMIN, ASSET, BRIDGE, cspPlay } from "./pages.js";
+import { pageWall, pageLang, pageKind, pageGame, pageInside, cspInside, setLook, pageAbout, pagePlaydle, pageNotFound, pageAdmin, pageClaim, pageClaimLink, pageMaker, pageMakerPublic, CSP, CSP_PUBLIC, CSP_ADMIN, ASSET, BRIDGE, cspPlay } from "./pages.js";
 import { claimCode, claimCheck, claimToken, makerGet, makerEdit, makerPicApi, tokenGame } from "./claim.js";
 import { servePic, PIC_BODY } from "./pics.js";
 import { badgeRoute } from "./badge.js";
@@ -206,7 +207,7 @@ async function page(req, env, ctx, url) {
   const ink = indexNowKey(env);                                              // IndexNow's key, public by design (indexnow.js)
   if (ink && path === "/" + ink + ".txt") return text(ink, "text/plain; charset=utf-8", "public, max-age=86400");
   if (path === "/sitemap.xml") return text(await sitemapIndex(env, site), "application/xml; charset=utf-8", "public, max-age=3600");
-  if (path === "/sitemap-root.xml") return text(urlset([{ loc: site + "/" }, { loc: site + "/about/" }]), "application/xml; charset=utf-8", "public, max-age=3600");
+  if (path === "/sitemap-root.xml") return text(urlset([{ loc: site + "/" }, { loc: site + "/about/" }, { loc: site + "/playdle/", lastmod: PDL_CHECKED }]), "application/xml; charset=utf-8", "public, max-age=3600");
   if (segs[0] === "admin" && segs.length === 1) return html(pageAdmin({ site }), 200, { noindex: true, cache: "no-store", csp: CSP_ADMIN });
   /* the claim and the maker's form (chat J): personal, so never kept by the edge and never indexed. In the game's language
      (chat N, 22 Nov 2026); the form, and a claim link that works no more, in ?l= (one of the languages with words) or the
@@ -251,6 +252,9 @@ async function page(req, env, ctx, url) {
       const d = await makerData(env, segs[1], url.searchParams.get("l"), open);
       if (!d) return notFound(env, site, null, open);
       return pub(pageMakerPublic(Object.assign({ site, nums }, d)), 200, { noindex: "noindex, follow" });
+    }
+    if (segs[0] === "playdle" && segs.length === 1) {                       // Playdle, the directory of directories (29 Nov 2026)
+      return pub(pagePlaydle({ site, nums, lgHome: "https://logicers.com/" }));
     }
     if (segs[0] === "about" && segs.length === 1) {
       const l = url.searchParams.get("l");

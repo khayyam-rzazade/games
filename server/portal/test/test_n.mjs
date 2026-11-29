@@ -42,9 +42,10 @@ const visible = (html) => html.replace(/<script[\s\S]*?<\/script>/g, " ").replac
   .replace(/<label class="hp"[\s\S]*?<\/label>/g, " ").replace(/<title>[\s\S]*?<\/title>/, " ").replace(/<[^>]+>/g, " ")
   .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
 /* the English words left in a text once the names it may carry are taken out */
+/* names, not English: Playdle is the footer's link to the directory of directories (29 Nov 2026) */
 function english(text, names) {
   let t = text.replace(/⟦[a-z0-9._]+⟧/g, " ");
-  for (const n of names.concat(["logicers.world@gmail.com", "logicers.com", "Play Logicers", "by Logicers", "Logicers", "Play", "<head>"])) t = t.split(n).join(" ");
+  for (const n of names.concat(["logicers.world@gmail.com", "logicers.com", "Play Logicers", "by Logicers", "Logicers", "Playdle", "Play", "<head>"])) t = t.split(n).join(" ");
   return (t.match(/[A-Za-z]{2,}(?:['’][a-z]+)?/g) || []);
 }
 

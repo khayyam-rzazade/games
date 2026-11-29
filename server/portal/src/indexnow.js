@@ -24,6 +24,7 @@ export async function indexNowUrls(env, site, since) {
   if (!since) {
     add(site + "/");
     add(site + "/about/");
+    add(site + "/playdle/");
     const kinds = await all(env, "SELECT DISTINCT lang, kind FROM games WHERE status = 'listed' AND source <> 'logicers' AND kind IS NOT NULL ORDER BY lang, kind");
     for (const l of [...open].sort()) {
       add(`${site}/${l}/`);

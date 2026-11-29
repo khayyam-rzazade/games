@@ -97,9 +97,10 @@ import { WORDS, wordsOf, word, num, aroundN, withN, fill, OWN_WORDS } from "./wo
 import { KINDS, picUrl, lgLogo, NUM_DAYS, indexable, SEARCH_MIN, insideOf } from "./db.js";
 import { ring, dayAdd, LOOKS, LOOK_DEFAULT, setLook, getLook } from "./util.js";
 import { lgEn } from "./logicers.js";
+import { HUBS, PDL_CHECKED, PDL_CHECKED_TEXT } from "./playdle.js";
 
 /* the static files under /a/, with the start of their SHA-256 as a stamp (npm run stamp writes this line; a test checks it) */
-export const ASSET = { css: "/a/portal.css?v=e0ccd0f134", js: "/a/portal.js?v=79600968fa", admin: "/a/admin.js?v=7f220fe019", icons: "/a/icons.svg?v=c337aa1e5b", icon: "/a/icon.svg?v=adb3f8129b", maker: "/a/maker.js?v=7691685761" };
+export const ASSET = { css: "/a/portal.css?v=42618aa5d1", js: "/a/portal.js?v=79600968fa", admin: "/a/admin.js?v=7f220fe019", icons: "/a/icons.svg?v=c337aa1e5b", icon: "/a/icon.svg?v=adb3f8129b", maker: "/a/maker.js?v=7691685761" };
 /* how many tiles a row shows before More (the rest is on the kind page) */
 export const ROW_MAX = 12;
 /* how many tiles a kind page shows before its More button (portal.js asks /api/<lang>/games for the rest): full lines at
@@ -316,7 +317,7 @@ function footer(d) {
   const lg = d.wall ? `<a class="foot-lg" href="https://logicers.com/">${T("en", "by")}</a>` : `<a class="foot-lg" href="${esc(d.lgHome || "https://logicers.com/")}">logicers.com</a>`;
   return `<footer class="foot">
 <button class="btn btn-add" type="button" data-open="sheet-add">${T(L, "add")}</button>
-<nav class="foot-links"><a class="foot-about" href="${about(d)}">${T(L, "about")}</a>${lg}</nav>
+<nav class="foot-links"><a class="foot-about" href="${about(d)}">${T(L, "about")}</a><a class="foot-pdl" href="/playdle/" lang="en">Playdle</a>${lg}</nav>
 </footer>`;
 }
 
@@ -577,6 +578,7 @@ export function pageKind(d) {
   const body = `${headerSub(d)}
 <main class="main main-kind">
 <h1 class="kind-h">${icon("k-" + d.kind, "kind-ico")}<span>${T(d.lang, "cat." + d.kind)}</span><span class="kind-n">${esc(num(d.lang, games.length + (lgEn(d.lang) ? 0 : (d.lgKind || []).length)))}</span></h1>
+<p class="lede lede-kind">${T(d.lang, "seo.kind." + d.kind)}</p>
 ${rowMine(d)}
 <ul class="tiles tiles-all" role="list" data-kind="${esc(d.kind)}">
 ${(d.lgKind || []).map((g) => tile(d, g, { lg: true, en: lgEn(d.lang) })).join("\n")}
@@ -591,10 +593,12 @@ ${tplTile(d)}`;
   const cat = word(d.lang, "cat." + d.kind), name = pageName(d.lang);
   /* the Words page is titled for what people search (Khayyam, 23 Nov 2026: "games like Wordle in Spanish"): its title, its
      description and its list's name come from seo.words_t and seo.words_d, each naming its own language in its own words
-     (no {lang} mark); "Wordle" only describes, it is never our name. What the page shows does not change. */
+     (no {lang} mark); "Wordle" only describes, it is never our name. What the page shows does not change.
+     Every kind page shows its own line under its name (Khayyam, 29 Nov 2026: so search finds Play by the words people type;
+     words seo.kind.<kind>, never "Wordle"), and the line is its description, except on the Words page (seo.words_d). */
   const sw = d.kind === "words", head = sw ? word(d.lang, "seo.words_t") : cat;
   return doc({ lang: d.lang, cls: "pl-kind", title: sw ? head + " · " + name : cat + " · " + word(d.lang, "seo.daily") + " · " + name,
-    canonical: `${d.site}/${d.lang}/${d.kind}/`, desc: sw ? word(d.lang, "seo.words_d") : word(d.lang, "seo.desc").replace("{lang}", LANG.get(d.lang).endonym),
+    canonical: `${d.site}/${d.lang}/${d.kind}/`, desc: sw ? word(d.lang, "seo.words_d") : word(d.lang, "seo.kind." + d.kind),
     jsonld: graph([itemList(head, shown.map((g) => ({ url: gameUrl(d, g), name: g.name })))]), body,
     data: pageData(d, { kind: d.kind, lgLang: d.lgLang, me: meOf(d) }) });
 }
@@ -803,6 +807,7 @@ ${p("Nothing about you. No cookies, no accounts. Your device makes one random nu
 ${p("The games you save and your streak stay on your device. If you keep a My Logicers code on logicers.com, they also go with it to your other devices, locked so that only your code opens them.")}
 ${p("A game shown inside Play Logicers keeps its own saved progress apart from the same game on its own site.")}
 ${p("When you add a game, we keep its link, and your name and email if you give them; only Khayyam sees your email. We keep them while the game is on the list, so we can tell its maker the numbers, and delete them 90 days after a game is turned down or taken off. A report keeps its reason and the day.")}
+${p(`Other sites collect daily games too. <a class="about-a" href="/playdle/">Playdle</a> lists them all, with how makers can list a game on each.`)}
 ${h("Your game")}
 ${p(`To have a game changed or taken off, write to <span class="mail" dir="ltr">${esc(CONTACT)}</span>. It goes within days. Makers never need to do anything to be listed, and nothing is asked of them.`)}
 ${p("If you like, you can claim your game: open its page here and choose Claim, then put one line in your page's code for a moment, or use the link in our email. You get a maker key: it stays on your device, and we keep only a scrambled form of it. With it you can write your game's line, choose its kind and send its logo, and you see its players by day and by country. Your words show at once and we look at every change; a logo shows once we have looked at it. There is no account and no password. Your games get a page of their own here.")}
@@ -813,6 +818,44 @@ ${footer(d)}
 ${sheetAdd(d)}`;
   return doc({ lang: "en", cls: "pl-about", title: "About · Play Logicers", canonical: d.site + "/about/",
     desc: "What Play Logicers is, how games get on it, what the numbers count and what it keeps.", body, data: pageData(d) });
+}
+
+/* ---- Playdle (29 Nov 2026; Khayyam: "a directory for the game directories like Listdle"): one English page, /playdle/,
+   for players (where to find more daily games) and makers (where to list a game, what it costs, how long it takes). The data
+   and the rules are in src/playdle.js. The hubs in alphabetical order; Play Logicers among them, marked "Ours". ---- */
+export function pagePlaydle(d) {
+  d = quiet(d);
+  d = Object.assign({}, d, { page: "playdle", wall: true, lang: "en" });
+  const hubs = HUBS.slice().sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
+  const others = hubs.filter((h) => !h.ours).length;
+  const item = (h) => `<li class="pdl-item${h.ours ? " pdl-ours" : ""}" id="${esc(h.id)}">
+<div class="pdl-top">
+<h2 class="pdl-name"><a href="${esc(h.url)}" rel="noopener">${esc(h.name)}</a>${h.ours ? ' <span class="pdl-tag-ours">Ours</span>' : ""}</h2>
+<p class="pdl-n"><b>${esc(num("en", h.n))}</b> <span>${esc(h.unit)}</span></p>
+</div>
+<p class="pdl-line">${esc(h.line)}</p>
+<ul class="pdl-tags" role="list">${h.tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+<p class="pdl-list"><span class="pdl-k">To list a game</span> ${esc(h.list.how)} ${h.ours
+    ? `<button class="pdl-go" type="button" data-open="sheet-add">${esc(h.list.label)}</button>`
+    : `<a class="pdl-go" href="${esc(h.list.link)}" rel="noopener">${esc(h.list.label)} <span aria-hidden="true">→</span></a>`}</p>
+</li>`;
+  const body = `${headerSub(d)}
+<main class="main main-pdl">
+<header class="pdl-head">
+<h1 class="pdl-h">Playdle</h1>
+<p class="pdl-lede">Every directory of daily games like Wordle, in one list: where to find your next daily game, and where to list your own.</p>
+<p class="pdl-meta">${esc(String(others))} directories and ours · each opened by hand on <time datetime="${PDL_CHECKED}">${PDL_CHECKED_TEXT}</time></p>
+</header>
+<ol class="pdl-items" role="list">
+${hubs.map(item).join("\n")}
+</ol>
+<p class="pdl-foot">A directory missing, or something changed? Write to <span class="mail" dir="ltr">${esc(CONTACT)}</span>.</p>
+</main>
+${footer(d)}
+${sheetAdd(d)}`;
+  return doc({ lang: "en", cls: "pl-pdl", title: "Playdle · Every directory of daily games like Wordle", canonical: d.site + "/playdle/",
+    desc: `${others} directories of daily games like Wordle in one list, opened by hand: how many games each has, what it offers players, and how makers list a game.`,
+    jsonld: graph([itemList("Directories of daily games", hubs.map((h) => ({ url: h.url, name: h.name })))]), body, data: pageData(d) });
 }
 
 /* ---- the claim (chat J, 20 Nov 2026, plan 2.20). Since chat N (22 Nov 2026) in the game's language, every word from the

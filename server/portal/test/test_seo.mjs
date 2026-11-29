@@ -48,6 +48,42 @@ test("1. a language page shows its line in the head, under the name; kind pages,
   assert.match(flat((await get(e, "/az/")).text), /Gündəlik oyunlar/, "the Azerbaijani page says gündəlik oyunlar");
 });
 
+/* ==== 1b. the kind pages' lines (29 Nov 2026, the same day) ==== */
+const KINDS8 = ["words", "numbers", "maps", "knowledge", "music", "screen", "sport", "other"];
+const kindLineOf = (html) => { const m = /<\/h1>\n<p class="lede lede-kind">([\s\S]*?)<\/p>/.exec(html); return m ? unesc(m[1]) : null; };
+
+test("1b. every language has a line for each of the 8 kinds: its own words, no mark, no Wordle, each different", () => {
+  for (const l of LANGS) {
+    const w = WORDS[l.code], seen = new Set();
+    for (const k of KINDS8) {
+      const s = w["seo.kind." + k];
+      assert.equal(typeof s, "string", l.code + " " + k);
+      assert.ok(s.trim() === s && s.length > 20 && [...s].length <= 160, l.code + " " + k + ": a line, at most 160 characters");
+      assert.doesNotMatch(s, /\{[a-z]+\}|Wordle/i, l.code + " " + k);
+      if (l.code !== "en") assert.notEqual(s, WORDS.en["seo.kind." + k], l.code + " " + k + ": not the English");
+      seen.add(s);
+    }
+    assert.equal(seen.size, 8, l.code + ": eight different lines");
+  }
+  assert.equal(WORDS.az["seo.kind.words"], "Azərbaycanca gündəlik söz oyunları: hər gün yeni oyun. Pulsuz, qeydiyyatsız.");
+});
+
+test("1b. a kind page shows its line under its name; it is the page's description, the Words page keeps seo.words_d", async () => {
+  resetBrakes();
+  const e = env();
+  await importGames(e, seedGames("es", 3).concat(seedGames("es", 2, "maps", "Map"), seedGames("az", 2)));
+  for (const [l, k] of [["es", "words"], ["es", "maps"], ["az", "words"]]) {
+    const r = await get(e, `/${l}/${k}/`);
+    assert.equal(r.status, 200);
+    assert.equal(kindLineOf(r.text), word(l, "seo.kind." + k), `${l} ${k}: the line right under the name`);
+    assert.equal((r.text.match(/class="lede/g) || []).length, 1, `${l} ${k}: one line, and not the language page's`);
+    const desc = unesc(/<meta name="description" content="([^"]*)">/.exec(r.text)[1]);
+    assert.equal(desc, k === "words" ? word(l, "seo.words_d") : word(l, "seo.kind." + k), `${l} ${k}: description`);
+  }
+  assert.equal(kindLineOf((await get(e, "/es/")).text), null, "the language page has its own line, not a kind's");
+  assert.equal(kindLineOf((await get(e, "/es/g/game-es-1/")).text), null, "a game page has none");
+});
+
 /* ==== 3. IndexNow ==== */
 test("3. the key answers at /<key>.txt; no key, no address", async () => {
   const e = env({ INDEXNOW_KEY: KEY });

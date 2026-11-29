@@ -100,6 +100,9 @@ Running it again changes nothing that is already there except a starting game's 
 - **The line under the name:** every language page shows one quiet line in the head, under the page's name: what the page is,
   in the words people type (`seo.lede` in each `words/<code>.json`; Azerbaijani "Azərbaycanca gündəlik oyunlar: hər gün yeni oyun.
   ..."). No "Wordle" in it: that word stays in `seo.words_t` and `seo.words_d`, the Words page's title and description only.
+- **The kind pages' lines** (the same day): each kind page shows its own quiet line under its name (`seo.kind.<kind>`, 8 per
+  language, e.g. "Azərbaycanca gündəlik söz oyunları: hər gün yeni oyun. ..."), and the line is the page's description, except
+  on the Words page, which keeps `seo.words_d`.
 - **Game pages are indexed** and every listed game's page is in its language's sitemap (`db.js indexable`). Hidden, dead and
   rejected games answer 410 with `noindex`; the inside page and the maker's page stay `noindex`.
 - **IndexNow:** `vars.INDEXNOW_KEY` in `wrangler.jsonc` (public by design; the Worker answers it at `/<key>.txt`). Every night
@@ -108,6 +111,11 @@ Running it again changes nothing that is already there except a starting game's 
   their language and kind pages. The time is kept in the table `marks` (row `indexnow`). A refused message (not 200 or 202) is
   sent again the next night. To stop it: `"INDEXNOW_KEY": ""` and push. Google is not in IndexNow: it reads the sitemaps
   (Search Console has `https://play.logicers.com/sitemap.xml`).
+- **Playdle** (the same day), `/playdle/`: one English page listing every site that collects daily games like Wordle, for
+  players (how many games, what each offers) and for makers (how to list a game there, what it costs, how long it takes), with
+  Play Logicers among them, marked "Ours". The list is `src/playdle.js` (`HUBS`, opened by hand on `PDL_CHECKED`): to change a
+  number or a line, edit it there, set `PDL_CHECKED` and `PDL_CHECKED_TEXT` to the day, and push. Every page's foot links it,
+  About names it, it is in `/sitemap-root.xml` and in IndexNow's first message. Tests: `test/test_playdle.mjs`.
 
 ## Deploy again
 
@@ -235,7 +243,7 @@ changes.
 npm test
 ```
 
-212 tests (one needs `LIVE=1`; on 29 Nov 2026, 211 pass and none fail): every page and its `<html lang>`, title, canonical, JSON-LD and noindex; every API route and error key; one count
+217 tests (one needs `LIVE=1`; on 29 Nov 2026, 216 pass and none fail): every page and its `<html lang>`, title, canonical, JSON-LD and noindex; every API route and error key; one count
 per device, game and UTC day; robots and other sites not counted; the duplicate rule; the add check (a redirect to another
 host, a page in another language, the blocklist, a page that does not open, at most 5 redirects, never an IP or localhost);
 the review key refused on hide, delete and import; a language opening at its first listed game (1 since 25 Nov 2026) and not on the English Logicers games; Graj
@@ -321,6 +329,7 @@ Pages (HTML, rendered by the Worker, cached at the edge 5 minutes; the numbers c
 | `/<lang>/g/<slug>/` | one game (indexed and in its language's sitemap since 29 Nov 2026; before, only a claimed game with the maker's own line and a logo; a claimed game shows its players by day for 90 days and by country); taken off (hidden, dead, rejected): 410 |
 | `/<lang>/g/<slug>/play/` | the game inside Play Logicers (chat Inside): one slim bar over the game's own page in a sandboxed frame; `noindex`; a game that cannot play inside: 302 to its page, else 404 |
 | `/about/` (`?l=<code>`) | About, in English (one line on top in that language) |
+| `/playdle/` | Playdle: every directory of daily games, in English (`src/playdle.js`) |
 | `/admin/` | the queue page (never indexed, never cached, Trusted Types) |
 | `/claim/?g=<id>` | claim a listed game (not Logicers') with a line on its own page; in the game's language (chat N; English before), with that language's head and foot; never indexed, never cached (chat J, plan 2.20) |
 | `/claim/<token>/` | the same with the single-use link of the weekly email; opening it uses nothing, the button does. A link that works no more: the browser's language |

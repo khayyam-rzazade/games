@@ -54,10 +54,10 @@ test("1. the Words page's title, description and list name come from seo.words_t
   assert.match(r.text, new RegExp(`<h1 class="kind-h"><svg[^>]*><use[^>]*#k-words"></use></svg><span>${word("es", "cat.words")}</span>`));
   const seen = r.text.replace(/<head>[\s\S]*?<\/head>/, "").replace(/<script[\s\S]*?<\/script>/g, "");
   assert.ok(!seen.includes(t) && !seen.includes("Wordle"), "the search words are not on the page itself");
-  /* other kinds keep their titles */
+  /* other kinds keep their titles; their description is their line (seo.kind.<kind>, 29 Nov 2026) */
   const m = await get(e, "/es/maps/");
   assert.equal(unesc(title(m.text)), word("es", "cat.maps") + " · " + word("es", "seo.daily") + " · Play Español");
-  assert.equal(unesc(meta(m.text, "description")), word("es", "seo.desc").replace("{lang}", "Español"));
+  assert.equal(unesc(meta(m.text, "description")), word("es", "seo.kind.maps"), "a kind page's description is its own line (29 Nov 2026)");
   assert.equal(ld(m.text)["@graph"][0].name, word("es", "cat.maps"));
   /* "Wordle" only describes: our name is never Wordle */
   for (const w of Object.values(WORDS)) for (const k of Object.keys(w)) if (!/^seo\.words_[td]$/.test(k)) assert.doesNotMatch(w[k], /Wordle/i, k);
