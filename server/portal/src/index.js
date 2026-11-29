@@ -29,6 +29,7 @@
    GET (JSON):   /api/langs  /api/<lang>/games  /api/<lang>/dice  /api/<lang>/names (search.js, chat S)  /api/counts
    Kept: see api.js and db.js. Never kept: an IP address, a user agent, the device id itself. Workers Logs stay off. */
 import { json, bad, readJson, brake, isLocal, showNums, showVote } from "./util.js";
+import { indexNowKey } from "./indexnow.js";
 import { ensure, one, all, openSet, langData, wallData, gameBySlug, gameData, gameNumbers, makerData, indexable, insideOf, railData, KINDS } from "./db.js";
 import { originOf } from "./check.js";
 import { LANG, isLang, CODES } from "./langs.js";
@@ -181,18 +182,17 @@ async function sitemapIndex(env, site) {
   return '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + maps.map((m) => "<sitemap><loc>" + xmlEsc(m) + "</loc></sitemap>").join("\n") + "\n</sitemapindex>\n";
 }
-/* a language's sitemap: its page and its kind pages. Game pages are left out (and carry noindex, follow) until claimed
-   games give them a picture and words of their own (plan 2.15, 20 Nov 2026): thin pages by the thousand can pull a whole
-   site down in search; the language and kind pages are what should rank. */
+/* a language's sitemap: its page, its kind pages and every listed game's page (Khayyam, 29 Nov 2026: the game pages go to
+   search, db.js indexable; until then only claimed games with a line and a logo). A game's date is its claim, else its listing. */
 async function sitemapLang(env, site, lang) {
   const rows = await all(env, "SELECT kind, MAX(listed_at) AS t FROM games WHERE lang = ? AND status = 'listed' AND source <> 'logicers' GROUP BY kind", lang);
   const day = (t) => (t ? new Date(t).toISOString().slice(0, 10) : null);
   const last = rows.reduce((m, r) => Math.max(m, r.t || 0), 0);
-  const own = await all(env, `SELECT slug, claimed_at FROM games WHERE lang = ? AND status = 'listed' AND source <> 'logicers' AND slug IS NOT NULL
-     AND maker_id IS NOT NULL AND line_by = 'maker' AND pic IS NOT NULL ORDER BY slug`, lang);
+  const own = await all(env, `SELECT slug, COALESCE(claimed_at, listed_at) AS t FROM games WHERE lang = ? AND status = 'listed' AND source <> 'logicers'
+     AND slug IS NOT NULL ORDER BY slug`, lang);
   return urlset([{ loc: site + "/" + lang + "/", lastmod: day(last) }].concat(KINDS.filter((k) => rows.some((r) => r.kind === k))
     .map((k) => ({ loc: site + "/" + lang + "/" + k + "/", lastmod: day(rows.find((r) => r.kind === k).t) })))
-    .concat(own.map((g) => ({ loc: site + "/" + lang + "/g/" + g.slug + "/", lastmod: day(g.claimed_at) }))));
+    .concat(own.map((g) => ({ loc: site + "/" + lang + "/g/" + g.slug + "/", lastmod: day(g.t) }))));
 }
 
 async function page(req, env, ctx, url) {
@@ -203,6 +203,8 @@ async function page(req, env, ctx, url) {
   const segs = path.split("/").filter(Boolean);
 
   if (path === "/robots.txt") return text(`User-agent: *\nDisallow: /admin/\nDisallow: /api/\nDisallow: /claim/\nDisallow: /maker/\nSitemap: ${site}/sitemap.xml\n`, "text/plain; charset=utf-8");
+  const ink = indexNowKey(env);                                              // IndexNow's key, public by design (indexnow.js)
+  if (ink && path === "/" + ink + ".txt") return text(ink, "text/plain; charset=utf-8", "public, max-age=86400");
   if (path === "/sitemap.xml") return text(await sitemapIndex(env, site), "application/xml; charset=utf-8", "public, max-age=3600");
   if (path === "/sitemap-root.xml") return text(urlset([{ loc: site + "/" }, { loc: site + "/about/" }]), "application/xml; charset=utf-8", "public, max-age=3600");
   if (segs[0] === "admin" && segs.length === 1) return html(pageAdmin({ site }), 200, { noindex: true, cache: "no-store", csp: CSP_ADMIN });

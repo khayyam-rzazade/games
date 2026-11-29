@@ -123,6 +123,7 @@ export const SCHEMA = [
      size INTEGER NOT NULL, data BLOB NOT NULL, state TEXT NOT NULL, made INTEGER NOT NULL, PRIMARY KEY (game, h))`,
   `CREATE TABLE IF NOT EXISTS misses (day TEXT NOT NULL, lang TEXT NOT NULL, q TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (day, lang, q))`,
   `CREATE TABLE IF NOT EXISTS throttled (host TEXT PRIMARY KEY, nights INTEGER NOT NULL, day TEXT NOT NULL, status INTEGER NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS marks (k TEXT PRIMARY KEY, at INTEGER NOT NULL)`,
 ];
 /* indexes on columns an older database gets from MIGRATE: made after it */
 export const AFTER = [
@@ -374,8 +375,10 @@ export async function gameNumbers(env, g) {
   const maker = await one(env, "SELECT name, slug FROM makers WHERE id = ?", g.maker_id);
   return { numbers: { from, to: utcDay(), days: Object.fromEntries(days.map((r) => [r.day, r.n])), countries }, maker };
 }
-/* a game page that search may index: claimed, with the maker's own line and a logo (plan 2.15, 2.20) */
-export const indexable = (g) => !!(g && g.maker_id && g.line_by === "maker" && picUrl(g));
+/* a game page that search may index: every listed game of another site that has its address here (Khayyam, 29 Nov 2026: "show
+   the individual game names on google"; people search games by name, and the game pages carry the names). Until then only a
+   claimed game with the maker's own line and a logo (plan 2.15, 2.20). Hidden, dead and rejected games answer 410, noindex. */
+export const indexable = (g) => !!(g && g.status === "listed" && g.source !== "logicers" && g.slug);
 
 /* a maker's page: the maker and its listed games with today's players; its words in ?l= when that language is open and
    one of its games is in it, else in the language most of its games are in */

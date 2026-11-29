@@ -95,6 +95,20 @@ Running it again changes nothing that is already there except a starting game's 
    connected. Without this, a change to `portal/` or here needs `npx wrangler deploy` from this folder: a push alone changes
    GitHub Pages, not `play.logicers.com`.
 
+## Reach in search (29 Nov 2026)
+
+- **The line under the name:** every language page shows one quiet line in the head, under the page's name: what the page is,
+  in the words people type (`seo.lede` in each `words/<code>.json`; Azerbaijani "Azərbaycanca gündəlik oyunlar: hər gün yeni oyun.
+  ..."). No "Wordle" in it: that word stays in `seo.words_t` and `seo.words_d`, the Words page's title and description only.
+- **Game pages are indexed** and every listed game's page is in its language's sitemap (`db.js indexable`). Hidden, dead and
+  rejected games answer 410 with `noindex`; the inside page and the maker's page stay `noindex`.
+- **IndexNow:** `vars.INDEXNOW_KEY` in `wrangler.jsonc` (public by design; the Worker answers it at `/<key>.txt`). Every night
+  (`cron.js`, after the link check) one message tells Bing, Yandex, Seznam, Naver and the other IndexNow engines what is new,
+  changed or gone since the last message they took: the first night every page, then the games listed, claimed or gone, with
+  their language and kind pages. The time is kept in the table `marks` (row `indexnow`). A refused message (not 200 or 202) is
+  sent again the next night. To stop it: `"INDEXNOW_KEY": ""` and push. Google is not in IndexNow: it reads the sitemaps
+  (Search Console has `https://play.logicers.com/sitemap.xml`).
+
 ## Deploy again
 
 ```
@@ -221,7 +235,7 @@ changes.
 npm test
 ```
 
-206 tests (one needs `LIVE=1`; on 27 Nov 2026, chat Frame, 205 pass and none fail): every page and its `<html lang>`, title, canonical, JSON-LD and noindex; every API route and error key; one count
+212 tests (one needs `LIVE=1`; on 29 Nov 2026, 211 pass and none fail): every page and its `<html lang>`, title, canonical, JSON-LD and noindex; every API route and error key; one count
 per device, game and UTC day; robots and other sites not counted; the duplicate rule; the add check (a redirect to another
 host, a page in another language, the blocklist, a page that does not open, at most 5 redirects, never an IP or localhost);
 the review key refused on hide, delete and import; a language opening at its first listed game (1 since 25 Nov 2026) and not on the English Logicers games; Graj
@@ -304,7 +318,7 @@ Pages (HTML, rendered by the Worker, cached at the edge 5 minutes; the numbers c
 | `/` | the wall: Play Logicers, today's players in every language, one tile per open language |
 | `/<lang>/` | Play Español: today's players (from 1), Yours (filled on the device), From Logicers (where Logicers lacks the language: the English games, one line, The Club first), one row per kind (12 tiles, then More), Wanted |
 | `/<lang>/<kind>/` | Logicers' games of that kind first (two where they are English), then every game of one kind (`words numbers maps knowledge music screen sport other`); none: 404 |
-| `/<lang>/g/<slug>/` | one game (`noindex, follow` and out of the sitemaps, except a claimed game with the maker's own line and a logo, which is indexed and in its language's sitemap; a claimed game shows its players by day for 90 days and by country); taken off (hidden, dead, rejected): 410 |
+| `/<lang>/g/<slug>/` | one game (indexed and in its language's sitemap since 29 Nov 2026; before, only a claimed game with the maker's own line and a logo; a claimed game shows its players by day for 90 days and by country); taken off (hidden, dead, rejected): 410 |
 | `/<lang>/g/<slug>/play/` | the game inside Play Logicers (chat Inside): one slim bar over the game's own page in a sandboxed frame; `noindex`; a game that cannot play inside: 302 to its page, else 404 |
 | `/about/` (`?l=<code>`) | About, in English (one line on top in that language) |
 | `/admin/` | the queue page (never indexed, never cached, Trusted Types) |
@@ -315,6 +329,7 @@ Pages (HTML, rendered by the Worker, cached at the edge 5 minutes; the numbers c
 | `/p/<id>/<h>.<ext>` | a game's logo once a key said yes: its fixed type (PNG, JPEG, WebP), `nosniff`, `default-src 'none'; sandbox`, kept a year |
 | `/b/<id>.svg` (`?d=1`) | a listed game's optional badge (chat X): our own SVG, "Play <Language>" and "by Logicers" small with the game's coin, for a light page or a dark one (`d=1`); no script, no cookie, nothing counted, no number while `SHOW_NUMBERS` is `"0"`; kept a day; 404 for a game that is not listed and for Logicers' own |
 | `/sitemap.xml`, `/sitemap-root.xml`, `/<lang>/sitemap.xml`, `/robots.txt`, `/health` | |
+| `/<INDEXNOW_KEY>.txt` | IndexNow's key, public by design (`src/indexnow.js`) |
 
 A language that is not open: its every address answers 302 to `/`. Anything unknown: 404 in the page's language (with
 that language's rows under it), or in English with the wall's languages.

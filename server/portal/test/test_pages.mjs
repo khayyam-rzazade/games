@@ -183,7 +183,7 @@ test("About, the queue page, sitemaps, robots, health, slashes, HEAD, static fil
   assert.doesNotMatch(sm.text, /\/de\/sitemap.xml/);
   const se = await get(e, "/es/sitemap.xml");
   assert.match(se.text, /<loc>https:\/\/play.logicers.com\/es\/words\/<\/loc>/);
-  assert.doesNotMatch(se.text, /\/g\//, "game pages stay out of the sitemaps for now (chat H, plan 2.15)");
+  assert.equal((se.text.match(/<loc>https:\/\/play\.logicers\.com\/es\/g\/[a-z0-9-]+\/<\/loc>/g) || []).length, 2, "every listed game's page is in its sitemap (Khayyam, 29 Nov 2026)");
   assert.doesNotMatch(se.text, /logicers.com\/es\/same-energy/, "Logicers' own games are on logicers.com, not in our sitemap");
   const root = await get(e, "/sitemap-root.xml");
   assert.match(root.text, /<loc>https:\/\/play.logicers.com\/about\/<\/loc>/);

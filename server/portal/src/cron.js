@@ -46,6 +46,7 @@ import { clock, utcDay, dayAdd, weekOf } from "./util.js";
 import { all, one, st, queueRow, openLangs } from "./db.js";
 import { linkCheck } from "./check.js";
 import { MISS } from "./search.js";
+import { pingIndexNow, indexNowKey, siteOf } from "./indexnow.js";
 
 export const NIGHT = { checks: 300, parallel: 6, deadAfter: 3, keepDone: 90, top: 50, jumpMin: 100, jumpTimes: 10, keepSender: 90,
   /* one site at a time (chat F2, 27 Nov 2026): the pause after a host's answer before the next request to it (ms); the
@@ -321,6 +322,8 @@ export async function nightly(env, o) {
 
   await part("new", async () => { await env.DB.prepare("UPDATE games SET new_until = NULL WHERE new_until IS NOT NULL AND new_until < ?").bind(now).run(); });
   await part("open", async () => { out.opened = await openLangs(env); });
+  /* the search engines of IndexNow hear what is new, changed or gone since the last night they took (indexnow.js; 29 Nov 2026) */
+  if (indexNowKey(env)) await part("indexnow", async () => { out.indexnow = await pingIndexNow(env, siteOf(env), now); });
   /* a sender's name and email are kept while the game may still be listed; 90 days after it left the list, they go */
   await part("senders", async () => {
     const r = await env.DB.prepare(`UPDATE adds SET name = '', email = '' WHERE (name <> '' OR email <> '') AND game IN

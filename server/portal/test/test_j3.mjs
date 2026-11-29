@@ -187,21 +187,22 @@ test("a claimed game's page: players by day for 90 days and by country, in the p
   assert.doesNotMatch(fr, /class="nums[ "]/);
 });
 
-test("indexed once claimed with the maker's line and a logo; the sitemap lists it; else noindex", async () => {
+test("a game page is indexed before and after its claim (Khayyam, 29 Nov 2026; before, only with the maker's line and a logo)", async () => {
   const e = await fresh();
   const [g] = await seeds(e);
   await e.DB.prepare("UPDATE games SET maker = '' WHERE id = ?").bind(g.id).run();           // sent with no maker's name
-  const { key } = await claim(e, g);
   const robots = async () => { const r = await get(e, "/es/g/" + g.slug + "/"); return [r.headers.get("X-Robots-Tag"), (/<meta name="robots" content="([^"]+)">/.exec(r.text) || [])[1] || null]; };
-  assert.deepEqual(await robots(), ["noindex, follow", "noindex, follow"], "claimed alone: not yet");
+  assert.deepEqual(await robots(), [null, null], "not claimed: indexed");
+  const { key } = await claim(e, g);
+  assert.deepEqual(await robots(), [null, null], "claimed alone: indexed");
   await post(e, "/api/maker/edit", { key, game: g.id, line: "Adivina la palabra del día" });
-  assert.deepEqual(await robots(), ["noindex, follow", "noindex, follow"], "a line, no logo: not yet");
+  assert.deepEqual(await robots(), [null, null], "a line, no logo: indexed");
   await send(e, key, g.id, png(300, 300));
   await act(e, R, g.id, "pic_ok");
   assert.deepEqual(await robots(), [null, null], "the maker's line and a logo: indexed");
   const sm = (await get(e, "/es/sitemap.xml")).text;
   assert.match(sm, new RegExp(`<loc>https://play.logicers.com/es/g/${g.slug}/</loc>`));
-  assert.equal((sm.match(/\/g\//g) || []).length, 1, "only that game page");
+  assert.equal((sm.match(/\/g\//g) || []).length, (await seeds(e)).length, "every listed Spanish game's page");
   const ld = JSON.parse((await get(e, "/es/g/" + g.slug + "/")).text.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   assert.match(ld.image, new RegExp(`^https://play.logicers.com/p/${g.id}/[0-9a-f]{16}\\.png$`));
   assert.match(ld.author.url, /^https:\/\/play\.logicers\.com\/m\/[a-z0-9-]+\/$/);

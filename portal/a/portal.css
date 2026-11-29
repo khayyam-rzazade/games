@@ -110,10 +110,12 @@ body.pl {
 
 /* ---------------------------------------------------------------- the headers ---- */
 .top { display: grid; align-items: center; column-gap: 16px; }
-.top-lang { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "brand acts" "today today"; padding-block-start: 28px; row-gap: 30px; }
+.top-lang { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "brand acts" "lede lede" "today today"; padding-block-start: 28px; row-gap: 0; }
 .top-lang .brand-box { grid-area: brand; }
-.top-lang .today { grid-area: today; padding-block-end: 10px; }
-.top-lang:has(> .today[hidden]) { row-gap: 0; }
+.top-lang .today { grid-area: today; padding-block-end: 10px; margin-block-start: 30px; }
+/* the page's line under its name (Khayyam, 29 Nov 2026: what the page is, in the words people search: words seo.lede), quiet,
+   across the whole head and no wider than a comfortable line */
+.top-lang .lede { grid-area: lede; margin-block-start: 14px; max-inline-size: 62ch; font-size: 14px; line-height: 1.5; color: var(--soft); text-wrap: pretty; overflow-wrap: anywhere; }
 .top-acts { grid-area: acts; display: flex; align-items: center; gap: 8px; }
 .chip-lang { display: inline-flex; background: none; padding-block: 0; align-items: center; justify-content: center; gap: 6px; block-size: 44px; min-inline-size: 44px; padding-inline: 14px; border: 1.5px solid var(--line); border-radius: 999px; font-size: 14px; font-weight: 500; white-space: nowrap; transition: border-color .15s var(--ease); }
 .chip-lang:hover { border-color: var(--ink); }
@@ -133,8 +135,9 @@ body.pl {
 .top-wall .brand { font-size: 32px; }
 .top-wall .today-n { font-size: 64px; }
 @media (min-width: 900px) {
-  .top-lang { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "brand today acts"; align-items: end; column-gap: 36px; padding-block-start: 44px; }
-  .top-lang .today { padding-block-end: 0; flex-wrap: nowrap; }
+  .top-lang { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "brand today acts" "lede lede lede"; align-items: end; column-gap: 36px; padding-block-start: 44px; }
+  .top-lang .today { padding-block-end: 0; flex-wrap: nowrap; margin-block-start: 0; }
+  .top-lang .lede { margin-block-start: 16px; font-size: 15px; }
   .top-lang .top-acts { margin-block-end: 14px; }
   .top-lang .today-n { font-size: 104px; }
   .top-wall { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "brand today add"; align-items: end; column-gap: 24px; padding-block: 44px 28px; }

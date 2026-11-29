@@ -225,17 +225,18 @@ test("a sender's name and email: kept while the game may be listed, deleted 90 d
 });
 
 /* ---- 16. game pages ---- */
-test("game pages carry noindex, follow and stay out of the sitemaps; language and kind pages stay in", async () => {
+test("game pages are indexed and in their sitemap (Khayyam, 29 Nov 2026; noindex, follow before); language and kind pages too", async () => {
   const e = env();
   await importGames(e, seedGames("es", 3).concat(seedGames("es", 2, "maps", "M")));
   const g = await get(e, "/es/g/game-es-1/");
   assert.equal(g.status, 200);
-  assert.match(g.text, /<meta name="robots" content="noindex, follow">/);
-  assert.equal(g.headers.get("X-Robots-Tag"), "noindex, follow");
+  assert.doesNotMatch(g.text, /<meta name="robots"/, "a game page is indexed");
+  assert.equal(g.headers.get("X-Robots-Tag"), null);
   assert.doesNotMatch((await get(e, "/es/")).text, /<meta name="robots"/, "the language page is indexed");
   assert.doesNotMatch((await get(e, "/es/words/")).text, /<meta name="robots"/, "and the kind page");
   const sm = await get(e, "/es/sitemap.xml");
-  assert.doesNotMatch(sm.text, /\/g\//);
+  assert.equal((sm.text.match(/<loc>https:\/\/play\.logicers\.com\/es\/g\/[a-z0-9-]+\/<\/loc>/g) || []).length, 5, "all five game pages");
+  assert.match(sm.text, /<loc>https:\/\/play.logicers.com\/es\/g\/game-es-1\/<\/loc>/);
   assert.match(sm.text, /<loc>https:\/\/play.logicers.com\/es\/<\/loc>/);
   assert.match(sm.text, /<loc>https:\/\/play.logicers.com\/es\/maps\/<\/loc>/);
 });
