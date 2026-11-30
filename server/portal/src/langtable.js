@@ -1,0 +1,203 @@
+/* Play Logicers: the languages beyond the first 51, one row each (chat Tail, 30 Nov 2026; claude/play-big-29nov.md, phase 1).
+   langs.js reads this table into its rows (group "wave4"); scripts/langs.mjs makes each row's words file (an English copy of the
+   page set, words.js PAGE_SET) and its import line in src/words.js; scripts/glyphs.py draws the names Geologica holds. So adding a
+   language is one row here, then:   node scripts/langs.mjs && python3 scripts/glyphs.py
+   A row opens nothing: a language opens at its first listed game (db.js OPEN_AT); the games chats deliver one only with 3 or more.
+
+   The columns, separated by | :
+     code      BCP 47 as CLDR and Wikipedia use it (only in addresses, never shown); Wikipedia's own code where it differs is in
+               a note at the end of the row's group (zh-min-nan is nan, zh-yue is yue, als is gsw, fiu-vro is vro, bh is bho)
+     endonym   the language's own name as its speakers write it: the name Wikipedia gives its own edition (MediaWiki's language
+               names), capitalised as a name where the script has capitals (Íslenska); where there is no edition, CLDR's.
+               One script: Uzbek and Kurmanji in Latin, Tatar and Mongolian in Cyrillic, Uyghur in Arabic, Inuktitut in
+               syllabics, Cantonese in traditional characters, Wu in simplified, Hokkien and Hakka as their editions (Latin)
+     english   its English name, only for the English copy of its words (the copy's lines say "Daily games in Icelandic")
+     script    ISO 15924. Geologica draws Latn, Cyrl and Grek (portal/a/fonts, src/glyphs.js); every other script is drawn by
+               the visitor's own fonts, as Thai and Chinese are
+     dir       ltr | rtl (the Arabic, Hebrew and Thaana scripts)
+     digits    the numbering system every number on its pages is written in (CLDR's default for the language; where CLDR has
+               none, the main language of the country it is spoken in): latn 0123, deva ०१२३, beng ০১২৩, mymr ၀၁၂၃, arab ٠١٢٣,
+               arabext ۰۱۲۳, tibt ༠༡༢༣, khmr ០១២៣ (Khmer: big Khmer sites write their own digits). Its words chat checks it
+     plural    the CLDR plural categories beyond "other", in CLDR's order ("one two few many"); "other" where the grammar has
+               only that; "-" where CLDR has no plural rules for the language (then every form is the plain key, and no
+               Intl.PluralRules is ever asked for it: a browser would answer with its own language's rules)
+     numbers   "-": numbers are formatted in the language's own locale; else the locale that writes them where CLDR has no
+               numbers for the language (Kalmyk ru, Ilokano fil, Haitian Creole fr...)
+     play      the first word of the page's name: "Play" (the words chat checks once that "Play" alone is no big local brand,
+               plan 2.2) */
+export const TABLE = `
+# group 1: likely to have games
+is  | Íslenska          | Icelandic          | Latn | ltr | latn    | one              | -     | Play
+fo  | Føroyskt          | Faroese            | Latn | ltr | latn    | one              | -     | Play
+ga  | Gaeilge           | Irish              | Latn | ltr | latn    | one two few many | -     | Play
+gd  | Gàidhlig          | Scottish Gaelic    | Latn | ltr | latn    | one two few      | -     | Play
+br  | Brezhoneg         | Breton             | Latn | ltr | latn    | one two few many | -     | Play
+oc  | Occitan           | Occitan            | Latn | ltr | latn    | -                | -     | Play
+lb  | Lëtzebuergesch    | Luxembourgish      | Latn | ltr | latn    | one              | -     | Play
+fy  | Frysk             | Frisian            | Latn | ltr | latn    | one              | -     | Play
+af  | Afrikaans         | Afrikaans          | Latn | ltr | latn    | one              | -     | Play
+sq  | Shqip             | Albanian           | Latn | ltr | latn    | one              | -     | Play
+mk  | Македонски        | Macedonian         | Cyrl | ltr | latn    | one              | -     | Play
+bs  | Bosanski          | Bosnian            | Latn | ltr | latn    | one few          | -     | Play
+mt  | Malti             | Maltese            | Latn | ltr | latn    | one two few many | -     | Play
+be  | Беларуская        | Belarusian         | Cyrl | ltr | latn    | one few many     | -     | Play
+hy  | Հայերեն           | Armenian           | Armn | ltr | latn    | one              | -     | Play
+la  | Latina            | Latin              | Latn | ltr | latn    | -                | it    | Play
+eo  | Esperanto         | Esperanto          | Latn | ltr | latn    | one              | -     | Play
+yi  | ייִדיש             | Yiddish            | Hebr | rtl | latn    | one              | -     | Play
+mn  | Монгол            | Mongolian          | Cyrl | ltr | latn    | one              | -     | Play
+uz  | Oʻzbekcha         | Uzbek              | Latn | ltr | latn    | one              | -     | Play
+ky  | Кыргызча          | Kyrgyz             | Cyrl | ltr | latn    | one              | -     | Play
+tg  | Тоҷикӣ            | Tajik              | Cyrl | ltr | latn    | -                | -     | Play
+tk  | Türkmençe         | Turkmen            | Latn | ltr | latn    | one              | -     | Play
+ug  | ئۇيغۇرچە          | Uyghur             | Arab | rtl | latn    | one              | -     | Play
+ps  | پښتو              | Pashto             | Arab | rtl | arabext | one              | -     | Play
+ku  | Kurdî             | Kurdish            | Latn | ltr | latn    | one              | -     | Play
+ckb | کوردی             | Sorani Kurdish     | Arab | rtl | arab    | one              | -     | Play
+sd  | سنڌي              | Sindhi             | Arab | rtl | arab    | one              | -     | Play
+ne  | नेपाली             | Nepali             | Deva | ltr | deva    | one              | -     | Play
+si  | සිංහල             | Sinhala            | Sinh | ltr | latn    | one              | -     | Play
+mr  | मराठी              | Marathi            | Deva | ltr | deva    | one              | -     | Play
+gu  | ગુજરાતી            | Gujarati           | Gujr | ltr | latn    | one              | -     | Play
+pa  | ਪੰਜਾਬੀ             | Punjabi            | Guru | ltr | latn    | one              | -     | Play
+te  | తెలుగు             | Telugu             | Telu | ltr | latn    | one              | -     | Play
+kn  | ಕನ್ನಡ              | Kannada            | Knda | ltr | latn    | one              | -     | Play
+ml  | മലയാളം            | Malayalam          | Mlym | ltr | latn    | one              | -     | Play
+or  | ଓଡ଼ିଆ              | Odia               | Orya | ltr | latn    | one              | -     | Play
+as  | অসমীয়া            | Assamese           | Beng | ltr | beng    | one              | -     | Play
+my  | မြန်မာဘာသာ         | Burmese            | Mymr | ltr | mymr    | other            | -     | Play
+km  | ភាសាខ្មែរ           | Khmer              | Khmr | ltr | khmr    | other            | -     | Play
+lo  | ລາວ               | Lao                | Laoo | ltr | latn    | other            | -     | Play
+bo  | བོད་ཡིག            | Tibetan            | Tibt | ltr | latn    | other            | -     | Play
+jv  | Jawa              | Javanese           | Latn | ltr | latn    | other            | -     | Play
+su  | Sunda             | Sundanese          | Latn | ltr | latn    | other            | -     | Play
+ceb | Cebuano           | Cebuano            | Latn | ltr | latn    | one              | -     | Play
+am  | አማርኛ              | Amharic            | Ethi | ltr | latn    | one              | -     | Play
+ti  | ትግርኛ              | Tigrinya           | Ethi | ltr | latn    | one              | -     | Play
+so  | Soomaaliga        | Somali             | Latn | ltr | latn    | one              | -     | Play
+ha  | Hausa             | Hausa              | Latn | ltr | latn    | one              | -     | Play
+yo  | Yorùbá            | Yoruba             | Latn | ltr | latn    | other            | -     | Play
+ig  | Igbo              | Igbo               | Latn | ltr | latn    | other            | -     | Play
+zu  | isiZulu           | Zulu               | Latn | ltr | latn    | one              | -     | Play
+xh  | isiXhosa          | Xhosa              | Latn | ltr | latn    | one              | -     | Play
+# group 2: regional and smaller (Wikipedia's codes: als for gsw, fiu-vro for vro, bh for bho)
+ast | Asturianu         | Asturian           | Latn | ltr | latn    | one              | -     | Play
+an  | Aragonés          | Aragonese          | Latn | ltr | latn    | one              | es    | Play
+scn | Sicilianu         | Sicilian           | Latn | ltr | latn    | one many         | -     | Play
+nap | Napulitano        | Neapolitan         | Latn | ltr | latn    | -                | it    | Play
+vec | Vèneto            | Venetian           | Latn | ltr | latn    | one many         | -     | Play
+pms | Piemontèis        | Piedmontese        | Latn | ltr | latn    | -                | -     | Play
+lmo | Lombard           | Lombard            | Latn | ltr | latn    | -                | -     | Play
+fur | Furlan            | Friulian           | Latn | ltr | latn    | one              | -     | Play
+sc  | Sardu             | Sardinian          | Latn | ltr | latn    | one              | -     | Play
+co  | Corsu             | Corsican           | Latn | ltr | latn    | -                | fr    | Play
+gsw | Alemannisch       | Alemannic          | Latn | ltr | latn    | one              | -     | Play
+nds | Plattdüütsch      | Low German         | Latn | ltr | latn    | -                | -     | Play
+bar | Boarisch          | Bavarian           | Latn | ltr | latn    | -                | de    | Play
+szl | Ślůnski           | Silesian           | Latn | ltr | latn    | -                | -     | Play
+csb | Kaszëbsczi        | Kashubian          | Latn | ltr | latn    | -                | pl    | Play
+hsb | Hornjoserbsce     | Upper Sorbian      | Latn | ltr | latn    | one two few      | -     | Play
+wa  | Walon             | Walloon            | Latn | ltr | latn    | one              | fr    | Play
+gv  | Gaelg             | Manx               | Latn | ltr | latn    | one two few many | -     | Play
+kw  | Kernowek          | Cornish            | Latn | ltr | latn    | zero one two few many | - | Play
+sco | Scots             | Scots              | Latn | ltr | latn    | -                | en    | Play
+rm  | Rumantsch         | Romansh            | Latn | ltr | latn    | one              | -     | Play
+se  | Davvisámegiella   | Northern Sami      | Latn | ltr | latn    | one two          | -     | Play
+kl  | Kalaallisut       | Greenlandic        | Latn | ltr | latn    | one              | -     | Play
+tt  | Татарча           | Tatar              | Cyrl | ltr | latn    | -                | -     | Play
+ba  | Башҡортса         | Bashkir            | Cyrl | ltr | latn    | -                | -     | Play
+cv  | Чӑвашла           | Chuvash            | Cyrl | ltr | latn    | zero one         | -     | Play
+ce  | Нохчийн           | Chechen            | Cyrl | ltr | latn    | one              | -     | Play
+os  | Ирон              | Ossetian           | Cyrl | ltr | latn    | one              | -     | Play
+ab  | Аԥсшәа            | Abkhaz             | Cyrl | ltr | latn    | -                | ru    | Play
+sah | Саха тыла         | Yakut              | Cyrl | ltr | latn    | other            | -     | Play
+av  | Авар              | Avar               | Cyrl | ltr | latn    | -                | ru    | Play
+kbd | Адыгэбзэ          | Kabardian          | Cyrl | ltr | latn    | -                | ru    | Play
+xal | Хальмг            | Kalmyk             | Cyrl | ltr | latn    | -                | ru    | Play
+bua | Буряад            | Buryat             | Cyrl | ltr | latn    | -                | -     | Play
+mdf | Мокшень           | Moksha             | Cyrl | ltr | latn    | -                | ru    | Play
+myv | Эрзянь            | Erzya              | Cyrl | ltr | latn    | -                | ru    | Play
+udm | Удмурт            | Udmurt             | Cyrl | ltr | latn    | -                | ru    | Play
+kv  | Коми              | Komi               | Cyrl | ltr | latn    | -                | ru    | Play
+vro | Võro              | Võro               | Latn | ltr | latn    | -                | et    | Play
+mai | मैथिली             | Maithili           | Deva | ltr | latn    | -                | -     | Play
+bho | भोजपुरी            | Bhojpuri           | Deva | ltr | deva    | one              | -     | Play
+sa  | संस्कृतम्            | Sanskrit           | Deva | ltr | deva    | -                | -     | Play
+dv  | ދިވެހިބަސް          | Dhivehi            | Thaa | rtl | latn    | one              | en    | Play
+dz  | ཇོང་ཁ             | Dzongkha           | Tibt | ltr | tibt    | other            | -     | Play
+ilo | Ilokano           | Ilocano            | Latn | ltr | latn    | -                | fil   | Play
+hil | Ilonggo           | Hiligaynon         | Latn | ltr | latn    | -                | fil   | Play
+war | Winaray           | Waray              | Latn | ltr | latn    | -                | fil   | Play
+bcl | Bikol Central     | Central Bikol      | Latn | ltr | latn    | -                | fil   | Play
+pam | Kapampangan       | Kapampangan        | Latn | ltr | latn    | -                | fil   | Play
+min | Minangkabau       | Minangkabau        | Latn | ltr | latn    | -                | id    | Play
+ace | Acèh              | Acehnese           | Latn | ltr | latn    | -                | id    | Play
+ban | Basa Bali         | Balinese           | Latn | ltr | latn    | -                | id    | Play
+bug | Basa Ugi          | Buginese           | Latn | ltr | latn    | -                | id    | Play
+# group 3: Africa, the Americas, the Pacific (Wikipedia's codes: zh-yue for yue, zh-min-nan for nan)
+om  | Oromoo            | Oromo              | Latn | ltr | latn    | one              | -     | Play
+st  | Sesotho           | Sesotho            | Latn | ltr | latn    | one              | -     | Play
+tn  | Setswana          | Setswana           | Latn | ltr | latn    | one              | -     | Play
+sn  | chiShona          | Shona              | Latn | ltr | latn    | one              | -     | Play
+ny  | Chi-Chewa         | Chichewa           | Latn | ltr | latn    | one              | en    | Play
+rw  | Ikinyarwanda      | Kinyarwanda        | Latn | ltr | latn    | -                | -     | Play
+rn  | Ikirundi          | Kirundi            | Latn | ltr | latn    | -                | -     | Play
+lg  | Luganda           | Luganda            | Latn | ltr | latn    | one              | -     | Play
+mg  | Malagasy          | Malagasy           | Latn | ltr | latn    | one              | -     | Play
+wo  | Wolof             | Wolof              | Latn | ltr | latn    | other            | -     | Play
+ff  | Fulfulde          | Fula               | Latn | ltr | latn    | one              | -     | Play
+bm  | Bamanankan        | Bambara            | Latn | ltr | latn    | other            | -     | Play
+ee  | Eʋegbe            | Ewe                | Latn | ltr | latn    | one              | -     | Play
+ak  | Akan              | Akan               | Latn | ltr | latn    | one              | -     | Play
+kg  | Kongo             | Kongo              | Latn | ltr | latn    | -                | fr    | Play
+ln  | Lingála           | Lingala            | Latn | ltr | latn    | one              | -     | Play
+arz | مصرى              | Egyptian Arabic    | Arab | rtl | arab    | -                | ar    | Play
+kab | Taqbaylit         | Kabyle             | Latn | ltr | latn    | one              | -     | Play
+tzm | Tamaziɣt n laṭlaṣ | Tamazight          | Latn | ltr | latn    | one              | -     | Play
+ht  | Kreyòl ayisyen    | Haitian Creole     | Latn | ltr | latn    | -                | fr    | Play
+qu  | Runa Simi         | Quechua            | Latn | ltr | latn    | -                | -     | Play
+ay  | Aymar aru         | Aymara             | Latn | ltr | latn    | -                | es    | Play
+gn  | Avañe'ẽ           | Guarani            | Latn | ltr | latn    | -                | es    | Play
+nah | Nāhuatl           | Nahuatl            | Latn | ltr | latn    | one              | es-MX | Play
+yua | Maaya t’aan       | Yucatec Maya       | Latn | ltr | latn    | -                | es-MX | Play
+nv  | Diné bizaad       | Navajo             | Latn | ltr | latn    | -                | en    | Play
+iu  | ᐃᓄᒃᑎᑐᑦ            | Inuktitut          | Cans | ltr | latn    | one two          | en-CA | Play
+cr  | Nēhiyawēwin       | Cree               | Latn | ltr | latn    | -                | en-CA | Play
+oj  | Ojibwemowin       | Ojibwe             | Latn | ltr | latn    | -                | en-CA | Play
+chr | ᏣᎳᎩ               | Cherokee           | Cher | ltr | latn    | one              | -     | Play
+pap | Papiamentu        | Papiamento         | Latn | ltr | latn    | one              | nl    | Play
+jam | Patois            | Jamaican Patois    | Latn | ltr | latn    | -                | en    | Play
+srn | Sranantongo       | Sranan Tongo       | Latn | ltr | latn    | -                | nl    | Play
+mi  | Māori             | Māori              | Latn | ltr | latn    | -                | -     | Play
+haw | Hawaiʻi           | Hawaiian           | Latn | ltr | latn    | one              | -     | Play
+sm  | Gagana Samoa      | Samoan             | Latn | ltr | latn    | -                | en    | Play
+to  | Lea faka-Tonga    | Tongan             | Latn | ltr | latn    | other            | -     | Play
+fj  | Na Vosa Vakaviti  | Fijian             | Latn | ltr | latn    | -                | en    | Play
+ty  | Reo Tahiti        | Tahitian           | Latn | ltr | latn    | -                | fr    | Play
+ch  | Chamoru           | Chamorro           | Latn | ltr | latn    | -                | en    | Play
+tpi | Tok Pisin         | Tok Pisin          | Latn | ltr | latn    | other            | en    | Play
+bi  | Bislama           | Bislama            | Latn | ltr | latn    | -                | en    | Play
+mh  | Kajin Majōl       | Marshallese        | Latn | ltr | latn    | -                | en    | Play
+na  | Dorerin Naoero    | Nauruan            | Latn | ltr | latn    | -                | en    | Play
+yue | 粵語               | Cantonese          | Hant | ltr | latn    | other            | -     | Play
+nan | Bân-lâm-gú        | Hokkien            | Latn | ltr | latn    | -                | zh-Hant | Play
+hak | Hak-kâ-ngî        | Hakka              | Latn | ltr | latn    | -                | zh-Hant | Play
+wuu | 吴语               | Wu Chinese         | Hans | ltr | latn    | -                | zh-Hans | Play
+# added for the games chats: Punjabi in Shahmukhi (Pakistan), beside pa in Gurmukhi
+pnb | پنجابی            | Shahmukhi Punjabi  | Arab | rtl | latn    | -                | ur    | Play
+`;
+
+/* the rows of the table, as langs.js keeps them */
+export function parseTable(text) {
+  const rows = [];
+  for (const raw of String(text).split("\n")) {
+    const line = raw.trim();
+    if (!line || line.startsWith("#")) continue;
+    const f = line.split("|").map((x) => x.trim());
+    if (f.length !== 9) throw new Error("langtable: 9 columns, not " + f.length + ": " + line);
+    const [code, endonym, english, script, dir, digits, plural, numbers, play] = f;
+    rows.push({ code, endonym: endonym.normalize("NFC"), english, script, dir, digits, plural, numbers, play });
+  }
+  return rows;
+}
+export const ROWS = parseTable(TABLE);

@@ -1,0 +1,81 @@
+[
+  {
+    "name": "Foclach",
+    "url": "https://www.foclach.com/",
+    "lang": "ga",
+    "kind": "words",
+    "line": "Tomhais focal an lae i sé iarracht.",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Litreach",
+    "url": "https://www.litreach.ie/",
+    "lang": "ga",
+    "kind": "words",
+    "line": "Éist leis an bhfocal agus litrigh é i gcúig iarracht.",
+    "maker": "Linda Keating",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Seafóid",
+    "url": "https://xn--seafid-exa.com/",
+    "lang": "ga",
+    "kind": "words",
+    "line": "Malartaigh na litreacha go mbeidh sé fhocal ceart agat.",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Linkdle",
+    "url": "https://linkdle.com/ga",
+    "lang": "ga",
+    "kind": "knowledge",
+    "line": "Sroich an t-alt sprice ar Vicipéid trí nasc a chliceáil.",
+    "maker": "Marc García-Penche",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Trazo",
+    "url": "https://trazo.juegalo.eu/ga",
+    "lang": "ga",
+    "kind": "words",
+    "line": "Tomhais an focal agus a chruth ag teacht chun solais.",
+    "maker": "juegalo.eu",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Kakuru",
+    "url": "https://kakuru.juegalo.eu/ga",
+    "lang": "ga",
+    "kind": "numbers",
+    "line": "Líon an greille le digití – Kakuro nua gach lá.",
+    "maker": "juegalo.eu",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Shikaku",
+    "url": "https://shikaku.juegalo.eu/ga",
+    "lang": "ga",
+    "kind": "numbers",
+    "line": "Roinn an greille ina dronuilleoga – puzal nua gach lá.",
+    "maker": "juegalo.eu",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Melodía",
+    "url": "https://melodia.juegalo.eu/ga",
+    "lang": "ga",
+    "kind": "music",
+    "line": "Éist leis an bhfonn agus athchruthaigh na nótaí.",
+    "maker": "juegalo.eu",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Colores",
+    "url": "https://colores.juegalo.eu/ga",
+    "lang": "ga",
+    "kind": "other",
+    "line": "Féach ar dhath, ansin athchruthaigh é de ghlanmheabhair.",
+    "maker": "juegalo.eu",
+    "checked": "2026-11-30"
+  }
+]

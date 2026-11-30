@@ -1,0 +1,27 @@
+[
+  {
+    "name": "Բառդլ",
+    "url": "https://gagikm.github.io/bardl/",
+    "lang": "hy",
+    "kind": "words",
+    "line": "Գուշակիր օրվա հինգ տառանի բառը վեց փորձով։",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Բառիկ",
+    "url": "https://www.parig.xyz/",
+    "lang": "hy",
+    "kind": "words",
+    "line": "Կռահէ օրուան հինգ տառնոց բառը վեց փորձով։",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Linkdle",
+    "url": "https://linkdle.com/hy",
+    "lang": "hy",
+    "kind": "knowledge",
+    "line": "Հասիր Վիքիպեդիայի թիրախ հոդվածին միայն հղումներով։",
+    "maker": "Marc García-Penche",
+    "checked": "2026-11-30"
+  }
+]

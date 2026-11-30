@@ -251,8 +251,8 @@ test("Logicers' own coins carry their games' drawings, at 0 and after", async ()
 });
 
 test("the new words in the 12 languages; a database without pictures gets them on the first request", async () => {
-  const { WORDS } = await import("../src/words.js");
-  for (const [l, w] of Object.entries(WORDS)) for (const k of ["days90", "countries", "edit"]) assert.ok(w[k] && w[k].length <= 20, l + " " + k);
+  const { WORDS, FULL } = await import("../src/words.js");
+  for (const [l, w] of Object.entries(WORDS).filter(([c]) => FULL.has(c))) for (const k of ["days90", "countries", "edit"]) assert.ok(w[k] && w[k].length <= 20, l + " " + k);
   const e = env({ DB: new D1() });
   await e.DB.prepare(`CREATE TABLE games (
      id TEXT PRIMARY KEY, slug TEXT, lang TEXT NOT NULL, family TEXT, name TEXT NOT NULL DEFAULT '', url TEXT NOT NULL,

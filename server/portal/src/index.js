@@ -31,12 +31,12 @@
 import { json, bad, readJson, brake, isLocal, showNums, showVote } from "./util.js";
 import { indexNowKey } from "./indexnow.js";
 import { PDL_CHECKED } from "./playdle.js";
-import { ensure, one, all, openSet, langData, wallData, gameBySlug, gameData, gameNumbers, makerData, indexable, insideOf, railData, KINDS } from "./db.js";
+import { ensure, one, all, openSet, langData, wallData, raceData, gameBySlug, gameData, gameNumbers, makerData, indexable, insideOf, railData, KINDS } from "./db.js";
 import { originOf } from "./check.js";
 import { LANG, isLang, CODES } from "./langs.js";
-import { WORDS, bestLang } from "./words.js";
+import { FULL, bestLang } from "./words.js";
 import { lgRowLang, lgShown, lgOfKind, lgForGame, lgEn, EN_LINE, LG_HOME } from "./logicers.js";
-import { pageWall, pageLang, pageKind, pageGame, pageInside, cspInside, setLook, pageAbout, pagePlaydle, pageNotFound, pageAdmin, pageClaim, pageClaimLink, pageMaker, pageMakerPublic, CSP, CSP_PUBLIC, CSP_ADMIN, ASSET, BRIDGE, cspPlay } from "./pages.js";
+import { pageWall, pageRace, pageLang, pageKind, pageGame, pageInside, cspInside, setLook, pageAbout, pagePlaydle, pageNotFound, pageAdmin, pageClaim, pageClaimLink, pageMaker, pageMakerPublic, CSP, CSP_PUBLIC, CSP_ADMIN, ASSET, BRIDGE, cspPlay } from "./pages.js";
 import { claimCode, claimCheck, claimToken, makerGet, makerEdit, makerPicApi, tokenGame } from "./claim.js";
 import { servePic, PIC_BODY } from "./pics.js";
 import { badgeRoute } from "./badge.js";
@@ -161,7 +161,7 @@ async function langPageData(env, lang) {
   const lgLang = lgRowLang(lang);
   const d = await langData(env, lang, lgLang);
   const all = lgShown(lang, d.lg);
-  return { lang, lgLang, lgRow: lgEn(lang) ? all.slice(0, EN_LINE) : all, lgInfo: d.lg, byKind: d.byKind, page_today: d.page, lgHome: LG_HOME(lang), dice: d.dice };
+  return { lang, lgLang, lgRow: lgEn(lang) ? all.slice(0, EN_LINE) : all, lgInfo: d.lg, byKind: d.byKind, page_today: d.page, lgHome: LG_HOME(lang), dice: d.dice, place: d.place };
 }
 
 async function notFound(env, site, lang, open) {
@@ -207,12 +207,12 @@ async function page(req, env, ctx, url) {
   const ink = indexNowKey(env);                                              // IndexNow's key, public by design (indexnow.js)
   if (ink && path === "/" + ink + ".txt") return text(ink, "text/plain; charset=utf-8", "public, max-age=86400");
   if (path === "/sitemap.xml") return text(await sitemapIndex(env, site), "application/xml; charset=utf-8", "public, max-age=3600");
-  if (path === "/sitemap-root.xml") return text(urlset([{ loc: site + "/" }, { loc: site + "/about/" }, { loc: site + "/playdle/", lastmod: PDL_CHECKED }]), "application/xml; charset=utf-8", "public, max-age=3600");
+  if (path === "/sitemap-root.xml") return text(urlset([{ loc: site + "/" }, { loc: site + "/langs/" }, { loc: site + "/about/" }, { loc: site + "/playdle/", lastmod: PDL_CHECKED }]), "application/xml; charset=utf-8", "public, max-age=3600");
   if (segs[0] === "admin" && segs.length === 1) return html(pageAdmin({ site }), 200, { noindex: true, cache: "no-store", csp: CSP_ADMIN });
   /* the claim and the maker's form (chat J): personal, so never kept by the edge and never indexed. In the game's language
      (chat N, 22 Nov 2026); the form, and a claim link that works no more, in ?l= (one of the languages with words) or the
      browser's languages, else English */
-  const ownLang = () => { const l = url.searchParams.get("l"); return WORDS[l] ? l : bestLang(req.headers.get("Accept-Language")); };
+  const ownLang = () => { const l = url.searchParams.get("l"); return FULL.has(l) ? l : bestLang(req.headers.get("Accept-Language")); };   // a language whose file holds the form's words (chat Tail: not a wave-4 page set)
   const claimData = (lang, more) => Object.assign({ site, nums: showNums(env), lgHome: LG_HOME(lang) }, more);
   if (segs[0] === "claim" && segs.length <= 2) {
     const own = { noindex: true, cache: "no-store" };
@@ -244,14 +244,18 @@ async function page(req, env, ctx, url) {
   return cached(req, env, ctx, async () => {
     const open = await openSet(env), nums = showNums(env);                  // nums false: counted, not shown (util.js showNums)
     if (segs.length === 0) {
-      const w = await wallData(env);
+      const [w, race] = await Promise.all([wallData(env), raceData(env)]);       // the race's first coins on the wall (chat Tail)
       w.langs.sort((a, b) => b.games - a.games || CODES.indexOf(a.code) - CODES.indexOf(b.code));
-      return pub(pageWall({ site, nums, langs: w.langs.filter((l) => LANG.has(l.code)), today: w.today, lgHome: "https://logicers.com/" }));
+      return pub(pageWall({ site, nums, race, langs: w.langs.filter((l) => LANG.has(l.code)), today: w.today, lgHome: "https://logicers.com/" }));
     }
     if (segs[0] === "m" && segs.length === 2) {                             // a maker's page (chat J, plan 2.20)
       const d = await makerData(env, segs[1], url.searchParams.get("l"), open);
       if (!d) return notFound(env, site, null, open);
       return pub(pageMakerPublic(Object.assign({ site, nums }, d)), 200, { noindex: "noindex, follow" });
+    }
+    if (segs[0] === "langs" && segs.length === 1) {                         // the language race (chat Tail, 30 Nov 2026)
+      const [w, race] = await Promise.all([wallData(env), raceData(env)]);
+      return pub(pageRace({ site, nums, race, langs: w.langs.filter((l) => LANG.has(l.code)), lgHome: "https://logicers.com/" }));
     }
     if (segs[0] === "playdle" && segs.length === 1) {                       // Playdle, the directory of directories (29 Nov 2026)
       return pub(pagePlaydle({ site, nums, lgHome: "https://logicers.com/" }));

@@ -269,7 +269,7 @@ export const crownSet = (rows) => new Set(rows.map((r) => r.game));
 /* ---- what a language page needs, in one database call ---- */
 export async function langData(env, lang, lgLang) {
   const day = utcDay(), from = dayAdd(day, -6);
-  const [games, today, week, lg, views, crown, dice] = (await env.DB.batch([
+  const [games, today, week, lg, views, crown, dice, race] = (await env.DB.batch([
     st(env, `SELECT id, slug, lang, name, kind, line, maker, url, listed_at, new_until, slot, hits, pic, maker_id FROM games
        WHERE lang = ? AND status = 'listed' AND source <> 'logicers'`, lang),
     st(env, `SELECT c.game, SUM(c.n) AS n FROM counts c JOIN games g ON g.id = c.game
@@ -280,8 +280,10 @@ export async function langData(env, lang, lgLang) {
     st(env, "SELECT n FROM views WHERE lang = ? AND day = ?", lang, day),
     crownStmt(env, lang),
     st(env, `SELECT COUNT(*) AS n FROM games WHERE ${DICE_WHERE}`, lang, lgLang === lang ? 1 : 0),
+    raceStmt(env),
   ])).map(rowsOf);
   const crowned = crownSet(crown);
+  const place = raceRank(race).find((r) => r.code === lang) || null;     // its place in the race, or null with no game of the makers
   const t = Object.fromEntries(today.map((r) => [r.game, r.n]));
   const w = Object.fromEntries(week.map((r) => [r.game, r.n]));
   const now = clock();
@@ -291,7 +293,7 @@ export async function langData(env, lang, lgLang) {
     (byKind[g.kind] || byKind.other).push(g);
   }
   for (const k of KINDS) byKind[k] = rowOrder(byKind[k], w);
-  return { byKind, lg: lgMap(lg), page: views[0] ? views[0].n : 0, count: games.length, dice: dice[0] ? dice[0].n : 0 };
+  return { byKind, lg: lgMap(lg), page: views[0] ? views[0].n : 0, count: games.length, dice: dice[0] ? dice[0].n : 0, place };
 }
 
 /* Logicers' own games of a language with today's players, the last 7 days' and the total, in one statement (chat H: the
@@ -301,6 +303,26 @@ function lgStmt(env, lgLang, day, from) {
      FROM games g LEFT JOIN counts c ON c.game = g.id AND c.day >= ? WHERE g.source = 'logicers' AND g.lang = ? GROUP BY g.id`, day, from, lgLang);
 }
 const lgMap = (rows) => Object.fromEntries(rows.map((r) => [r.id, { today: r.t || 0, week: r.w || 0, all: r.hits || 0, status: r.status }]));
+
+/* ---- the language race (chat Tail, 30 Nov 2026; claude/play-big-29nov.md, Decided 2): every open language ranked by its listed
+   games, Logicers' own rows not counted (the race is the makers'). A language enters at RACE_MIN games: its first (Khayyam, 30 Nov
+   2026, the plan's Decided 1: even 1 game opens a language, so every open language with a maker's game is in the race). Ties go to the newer gain (the language whose
+   newest game was listed later), then to the code. gain: the games listed in the last RACE_DAYS days (the ▲, from 1). One
+   statement for every language (raceStmt), so a page's place costs one read and the edge keeps the page as it keeps the wall. ---- */
+export const RACE_MIN = 1;
+export const RACE_DAYS = 30;
+export const raceStmt = (env) => st(env, `SELECT l.code, COUNT(g.id) AS n, COALESCE(SUM(CASE WHEN g.listed_at >= ? THEN 1 ELSE 0 END), 0) AS gain,
+     COALESCE(MAX(g.listed_at), 0) AS last FROM langs l LEFT JOIN games g ON g.lang = l.code AND g.status = 'listed' AND g.source <> 'logicers'
+     WHERE l.open = 1 GROUP BY l.code`, clock() - RACE_DAYS * DAY);
+/* rows of raceStmt -> the entries in race order, each with its place (1, 2, 3...) */
+export function raceRank(rows) {
+  return rows.filter((r) => CODES.includes(r.code) && r.n >= RACE_MIN)
+    .sort((a, b) => b.n - a.n || b.last - a.last || (a.code < b.code ? -1 : a.code > b.code ? 1 : 0))
+    .map((r, i) => ({ code: r.code, n: r.n, gain: r.gain || 0, place: i + 1 }));
+}
+export async function raceData(env) {
+  return raceRank(rowsOf(await raceStmt(env).all()));
+}
 
 /* the wall: every open language with its number of listed games and its players today, and the day's total */
 export async function wallData(env) {

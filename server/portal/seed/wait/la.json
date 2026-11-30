@@ -1,0 +1,19 @@
+[
+  {
+    "name": "Verbdum",
+    "url": "https://www.verbdum.com/",
+    "lang": "la",
+    "kind": "words",
+    "line": "Reperi verbum hodiernum paucis coniecturis.",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Linkdle",
+    "url": "https://linkdle.com/la",
+    "lang": "la",
+    "kind": "knowledge",
+    "line": "Ad paginam propositam Vicipaediae solis nexibus perveni.",
+    "maker": "Marc García-Penche",
+    "checked": "2026-11-30"
+  }
+]

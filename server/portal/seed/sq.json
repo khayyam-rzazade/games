@@ -1,0 +1,56 @@
+[
+  {
+    "name": "Gjej klubin në hartë",
+    "url": "https://footballclubsmap.com/games/find-the-club/sq/",
+    "lang": "sq",
+    "kind": "maps",
+    "line": "Gjej në hartë ku luan klubi mister i ditës.",
+    "maker": "Football Clubs Map",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Gjej stadiumin",
+    "url": "https://footballclubsmap.com/games/guess-the-stadium/sq/",
+    "lang": "sq",
+    "kind": "sport",
+    "line": "Zbulo cili stadium futbolli shfaqet në foton e ditës.",
+    "maker": "Football Clubs Map",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Gjej stemën",
+    "url": "https://footballclubsmap.com/games/guess-the-logo/sq/",
+    "lang": "sq",
+    "kind": "sport",
+    "line": "Zbulo cilit klub i përket stema e pikselizuar.",
+    "maker": "Football Clubs Map",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Gjej fanellën",
+    "url": "https://footballclubsmap.com/games/guess-the-kit/sq/",
+    "lang": "sq",
+    "kind": "sport",
+    "line": "Zbulo cilit klub i përket fanella e ditës.",
+    "maker": "Football Clubs Map",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Gjej klubin nga të dhënat",
+    "url": "https://footballclubsmap.com/games/guess-the-club/sq/",
+    "lang": "sq",
+    "kind": "sport",
+    "line": "Gjej klubin e ditës vetëm nga të dhënat, pa foto.",
+    "maker": "Football Clubs Map",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Plixdle",
+    "url": "https://plix.gg/sq/guess-the-game",
+    "lang": "sq",
+    "kind": "screen",
+    "line": "Gjej videolojën e ditës në disa tentativa.",
+    "maker": "PLIX.GG",
+    "checked": "2026-11-30"
+  }
+]

@@ -91,12 +91,16 @@
   }
 
   /* ---- numbers and words ---- */
-  var NF = null, PR = null;
+  var NF = null, PR = null, PRE = null;
   try { NF = new Intl.NumberFormat(D.nt || TAG); } catch (e) { NF = null; }   // nt: the language's own digits (chat R: ١٢٣ in Arabic, ۱۲۳ in Persian), as the server writes them
-  try { PR = new Intl.PluralRules(TAG); } catch (e) { PR = null; }
+  /* the plural rules (chat Tail, 30 Nov 2026): the language's own (pr, "" where CLDR has none: then every form is the plain key),
+     and English's for a word that is English on this page (enk: the page carries English's forms for it), as words.js does */
+  try { PR = D.pr === "" ? null : new Intl.PluralRules(D.pr || TAG); } catch (e) { PR = null; }
+  try { PRE = new Intl.PluralRules("en"); } catch (e) { PRE = null; }
   function fmt(n) { return NF ? NF.format(n) : String(n); }
   function wordN(key, n) {
-    var cat = PR ? PR.select(n) : "other";
+    var R = D.enk && D.enk.indexOf(key) >= 0 ? PRE : PR;
+    var cat = R ? R.select(n) : "other";
     var s = cat !== "other" && W[key + "." + cat] != null ? W[key + "." + cat] : W[key];
     return s == null ? "" : String(s);
   }
@@ -689,9 +693,14 @@
      be, it is drawn a step smaller, three steps at most (chat Q3, 27 Nov 2026) */
   var LANG_FIT = ["lang-name-fit", "lang-name-fit2", "lang-name-fit3"];
   function fitLangs() {
-    $$(".langs .lang-name").forEach(function (e) {
-      LANG_FIT.forEach(function (c) { e.classList.remove(c); });
-      for (var i = 0; i < LANG_FIT.length && cutWord(e); i++) { if (i) e.classList.remove(LANG_FIT[i - 1]); e.classList.add(LANG_FIT[i]); }
+    fitNames($$(".langs .lang-name"), LANG_FIT);
+    fitNames($$(".race .race-name"), RACE_FIT);                  // the race's names under their coins (chat Tail), the same way
+  }
+  var RACE_FIT = ["race-name-fit", "race-name-fit2", "race-name-fit3"];
+  function fitNames(list, steps) {
+    list.forEach(function (e) {
+      steps.forEach(function (c) { e.classList.remove(c); });
+      for (var i = 0; i < steps.length && cutWord(e); i++) { if (i) e.classList.remove(steps[i - 1]); e.classList.add(steps[i]); }
     });
   }
 
@@ -725,7 +734,9 @@
     var first = form ? ($('input[name="url"]', form) || $('input[name="reason"]', form) || $(".find-q", form)) : $('[aria-current="page"]', dlg) || $("a[href]", dlg);   // the languages: the page's own
     if (first) { try { first.focus({ preventScroll: true }); } catch (e) { first.focus(); } }
     if (id === "sheet-find") { if (first && first.select) first.select(); findOpen(); }
+    if (id === "sheet-langs") fitNames($$(".lang-opt-t", dlg), LANGOPT_FIT);   // a long name (Davvisámegiella) a step smaller, never cut (chat Tail)
   }
+  var LANGOPT_FIT = ["lang-opt-fit", "lang-opt-fit2", "lang-opt-fit3"];
   function closeSheet(dlg) {
     if (!dlg) return;
     if (typeof dlg.close === "function" && dlg.open) dlg.close(); else dlg.removeAttribute("open");
@@ -909,20 +920,36 @@
     }
     return false;
   }
+  /* the language's place in the race (chat Tail, 30 Nov 2026) sits on the line of "by Logicers": where it would drop to a line of
+     its own (a 320 px phone with three buttons), it keeps only its place ("#9"), and if even that would drop, the dice gives way
+     for it, as for the name, so the head is no higher */
+  function placeOff(top) {
+    var p = $(".place", top), by = $(".brand-by", top);
+    return !!(p && by && Math.abs(p.getBoundingClientRect().top - by.getBoundingClientRect().top) > 3);
+  }
+  function fitPlace(top) {
+    var p = $(".place", top);
+    if (!p) return;
+    p.classList.remove("place-short");
+    if (placeOff(top)) p.classList.add("place-short");
+  }
   function fitDice() {
     var top = $(".top-lang"), h = top && $(".brand", top), a = top && $("#dice", top);
     if (!h) return;
-    h.classList.remove("brand-fit", "brand-fit2");
+    if (a) a.classList.remove("dice-off");
+    fitPlace(top);
+    h.classList.remove("brand-fit", "brand-fit2", "brand-fit3");
     if (a && !a.hidden) {
       var find = !!$("#find-b", top), words = String(h.textContent || "").trim().split(/\s+/).length;
       a.classList.remove("dice-off");
-      var on = nameLines(h), cut = cutWord(h);
-      if (find || cut) {
+      var on = nameLines(h), cut = cutWord(h), off = placeOff(top);
+      if (find || cut || off) {
         a.classList.add("dice-off");
-        if (find && on <= nameLines(h) && on <= words && !cut) a.classList.remove("dice-off");   // never a line more, never a word broken in two
+        if (find && on <= nameLines(h) && on <= words && !cut && !off) a.classList.remove("dice-off");   // never a line more, never a word broken in two
       }
+      if (a.classList.contains("dice-off")) fitPlace(top);                // with the dice away, the place may have its whole line back
     }
-    if (cutWord(h)) { h.classList.add("brand-fit"); if (cutWord(h)) { h.classList.remove("brand-fit"); h.classList.add("brand-fit2"); } }
+    if (cutWord(h)) { h.classList.add("brand-fit"); if (cutWord(h)) { h.classList.remove("brand-fit"); h.classList.add("brand-fit2"); if (cutWord(h)) { h.classList.remove("brand-fit2"); h.classList.add("brand-fit3"); } } }
     /* chat Frame, 27 Nov 2026 (check.py section 12, Malay with every word half as long again): on a computer the name keeps to one
        line; where the buttons' words would push it onto a second, it is drawn a step smaller (two steps at most). A phone may take two. */
     h.classList.remove("brand-wide", "brand-wide2");
@@ -1137,7 +1164,7 @@
     put("portal.lang", LANG);
     beacon("/api/view", { lang: LANG, id: deviceId() });
   }
-  if (PAGE === "wall" || PAGE === "nf") wall();
+  if (PAGE === "wall" || PAGE === "nf" || PAGE === "race") wall();
   $$(".btn-more[data-more]").forEach(function (b) { b.hidden = false; });
   var mine = readMine();
   paintStars(mine);

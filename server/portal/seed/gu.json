@@ -1,0 +1,47 @@
+[
+  {
+    "name": "Trazo",
+    "url": "https://trazo.juegalo.eu/gu",
+    "lang": "gu",
+    "kind": "words",
+    "line": "ઝાંખો શબ્દ જો અને છ પ્રયત્નમાં ઓળખ.",
+    "maker": "juegalo.eu",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Sonido",
+    "url": "https://sonido.juegalo.eu/gu",
+    "lang": "gu",
+    "kind": "music",
+    "line": "એક સૂર સાંભળ અને ચારમાંથી તે જ સૂર પસંદ કર.",
+    "maker": "juegalo.eu",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Melodía",
+    "url": "https://melodia.juegalo.eu/gu",
+    "lang": "gu",
+    "kind": "music",
+    "line": "નાની ધૂન સાંભળ અને એવી જ વગાડ.",
+    "maker": "juegalo.eu",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Colores",
+    "url": "https://colores.juegalo.eu/gu",
+    "lang": "gu",
+    "kind": "other",
+    "line": "એક રંગ યાદ રાખ અને તેવો જ ફરી બનાવ.",
+    "maker": "juegalo.eu",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Binario",
+    "url": "https://binario.juegalo.eu/gu",
+    "lang": "gu",
+    "kind": "numbers",
+    "line": "તર્કથી ખાનાંમાં 0 અને 1 ભર.",
+    "maker": "juegalo.eu",
+    "checked": "2026-11-30"
+  }
+]

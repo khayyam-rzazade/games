@@ -16,6 +16,9 @@
 @font-face { font-family: "Geologica"; font-style: normal; font-weight: 200 700; font-display: swap; src: url("fonts/geologica-cyrillic-ext.v1.woff2") format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
 @font-face { font-family: "Geologica"; font-style: normal; font-weight: 200 700; font-display: swap; src: url("fonts/geologica-greek.v1.woff2") format("woff2"); unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF; }
 @font-face { font-family: "Geologica"; font-style: normal; font-weight: 200 700; font-display: swap; src: url("fonts/geologica-vietnamese.v1.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+/* the letters the six files lack and the names of wave 4 need (chat Tail, 30 Nov 2026; scripts/fontextra.py builds it from Geologica's
+   own outlines): ʻ ɣ ʋ ṭ ṣ ԥ. Last, so a browser asks it first for these letters and for nothing else */
+@font-face { font-family: "Geologica"; font-style: normal; font-weight: 200 700; font-display: swap; src: url("fonts/geologica-extra.v1.woff2") format("woff2"); unicode-range: U+02BB, U+0263, U+028B, U+0525, U+1E63, U+1E6D; }
 
 /* ---------------------------------------------------------------- the two palettes (the canvas's Theme tweak) ---- */
 :root {
@@ -94,11 +97,22 @@ body.pl {
 .brand-by-a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .brand-sub { font-size: 14px; color: var(--soft); margin-block-start: 12px; }
 .brand-box { min-inline-size: 0; }
-.top-lang .brand.brand-fit { font-size: 22px; } .top-lang .brand.brand-fit2 { font-size: 19px; }   /* the name a step smaller where its word would be cut in two (portal.js fitDice; chat Q3) */
+.top-lang .brand.brand-fit { font-size: 22px; } .top-lang .brand.brand-fit2 { font-size: 19px; } .top-lang .brand.brand-fit3 { font-size: 16px; }   /* the name a step smaller where its word would be cut in two (portal.js fitDice; chat Q3), three steps at most (chat Tail: Davvisámegiella at 320 px) */
+/* the language's place in the race (chat Tail, 30 Nov 2026): "#3 · 12 in all" on the line of "by Logicers", as quiet, so the head
+   takes no height more; a link to the race (/langs/) whose target reaches 44 px as "by Logicers"'s does */
+.top-lang .brand-by, .top-lang .place { display: inline-block; vertical-align: baseline; }
+.place { font-size: 12px; color: var(--soft); margin-block-start: 6px; margin-inline-start: 10px; letter-spacing: 0.01em; white-space: nowrap; }
+.place-a { display: inline-flex; align-items: baseline; gap: 6px; padding-block: 13px; margin-block: -13px; border-radius: 6px; transition: color .15s var(--ease); }
+.place-a:hover { color: var(--ink); }
+.place-a:hover .place-g { text-decoration: underline; text-underline-offset: 3px; }
+.place-n { font-family: var(--f); font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+.place-sep { opacity: .7; }
+.place-short .place-sep, .place-short .place-g { display: none; }   /* only "#9" where the whole line would drop below "by Logicers" (portal.js fitPlace) */
 @media (min-width: 1024px) {
   .top-lang .brand, .top-wall .brand { font-size: 44px; }
   .top-lang .brand.brand-wide { font-size: 38px; } .top-lang .brand.brand-wide2 { font-size: 32px; }   /* the name a step smaller where the buttons would push it onto a second line (portal.js fitDice; chat Frame) */
   .brand-by { font-size: 13px; margin-block-start: 10px; }
+  .place { font-size: 13px; margin-block-start: 10px; margin-inline-start: 12px; }
 }
 
 /* ---------------------------------------------------------------- the numbers ---- */
@@ -195,8 +209,10 @@ body.pl {
 }
 .lang-a:hover { border-color: var(--ink); }
 .lang-name { grid-area: name; align-self: start; font-size: 22px; font-weight: 500; line-height: 1.1; letter-spacing: -0.01em; overflow-wrap: anywhere; word-break: keep-all; }
-.lang-name.lang-name-fit { font-size: 19px; } .lang-name.lang-name-fit2 { font-size: 16px; } .lang-name.lang-name-fit3 { font-size: 14px; }   /* where the name would be cut inside its word (portal.js fitLangs; chat Q3) */
-.lang-n { grid-area: n; font-size: 34px; font-weight: 200; line-height: 1; letter-spacing: -0.03em; }
+.lang-name.lang-name-fit { font-size: 19px; } .lang-name.lang-name-fit2 { font-size: 16px; } .lang-name.lang-name-fit3 { font-size: 13px; margin-inline: -4px; }   /* where the name would be cut inside its word (portal.js fitLangs; chat Q3); the third step, for wave 4's longest names on a 320 px phone (Davvisámegiella, Lëtzebuergesch), 13 px and 4 px of the tile's padding on each side (chat Tail) */
+.lang-n { grid-area: n; font-size: 34px; font-size: min(34px, 30cqi); font-weight: 200; line-height: 1; letter-spacing: -0.03em; }
+.lang-a { container-type: inline-size; }   /* the number follows the tile's width, so "162 games" and "2,162 games" fit a 320 px phone's tile (chat Tail) */
+.lang-n.n5 { font-size: min(34px, 19cqi); } .lang-n.n6, .lang-n.n7 { font-size: min(34px, 16cqi); }
 .lang-g { grid-area: g; font-size: 12px; color: var(--soft); }
 .lang-best .lang-a { border-color: var(--ink); border-width: 2.5px; padding: 17px; }
 @media (min-width: 700px) {
@@ -208,7 +224,8 @@ body.pl {
   .lang-a { min-block-size: 176px; padding: 22px 24px; }
   .lang-best .lang-a { padding: 21px 23px; }
   .lang-name { font-size: 26px; }
-  .lang-n { font-size: 40px; }
+  .lang-n { font-size: min(40px, 30cqi); }
+  .lang-n.n5 { font-size: min(40px, 19cqi); } .lang-n.n6, .lang-n.n7 { font-size: min(40px, 16cqi); }
 }
 
 /* ---------------------------------------------------------------- rows ---- */
@@ -422,15 +439,18 @@ img.tile-logo { background: var(--card); box-shadow: 0 0 0 1px var(--line); }
 
 /* ---------------------------------------------------------------- a kind's page ---- */
 .main-kind { padding-block-start: 28px; }
-.kind-h { display: flex; align-items: center; gap: 12px; font-size: 32px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; margin-block-end: 22px; overflow-wrap: anywhere; }
+.kind-h { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 32px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; margin-block-end: 22px; overflow-wrap: anywhere; }
+.kind-h > span:not(.kind-n) { overflow-wrap: break-word; min-inline-size: 0; }   /* its word whole: where the count has no room, the count goes under it (chat Tail) */
 /* a kind page's line under its name (29 Nov 2026, words seo.kind.<kind>): as quiet as the language page's line */
 .lede-kind { margin-block: -8px 22px; max-inline-size: 62ch; font-size: 14px; line-height: 1.5; color: var(--soft); text-wrap: pretty; overflow-wrap: anywhere; }
 .kind-ico { inline-size: 26px; block-size: 26px; color: var(--soft); }
-.kind-n { font-size: 32px; font-weight: 200; color: var(--soft); letter-spacing: -0.03em; margin-inline-start: auto; }
+/* its count, "133 in all" (chat Tail, 30 Nov 2026: total_n, quiet as the language page's place line; it was the bare number) */
+.kind-n { display: inline-flex; align-items: baseline; gap: 5px; margin-inline-start: auto; align-self: flex-end; padding-block-end: 4px; font-size: 13px; font-weight: 400; letter-spacing: 0.01em; color: var(--soft); white-space: nowrap; }
+.kind-n-n { font-family: var(--f); font-weight: 500; font-size: 15px; color: var(--ink); font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
 .main-kind .row-mine { margin-block-end: 28px; }
 .main-kind .row-mine .row-top { margin-block-start: 0; }
 .btn-more { display: flex; margin: 28px auto 0; min-inline-size: 180px; }
-@media (min-width: 1024px) { .main-kind { padding-block-start: 44px; } .kind-h { font-size: 44px; margin-block-end: 32px; } .lede-kind { margin-block: -14px 30px; font-size: 15px; } .kind-ico { inline-size: 32px; block-size: 32px; } .kind-n { font-size: 44px; } }
+@media (min-width: 1024px) { .main-kind { padding-block-start: 44px; } .kind-h { font-size: 44px; margin-block-end: 32px; } .lede-kind { margin-block: -14px 30px; font-size: 15px; } .kind-ico { inline-size: 32px; block-size: 32px; } .kind-n { font-size: 14px; padding-block-end: 8px; } .kind-n-n { font-size: 17px; } }
 
 /* ---------------------------------------------------------------- a game's page ---- */
 .main-game { padding-block-start: 30px; }
@@ -644,6 +664,7 @@ dialog.sheet-find { block-size: calc(100dvh - 24px); }
 .lang-opt:hover { border-color: var(--soft); }
 .lang-opt[aria-current="page"] { border: 2px solid var(--ink); padding: 7.5px 17.5px; font-weight: 600; }
 .lang-opt-t { min-inline-size: 0; overflow-wrap: anywhere; }
+.lang-opt-t.lang-opt-fit { font-size: 15px; } .lang-opt-t.lang-opt-fit2 { font-size: 14px; } .lang-opt-t.lang-opt-fit3 { font-size: 13px; letter-spacing: -0.01em; }   /* never cut inside its word (portal.js, chat Tail) */
 .lang-opt .ico { inline-size: 18px; block-size: 18px; stroke-width: 2.4; }
 @media (max-width: 359px) { .lang-opts { grid-template-columns: minmax(0, 1fr); } }
 @media (min-width: 700px) { .lang-opts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -959,3 +980,58 @@ body.pl-inside { overflow: hidden; background: var(--card); }
 .acts-tight .btn-vote { inline-size: 52px; padding-inline: 0; justify-content: center; }
 .acts-tight .btn-vote .vote-t { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 380px) { .game-acts:has(> .btn-site) { gap: 8px; } }   /* Play, the arrow and Save fit one line in every language at 320 */
+
+/* ---------------------------------------------------------------- the language race (chat Tail, 30 Nov 2026) ---- */
+/* /langs/: every language with a game of the makers' as a coin in the gallery look, ranked by its games (the makers'): the number huge
+   in the ring, its place small at the top, a thin ▲ with the games of the last 30 days, its own name under the coin; place 1 is
+   the filled coin. Three to a line on a phone (two under 340 px), up to eight on a computer, so 200 languages scroll calmly. */
+.main-race { padding-block: 24px 8px; }
+.race-h { margin-block-end: 22px; }
+.race { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.race-h .brand-n-n { font-size: 26px; font-weight: 300; letter-spacing: -0.02em; }
+.race-h { gap: 8px; font-size: 14px; }
+@media (min-width: 900px) { .race-h .brand-n-n { font-size: 34px; } .race-h { font-size: 15px; gap: 10px; } }
+@media (max-width: 339px) { .race { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 520px) { .race { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 700px) { .race { gap: 14px; } .main-race { padding-block: 44px 12px; } .race-h { margin-block-end: 30px; } }
+@media (min-width: 900px) { .race { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .race { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+.race-e { position: relative; display: flex; flex-direction: column; container-type: inline-size; min-inline-size: 0; }
+.race-a {
+  position: relative; display: grid; aspect-ratio: 1; inline-size: 100%; border-radius: 22px; padding: 12px;
+  border: 2px solid var(--r); background: var(--card); color: var(--ink);
+  grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: "p . up" ". . ." "n n n";
+  align-items: center; transition: transform .18s var(--ease);
+}
+@media (min-width: 700px) { .race-a { border-radius: 24px; padding: 14px; } }
+@media (hover: hover) { .race-e:hover .race-a { transform: translateY(-3px); } }
+.race-p { grid-area: p; justify-self: start; font-family: var(--f); font-size: 11px; font-weight: 600; letter-spacing: 0.02em; color: var(--rt); font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+.race-up { grid-area: up; justify-self: end; display: inline-flex; align-items: center; gap: 3px; font-family: var(--f); font-size: 11px; font-weight: 300; color: var(--rt); font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+.race-up-i { inline-size: 0; block-size: 0; border-inline: 3.5px solid transparent; border-block-end: 6px solid currentColor; }
+.race-n { grid-area: n; align-self: end; font-family: var(--f); font-weight: 200; font-size: 34px; font-size: 34cqi; line-height: .9; letter-spacing: -0.035em; white-space: nowrap; overflow: hidden; font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+.race-n.n5 { font-size: 26px; font-size: 26cqi; } .race-n.n6 { font-size: 22px; font-size: 22cqi; } .race-n.n7 { font-size: 18px; font-size: 18cqi; }
+.race-name {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+  min-block-size: 40px; padding: 8px 3px 2px; font-size: 13px; font-weight: 500; line-height: 1.25; word-break: keep-all; overflow-wrap: anywhere;
+}
+.race-name.race-name-fit { font-size: 12px; } .race-name.race-name-fit2 { font-size: 11px; } .race-name.race-name-fit3 { font-size: 10px; }   /* never cut inside its word (portal.js fitLangs) */
+@media (min-width: 700px) { .race-p, .race-up { font-size: 12px; } .race-name { font-size: 14px; padding-block-start: 10px; } }
+.race-one .race-a { background: var(--rf); border-color: var(--rf); color: var(--ro); }
+.race-one .race-p, .race-one .race-up { color: var(--ro); }
+/* the race on the wall: its first coins, one line that slides sideways on a phone (as a row of games), one row of eight on a computer */
+.row-race .row-top { margin-block: -10px 0; padding-block-start: 0; border-block-start: 0; }   /* under the head's own hairline: no second one */
+.main-wall .row-race + .langs { margin-block-start: 26px; }
+.race.race-row { display: flex; gap: 10px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+  margin-inline: calc(-1 * var(--gut)); padding: 4px var(--gut) 4px; scroll-padding-inline: var(--gut); }
+.race.race-row::-webkit-scrollbar { display: none; }
+.race-row > .race-e { flex: 0 0 104px; scroll-snap-align: start; }
+@media (min-width: 700px) {
+  .race.race-row { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); overflow: visible; margin-inline: 0; padding: 4px 0 0; }
+  .race-row > .race-e { flex: none; }
+  .main-wall .row-race + .langs { margin-block-start: 36px; }
+}
+@media (max-width: 359px) { .brand-n { font-size: 13px; gap: 5px; } .brand-n-n { font-size: 16px; } .brand-n-a { gap: 5px; } }   /* "1,542 games in 206 languages" on one line at 320 px */
+.brand-n-w { white-space: nowrap; }
+/* the wall's line is a link to the race */
+.brand-n-a { display: inline-flex; align-items: baseline; gap: 6px; padding-block: 12px; margin-block: -12px; border-radius: 6px; }
+.brand-n-a:hover .brand-n-w { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }

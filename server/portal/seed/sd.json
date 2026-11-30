@@ -1,0 +1,47 @@
+[
+  {
+    "name": "منڍل",
+    "url": "https://hellosindh.com/sd/mundhal",
+    "lang": "sd",
+    "kind": "words",
+    "line": "5 اکرن وارو سنڌي لفظ اندازو لڳائي ڳول.",
+    "maker": "HelloSindh",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "سنڌل",
+    "url": "https://hellosindh.com/sd/sindhal",
+    "lang": "sd",
+    "kind": "words",
+    "line": "4 اکرن وارو سنڌي لفظ اندازو لڳائي ڳول.",
+    "maker": "HelloSindh",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "سنڌي ڪنيڪٽ",
+    "url": "https://hellosindh.com/sd/sindhiconnect",
+    "lang": "sd",
+    "kind": "words",
+    "line": "16 لفظن کي 4 گروپن ۾ جوڙ.",
+    "maker": "HelloSindh",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "سنڌي گلوب",
+    "url": "https://hellosindh.com/sd/sindhiglobe",
+    "lang": "sd",
+    "kind": "maps",
+    "line": "شڪل ۽ اشارا ڏسي ملڪ ڳول.",
+    "maker": "HelloSindh",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "ڌرتي",
+    "url": "https://hellosindh.com/sd/dharti",
+    "lang": "sd",
+    "kind": "maps",
+    "line": "سنڌ جو ضلعو اندازو لڳائي ڳول.",
+    "maker": "HelloSindh",
+    "checked": "2026-11-30"
+  }
+]

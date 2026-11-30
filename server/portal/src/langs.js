@@ -27,7 +27,14 @@
    Digits as the big native sites write them: Bengali in its own (Prothom Alo: ২২,০০০, ১০ নভেম্বর), so nu "beng"; Urdu in
    0123 (Jang: 24؍ نومبر 2026ء), set as nu "latn" so no browser picks Urdu's other digits; Hindi (Aaj Tak), Tamil (Dinamalar)
    and the others 0123 (no nu). Georgian, Devanagari, Bengali, Tamil and Urdu are drawn by the visitor's own fonts, as Thai
-   and Chinese are; Geologica holds every letter of the Latin and Cyrillic names (src/glyphs.js). */
+   and Chinese are; Geologica holds every letter of the Latin and Cyrillic names (src/glyphs.js).
+   Chat Tail, 30 Nov 2026 (wave 4, claude/play-big-29nov.md): the languages beyond these 51 come from one table, src/langtable.js
+   (code, endonym, script, direction, digits, plural categories, the locale of their numbers where CLDR has none, play_word),
+   as rows of group "wave4" after the 51. Their numbers always name their digits (nu: "latn" too), so a browser never picks
+   by its own data; a row whose language CLDR has no numbers for formats them in the locale the table names (Kalmyk as
+   Russian, Ilokano as Filipino); a row whose language CLDR has no plural rules for (plural "-") never asks Intl.PluralRules
+   (words.js pluralTag). */
+import { ROWS } from "./langtable.js";
 
 export const LANGS = [
   /* launch (12) */
@@ -84,6 +91,9 @@ export const LANGS = [
   { code: "sw", endonym: "Kiswahili", play_word: "Play", dir: "ltr", group: "later" },
   { code: "kk", endonym: "Қазақша", play_word: "Play", dir: "ltr", group: "later" },
   { code: "ka", endonym: "ქართული", play_word: "Play", dir: "ltr", group: "later" },
+  /* wave 4 (chat Tail): src/langtable.js */
+  ...ROWS.map((r) => ({ code: r.code, endonym: r.endonym, play_word: r.play, dir: r.dir, group: "wave4", script: r.script,
+    nu: r.digits, plural: r.plural, english: r.english, ...(r.numbers !== "-" ? { numLocale: r.numbers } : {}) })),
 ];
 
 export const LANG = new Map(LANGS.map((l) => [l.code, l]));
@@ -93,7 +103,9 @@ export const isLang = (c) => typeof c === "string" && LANG.has(c);
 /* the value of <html lang> */
 export const htmlLang = (c) => (LANG.get(c) && LANG.get(c).tag) || c;
 /* the locale for numbers and dates: the language's tag with its own digits (chat R): "ar-u-nu-arab", "fa-u-nu-arabext", else htmlLang */
-export const numTag = (c) => htmlLang(c) + (LANG.get(c) && LANG.get(c).nu ? "-u-nu-" + LANG.get(c).nu : "");
+export const numTag = (c) => ((LANG.get(c) && LANG.get(c).numLocale) || htmlLang(c)) + (LANG.get(c) && LANG.get(c).nu ? "-u-nu-" + LANG.get(c).nu : "");
+/* the 51 of plan 2.13 (whole words files) and the rows of wave 4 (the page set first) */
+export const WAVE4 = LANGS.filter((l) => l.group === "wave4").map((l) => l.code);
 /* the page's name in two parts: ["Play", "Español"], ["Graj", "Polski"] */
 export function nameParts(c) {
   const l = LANG.get(c);

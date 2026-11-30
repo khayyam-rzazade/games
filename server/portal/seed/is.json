@@ -1,0 +1,35 @@
+[
+  {
+    "name": "Orðla",
+    "url": "https://ordla.is/",
+    "lang": "is",
+    "kind": "words",
+    "line": "Giskaðu á orð dagsins – fimm, sex eða sjö stafir.",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Orðla.us",
+    "url": "https://ordla.us/",
+    "lang": "is",
+    "kind": "words",
+    "line": "Finndu orðluna í sex tilraunum, ný á hverjum degi.",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Orðill",
+    "url": "https://t-veor.github.io/ordill/",
+    "lang": "is",
+    "kind": "words",
+    "line": "Giskaðu á falda orðið, litirnir vísa þér veginn.",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Linkdle",
+    "url": "https://linkdle.com/is",
+    "lang": "is",
+    "kind": "knowledge",
+    "line": "Náðu í markgrein á Wikipedia með því að smella á tengla.",
+    "maker": "Marc García-Penche",
+    "checked": "2026-11-30"
+  }
+]

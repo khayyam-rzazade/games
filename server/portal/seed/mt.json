@@ -1,0 +1,64 @@
+[
+  {
+    "name": "Werdil",
+    "url": "https://wordle-malti.github.io/",
+    "lang": "mt",
+    "kind": "words",
+    "line": "Aħmen il-kelma ta' ħames ittri tal-lum f'sitt tentattivi.",
+    "maker": "Michael Pulis",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Kelma",
+    "url": "https://kelma.mt/",
+    "lang": "mt",
+    "kind": "words",
+    "line": "Aħmen il-kelma bil-Malti ta' kuljum.",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Trazo",
+    "url": "https://trazo.juegalo.eu/mt",
+    "lang": "mt",
+    "kind": "words",
+    "line": "Aqra l-kelma mċajpra tal-lum f'sitt provi.",
+    "maker": "juegalo.eu",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Melodía",
+    "url": "https://melodia.juegalo.eu/mt",
+    "lang": "mt",
+    "kind": "music",
+    "line": "Isma' melodija qasira u erġa' ddoqqha mill-memorja.",
+    "maker": "juegalo.eu",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Sonido",
+    "url": "https://sonido.juegalo.eu/mt",
+    "lang": "mt",
+    "kind": "music",
+    "line": "Iġbed l-islajder sakemm it-ton jaqbel ma' dak li smajt.",
+    "maker": "juegalo.eu",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Colores",
+    "url": "https://colores.juegalo.eu/mt",
+    "lang": "mt",
+    "kind": "other",
+    "line": "Ara kulur għal ftit sekondi u erġa' oħolqu mill-memorja.",
+    "maker": "juegalo.eu",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Binario",
+    "url": "https://binario.juegalo.eu/mt",
+    "lang": "mt",
+    "kind": "numbers",
+    "line": "Imla l-grilja b'0 u 1 mingħajr tliet simboli wara xulxin.",
+    "maker": "juegalo.eu",
+    "checked": "2026-11-30"
+  }
+]

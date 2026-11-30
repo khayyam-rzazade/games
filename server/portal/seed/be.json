@@ -1,0 +1,46 @@
+[
+  {
+    "name": "Ўордлі",
+    "url": "https://ololophilolo.github.io/wordle-by/",
+    "lang": "be",
+    "kind": "words",
+    "line": "Адгадай беларускае слова за шэсць спроб.",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Побач",
+    "url": "https://www.slovy.games/pobach",
+    "lang": "be",
+    "kind": "words",
+    "line": "Знайдзі загаданае слова па сэнсе, а не па напісанні.",
+    "maker": "Словы",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Валошка",
+    "url": "https://www.slovy.games/valoshka",
+    "lang": "be",
+    "kind": "words",
+    "line": "Складай словы з сямі літар, цэнтральная абавязковая.",
+    "maker": "Словы",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Сакрэтна",
+    "url": "https://www.slovy.games/sakretna",
+    "lang": "be",
+    "kind": "knowledge",
+    "line": "Адгадай схаваны артыкул Вікіпедыі па словах і даўжынях.",
+    "maker": "Словы",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Linkdle",
+    "url": "https://linkdle.com/be",
+    "lang": "be",
+    "kind": "knowledge",
+    "line": "Дабяры да мэтавага артыкула Вікіпедыі толькі па спасылках.",
+    "maker": "Marc García-Penche",
+    "checked": "2026-11-30"
+  }
+]

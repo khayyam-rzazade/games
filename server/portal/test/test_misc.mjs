@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { DatabaseSync } from "node:sqlite";
 import { _test } from "./lib.mjs";
 import { LANGS, LAUNCH, nameParts, pageName, htmlLang } from "../src/langs.js";
-import { WORDS, KEYS, withN } from "../src/words.js";
+import { WORDS, KEYS, withN, FULL, PAGE_SET } from "../src/words.js";
 import { linkOk, norm, site, readHead, langOfTag, hostOk } from "../src/check.js";
 import { deviceOk, ring } from "../src/util.js";
 
@@ -43,6 +43,8 @@ test("schema.sql says what the code makes", () => {
 });
 
 test("the languages of 2.13: 51 rows (Chinese as two), launch 12, Polish Graj, right to left, endonyms as names", () => {
+  const ALL = LANGS;
+  { const LANGS = ALL.filter((l) => l.group !== "wave4");   // the 51 of 2.13; wave 4 (src/langtable.js) is test_tail.mjs's
   assert.equal(LANGS.length, 51);
   assert.equal(new Set(LANGS.map((l) => l.code)).size, 51);
   assert.equal(new Set(LANGS.map((l) => l.endonym)).size, 51);
@@ -61,11 +63,14 @@ test("the languages of 2.13: 51 rows (Chinese as two), launch 12, Polish Graj, r
     assert.ok(first === first.toLocaleUpperCase(l.code.slice(0, 2)) || first === first.toLowerCase(), l.code + ": capitalised as a name (where the script has capitals)");
     assert.doesNotThrow(() => new Intl.NumberFormat(htmlLang(l.code)));
   }
+  }
+  assert.equal(new Set(ALL.map((l) => l.code)).size, ALL.length, "no code twice, with wave 4");
+  assert.equal(new Set(ALL.map((l) => l.endonym)).size, ALL.length, "no name twice, with wave 4");
 });
 
 test("the words: every launch file has every English key with its {n} and {lang}; every file in words/ is imported", () => {
   const files = fs.readdirSync(path.join(ROOT, "words")).filter((f) => f.endsWith(".json")).map((f) => f.slice(0, -5)).sort();
-  assert.deepEqual(files, LANGS.map((l) => l.code).sort(), "all 51: the 12 launch languages, the 19 of waves 1 and 2 (chat X) and the 20 of wave 3 (chat S)");
+  assert.deepEqual(files, LANGS.map((l) => l.code).sort(), "all 51: the 12 launch languages, the 19 of waves 1 and 2 (chat X) and the 20 of wave 3 (chat S); and wave 4's (chat Tail)");
   assert.deepEqual(Object.keys(WORDS).sort(), files, "src/words.js imports every file of words/");
   const en = WORDS.en;
   for (const k of ["play_word", "by", "from_logicers", "play", "new", "mine", "more", "today_n", "total_n", "players_today", "cat.words", "cat.numbers",
@@ -75,7 +80,8 @@ test("the words: every launch file has every English key with its {n} and {lang}
   const marks = (s) => (s.match(/\{[a-z]+\}/g) || []).sort().join();
   for (const [code, w] of Object.entries(WORDS)) {
     for (const k of Object.keys(w)) assert.ok(KEYS.includes(k) || /\.(zero|one|two|few|many)$/.test(k), code + ": unknown key " + k);
-    for (const k of KEYS) {
+    /* the 51 keep whole files; a language of wave 4 holds the page set (chat Tail, 30 Nov 2026; its keys: test_tail.mjs) */
+    for (const k of FULL.has(code) ? KEYS : KEYS.filter((x) => PAGE_SET.includes(x))) {
       if (/\.(zero|one|two|few|many)$/.test(k)) continue;
       assert.equal(typeof w[k], "string", code + " " + k);
       assert.ok(w[k].trim().length > 0, code + " " + k + " is empty");

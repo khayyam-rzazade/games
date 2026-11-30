@@ -4,6 +4,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { env, get, call, importGames, seedGames, admin, A, SITE, one , flat } from "./lib.mjs";
 import { word } from "../src/words.js";
+import { LANGS } from "../src/langs.js";
 const W = (lang, key) => word(lang, key).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");   /* a word as the page writes it (C's files, 19 Nov 2026) */
 const re = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
@@ -27,7 +28,7 @@ test("the six Logicers languages open at once; the wall lists them with their ga
   assert.equal(ld(r.text)["@graph"][0]["@type"], "ItemList");
   assert.match(r.text, /<select name="lang" required>/, "the wall's add sheet asks the language");
   const opts = [...r.text.matchAll(/<option value="([a-z-]+)"/g)].map((m) => m[1]);
-  assert.equal(opts.length, 51, "every language of 2.13, opened or not (Chinese as two)");
+  assert.equal(opts.length, LANGS.length, "every wired language, opened or not: the 51 of 2.13 (Chinese as two) and wave 4's (chat Tail)");
   assert.ok(!noindex(r));
 });
 

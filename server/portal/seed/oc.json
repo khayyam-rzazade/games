@@ -1,0 +1,56 @@
+[
+  {
+    "name": "Mot amagat",
+    "url": "https://www.jornalet.com/motamagat/",
+    "lang": "oc",
+    "kind": "words",
+    "line": "Devina lo mot amagat d'uèi.",
+    "maker": "Jornalet",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Trazo",
+    "url": "https://trazo.juegalo.eu/oc",
+    "lang": "oc",
+    "kind": "words",
+    "line": "Trapa lo mot d'uèi, sa forma se desvela ensag aprèp ensag.",
+    "maker": "juegalo.eu",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Kakuru",
+    "url": "https://kakuru.juegalo.eu/oc",
+    "lang": "oc",
+    "kind": "numbers",
+    "line": "Emplena la grasilha de nombres: un Kakuro per jorn.",
+    "maker": "juegalo.eu",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Shikaku",
+    "url": "https://shikaku.juegalo.eu/oc",
+    "lang": "oc",
+    "kind": "numbers",
+    "line": "Decopa la grasilha en rectangles: un enigma per jorn.",
+    "maker": "juegalo.eu",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Melodía",
+    "url": "https://melodia.juegalo.eu/oc",
+    "lang": "oc",
+    "kind": "music",
+    "line": "Escota la melodia e torna jogar las notas.",
+    "maker": "juegalo.eu",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Colores",
+    "url": "https://colores.juegalo.eu/oc",
+    "lang": "oc",
+    "kind": "other",
+    "line": "Agacha una color, puèi tòrna-la far de memòria.",
+    "maker": "juegalo.eu",
+    "checked": "2026-11-30"
+  }
+]

@@ -14,7 +14,7 @@ export const HUBS = [
     line: "A large portal of daily games with search, playlists and a daily ritual that ticks games off as you play.",
     tags: ["Playlists", "Daily ritual", "Accounts"],
     list: { how: "Free, no commission. Makers get a dashboard of the players it sends them.", link: "https://www.alldle.net/creator", label: "List your game" } },
-  { id: "dailies", name: "Dailies.games", url: "https://dailies.games/", n: 655, unit: "games",
+  { id: "dailies", name: "Dailies.games", url: "https://dailies.games/", n: 657, unit: "games",   // 657: their own word, 30 Nov 2026
     line: "Daily games with a short run of four to start each day, saved favorites and stars.",
     tags: ["Favorites", "Stars", "Creator rankings"],
     list: { how: "Free. Anyone can send a title and a link without an account; games are screened first.", link: "https://dailies.games/submit", label: "Submit a game" } },

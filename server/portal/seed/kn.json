@@ -1,0 +1,55 @@
+[
+  {
+    "name": "Wordalla",
+    "url": "https://wordalla.online/",
+    "lang": "kn",
+    "kind": "words",
+    "line": "ಪ್ರತಿದಿನ ಒಂದು ಕನ್ನಡ ಪದವನ್ನು ಕೆಲವು ಪ್ರಯತ್ನಗಳಲ್ಲಿ ಕಂಡುಹಿಡಿ.",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Trazo",
+    "url": "https://trazo.juegalo.eu/kn",
+    "lang": "kn",
+    "kind": "words",
+    "line": "ಮಸುಕಾದ ಪದವನ್ನು ಆರು ಪ್ರಯತ್ನಗಳಲ್ಲಿ ಕಂಡುಹಿಡಿ.",
+    "maker": "juegalo.eu",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Sonido",
+    "url": "https://sonido.juegalo.eu/kn",
+    "lang": "kn",
+    "kind": "music",
+    "line": "ಒಂದು ಸ್ವರ ಕೇಳು, ನಾಲ್ಕರಲ್ಲಿ ಅದೇ ಸ್ವರವನ್ನು ಆರಿಸು.",
+    "maker": "juegalo.eu",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Melodía",
+    "url": "https://melodia.juegalo.eu/kn",
+    "lang": "kn",
+    "kind": "music",
+    "line": "ಚಿಕ್ಕ ರಾಗ ಕೇಳು, ಅದೇ ರೀತಿ ನುಡಿಸು.",
+    "maker": "juegalo.eu",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Colores",
+    "url": "https://colores.juegalo.eu/kn",
+    "lang": "kn",
+    "kind": "other",
+    "line": "ಒಂದು ಬಣ್ಣವನ್ನು ನೆನಪಿಟ್ಟು ಅದೇ ಬಣ್ಣವನ್ನು ಮತ್ತೆ ಮಾಡು.",
+    "maker": "juegalo.eu",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Binario",
+    "url": "https://binario.juegalo.eu/kn",
+    "lang": "kn",
+    "kind": "numbers",
+    "line": "ತರ್ಕದಿಂದ ಖಾನೆಗಳಲ್ಲಿ 0 ಮತ್ತು 1 ತುಂಬು.",
+    "maker": "juegalo.eu",
+    "checked": "2026-11-30"
+  }
+]

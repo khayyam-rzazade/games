@@ -1,0 +1,64 @@
+[
+  {
+    "name": "Wordlar",
+    "url": "https://wordlar.uz/",
+    "lang": "uz",
+    "kind": "words",
+    "line": "Kunning soʻzini olti urinishda topa olasanmi?",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Linkdle",
+    "url": "https://linkdle.com/uz",
+    "lang": "uz",
+    "kind": "knowledge",
+    "line": "Vikipediya havolalarini bosib, maqsad sahifaga yetib bor.",
+    "maker": "Marc García-Penche",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Klubni top: xarita",
+    "url": "https://footballclubsmap.com/games/find-the-club/uz/",
+    "lang": "uz",
+    "kind": "maps",
+    "line": "Xaritadagi nuqtaga qarab futbol klubini top.",
+    "maker": "Football Clubs Map",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Stadionni top",
+    "url": "https://footballclubsmap.com/games/guess-the-stadium/uz/",
+    "lang": "uz",
+    "kind": "sport",
+    "line": "Stadion suratiga qarab, qaysi klubniki ekanini top.",
+    "maker": "Football Clubs Map",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Logotipni top",
+    "url": "https://footballclubsmap.com/games/guess-the-logo/uz/",
+    "lang": "uz",
+    "kind": "sport",
+    "line": "Xiralashgan nishonga qarab futbol klubini top.",
+    "maker": "Football Clubs Map",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Formani top",
+    "url": "https://footballclubsmap.com/games/guess-the-kit/uz/",
+    "lang": "uz",
+    "kind": "sport",
+    "line": "Formaga qarab, bugungi futbol klubini top.",
+    "maker": "Football Clubs Map",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Klubni top: ishoralar",
+    "url": "https://footballclubsmap.com/games/guess-the-club/uz/",
+    "lang": "uz",
+    "kind": "sport",
+    "line": "Ishoralar yordamida bugungi futbol klubini top.",
+    "maker": "Football Clubs Map",
+    "checked": "2026-11-30"
+  }
+]

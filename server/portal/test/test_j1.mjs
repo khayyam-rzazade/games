@@ -195,7 +195,8 @@ test("the game page carries the vote button (hidden until this device played the
   const g = await one(e, "SELECT id, slug FROM games WHERE lang = 'ru' AND source = 'seed' ORDER BY slug");
   const page = await get(e, `/ru/g/${g.slug}/`);
   assert.match(page.text, new RegExp(`<button class="btn btn-vote" type="button" data-vote="${g.id}" aria-pressed="false" hidden><svg[^>]*><use[^>]*#i-crown"></use></svg><svg[^>]*><use[^>]*#i-check"></use></svg><span class="vote-t">Голосовать</span></button>`));
-  const { WORDS } = await import("../src/words.js");
-  for (const [l, w] of Object.entries(WORDS)) { assert.ok(w.vote && w.gotw, l + ": vote and gotw"); assert.ok([...w.vote].length <= 12 && !/\s{2}/.test(w.vote), l); }
+  const { WORDS, FULL } = await import("../src/words.js");
+  /* the whole files (a wave-4 file holds the page set: chat Tail) */
+  for (const [l, w] of Object.entries(WORDS).filter(([c]) => FULL.has(c))) { assert.ok(w.vote && w.gotw, l + ": vote and gotw"); assert.ok([...w.vote].length <= 12 && !/\s{2}/.test(w.vote), l); }
   assert.equal(WORDS.pl.vote, "Głosuj");
 });

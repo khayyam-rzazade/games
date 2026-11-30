@@ -1,0 +1,37 @@
+[
+  {
+    "name": "Obsessie",
+    "url": "https://obsessie.wrintiewaar.co.za/",
+    "lang": "af",
+    "kind": "words",
+    "line": "Raai elke dag die geheime woord van ses letters.",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Watse",
+    "url": "https://watse.klyntji.com/",
+    "lang": "af",
+    "kind": "words",
+    "line": "Raai elke dag 'n Afrikaanse woord van vyf letters.",
+    "maker": "Klyntji",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Kwartel",
+    "url": "https://www.kwartel.io/",
+    "lang": "af",
+    "kind": "words",
+    "line": "Raai vier Afrikaanse woorde ineens, elke dag nuut.",
+    "maker": "Laurie Scheepers",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Linkdle",
+    "url": "https://linkdle.com/af",
+    "lang": "af",
+    "kind": "knowledge",
+    "line": "Klik jou pad deur Wikipedia na die teikenartikel.",
+    "maker": "Marc García-Penche",
+    "checked": "2026-11-30"
+  }
+]

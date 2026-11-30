@@ -1,0 +1,27 @@
+[
+  {
+    "name": "ווערטל",
+    "url": "https://greenwichmeanti.me/wordle/",
+    "lang": "yi",
+    "kind": "words",
+    "line": "טרעף דאָס װאָרט פֿון הײַנט אין זעקס פּרובעס.",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "יידיש וואָרדל",
+    "url": "https://alephreish.github.io/yiddish-wordle/",
+    "lang": "yi",
+    "kind": "words",
+    "line": "יעדן טאָג אַ נײַ װאָרט. קענסט דו עס טרעפֿן?",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "פֿאָרװערטס ווערטל",
+    "url": "https://forward.com/yiddish/wordle/",
+    "lang": "yi",
+    "kind": "words",
+    "line": "דער װערטל פֿון פֿאָרװערטס: אַ נײַ װאָרט יעדן טאָג.",
+    "maker": "The Forward",
+    "checked": "2026-11-30"
+  }
+]

@@ -93,14 +93,14 @@
    /api/hit), data-open="sheet-add" | "sheet-report" | "sheet-langs" | "sheet-find" (opens that dialog; with data-kind it sets the kind), data-close,
    data-star, data-lang, data-e, data-more, data-from, data-filter, data-vote. */
 import { LANGS, LANG, htmlLang, numTag, nameParts, pageName, byEndonym } from "./langs.js";
-import { WORDS, wordsOf, word, num, aroundN, withN, fill, OWN_WORDS } from "./words.js";
-import { KINDS, picUrl, lgLogo, NUM_DAYS, indexable, SEARCH_MIN, insideOf } from "./db.js";
+import { WORDS, wordsOf, word, num, aroundN, withN, fill, OWN_WORDS, isEnglish, pluralTag } from "./words.js";
+import { KINDS, picUrl, lgLogo, NUM_DAYS, indexable, SEARCH_MIN, insideOf, RACE_MIN } from "./db.js";
 import { ring, dayAdd, LOOKS, LOOK_DEFAULT, setLook, getLook } from "./util.js";
 import { lgEn } from "./logicers.js";
 import { HUBS, PDL_CHECKED, PDL_CHECKED_TEXT } from "./playdle.js";
 
 /* the static files under /a/, with the start of their SHA-256 as a stamp (npm run stamp writes this line; a test checks it) */
-export const ASSET = { css: "/a/portal.css?v=42618aa5d1", js: "/a/portal.js?v=79600968fa", admin: "/a/admin.js?v=7f220fe019", icons: "/a/icons.svg?v=c337aa1e5b", icon: "/a/icon.svg?v=adb3f8129b", maker: "/a/maker.js?v=7691685761" };
+export const ASSET = { css: "/a/portal.css?v=e9fa6408a3", js: "/a/portal.js?v=a982a92aea", admin: "/a/admin.js?v=7f220fe019", icons: "/a/icons.svg?v=c337aa1e5b", icon: "/a/icon.svg?v=adb3f8129b", maker: "/a/maker.js?v=7691685761" };
 /* how many tiles a row shows before More (the rest is on the kind page) */
 export const ROW_MAX = 12;
 /* how many tiles a kind page shows before its More button (portal.js asks /api/<lang>/games for the rest): full lines at
@@ -208,18 +208,28 @@ ${o.body}
 </html>
 `;
 }
-/* the words a page carries: the language's own over English, but a plural form ("players_today.one") only from the
-   language's own file, never from English (words.js pluralKey does the same on the server) */
+/* the words a page carries: the language's own over English, key by key, but a plural form ("players_today.one") only from the
+   language's own file, never from English (words.js pluralKey does the same on the server). A word that is English on this
+   page (chat Tail, 30 Nov 2026: missing from the file, or its English copy) carries English's forms instead, and its name goes
+   in enk, so portal.js picks them by English's rules ("1 day in a row"), as the server does. */
 const PLURAL = /\.(zero|one|two|few|many)$/;
 /* the words of the claim pages, the form and the email (claim., maker., mail.; chat N) only where a page asks for them (own) */
 function pageWords(lang, own) {
   const mine = WORDS[lang] || {}, w = wordsOf(lang), out = {};
-  for (const k of Object.keys(w)) if ((!PLURAL.test(k) || mine[k] !== undefined) && (!OWN_WORDS.test(k) || (own && own.test(k)))) out[k] = w[k];
+  for (const k of Object.keys(w)) {
+    if (OWN_WORDS.test(k) && !(own && own.test(k))) continue;
+    const m = PLURAL.exec(k), base = m ? k.slice(0, m.index) : null;
+    if (m ? (isEnglish(lang, base) ? WORDS.en[k] !== undefined : mine[k] !== undefined) : true) out[k] = m && isEnglish(lang, base) ? WORDS.en[k] : w[k];
+  }
   return out;
 }
-/* what portal.js gets on every page (and maker.js on the claim pages and the form: own names their words) */
+/* the keys with plural forms whose words are English on this page (pageWords) */
+const enKeys = (lang) => (lang === "en" ? [] : [...new Set(Object.keys(WORDS.en).filter((k) => PLURAL.test(k)).map((k) => k.replace(PLURAL, "")))].filter((b) => isEnglish(lang, b)));
+/* what portal.js gets on every page (and maker.js on the claim pages and the form: own names their words). pr: the locale whose
+   plural rules pick the language's forms ("" where CLDR has none); enk: the plural keys that are English here (chat Tail) */
 function pageData(d, more, own) {
-  return Object.assign({ lang: d.lang, site: d.site, page: d.page, words: pageWords(d.lang, own), contact: CONTACT, tag: htmlLang(d.lang), nt: numTag(d.lang), nums: d.nums === false ? 0 : 1 }, more || {});
+  return Object.assign({ lang: d.lang, site: d.site, page: d.page, words: pageWords(d.lang, own), contact: CONTACT, tag: htmlLang(d.lang), nt: numTag(d.lang),
+    pr: pluralTag(d.lang) || "", enk: enKeys(d.lang), nums: d.nums === false ? 0 : 1 }, more || {});
 }
 /* The numbers are counted and, for now, not shown (Khayyam, 21 Nov 2026; util.js showNums; plan 2.8). A page whose data says
    nums: false is drawn as on a day with nobody: every "today", "in all" and "players today" it was given is 0, so each coin
@@ -265,17 +275,46 @@ function findTop(L) {
 }
 /* the wall: the name large, its one English line, today's players in every language */
 function headerWall(d) {
-  /* the number of games on the wall (chat Inside, 27 Nov 2026): the sum of the wall's tiles, in English, from 1 (a 0 is never
-     written); not the number of players */
-  const total = (d.langs || []).reduce((n, l) => n + (l.games || 0), 0);
   return `<header class="top top-wall">
 <div class="brand-box">
-${total > 0 ? `<p class="brand-n"><b class="brand-n-n" data-games>${esc(num("en", total))}</b> <span class="brand-n-w" lang="en">games</span></p>\n` : ""}${brand(d, "h1")}
+${wallLine(d.langs, "p", d.race && d.race.length ? "/langs/" : "")}${brand(d, "h1")}
 <p class="brand-sub">Daily games of the world, by language</p>
 </div>
 ${addTop("en")}
 ${todayLine("en", d.today, "all")}
 </header>`;
+}
+/* the number of games on the wall (chat Inside, 27 Nov 2026), and since chat Tail (30 Nov 2026; claude/play-big-29nov.md, Decided 6)
+   with the number of languages: "1,016 games in 51 languages", the sum of the wall's tiles and how many there are (the open
+   languages), in English, from 1 (a 0 is never written); not the number of players. On the wall, and as the race's heading. */
+export function wallLine(langs, tag, href) {
+  const L = (langs || []).filter((l) => (l.games || 0) > 0), total = L.reduce((n, l) => n + l.games, 0);
+  if (!total) return "";
+  const t = tag || "p";
+  const inner = `<b class="brand-n-n" data-games>${esc(num("en", total))}</b> <span class="brand-n-w" lang="en">${total === 1 ? "game" : "games"} in</span> <b class="brand-n-n" data-langs>${esc(num("en", L.length))}</b> <span class="brand-n-w" lang="en">${L.length === 1 ? "language" : "languages"}</span>`;
+  return `<${t} class="brand-n" id="brand-n">${href ? `<a class="brand-n-a" href="${href}">${inner}</a>` : inner}</${t}>\n`;
+}
+/* the race on the wall (chat Tail, 30 Nov 2026; drawn both ways at 390 and 1280: this row read better than the wall's own tiles
+   ranked, whose numbers count Logicers' games too and so disagree with the race): the race's first RACE_ROW coins, under the
+   head, one line that slides on a phone and one row on a computer, and More to the whole race (/langs/). Named by the wall's line. */
+export const RACE_ROW = 8;
+function rowRace(race) {
+  if (!race || !race.length) return "";
+  return `<section class="row row-race" aria-labelledby="brand-n">
+<div class="row-top"><span class="row-h" aria-hidden="true"></span><a class="row-more" href="/langs/" lang="en">More${icon("i-more", "ico-flip")}</a></div>
+<ol class="race race-row" role="list">
+${race.slice(0, RACE_ROW).map(raceCoin).join("\n")}
+</ol>
+</section>`;
+}
+/* the language's place in the race (chat Tail, 30 Nov 2026; db.js raceRank): "#3 · 12 in all" beside "by Logicers", its listed games
+   counted as the race counts them (Logicers' own rows aside), a link to the race (/langs/). total_n gives the words, so no new
+   word; the place is a bare number after # in the page's digits, one shape everywhere. Drawn from the first game of the makers'
+   (RACE_MIN; 30 Nov 2026: even 1 game opens a language, and every open language is in the race). */
+function placeLine(d) {
+  const p = d.place;
+  if (!p || p.n < RACE_MIN) return "";
+  return `<p class="place"><a class="place-a" href="/langs/"><span class="place-n" dir="ltr">#${esc(num(d.lang, p.place))}</span><span class="place-sep" aria-hidden="true">·</span><span class="place-g">${esc(withN(d.lang, "total_n", p.n))}</span></a></p>`;
 }
 /* "by Logicers" under the name: a link to Logicers' home in the language */
 const brandBy = (d) => `<p class="brand-by"><a class="brand-by-a" href="${esc(d.lgHome || "https://logicers.com/")}">${T(d.lang, "by")}</a></p>`;
@@ -288,7 +327,7 @@ function headerLang(d) {
 <div class="brand-box">
 ${brand(d, "h1")}
 ${brandBy(d)}
-</div>
+${placeLine(d)}</div>
 <p class="lede">${T(d.lang, "seo.lede")}</p>
 ${todayLine(d.lang, d.page_today, "page")}
 <div class="top-acts">
@@ -521,7 +560,8 @@ function itemList(name, items) {
     itemListElement: items.map((x, i) => ({ "@type": "ListItem", position: i + 1, url: x.url, name: x.name })) };
 }
 const graph = (lists) => ({ "@context": "https://schema.org", "@graph": lists });
-const langTile = (l) => `<li class="lang" data-lang="${l.code}" lang="${esc(htmlLang(l.code))}"><a class="lang-a" href="/${l.code}/"><span class="lang-name" dir="${l.dir}">${esc(l.endonym)}</span><span class="lang-n">${esc(num("en", l.games))}</span><span class="lang-g" lang="en">games</span></a></li>`;
+/* a wall tile; a long number a step smaller (numCls: "2,162" beside "games" in a 320 px phone's tile; chat Tail) */
+const langTile = (l) => `<li class="lang" data-lang="${l.code}" lang="${esc(htmlLang(l.code))}"><a class="lang-a" href="/${l.code}/"><span class="lang-name" dir="${l.dir}">${esc(l.endonym)}</span><span class="lang-n${numCls(num("en", l.games))}">${esc(num("en", l.games))}</span><span class="lang-g" lang="en">games</span></a></li>`;
 
 /* ==== the pages. d: { site, lang, page, ... } as index.js gathers it ==== */
 
@@ -532,6 +572,7 @@ export function pageWall(d) {
   const langs = d.langs.map((x) => Object.assign({}, x, LANG.get(x.code)));
   const body = `${headerWall(d)}
 <main class="main main-wall">
+${rowRace(d.race)}
 <ul class="langs" role="list">
 ${langs.map(langTile).join("\n")}
 </ul>
@@ -570,6 +611,13 @@ ${tplTile(d)}`;
     data: pageData(d, { lgLang: d.lgLang, me: meOf(d) }) });
 }
 
+/* a kind page's count in its head (chat Tail, 30 Nov 2026): "133 in all" (total_n), quiet as the language page's place line, the
+   number in Geologica; the words around it as the language puts them */
+function kindCount(L, n) {
+  const [a, b] = aroundN(L, "total_n", n);
+  const w = (t) => (t.trim() ? `<span class="kind-n-w">${esc(t.trim())}</span>` : "");
+  return `<span class="kind-n">${w(a)}<b class="kind-n-n">${esc(num(L, n))}</b>${w(b)}</span>`;
+}
 /* one kind in a language "/<lang>/<kind>/": KIND_MAX tiles, then More (portal.js asks for the rest) */
 export function pageKind(d) {
   d = quiet(d);
@@ -577,7 +625,7 @@ export function pageKind(d) {
   const games = d.byKind[d.kind], shown = games.slice(0, KIND_MAX);
   const body = `${headerSub(d)}
 <main class="main main-kind">
-<h1 class="kind-h">${icon("k-" + d.kind, "kind-ico")}<span>${T(d.lang, "cat." + d.kind)}</span><span class="kind-n">${esc(num(d.lang, games.length + (lgEn(d.lang) ? 0 : (d.lgKind || []).length)))}</span></h1>
+<h1 class="kind-h">${icon("k-" + d.kind, "kind-ico")}<span>${T(d.lang, "cat." + d.kind)}</span>${kindCount(d.lang, games.length + (lgEn(d.lang) ? 0 : (d.lgKind || []).length))}</h1>
 <p class="lede lede-kind">${T(d.lang, "seo.kind." + d.kind)}</p>
 ${rowMine(d)}
 <ul class="tiles tiles-all" role="list" data-kind="${esc(d.kind)}">
@@ -856,6 +904,38 @@ ${sheetAdd(d)}`;
   return doc({ lang: "en", cls: "pl-pdl", title: "Playdle · Every directory of daily games like Wordle", canonical: d.site + "/playdle/",
     desc: `${others} directories of daily games like Wordle in one list, opened by hand: how many games each has, what it offers players, and how makers list a game.`,
     jsonld: graph([itemList("Directories of daily games", hubs.map((h) => ({ url: h.url, name: h.name })))]), body, data: pageData(d) });
+}
+
+/* ---- the language race (chat Tail, 30 Nov 2026; claude/play-big-29nov.md, Decided 2: "a race between languages, to wake national
+   pride"): /langs/, every open language with a listed game of the makers' (RACE_MIN) as a coin in the gallery look, ranked by its games
+   (Logicers' own rows aside: the race is the makers'), the number huge in the ring, its place small at the top, a thin ▲ with the
+   games it gained in the last 30 days (from 1), its own name under the coin, a link to its page. Place 1 is the filled coin, as
+   in a row. No flag: a language is not a country, and its own name is its flag. Words: the wall's English line ("1,016 games in
+   51 languages") as the heading, and the endonyms; nothing else. d: { site, race: [{ code, n, gain, place }], langs (the wall's) } */
+export const raceCoin = (r) => {
+  const l = LANG.get(r.code), n = num("en", r.n);
+  return `<li class="race-e ${ring(r.code)}${r.place === 1 ? " race-one" : ""}" data-lang="${r.code}"><a class="race-a" href="/${r.code}/">`
+    + `<span class="race-p">#${esc(num("en", r.place))}</span>`
+    + (r.gain > 0 ? `<span class="race-up"><span class="race-up-i" aria-hidden="true"></span>${esc(num("en", r.gain))}</span>` : "")
+    + `<span class="race-n${numCls(n)}">${esc(n)}</span>`
+    + `<span class="vh" lang="${esc(htmlLang(r.code))}" dir="${l.dir}">${esc(l.endonym)}</span></a>`
+    + `<a class="race-name" href="/${r.code}/" tabindex="-1" aria-hidden="true" lang="${esc(htmlLang(r.code))}" dir="${l.dir}">${esc(l.endonym)}</a></li>`;
+};
+export function pageRace(d) {
+  d = quiet(d);
+  d = Object.assign({}, d, { page: "race", wall: true, lang: "en" });
+  const coin = raceCoin;
+  const body = `${headerSub(d)}
+<main class="main main-race">
+${wallLine(d.langs, "h1").replace('class="brand-n"', 'class="brand-n race-h"')}<ol class="race" role="list">
+${d.race.map(coin).join("\n")}
+</ol>
+</main>
+${footer(d)}
+${sheetAdd(d)}`;
+  return doc({ lang: "en", cls: "pl-race", title: "Languages · Play Logicers", canonical: d.site + "/langs/",
+    desc: "Every language of Play Logicers, ranked by its number of daily games.",
+    jsonld: graph([itemList("Play Logicers", d.race.map((r) => ({ url: d.site + "/" + r.code + "/", name: pageName(r.code) })))]), body, data: pageData(d) });
 }
 
 /* ---- the claim (chat J, 20 Nov 2026, plan 2.20). Since chat N (22 Nov 2026) in the game's language, every word from the

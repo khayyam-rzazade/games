@@ -243,7 +243,7 @@ changes.
 npm test
 ```
 
-217 tests (one needs `LIVE=1`; on 29 Nov 2026, 216 pass and none fail): every page and its `<html lang>`, title, canonical, JSON-LD and noindex; every API route and error key; one count
+227 tests (one needs `LIVE=1`, one the folder to be `~/games`; on 30 Nov 2026 with chat Tail's `test_tail.mjs`, 225 pass and none fail): every page and its `<html lang>`, title, canonical, JSON-LD and noindex; every API route and error key; one count
 per device, game and UTC day; robots and other sites not counted; the duplicate rule; the add check (a redirect to another
 host, a page in another language, the blocklist, a page that does not open, at most 5 redirects, never an IP or localhost);
 the review key refused on hide, delete and import; a language opening at its first listed game (1 since 25 Nov 2026) and not on the English Logicers games; Graj
@@ -323,13 +323,14 @@ Pages (HTML, rendered by the Worker, cached at the edge 5 minutes; the numbers c
 
 | Path | Page |
 |---|---|
-| `/` | the wall: Play Logicers, today's players in every language, one tile per open language |
+| `/` | the wall: "{games} games in {languages} languages" (the sum and the count of its tiles, a link to the race), Play Logicers, today's players in every language, the race's first eight coins (More: `/langs/`), one tile per open language |
 | `/<lang>/` | Play Español: today's players (from 1), Yours (filled on the device), From Logicers (where Logicers lacks the language: the English games, one line, The Club first), one row per kind (12 tiles, then More), Wanted |
 | `/<lang>/<kind>/` | Logicers' games of that kind first (two where they are English), then every game of one kind (`words numbers maps knowledge music screen sport other`); none: 404 |
 | `/<lang>/g/<slug>/` | one game (indexed and in its language's sitemap since 29 Nov 2026; before, only a claimed game with the maker's own line and a logo; a claimed game shows its players by day for 90 days and by country); taken off (hidden, dead, rejected): 410 |
 | `/<lang>/g/<slug>/play/` | the game inside Play Logicers (chat Inside): one slim bar over the game's own page in a sandboxed frame; `noindex`; a game that cannot play inside: 302 to its page, else 404 |
 | `/about/` (`?l=<code>`) | About, in English (one line on top in that language) |
 | `/playdle/` | Playdle: every directory of daily games, in English (`src/playdle.js`) |
+| `/langs/` | the language race (chat Tail, 30 Nov 2026): every open language with a game of the makers' (from the first: one game opens a language) as a coin, ranked by them (Logicers' own aside; ties to the newer gain), its place, its games, a ▲ with the games of the last 30 days; place 1 filled. English ("games") and the languages' own names. Each language page shows its place beside "by Logicers" ("#3 · 12 in all", `total_n`, a link here; from its first game); the wall's line ("1,078 games in 51 languages") and the race's first eight coins on the wall lead here |
 | `/admin/` | the queue page (never indexed, never cached, Trusted Types) |
 | `/claim/?g=<id>` | claim a listed game (not Logicers') with a line on its own page; in the game's language (chat N; English before), with that language's head and foot; never indexed, never cached (chat J, plan 2.20) |
 | `/claim/<token>/` | the same with the single-use link of the weekly email; opening it uses nothing, the button does. A link that works no more: the browser's language |
@@ -512,6 +513,31 @@ with only the plural forms each grammar has (Welsh all six, Malay none; what to 
 lines; their rows are checked: Serbian and Kazakh in Cyrillic, Urdu right to left with 0123 (`nu` `latn`, as Jang writes),
 Bengali in its own digits (`nu` `beng`, as Prothom Alo writes). If a language's name
 changes in `src/langs.js`, run `python3 scripts/glyphs.py` (below): a test says so.
+
+**Chat Tail, 30 Nov 2026 (wave 4, `claude/play-big-29nov.md`): a language is one row.** The languages beyond the 51 live in
+one table, `src/langtable.js` (code, its own name, English name, script, direction, digits, CLDR plural categories, the locale
+of its numbers where CLDR has none, `Play`); `src/langs.js` reads it into rows of group `wave4`. To add one:
+
+```
+# a row in src/langtable.js, then:
+node scripts/langs.mjs        # its words file (the page set in English) and its import line in src/words.js
+python3 scripts/glyphs.py     # the badge's drawing of its name (Latin, Cyrillic, Greek)
+npm test
+```
+
+**The fallback is per key.** A language of wave 4 opens with only the **page set** in its own words (`src/pageset.js`,
+`PAGE_SET`, 56 keys: what a language page, its kind pages, a game page, the add sheet and the search sheet show, and the
+lines Google reads; each key's place and length for the words chats: `notes/words-tail.md`); every other key (the claim
+pages, the maker's form, the report's reasons, the email) is English, key by key, until its words chat writes the whole file
+on demand. A word that is English on a page (missing, or the English copy a language starts with) takes English's own
+plural forms by English's rules (the page tells `portal.js` which: `enk`); a language's own words take its own forms by its
+own rules (`pr`, or none where CLDR has no plural rules: `plural` `-` in the table). The maker's form and a claim link that
+works no more take a language with a whole file (`FULL`). The 51 keep whole files (the words tests). The games chats deliver
+a language with its first game (`seed/<lang>.json`; 30 Nov 2026: one game opens a language, the 3-game rule and `seed/wait/` are gone).
+
+**Fonts.** Geologica draws every Latin and Cyrillic name; the letters its six files lack (ʻ ɣ ʋ ṭ ṣ ԥ: Oʻzbekcha, Hawaiʻi,
+Eʋegbe, Tamaziɣt n laṭlaṣ, Аԥсшәа) are in `portal/a/fonts/geologica-extra.v1.woff2`, built from Geologica's own outlines by
+`python3 scripts/fontextra.py` (its seventh `@font-face`, last). Every other script is drawn by the visitor's own fonts.
 
 ## For the front end (chat B)
 

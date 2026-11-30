@@ -1,0 +1,65 @@
+[
+  {
+    "name": "mwordle",
+    "url": "https://mwordle.subinsb.com/",
+    "lang": "ml",
+    "kind": "words",
+    "line": "ദിവസവും ഒരു മലയാളം വാക്ക് കുറച്ചു ശ്രമത്തിൽ കണ്ടെത്തൂ.",
+    "maker": "Subin Siby",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Trazo",
+    "url": "https://trazo.juegalo.eu/ml",
+    "lang": "ml",
+    "kind": "words",
+    "line": "മങ്ങിയ വാക്ക് ആറു ശ്രമത്തിൽ കണ്ടെത്തൂ.",
+    "maker": "juegalo.eu",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Sonido",
+    "url": "https://sonido.juegalo.eu/ml",
+    "lang": "ml",
+    "kind": "music",
+    "line": "ഒരു സ്വരം കേട്ട് നാലിൽ അതേ സ്വരം തിരഞ്ഞെടുക്കൂ.",
+    "maker": "juegalo.eu",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Melodía",
+    "url": "https://melodia.juegalo.eu/ml",
+    "lang": "ml",
+    "kind": "music",
+    "line": "ചെറിയ ഈണം കേട്ട് അതേപോലെ വായിക്കൂ.",
+    "maker": "juegalo.eu",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Colores",
+    "url": "https://colores.juegalo.eu/ml",
+    "lang": "ml",
+    "kind": "other",
+    "line": "ഒരു നിറം ഓർത്തുവച്ച് അതേ നിറം വീണ്ടും ഉണ്ടാക്കൂ.",
+    "maker": "juegalo.eu",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Binario",
+    "url": "https://binario.juegalo.eu/ml",
+    "lang": "ml",
+    "kind": "numbers",
+    "line": "ചിന്തിച്ച് കള്ളികളിൽ 0, 1 നിറയ്ക്കൂ.",
+    "maker": "juegalo.eu",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Linkdle",
+    "url": "https://linkdle.com/ml",
+    "lang": "ml",
+    "kind": "knowledge",
+    "line": "ലിങ്കുകളിൽ അമർത്തി ഇന്നത്തെ ലക്ഷ്യ ലേഖനത്തിൽ എത്തൂ.",
+    "maker": "Marc García-Penche",
+    "checked": "2026-11-30"
+  }
+]

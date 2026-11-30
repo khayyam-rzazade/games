@@ -1,0 +1,47 @@
+[
+  {
+    "name": "Trazo",
+    "url": "https://trazo.juegalo.eu/mr",
+    "lang": "mr",
+    "kind": "words",
+    "line": "अंधुक शब्द बघ आणि सहा प्रयत्नांत ओळख.",
+    "maker": "juegalo.eu",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Sonido",
+    "url": "https://sonido.juegalo.eu/mr",
+    "lang": "mr",
+    "kind": "music",
+    "line": "एक सूर ऐक आणि चारांपैकी तोच सूर निवड.",
+    "maker": "juegalo.eu",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Melodía",
+    "url": "https://melodia.juegalo.eu/mr",
+    "lang": "mr",
+    "kind": "music",
+    "line": "छोटी धून ऐक आणि तशीच वाजव.",
+    "maker": "juegalo.eu",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Colores",
+    "url": "https://colores.juegalo.eu/mr",
+    "lang": "mr",
+    "kind": "other",
+    "line": "एक रंग लक्षात ठेव आणि तसाच पुन्हा मिसळ.",
+    "maker": "juegalo.eu",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Binario",
+    "url": "https://binario.juegalo.eu/mr",
+    "lang": "mr",
+    "kind": "numbers",
+    "line": "तर्काने रिकाम्या घरांत 0 आणि 1 भर.",
+    "maker": "juegalo.eu",
+    "checked": "2026-11-30"
+  }
+]

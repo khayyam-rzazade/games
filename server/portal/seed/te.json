@@ -1,0 +1,65 @@
+[
+  {
+    "name": "Padakeli",
+    "url": "https://eemaata.com/wordle/",
+    "lang": "te",
+    "kind": "words",
+    "line": "రోజుకో తెలుగు పదాన్ని కొన్ని ప్రయత్నాల్లో కనుక్కో.",
+    "maker": "Eemaata",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Plixdle",
+    "url": "https://plix.gg/te/guess-the-game",
+    "lang": "te",
+    "kind": "screen",
+    "line": "ఆధారాలతో ఈ రోజు వీడియో గేమ్ పేరు కనుక్కో.",
+    "maker": "PLIX.GG",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Trazo",
+    "url": "https://trazo.juegalo.eu/te",
+    "lang": "te",
+    "kind": "words",
+    "line": "మసకబారిన పదాన్ని ఆరు ప్రయత్నాల్లో కనుక్కో.",
+    "maker": "juegalo.eu",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Sonido",
+    "url": "https://sonido.juegalo.eu/te",
+    "lang": "te",
+    "kind": "music",
+    "line": "ఒక స్వరం విని నాలుగింటిలో అదే స్వరాన్ని ఎంచుకో.",
+    "maker": "juegalo.eu",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Melodía",
+    "url": "https://melodia.juegalo.eu/te",
+    "lang": "te",
+    "kind": "music",
+    "line": "చిన్న రాగం విని అదే విధంగా వాయించు.",
+    "maker": "juegalo.eu",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Colores",
+    "url": "https://colores.juegalo.eu/te",
+    "lang": "te",
+    "kind": "other",
+    "line": "ఒక రంగును గుర్తుపెట్టుకుని అదే రంగును మళ్ళీ తయారుచేయి.",
+    "maker": "juegalo.eu",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Binario",
+    "url": "https://binario.juegalo.eu/te",
+    "lang": "te",
+    "kind": "numbers",
+    "line": "తర్కంతో గడుల్లో 0, 1 లను నింపు.",
+    "maker": "juegalo.eu",
+    "checked": "2026-11-30"
+  }
+]

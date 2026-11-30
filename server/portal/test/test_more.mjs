@@ -14,7 +14,7 @@ test("a kind with 130 games: 60 on the page, More for the rest, the API in pages
   const onPage = [...k.text.matchAll(/<li class="tile (?![^"]*tile-lg)[^"]*" data-game="([^"]+)"/g)].map((m) => m[1]);   // Logicers' word games come first (chat H)
   assert.equal(onPage.length, KIND_MAX);
   assert.match(k.text, new RegExp(`<button class="btn btn-more" type="button" data-more="words" data-from="${KIND_MAX}" hidden>`));
-  assert.match(k.text, /<span class="kind-n">133<\/span>/, "130 and Logicers' three Spanish word games (chat H)");
+  assert.match(k.text, /<span class="kind-n"><b class="kind-n-n">133<\/b><span class="kind-n-w">en total<\/span><\/span>/, "130 and Logicers' three Spanish word games (chat H), \"133 en total\" (total_n, chat Tail)");
   const a = await get(e, "/api/es/games?kind=words&n=100");
   assert.equal(a.json.ok, true, JSON.stringify(a.json));
   assert.equal(a.json.games.length, 100);

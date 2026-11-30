@@ -163,7 +163,7 @@ const TABLE = [
 ];
 test("1. matching: case, accents and spaces ignored in every script of the 51 languages (the test table)", () => {
   const langs = new Set(TABLE.map((x) => x[0]));
-  assert.deepEqual(LANGS.map((l) => l.code).filter((c) => !langs.has(c)), [], "a case in every language");
+  assert.deepEqual(LANGS.filter((l) => l.group !== "wave4").map((l) => l.code).filter((c) => !langs.has(c)), [], "a case in every language (wave 4's scripts: test_tail.mjs)");
   for (const [lang, name, maker, typed, want] of TABLE) {
     const g = foldGame(name, maker, word(lang, "cat.words"), lang);
     assert.equal(rankOf(g, fold(typed, lang)), want, `${lang}: "${typed}" in "${name}"`);
@@ -326,7 +326,7 @@ test("3. the word search: in every file, from MediaWiki's search box in each lan
     ka: "ძიება", eu: "Bilatu", gl: "Procura", cy: "Chwilio", ms: "Cari", fil: "Hanapin", sw: "Tafuta", hi: "खोजें", bn: "অনুসন্ধান",
     ur: "تلاش", ta: "தேடு" };
   for (const [c, w] of Object.entries(want)) assert.equal(WORDS[c].search, w, c);
-  for (const [c, w] of Object.entries(WORDS)) {
+  for (const [c, w] of Object.entries(WORDS).filter(([x]) => LANG.get(x).group !== "wave4")) {   // the whole files; a wave-4 file keeps the page set's order (chat Tail)
     const keys = Object.keys(w);
     assert.equal(keys[keys.indexOf("edit") + 1], "search", c + ": after edit, before the claim words");
   }

@@ -289,7 +289,7 @@ test("2. the badge's look in every language: Play and the name drawn where Geolo
   /* the kinds' icons are the sprite's */
   const sprite = fs.readFileSync(path.join(ROOT, "..", "..", "portal", "a", "icons.svg"), "utf8");
   for (const [k, inner] of Object.entries(KIND_ICONS)) assert.equal(new RegExp(`<symbol id="k-${k}" viewBox="0 0 24 24">([\\s\\S]*?)</symbol>`).exec(sprite)[1], inner, k);
-  for (const l of LANGS.filter((x) => x.group !== "later")) {
+  for (const l of LANGS.filter((x) => x.group !== "later" && x.group !== "wave4")) {   // wave 4: test_tail.mjs
     const L = badgeLayout(l.code), s = badgeSvg({ id: "g-" + l.code, lang: l.code, kind: "words" }, {});
     assert.ok(L.W >= 130 && L.W <= 300, l.code + ": " + L.W + " px wide");
     assert.equal(L.H, 52);
@@ -352,7 +352,7 @@ test("2. on the maker's form only: each listed game carries its badge (two pictu
   const before = ["maker.h", "maker.nokey", "maker.key", "maker.open", "maker.e_key", "maker.e_busy", "maker.name", "maker.save", "maker.saved", "maker.page", "maker.off",
     "maker.line", "maker.e_field", "maker.e_blocked", "maker.e_nogame", "maker.logo", "maker.logo_how", "maker.logo_wait", "maker.logo_on", "maker.logo_sent", "maker.pick",
     "maker.pick2", "maker.send", "maker.e_type", "maker.e_big", "maker.e_small", "maker.e_huge", "maker.e_animated", "maker.e_bad", "maker.note", "maker.forget"];
-  for (const [l, w] of Object.entries(WORDS)) {
+  for (const [l, w] of Object.entries(WORDS).filter(([c]) => LANG.get(c).group !== "wave4")) {   // the whole files (wave 4 holds the page set: chat Tail)
     const mk = Object.keys(w).filter((k) => k.startsWith("maker."));
     assert.deepEqual(mk, before.concat(["maker.badge", "maker.badge_p", "maker.frame", "maker.frame_p"]), l + ": two new maker words, after the others (and chat Inside's two, 27 Nov 2026)");
   }

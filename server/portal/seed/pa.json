@@ -1,0 +1,65 @@
+[
+  {
+    "name": "Punjabi Puzzle",
+    "url": "https://punjabipuzzle.netlify.app/",
+    "lang": "pa",
+    "kind": "words",
+    "line": "ਰੋਜ਼ ਇੱਕ ਪੰਜਾਬੀ ਸ਼ਬਦ ਕੁਝ ਕੋਸ਼ਿਸ਼ਾਂ ਵਿੱਚ ਬੁੱਝੋ।",
+    "maker": "Karanbir Singh",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Trazo",
+    "url": "https://trazo.juegalo.eu/pa",
+    "lang": "pa",
+    "kind": "words",
+    "line": "ਧੁੰਦਲਾ ਸ਼ਬਦ ਦੇਖੋ ਤੇ ਛੇ ਕੋਸ਼ਿਸ਼ਾਂ ਵਿੱਚ ਪਛਾਣੋ।",
+    "maker": "juegalo.eu",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Sonido",
+    "url": "https://sonido.juegalo.eu/pa",
+    "lang": "pa",
+    "kind": "music",
+    "line": "ਇੱਕ ਸੁਰ ਸੁਣੋ ਤੇ ਚਾਰਾਂ ਵਿੱਚੋਂ ਉਹੀ ਸੁਰ ਚੁਣੋ।",
+    "maker": "juegalo.eu",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Melodía",
+    "url": "https://melodia.juegalo.eu/pa",
+    "lang": "pa",
+    "kind": "music",
+    "line": "ਛੋਟੀ ਜਿਹੀ ਧੁਨ ਸੁਣੋ ਤੇ ਉਹੀ ਵਜਾਓ।",
+    "maker": "juegalo.eu",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Colores",
+    "url": "https://colores.juegalo.eu/pa",
+    "lang": "pa",
+    "kind": "other",
+    "line": "ਇੱਕ ਰੰਗ ਯਾਦ ਰੱਖੋ ਤੇ ਉਹੀ ਦੁਬਾਰਾ ਬਣਾਓ।",
+    "maker": "juegalo.eu",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Binario",
+    "url": "https://binario.juegalo.eu/pa",
+    "lang": "pa",
+    "kind": "numbers",
+    "line": "ਸੋਚ ਕੇ ਖਾਨਿਆਂ ਵਿੱਚ 0 ਤੇ 1 ਭਰੋ।",
+    "maker": "juegalo.eu",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Linkdle",
+    "url": "https://linkdle.com/pa",
+    "lang": "pa",
+    "kind": "knowledge",
+    "line": "ਲਿੰਕ ਦਬਾ ਕੇ ਅੱਜ ਦੇ ਨਿਸ਼ਾਨੇ ਵਾਲੇ ਲੇਖ ਤੱਕ ਪਹੁੰਚੋ।",
+    "maker": "Marc García-Penche",
+    "checked": "2026-11-30"
+  }
+]
