@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Wordle Asturianu",
+    "url": "https://wordleasturianu.playpresta.com/",
+    "lang": "ast",
+    "kind": "words",
+    "line": "Alvina la pallabra del día en seis intentos.",
+    "maker": "Cuatro Gotes Producciones",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Caxellu",
+    "url": "https://caxellu.playpresta.com/",
+    "lang": "ast",
+    "kind": "words",
+    "line": "Atopa pallabres coles lletres del día.",
+    "maker": "Cuatro Gotes Producciones",
+    "checked": "2026-11-30"
+  }
+]

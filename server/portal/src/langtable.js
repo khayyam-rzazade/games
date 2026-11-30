@@ -2,7 +2,7 @@
    langs.js reads this table into its rows (group "wave4"); scripts/langs.mjs makes each row's words file (an English copy of the
    page set, words.js PAGE_SET) and its import line in src/words.js; scripts/glyphs.py draws the names Geologica holds. So adding a
    language is one row here, then:   node scripts/langs.mjs && python3 scripts/glyphs.py
-   A row opens nothing: a language opens at its first listed game (db.js OPEN_AT); the games chats deliver one only with 3 or more.
+   A row opens nothing: a language opens at its first listed game (db.js OPEN_AT; 30 Nov 2026: one game is enough).
 
    The columns, separated by | :
      code      BCP 47 as CLDR and Wikipedia use it (only in addresses, never shown); Wikipedia's own code where it differs is in
@@ -22,7 +22,11 @@
                only that; "-" where CLDR has no plural rules for the language (then every form is the plain key, and no
                Intl.PluralRules is ever asked for it: a browser would answer with its own language's rules)
      numbers   "-": numbers are formatted in the language's own locale; else the locale that writes them where CLDR has no
-               numbers for the language (Kalmyk ru, Ilokano fil, Haitian Creole fr...)
+               numbers for the language (Kalmyk ru, Ilokano fil, Haitian Creole fr...). Chat Q4, 30 Nov 2026: also where the digits
+               are not 0123 and the Worker's runtime lacks the language: workerd's ICU is smaller than Node's, and for a locale it
+               lacks it writes 0123 the American way (Play नेपाली showed "#93 · जम्मा 1"). There the row names a locale workerd
+               has that writes 1234567 exactly as the language's own CLDR locale does (ne sa dz hi, as bn, ps fa, ckb ar, bho my en,
+               km vi; test/test_q4.mjs). A date on a claimed game's numbers then takes that locale's month names
      play      the first word of the page's name: "Play" (the words chat checks once that "Play" alone is no big local brand,
                plan 2.2) */
 export const TABLE = `
@@ -51,11 +55,11 @@ ky  | Кыргызча          | Kyrgyz             | Cyrl | ltr | latn    | on
 tg  | Тоҷикӣ            | Tajik              | Cyrl | ltr | latn    | -                | -     | Play
 tk  | Türkmençe         | Turkmen            | Latn | ltr | latn    | one              | -     | Play
 ug  | ئۇيغۇرچە          | Uyghur             | Arab | rtl | latn    | one              | -     | Play
-ps  | پښتو              | Pashto             | Arab | rtl | arabext | one              | -     | Play
+ps  | پښتو              | Pashto             | Arab | rtl | arabext | one              | fa    | Play
 ku  | Kurdî             | Kurdish            | Latn | ltr | latn    | one              | -     | Play
-ckb | کوردی             | Sorani Kurdish     | Arab | rtl | arab    | one              | -     | Play
-sd  | سنڌي              | Sindhi             | Arab | rtl | arab    | one              | -     | Play
-ne  | नेपाली             | Nepali             | Deva | ltr | deva    | one              | -     | Play
+ckb | کوردی             | Sorani Kurdish     | Arab | rtl | arab    | one              | ar    | Play
+sd  | سنڌي              | Sindhi             | Arab | rtl | latn    | one              | -     | Play
+ne  | नेपाली             | Nepali             | Deva | ltr | deva    | one              | hi    | Play
 si  | සිංහල             | Sinhala            | Sinh | ltr | latn    | one              | -     | Play
 mr  | मराठी              | Marathi            | Deva | ltr | deva    | one              | -     | Play
 gu  | ગુજરાતી            | Gujarati           | Gujr | ltr | latn    | one              | -     | Play
@@ -64,9 +68,9 @@ te  | తెలుగు             | Telugu             | Telu | ltr | latn   
 kn  | ಕನ್ನಡ              | Kannada            | Knda | ltr | latn    | one              | -     | Play
 ml  | മലയാളം            | Malayalam          | Mlym | ltr | latn    | one              | -     | Play
 or  | ଓଡ଼ିଆ              | Odia               | Orya | ltr | latn    | one              | -     | Play
-as  | অসমীয়া            | Assamese           | Beng | ltr | beng    | one              | -     | Play
-my  | မြန်မာဘာသာ         | Burmese            | Mymr | ltr | mymr    | other            | -     | Play
-km  | ភាសាខ្មែរ           | Khmer              | Khmr | ltr | khmr    | other            | -     | Play
+as  | অসমীয়া            | Assamese           | Beng | ltr | beng    | one              | bn    | Play
+my  | မြန်မာဘာသာ         | Burmese            | Mymr | ltr | mymr    | other            | en    | Play
+km  | ភាសាខ្មែរ           | Khmer              | Khmr | ltr | khmr    | other            | vi    | Play
 lo  | ລາວ               | Lao                | Laoo | ltr | latn    | other            | -     | Play
 bo  | བོད་ཡིག            | Tibetan            | Tibt | ltr | latn    | other            | -     | Play
 jv  | Jawa              | Javanese           | Latn | ltr | latn    | other            | -     | Play
@@ -121,10 +125,10 @@ udm | Удмурт            | Udmurt             | Cyrl | ltr | latn    | -   
 kv  | Коми              | Komi               | Cyrl | ltr | latn    | -                | ru    | Play
 vro | Võro              | Võro               | Latn | ltr | latn    | -                | et    | Play
 mai | मैथिली             | Maithili           | Deva | ltr | latn    | -                | -     | Play
-bho | भोजपुरी            | Bhojpuri           | Deva | ltr | deva    | one              | -     | Play
-sa  | संस्कृतम्            | Sanskrit           | Deva | ltr | deva    | -                | -     | Play
+bho | भोजपुरी            | Bhojpuri           | Deva | ltr | deva    | one              | en    | Play
+sa  | संस्कृतम्            | Sanskrit           | Deva | ltr | deva    | -                | hi    | Play
 dv  | ދިވެހިބަސް          | Dhivehi            | Thaa | rtl | latn    | one              | en    | Play
-dz  | ཇོང་ཁ             | Dzongkha           | Tibt | ltr | tibt    | other            | -     | Play
+dz  | ཇོང་ཁ             | Dzongkha           | Tibt | ltr | tibt    | other            | hi    | Play
 ilo | Ilokano           | Ilocano            | Latn | ltr | latn    | -                | fil   | Play
 hil | Ilonggo           | Hiligaynon         | Latn | ltr | latn    | -                | fil   | Play
 war | Winaray           | Waray              | Latn | ltr | latn    | -                | fil   | Play

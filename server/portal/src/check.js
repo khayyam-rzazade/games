@@ -110,6 +110,10 @@ export const EVERYDAY = {
     { words: ["bets"], means: "stain (a dye for wood)", src: "Folkets lexikon, https://folkets-lexikon.csc.kth.se/folkets/service?lang=sv&interface=en&word=bets" },
     { words: ["slott", "slottet"], means: "castle, palace; the castle (a host label \"slott\" or \"slottet\" begins with \"slot\")", src: "Folkets lexikon, https://folkets-lexikon.csc.kth.se/folkets/service?lang=sv&interface=en&word=slott" },
   ],
+  is: [
+    { words: ["sex"], text: true, means: "six (the numeral: \"sex tilraunir\" = six tries, \"fimm, sex eða sjö stafir\" on Orðla; chat Q4, 30 Nov 2026). Let through in page text only, never as a host name, and only the bare word, as in Swedish",
+      src: "Wiktionary, Icelandic \"sex\" (numeral), https://en.wiktionary.org/wiki/sex#Icelandic" },
+  ],
   da: [
     { words: ["slot", "slotte", "slottet"], means: "castle, palace (slot; plural slotte; definite slottet)",
       src: "Lex (Danmarks Nationalleksikon), https://lex.dk/slot; Wiktionary, Danish \"slot\"" },

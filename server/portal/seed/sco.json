@@ -1,0 +1,20 @@
+[
+  {
+    "name": "MacWordle",
+    "url": "https://macwordle.co.uk/",
+    "lang": "sco",
+    "kind": "words",
+    "line": "Jalouse the day's Scots wird in sax gaes.",
+    "maker": "Dictionaries of the Scots Language",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Wurdle",
+    "url": "https://wurdle.orcadian.co.uk/",
+    "lang": "sco",
+    "kind": "words",
+    "line": "Jalouse the Orkney wird o the day in sax gaes.",
+    "maker": "The Orcadian",
+    "checked": "2026-11-30"
+  }
+]

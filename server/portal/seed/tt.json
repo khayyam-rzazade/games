@@ -1,0 +1,18 @@
+[
+  {
+    "name": "Wordle Татарча",
+    "url": "https://wordletatar.vercel.app/",
+    "lang": "tt",
+    "kind": "words",
+    "line": "Биш хәрефле татар сүзен алты омтылышта тап.",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Tatardle",
+    "url": "https://tatardle.vercel.app/",
+    "lang": "tt",
+    "kind": "words",
+    "line": "Бүгенге сүзне алты омтылышта тап.",
+    "checked": "2026-11-30"
+  }
+]

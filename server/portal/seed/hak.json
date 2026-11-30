@@ -1,0 +1,19 @@
+[
+  {
+    "name": "客家Wordle",
+    "url": "https://hakka-wordle.netlify.app/",
+    "lang": "hak",
+    "kind": "words",
+    "line": "每日猜一隻客家話詞,六次機會,你猜得著無?",
+    "maker": "劉鎮發 (Liu Zinfat), 香港本土語言保育協會",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "Hak-dle",
+    "url": "https://hiongyim.neocities.org/hak-dle/",
+    "lang": "hak",
+    "kind": "words",
+    "line": "Liuk5 cu4 zu1lui4, gu3dau3 gim1ngit5 e4 Hak5Ga1 su4.",
+    "checked": "2026-11-30"
+  }
+]

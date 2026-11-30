@@ -237,13 +237,25 @@ page's name keeps to one line; where the head's buttons would push it onto a sec
 section 12) it is drawn a step smaller, 38 then 32 px (`portal.js` `fitDice`, `.brand-wide`), and fits again when a word of the head
 changes.
 
+## Is every listed game alive? (chat Alive, 30 Nov 2026; claude/play-big-29nov.md)
+
+`node scripts/alive.mjs` (from the Mac; `--hide`, `--yes`, `--langs es,fr`, `--all`, `--to <address>`) opens every listed game as
+`frames.mjs` does, at the nightly look's pace (`Gate`: one request at a time to a site, 2 s apart, 8 sites at a time; 429 and 503
+stop a site for the run), and prints five short lists: hidden by the nightly look (the queue's Dead links, looked at again), failed
+for the first time (against `notes/alive-<day>.json` of the last run), 200 but empty or parked (a parking phrase in under 8 KB of
+text, a "not found" title, under 2 KB with no title or nothing that could draw a game), moved, not looked at. It reads the list
+from `/api/<lang>/games` in pages of 100 (the dice list stops at 2,000 a language). Without `--hide` it writes nothing to the site;
+`--hide` asks for the admin key and a "yes", then hides the third list with `POST /admin/act` (`hide`, reason `alive <day>: ...`;
+there is no "dead" action: hidden has the same effect). The nightly look still sees none of the third list: a 200 is a 200.
+Its tests: `test/test_alive.mjs`.
+
 ## The tests (any computer with Node 22; no internet)
 
 ```
 npm test
 ```
 
-227 tests (one needs `LIVE=1`, one the folder to be `~/games`; on 30 Nov 2026 with chat Tail's `test_tail.mjs`, 225 pass and none fail): every page and its `<html lang>`, title, canonical, JSON-LD and noindex; every API route and error key; one count
+242 tests (one needs `LIVE=1`, one the folder to be `~/games`; on 30 Nov 2026 with chat Q4's `test_q4.mjs`, 240 pass and none fail): every page and its `<html lang>`, title, canonical, JSON-LD and noindex; every API route and error key; one count
 per device, game and UTC day; robots and other sites not counted; the duplicate rule; the add check (a redirect to another
 host, a page in another language, the blocklist, a page that does not open, at most 5 redirects, never an IP or localhost);
 the review key refused on hide, delete and import; a language opening at its first listed game (1 since 25 Nov 2026) and not on the English Logicers games; Graj
@@ -534,6 +546,19 @@ plural forms by English's rules (the page tells `portal.js` which: `enk`); a lan
 own rules (`pr`, or none where CLDR has no plural rules: `plural` `-` in the table). The maker's form and a claim link that
 works no more take a language with a whole file (`FULL`). The 51 keep whole files (the words tests). The games chats deliver
 a language with its first game (`seed/<lang>.json`; 30 Nov 2026: one game opens a language, the 3-game rule and `seed/wait/` are gone).
+
+**Digits (chat Q4, 30 Nov 2026).** workerd, the Worker's runtime, has a smaller ICU than Node: for a language it lacks it writes
+numbers in 0123 the American way, whatever `-u-nu-` says (Play नेपाली showed "#93 · जम्मा 1" while the device wrote १). So a row
+whose digits are not 0123 and whose language workerd lacks names, in the table's `numbers` column, a locale workerd has that writes
+them exactly as the language's own CLDR locale does (ne sa dz `hi`, as `bn`, ps `fa`, ckb `ar`, bho my `en`, km `vi`).
+`test/test_q4.mjs` holds the list of workerd's locales (checked with wrangler 4.145.0's workerd) and fails for a row that would
+write 0123. Numbers of 0123 languages workerd lacks are written with American separators on the server; nothing on a page of
+wave 4 reaches 1,000 yet.
+
+**A game in the wrong language (chat Q4).** `node scripts/move.mjs zh-hant yue <address> ...` moves listed games to another
+language as the queue's Edit does with its language field (they keep their id, date and counts; the page moves to
+`/<new>/g/<slug>/`). Run it before importing a seed that lists the same games under the new language, so the import updates
+them there instead of adding them twice.
 
 **Fonts.** Geologica draws every Latin and Cyrillic name; the letters its six files lack (ʻ ɣ ʋ ṭ ṣ ԥ: Oʻzbekcha, Hawaiʻi,
 Eʋegbe, Tamaziɣt n laṭlaṣ, Аԥсшәа) are in `portal/a/fonts/geologica-extra.v1.woff2`, built from Geologica's own outlines by

@@ -9,23 +9,6 @@
     "checked": "2026-11-24"
   },
   {
-    "name": "Zidou",
-    "url": "https://chaaklau.github.io/zidou/",
-    "lang": "zh-hant",
-    "kind": "words",
-    "line": "用粵拼字母猜字，每天一題",
-    "maker": "阿揼",
-    "checked": "2026-11-24"
-  },
-  {
-    "name": "六合",
-    "url": "https://lukhap.jonathanl.dev/",
-    "lang": "zh-hant",
-    "kind": "words",
-    "line": "粵拼版 Wordle，每天一題，用拼音猜答案",
-    "checked": "2026-11-24"
-  },
-  {
     "name": "字知之明",
     "url": "https://zedaizd.github.io/zh-char-puzzle/",
     "lang": "zh-hant",

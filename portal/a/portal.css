@@ -428,7 +428,7 @@ img.tile-logo { background: var(--card); box-shadow: 0 0 0 1px var(--line); }
 /* ---------------------------------------------------------------- the foot ---- */
 .foot { display: flex; flex-direction: column; gap: 16px; margin-block-start: 28px; padding-block: 20px 40px; border-block-start: 1.5px solid var(--line); }
 .foot .btn-add { inline-size: 100%; min-block-size: 52px; font-size: 16px; }
-.foot-links { display: flex; justify-content: space-between; gap: 16px; font-size: 13px; color: var(--soft); }
+.foot-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; font-size: 13px; color: var(--soft); }   /* wraps rather than push the page wider (Playdle made three links; chat Q4) */
 .foot-links a { display: inline-flex; align-items: center; min-block-size: 44px; transition: color .15s var(--ease); }
 .foot-links a:hover { color: var(--ink); }
 @media (min-width: 700px) {

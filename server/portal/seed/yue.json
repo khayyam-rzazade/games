@@ -1,0 +1,27 @@
+[
+  {
+    "name": "Zidou",
+    "url": "https://chaaklau.github.io/zidou/",
+    "lang": "yue",
+    "kind": "words",
+    "line": "用粵拼估字，每日一題，睇下你幾次估中",
+    "maker": "阿揼",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "六合",
+    "url": "https://lukhap.jonathanl.dev/",
+    "lang": "yue",
+    "kind": "words",
+    "line": "用粵拼估廣東話嘅詞，每日換新題",
+    "checked": "2026-11-30"
+  },
+  {
+    "name": "粵道",
+    "url": "https://walter0697.github.io/Candle/",
+    "lang": "yue",
+    "kind": "words",
+    "line": "估一個四字成語，睇聲母韻母聲調，每日換新題",
+    "checked": "2026-11-30"
+  }
+]
