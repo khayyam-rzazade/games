@@ -1519,6 +1519,15 @@ SHOWN = r"""
   return bad;
 }
 """
+_DICE_N = {}
+
+
+def dice_count(lang):
+    """the games the dice draws from in a language (chat Q4: one game opens a language and has no dice)"""
+    if lang not in _DICE_N: _DICE_N[lang] = len(json.loads(PG_API(f"/api/{lang}/dice")).get("games") or [])
+    return _DICE_N[lang]
+
+
 PLACE_NEEDS = r"""
 () => { const d = document.getElementById('dice'), p = document.querySelector('.place'), by = document.querySelector('.brand-by'), h = document.querySelector('.top .brand');
   if (!d || !h) return false;
@@ -2773,7 +2782,7 @@ def section_m(b):
                 ok(k and (k["off"] and w < 360 or k["shown"] and k["h"] >= 44 and k["hitW"] >= 44) and k["dots"] == 3 and k["after"] == "streak", f"{tag}: the mark beside the flame, 44 px to tap (it gives way only below 360 px)", k)
                 if k and k["off"]: gave.append(f"{lang} {w}")
                 ok(k and k["href"] == "https://logicers.com/me/?lang=" + (lang if own else "en") and (k["lang"] is None if own else k["lang"] == "en"), f"{tag}: My Logicers in the page's language, else English", k and [k["href"], k["lang"]])
-                ok(k and re.search(r"12[.,  ٬٬']?354|١٢٬?٣٥٤|۱۲٬?۳۵۴|১২,?৩৫৪", k["text"] or "") and (k["text"] in k["label"]) and k["label"] == k["title"], f"{tag}: the Logicer number, in the mark's name always", k and [k["text"], k["label"]])
+                ok(k and re.search(r"12[.,  ٬٬']?354|١٢٬?٣٥٤|۱۲٬?۳۵۴|১২,?৩৫৪|१२,?३५४", k["text"] or "") and (k["text"] in k["label"]) and k["label"] == k["title"], f"{tag}: the Logicer number, in the mark's name always (chat Q4: Marathi and Nepali write १२,३५४)", k and [k["text"], k["label"]])
                 ok(k and k["rowH"] == k["before"]["rowH"] and k["lines"] <= k["before"]["lines"] and k["lines"] == 1 and not k["cut"] and k["over"] <= 1, f"{tag}: no line added to the Yours row, Yours on one line and never cut", k)
                 if w >= 1280: ok(k and k["num"], f"{tag}: the number shows on a computer", k)
                 bad = pg.evaluate(BOXES); ok(not bad, f"{tag}: boxes", bad[:3])
@@ -3071,11 +3080,12 @@ def section_q3_pages(b, games, slug, pick, key):
             r = pg.evaluate(NAMECUT)
             ok(not r["cut"] and r["sw"] <= r["vw"] + 1, f"19 {lang} {w}: the page's name is never cut inside its word", r)
             ok(r["size"] >= 19, f"19 {lang} {w}: the name at most two steps smaller", r["size"])
-            if lang not in NARROW_NAME and not pg.query_selector("#find-b"):
+            if lang not in NARROW_NAME and not pg.query_selector("#find-b") and dice_count(lang) >= 2:   # chat Q4: one game, no dice at all
                 if not r["dice"] and pg.query_selector(".place"):            # chat Tail: the dice also gives way to the race's place ("#9"), where even that would drop below "by Logicers"
                     pg.evaluate("() => { document.querySelector('.place').remove(); window.dispatchEvent(new Event('resize')); }"); pg.wait_for_timeout(150)
                     r2 = pg.evaluate(NAMECUT)
-                    ok(r2["dice"], f"19 {lang} {w}: the dice stays where the name fits (it gave way to the place only)", r2)
+                    # chat Q4: a wave-4 name NARROW_NAME does not list may also be one the dice would cut (measured, not listed)
+                    ok(r2["dice"] or (lang in WAVE4 and pg.evaluate(PLACE_NEEDS)), f"19 {lang} {w}: the dice stays where the name fits (it gave way to the place only)", r2)
                 else: ok(r["dice"], f"19 {lang} {w}: the dice stays where the name fits", r)
             if lang in ("az", "ka", "uk", "pt") and w == 320: pg.screenshot(path=f"{SHOTS}/q3-head-{lang}-{w}.png", clip={"x": 0, "y": 0, "width": w, "height": 170})
         # and the wall: each language's name on its tile, never cut inside its word (fitLangs: a step smaller, three at most)

@@ -927,11 +927,18 @@
     var p = $(".place", top), by = $(".brand-by", top);
     return !!(p && by && Math.abs(p.getBoundingClientRect().top - by.getBoundingClientRect().top) > 3);
   }
-  function fitPlace(top) {
-    var p = $(".place", top);
+  /* "#9 · 12 in all", then "#9" alone; with all (the last pass, once the dice has had its turn) a smaller gap, then "by Logicers"
+     a size smaller, before the place would take a line of its own (chat Q4, 3 Dec 2026: Somali at 320 px, "Logicers ayaa sameeyay") */
+  function fitPlace(top, all) {
+    var p = $(".place", top), by = $(".brand-by", top);
     if (!p) return;
-    p.classList.remove("place-short");
-    if (placeOff(top)) p.classList.add("place-short");
+    p.classList.remove("place-short", "place-tight", "place-sm");
+    if (by) by.classList.remove("brand-by-sm");
+    if (!placeOff(top)) return;
+    p.classList.add("place-short");
+    if (!all || !placeOff(top)) return;
+    p.classList.add("place-tight");
+    if (by && placeOff(top)) { by.classList.add("brand-by-sm"); p.classList.add("place-sm"); }   // both a size smaller: one line, no height more
   }
   function fitDice() {
     var top = $(".top-lang"), h = top && $(".brand", top), a = top && $("#dice", top);
@@ -949,6 +956,7 @@
       }
       if (a.classList.contains("dice-off")) fitPlace(top);                // with the dice away, the place may have its whole line back
     }
+    fitPlace(top, true);
     if (cutWord(h)) { h.classList.add("brand-fit"); if (cutWord(h)) { h.classList.remove("brand-fit"); h.classList.add("brand-fit2"); if (cutWord(h)) { h.classList.remove("brand-fit2"); h.classList.add("brand-fit3"); } } }
     /* chat Frame, 27 Nov 2026 (check.py section 12, Malay with every word half as long again): on a computer the name keeps to one
        line; where the buttons' words would push it onto a second, it is drawn a step smaller (two steps at most). A phone may take two. */

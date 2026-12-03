@@ -255,7 +255,7 @@ Its tests: `test/test_alive.mjs`.
 npm test
 ```
 
-242 tests (one needs `LIVE=1`, one the folder to be `~/games`; on 30 Nov 2026 with chat Q4's `test_q4.mjs`, 240 pass and none fail): every page and its `<html lang>`, title, canonical, JSON-LD and noindex; every API route and error key; one count
+245 tests (one needs `LIVE=1`, one the folder to be `~/games`; on 3 Dec 2026 with chat Q4's `test_q4.mjs`, 243 pass and none fail): every page and its `<html lang>`, title, canonical, JSON-LD and noindex; every API route and error key; one count
 per device, game and UTC day; robots and other sites not counted; the duplicate rule; the add check (a redirect to another
 host, a page in another language, the blocklist, a page that does not open, at most 5 redirects, never an IP or localhost);
 the review key refused on hide, delete and import; a language opening at its first listed game (1 since 25 Nov 2026) and not on the English Logicers games; Graj
@@ -562,7 +562,10 @@ them there instead of adding them twice.
 
 **Fonts.** Geologica draws every Latin and Cyrillic name; the letters its six files lack (ʻ ɣ ʋ ṭ ṣ ԥ: Oʻzbekcha, Hawaiʻi,
 Eʋegbe, Tamaziɣt n laṭlaṣ, Аԥсшәа) are in `portal/a/fonts/geologica-extra.v1.woff2`, built from Geologica's own outlines by
-`python3 scripts/fontextra.py` (its seventh `@font-face`, last). Every other script is drawn by the visitor's own fonts.
+`python3 scripts/fontextra.py` (its seventh `@font-face`, last). Every other script is drawn by the visitor's own fonts. Hokkien and Hakka
+write tones with marks Geologica does not have (a̍ ô͘ ṳ̂): their pages' text takes the visitor's own font, letter and mark together
+(`html:lang(nan) body.pl` in `portal.css`); `test/test_q4.mjs` 7 fails when another page's words need such a mark.
+Chinese and Cantonese ledes keep their words whole and break at 、，。 only (`word-break: keep-all`; `test_q4.mjs` 8).
 
 ## For the front end (chat B)
 
