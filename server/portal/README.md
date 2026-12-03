@@ -249,13 +249,41 @@ from `/api/<lang>/games` in pages of 100 (the dice list stops at 2,000 a languag
 there is no "dead" action: hidden has the same effect). The nightly look still sees none of the third list: a 200 is a 200.
 Its tests: `test/test_alive.mjs`.
 
+## Daily and beyond (chat Beyond, 3 Dec 2026; claude/play-big-29nov.md, phase 2)
+
+Play lists daily games first and, with them, free browser games of the same pattern to play any time. **The rule** (About and the
+top of the queue page say it in one sentence, `src/pages.js` `RULE`): a game here is free, plays in the browser, is in the page's
+language, is one short round, needs no sign-up, and has nothing adult, gambling, hateful or scammy in it; daily games come first.
+
+- **The mark:** `games.daily`, 1 a new puzzle every day, 0 not, NULL not known (a row from before 3 Dec 2026: taken as daily). A
+  database made before gets the column on the first request. Seeds carry it (`"daily": 0` in `seed/<lang>.json`; none is 1), the
+  add sheet sends it (one switch under the kinds, **New puzzle every day**, on by default), the queue's cards show and flip it with
+  both keys (the switch on each card goes with List, Show again and Save changes; "any time" among its tags when off). The nightly
+  look never changes it.
+- **The weekly review:** "Not daily" is no reason to turn a game down (Khayyam, 26 Nov 2026): a game with the same pattern goes on
+  the list with **New puzzle every day** off; Reject no longer offers it. A **Not daily** report is a mark change, never a removal:
+  its card has **Mark not daily** (the mark off, the report closed), or Done when the report is wrong.
+- **Order and look:** from place 3 of every row (a language's rows, its kind pages, More, a game page's same kind, the inside page's
+  rail after its kind) the daily games come first, then players in 7 days, then the listing date; places 1 and 2 stay the two
+  newest, daily or not. A game to play any time has no mark on its coin; its page says **Play any time** (`anytime`) under its line.
+  The dice and My run take daily games only (a run is a daily routine); search finds every game.
+- **Search engines:** titles keep "Daily games" (`seo.daily`). Where a language's page (or a kind page) holds a game that is not
+  daily, the line under its name and its description get `seo.more` after them ("Plus games to play any time.") — only where both are
+  in the language's own words, so no English sentence is ever tacked onto another language's line. A game's JSON-LD is the same.
+- **Words:** `f.daily`, `anytime`, `seo.more`: English in every file, in the page set, until the words chats Wa and Wb write the 51
+  (`notes/words-beyond.md`); a word still English on another language's page is marked `lang="en"`.
+- **A game already listed that is not daily** (Chrono on Play Italiano, listed on 26 Nov under the looser rule, and any other you
+  know): open its card (All), turn **New puzzle every day** off, Save changes.
+
+Its tests: `test/test_beyond.mjs`; its look in a browser: `portal/tests/check.py` section 24 (`--only-beyond`).
+
 ## The tests (any computer with Node 22; no internet)
 
 ```
 npm test
 ```
 
-245 tests (one needs `LIVE=1`, one the folder to be `~/games`; on 3 Dec 2026 with chat Q4's `test_q4.mjs`, 243 pass and none fail): every page and its `<html lang>`, title, canonical, JSON-LD and noindex; every API route and error key; one count
+254 tests (one needs `LIVE=1`, one the folder to be `~/games`; on 3 Dec 2026 with chat Beyond's `test_beyond.mjs`, 252 pass and none fail): every page and its `<html lang>`, title, canonical, JSON-LD and noindex; every API route and error key; one count
 per device, game and UTC day; robots and other sites not counted; the duplicate rule; the add check (a redirect to another
 host, a page in another language, the blocklist, a page that does not open, at most 5 redirects, never an IP or localhost);
 the review key refused on hide, delete and import; a language opening at its first listed game (1 since 25 Nov 2026) and not on the English Logicers games; Graj
@@ -309,7 +337,12 @@ to the same site's other page too); six at a time are six different hosts; a hos
 503) leaves no card, no fail and no hide, and its games go first the next night, though others were looked at longer ago; three
 nights in a row give ONE card for the host, a good night or a night with no look starts the count again, and the card closes
 when the host answers; a 403, a 500 and a time-out are still the game's own card; the 300 count looks, not games passed over; what
-60 games of one host take; the 12 minutes; the Gate and the walk on their own.
+60 games of one host take; the 12 minutes; the Gate and the walk on their own. `test/test_beyond.mjs` (chat Beyond, 3 Dec 2026) holds
+daily and beyond, each test failing before it: the daily mark (made in an older database, NULL taken as daily), daily games first from
+place 3 in every row, the dice and My run daily only, the add sheet's switch into the queue, the cards' mark for both keys and the Not
+daily report as a mark change, the seeds' mark, "and more" in the lines and descriptions only where a page has a game that is not
+daily and only in one language, Play any time on such a game's page, the nightly look leaving the mark alone, the three words in
+every file, and the rule in About and on the queue page.
 
 Logicers' own 72 addresses: `npm test` checks each is a page in this repository and that the six homes still name them so.
 To fetch each from logicers.com (200): `LIVE=1 node --test test/test_logicers.mjs`.
@@ -362,14 +395,14 @@ pages (the Origin `https://play.logicers.com`); the queue's POSTs may also come 
 | Call | Body or query | Answer |
 |---|---|---|
 | `GET /api/langs` | | `{ day, today, langs: [{ code, name, play_word, endonym, dir, games, today }] }` |
-| `GET /api/<lang>/games` | `kind`, `from`, `n` (≤100), or `ids=a,b,c` (Yours) | `{ games: [{ id, slug, name, kind, line, maker, url, page, ring, new, slot, sold, logicers, en, today, all }], next }`, in row order |
-| `GET /api/<lang>/dice` | none | `{ games: [[id, address], ...] }`: every listed game of the language (Logicers' own only where Logicers has the language), at most 2000 in id order; the page picks one at random on the device for the dice. Kept by the edge 5 minutes |
+| `GET /api/<lang>/games` | `kind`, `from`, `n` (≤100), or `ids=a,b,c` (Yours) | `{ games: [{ id, slug, name, kind, line, maker, url, page, ring, new, slot, sold, logicers, en, today, all, daily }], next }`, in row order (`daily` 1 or 0: chat Beyond) |
+| `GET /api/<lang>/dice` | none | `{ games: [[id, address], ...] }`: every listed daily game of the language (Logicers' own only where Logicers has the language; since chat Beyond, never one marked daily 0), at most 2000 in id order; the page picks one at random on the device for the dice. Kept by the edge 5 minutes |
 | `GET /api/<lang>/names` | none | `{ games: [[id, where, name, maker, kind, pic], ...] }` (chat S, search): every game the language's page can show, in its order (From Logicers, then the kind rows), no numbers; `where` is the slug of a maker's game (its page here) or the address of one of Logicers' own; `pic` a maker's logo (`/p/...`), a Logicers drawing's key, or null. The page fetches it once, when search opens, and matches on the device. Kept as the dice; a closed language: 404 `nolang` |
 | `POST /api/miss` | `{ lang, q }` | `{ kept }` (chat S): a search that found nothing, sent once per term and page view by the page. Kept in its matched form (`src/search.js` `fold`), at most 40 characters, counted per language and UTC day in `misses`; dropped when it holds `@`, `://` or 6 digits in a row; no device id, no address; at most 30 a day from one address (`nets`); deleted after 90 days (the nightly job); e `nolang`, `bad`, `busy` |
 | `GET /api/counts` | `lang` | `{ day, games: { id: { t, a } }, page }` (t today, a in all; without `lang`: `page` is every language's players today) |
 | `POST /api/hit` | `{ game, id }` | `{ counted }` |
 | `POST /api/view` | `{ lang, id }` | `{ counted }` |
-| `POST /api/add` | `{ url, lang, kind, name?, email?, hp }` | `{}`; the look at the page runs after the answer; `hp` filled: kept, flagged. `here` for a listed game that is not Logicers' and not claimed also carries `game: { id, name }`, and the sheet shows Claim beside "It's already here" (chat N) |
+| `POST /api/add` | `{ url, lang, kind, daily?, name?, email?, hp }` | `{}` (`daily`: the sheet's switch, 1 or 0; none: not known, taken as daily; anything else: `bad`); the look at the page runs after the answer; `hp` filled: kept, flagged. `here` for a listed game that is not Logicers' and not claimed also carries `game: { id, name }`, and the sheet shows Claim beside "It's already here" (chat N) |
 | `POST /api/report` | `{ game, reason, browser }` (`broken notdaily lang unsafe other`) | `{}`; `unsafe` starts the nightly look at that game at once (once a day) |
 | `POST /api/vote` | `{ game, id }` | `{ week }`; the game of the week (plan 2.20): one vote a device, language and UTC week (Monday 00:00), final, only for a listed game (not Logicers') this device was counted playing this week; e `notplayed`, `voted` (with `same`), `nogame`, `busy` (20 a language and week from one address) |
 | `POST /api/claim/code` | `{ game }` | `{ code, s, line }`: the line for the page's `<head>` (`<meta name="logicers-portal" content="lp-…">`) and the secret `s` only this device gets; a newer line replaces the older; e `nogame`, `busy` (20 an hour) |
@@ -382,13 +415,14 @@ pages (the Origin `https://play.logicers.com`); the queue's POSTs may also come 
 | `POST /admin/game` | `{ key, game }` | `{ role, card }` |
 | `POST /admin/pic` | `{ key, game }` | `{ data }`: the waiting logo as a `data:` address, for its card (both keys) |
 | `POST /admin/act` | `{ key, game, action, fields?, reason? }` | `{ role, card, opened }` |
-| `POST /admin/import` | `{ key, games: [{ name, url, lang, kind, line, maker?, checked? }] }` (≤500) | `{ added, updated, skipped: [{ i, e }], opened }` |
+| `POST /admin/import` | `{ key, games: [{ name, url, lang, kind, line, maker?, checked?, daily? }] }` (≤500) | `{ added, updated, skipped: [{ i, e }], opened }` (`daily` 1 or 0, none: 1; a seed already there gets it only when the seed says it) |
 | `POST /admin/frames` | `{ key, games: [{ id, result: "yes"\|"no", final? }] }` (<=500; the admin key only) | `{ ok, set, skipped: [{ i, e }] }` |
 
 Actions (chat J adds `nocrown`, admin key: the game of the week's crown taken off, its card closed; `pic_ok`, `pic_no`, `pic_off`, both keys: the waiting logo shown or refused, the shown one taken off — Done leaves a waiting logo open; `told`, admin key: the To tell email is sent): `list` and `show` (need kind, name, line ≤ 60 characters and lang), `reject` (with `reason`: `notdaily notgame
 broken unsafe copy other`), `leave`, `edit`, `done` — both keys; `hide`, `delete`, the `url` of a game that has been on the
 list, and closing a "numbers jump" card — the admin key only. `fields`: `kind
-name maker line lang url`. Logicers' own games take only `done` (they change in `src/logicers.js`).
+name maker line lang url daily` (`daily` 1 or 0, both keys, with any action: a "Not daily" report is closed with `done` and
+`{ daily: 0 }`; chat Beyond). The queue page offers `reject` without `notdaily` (still taken). Logicers' own games take only `done` (they change in `src/logicers.js`).
 
 A card: `flags` first (`blocklist_host blocklist_words other_site hp lang_differs noopen`), then the game, `sent` (who sent
 it: name, and email for the admin key only), `check` (what the look saw: `final`, `status`, `same_site`, `title`, `lang`,

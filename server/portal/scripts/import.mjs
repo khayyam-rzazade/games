@@ -3,8 +3,9 @@
      npm run import                       every seed/*.json to https://play.logicers.com (asks for the admin key)
      npm run import -- seed/es.json       one file
      npm run import -- --to http://localhost:8787     the local run (wrangler dev)
-   Each file is an array of { name, url, lang, kind, line, maker, checked } (chats S1–S4). The games go in as listed, in
-   parts of 200; running it again changes nothing that is already there except a seed's name, kind, line and maker.
+   Each file is an array of { name, url, lang, kind, line, maker, checked } (chats S1–S4), and since chat Beyond (3 Dec 2026)
+   "daily": 1 or 0 (a new puzzle every day or not; none is 1). The games go in as listed, in parts of 200; running it again
+   changes nothing that is already there except a seed's name, kind, line and maker, and its daily mark where the seed gives one.
    The key is read from the variable ADMIN_KEY if set, else asked for (not shown while you type). */
 import fs from "node:fs";
 import path from "node:path";

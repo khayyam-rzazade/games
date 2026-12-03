@@ -4,11 +4,14 @@
    the name). A language of wave 4 (src/langtable.js) opens with these in its own words, and every other key falls back to
    English, key by key (words.js). The words chats write only these, in this order: notes/words-tail.md gives each key's place
    and its length. A plural key (streak_n) takes the forms of the language's grammar right after it.
-   Its own file, with no import, so scripts/langs.mjs can read it before the words files exist. */
+   Its own file, with no import, so scripts/langs.mjs can read it before the words files exist.
+   Chat Beyond, 3 Dec 2026 (daily and beyond): f.daily (the add sheet's switch), anytime (a game page that is not daily) and seo.more
+   (the line and description's second half where the page has a game that is not daily) join it: 59 keys, English in every file
+   until the words chats write them (notes/words-beyond.md). */
 export const PAGE_SET = ["play_word", "by", "seo.lede", "add", "search", "dice", "f.lang", "close",
   "from_logicers", "more", "new", "mine", "star", "streak_n", "run", "run_done", "today_n", "total_n",
   "cat.words", "cat.numbers", "cat.maps", "cat.knowledge", "cat.music", "cat.screen", "cat.sport", "cat.other", "wanted",
-  "f.link", "f.kind", "f.name", "f.email", "f.optional", "f.send", "f.thanks", "f.e_link", "f.e_here", "f.e_busy",
-  "play", "open_site", "report", "yours_q", "claim", "nf", "about",
-  "seo.daily", "seo.desc", "seo.words_t", "seo.words_d",
+  "f.link", "f.kind", "f.daily", "f.name", "f.email", "f.optional", "f.send", "f.thanks", "f.e_link", "f.e_here", "f.e_busy",
+  "play", "open_site", "anytime", "report", "yours_q", "claim", "nf", "about",
+  "seo.daily", "seo.desc", "seo.more", "seo.words_t", "seo.words_d",
   "seo.kind.words", "seo.kind.numbers", "seo.kind.maps", "seo.kind.knowledge", "seo.kind.music", "seo.kind.screen", "seo.kind.sport", "seo.kind.other"];

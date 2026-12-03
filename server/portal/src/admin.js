@@ -22,7 +22,9 @@
           reject  reason: notdaily | notgame | broken | unsafe | copy | other
           leave   left for Khayyam: a waiting game gets status "left"; a listed game's open rows get the mark
           show    back on the list (hidden, dead, rejected, left)
-          edit    fields only: kind, name, maker, line (at most 60 characters), lang, url
+          edit    fields only: kind, name, maker, line (at most 60 characters), lang, url, daily (1 a new puzzle every day, 0 not;
+                  both keys; chat Beyond, 3 Dec 2026: any action may carry it, so a "Not daily" report is closed with done and
+                  { daily: 0 }: a mark change, never a removal)
           done    the game's open rows closed (a report seen, nothing to change)
           hide    off the list (admin key)          delete   the game and everything of it (admin key)
           nocrown the game of the week's crown taken off (admin key; chat J, 20 Nov 2026, plan 2.20): this week's crown of the
@@ -40,18 +42,20 @@
           2026) -> { set, skipped: [{ i, e }] }: what scripts/frames.mjs --send saw, written to games.frame (and frame_at, the
           origin of the page the frame ended on, if it is on the game's own site). Only listed games that are not Logicers';
           frame_off is never touched.
-     POST /admin/import { key, games: [{ name, url, lang, kind, line, maker?, checked? }] }   (admin key; at most 500 a call)
+     POST /admin/import { key, games: [{ name, url, lang, kind, line, maker?, checked?, daily? }] }   (admin key; at most 500 a call;
+          daily: 1 or 0, none taken as 1; a seed already there gets it only when the seed says it, so a card's flip stays)
           -> { added, updated, skipped: [{ i, e }], opened }. Idempotent on language + address: a seed already there is
           updated (its name, kind, line, maker), anything else there is skipped ("here"); a claimed seed too ("claimed").
    A card: the game, what was sent (every sender's name, and their email for the admin key only), what the add check saw (check), the flags first
    (hp: the hidden robot field was filled), the last link check, the reports (browsers, reasons), the open rows, its page.
    A game that leaves the list (reject, hide) gets off_at; its senders' names and emails go 90 days later (cron.js). */
 import { json, bad, clock, sha, same, brake, spent, cleanText, slugify, newId, keyHash, DAY, utcDay, dayAdd, showNums } from "./util.js";
-import { one, all, run, st, rowsOf, KINDS, NEW_DAYS, openLangs, crownWeek, picUrl } from "./db.js";
+import { one, all, run, st, rowsOf, KINDS, NEW_DAYS, openLangs, crownWeek, picUrl, dailyOf } from "./db.js";
 import { bytesOf, extOf, picFile } from "./pics.js";
 import { isLang, pageName, LANG } from "./langs.js";
 import { word, fill, num } from "./words.js";
 import { tokenFor } from "./claim.js";
+
 import { linkOk, norm, site, originOf } from "./check.js";
 import { searchesData } from "./search.js";
 
@@ -61,6 +65,9 @@ export const TELL_DAYS = 7;
 export const MAILER = "logicers.world@gmail.com";          // the only address Logicers writes from (never Khayyam's own)
 /* queue rows only the admin key closes: Khayyam's own cards */
 export const KHAYYAMS = ["jump", "gotw"];
+/* the reasons to turn a sent game down. "notdaily" is still taken (an older card or script), but the queue page no longer offers it
+   (pages.js pageAdmin): since Khayyam's rule of 26 Nov 2026 a game with the same pattern goes on the list with its daily mark off
+   (chat Beyond, 3 Dec 2026; the rule's sentence: pages.js RULE) */
 export const REJECT = ["notdaily", "notgame", "broken", "unsafe", "copy", "other"];
 export const PAGE = 20;
 export const IMPORT_MAX = 500;
@@ -117,6 +124,7 @@ async function cards(env, games, who) {
       maker_of: g.maker_id ? (makers.find((m) => m.id === g.maker_id) || null) : null,   // claimed: the maker (chat J)
       claimed_at: g.claimed_at || null, line_by: g.line_by || null,
       frame: g.frame === 1 || g.frame === 0 ? g.frame : null, frame_off: !!g.frame_off,     // may it play inside the page, and was that turned off (chat Inside)
+      daily: g.daily === 0 ? 0 : 1, daily_known: g.daily === 0 || g.daily === 1,          // a new puzzle every day (chat Beyond); NULL: not known, daily
       pic: picUrl(g),                                                                   // the logo shown (chat J)
       pic_wait: (({ w, ht, type, size, made } = {}) => (type ? { w, h: ht, type, size, made } : null))(waits.find((x) => x.game === g.id)),
     };
@@ -221,6 +229,7 @@ function fieldsOf(f) {
   if (f.line !== undefined) { const s = cleanText(f.line, 0, 60); if (s === null) return { e: "field", field: "line" }; set.line = s; }
   if (f.lang !== undefined) { if (!isLang(f.lang)) return { e: "field", field: "lang" }; set.lang = f.lang; }
   if (f.url !== undefined) { const u = linkOk(f.url); if (!u) return { e: "field", field: "url" }; set.url = u.href; set.norm = norm(u); set.host = u.hostname.replace(/^www\./, ""); }
+  if (f.daily !== undefined) { const d = dailyOf(f.daily); if (d !== 0 && d !== 1) return { e: "field", field: "daily" }; set.daily = d; }   // chat Beyond
   return { set };
 }
 /* a slug free in the language: from the name, else from the site's name, else from the id */
@@ -316,9 +325,9 @@ export async function adminAct(env, req, b) {
     stmts.push(st(env, "UPDATE games SET maker = ? WHERE maker_id = ? AND id <> ?", f.set.maker, g.maker_id, g.id));
   }
   stmts.unshift(st(env, `UPDATE games SET status = ?, lang = ?, kind = ?, name = ?, maker = ?, line = ?, url = ?, norm = ?, host = ?, slug = ?,
-      listed_at = ?, new_until = ?, fails = ?, check_state = ?, notes = ?, off_at = ? WHERE id = ?`,
+      listed_at = ?, new_until = ?, fails = ?, check_state = ?, notes = ?, off_at = ?, daily = ? WHERE id = ?`,
     status, next.lang, next.kind, next.name, next.maker, next.line, next.url, next.norm, next.host, next.slug,
-    next.listed_at ?? null, next.new_until ?? null, next.fails ?? 0, next.check_state ?? null, next.notes || "", next.off_at ?? null, g.id));
+    next.listed_at ?? null, next.new_until ?? null, next.fails ?? 0, next.check_state ?? null, next.notes || "", next.off_at ?? null, next.daily ?? null, g.id));
   stmts.push(st(env, `INSERT INTO queue (kind, game, text, made, done, "by") VALUES ('act', ?, ?, ?, ?, ?)`, g.id,
     b.action + (b.reason ? ": " + b.reason : "") + (Object.keys(f.set).length ? " " + JSON.stringify(f.set) : ""), now, now, who));
   try { await env.DB.batch(stmts); }
@@ -428,11 +437,13 @@ export async function adminImport(env, req, b) {
     if (name === null) { skipped.push({ i, e: "name" }); return; }
     if (line === null) { skipped.push({ i, e: "line" }); return; }
     if (maker === null) { skipped.push({ i, e: "maker" }); return; }
+    const daily = dailyOf(x.daily);                                        // chat Beyond: 1, 0, or none (taken as 1)
+    if (daily === undefined) { skipped.push({ i, e: "daily" }); return; }
     const n = norm(u), k = x.lang + " " + n;
     if (seen.has(k)) { skipped.push({ i, e: "twice" }); return; }
     seen.add(k);
     const t = typeof x.checked === "string" && /^\d{4}-\d{2}-\d{2}/.test(x.checked) ? Date.parse(x.checked.slice(0, 10) + "T12:00:00Z") : NaN;
-    items.push({ i, url: u.href, host: u.hostname.replace(/^www\./, ""), norm: n, lang: x.lang, kind: x.kind, name, line, maker,
+    items.push({ i, url: u.href, host: u.hostname.replace(/^www\./, ""), norm: n, lang: x.lang, kind: x.kind, name, line, maker, daily,
       listed_at: Number.isFinite(t) && t <= now ? t : now });
   });
   const have = new Map();
@@ -456,14 +467,14 @@ export async function adminImport(env, req, b) {
     if (h) {
       if (h.source !== "seed") { skipped.push({ i: x.i, e: "here" }); continue; }
       if (h.maker_id) { skipped.push({ i: x.i, e: "claimed" }); continue; }   // its words are the maker's now (chat J)
-      stmts.push(st(env, "UPDATE games SET name = ?, kind = ?, line = ?, maker = ? WHERE id = ?", x.name, x.kind, x.line, x.maker, h.id));
+      stmts.push(st(env, "UPDATE games SET name = ?, kind = ?, line = ?, maker = ?, daily = COALESCE(?, daily) WHERE id = ?", x.name, x.kind, x.line, x.maker, x.daily, h.id));
       updated++;
       continue;
     }
     const id = newId();
-    stmts.push(st(env, `INSERT INTO games (id, slug, lang, name, url, norm, host, kind, line, maker, status, source, made, listed_at, new_until)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'listed', 'seed', ?, ?, NULL)`,
-      id, slugIn(x.lang, x.name, x.host, id), x.lang, x.name, x.url, x.norm, x.host, x.kind, x.line, x.maker, now, x.listed_at));
+    stmts.push(st(env, `INSERT INTO games (id, slug, lang, name, url, norm, host, kind, line, maker, status, source, made, listed_at, new_until, daily)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'listed', 'seed', ?, ?, NULL, ?)`,
+      id, slugIn(x.lang, x.name, x.host, id), x.lang, x.name, x.url, x.norm, x.host, x.kind, x.line, x.maker, now, x.listed_at, x.daily === 0 ? 0 : 1));
     added++;
   }
   if (stmts.length) {

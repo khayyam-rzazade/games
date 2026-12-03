@@ -40,6 +40,7 @@ middle level where a language has three); very simple.
 | wanted | the head of the row of kinds with no game yet | 16 | "Wanted" (as on a poster: games of these kinds are wanted) |
 | f.link | the add sheet: the field for the game's address | 30 | "Link to the game" |
 | f.kind | the add sheet: the label of the eight kinds | 14 | "Kind" |
+| f.daily | the add sheet: the switch under the kinds, on by default (chat Beyond, 3 Dec 2026; `notes/words-beyond.md`) | 30 | "New puzzle every day": the game gives a new puzzle each day. A label for a switch, no full stop |
 | f.name | the add sheet: the sender's name (optional) | 20 | "Your name" |
 | f.email | the add sheet: the sender's email (optional) | 20 | "Email" |
 | f.optional | after those two labels: "· optional" | 14 | "optional", lower case where the language allows |
@@ -50,6 +51,7 @@ middle level where a language has three); very simple.
 | f.e_busy | too many sent from one place | 56 | "Too many at once. Try later." |
 | play | the big button on a game's page | 12 | "Play" as a verb, an order to the player (the game's own button word, Android "Play") |
 | open_site | the small arrow beside Play: opens the game on its own site | 30 | "Open its own site" |
+| anytime | a game's page, under its line, only for a game that is not daily (chat Beyond, 3 Dec 2026; `notes/words-beyond.md`) | 24 | "Play any time": this game has no puzzle of the day; you can play it whenever you like. Not "Not daily" (that is a complaint) |
 | report | a game's page: the button that opens the report sheet (its reasons stay English) | 14 | "Report" |
 | yours_q | a game's page, under the game: "Your game?" then Claim, or "Write to" and our email | 40 | "Your game? Write to". Must start with the question and its own question mark (? ？ ؟ ;), the part after it ends where the email follows |
 | claim | the pill after "Your game?" (and in the add sheet for a listed game) | 14 | "Claim" (Google Business Profile's word in the language, or "It's mine") |
@@ -57,11 +59,12 @@ middle level where a language has three); very simple.
 | about | the foot's link to About (About is in English) | 16 | "About" |
 | seo.daily | the language page's title for Google ("Daily games · Play Íslenska") and a kind page's title | 30 | "Daily games", as people search it |
 | seo.desc | the language page's description for Google | 155 | "Daily games in {lang}: words, numbers, maps and more, in one place." `{lang}` once (the language's own name goes there) |
+| seo.more | after the line under the name and after the description, only where the page has a game that is not daily (chat Beyond, 3 Dec 2026; `notes/words-beyond.md`) | 60 | "Plus games to play any time." One short sentence that reads after either line; no mark |
 | seo.words_t | the Words page's title for Google | 60 | how people of the language search for games like Wordle ("Word games like Wordle"). "Wordle" only here and in seo.words_d |
 | seo.words_d | the Words page's description for Google | 160 | "Daily word games in Icelandic, like Wordle. Free, no sign-up, a new puzzle every day." (names the language itself) |
 | seo.kind.words … seo.kind.other | each kind page's line under its name, and its description for Google | 160 | "Daily word games in Icelandic: a new game every day. Free, no sign-up." One per kind, each different, no mark, no "Wordle" |
 
-That is 56 keys (`src/pageset.js`, `PAGE_SET`): the doc's `play_word by from_logicers play new mine more today_n total_n cat.* wanted
+That is 59 keys (`src/pageset.js`, `PAGE_SET`; 56 until chat Beyond added `f.daily`, `anytime` and `seo.more` on 3 Dec 2026): the doc's `play_word by from_logicers play new mine more today_n total_n cat.* wanted
 add f.* search nf seo.* line` (the line is `seo.lede`), plus what else these pages show: `dice close star streak_n run run_done`
 (the head and the Yours row), `open_site report yours_q claim` (a game's page) and `about` (the foot). Left out on purpose:
 `players_today` (not shown while the numbers are hidden), `en_chip` ("EN" in every language), `vote` and `gotw` (the vote is out),

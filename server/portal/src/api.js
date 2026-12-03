@@ -2,13 +2,15 @@
    { ok: false, e: <key> }.
      GET  /api/langs                         the open languages: code, name ("Play Español"), endonym, dir, games, today
      GET  /api/<lang>/games?kind=&from=&n=&ids=   listed games in row order (ids=a,b,c: those games, for the Yours row)
-     GET  /api/<lang>/dice                   { games: [[id, address], ...] }  every game of the language (Logicers' own where it has it), for the dice; cached 5 min
+     GET  /api/<lang>/dice                   { games: [[id, address], ...] }  every daily game of the language (Logicers' own where it has it), for the dice; cached 5 min
      GET  /api/counts?lang=                  { games: { id: { t, a } }, page: t }  t today (UTC day), a in all; cached 60 s
      POST /api/hit   { game, id }            a tap on Play (or a Logicers tile): one count per device, game and UTC day
      POST /api/view  { lang, id }            a language's page opened: one count per device, language and UTC day
-     POST /api/add   { url, lang, kind, name?, email?, hp }   -> {} or e: link | here (with game: { id, name } for a listed game
+     POST /api/add   { url, lang, kind, daily?, name?, email?, hp }   -> {} or e: link | here (with game: { id, name } for a listed game
                      that is not Logicers' and not claimed: the sheet offers Claim, chat N) | busy | bad; the look at the page
-                                             runs after the answer (ctx.waitUntil) and lands on the queue card
+                                             runs after the answer (ctx.waitUntil) and lands on the queue card. daily: the
+                                             sheet's switch "New puzzle every day" (1 or 0; chat Beyond, 3 Dec 2026); none: not
+                                             known, taken as daily
      POST /api/report { game, reason, browser }   -> {} or e: bad | nogame | busy
      POST /api/vote  { game, id }            the game of the week (plan 2.20): one vote a device, language and UTC week, final
                                              once cast, only for a game this device was counted playing this week
@@ -21,7 +23,7 @@
    with its count, until the night, and the counts by game, day and country (from Cloudflare's request data; "XX" when it
    has none). Never the id itself, never an address. */
 import { json, bad, clock, utcDay, dayAdd, weekOf, brake, mac, hashReady, deviceOk, isRobot, cleanText, emailOk, newId, ring, where, showNums, showVote, netHash } from "./util.js";
-import { one, all, run, st, rowsOf, capOk, queueRow, KINDS, rowOrder, openSet, NET, netStmt, changed, crownStmt, crownSet, picUrl, lgLogo, DICE_WHERE, insideOf } from "./db.js";
+import { one, all, run, st, rowsOf, capOk, queueRow, KINDS, rowOrder, openSet, NET, netStmt, changed, crownStmt, crownSet, picUrl, lgLogo, DICE_DAILY, insideOf, isDaily, dailyOf } from "./db.js";
 import { LANG, isLang, pageName, nameParts } from "./langs.js";
 import { linkOk, norm, addCheck } from "./check.js";
 import { lookNow } from "./cron.js";
@@ -108,6 +110,8 @@ export async function add(env, req, b, ctx) {
   if (!isLang(b.lang) || !KINDS.includes(b.kind)) return bad("bad");
   const name = cleanText(b.name, 0, 60), email = cleanText(b.email, 0, 120);
   if (name === null || email === null || (email && !emailOk(email))) return bad("bad");
+  const daily = dailyOf(b.daily);
+  if (daily === undefined) return bad("bad");
   if (!brake("add", req)) return bad("busy", 429);
   const n = norm(url);
   const was = await one(env, "SELECT id, name, status, source, maker_id FROM games WHERE lang = ? AND norm = ?", b.lang, n);
@@ -120,10 +124,10 @@ export async function add(env, req, b, ctx) {
   const id = newId(), now = clock();
   try {
     await env.DB.batch([
-      st(env, `INSERT INTO games (id, slug, lang, name, url, norm, host, kind, status, source, made)
-         VALUES (?, NULL, ?, '', ?, ?, ?, ?, 'waiting', 'add', ?)`, id, b.lang, url.href, n, url.hostname.replace(/^www\./, ""), b.kind, now),
+      st(env, `INSERT INTO games (id, slug, lang, name, url, norm, host, kind, status, source, made, daily)
+         VALUES (?, NULL, ?, '', ?, ?, ?, ?, 'waiting', 'add', ?, ?)`, id, b.lang, url.href, n, url.hostname.replace(/^www\./, ""), b.kind, now, daily),
       st(env, "INSERT INTO adds (game, name, email, made, check_json) VALUES (?, ?, ?, ?, ?)", id, name, email, now, hp ? JSON.stringify({ flags: ["hp"] }) : null),
-      queueRow(env, "add", id, "sent for " + b.lang + " (" + b.kind + ")" + (hp ? ", hidden field filled" : "")),
+      queueRow(env, "add", id, "sent for " + b.lang + " (" + b.kind + ")" + (daily === 0 ? ", not daily" : "") + (hp ? ", hidden field filled" : "")),
     ]);
   } catch (e) {
     if (/UNIQUE/i.test(String(e && e.message))) return bad("here");                     // two people at the same moment
@@ -186,6 +190,7 @@ const shape = (env, lang, g, t, crown) => ({
   crown: !!(crown && crown.has(g.id)),
   pic: g.source === "logicers" ? null : picUrl(g), logo: g.source === "logicers" ? lgLogo(g) : null,     // the logo (chat J)
   inside: insideOf(g),                                                  // where it plays inside Play Logicers (chat Inside), else null
+  daily: isDaily(g) ? 1 : 0,                                            // a new puzzle every day; 0: any time (chat Beyond: My run skips it)
 });
 export async function gamesApi(env, req, url, lang) {
   if (!isLang(lang) || !(await openSet(env)).has(lang)) return bad("nolang", 404);
@@ -221,12 +226,13 @@ export async function gamesApi(env, req, url, lang) {
 /* the dice's list (20 Nov 2026): every listed game a player of this language can be sent to, as [id, address] pairs and nothing
    else, so the page can pick one at random on the device (a tap opens it at once, in a new tab, counted as any Play is).
    Logicers' own games are in it only where Logicers has the language (an English row with the EN chip is not "a game of
-   this language"). The most it holds is DICE_MAX, in id order. Kept by the edge 5 minutes (index.js). */
+   this language"). The most it holds is DICE_MAX, in id order. Kept by the edge 5 minutes (index.js). Daily games only (chat
+   Beyond, 3 Dec 2026: the dice is a daily routine; a game to play any time is found in its row and by search). */
 export const DICE_MAX = 2000;
 export async function diceApi(env, req, url, lang) {
   if (!isLang(lang) || !(await openSet(env)).has(lang)) return bad("nolang", 404);
   const own = lgRowLang(lang) === lang ? 1 : 0;
-  const rows = await all(env, `SELECT id, url, lang, slug, status, source, frame, frame_off FROM games WHERE ${DICE_WHERE} ORDER BY id LIMIT ?`, lang, own, DICE_MAX);
+  const rows = await all(env, `SELECT id, url, lang, slug, status, source, frame, frame_off FROM games WHERE ${DICE_DAILY} ORDER BY id LIMIT ?`, lang, own, DICE_MAX);
   /* [id, address] and, for a game that plays inside Play Logicers, a third: its inside page (chat Inside, 27 Nov 2026) */
   return json({ ok: true, lang, games: rows.map((g) => (insideOf(g) ? [g.id, g.url, insideOf(g)] : [g.id, g.url])) }, 200, { "Cache-Control": "public, max-age=300, s-maxage=300" });
 }

@@ -123,7 +123,7 @@ const tableKeys = () => {
 test("2. the page set: the list in notes/words-tail.md, each key's place and length; every key in en.json", () => {
   const t = tableKeys();
   assert.deepEqual(t.map((x) => x[0]), PAGE_SET, "words-tail.md lists the page set in its order");
-  assert.equal(PAGE_SET.length, 56);
+  assert.equal(PAGE_SET.length, 59);                         // 56, and chat Beyond's f.daily, anytime and seo.more (3 Dec 2026)
   for (const k of PAGE_SET) assert.ok(k in WORDS.en, k);
   for (const k of ["play_word", "by", "add", "search", "seo.lede", "seo.daily", "seo.desc", "seo.words_t", "seo.words_d", "total_n", "f.send", "play", "report", "yours_q", "claim", "nf", "cat.words", "cat.other", "seo.kind.sport"]) assert.ok(PAGE_SET.includes(k), k);
   for (const k of ["players_today", "en_chip", "vote", "gotw", "r.broken", "claim.h", "maker.h", "mail.on", "days90", "about_en"]) assert.ok(!PAGE_SET.includes(k), k + " is not in the page set");

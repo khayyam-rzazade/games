@@ -29,6 +29,9 @@ const LAUNCH = ["en", "es", "pt", "fr", "de", "it", "tr", "ru", "pl", "nl", "ja"
    use other languages. This runs before anything reads Korean (words.js keeps a language's words once read). */
 const FAKE = "ko";
 for (const k of Object.keys(WORDS.en)) if (PREFIX.test(k)) WORDS[FAKE][k] = `⟦${k}⟧ ` + (WORDS.en[k].match(/\{[a-z]+\}/g) || []).join(" ");
+/* chat Beyond (3 Dec 2026): its three words (the add sheet's switch among them) are English in every file until the words chats Wa and
+   Wb write them; here they are marks too, so the test still finds any English of the claim pages' own */
+for (const k of ["f.daily", "anytime", "seo.more"]) WORDS[FAKE][k] = `⟦${k}⟧`;
 
 async function fresh() {
   const e = env();

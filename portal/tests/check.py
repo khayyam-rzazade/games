@@ -141,6 +141,19 @@ sheets in the 49; a claim page in ten of them (its head's words its own, the res
 the race page on both Workers with every coin (it scrolls on a phone, nothing cut, the numbers readable). Pictures: q4-race-*,
 q4-name-<am|hy|sah|yue>-390, q4-<yi|sd>-<kind|g>-390, q4-badges, q4-claim-<yi|am>-390, s23-*.
 
+Chat Beyond, 3 Dec 2026 (claude/play-big-29nov.md, phase 2: daily and beyond): section 24 runs alone with --only-beyond (a few minutes,
+against both Workers on one database with every seed imported; it plants six games in en es ar, two of en daily, the rest to play any
+time, and takes them away): places 1 and 2 the newest and then every daily game first on a kind page (a game with players to play any
+time after them), on both Workers; the dice's list daily only; the line under the name and the description with seo.more where the
+page has a game to play any time, never English after another language's own line, the title still Daily games; "Play any time" under
+a game's line, before Play, whole, marked English where it is, Claim still in a phone's first screen, nothing on a daily game's page;
+the add sheet's switch (on, after the kinds, 44 px, whole, its knob at the end and from the right in Arabic, Space turns it off; sent
+off, the game waits as daily 0; reopened, on again); My run without the saved game to play any time, done when the daily ones are
+played; the queue (the rule on top, the sent game's card off with "any time", Reject without Not daily, the card's switch saved both
+ways, a Not daily report's Mark not daily: still listed, daily 0, the report closed); About's rule. At 320, 390 and 1280, light and
+dark, also with words half as long again. Pictures: beyond-lede-en-390-*, beyond-any-<en|ar>-<390|1280>-*, beyond-sheet-<es|ar>-390-*-<on|off>,
+beyond-queue-1280.
+
 What it looks at: the wall, a language page (the biggest), a kind page with More, a game page, About, the 404, the queue;
 phone 320, 360, 390, 414 and computer 1280, 1440; light and dark; motion on and off; nothing wider than the screen and
 nothing outside its box, in the 12 launch languages and again with every word made half as long again (Play 日本語,
@@ -3978,13 +3991,257 @@ def section_q4(b):
                 ctx.close()
 
 
+# ---- 24. chat Beyond, 3 Dec 2026 (claude/play-big-29nov.md, phase 2: "daily and beyond"): the daily mark. Alone: --only-beyond (a few
+# minutes, against both Workers on one local database with every seed imported). It plants games in en, es and ar
+# (https://beyond-check-...) and takes them away at the end.
+SWITCH = r"""
+(sel) => {
+  const q = (s) => document.querySelector(s), R = (e) => e.getBoundingClientRect();
+  const lab = q(sel || '#sheet-add .fld-daily'), box = lab && lab.querySelector('input'), sw = lab && lab.querySelector('.sw'), l = lab && lab.querySelector('.fld-l');
+  if (!lab) return null;
+  const r = R(lab), k = getComputedStyle(sw, '::after').transform, m = /matrix\(([^)]+)\)/.exec(k), tx = m ? +m[1].split(',')[4] : 0;
+  const kinds = q('#sheet-add .fld-kind'), name = q('#sheet-add .fld-two');
+  return { checked: box.checked, role: box.getAttribute('role'), h: Math.round(r.height), w: Math.round(r.width), tx: Math.round(tx),
+    text: (l.textContent || '').trim(), lang: l.getAttribute('lang'), cut: l.scrollWidth > l.clientWidth + 1,
+    after: R(kinds).bottom <= r.top + 1, before: r.bottom <= R(name).top + 1, swIn: R(sw).left >= r.left - 1 && R(sw).right <= r.right + 1,
+    dir: document.documentElement.dir, swFirst: document.documentElement.dir === 'rtl' ? R(sw).right >= R(l).right : R(sw).left <= R(l).left };
+}
+"""
+ANY = r"""
+() => {
+  const q = (s) => document.querySelector(s), R = (e) => e && e.getBoundingClientRect();
+  const a = q('.game-any'), line = q('.game-line'), claim = q('.btn-claim'), play = q('.btn-play');
+  if (!a) return { shown: false, claimBottom: claim ? Math.round(R(claim).bottom) : null };
+  const r = R(a), cs = getComputedStyle(a);
+  return { shown: r.width > 0 && cs.display !== 'none', text: a.textContent.trim(), lang: a.getAttribute('lang'), cut: a.scrollWidth > a.clientWidth + 1,
+    under: !line || R(line).bottom <= r.top + 1, beforePlay: r.bottom <= R(play).top + 1, inside: r.left >= -1 && r.right <= document.documentElement.clientWidth + 1,
+    size: parseFloat(cs.fontSize), claimBottom: claim ? Math.round(R(claim).bottom) : null, vh: innerHeight };
+}
+"""
+
+
+def section_beyond(b):
+    global B
+    sql("DELETE FROM nets; DELETE FROM seen; DELETE FROM adds WHERE game IN (SELECT id FROM games WHERE url LIKE 'https://beyond-check-%'); "
+        "DELETE FROM counts WHERE game IN (SELECT id FROM games WHERE url LIKE 'https://beyond-check-%'); "
+        "DELETE FROM reports WHERE game IN (SELECT id FROM games WHERE url LIKE 'https://beyond-check-%'); DELETE FROM queue WHERE game IN (SELECT id FROM games WHERE url LIKE 'https://beyond-check-%'); "
+        "DELETE FROM games WHERE url LIKE 'https://beyond-check-%';")
+    today = datetime.now(timezone.utc).date().isoformat()
+    plant = [
+        {"name": "Beyond any new", "url": "https://beyond-check-en-any-new.example.org/", "lang": "en", "kind": "words", "line": "Find hidden words, as many as you like.", "checked": today, "daily": 0},
+        {"name": "Beyond daily new", "url": "https://beyond-check-en-daily-new.example.org/", "lang": "en", "kind": "words", "line": "Guess the word of the day in six tries.", "checked": today, "daily": 1},
+        {"name": "Beyond any old", "url": "https://beyond-check-en-any-old.example.org/", "lang": "en", "kind": "words", "line": "Make words from seven letters, any time.", "checked": "2026-10-01", "daily": 0},
+        {"name": "Beyond daily old", "url": "https://beyond-check-en-daily-old.example.org/", "lang": "en", "kind": "words", "line": "Guess the word of the day in six tries.", "checked": "2026-10-02", "daily": 1},
+        {"name": "Beyond cualquier", "url": "https://beyond-check-es-any.example.org/", "lang": "es", "kind": "words", "line": "Forma palabras cuando quieras.", "checked": "2026-10-03", "daily": 0},
+        {"name": "Beyond عربي", "url": "https://beyond-check-ar-any.example.org/", "lang": "ar", "kind": "words", "line": "كوّن كلمات متى شئت.", "checked": "2026-10-03", "daily": 0},
+    ]
+    r = admin_api("/admin/import", {"key": ADMIN, "games": plant})
+    ok(r.get("added") == len(plant), "24: the planted games are listed, with their marks", r)
+    try:
+        section_beyond_pages(b)
+    finally:
+        sql("DELETE FROM adds WHERE game IN (SELECT id FROM games WHERE url LIKE 'https://beyond-check-%'); DELETE FROM reports WHERE game IN (SELECT id FROM games WHERE url LIKE 'https://beyond-check-%'); "
+            "DELETE FROM counts WHERE game IN (SELECT id FROM games WHERE url LIKE 'https://beyond-check-%'); "     # its players too, so Numbers' totals still agree (section 12)
+            "DELETE FROM queue WHERE game IN (SELECT id FROM games WHERE url LIKE 'https://beyond-check-%'); DELETE FROM games WHERE url LIKE 'https://beyond-check-%'; DELETE FROM nets; DELETE FROM seen;")
+
+
+def section_beyond_pages(b):
+    ids = {r["name"]: r for r in sql("SELECT id, name, slug, daily FROM games WHERE url LIKE 'https://beyond-check-%'")}
+    ok(len(ids) == 6 and ids["Beyond any old"]["daily"] == 0 and ids["Beyond daily old"]["daily"] == 1, "24: the marks are in the database", ids)
+    rq = b.new_context(user_agent=UA).request
+    for i in range(3):                                    # the old game to play any time has players; it still goes after every daily one
+        rq.post(B + "/api/hit", data=json.dumps({"game": ids["Beyond any old"]["id"], "id": ("byd" + str(i)).ljust(21, "x") + "A"}),
+                headers={"Content-Type": "application/json", "Origin": B, "CF-Connecting-IP": "10.24.0.%d" % (i + 1)})
+    api = json.loads(PG_API("/api/en/games?kind=words&n=100&r=" + RUN + "b"))["games"]
+    daily_of = {g["id"]: g["daily"] for g in api}
+    ok(daily_of.get(ids["Beyond any old"]["id"]) == 0 and daily_of.get(ids["Beyond daily old"]["id"]) == 1, "24: the API marks each game", [daily_of.get(ids[n]["id"]) for n in ids if n.startswith("Beyond") and ids[n]["id"] in daily_of])
+    # -- the order on the kind page (both Workers): places 1-2 the newest, then every daily game before the rest
+    for base, who in ((B, "shown"), (QUIET_B, "quiet")):
+        ctx, pg = new(b, 1280)
+        pg.goto(base + "/en/words/?r=" + RUN, wait_until="networkidle")
+        order = pg.evaluate("[...document.querySelectorAll('.tiles-all > li.tile:not(.tile-lg)')].map((li) => li.dataset.game)")
+        known = [g for g in order if g in daily_of]
+        first_any = next((i for i, g in enumerate(known[2:]) if daily_of[g] == 0), None)
+        after = [g for g in known[2:][first_any:]] if first_any is not None else []
+        ok(set(known[:2]) == {ids["Beyond any new"]["id"], ids["Beyond daily new"]["id"]}, f"24 {who}: places 1 and 2 are the two newest, daily or not", known[:2])
+        ok(first_any is not None and all(daily_of[g] == 0 for g in after) and ids["Beyond any old"]["id"] in after,
+           f"24 {who}: from place 3 every daily game comes before the rest (the old one with players too)", [daily_of[g] for g in known[2:]][-8:])
+        lede = pg.evaluate("document.querySelector('.lede-kind').textContent")
+        ok(lede.endswith(WORDS["en"]["seo.more"]), f"24 {who}: the English Words page's line gets its second half", lede)
+        clean(pg, f"24 kind {who}")
+        ctx.close()
+    # -- the dice: daily games only
+    dice = [p[0] for p in json.loads(PG_API("/api/en/dice?r=" + RUN))["games"]]
+    ok(ids["Beyond daily old"]["id"] in dice and ids["Beyond any old"]["id"] not in dice and ids["Beyond any new"]["id"] not in dice, "24: the dice's list holds the daily games only", len(dice))
+    # -- the lines under the names: English gets "and more"; Spanish and Arabic keep their own lines alone while seo.more is English there
+    for lang in ("en", "es", "ar"):
+        for w in (320, 390, 1280):
+            for scheme in ("light", "dark"):
+                ctx, pg = new(b, w, scheme)
+                tag = f"24 lede {lang} {w} {scheme}"
+                pg.goto(QUIET_B + f"/{lang}/?r=" + RUN, wait_until="networkidle")
+                m = pg.evaluate("() => ({ lede: document.querySelector('.lede').textContent, desc: document.querySelector('meta[name=description]').content, title: document.title })")
+                own = WORDS[lang]["seo.more"] != WORDS["en"]["seo.more"] or lang == "en"
+                ok(m["lede"].endswith(WORDS[lang]["seo.more"]) == own and m["desc"].endswith(WORDS[lang]["seo.more"]) == own,
+                   tag + (": the line and the description end with seo.more" if own else ": no English sentence after the language's own line"), m)
+                ok(WORDS[lang]["seo.daily"] in m["title"], tag + ": the title keeps Daily games", m["title"])
+                cuts = pg.evaluate(LINECUT, [lang, ".lede, .brand-lang, .brand-by"])
+                ok(not cuts["bad"], tag + ": no word cut", cuts["bad"][:3])
+                bx = pg.evaluate(BOXES); ok(not bx, tag + ": nothing outside its box", bx[:4])
+                if lang == "en" and w == 390: pg.screenshot(path=os.path.join(SHOTS, f"beyond-lede-en-390-{scheme}.png"), clip={"x": 0, "y": 0, "width": 390, "height": 300})
+                clean(pg, tag)
+                ctx.close()
+    # -- a game page that is not daily: "Play any time" under its line; Claim still in the first screen of a phone; a daily one: none
+    for lang, name in (("en", "Beyond any old"), ("ar", "Beyond عربي"), ("en", "Beyond daily old")):
+        slug = ids[name]["slug"]
+        for w in (320, 390, 1280):
+            for scheme in ("light", "dark"):
+                for stretch in (False, True):
+                    ctx, pg = new(b, w, scheme)
+                    tag = f"24 game {lang} {slug} {w} {scheme}" + (" stretched" if stretch else "")
+                    pg.goto(QUIET_B + f"/{lang}/g/{slug}/?r=" + RUN, wait_until="networkidle")
+                    if stretch: pg.evaluate(STRETCH)
+                    a = pg.evaluate(ANY)
+                    if ids[name]["daily"] == 1:
+                        ok(not a["shown"], tag + ": a daily game says nothing more", a)
+                    else:
+                        ok(a["shown"] and a["text"] == WORDS[lang]["anytime"] and a["under"] and a["beforePlay"] and a["inside"] and not a["cut"],
+                           tag + ": Play any time under its line, before Play, whole", a)
+                        ok((a["lang"] == "en") == (lang != "en" and WORDS[lang]["anytime"] == WORDS["en"]["anytime"]), tag + ": English is marked lang=en on another language's page", a["lang"])
+                        if w < 700 and not stretch: ok(a["claimBottom"] is not None and a["claimBottom"] <= a["vh"], tag + ": Claim still in the first screen", a)
+                    if lang == "ar": ok(pg.evaluate("document.documentElement.dir") == "rtl", tag + ": right to left")
+                    cuts = pg.evaluate(LINECUT, [lang, ".game-any, .game-line, .game-name, .game-meta"])
+                    ok(not cuts["bad"], tag + ": no word cut", cuts["bad"][:3])
+                    bx = pg.evaluate(BOXES); ok(not bx, tag + ": nothing outside its box", bx[:4])
+                    if not stretch and w in (390, 1280) and name != "Beyond daily old": pg.screenshot(path=os.path.join(SHOTS, f"beyond-any-{lang}-{w}-{scheme}.png"), clip={"x": 0, "y": 0, "width": w, "height": 640 if w < 700 else 560})
+                    clean(pg, tag)
+                    ctx.close()
+    # -- the add sheet's switch: on by default, after the kinds, 44 px, whole; its knob at the end when on (from the right in Arabic);
+    #    sent off, the game waits in the queue as one to play any time; reopened, it is on again
+    for lang in ("es", "en", "ar"):
+        for w in (320, 390, 1280):
+            for scheme in ("light", "dark"):
+                for stretch in (False, True):
+                    ctx, pg = new(b, w, scheme)
+                    own_address(ctx)
+                    tag = f"24 sheet {lang} {w} {scheme}" + (" stretched" if stretch else "")
+                    pg.goto(B + f"/{lang}/?r=" + RUN, wait_until="networkidle")
+                    pg.click(".add-top"); pg.wait_for_timeout(150)
+                    if stretch: pg.evaluate(STRETCH)
+                    s1 = pg.evaluate(SWITCH)
+                    ok(s1 and s1["checked"] and s1["role"] == "switch" and s1["h"] >= 44 and s1["after"] and s1["before"] and s1["swIn"] and s1["swFirst"] and not s1["cut"],
+                       tag + ": the switch, on, after the kinds and before the name, 44 px, whole", s1)
+                    ok(s1 and (s1["tx"] == (-18 if s1["dir"] == "rtl" else 18)), tag + ": on, its knob at the end (from the right in right to left)", s1 and s1["tx"])
+                    ok(s1 and s1["text"].startswith(WORDS[lang]["f.daily"]) and (s1["lang"] == "en") == (lang != "en" and WORDS[lang]["f.daily"] == WORDS["en"]["f.daily"]),
+                       tag + ": its word, marked English where it is", s1 and (s1["text"], s1["lang"]))
+                    bx = pg.evaluate(BOXES); ok(not bx, tag + ": nothing outside its box", bx[:4])
+                    acc = pg.evaluate(ACCNAME); ok(not acc, tag + ": every control named", acc[:3])
+                    if not stretch:
+                        pg.focus("#sheet-add .fld-daily input"); pg.keyboard.press("Space"); pg.wait_for_timeout(250)
+                        s2 = pg.evaluate(SWITCH)
+                        ok(not s2["checked"] and s2["tx"] == 0, tag + ": Space turns it off, the knob at the start", s2)
+                        if w == 390 and lang in ("es", "ar"):
+                            pg.screenshot(path=os.path.join(SHOTS, f"beyond-sheet-{lang}-390-{scheme}-off.png"))
+                            pg.click("#sheet-add .fld-daily"); pg.wait_for_timeout(250)
+                            pg.screenshot(path=os.path.join(SHOTS, f"beyond-sheet-{lang}-390-{scheme}-on.png"))
+                            pg.click("#sheet-add .fld-daily"); pg.wait_for_timeout(250)
+                        if lang == "es" and w == 390 and scheme == "light":       # send it off: daily 0 in the queue
+                            u = f"https://beyond-check-add-{RUN}.example.org/"
+                            pg.fill('#sheet-add input[name="url"]', u)
+                            pg.click('#sheet-add .kind-opt:has(input[value="words"])')
+                            pg.click("#sheet-add .btn-send"); pg.wait_for_timeout(1200)
+                            ok(pg.evaluate("!document.querySelector('#sheet-add .sheet-ok').hidden"), tag + ": sent")
+                            row = sql(f"SELECT daily, status FROM games WHERE url = '{u}'")
+                            ok(row and row[0]["daily"] == 0 and row[0]["status"] == "waiting", tag + ": it waits as one to play any time (daily 0)", row)
+                            pg.click("#sheet-add .btn-done"); pg.wait_for_timeout(150); pg.click(".add-top"); pg.wait_for_timeout(150)
+                            ok(pg.evaluate(SWITCH)["checked"], tag + ": reopened, the switch is on again")
+                    clean(pg, tag)
+                    ctx.close()
+    # -- My run: a saved game to play any time stays in Yours and out of the run; the run is done when the daily ones are played
+    ctx, pg = new(b, 390)
+    pg.goto(QUIET_B + "/en/?r=" + RUN, wait_until="networkidle")
+    lg_first = pg.evaluate("(document.querySelector('.row-lg:not(.row-lg-en) li.tile') || {}).dataset.game")
+    ctx.close()
+    star = [ids["Beyond daily new"]["id"], ids["Beyond any old"]["id"], ids["Beyond daily old"]["id"]]
+    def mine(played):
+        return {"portal.mine": json.dumps({"v": 1, "star": star, "played": played})}
+    local_today = datetime.now().strftime("%Y-%m-%d")              # the device's own day (the browser runs on this computer's clock)
+    for played, want in (({}, "start"), ({lg_first: local_today, star[0]: local_today, star[2]: local_today}, "done")):
+        for w in (320, 1280):
+            ctx, pg = new(b, w, storage=mine(played))
+            tag = f"24 run {w} {want}"
+            pg.goto(QUIET_B + "/en/?r=" + RUN, wait_until="networkidle"); pg.wait_for_timeout(400)
+            m = pg.evaluate("""() => ({ mine: [...document.querySelectorAll('#row-mine li.tile')].map((li) => [li.dataset.game, li.hasAttribute('data-any')]),
+              run: document.getElementById('run').hidden ? null : [document.getElementById('run').dataset.game, document.querySelector('#run .run-t').textContent],
+              done: document.getElementById('run-done').hidden ? null : document.querySelector('#run-done .run-t').textContent,
+              saved: JSON.parse(localStorage.getItem('portal.run') || 'null') })""")
+            ok([x[0] for x in m["mine"]][:3] == star and [x[1] for x in m["mine"]][:3] == [False, True, False], tag + ": Yours shows the three saved first, the one to play any time marked for the run only", m["mine"])
+            listed = [x["id"] for x in (m["saved"] or {}).get("list", [])]
+            ok(star[1] not in listed and listed[:1] == [lg_first] and set(listed[1:]) == {star[0], star[2]}, tag + ": the run is Logicers' first game and the two daily ones", listed)
+            if want == "start": ok(m["run"] and m["run"][0] != star[1] and m["run"][1] == "3", tag + ": Next game, three in the run", m["run"])
+            else: ok(m["run"] is None and m["done"] == "3/3", tag + ": all played today, though the one to play any time was not", m)
+            clean(pg, tag)
+            ctx.close()
+    # -- the queue: the rule on top; the cards show and flip the mark; a Not daily report is a mark change; Reject without Not daily
+    for w in (390, 1280):
+        ctx, pg = new(b, w)
+        tag = f"24 queue {w}"
+        pg.goto(B + "/admin/", wait_until="networkidle")
+        rule = pg.evaluate("(document.querySelector('.admin-rule') || {}).textContent || ''")
+        ok("one short round" in rule and "no sign-up" in rule and "daily games come first" in rule and "Not daily" in rule, tag + ": the rule above the queue", rule)
+        pg.fill('#admin-key input[name="key"]', ADMIN); pg.click("#admin-key .btn-send"); pg.wait_for_selector(".card", timeout=10000)
+        todo = pg.evaluate("""() => [...document.querySelectorAll('.card')].map((c) => ({ url: (c.querySelector('.card-url') || {}).textContent,
+          daily: (c.querySelector('input[name=daily]') || {}).checked, tags: (c.querySelector('.card-tags') || {}).textContent,
+          reasons: [...c.querySelectorAll('select[name=reason] option')].map((o) => o.textContent) }))""")
+        mine_c = next((c for c in todo if c["url"] and "beyond-check-add-" in c["url"]), None)
+        ok(mine_c and mine_c["daily"] is False and "any time" in mine_c["tags"] and "Not daily" not in mine_c["reasons"] and "Not a game" in mine_c["reasons"],
+           tag + ": the sent game's card: New puzzle every day off, 'any time' among its tags, Reject without Not daily", mine_c)
+        pg.click('.admin-filter[data-filter="all"]'); pg.wait_for_timeout(600)
+        gid = ids["Beyond daily old"]["id"]
+        card = pg.locator(f'.card[data-id="{gid}"]')
+        ok(card.count() == 1, tag + ": the daily game's card in All")
+        if card.count():
+            card.locator("input[name=daily]").uncheck(); card.locator("button", has_text="Save changes").click(); pg.wait_for_timeout(700)
+            ok(sql(f"SELECT daily FROM games WHERE id = '{gid}'")[0]["daily"] == 0, tag + ": turned off and saved: daily 0")
+            card = pg.locator(f'.card[data-id="{gid}"]')
+            card.locator("input[name=daily]").check(); card.locator("button", has_text="Save changes").click(); pg.wait_for_timeout(700)
+            ok(sql(f"SELECT daily FROM games WHERE id = '{gid}'")[0]["daily"] == 1, tag + ": and on again: daily 1")
+            hs = pg.evaluate(f"""() => {{ const c = document.querySelector('.card[data-id="{gid}"] .fld-check'); return c ? Math.round(c.getBoundingClientRect().height) : 0; }}""")
+            ok(hs >= 44, tag + ": the card's switch is 44 px high", hs)
+        # a Not daily report
+        sql("DELETE FROM reports WHERE game = '" + gid + "'; DELETE FROM queue WHERE game = '" + gid + "' AND kind = 'report';")
+        for i in range(2):
+            rq.post(B + "/api/report", data=json.dumps({"game": gid, "reason": "notdaily", "browser": ("bydr" + str(w) + str(i)).ljust(21, "x") + "A"}),
+                    headers={"Content-Type": "application/json", "Origin": B, "CF-Connecting-IP": "10.24.1.%d" % (i + 1)})
+        pg.click('.admin-filter[data-filter="reports"]'); pg.wait_for_timeout(700)
+        rc = pg.locator(f'.card[data-id="{gid}"]')
+        btn = rc.locator("button", has_text="Mark not daily")
+        ok(rc.count() == 1 and btn.count() == 1, tag + ": the Not daily report's card offers Mark not daily")
+        if btn.count():
+            btn.click(); pg.wait_for_timeout(700)
+            row = sql(f"SELECT daily, status, (SELECT COUNT(*) FROM reports WHERE game = '{gid}' AND done = 0) AS open FROM games WHERE id = '{gid}'")[0]
+            ok(row["daily"] == 0 and row["status"] == "listed" and row["open"] == 0, tag + ": a mark change, never a removal: still listed, daily 0, the report closed", row)
+            sql(f"UPDATE games SET daily = 1 WHERE id = '{gid}'")
+        bx = pg.evaluate(BOXES); ok(not bx, tag + ": nothing outside its box", bx[:4])
+        if w == 1280: pg.screenshot(path=os.path.join(SHOTS, "beyond-queue-1280.png"), clip={"x": 0, "y": 0, "width": 1280, "height": 900})
+        clean(pg, tag)
+        ctx.close()
+    # -- About: the rule
+    ctx, pg = new(b, 390)
+    pg.goto(QUIET_B + "/about/?r=" + RUN, wait_until="networkidle")
+    t = pg.evaluate("document.querySelector('.about').textContent")
+    ok("one short round" in t and "daily games come first" in t and "Play any time" in t, "24 about: the rule, in one sentence", t[:300])
+    clean(pg, "24 about")
+    ctx.close()
+
+
 def only_j(k=False):
     global PG_API
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=os.environ.get("CHROME") or None, args=["--no-sandbox"])
         api_ctx = b.new_context(user_agent=UA)
         PG_API = lambda path: api_ctx.request.get(B + path).text()
-        section_q4(b) if "--only-q4" in sys.argv else section_tail(b) if "--only-tail" in sys.argv else section_frame(b) if "--only-frame" in sys.argv else section_inside(b) if "--only-inside" in sys.argv else section_q3(b) if "--only-q3" in sys.argv else section_m(b) if "--only-m" in sys.argv else section_s(b) if "--only-s" in sys.argv else section_r(b) if "--only-r" in sys.argv else section_q(b) if "--only-q" in sys.argv else section_x(b) if "--only-x" in sys.argv else section_n(b) if "--only-n" in sys.argv else section_l(b) if "--only-l" in sys.argv else section_k(b) if k else section_j(b)
+        section_beyond(b) if "--only-beyond" in sys.argv else section_q4(b) if "--only-q4" in sys.argv else section_tail(b) if "--only-tail" in sys.argv else section_frame(b) if "--only-frame" in sys.argv else section_inside(b) if "--only-inside" in sys.argv else section_q3(b) if "--only-q3" in sys.argv else section_m(b) if "--only-m" in sys.argv else section_s(b) if "--only-s" in sys.argv else section_r(b) if "--only-r" in sys.argv else section_q(b) if "--only-q" in sys.argv else section_x(b) if "--only-x" in sys.argv else section_n(b) if "--only-n" in sys.argv else section_l(b) if "--only-l" in sys.argv else section_k(b) if k else section_j(b)
         b.close()
     print(f"\n{passes} passed, {len(fails)} failed")
     sys.exit(1 if fails else 0)
@@ -3992,4 +4249,4 @@ def only_j(k=False):
 
 PG_API = None
 if __name__ == "__main__":
-    only_j("--only-k" in sys.argv) if any(a.startswith("--only-j") or a in ("--only-k", "--only-l", "--only-n", "--only-x", "--only-q", "--only-r", "--only-s", "--only-m", "--only-q3", "--only-inside", "--only-frame", "--only-tail", "--only-q4") for a in sys.argv) else main()
+    only_j("--only-k" in sys.argv) if any(a.startswith("--only-j") or a in ("--only-k", "--only-l", "--only-n", "--only-x", "--only-q", "--only-r", "--only-s", "--only-m", "--only-q3", "--only-inside", "--only-frame", "--only-tail", "--only-q4", "--only-beyond") for a in sys.argv) else main()

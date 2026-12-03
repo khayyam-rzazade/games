@@ -5,7 +5,10 @@
    (portal.review), so the weekly task can open the queue; the admin key is never written anywhere. A remembered key that
    turns out not to be a review key is forgotten at once.
    The page's CSP requires Trusted Types with the one policy "portal-admin", made here and never used for HTML: every card
-   is built with the DOM (createElement, textContent), so nothing a sender wrote can become markup. */
+   is built with the DOM (createElement, textContent), so nothing a sender wrote can become markup.
+   Chat Beyond, 3 Dec 2026: each card shows the daily mark ("New puzzle every day", a switch that goes with List, Show again and Save
+   changes; "any time" among its tags when off), a "Not daily" report gets "Mark not daily" (the mark off, the report closed: a mark
+   change, not a removal), and Reject no longer offers "Not daily" (the rule above the cards: pages.js RULE). */
 (function () {
   "use strict";
   var doc = document;
@@ -19,7 +22,7 @@
   try { D = JSON.parse(doc.getElementById("pl-data").textContent) || {}; } catch (e) { D = {}; }
   var KINDS = D.kinds || ["words", "numbers", "maps", "knowledge", "music", "screen", "sport", "other"];
   var LANGS = D.langs || [];
-  var REJECT = D.reasons || ["notdaily", "notgame", "broken", "unsafe", "copy", "other"];
+  var REJECT = D.reasons || ["notgame", "broken", "unsafe", "copy", "other"];   // "Not daily" is a mark, not a reason (chat Beyond, 3 Dec 2026)
   var ENDONYM = {};
   LANGS.forEach(function (l) { ENDONYM[l.code] = l.endonym; });
   var REMEMBER = "portal.review";
@@ -40,7 +43,7 @@
     here: "Another game has this address in this language.", admin_only: "Only the admin key can do this.", logicers: "Logicers' own games change in src/logicers.js.",
     reason: "Choose a reason first.", action: "Not possible for this game now.", nogame: "This game is gone.", origin: "Open this page from play.logicers.com.",
   };
-  var FIELD = { kind: "the kind", name: "the name", line: "the line (at most 60 characters)", lang: "the language", url: "the address (https only)", maker: "the maker" };
+  var FIELD = { kind: "the kind", name: "the name", line: "the line (at most 60 characters)", lang: "the language", url: "the address (https only)", maker: "the maker", daily: "New puzzle every day" };
   function say(j) {
     if (!j) return WORDS.server;
     if (j.e === "field") return "Fill in " + (FIELD[j.field] || j.field) + ".";
@@ -267,7 +270,7 @@
     a.appendChild(head);
 
     var tags = el("div", "card-tags");
-    [ (ENDONYM[c.lang] || c.lang) + " (" + c.lang + ")", c.kind, c.status, c.source, "sent " + when(c.made).slice(0, 10),
+    [ (ENDONYM[c.lang] || c.lang) + " (" + c.lang + ")", c.kind, c.daily === 0 ? "any time (not daily)" : "", c.status, c.source, "sent " + when(c.made).slice(0, 10),
       c.listed_at ? "listed " + when(c.listed_at).slice(0, 10) : "", c.hits ? c.hits + " players in all" : "" ]
       .filter(Boolean).forEach(function (t) { tags.appendChild(el("span", null, t)); });
     a.appendChild(tags);
@@ -329,11 +332,16 @@
       paintCount();
       fs.appendChild(field("Kind", fKind));
       fs.appendChild(field("Language", fLang));
+      /* the daily mark (chat Beyond, 3 Dec 2026): on, a new puzzle every day; off, a game of the same pattern to play any time. It goes
+         with List, Show again and Save changes; the nightly look never changes it */
+      var fDaily = el("input"); fDaily.type = "checkbox"; fDaily.name = "daily"; fDaily.checked = c.daily !== 0; fDaily.setAttribute("role", "switch");
+      var dBox = el("label", "fld fld-check fld-wide"); dBox.appendChild(fDaily); dBox.appendChild(el("span", "fld-l", "New puzzle every day" + (c.daily_known ? "" : " (not said: daily)")));
       fs.appendChild(field("Name, as the maker writes it", fName));
       fs.appendChild(field("Maker (if the page shows one)", fMaker));
       var lineBox = field("One line in the game's language: what you do (at most 60)", fLine, true);
       lineBox.appendChild(count);
       fs.appendChild(lineBox);
+      fs.appendChild(dBox);                                  // under the line, the whole width
       /* a game that has been on the list keeps its address unless the admin key changes it (a page the weekly run opens
          could ask it to point the game elsewhere) */
       if (role !== "admin" && c.listed_at) { fUrl.readOnly = true; fUrl.setAttribute("aria-readonly", "true"); fUrl.title = "Only the admin key changes the address of a listed game."; }
@@ -346,6 +354,8 @@
       if (lg) return undefined;
       var out = {}, f = { kind: fKind.value, lang: fLang.value, name: fName.value.trim(), maker: fMaker.value.trim(), line: fLine.value.trim(), url: fUrl.value.trim() };
       Object.keys(f).forEach(function (x) { if (f[x] !== (c[x] || "")) out[x] = f[x]; });
+      var dv = fDaily.checked ? 1 : 0;
+      if (dv !== (c.daily === 0 ? 0 : 1)) out.daily = dv;
       return out;
     };
     var btn = function (text, cls, fn) { var b = el("button", "btn" + (cls ? " " + cls : ""), text); b.type = "button"; b.addEventListener("click", fn); acts.appendChild(b); return b; };
@@ -364,6 +374,8 @@
     }
     if (!lg && c.pic_wait) { btn("Show this logo", "btn-send", function () { act(a, c, "pic_ok"); }); btn("Refuse the logo", "", function () { act(a, c, "pic_no"); }); }
     if (!lg && c.pic) btn("Take the logo off", "", function () { act(a, c, "pic_off"); });
+    /* a "Not daily" report is a mark change, never a removal (chat Beyond, 3 Dec 2026): the mark goes off and the report closes */
+    if (!lg && c.daily !== 0 && c.reports && c.reports.reasons && c.reports.reasons.notdaily) btn("Mark not daily", "btn-send", function () { act(a, c, "done", { daily: 0 }); });
     if ((c.rows || []).length) btn("Done", "", function () { act(a, c, "done"); });
     if (!lg && role === "admin") {
       if (c.crown) btn("Take the crown off", "", function () { act(a, c, "nocrown"); });   // the game of the week (chat J, 20 Nov 2026)
@@ -379,7 +391,7 @@
     return a;
   }
   function note(p, text, ok) { p.textContent = text; p.classList.toggle("is-ok", !!ok); p.hidden = !text; }
-  var DONE = { list: "Listed.", show: "Back on the list.", reject: "Rejected.", leave: "Left for Khayyam.", edit: "Saved.", done: "Closed.", hide: "Hidden.",
+  var DONE = { list: "Listed.", show: "Back on the list.", reject: "Rejected.", leave: "Left for Khayyam.", edit: "Saved.", done: "Closed.", hide: "Hidden.", notdaily: "Marked not daily; the report is closed.",
     nocrown: "The crown is off.", pic_ok: "The logo is shown.", pic_no: "The logo is refused.", pic_off: "The logo is off.",
     frame_off: "Playing here is off.", frame_on: "Playing here is on." };
   function act(cardEl, c, action, fields, reason) {
@@ -398,7 +410,7 @@
       if (j.deleted || action === "told") { cardEl.parentNode.removeChild(cardEl); refreshCounts(); return; }
       var fresh = card(j.card);
       cardEl.parentNode.replaceChild(fresh, cardEl);
-      note($(".card-msg", fresh), (DONE[action] || "Done.") + (j.opened && j.opened.length ? " Opened: " + j.opened.join(", ") + "." : ""), true);
+      note($(".card-msg", fresh), (DONE[action === "done" && fields && fields.daily === 0 ? "notdaily" : action] || "Done.") + (j.opened && j.opened.length ? " Opened: " + j.opened.join(", ") + "." : ""), true);
       refreshCounts();
     });
   }

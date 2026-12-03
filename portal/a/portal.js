@@ -10,13 +10,16 @@
        /api/<lang>/games?ids=, the Save buttons, the tick of a game played today
      - the streak (portal.mine.streak: the days in a row on which a game was played from here, the device's own day; a flame and
        the number on the Yours row from 1, grey until today's first game), the run (the Yours row's one-tap run through
-       Logicers' first game and your games, each once a day) and the dice (a random game of the language, from /api/<lang>/dice)
+       Logicers' first game and your games, each once a day) and the dice (a random game of the language, from /api/<lang>/dice);
+       both take daily games only (chat Beyond, 3 Dec 2026: the dice's list has no other, and the run leaves out a Yours game marked
+       daily 0)
      - the game of the week (chat J, 20 Nov 2026, plan 2.20): the games played this UTC week (portal.mine.week), the vote on a
        game's page (shown once this device played that game this week; one vote a language and week, final: portal.vote keeps
        { <lang>: { w: the week's Monday, g: the game } }), and the crown on the coins the API marks
      - the language: a language's page is remembered (portal.lang); the wall puts it, or the browser's language, first; the
        language button of a language's page opens the list of the open languages (a sheet, as Add a game: chat K, 20 Nov 2026)
-     - the sheets (add a game, report) with every error, and More on a kind's page
+     - the sheets (add a game, report) with every error, and More on a kind's page; the add sheet sends its switch "New puzzle every
+       day" as daily 1 or 0 (chat Beyond)
      - search (chat S, 24 Nov 2026): the magnifier of a language with 40 games or more opens a sheet that finds a game by its
        name, its maker or its kind, on the device (the one matching function below, "fold"); a search that finds nothing is
        sent once, as words only (/api/miss), to see which games are missing
@@ -339,7 +342,8 @@
   }
   /* the run: Logicers' first game (where the page has Logicers in its own language), then Yours in its order, each once; the
      link goes to the first not played today. A tap on it counts as any Play does. Held still for a moment after a tap on
-     it, so the tab it opens gets the address it had when it was tapped. */
+     it, so the tab it opens gets the address it had when it was tapped. Daily games only (chat Beyond, 3 Dec 2026: a run is a daily
+     routine): a Yours game to play any time (data-any) stays in the row and out of the run. */
   var held = false;
   /* run-next: from here */
   /* Where a game opens and which game a run goes to next (chat Inside, 27 Nov 2026; server/portal/test/test_inside.mjs runs this
@@ -366,7 +370,7 @@
     var out = [], seen = {};
     function add(li) {                                      // the game's own address: a Yours tile keeps it (data-url); a Logicers coin is it
       var id = li && li.getAttribute("data-game"), a = li && $(".tile-a", li), u = li && (li.getAttribute("data-url") || (a && a.getAttribute("href")));
-      if (!id || !u || seen[id] || !SAFE.test(u)) return;
+      if (!id || !u || seen[id] || !SAFE.test(u) || li.hasAttribute("data-any")) return;   // a run is a daily routine: daily games only (chat Beyond)
       var ins = li.getAttribute("data-inside") || "";          // a game that plays inside Play (chat Inside): its inside page
       seen[id] = 1; out.push({ id: id, url: u, inside: INSIDE.test(ins) ? ins : "" });
     }
@@ -497,6 +501,7 @@
     li.setAttribute("data-kind", g.kind);
     if (g.url) li.setAttribute("data-url", g.url);
     if (g.inside && INSIDE.test(g.inside)) li.setAttribute("data-inside", g.inside);   // for My run (chat Inside)
+    if (g.daily === 0) li.setAttribute("data-any", "");    // a game to play any time: no mark on the coin, but My run leaves it out (chat Beyond)
     var page = "/" + (g.lang || LANG) + "/g/" + encodeURIComponent(g.slug) + "/";
     a.setAttribute("href", g.logicers ? g.url : page);
     nm.setAttribute("href", g.logicers ? g.url : page);
@@ -763,6 +768,7 @@
     try { u = new URL(raw); } catch (e) { u = null; }
     var langEl = form.elements.namedItem("lang"), kindEl = $('input[name="kind"]:checked', form), email = form.elements.namedItem("email");
     var nameEl = form.elements.namedItem("name"), hpEl = form.elements.namedItem("pl_x9");   // the robots' field (its name no autofill knows)
+    var dailyEl = form.elements.namedItem("daily");          // "New puzzle every day", on by default (chat Beyond, 3 Dec 2026)
     var first = null;
     if (!u || u.protocol !== "https:" || !/\./.test(u.hostname)) { showErr(form, "link"); invalid(urlIn); first = first || urlIn; }
     if (langEl && !langEl.value) { invalid(langEl); first = first || langEl; }
@@ -770,7 +776,7 @@
     if (email && email.value.trim() && !email.checkValidity()) { invalid(email); first = first || email; }
     if (first) { first.focus(); return; }
     busy(form, true);
-    post("/api/add", { url: raw, lang: langEl ? langEl.value : LANG, kind: kindEl.value, name: nameEl ? (nameEl.value || "").trim() : "",
+    post("/api/add", { url: raw, lang: langEl ? langEl.value : LANG, kind: kindEl.value, daily: dailyEl && !dailyEl.checked ? 0 : 1, name: nameEl ? (nameEl.value || "").trim() : "",
       email: (email.value || "").trim(), hp: hpEl ? hpEl.value : "" })
       .then(function (j) {
         busy(form, false);

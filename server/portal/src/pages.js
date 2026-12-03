@@ -42,7 +42,8 @@
                   portal.js once this device played the game this UTC week; aria-pressed once voted) .vote-i .vote-ok .vote-t
                   .game-ico  .game-body  .game-head
                   .game-name  .game-meta  .game-kind-a  .game-dot  .game-maker  .game-line  .game-nums  .num .num-today
-                  .num-all (each hidden while 0)  .num-w  .num-n (data-count="today" | "all")  .game-acts  .btn-play
+                  .num-all (each hidden while 0)  .num-w  .num-n (data-count="today" | "all")  .game-any (a game that is not daily:
+                  "Play any time" under its line; chat Beyond, 3 Dec 2026)  .game-acts  .btn-play
                   .game-star  .row-lg-game (two Logicers tiles)  .game-foot  .btn-report  .yours-q  .mail (the address, plain
                   text)
      not found    .nf
@@ -76,7 +77,8 @@
                   round in a right-to-left page)
      sheets       dialog.sheet  .sheet-add  .sheet-report  .sheet-langs (the open languages: .sheet-box .lang-opts .lang-opt
                   .lang-opt-t; the page's own has aria-current="page")  .sheet-form (.is-sent once sent)  .sheet-grab  .sheet-h  .sheet-x
-                  (close)  .fld  .fld-l  .fld-opt  .fld-link .fld-lang .fld-kind .fld-name .fld-email  .fld-two  .kinds (the
+                  (close)  .fld  .fld-l  .fld-opt  .fld-link .fld-lang .fld-kind .fld-name .fld-email  .fld-daily (the add sheet's switch
+                  "New puzzle every day", on by default, with .sw its drawing; chat Beyond)  .fld-two  .kinds (the
                   eight kind buttons)  .kind-opt  .kind-opt-t  .reasons  .reason-opt  .hp (the robots' field: out of sight and
                   out of reach)  .sheet-err (data-e="link" | "here" | "busy"; hidden until needed)  .sheet-here (the "here" one:
                   .sheet-here-t its words, .sheet-claim Claim for a listed game no maker has claimed; chat N)  .sheet-ok (thanks; hidden)
@@ -84,7 +86,7 @@
                   built by portal.js from #tpl-tile) .find-nf .find-nf-t (nothing found, with Add a game))
      templates    template#tpl-tile (one tile, for the Yours row and the kind page's More)
      helpers      .vh (visually hidden, read by screen readers)
-     admin        .admin .admin-top .admin-h .admin-key .admin-bar .admin-role .admin-remember .admin-lock .admin-filters
+     admin        .admin .admin-top .admin-h .admin-rule (the rule, one sentence; chat Beyond) .admin-key .admin-bar .admin-role .admin-remember .admin-lock .admin-filters
                   .admin-filter (data-filter) .admin-filter-n .admin-cards .admin-more .admin-msg  (the cards: admin.js)
    Icons: <svg><use href="/a/icons.svg?v=…#ID"> with the ids k-words k-numbers k-maps k-knowledge (a light bulb) k-music
    k-screen k-sport (a trophy) k-other (the kinds) and i-star (Save: a bookmark) i-plus i-globe i-close i-play i-flag i-more
@@ -94,13 +96,13 @@
    data-star, data-lang, data-e, data-more, data-from, data-filter, data-vote. */
 import { LANGS, LANG, htmlLang, numTag, nameParts, pageName, byEndonym } from "./langs.js";
 import { WORDS, wordsOf, word, num, aroundN, withN, fill, OWN_WORDS, isEnglish, pluralTag } from "./words.js";
-import { KINDS, picUrl, lgLogo, NUM_DAYS, indexable, SEARCH_MIN, insideOf, RACE_MIN } from "./db.js";
+import { KINDS, picUrl, lgLogo, NUM_DAYS, indexable, SEARCH_MIN, insideOf, RACE_MIN, isDaily } from "./db.js";
 import { ring, dayAdd, LOOKS, LOOK_DEFAULT, setLook, getLook } from "./util.js";
 import { lgEn } from "./logicers.js";
 import { HUBS, PDL_CHECKED, PDL_CHECKED_TEXT } from "./playdle.js";
 
 /* the static files under /a/, with the start of their SHA-256 as a stamp (npm run stamp writes this line; a test checks it) */
-export const ASSET = { css: "/a/portal.css?v=cab9809393", js: "/a/portal.js?v=e560ac1c39", admin: "/a/admin.js?v=7f220fe019", icons: "/a/icons.svg?v=c337aa1e5b", icon: "/a/icon.svg?v=adb3f8129b", maker: "/a/maker.js?v=7691685761" };
+export const ASSET = { css: "/a/portal.css?v=6c90d122e1", js: "/a/portal.js?v=c1d5b6c805", admin: "/a/admin.js?v=f193a7772a", icons: "/a/icons.svg?v=c337aa1e5b", icon: "/a/icon.svg?v=adb3f8129b", maker: "/a/maker.js?v=7691685761" };
 /* how many tiles a row shows before More (the rest is on the kind page) */
 export const ROW_MAX = 12;
 /* how many tiles a kind page shows before its More button (portal.js asks /api/<lang>/games for the rest): full lines at
@@ -164,6 +166,30 @@ const icon = (id, cls) => `<svg class="ico${cls ? " " + cls : ""}" aria-hidden="
 const T = (lang, key) => esc(word(lang, key));
 /* a word with marks filled by markup (each value given here is markup already; the word itself is escaped first) */
 const TM = (lang, key, marks) => esc(word(lang, key)).replace(/\{([a-z]+)\}/g, (m, k) => (marks && Object.prototype.hasOwnProperty.call(marks, k) ? marks[k] : m));
+/* a word that is English on this page (missing from the language's file, or still its English copy) says so for a screen reader */
+const enOf = (lang, key) => (isEnglish(lang, key) ? ' lang="en"' : "");
+
+/* ---- daily and beyond (chat Beyond, 3 Dec 2026; claude/play-big-29nov.md, phase 2) ----
+   Play lists daily games first and, with them, free games of the same pattern to play any time (one short round, in the browser, no
+   sign-up). The rule, one sentence, on the queue page and in About: */
+export const RULE = "A game here is free, plays in the browser, is in the page's language, is one short round, needs no sign-up, and has nothing adult, gambling, hateful or scammy in it; daily games come first.";
+/* does a row of games hold one that is not daily? (games.daily 0; an older row, NULL, is daily) */
+export const anyNotDaily = (games) => (games || []).some((g) => !isDaily(g));
+/* "and more": seo.more after a line (seo.lede, seo.desc, seo.kind.<kind>, seo.words_d) where the page holds a game that is not daily,
+   so nothing changes for a language with none. Only where both are in the same language: while a language's seo.more is still the
+   English copy and its line is its own, the line stays alone (no English is tacked onto a line in another language). seo.daily stays
+   "Daily games" in every title: that is what people search. */
+export function withMore(lang, base, text, any) {
+  return any && isEnglish(lang, "seo.more") === englishLine(lang, base) ? text + " " + word(lang, "seo.more") : text;
+}
+/* is this line English on the page? isEnglish, or a language of wave 4 whose line is still the English copy scripts/langs.mjs made,
+   which names the language in English ("Daily games in Kyrgyz") */
+function englishLine(lang, key) {
+  if (isEnglish(lang, key)) return true;
+  const l = LANG.get(lang), own = WORDS[lang] && WORDS[lang][key];
+  return !!(l && l.english && typeof own === "string" && typeof WORDS.en[key] === "string" && own === WORDS.en[key].replace(/\bin English\b/g, "in " + l.english));
+}
+
 /* a number's size class on a tile: the longer it is written, the smaller (portal.css; portal.js sets the same when it counts).
    Chat R: every character counts, its separators too ("1,234" and "١٬٢٣٤" are five), since a separator takes room and \D took
    Arabic and Persian digits for no digit at all; a 4-digit number was cut on a phone by 2 px. */
@@ -328,7 +354,7 @@ function headerLang(d) {
 ${brand(d, "h1")}
 ${brandBy(d)}
 ${placeLine(d)}</div>
-<p class="lede">${T(d.lang, "seo.lede")}</p>
+<p class="lede">${esc(withMore(d.lang, "seo.lede", word(d.lang, "seo.lede"), d.anyNotDaily))}</p>
 ${todayLine(d.lang, d.page_today, "page")}
 <div class="top-acts">
 ${addTop(d.lang)}
@@ -476,6 +502,8 @@ function sheetTop(L, id, title) {
 <h2 class="sheet-h" id="${id}">${title}</h2>
 <button class="sheet-x" type="button" data-close aria-label="${T(L, "close")}">${icon("i-close")}</button>`;
 }
+/* the add sheet. Chat Beyond, 3 Dec 2026: under the kinds, one switch, "New puzzle every day" (f.daily), on by default: off, the game
+   is sent as one to play any time (games.daily 0), and the queue sees it so */
 function sheetAdd(d) {
   const L = d.wall ? "en" : d.lang;
   const langField = d.wall
@@ -489,6 +517,7 @@ ${langField}
 <fieldset class="fld fld-kind"><legend class="fld-l">${T(L, "f.kind")}</legend><div class="kinds">
 ${KINDS.map((k) => `<label class="kind-opt"><input type="radio" name="kind" value="${k}" required>${icon("k-" + k)}<span class="kind-opt-t">${T(L, "cat." + k)}</span></label>`).join("\n")}
 </div></fieldset>
+<label class="fld-daily"><input type="checkbox" name="daily" value="1" role="switch" checked><span class="sw" aria-hidden="true"></span><span class="fld-l"${enOf(L, "f.daily")}>${T(L, "f.daily")}</span></label>
 <div class="fld-two">
 <label class="fld fld-name"><span class="fld-l">${T(L, "f.name")} <span class="fld-opt">· ${T(L, "f.optional")}</span></span><input name="name" maxlength="60" autocomplete="name"></label>
 <label class="fld fld-email"><span class="fld-l">${T(L, "f.email")} <span class="fld-opt">· ${T(L, "f.optional")}</span></span><input name="email" type="email" maxlength="120" autocomplete="email" spellcheck="false" dir="ltr"></label>
@@ -588,7 +617,7 @@ ${sheetAdd(d)}`;
 /* a language's page "/<lang>/" */
 export function pageLang(d) {
   d = quiet(d);
-  d = Object.assign({}, d, { page: "lang" });
+  d = Object.assign({}, d, { page: "lang", anyNotDaily: KINDS.some((k) => anyNotDaily(d.byKind[k])) });
   const kinds = kindOrder(d.byKind);
   const wanted = KINDS.filter((k) => !d.byKind[k].length);
   const name = pageName(d.lang), endonym = LANG.get(d.lang).endonym;
@@ -607,7 +636,7 @@ ${tplTile(d)}`;
   const lists = [itemList(word(d.lang, "from_logicers"), d.lgRow.map((g) => ({ url: g.url, name: g.name })))]
     .concat(kinds.map((k) => itemList(word(d.lang, "cat." + k), d.byKind[k].slice(0, ROW_MAX).map((g) => ({ url: gameUrl(d, g), name: g.name })))));
   return doc({ lang: d.lang, cls: "pl-lang", title: name + " · " + word(d.lang, "seo.daily"), canonical: d.site + "/" + d.lang + "/",
-    desc: word(d.lang, "seo.desc").replace("{lang}", endonym), jsonld: graph(lists), body,
+    desc: withMore(d.lang, "seo.desc", word(d.lang, "seo.desc").replace("{lang}", endonym), d.anyNotDaily), jsonld: graph(lists), body,
     data: pageData(d, { lgLang: d.lgLang, me: meOf(d) }) });
 }
 
@@ -622,11 +651,11 @@ function kindCount(L, n) {
 export function pageKind(d) {
   d = quiet(d);
   d = Object.assign({}, d, { page: "kind" });
-  const games = d.byKind[d.kind], shown = games.slice(0, KIND_MAX);
+  const games = d.byKind[d.kind], shown = games.slice(0, KIND_MAX), any = anyNotDaily(games);   // a kind with a game that is not daily: "and more" (chat Beyond)
   const body = `${headerSub(d)}
 <main class="main main-kind">
 <h1 class="kind-h">${icon("k-" + d.kind, "kind-ico")}<span>${T(d.lang, "cat." + d.kind)}</span>${kindCount(d.lang, games.length + (lgEn(d.lang) ? 0 : (d.lgKind || []).length))}</h1>
-<p class="lede lede-kind">${T(d.lang, "seo.kind." + d.kind)}</p>
+<p class="lede lede-kind">${esc(withMore(d.lang, "seo.kind." + d.kind, word(d.lang, "seo.kind." + d.kind), any))}</p>
 ${rowMine(d)}
 <ul class="tiles tiles-all" role="list" data-kind="${esc(d.kind)}">
 ${(d.lgKind || []).map((g) => tile(d, g, { lg: true, en: lgEn(d.lang) })).join("\n")}
@@ -646,7 +675,7 @@ ${tplTile(d)}`;
      words seo.kind.<kind>, never "Wordle"), and the line is its description, except on the Words page (seo.words_d). */
   const sw = d.kind === "words", head = sw ? word(d.lang, "seo.words_t") : cat;
   return doc({ lang: d.lang, cls: "pl-kind", title: sw ? head + " · " + name : cat + " · " + word(d.lang, "seo.daily") + " · " + name,
-    canonical: `${d.site}/${d.lang}/${d.kind}/`, desc: sw ? word(d.lang, "seo.words_d") : word(d.lang, "seo.kind." + d.kind),
+    canonical: `${d.site}/${d.lang}/${d.kind}/`, desc: sw ? withMore(d.lang, "seo.words_d", word(d.lang, "seo.words_d"), any) : withMore(d.lang, "seo.kind." + d.kind, word(d.lang, "seo.kind." + d.kind), any),
     jsonld: graph([itemList(head, shown.map((g) => ({ url: gameUrl(d, g), name: g.name })))]), body,
     data: pageData(d, { kind: d.kind, lgLang: d.lgLang, me: meOf(d) }) });
 }
@@ -679,7 +708,7 @@ ${d.crown ? `<p class="game-gotw">${icon("i-crown")}<span>${T(L, "gotw")}</span>
     : g.maker ? `<span class="game-dot" aria-hidden="true">·</span><span class="game-maker" dir="auto">${esc(g.maker)}</span>` : ""}</p>
 </div>
 ${g.line ? `<p class="game-line">${esc(g.line)}</p>` : ""}
-<p class="game-nums"${d.today || d.all ? "" : " hidden"}>${numBlock(L, "today_n", d.today, "today")} ${numBlock(L, "total_n", d.all, "all")}</p>
+${isDaily(g) ? "" : `<p class="game-any"${enOf(L, "anytime")}>${T(L, "anytime")}</p>\n`}<p class="game-nums"${d.today || d.all ? "" : " hidden"}>${numBlock(L, "today_n", d.today, "today")} ${numBlock(L, "total_n", d.all, "all")}</p>
 <div class="game-acts">
 <a class="btn btn-play" href="${esc(inside || g.url)}"${out} data-hit>${icon("i-play")}<span>${T(L, "play")}</span></a>
 ${inside ? `<a class="btn-site" href="${esc(g.url)}" target="_blank" rel="noopener" data-hit aria-label="${T(L, "open_site")}" title="${T(L, "open_site")}">${icon("i-out")}</a>` : ""}
@@ -845,9 +874,9 @@ export function pageAbout(d) {
 <main class="main main-about">
 <article class="about">
 ${local}<h1 class="about-h">About Play Logicers</h1>
-${p("Play Logicers is a shelf of the world's daily games, one page for each language. Each page shows the daily games that exist in that language, sorted by kind: words, numbers, maps, knowledge, music, screen, sport and other. Logicers' own games are in the first row. Play Logicers is part of Logicers.")}
+${p("Play Logicers is a shelf of the world's daily games, one page for each language. Each page shows the daily games that exist in that language, sorted by kind: words, numbers, maps, knowledge, music, screen, sport and other, and with them games of the same kind to play any time. Logicers' own games are in the first row. Play Logicers is part of Logicers.")}
 ${h("How games get here")}
-${p("Anyone can add a game with its link. A machine looks at the page first. Every week, Claude (an AI made by Anthropic) opens the new games, plays a little and decides: on the list, not on the list, or left for Khayyam, who makes Logicers. A game must be new every day, work on a phone, be in the language of its page, need no sign-up to play, and have nothing adult, gambling, hateful or tricky in it. The words under a game are ours, never copied from its site. Part of the starting list comes from Wordles of the World, which is in the public domain (CC0).")}
+${p("Anyone can add a game with its link. A machine looks at the page first. Every week, Claude (an AI made by Anthropic) opens the new games, plays a little and decides: on the list, not on the list, or left for Khayyam, who makes Logicers. " + RULE + " A game without a new puzzle each day says \u201cPlay any time\u201d on its page. The words under a game are ours, never copied from its site. Part of the starting list comes from Wordles of the World, which is in the public domain (CC0).")}
 ${h("What the numbers count")}
 ${p((d.nums === false ? "We count how many people go to play each game from Play Logicers and how many people open each page. The numbers are not shown yet; the maker of a game can see its own." : "Each game shows how many people went to play it from Play Logicers today and in all, and each page shows how many people opened it today.") + " A day is the world's day, from midnight to midnight UTC. Each device counts once a day for each game and each page.")}
 ${h("What we keep")}
@@ -1086,6 +1115,7 @@ export function pageAdmin(d) {
 <p class="brand"><span class="brand-play">Play</span> <span class="brand-lang">Logicers</span></p>
 <h1 class="admin-h">Queue</h1>
 </header>
+<p class="admin-rule"><b>The rule.</b> ${esc(RULE)} Not daily is no reason to turn a game down: list it with \u201cNew puzzle every day\u201d off. A \u201cNot daily\u201d report: mark it so, or Done.</p>
 <form class="admin-key" id="admin-key" autocomplete="off">
 <label class="fld"><span class="fld-l">Key</span><input name="key" type="password" autocomplete="off" spellcheck="false" required></label>
 <button class="btn btn-send" type="submit">Open</button>
@@ -1104,5 +1134,5 @@ ${[["todo", "To do"], ["left", "Left for Khayyam"], ["reports", "Reports"], ["de
 </main>`;
   return doc({ lang: "en", cls: "pl-admin", title: "Queue · Play Logicers", noindex: true, script: ASSET.admin, body,
     data: { lang: "en", site: d.site, page: "admin", kinds: KINDS, langs: LANGS.map((l) => ({ code: l.code, endonym: l.endonym })),
-      reasons: ["notdaily", "notgame", "broken", "unsafe", "copy", "other"] } });
+      reasons: ["notgame", "broken", "unsafe", "copy", "other"] } });      // "Not daily" is no reason since 26 Nov 2026 (chat Beyond: a mark, admin.js REJECT)
 }
