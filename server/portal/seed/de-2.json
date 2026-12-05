@@ -1,0 +1,332 @@
+[
+ {
+  "name": "Trazo",
+  "url": "https://trazo.juegalo.eu/de",
+  "kind": "words",
+  "line": "Errate das Wort des Tages, während seine Form erscheint.",
+  "maker": "juegalo.eu",
+  "daily": 1,
+  "lang": "de",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Melodía",
+  "url": "https://melodia.juegalo.eu/de",
+  "kind": "music",
+  "line": "Hör die Melodie und spiel sie auf dem Notenblatt nach.",
+  "maker": "juegalo.eu",
+  "daily": 1,
+  "lang": "de",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Kakuru",
+  "url": "https://kakuru.juegalo.eu/de",
+  "kind": "numbers",
+  "line": "Fülle das Raster so, dass jede Summe stimmt.",
+  "maker": "juegalo.eu",
+  "daily": 1,
+  "lang": "de",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Reinas",
+  "url": "https://reinas.juegalo.eu/de",
+  "kind": "numbers",
+  "line": "Setz in jede Zeile, Spalte und Farbzone eine Dame.",
+  "maker": "juegalo.eu",
+  "daily": 1,
+  "lang": "de",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Colores",
+  "url": "https://colores.juegalo.eu/de",
+  "kind": "other",
+  "line": "Merk dir eine Farbe und mische sie aus dem Gedächtnis.",
+  "maker": "juegalo.eu",
+  "daily": 1,
+  "lang": "de",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Errate die Flagge",
+  "url": "https://geogames.io/de/games/guess-the-flag",
+  "kind": "maps",
+  "line": "Erkenne die Flaggen der Welt, eine nach der anderen.",
+  "maker": "GeoGames",
+  "daily": 0,
+  "lang": "de",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Errate die Form der Länder",
+  "url": "https://geogames.io/de/games/guess-the-shape/all",
+  "kind": "maps",
+  "line": "Erkenne jedes Land an seiner Form auf der Karte.",
+  "maker": "GeoGames",
+  "daily": 0,
+  "lang": "de",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "t-online: Wortquiz",
+  "url": "https://www.t-online.de/spiele/t-online-spiele/id_100143350/quiz-sind-sie-wordle-fan-spielen-sie-unser-wortquiz-jetzt-gratis.html",
+  "kind": "words",
+  "line": "Knack das Fünf-Buchstaben-Wort des Tages.",
+  "maker": "t-online",
+  "daily": 1,
+  "lang": "de",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "t-online: Kreuzworträtsel",
+  "url": "https://www.t-online.de/spiele/t-online-spiele/id_87469764/kniffliges-kreuzwortraetsel-kostenlos-taeglich-online-spielen.html",
+  "kind": "words",
+  "line": "Löse jeden Tag ein neues Kreuzworträtsel.",
+  "maker": "t-online",
+  "daily": 1,
+  "lang": "de",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "t-online: Kreuzworträtsel Mini",
+  "url": "https://www.t-online.de/spiele/t-online-spiele/id_101251844/kniffliges-kreuzwortraetsel-im-mini-format-taeglich-online-spielen.html",
+  "kind": "words",
+  "line": "Ein kleines Kreuzworträtsel für jeden Tag.",
+  "maker": "t-online",
+  "daily": 1,
+  "lang": "de",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "t-online: Sudogenie",
+  "url": "https://www.t-online.de/spiele/t-online-spiele/id_100791432/sudogenie-kostenlos-online-spielen-auf-t-online-de-spiele.html",
+  "kind": "numbers",
+  "line": "Löse jeden Tag ein frisches Sudoku.",
+  "maker": "t-online",
+  "daily": 1,
+  "lang": "de",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "t-online: Wörterdschungel",
+  "url": "https://www.t-online.de/spiele/t-online-spiele/id_100791372/woerterdschungel-kostenlos-online-spielen-auf-t-online-de-spiele.html",
+  "kind": "words",
+  "line": "Finde so viele Wörter wie möglich im Buchstabengitter.",
+  "maker": "t-online",
+  "daily": 0,
+  "lang": "de",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "KURIER: Wordle",
+  "url": "https://www.berliner-kurier.de/article/wordle-online-spielen-loesen-sie-hier-das-taegliche-wort-raetsel-2194159",
+  "kind": "words",
+  "line": "Rate das Wort des Tages in sechs Versuchen.",
+  "maker": "Berliner Kurier",
+  "daily": 1,
+  "lang": "de",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "KURIER: Sudoku",
+  "url": "https://www.berliner-kurier.de/article/sudoku-online-spielen-hier-gibts-das-taegliche-zahlen-raetsel-2194125",
+  "kind": "numbers",
+  "line": "Das tägliche Zahlenrätsel, Sudoku von leicht bis schwer.",
+  "maker": "Berliner Kurier",
+  "daily": 1,
+  "lang": "de",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "KURIER: Kreuzworträtsel",
+  "url": "https://www.berliner-kurier.de/article/kreuzwortraetsel-online-loesen-hier-gibt-es-das-raetsel-des-tages-2194142",
+  "kind": "words",
+  "line": "Knobel am Kreuzworträtsel des Tages.",
+  "maker": "Berliner Kurier",
+  "daily": 1,
+  "lang": "de",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "KURIER: Wabenrätsel",
+  "url": "https://www.berliner-kurier.de/article/wabenraetsel-online-loesen-knacken-sie-das-raetsel-des-tages-2195873",
+  "kind": "words",
+  "line": "Löse das Wabenrätsel des Tages.",
+  "maker": "Berliner Kurier",
+  "daily": 1,
+  "lang": "de",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "KURIER: Binairo",
+  "url": "https://www.berliner-kurier.de/article/binairo-online-spielen-dieses-zahlenraetsel-hat-es-in-sich-2195838",
+  "kind": "numbers",
+  "line": "Fülle das Raster nur mit Nullen und Einsen aus.",
+  "maker": "Berliner Kurier",
+  "daily": 1,
+  "lang": "de",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Kontra: Grid 999",
+  "url": "https://kontra.games/de/spielen/zahlen/grid-999",
+  "kind": "numbers",
+  "line": "Finde die Zahl, an die sonst niemand denkt.",
+  "maker": "Kontra",
+  "daily": 1,
+  "lang": "de",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Kontra: WordFill",
+  "url": "https://kontra.games/de/spielen/woerter/wordfill",
+  "kind": "words",
+  "line": "Zieh und dreh jedes Wort an die richtige Stelle.",
+  "maker": "Kontra",
+  "daily": 1,
+  "lang": "de",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Kontra: Wer bin ich?",
+  "url": "https://kontra.games/de/spielen/fussball/wer-bin-ich",
+  "kind": "sport",
+  "line": "Finde den Fußballer anhand der Hinweise.",
+  "maker": "Kontra",
+  "daily": 1,
+  "lang": "de",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "CineGuessr",
+  "url": "https://cineguessr.com/de/daily",
+  "kind": "screen",
+  "line": "Ein Film am Tag: Errate ihn mit Hinweisen.",
+  "maker": "",
+  "daily": 1,
+  "lang": "de",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "QuizFury: Frage des Tages",
+  "url": "https://quizfury.com/de/daily",
+  "kind": "knowledge",
+  "line": "Eine Wissensfrage pro Tag.",
+  "maker": "",
+  "daily": 1,
+  "lang": "de",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Schachaufgabe des Tages",
+  "url": "https://chesstactics.app/de/daily-chess-puzzle",
+  "kind": "other",
+  "line": "Löse die Schachaufgabe des Tages.",
+  "maker": "",
+  "daily": 1,
+  "lang": "de",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Gamedle Cover",
+  "url": "https://www.gamedle.wtf/classic?lang=de",
+  "kind": "screen",
+  "line": "Erkenne das Spiel des Tages an seinem Cover.",
+  "maker": "",
+  "daily": 1,
+  "lang": "de",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Gamedle Artwork",
+  "url": "https://www.gamedle.wtf/artwork?lang=de",
+  "kind": "screen",
+  "line": "Erkenne das Spiel des Tages an seinem Artwork.",
+  "maker": "",
+  "daily": 1,
+  "lang": "de",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Gamedle Charakter",
+  "url": "https://www.gamedle.wtf/characters?lang=de",
+  "kind": "screen",
+  "line": "Errate die Videospielfigur des Tages.",
+  "maker": "",
+  "daily": 1,
+  "lang": "de",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Gamedle Stichwörter",
+  "url": "https://www.gamedle.wtf/keywords?lang=de",
+  "kind": "screen",
+  "line": "Finde das Spiel des Tages über seine Stichwörter.",
+  "maker": "",
+  "daily": 1,
+  "lang": "de",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sudoku a Day",
+  "url": "https://sudokuaday.com/de",
+  "kind": "numbers",
+  "line": "Jeden Tag ein neues Sudoku, kostenlos im Browser.",
+  "maker": "",
+  "daily": 1,
+  "lang": "de",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Mathorio: Kopfrechnen-Sprint",
+  "url": "https://mathorio.com/de/games/speed-math",
+  "kind": "numbers",
+  "line": "Wie viele Aufgaben schaffst du in 60 Sekunden?",
+  "maker": "Mathorio",
+  "daily": 0,
+  "lang": "de",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Mathorio: Brüche zuordnen",
+  "url": "https://mathorio.com/de/games/fraction-match",
+  "kind": "numbers",
+  "line": "Ordne jedem Bruch seine Dezimalzahl zu.",
+  "maker": "Mathorio",
+  "daily": 0,
+  "lang": "de",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Mathorio: Größer oder kleiner?",
+  "url": "https://mathorio.com/de/games/compare",
+  "kind": "numbers",
+  "line": "Tippe auf die größere Zahl, Runde für Runde.",
+  "maker": "Mathorio",
+  "daily": 0,
+  "lang": "de",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Mathorio: Löse nach x",
+  "url": "https://mathorio.com/de/games/solve-x",
+  "kind": "numbers",
+  "line": "Finde x so schnell du kannst.",
+  "maker": "Mathorio",
+  "daily": 0,
+  "lang": "de",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Wonderhop",
+  "url": "https://wonderhop.io/de/",
+  "kind": "knowledge",
+  "line": "Errate die häufigste Antwort, vier Runden pro Tag.",
+  "maker": "",
+  "daily": 1,
+  "lang": "de",
+  "checked": "2026-12-04"
+ }
+]

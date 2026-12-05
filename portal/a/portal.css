@@ -203,6 +203,7 @@ html:lang(yue) .lede, html:lang(zh) .lede { word-break: keep-all; }   /* Chinese
 .brand-sm { justify-self: end; text-align: end; }
 .brand-sm .brand { font-size: 15px; }
 .brand-sm .brand-by { font-size: 11px; margin-block-start: 3px; }
+.top-sub .brand.brand-fit { font-size: 14px; } .top-sub .brand.brand-fit2 { font-size: 13px; }   /* a kind page's name a step smaller where the magnifier would push it onto a second line (portal.js fitSub; chat Q5) */
 @media (min-width: 1024px) { .top-sub { padding-block-start: 36px; } .brand-sm .brand { font-size: 18px; } .brand-sm .brand-by { font-size: 12px; } }
 
 /* ---------------------------------------------------------------- the wall ---- */

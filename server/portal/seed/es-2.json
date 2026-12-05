@@ -1,0 +1,502 @@
+[
+ {
+  "name": "Sonido",
+  "url": "https://sonido.juegalo.eu/es",
+  "lang": "es",
+  "kind": "music",
+  "line": "Escucha cinco tonos y ajusta el control hasta acertar",
+  "daily": 1,
+  "maker": "juegalo",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Trazo",
+  "url": "https://trazo.juegalo.eu/es",
+  "lang": "es",
+  "kind": "words",
+  "line": "Adivina la palabra mientras se dibuja su forma",
+  "daily": 1,
+  "maker": "juegalo",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Killdoku",
+  "url": "https://killdoku.juegalo.eu/es",
+  "lang": "es",
+  "kind": "numbers",
+  "line": "Resuelve un asesinato con lógica de sudoku",
+  "daily": 1,
+  "maker": "juegalo",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Hanjie",
+  "url": "https://hanjie.juegalo.eu/es",
+  "lang": "es",
+  "kind": "other",
+  "line": "Sigue los números y descubre la imagen oculta",
+  "daily": 1,
+  "maker": "juegalo",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Kakuru",
+  "url": "https://kakuru.juegalo.eu/es",
+  "lang": "es",
+  "kind": "numbers",
+  "line": "Rellena la cuadrícula para que cada serie sume su pista",
+  "daily": 1,
+  "maker": "juegalo",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Globle (GeoGames)",
+  "url": "https://geogames.io/es/games/globle",
+  "lang": "es",
+  "kind": "maps",
+  "line": "Encuentra el país del día con pistas de distancia",
+  "daily": 1,
+  "maker": "GeoGames",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Geodle (GeoGames)",
+  "url": "https://geogames.io/es/games/geodle",
+  "lang": "es",
+  "kind": "maps",
+  "line": "Adivina el país del día en seis intentos con pistas",
+  "daily": 1,
+  "maker": "GeoGames",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Adivina la bandera",
+  "url": "https://geogames.io/es/games/guess-the-flag",
+  "lang": "es",
+  "kind": "maps",
+  "line": "Reconoce banderas del mundo en un quiz sin fin",
+  "daily": 0,
+  "maker": "GeoGames",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Adivina la forma del país",
+  "url": "https://geogames.io/es/games/guess-the-shape/all",
+  "lang": "es",
+  "kind": "maps",
+  "line": "Reconoce países por su silueta, fácil o difícil",
+  "daily": 0,
+  "maker": "GeoGames",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Quiz de capitales",
+  "url": "https://geogames.io/es/games/guess-the-capital/all",
+  "lang": "es",
+  "kind": "maps",
+  "line": "Une cada país con su capital",
+  "daily": 0,
+  "maker": "GeoGames",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "LN Nexos",
+  "url": "https://www.lanacion.com.ar/juegos/nexos/",
+  "lang": "es",
+  "kind": "words",
+  "line": "Une palabras que tienen algo en común",
+  "daily": 1,
+  "maker": "La Nación",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "LN Panal de letras",
+  "url": "https://www.lanacion.com.ar/juegos/panal-de-letras/",
+  "lang": "es",
+  "kind": "words",
+  "line": "Forma palabras con las letras del panal",
+  "daily": 1,
+  "maker": "La Nación",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "LN Palabra oculta",
+  "url": "https://www.lanacion.com.ar/juegos/palabra-oculta/",
+  "lang": "es",
+  "kind": "words",
+  "line": "Descubre la palabra oculta del día",
+  "daily": 1,
+  "maker": "La Nación",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "LN Circuitos",
+  "url": "https://www.lanacion.com.ar/juegos/circuitos/",
+  "lang": "es",
+  "kind": "other",
+  "line": "Resuelve el puzle de circuitos del día",
+  "daily": 1,
+  "maker": "La Nación",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "LN Crucigrama",
+  "url": "https://www.lanacion.com.ar/juegos/crucigrama/",
+  "lang": "es",
+  "kind": "words",
+  "line": "Resuelve el crucigrama del día con sus pistas",
+  "daily": 1,
+  "maker": "La Nación",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Wordly",
+  "url": "https://wordly.me/es/",
+  "lang": "es",
+  "kind": "words",
+  "line": "Adivina la palabra del día, de cuatro a siete letras",
+  "daily": 1,
+  "maker": "Wordly",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Palabra Infinita",
+  "url": "https://palabrainfinita.com/la-palabra-del-dia/",
+  "lang": "es",
+  "kind": "words",
+  "line": "Adivina palabras sin parar o juega el reto del día",
+  "daily": 1,
+  "maker": "Palabra Infinita",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Warmer Warmer",
+  "url": "https://warmerwarmer.com/es/",
+  "lang": "es",
+  "kind": "words",
+  "line": "Adivina la palabra secreta con pistas de frío o caliente",
+  "daily": 1,
+  "maker": "Warmer Warmer",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "GeoFun Desafío diario",
+  "url": "https://www.geofungames.com/es/games/daily-challenge",
+  "lang": "es",
+  "kind": "maps",
+  "line": "Adivina el país de hoy con ayuda de pistas",
+  "daily": 1,
+  "maker": "GeoFunGames",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "GeoFun Mapa de capitales",
+  "url": "https://www.geofungames.com/es/games/capitals-map",
+  "lang": "es",
+  "kind": "maps",
+  "line": "Encuentra capitales en el globo, un reto cada día",
+  "daily": 1,
+  "maker": "GeoFunGames",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "DailyGeo Capitales",
+  "url": "https://dailygeo.live/es/mode/capitals",
+  "lang": "es",
+  "kind": "maps",
+  "line": "Adivina la capital del día con pistas",
+  "daily": 1,
+  "maker": "DailyGeo",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "DailyGeo Platos",
+  "url": "https://dailygeo.live/es/mode/plates",
+  "lang": "es",
+  "kind": "knowledge",
+  "line": "Adivina de qué país viene cada plato",
+  "daily": 1,
+  "maker": "DailyGeo",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "DailyGeo Ciudad desde arriba",
+  "url": "https://dailygeo.live/es/mode/city-plan",
+  "lang": "es",
+  "kind": "maps",
+  "line": "Adivina la ciudad por su plano visto desde arriba",
+  "daily": 1,
+  "maker": "DailyGeo",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "DailyGeo Dibujo",
+  "url": "https://dailygeo.live/es/mode/draw",
+  "lang": "es",
+  "kind": "maps",
+  "line": "Dibuja de memoria el país de hoy",
+  "daily": 1,
+  "maker": "DailyGeo",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "GeoGraphle Pincel",
+  "url": "https://geographle.com/es/pincel",
+  "lang": "es",
+  "kind": "maps",
+  "line": "Pinta para descubrir la bandera escondida",
+  "daily": 1,
+  "maker": "GeoGraphle",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "GeoGraphle Gráfico circular",
+  "url": "https://geographle.com/es/grafico-circular",
+  "lang": "es",
+  "kind": "maps",
+  "line": "Adivina el país por los colores de su bandera",
+  "daily": 1,
+  "maker": "GeoGraphle",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "GeoGraphle Clasificaciones",
+  "url": "https://geographle.com/es/clasificaciones",
+  "lang": "es",
+  "kind": "knowledge",
+  "line": "Pon cada país en su lugar del ranking",
+  "daily": 1,
+  "maker": "GeoGraphle",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "GeoGraphle Top 5",
+  "url": "https://geographle.com/es/top-5",
+  "lang": "es",
+  "kind": "knowledge",
+  "line": "Ordena cinco países de forma correcta",
+  "daily": 1,
+  "maker": "GeoGraphle",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "GeoGraphle Cuadrícula",
+  "url": "https://geographle.com/es/cuadricula",
+  "lang": "es",
+  "kind": "maps",
+  "line": "Adivina el país con ocho pistas",
+  "daily": 1,
+  "maker": "GeoGraphle",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Terrable Ríos y montañas",
+  "url": "https://terrablegame.com/es/rivers/",
+  "lang": "es",
+  "kind": "maps",
+  "line": "Adivina el país por sus ríos y montañas",
+  "daily": 1,
+  "maker": "Terrable",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Terrable Cuadrícula de pistas",
+  "url": "https://terrablegame.com/es/cluegrid/",
+  "lang": "es",
+  "kind": "maps",
+  "line": "Descubre el país con una cuadrícula de pistas",
+  "daily": 1,
+  "maker": "Terrable",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Terrable Ruta en coche",
+  "url": "https://terrablegame.com/es/roadtrip/",
+  "lang": "es",
+  "kind": "maps",
+  "line": "Cruza países por tierra hasta llegar al destino",
+  "daily": 1,
+  "maker": "Terrable",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Terrable Cartas pista",
+  "url": "https://terrablegame.com/es/cards/",
+  "lang": "es",
+  "kind": "maps",
+  "line": "Adivina el país con pistas de prefijo, idioma y moneda",
+  "daily": 1,
+  "maker": "Terrable",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Terrable Parejas de banderas",
+  "url": "https://terrablegame.com/es/flagmatch/",
+  "lang": "es",
+  "kind": "maps",
+  "line": "Descubre la bandera oculta con las pistas",
+  "daily": 1,
+  "maker": "Terrable",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Geopunk Localizar",
+  "url": "https://www.geopunk.io/es/play/locate/daily/",
+  "lang": "es",
+  "kind": "maps",
+  "line": "Encuentra cada país en el mapa, en cinco rondas",
+  "daily": 1,
+  "maker": "GEOPUNK",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Geopunk País intruso",
+  "url": "https://www.geopunk.io/es/play/anomaly/daily/",
+  "lang": "es",
+  "kind": "knowledge",
+  "line": "Tres países comparten algo: encuentra el intruso",
+  "daily": 1,
+  "maker": "GEOPUNK",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Geopunk Expediente",
+  "url": "https://www.geopunk.io/es/play/case-file/daily/",
+  "lang": "es",
+  "kind": "maps",
+  "line": "Sigue las pistas y adivina el país en seis intentos",
+  "daily": 1,
+  "maker": "GEOPUNK",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Geopunk Clasificación",
+  "url": "https://www.geopunk.io/es/play/sequence/daily/",
+  "lang": "es",
+  "kind": "knowledge",
+  "line": "Ordena los países según un dato, como su área",
+  "daily": 1,
+  "maker": "GEOPUNK",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Geopunk Trampa bandera",
+  "url": "https://www.geopunk.io/es/play/flag-trap/daily/",
+  "lang": "es",
+  "kind": "maps",
+  "line": "Adivina cómo es la bandera de un país",
+  "daily": 1,
+  "maker": "GEOPUNK",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Daily Puzzles Light Up",
+  "url": "https://dailypuzzles.com/es/light-up-del-dia",
+  "lang": "es",
+  "kind": "other",
+  "line": "Coloca bombillas para iluminar todas las casillas",
+  "daily": 1,
+  "maker": "Daily Puzzles",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Daily Puzzles Nonograma",
+  "url": "https://dailypuzzles.com/es/nonogram-del-dia",
+  "lang": "es",
+  "kind": "other",
+  "line": "Descubre la imagen siguiendo los números",
+  "daily": 1,
+  "maker": "Daily Puzzles",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Daily Puzzles Number Merge",
+  "url": "https://dailypuzzles.com/es/number-merge-del-dia",
+  "lang": "es",
+  "kind": "numbers",
+  "line": "Une fichas con el mismo número para ir sumando",
+  "daily": 1,
+  "maker": "Daily Puzzles",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Daily Puzzles Sudoku",
+  "url": "https://dailypuzzles.com/es/sudoku-del-dia",
+  "lang": "es",
+  "kind": "numbers",
+  "line": "Rellena la cuadrícula sin repetir números",
+  "daily": 1,
+  "maker": "Daily Puzzles",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Daily Puzzles Mini Sudoku",
+  "url": "https://dailypuzzles.com/es/mini-sudoku-del-dia",
+  "lang": "es",
+  "kind": "numbers",
+  "line": "Un sudoku pequeño y rápido para hoy",
+  "daily": 1,
+  "maker": "Daily Puzzles",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "BrainFitness Else",
+  "url": "https://brainfitness.me/es/g/else",
+  "lang": "es",
+  "kind": "other",
+  "line": "Resuelve un puzle espacial nuevo cada día",
+  "daily": 1,
+  "maker": "BrainFitness",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "BrainFitness Passage",
+  "url": "https://brainfitness.me/es/g/passage",
+  "lang": "es",
+  "kind": "other",
+  "line": "Traza la ruta correcta en el puzle de hoy",
+  "daily": 1,
+  "maker": "BrainFitness",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "BrainFitness Sand Blast",
+  "url": "https://brainfitness.me/es/g/sandblast",
+  "lang": "es",
+  "kind": "other",
+  "line": "Haz estallar los bloques de arena",
+  "daily": 1,
+  "maker": "BrainFitness",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "MicroBeat",
+  "url": "https://microbeat.app/es",
+  "lang": "es",
+  "kind": "music",
+  "line": "Adivina la canción con solo un instante de sonido",
+  "daily": 1,
+  "maker": "MicroBeat",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Songtrivia",
+  "url": "https://songtrivia.io/es",
+  "lang": "es",
+  "kind": "music",
+  "line": "Escucha un fragmento y adivina la canción",
+  "daily": 0,
+  "maker": "Songtrivia",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Song Quiz",
+  "url": "https://songquiz.io/es",
+  "lang": "es",
+  "kind": "music",
+  "line": "Adivina canciones con un trozo muy corto",
+  "daily": 0,
+  "maker": "Song Quiz",
+  "checked": "2026-12-04"
+ }
+]

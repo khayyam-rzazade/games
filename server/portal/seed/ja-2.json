@@ -1,0 +1,333 @@
+[
+ {
+  "name": "東京ドク",
+  "url": "https://tokyodoku.io/",
+  "kind": "maps",
+  "line": "縦と横の条件に合う、東京の地下鉄の駅名を当てる。",
+  "daily": 1,
+  "lang": "ja",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "ふりっぷ",
+  "url": "https://furippu.com/",
+  "kind": "words",
+  "line": "4文字のひらがなの言葉を、5回までに当てる。",
+  "daily": 1,
+  "lang": "ja",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "漢字ル",
+  "url": "https://motemen.github.io/kanjile/",
+  "kind": "words",
+  "line": "四字熟語を、ヒントの色を見ながら当てる。",
+  "daily": 1,
+  "lang": "ja",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "まいにちことばの階段",
+  "url": "https://mainichi-game.com/kaidan/",
+  "kind": "words",
+  "line": "一文字ずつ変えて、スタートの言葉からゴールまで進む。",
+  "maker": "まいにち無料ゲーム運営事務局",
+  "daily": 1,
+  "lang": "ja",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "まいにち文字さがし",
+  "url": "https://mainichi-game.com/mojisagashi/",
+  "kind": "words",
+  "line": "並んだ文字をなぞって、今日のテーマの言葉を探す。",
+  "maker": "まいにち無料ゲーム運営事務局",
+  "daily": 1,
+  "lang": "ja",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "まいにちしりとり",
+  "url": "https://mainichi-game.com/shiritori/",
+  "kind": "words",
+  "line": "言葉のカードを、しりとりでできるだけ長くつなげる。",
+  "maker": "まいにち無料ゲーム運営事務局",
+  "daily": 1,
+  "lang": "ja",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "まいにち一周線",
+  "url": "https://mainichi-game.com/isshu/",
+  "kind": "other",
+  "line": "点と点をつないで、数字に合う一本の輪を作る。",
+  "maker": "まいにち無料ゲーム運営事務局",
+  "daily": 1,
+  "lang": "ja",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "まいにち氷すべり",
+  "url": "https://mainichi-game.com/koori/",
+  "kind": "other",
+  "line": "ペンギンをすべらせて、魚を全部拾って巣穴に入れる。",
+  "maker": "まいにち無料ゲーム運営事務局",
+  "daily": 1,
+  "lang": "ja",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "きょうの都道府県クイズ",
+  "url": "https://eleschool-compass.com/compass/summer/summer-card.html",
+  "kind": "maps",
+  "line": "毎日一つの都道府県について、三つの問題に答える。",
+  "maker": "スクールコンパス編集部",
+  "daily": 1,
+  "lang": "ja",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Trazo",
+  "url": "https://trazo.juegalo.eu/ja",
+  "kind": "words",
+  "line": "形が見えてくるのを手がかりに、今日の言葉を当てる。",
+  "maker": "juegalo.eu",
+  "daily": 1,
+  "lang": "ja",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Melodía",
+  "url": "https://melodia.juegalo.eu/ja",
+  "kind": "music",
+  "line": "聞こえたメロディをおぼえて、同じ順に弾く。",
+  "maker": "juegalo.eu",
+  "daily": 1,
+  "lang": "ja",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Kakuru",
+  "url": "https://kakuru.juegalo.eu/ja",
+  "kind": "numbers",
+  "line": "合計の数字に合わせて、マスに数を入れていく。",
+  "maker": "juegalo.eu",
+  "daily": 1,
+  "lang": "ja",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Reinas",
+  "url": "https://reinas.juegalo.eu/ja",
+  "kind": "numbers",
+  "line": "色の区画ごとにクイーンを一つ置く。ぶつからないようにする。",
+  "maker": "juegalo.eu",
+  "daily": 1,
+  "lang": "ja",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Colores",
+  "url": "https://colores.juegalo.eu/ja",
+  "kind": "other",
+  "line": "見せられた色をおぼえて、同じ色を選び直す。",
+  "maker": "juegalo.eu",
+  "daily": 1,
+  "lang": "ja",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "スタジアム当て (Footballclubsmap)",
+  "url": "https://footballclubsmap.com/games/guess-the-stadium/ja/",
+  "kind": "sport",
+  "line": "写真のスタジアムが、どのクラブのものか当てる。",
+  "maker": "footballclubsmap.com",
+  "daily": 1,
+  "lang": "ja",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "エンブレム当て (Footballclubsmap)",
+  "url": "https://footballclubsmap.com/games/guess-the-logo/ja/",
+  "kind": "sport",
+  "line": "エンブレムを見て、どのクラブか当てる。",
+  "maker": "footballclubsmap.com",
+  "daily": 1,
+  "lang": "ja",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "ユニフォーム当て (Footballclubsmap)",
+  "url": "https://footballclubsmap.com/games/guess-the-kit/ja/",
+  "kind": "sport",
+  "line": "ユニフォームを見て、どのクラブか当てる。",
+  "maker": "footballclubsmap.com",
+  "daily": 1,
+  "lang": "ja",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "クラブ探し (Footballclubsmap)",
+  "url": "https://footballclubsmap.com/games/find-the-club/ja/",
+  "kind": "maps",
+  "line": "地図の上で、出されたクラブの場所を探す。",
+  "maker": "footballclubsmap.com",
+  "daily": 1,
+  "lang": "ja",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "順位表当て (Footballclubsmap)",
+  "url": "https://footballclubsmap.com/games/guess-the-table/ja/",
+  "kind": "sport",
+  "line": "リーグの順位表をヒントに、答えを当てる。",
+  "maker": "footballclubsmap.com",
+  "daily": 1,
+  "lang": "ja",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Planetrotter",
+  "url": "https://planetrotter.com/ja/",
+  "kind": "maps",
+  "line": "ヒントを見て、今日の街がどこか当てる。",
+  "daily": 1,
+  "lang": "ja",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Guessong",
+  "url": "https://guessong.co/ja/play/",
+  "kind": "music",
+  "line": "毎日五曲、短い音を聞いて曲名を当てる。",
+  "daily": 1,
+  "lang": "ja",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Connections (connections.game)",
+  "url": "https://connections.game/ja/",
+  "kind": "words",
+  "line": "並んだ言葉を、仲間どうしの四つのグループに分ける。",
+  "daily": 1,
+  "lang": "ja",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "国旗当て (GeoGames)",
+  "url": "https://geogames.io/ja/games/guess-the-flag",
+  "kind": "maps",
+  "line": "国旗を見て、どの国か答える。",
+  "maker": "GeoGames",
+  "daily": 0,
+  "lang": "ja",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "国の形当て (GeoGames)",
+  "url": "https://geogames.io/ja/games/guess-the-shape/all",
+  "kind": "maps",
+  "line": "国の形を見て、どの国か当てる。",
+  "maker": "GeoGames",
+  "daily": 0,
+  "lang": "ja",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "世界地図クイズ (GeoGames)",
+  "url": "https://geogames.io/ja/games/world-map-guessing/all",
+  "kind": "maps",
+  "line": "地図の上で、すべての国の名前を答える。",
+  "maker": "GeoGames",
+  "daily": 0,
+  "lang": "ja",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "首都当て (GeoGames)",
+  "url": "https://geogames.io/ja/games/guess-the-capital/all",
+  "kind": "maps",
+  "line": "国を見て、その首都を当てていく。",
+  "maker": "GeoGames",
+  "daily": 0,
+  "lang": "ja",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "国名ハングマン (GeoGames)",
+  "url": "https://geogames.io/ja/games/country-hangman/all",
+  "kind": "maps",
+  "line": "文字を選んで、隠れた国の名前を当てる。",
+  "maker": "GeoGames",
+  "daily": 0,
+  "lang": "ja",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Puzoro ナンプレ",
+  "url": "https://puzoro.com/ja/nanpure/",
+  "kind": "numbers",
+  "line": "縦・横・ブロックに同じ数字が入らないよう、盤をうめる。",
+  "daily": 1,
+  "lang": "ja",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Puzoro カックロ",
+  "url": "https://puzoro.com/ja/kakuro/",
+  "kind": "numbers",
+  "line": "ヒントの合計になるように、マスに数字を入れる。",
+  "daily": 1,
+  "lang": "ja",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Puzoro キラーナンプレ",
+  "url": "https://puzoro.com/ja/killer-nanpure/",
+  "kind": "numbers",
+  "line": "ブロックの合計を見ながら、ナンプレをうめる。",
+  "daily": 1,
+  "lang": "ja",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "エキサイトニュース クイズ",
+  "url": "https://www.excite.co.jp/news/hot/quiz/",
+  "kind": "knowledge",
+  "line": "毎日出る、漢字や算数のクイズに答える。",
+  "maker": "エキサイト",
+  "daily": 1,
+  "lang": "ja",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "サッカー選手当て (Football Lineup Builder)",
+  "url": "https://footballlineupbuilder.com/ja/quizzes/guess-the-player",
+  "kind": "sport",
+  "line": "ぼかした写真を見て、サッカー選手を当てる。",
+  "maker": "Football Lineup Builder",
+  "daily": 1,
+  "lang": "ja",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Football Tenable (Football Lineup Builder)",
+  "url": "https://footballlineupbuilder.com/ja/quizzes/football-tenable",
+  "kind": "sport",
+  "line": "お題に合う答えを、上位から全部当てにいく。",
+  "maker": "Football Lineup Builder",
+  "daily": 1,
+  "lang": "ja",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Higher or Lower サッカー (Football Lineup Builder)",
+  "url": "https://footballlineupbuilder.com/ja/quizzes/higher-or-lower",
+  "kind": "sport",
+  "line": "二人の選手を比べて、能力値が高い方を選ぶ。",
+  "maker": "Football Lineup Builder",
+  "daily": 0,
+  "lang": "ja",
+  "checked": "2026-12-04"
+ }
+]

@@ -1,0 +1,252 @@
+[
+ {
+  "name": "Globle (GeoGames)",
+  "url": "https://geogames.io/ru/games/globle",
+  "lang": "ru",
+  "kind": "maps",
+  "line": "Найди страну дня по подсказкам о расстоянии",
+  "daily": 1,
+  "maker": "GeoGames",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Угадай флаг",
+  "url": "https://geogames.io/ru/games/guess-the-flag",
+  "lang": "ru",
+  "kind": "maps",
+  "line": "Узнавай флаги мира в викторине без конца",
+  "daily": 0,
+  "maker": "GeoGames",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Угадай страну по форме",
+  "url": "https://geogames.io/ru/games/guess-the-shape/all",
+  "lang": "ru",
+  "kind": "maps",
+  "line": "Узнай страну по её очертаниям на карте",
+  "daily": 0,
+  "maker": "GeoGames",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Карта мира: назови страну (GeoGames)",
+  "url": "https://geogames.io/ru/games/world-map-guessing/all",
+  "lang": "ru",
+  "kind": "maps",
+  "line": "Назови каждую страну, показанную на карте",
+  "daily": 0,
+  "maker": "GeoGames",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Викторина по столицам (GeoGames)",
+  "url": "https://geogames.io/ru/games/guess-the-capital/all",
+  "lang": "ru",
+  "kind": "maps",
+  "line": "Угадай столицу каждой страны",
+  "daily": 0,
+  "maker": "GeoGames",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Угадай футболиста",
+  "url": "https://footballlineupbuilder.com/ru/quizzes/guess-the-player",
+  "lang": "ru",
+  "kind": "sport",
+  "line": "Угадай футболиста по подсказкам",
+  "daily": 1,
+  "maker": "Football Lineup Builder",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Football Bingo",
+  "url": "https://footballlineupbuilder.com/ru/quizzes/football-bingo",
+  "lang": "ru",
+  "kind": "sport",
+  "line": "Заполни карточку футболистами под условия бинго",
+  "daily": 1,
+  "maker": "Football Lineup Builder",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Football Tenable",
+  "url": "https://footballlineupbuilder.com/ru/quizzes/football-tenable",
+  "lang": "ru",
+  "kind": "sport",
+  "line": "Найди десять ответов на футбольный вопрос",
+  "daily": 1,
+  "maker": "Football Lineup Builder",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Higher or Lower Футбол",
+  "url": "https://footballlineupbuilder.com/ru/quizzes/higher-or-lower",
+  "lang": "ru",
+  "kind": "sport",
+  "line": "Выбери, у кого из двух футболистов рейтинг выше",
+  "daily": 0,
+  "maker": "Football Lineup Builder",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Football Tic Tac Toe",
+  "url": "https://footballlineupbuilder.com/ru/quizzes/football-tic-tac-toe",
+  "lang": "ru",
+  "kind": "sport",
+  "line": "Играй в крестики-нолики, называя футболистов",
+  "daily": 1,
+  "maker": "Football Lineup Builder",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Connections",
+  "url": "https://connections.game/ru/",
+  "lang": "ru",
+  "kind": "words",
+  "line": "Раздели шестнадцать слов на четыре группы",
+  "daily": 1,
+  "maker": "Connections.game",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Мини Connections",
+  "url": "https://connections.game/ru/mini/",
+  "lang": "ru",
+  "kind": "words",
+  "line": "Раздели девять слов на три группы",
+  "daily": 1,
+  "maker": "Connections.game",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Connections Эксперт",
+  "url": "https://connections.game/ru/expert/",
+  "lang": "ru",
+  "kind": "words",
+  "line": "Раздели двадцать слов на пять групп",
+  "daily": 1,
+  "maker": "Connections.game",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Эмодзи Connections",
+  "url": "https://connections.game/ru/emoji/",
+  "lang": "ru",
+  "kind": "words",
+  "line": "Собери шестнадцать смайликов в четыре группы",
+  "daily": 1,
+  "maker": "Connections.game",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Безлимитный Connections",
+  "url": "https://connections.game/ru/unlimited/",
+  "lang": "ru",
+  "kind": "words",
+  "line": "Решай головоломки со словами без конца",
+  "daily": 0,
+  "maker": "Connections.game",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Кроссворды и сканворды",
+  "url": "https://kryss.app/ru",
+  "lang": "ru",
+  "kind": "words",
+  "line": "Реши новый кроссворд, который выходит каждый день",
+  "daily": 1,
+  "maker": "Kryss",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "CineGuessr",
+  "url": "https://cineguessr.com/ru/daily",
+  "lang": "ru",
+  "kind": "screen",
+  "line": "Угадай фильм дня по кадрам из него",
+  "daily": 1,
+  "maker": "CineGuessr",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Судоку (Sudoku.com)",
+  "url": "https://sudoku.com/ru",
+  "lang": "ru",
+  "kind": "numbers",
+  "line": "Расставь цифры так, чтобы они не повторялись",
+  "daily": 0,
+  "maker": "Sudoku.com",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Сходится! Игры",
+  "url": "https://shoditsa.ru/games/game",
+  "lang": "ru",
+  "kind": "screen",
+  "line": "Угадай видеоигру по жанру и году выхода",
+  "daily": 1,
+  "maker": "Сходится!",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Сходится! Диагноз",
+  "url": "https://shoditsa.ru/games/diagnosis",
+  "lang": "ru",
+  "kind": "knowledge",
+  "line": "Прочитай историю болезни и угадай диагноз",
+  "daily": 1,
+  "maker": "Сходится!",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Сходится! Животные",
+  "url": "https://shoditsa.ru/games/animal",
+  "lang": "ru",
+  "kind": "knowledge",
+  "line": "Угадай животное по его признакам",
+  "daily": 1,
+  "maker": "Сходится!",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Сходится! Персонажи",
+  "url": "https://shoditsa.ru/games/character",
+  "lang": "ru",
+  "kind": "knowledge",
+  "line": "Угадай героя книг и сказок по подсказкам",
+  "daily": 1,
+  "maker": "Сходится!",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Безлимитный Вордли (5 букв)",
+  "url": "https://wordle.belousov.one/ru/unlimited/5-letters/",
+  "lang": "ru",
+  "kind": "words",
+  "line": "Угадывай слова из пяти букв, игр сколько хочешь",
+  "daily": 0,
+  "maker": "Александр Белоусов",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Безлимитный Вордли (6 букв)",
+  "url": "https://wordle.belousov.one/ru/unlimited/6-letters/",
+  "lang": "ru",
+  "kind": "words",
+  "line": "Угадывай слова из шести букв, игр сколько хочешь",
+  "daily": 0,
+  "maker": "Александр Белоусов",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Вордли для друга",
+  "url": "https://wordle.belousov.one/ru/custom-wordle",
+  "lang": "ru",
+  "kind": "words",
+  "line": "Загадай слово другу и отправь ему ссылку",
+  "daily": 0,
+  "maker": "Александр Белоусов",
+  "checked": "2026-12-04"
+ }
+]

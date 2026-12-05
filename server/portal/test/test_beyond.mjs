@@ -225,11 +225,20 @@ test("6. search engines: \"and more\" only where the page has a game that is not
   const maps = (await get(e, "/en/maps/")).text;
   assert.equal(unesc(ledeKind(maps)), word("en", "seo.kind.maps"), "a kind without one: as before");
   assert.equal(unesc(metaDesc(maps)), word("en", "seo.kind.maps"));
-  /* Spanish: its line is its own and seo.more still English: the line stays alone, no English tacked on */
+  /* Spanish has its own seo.more since chat Wa (4 Dec 2026): it follows its own line and description */
   await importGames(e, [{ name: "Cuando quieras", url: "https://cq.example.com/", lang: "es", kind: "words", line: "x", daily: 0 }]);
-  const es = (await get(e, "/es/")).text;
-  assert.equal(unesc(lede(es)), word("es", "seo.lede"));
-  assert.equal(unesc(metaDesc(es)), word("es", "seo.desc").replace("{lang}", "Español"), "nor in its description");
+  const es = (await get(e, "/es/")).text, esMore = word("es", "seo.more");
+  assert.notEqual(esMore, more, "Spanish's seo.more is its own");
+  assert.equal(unesc(lede(es)), word("es", "seo.lede") + " " + esMore);
+  assert.equal(unesc(metaDesc(es)), word("es", "seo.desc").replace("{lang}", "Español") + " " + esMore, "and its description");
+  /* Icelandic: its line is its own (W4a) and seo.more still English: the line stays alone, no English tacked on (Q5 moved this
+     case here from Spanish) */
+  assert.equal(word("is", "seo.more"), more, "Icelandic's seo.more is still the English copy");
+  assert.notEqual(word("is", "seo.lede"), word("en", "seo.lede"), "and its line is its own");
+  await importGames(e, [{ name: "Hvenær sem er", url: "https://hse.example.com/", lang: "is", kind: "words", line: "x", daily: 0 }]);
+  const is = (await get(e, "/is/")).text;
+  assert.equal(unesc(lede(is)), word("is", "seo.lede"));
+  assert.equal(unesc(metaDesc(is)), word("is", "seo.desc").replace("{lang}", "Íslenska"), "nor in its description");
   /* once a language has its own seo.more (the words chats), it follows its own line (Portuguese: no page of it was drawn before here,
      so words.js has not kept its words yet) */
   const was = WORDS.pt["seo.more"];

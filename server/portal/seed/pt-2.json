@@ -1,0 +1,402 @@
+[
+ {
+  "name": "Sonido",
+  "url": "https://sonido.juegalo.eu/pt",
+  "lang": "pt",
+  "kind": "music",
+  "line": "Ouça cinco tons e ajuste o controle até acertar",
+  "daily": 1,
+  "maker": "juegalo",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Trazo",
+  "url": "https://trazo.juegalo.eu/pt",
+  "lang": "pt",
+  "kind": "words",
+  "line": "Adivinhe a palavra enquanto o desenho dela aparece",
+  "daily": 1,
+  "maker": "juegalo",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Killdoku",
+  "url": "https://killdoku.juegalo.eu/pt",
+  "lang": "pt",
+  "kind": "numbers",
+  "line": "Resolva um crime usando a lógica do sudoku",
+  "daily": 1,
+  "maker": "juegalo",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Hanjie",
+  "url": "https://hanjie.juegalo.eu/pt",
+  "lang": "pt",
+  "kind": "other",
+  "line": "Siga os números e descubra a imagem escondida",
+  "daily": 1,
+  "maker": "juegalo",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Kakuru",
+  "url": "https://kakuru.juegalo.eu/pt",
+  "lang": "pt",
+  "kind": "numbers",
+  "line": "Preencha a grade para cada série somar a dica",
+  "daily": 1,
+  "maker": "juegalo",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Globle (GeoGames)",
+  "url": "https://geogames.io/pt/games/globle",
+  "lang": "pt",
+  "kind": "maps",
+  "line": "Ache o país do dia com dicas de distância",
+  "daily": 1,
+  "maker": "GeoGames",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Geodle (GeoGames)",
+  "url": "https://geogames.io/pt/games/geodle",
+  "lang": "pt",
+  "kind": "maps",
+  "line": "Adivinhe o país do dia em seis tentativas",
+  "daily": 1,
+  "maker": "GeoGames",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Adivinhe a bandeira",
+  "url": "https://geogames.io/pt/games/guess-the-flag",
+  "lang": "pt",
+  "kind": "maps",
+  "line": "Reconheça bandeiras do mundo em um quiz sem fim",
+  "daily": 0,
+  "maker": "GeoGames",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Adivinhe o país pelo contorno",
+  "url": "https://geogames.io/pt/games/guess-the-shape/all",
+  "lang": "pt",
+  "kind": "maps",
+  "line": "Reconheça países pela silhueta, fácil ou difícil",
+  "daily": 0,
+  "maker": "GeoGames",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Quiz de capitais",
+  "url": "https://geogames.io/pt/games/guess-the-capital/all",
+  "lang": "pt",
+  "kind": "maps",
+  "line": "Ligue cada país à sua capital",
+  "daily": 0,
+  "maker": "GeoGames",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Mitosoft Circuito",
+  "url": "https://mitosoft.com.br/circuitoooo/",
+  "lang": "pt",
+  "kind": "other",
+  "line": "Gire os módulos até a energia chegar a toda a placa",
+  "daily": 1,
+  "maker": "Mitosoft",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Mitosoft Código",
+  "url": "https://mitosoft.com.br/codigoooo/",
+  "lang": "pt",
+  "kind": "other",
+  "line": "Cruze as regras e ache a única ordem dos símbolos",
+  "daily": 1,
+  "maker": "Mitosoft",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Mitosoft Balança",
+  "url": "https://mitosoft.com.br/balancaooo/",
+  "lang": "pt",
+  "kind": "other",
+  "line": "Use as balanças para descobrir o peso de cada objeto",
+  "daily": 1,
+  "maker": "Mitosoft",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Mitosoft Complete a Música",
+  "url": "https://mitosoft.com.br/complete-musica/",
+  "lang": "pt",
+  "kind": "music",
+  "line": "Escolha a palavra que falta em trechos de músicas",
+  "daily": 1,
+  "maker": "Mitosoft",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Mitosoft Cruzamento",
+  "url": "https://mitosoft.com.br/cruzamento/",
+  "lang": "pt",
+  "kind": "words",
+  "line": "Resolva cinco pistas e revele a palavra do centro",
+  "daily": 1,
+  "maker": "Mitosoft",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Quick Break From To",
+  "url": "https://www.quickbreak.io/pt/from-to",
+  "lang": "pt",
+  "kind": "words",
+  "line": "Troque uma letra por vez para ir de uma palavra à outra",
+  "daily": 1,
+  "maker": "Quick Break",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Quick Break Quick Look",
+  "url": "https://www.quickbreak.io/pt/quick-look",
+  "lang": "pt",
+  "kind": "other",
+  "line": "Treine a memória visual com um desafio por dia",
+  "daily": 1,
+  "maker": "Quick Break",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Quick Break Passwordee",
+  "url": "https://www.quickbreak.io/pt/passwordee",
+  "lang": "pt",
+  "kind": "words",
+  "line": "Adivinhe a senha do dia seguindo as dicas",
+  "daily": 1,
+  "maker": "Quick Break",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Quick Break Numberee",
+  "url": "https://www.quickbreak.io/pt/numberee",
+  "lang": "pt",
+  "kind": "numbers",
+  "line": "Chegue ao número certo usando contas simples",
+  "daily": 1,
+  "maker": "Quick Break",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Quick Break Spotlights",
+  "url": "https://www.quickbreak.io/pt/spotlights",
+  "lang": "pt",
+  "kind": "other",
+  "line": "Resolva o desafio de lógica do dia em poucos giros",
+  "daily": 1,
+  "maker": "Quick Break",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "DailyLogic Barracas",
+  "url": "https://dailylogic.io/pt/tents",
+  "lang": "pt",
+  "kind": "other",
+  "line": "Coloque as barracas ao lado das árvores",
+  "daily": 1,
+  "maker": "DailyLogic",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "DailyLogic Pontes",
+  "url": "https://dailylogic.io/pt/bridges",
+  "lang": "pt",
+  "kind": "other",
+  "line": "Ligue as ilhas com pontes seguindo os números",
+  "daily": 1,
+  "maker": "DailyLogic",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "DailyLogic Trail",
+  "url": "https://dailylogic.io/pt/trail",
+  "lang": "pt",
+  "kind": "other",
+  "line": "Trace um caminho único pela grade",
+  "daily": 1,
+  "maker": "DailyLogic",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "DailyLogic Digits",
+  "url": "https://dailylogic.io/pt/digits",
+  "lang": "pt",
+  "kind": "numbers",
+  "line": "Um mini sudoku para fazer hoje",
+  "daily": 1,
+  "maker": "DailyLogic",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "DailyLogic Gaiolas",
+  "url": "https://dailylogic.io/pt/cages",
+  "lang": "pt",
+  "kind": "numbers",
+  "line": "Preencha a grade respeitando a conta de cada gaiola",
+  "daily": 1,
+  "maker": "DailyLogic",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Mapicos diário",
+  "url": "https://mapicos.com/pt/daily",
+  "lang": "pt",
+  "kind": "maps",
+  "line": "Adivinhe o país do dia com dicas",
+  "daily": 1,
+  "maker": "Mapicos",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Mapicos Jogo de mapa",
+  "url": "https://mapicos.com/pt/jogos/jogo-de-mapa",
+  "lang": "pt",
+  "kind": "maps",
+  "line": "Encontre os países no mapa",
+  "daily": 0,
+  "maker": "Mapicos",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Mapicos Quiz de bandeiras",
+  "url": "https://mapicos.com/pt/jogos/quiz-de-bandeiras",
+  "lang": "pt",
+  "kind": "maps",
+  "line": "Veja quantas bandeiras do mundo você conhece",
+  "daily": 0,
+  "maker": "Mapicos",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Mapicos Geografia",
+  "url": "https://mapicos.com/pt/jogos/jogo-de-geografia",
+  "lang": "pt",
+  "kind": "maps",
+  "line": "Teste o que você sabe de geografia",
+  "daily": 0,
+  "maker": "Mapicos",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Mapicos Adivinhe o país",
+  "url": "https://mapicos.com/pt/jogos/adivinhe-o-pais",
+  "lang": "pt",
+  "kind": "maps",
+  "line": "Descubra o país pela bandeira com a ajuda de dicas",
+  "daily": 0,
+  "maker": "Mapicos",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Geopunk Localizar",
+  "url": "https://www.geopunk.io/pt-br/play/locate/daily/",
+  "lang": "pt",
+  "kind": "maps",
+  "line": "Ache cada país no mapa, em cinco rodadas",
+  "daily": 1,
+  "maker": "GEOPUNK",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Geopunk País intruso",
+  "url": "https://www.geopunk.io/pt-br/play/anomaly/daily/",
+  "lang": "pt",
+  "kind": "knowledge",
+  "line": "Três países têm algo em comum: ache o intruso",
+  "daily": 1,
+  "maker": "GEOPUNK",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Geopunk Processo",
+  "url": "https://www.geopunk.io/pt-br/play/case-file/daily/",
+  "lang": "pt",
+  "kind": "maps",
+  "line": "Siga as pistas e adivinhe o país em seis tentativas",
+  "daily": 1,
+  "maker": "GEOPUNK",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Geopunk Ordem",
+  "url": "https://www.geopunk.io/pt-br/play/sequence/daily/",
+  "lang": "pt",
+  "kind": "knowledge",
+  "line": "Ordene os países por um dado, como a área",
+  "daily": 1,
+  "maker": "GEOPUNK",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Geopunk Armadilha de bandeira",
+  "url": "https://www.geopunk.io/pt-br/play/flag-trap/daily/",
+  "lang": "pt",
+  "kind": "maps",
+  "line": "Descubra como é a bandeira de um país",
+  "daily": 1,
+  "maker": "GEOPUNK",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Loggtus Equação",
+  "url": "https://games.loggtus.com.br/equacao",
+  "lang": "pt",
+  "kind": "numbers",
+  "line": "Descubra a equação matemática do dia",
+  "daily": 1,
+  "maker": "loggtus",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Loggtus Campo Minado",
+  "url": "https://games.loggtus.com.br/campo-minado",
+  "lang": "pt",
+  "kind": "other",
+  "line": "Jogue campo minado clássico, triangular ou hexagonal",
+  "daily": 0,
+  "maker": "loggtus",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Teia",
+  "url": "https://games.thenews.com.br/",
+  "lang": "pt",
+  "kind": "words",
+  "line": "Resolva o jogo de palavras do dia",
+  "daily": 1,
+  "maker": "the news",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Flaguess",
+  "url": "https://flaguess.com.br/",
+  "lang": "pt",
+  "kind": "maps",
+  "line": "Adivinhe o país pela bandeira, com dica a cada erro",
+  "daily": 1,
+  "maker": "Flaguess",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "MicroBeat",
+  "url": "https://microbeat.app/pt",
+  "lang": "pt",
+  "kind": "music",
+  "line": "Adivinhe a música com só um instante de som",
+  "daily": 1,
+  "maker": "MicroBeat",
+  "checked": "2026-12-04"
+ }
+]

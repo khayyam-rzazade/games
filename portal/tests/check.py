@@ -398,7 +398,8 @@ def main():
             ok(pg.evaluate("[...document.querySelectorAll('.row-lg li.tile')].every(e => getComputedStyle(e.querySelector('.tile-a')).backgroundColor === getComputedStyle(document.body).color)"),
                f"ru {w}: Logicers' coins are filled with ink")
             pg.goto(url("/es/"), wait_until="networkidle")
-            more_a = pg.query_selector(".row-kind .row-more")
+            # words, where Logicers has Spanish games: since phase 2 (Q5, 4 Dec 2026) the maps row comes first with More, and none is Logicers'
+            more_a = pg.query_selector("#k-words .row-more") or pg.query_selector(".row-kind .row-more")
             kind_href = more_a.get_attribute("href") if more_a else "/es/words/"
             pg.goto(url(kind_href), wait_until="networkidle")
             ok(pg.evaluate("(() => { const t = [...document.querySelectorAll('.tiles-all > li.tile')]; const k = t.findIndex(e => !e.classList.contains('tile-lg')); return k > 0 && t.slice(k).every(e => !e.classList.contains('tile-lg')); })()"),
@@ -608,6 +609,9 @@ def main():
             pop.value.close(); pg.wait_for_timeout(250)
             return href
         gid_of = lambda lang, n=3: [g["id"] for g in json.loads(PG_API(f"/api/{lang}/games?n={n}"))["games"]]
+        # daily games only, for the run and the dice (chat Beyond: both take daily games only; Q5, 4 Dec 2026: since phase 2 a row's two
+        # newest may be games to play any time)
+        gid_daily = lambda lang, n=3: [g["id"] for g in json.loads(PG_API(f"/api/{lang}/games?n=100"))["games"] if g.get("daily") != 0][:n]
 
         # Add a game: in the head of every page, filled, at least 44 px, opens the sheet, the focus comes back to it
         for w in (320, 390, 1280):
@@ -722,7 +726,7 @@ def main():
         ctx.close()
 
         # the run: Logicers' first game, then Yours; the link goes to the first not played today; tap through to the end
-        ids = gid_of("es", 4)
+        ids = gid_daily("es", 4)
         ctx, pg = new(b, 390)
         pg.goto(url("/es/"), wait_until="networkidle")
         mine(pg, star=ids[:2]); pg.reload(wait_until="networkidle"); pg.wait_for_timeout(800)
@@ -753,7 +757,7 @@ def main():
         clean(pg, "run")
         ctx.close()
         # no Logicers game of the language (an English row): the run is Yours only; one game alone is no run
-        pid = gid_of("pl", 3)
+        pid = gid_daily("pl", 3)
         ctx, pg = new(b, 390)
         pg.goto(url("/pl/"), wait_until="networkidle")
         mine(pg, star=pid[:2]); pg.reload(wait_until="networkidle"); pg.wait_for_timeout(800)
@@ -765,16 +769,17 @@ def main():
 
         # Yours with the streak and the run, in all 12 languages: nothing outside its box, nothing wider than the screen, no 0
         for lang in LANGS:
-            gl = gid_of(lang, 3)
+            dl = gid_daily(lang, 3)
+            gl = dl if len(dl) >= 2 else gid_of(lang, 3)       # as sa lg (Q5): games to play any time only, no dice and no run
             for w in (320, 1280):
                 ctx, pg = new(b, w)
                 pg.goto(url(f"/{lang}/"), wait_until="networkidle")
                 mine(pg, star=gl[:2], played={gl[min(2, len(gl) - 1)]: day_js(pg)}, streak={"n": 12, "last": day_js(pg)})   # Georgian has two games (chat Q3)
                 pg.reload(wait_until="networkidle"); pg.wait_for_timeout(700)
                 tag = f"{lang} {w} Yours with streak and run"
-                if len(gl) >= 2:
+                if len(dl) >= 2:
                     ok(pg.evaluate("!document.getElementById('streak').hidden && !document.getElementById('run').hidden && !document.getElementById('dice').hidden"), tag + ": all three show")
-                else:   # one game (wave 4, 30 Nov 2026: one opens a language): no dice and no run of one, the streak alone (chat Q4)
+                else:   # one game (wave 4, 30 Nov 2026: one opens a language), or under two daily ones (Q5): no dice and no run of one, the streak alone (chat Q4)
                     ok(pg.evaluate("!document.getElementById('streak').hidden && document.getElementById('run').hidden && document.getElementById('dice').hidden"), tag + ": one game: the streak shows, no dice, no run")
                 bad = pg.evaluate(BOXES); ok(not bad, tag + ": boxes", bad[:4])
                 z = pg.evaluate(ZERO); ok(not z, tag + ": no 0 written", z[:4])
@@ -1977,6 +1982,22 @@ BADGEBOX = r"""
 """
 
 
+def english_line(lang, key):
+    """is this line English on the page: the English text, or wave 4's English copy that names the language ("in Assamese")"""
+    own, en = WORDS[lang][key], WORDS["en"][key]
+    return own == en or re.fullmatch(re.escape(en).replace(re.escape("in English"), "in [A-Z][A-Za-z' -]+"), own) is not None
+
+
+def words_desc(lang):
+    """the Words page's description: seo.words_d, and seo.more after it where the kind holds a game to play any time and both are
+    in one language (chat Beyond's withMore; Q5, 4 Dec 2026: phase 2 put such games in the Words rows)"""
+    gs, frm = [], 0
+    while frm is not None:
+        j = json.loads(PG_API(f"/api/{lang}/games?kind=words&n=100&from={frm}")); gs += j["games"]; frm = j["next"]
+    more = any(g.get("daily") == 0 for g in gs) and english_line(lang, "seo.more") == english_line(lang, "seo.words_d")
+    return WORDS[lang]["seo.words_d"] + (" " + WORDS[lang]["seo.more"] if more else "")
+
+
 def section_x(b):
     """chat X: the Words pages for search, the kind rows' links, the optional badge"""
     ok(bool(portal_key()), "14: the local PORTAL_KEY is known (server/portal/.dev.vars, or PORTAL_KEY=)")
@@ -1991,7 +2012,7 @@ def section_x(b):
             ok(not any(g["kind"] == "words" for g in json.loads(PG_API(f"/api/{lang}/games?n=100"))["games"]), f"14 {lang}: no Words page only with no word game"); pg.errs.clear(); continue
         t = pg.evaluate("() => ({ title: document.title, desc: document.querySelector('meta[name=description]').content, ld: JSON.parse(document.querySelector('script[type=\"application/ld+json\"]').textContent)['@graph'][0].name, h1: document.querySelector('.kind-h span').textContent, name: document.querySelector('.top .brand-play').textContent + ' ' + document.querySelector('.top .brand-lang').textContent })")
         names[lang] = t["name"]
-        ok(t["title"] == WORDS[lang]["seo.words_t"] + " · " + t["name"] and t["desc"] == WORDS[lang]["seo.words_d"] and t["ld"] == WORDS[lang]["seo.words_t"] and t["h1"] == WORDS[lang]["cat.words"],
+        ok(t["title"] == WORDS[lang]["seo.words_t"] + " · " + t["name"] and t["desc"] == words_desc(lang) and t["ld"] == WORDS[lang]["seo.words_t"] and t["h1"] == WORDS[lang]["cat.words"],
            f"14 {lang}: the Words page's title, description and list name for search; its heading as before", t)
         clean(pg, f"14 words {lang}")
     ctx.close()
@@ -2640,7 +2661,11 @@ def section_s(b):
                 ctx.close()
     # -- the queue's Searches: what was sent, for the admin key only
     rows = sql(f"SELECT lang, q, n FROM misses WHERE q LIKE 'zq{tail}%' OR q LIKE 'zy{tail}%'")
-    ok(len(rows) >= len(big) and all(r["q"].startswith(("zq" + tail, "zy" + tail)) for r in rows), "17: the searches that found nothing are kept, as their matched form", rows[:4])
+    # every language's, or as many as 30 a day from one address keep (NET.miss in src/db.js): since phase 2 (Q5, 4 Dec 2026) 14
+    # languages have search and this run sends 10 a language, so the day's cap stops it after three
+    langs_kept, sent = {r["lang"] for r in rows}, sum(r["n"] for r in rows)
+    ok(rows and big[0] in langs_kept and (len(langs_kept) >= len(big) or sent >= 30) and all(r["q"].startswith(("zq" + tail, "zy" + tail)) for r in rows),
+       "17: the searches that found nothing are kept, as their matched form", rows[:4])
     ok(not sql(f"SELECT q FROM misses WHERE q LIKE '%example%'"), "17: never an address")
     r = json.loads(api.request.post(B + "/admin/queue", data=json.dumps({"key": ADMIN, "filter": "searches"}), headers={"Content-Type": "application/json"}).text())
     ok(r.get("ok") and any(t[0].startswith("zq" + tail) for l in r["searches"]["langs"] for t in l["terms"]), "17: Searches for the admin key", str(r)[:200])
@@ -4052,13 +4077,19 @@ def section_beyond_pages(b):
     for i in range(3):                                    # the old game to play any time has players; it still goes after every daily one
         rq.post(B + "/api/hit", data=json.dumps({"game": ids["Beyond any old"]["id"], "id": ("byd" + str(i)).ljust(21, "x") + "A"}),
                 headers={"Content-Type": "application/json", "Origin": B, "CF-Connecting-IP": "10.24.0.%d" % (i + 1)})
-    api = json.loads(PG_API("/api/en/games?kind=words&n=100&r=" + RUN + "b"))["games"]
+    api, frm = [], 0                                      # every English word game, page by page: 600 since phase 2 (Q5, 4 Dec 2026)
+    while frm is not None:
+        j = json.loads(PG_API(f"/api/en/games?kind=words&n=100&from={frm}&r={RUN}b")); api += j["games"]; frm = j["next"]
     daily_of = {g["id"]: g["daily"] for g in api}
     ok(daily_of.get(ids["Beyond any old"]["id"]) == 0 and daily_of.get(ids["Beyond daily old"]["id"]) == 1, "24: the API marks each game", [daily_of.get(ids[n]["id"]) for n in ids if n.startswith("Beyond") and ids[n]["id"] in daily_of])
     # -- the order on the kind page (both Workers): places 1-2 the newest, then every daily game before the rest
     for base, who in ((B, "shown"), (QUIET_B, "quiet")):
         ctx, pg = new(b, 1280)
         pg.goto(base + "/en/words/?r=" + RUN, wait_until="networkidle")
+        for _ in range(40):                               # More to the end (Q5: the old game to play any time is past place 590)
+            if not pg.locator("[data-more]:visible").count(): break
+            pg.locator("[data-more]:visible").first.click()
+            pg.wait_for_function("() => !document.querySelector('[data-more][aria-busy]')", timeout=15000); pg.wait_for_timeout(100)
         order = pg.evaluate("[...document.querySelectorAll('.tiles-all > li.tile:not(.tile-lg)')].map((li) => li.dataset.game)")
         known = [g for g in order if g in daily_of]
         first_any = next((i for i, g in enumerate(known[2:]) if daily_of[g] == 0), None)

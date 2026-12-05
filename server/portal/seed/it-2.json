@@ -1,0 +1,422 @@
+[
+ {
+  "name": "Trazo",
+  "url": "https://trazo.juegalo.eu/it",
+  "kind": "words",
+  "line": "Indovina la parola del giorno mentre ne appare la forma.",
+  "maker": "juegalo.eu",
+  "daily": 1,
+  "lang": "it",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Melodía",
+  "url": "https://melodia.juegalo.eu/it",
+  "kind": "music",
+  "line": "Ascolta la melodia e poi riproducila sul pentagramma.",
+  "maker": "juegalo.eu",
+  "daily": 1,
+  "lang": "it",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Kakuru",
+  "url": "https://kakuru.juegalo.eu/it",
+  "kind": "numbers",
+  "line": "Riempi la griglia così che ogni somma torni.",
+  "maker": "juegalo.eu",
+  "daily": 1,
+  "lang": "it",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Reinas",
+  "url": "https://reinas.juegalo.eu/it",
+  "kind": "numbers",
+  "line": "Metti una regina in ogni riga, colonna e zona colorata.",
+  "maker": "juegalo.eu",
+  "daily": 1,
+  "lang": "it",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Colores",
+  "url": "https://colores.juegalo.eu/it",
+  "kind": "other",
+  "line": "Ricrea a memoria il colore che hai appena visto.",
+  "maker": "juegalo.eu",
+  "daily": 1,
+  "lang": "it",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Futbolle: Griglia Calcio",
+  "url": "https://futbolle.com/it/football-grid",
+  "kind": "sport",
+  "line": "Riempi la griglia 3×3 con i calciatori giusti.",
+  "maker": "Futbolle",
+  "daily": 1,
+  "lang": "it",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Futbolle: Missing 11",
+  "url": "https://futbolle.com/it/missing-xi",
+  "kind": "sport",
+  "line": "Indovina i tre nomi mancanti nella formazione.",
+  "maker": "Futbolle",
+  "daily": 1,
+  "lang": "it",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Indovina la Bandiera",
+  "url": "https://geogames.io/it/games/guess-the-flag",
+  "kind": "maps",
+  "line": "Riconosci le bandiere del mondo, una dopo l'altra.",
+  "maker": "GeoGames",
+  "daily": 0,
+  "lang": "it",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Indovina la Forma dei Paesi",
+  "url": "https://geogames.io/it/games/guess-the-shape/all",
+  "kind": "maps",
+  "line": "Riconosci ogni paese dalla sua forma sulla mappa.",
+  "maker": "GeoGames",
+  "daily": 0,
+  "lang": "it",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Indovina lo stadio",
+  "url": "https://footballclubsmap.com/games/guess-the-stadium/it/",
+  "kind": "sport",
+  "line": "Trova lo stadio di calcio del giorno.",
+  "maker": "footballclubsmap.com",
+  "daily": 1,
+  "lang": "it",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Indovina lo stemma",
+  "url": "https://footballclubsmap.com/games/guess-the-logo/it/",
+  "kind": "sport",
+  "line": "Riconosci la squadra del giorno dal suo stemma.",
+  "maker": "footballclubsmap.com",
+  "daily": 1,
+  "lang": "it",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Indovina la maglia",
+  "url": "https://footballclubsmap.com/games/guess-the-kit/it/",
+  "kind": "sport",
+  "line": "Riconosci la squadra del giorno dalla sua maglia.",
+  "maker": "footballclubsmap.com",
+  "daily": 1,
+  "lang": "it",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Trova la squadra",
+  "url": "https://footballclubsmap.com/games/find-the-club/it/",
+  "kind": "maps",
+  "line": "Metti sulla mappa la squadra di calcio del giorno.",
+  "maker": "footballclubsmap.com",
+  "daily": 1,
+  "lang": "it",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Indovina la classifica",
+  "url": "https://footballclubsmap.com/games/guess-the-table/it/",
+  "kind": "sport",
+  "line": "Ricostruisci la classifica del campionato del giorno.",
+  "maker": "footballclubsmap.com",
+  "daily": 1,
+  "lang": "it",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Kontra: WordFill",
+  "url": "https://kontra.games/it/gioca/parole/wordfill",
+  "kind": "words",
+  "line": "Trascina e incastra ogni parola nella griglia.",
+  "maker": "Kontra",
+  "daily": 1,
+  "lang": "it",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Kontra: Grid 999",
+  "url": "https://kontra.games/it/gioca/numeri/grid-999",
+  "kind": "numbers",
+  "line": "Trova il numero a cui nessun altro ha pensato.",
+  "maker": "Kontra",
+  "daily": 1,
+  "lang": "it",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Kontra: Undici del giorno",
+  "url": "https://kontra.games/it/gioca/calcio/undici-del-giorno",
+  "kind": "sport",
+  "line": "Componi l'undici del giorno con i giusti calciatori.",
+  "maker": "Kontra",
+  "daily": 1,
+  "lang": "it",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Kontra: GeoTiers",
+  "url": "https://kontra.games/it/gioca/geografia/geotiers",
+  "kind": "maps",
+  "line": "Ordina i paesi nelle fasce giuste.",
+  "maker": "Kontra",
+  "daily": 1,
+  "lang": "it",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Kontra: Chi sono?",
+  "url": "https://kontra.games/it/gioca/calcio/chi-sono",
+  "kind": "sport",
+  "line": "Indovina il calciatore partendo dagli indizi.",
+  "maker": "Kontra",
+  "daily": 1,
+  "lang": "it",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Problema di scacchi del giorno",
+  "url": "https://chesstactics.app/it/daily-chess-puzzle",
+  "kind": "other",
+  "line": "Risolvi il problema di scacchi del giorno.",
+  "maker": "",
+  "daily": 1,
+  "lang": "it",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Gamedle Copertina",
+  "url": "https://www.gamedle.wtf/classic?lang=it",
+  "kind": "screen",
+  "line": "Riconosci il videogioco del giorno dalla copertina.",
+  "maker": "",
+  "daily": 1,
+  "lang": "it",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Gamedle Artwork",
+  "url": "https://www.gamedle.wtf/artwork?lang=it",
+  "kind": "screen",
+  "line": "Riconosci il videogioco del giorno dalle illustrazioni.",
+  "maker": "",
+  "daily": 1,
+  "lang": "it",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Gamedle Personaggio",
+  "url": "https://www.gamedle.wtf/characters?lang=it",
+  "kind": "screen",
+  "line": "Indovina il personaggio videoludico del giorno.",
+  "maker": "",
+  "daily": 1,
+  "lang": "it",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Gamedle Parole Chiave",
+  "url": "https://www.gamedle.wtf/keywords?lang=it",
+  "kind": "screen",
+  "line": "Trova il videogioco del giorno dalle parole chiave.",
+  "maker": "",
+  "daily": 1,
+  "lang": "it",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Connections",
+  "url": "https://connections.game/it/",
+  "kind": "words",
+  "line": "Dividi sedici parole in quattro gruppi nascosti.",
+  "maker": "",
+  "daily": 1,
+  "lang": "it",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sudoku a Day",
+  "url": "https://sudokuaday.com/it",
+  "kind": "numbers",
+  "line": "Un nuovo sudoku ogni giorno, gratis nel browser.",
+  "maker": "",
+  "daily": 1,
+  "lang": "it",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Mathorio: Calcolo veloce",
+  "url": "https://mathorio.com/it/games/speed-math",
+  "kind": "numbers",
+  "line": "Quanti calcoli risolvi in 60 secondi?",
+  "maker": "Mathorio",
+  "daily": 0,
+  "lang": "it",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Mathorio: Coppie di frazioni",
+  "url": "https://mathorio.com/it/games/fraction-match",
+  "kind": "numbers",
+  "line": "Abbina ogni frazione al suo numero decimale.",
+  "maker": "Mathorio",
+  "daily": 0,
+  "lang": "it",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Mathorio: Più grande o più piccolo?",
+  "url": "https://mathorio.com/it/games/compare",
+  "kind": "numbers",
+  "line": "Tocca il numero più grande a ogni turno.",
+  "maker": "Mathorio",
+  "daily": 0,
+  "lang": "it",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Mathorio: Trova x",
+  "url": "https://mathorio.com/it/games/solve-x",
+  "kind": "numbers",
+  "line": "Trova x il più velocemente possibile.",
+  "maker": "Mathorio",
+  "daily": 0,
+  "lang": "it",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Scalinata",
+  "url": "https://www.giochinidiparole.com/scalinata",
+  "kind": "words",
+  "line": "Indovina parole sempre più lunghe e scopri il tema.",
+  "maker": "Giochini di Parole",
+  "daily": 1,
+  "lang": "it",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Progressioni",
+  "url": "https://www.giochinidiparole.com/progressioni",
+  "kind": "words",
+  "line": "Ordina le parole e scopri il tema nascosto.",
+  "maker": "Giochini di Parole",
+  "daily": 1,
+  "lang": "it",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Serpentoni",
+  "url": "https://www.giochinidiparole.com/serpentoni",
+  "kind": "words",
+  "line": "Traccia i percorsi nella griglia e trova le parole.",
+  "maker": "Giochini di Parole",
+  "daily": 1,
+  "lang": "it",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "La catena",
+  "url": "https://www.ilrovello.com/giochi/la-catena/",
+  "kind": "words",
+  "line": "Passa da una parola all'altra cambiando una lettera.",
+  "maker": "Il Rovello",
+  "daily": 1,
+  "lang": "it",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Il crittogramma",
+  "url": "https://www.ilrovello.com/giochi/crittogramma/",
+  "kind": "words",
+  "line": "Decifra il proverbio scritto in codice.",
+  "maker": "Il Rovello",
+  "daily": 1,
+  "lang": "it",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "La parola in giostra",
+  "url": "https://www.ilrovello.com/giochi/la-parola-in-giostra/",
+  "kind": "words",
+  "line": "Rimetti in fila nove lettere con meno mosse possibili.",
+  "maker": "Il Rovello",
+  "daily": 1,
+  "lang": "it",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Undici: Wordle Serie A",
+  "url": "https://www.undicicalcio.it/gioco/wordle-serie-a",
+  "kind": "sport",
+  "line": "Indovina il cognome del giorno tra i giocatori di Serie A.",
+  "maker": "UndiciCalcio",
+  "daily": 1,
+  "lang": "it",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Album del giorno",
+  "url": "https://maratonapop.com/it-it/challenges/album-of-the-day",
+  "kind": "music",
+  "line": "Indovina l'album del giorno in sei tentativi.",
+  "maker": "Maratona Pop",
+  "daily": 1,
+  "lang": "it",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Serie del giorno",
+  "url": "https://maratonapop.com/it-it/challenges/series-of-the-day",
+  "kind": "screen",
+  "line": "Indovina la serie TV del giorno.",
+  "maker": "Maratona Pop",
+  "daily": 1,
+  "lang": "it",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Il libro di oggi",
+  "url": "https://maratonapop.com/it-it/challenges/book-of-the-day",
+  "kind": "other",
+  "line": "Indovina il libro del giorno.",
+  "maker": "Maratona Pop",
+  "daily": 1,
+  "lang": "it",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Film in emoji",
+  "url": "https://maratonapop.com/it-it/challenges/movie-in-emojis",
+  "kind": "screen",
+  "line": "Indovina il film del giorno dalle emoji.",
+  "maker": "Maratona Pop",
+  "daily": 1,
+  "lang": "it",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Indovina la Parola",
+  "url": "https://www.navigaweb.net/2026/11/indovina-la-parola-tipo-wordle-in.html",
+  "kind": "words",
+  "line": "Indovina la parola di cinque lettere, una al giorno.",
+  "maker": "",
+  "daily": 1,
+  "lang": "it",
+  "checked": "2026-12-04"
+ }
+]

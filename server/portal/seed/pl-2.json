@@ -1,0 +1,332 @@
+[
+ {
+  "name": "Sonido",
+  "url": "https://sonido.juegalo.eu/pl",
+  "lang": "pl",
+  "kind": "music",
+  "line": "Posłuchaj dźwięków i ustaw pokrętło na właściwy ton",
+  "daily": 1,
+  "maker": "juegalo",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Colores",
+  "url": "https://colores.juegalo.eu/pl",
+  "lang": "pl",
+  "kind": "other",
+  "line": "Zapamiętaj kolor i odtwórz go jak najdokładniej",
+  "daily": 1,
+  "maker": "juegalo",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Kakuru",
+  "url": "https://kakuru.juegalo.eu/pl",
+  "lang": "pl",
+  "kind": "numbers",
+  "line": "Wypełnij kratki tak, by sumy zgadzały się z podpowiedzią",
+  "daily": 1,
+  "maker": "juegalo",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Shikaku",
+  "url": "https://shikaku.juegalo.eu/pl",
+  "lang": "pl",
+  "kind": "numbers",
+  "line": "Podziel planszę na prostokąty według liczb",
+  "daily": 1,
+  "maker": "juegalo",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Trazo",
+  "url": "https://trazo.juegalo.eu/pl",
+  "lang": "pl",
+  "kind": "words",
+  "line": "Zgadnij słowo dnia, gdy rysuje się jego kształt",
+  "daily": 1,
+  "maker": "juegalo",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Globle (GeoGames)",
+  "url": "https://geogames.io/pl/games/globle",
+  "lang": "pl",
+  "kind": "maps",
+  "line": "Znajdź kraj dnia dzięki wskazówkom o odległości",
+  "daily": 1,
+  "maker": "GeoGames",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Zgadnij flagę",
+  "url": "https://geogames.io/pl/games/guess-the-flag",
+  "lang": "pl",
+  "kind": "maps",
+  "line": "Rozpoznawaj flagi świata w quizie bez końca",
+  "daily": 0,
+  "maker": "GeoGames",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Zgadnij kraj po kształcie",
+  "url": "https://geogames.io/pl/games/guess-the-shape/all",
+  "lang": "pl",
+  "kind": "maps",
+  "line": "Rozpoznaj kraj po jego obrysie na mapie",
+  "daily": 0,
+  "maker": "GeoGames",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Mapa świata: nazwij kraj (GeoGames)",
+  "url": "https://geogames.io/pl/games/world-map-guessing/all",
+  "lang": "pl",
+  "kind": "maps",
+  "line": "Nazwij każdy kraj pokazany na mapie",
+  "daily": 0,
+  "maker": "GeoGames",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Quiz o stolicach (GeoGames)",
+  "url": "https://geogames.io/pl/games/guess-the-capital/all",
+  "lang": "pl",
+  "kind": "maps",
+  "line": "Zgadnij stolicę każdego kraju",
+  "daily": 0,
+  "maker": "GeoGames",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Zgadnij piłkarza",
+  "url": "https://footballlineupbuilder.com/pl/quizzes/guess-the-player",
+  "lang": "pl",
+  "kind": "sport",
+  "line": "Zgadnij piłkarza dnia po podpowiedziach",
+  "daily": 1,
+  "maker": "Football Lineup Builder",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Football Bingo",
+  "url": "https://footballlineupbuilder.com/pl/quizzes/football-bingo",
+  "lang": "pl",
+  "kind": "sport",
+  "line": "Wypełnij kartę bingo piłkarzami pasującymi do haseł",
+  "daily": 1,
+  "maker": "Football Lineup Builder",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Football Tenable",
+  "url": "https://footballlineupbuilder.com/pl/quizzes/football-tenable",
+  "lang": "pl",
+  "kind": "sport",
+  "line": "Znajdź dziesięć odpowiedzi na pytanie o piłkę",
+  "daily": 1,
+  "maker": "Football Lineup Builder",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Football Wordle",
+  "url": "https://footballlineupbuilder.com/pl/quizzes/football-wordle",
+  "lang": "pl",
+  "kind": "sport",
+  "line": "Zgadnij piłkarza dnia jak w Wordle",
+  "daily": 1,
+  "maker": "Football Lineup Builder",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Higher or Lower piłka nożna",
+  "url": "https://footballlineupbuilder.com/pl/quizzes/higher-or-lower",
+  "lang": "pl",
+  "kind": "sport",
+  "line": "Wybierz z dwóch piłkarza z wyższą oceną",
+  "daily": 0,
+  "maker": "Football Lineup Builder",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Connections",
+  "url": "https://connections.game/pl/",
+  "lang": "pl",
+  "kind": "words",
+  "line": "Podziel szesnaście słów na cztery grupy",
+  "daily": 1,
+  "maker": "Connections.game",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Mini Connections",
+  "url": "https://connections.game/pl/mini/",
+  "lang": "pl",
+  "kind": "words",
+  "line": "Podziel dziewięć słów na trzy grupy",
+  "daily": 1,
+  "maker": "Connections.game",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Connections Ekspert",
+  "url": "https://connections.game/pl/expert/",
+  "lang": "pl",
+  "kind": "words",
+  "line": "Podziel dwadzieścia słów na pięć grup",
+  "daily": 1,
+  "maker": "Connections.game",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Connections z emoji",
+  "url": "https://connections.game/pl/emoji/",
+  "lang": "pl",
+  "kind": "words",
+  "line": "Ułóż szesnaście emoji w cztery ukryte grupy",
+  "daily": 1,
+  "maker": "Connections.game",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Connections bez limitu",
+  "url": "https://connections.game/pl/unlimited/",
+  "lang": "pl",
+  "kind": "words",
+  "line": "Rozwiązuj zagadki ze słowami bez końca",
+  "daily": 0,
+  "maker": "Connections.game",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Krzyżówka dnia",
+  "url": "https://kryss.app/pl",
+  "lang": "pl",
+  "kind": "words",
+  "line": "Rozwiąż nową krzyżówkę, która wychodzi codziennie",
+  "daily": 1,
+  "maker": "Kryss",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "CineGuessr",
+  "url": "https://cineguessr.com/pl/daily",
+  "lang": "pl",
+  "kind": "screen",
+  "line": "Zgadnij film dnia po kadrach z niego",
+  "daily": 1,
+  "maker": "CineGuessr",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sudoku (Sudoku.com)",
+  "url": "https://sudoku.com/pl",
+  "lang": "pl",
+  "kind": "numbers",
+  "line": "Wstaw cyfry tak, by nie powtarzały się w rzędach",
+  "daily": 0,
+  "maker": "Sudoku.com",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Przestawiak",
+  "url": "https://www.lamaniec.pl/przestawiak/",
+  "lang": "pl",
+  "kind": "words",
+  "line": "Zamieniaj sąsiednie sylaby, aż ułożysz słowo",
+  "daily": 1,
+  "maker": "Łamaniec",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Literada",
+  "url": "https://www.lamaniec.pl/literada/",
+  "lang": "pl",
+  "kind": "words",
+  "line": "Ułóż jak najwięcej słów z podanych liter",
+  "daily": 1,
+  "maker": "Łamaniec",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sylabiak",
+  "url": "https://www.lamaniec.pl/sylabiak/",
+  "lang": "pl",
+  "kind": "words",
+  "line": "Połącz sylaby i odkryj pięć słów",
+  "daily": 1,
+  "maker": "Łamaniec",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Fraziak",
+  "url": "https://www.lamaniec.pl/fraziak/",
+  "lang": "pl",
+  "kind": "words",
+  "line": "Odgaduj słowa, które po kolei tworzą znane związki",
+  "daily": 1,
+  "maker": "Łamaniec",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Zlepka",
+  "url": "https://www.lamaniec.pl/zlepka/",
+  "lang": "pl",
+  "kind": "words",
+  "line": "Znajdź ukryte słowa w siatce liter",
+  "daily": 1,
+  "maker": "Łamaniec",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Dziewiątka dnia",
+  "url": "https://kontra.games/pl/graj/pilka-nozna/dziewiatka-dnia",
+  "lang": "pl",
+  "kind": "sport",
+  "line": "Wypełnij piłkarską siatkę trzy na trzy",
+  "daily": 1,
+  "maker": "Kontra",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Popularna piątka",
+  "url": "https://kontra.games/pl/graj/pilka-nozna/popularna-piatka",
+  "lang": "pl",
+  "kind": "sport",
+  "line": "Zgadnij pięć najpopularniejszych typów",
+  "daily": 1,
+  "maker": "Kontra",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Kto więcej?",
+  "url": "https://kontra.games/pl/graj/pilka-nozna/kto-wiecej",
+  "lang": "pl",
+  "kind": "sport",
+  "line": "Wybierz piłkarza z wyższą statystyką",
+  "daily": 1,
+  "maker": "Kontra",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "GeoScale",
+  "url": "https://kontra.games/pl/graj/geografia/geoscale",
+  "lang": "pl",
+  "kind": "maps",
+  "line": "Umieść kraje na skali według danych",
+  "daily": 1,
+  "maker": "Kontra",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "GeoTiers (Kontra)",
+  "url": "https://kontra.games/pl/graj/geografia/geotiers",
+  "lang": "pl",
+  "kind": "maps",
+  "line": "Przydziel kraje do właściwych przedziałów",
+  "daily": 1,
+  "maker": "Kontra",
+  "checked": "2026-12-04"
+ }
+]

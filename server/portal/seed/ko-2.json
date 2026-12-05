@@ -1,0 +1,315 @@
+[
+ {
+  "name": "한국일보 크로스워드",
+  "url": "https://games.hankookilbo.com/crossword",
+  "kind": "words",
+  "line": "오늘 뉴스 속 낱말로 가로세로 퍼즐을 풀어요.",
+  "maker": "한국일보",
+  "daily": 1,
+  "lang": "ko",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "한국일보 초성퀴즈",
+  "url": "https://games.hankookilbo.com/chosung",
+  "kind": "words",
+  "line": "초성을 보고 뉴스 속 낱말을 빠르게 맞혀요.",
+  "maker": "한국일보",
+  "daily": 0,
+  "lang": "ko",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Trazo",
+  "url": "https://trazo.juegalo.eu/ko",
+  "kind": "words",
+  "line": "모양이 드러나는 걸 보고 오늘의 단어를 맞혀요.",
+  "maker": "juegalo.eu",
+  "daily": 1,
+  "lang": "ko",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Melodía",
+  "url": "https://melodia.juegalo.eu/ko",
+  "kind": "music",
+  "line": "들은 멜로디를 기억했다가 같은 순서로 눌러요.",
+  "maker": "juegalo.eu",
+  "daily": 1,
+  "lang": "ko",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Kakuru",
+  "url": "https://kakuru.juegalo.eu/ko",
+  "kind": "numbers",
+  "line": "합계에 맞게 칸에 숫자를 채워요.",
+  "maker": "juegalo.eu",
+  "daily": 1,
+  "lang": "ko",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Reinas",
+  "url": "https://reinas.juegalo.eu/ko",
+  "kind": "numbers",
+  "line": "색 구역마다 퀸을 하나씩, 부딪히지 않게 놓아요.",
+  "maker": "juegalo.eu",
+  "daily": 1,
+  "lang": "ko",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Colores",
+  "url": "https://colores.juegalo.eu/ko",
+  "kind": "other",
+  "line": "보여 준 색을 기억했다가 똑같이 골라요.",
+  "maker": "juegalo.eu",
+  "daily": 1,
+  "lang": "ko",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "경기장 맞히기 (Footballclubsmap)",
+  "url": "https://footballclubsmap.com/games/guess-the-stadium/ko/",
+  "kind": "sport",
+  "line": "사진 속 경기장이 어느 클럽 것인지 맞혀요.",
+  "maker": "footballclubsmap.com",
+  "daily": 1,
+  "lang": "ko",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "엠블럼 맞히기 (Footballclubsmap)",
+  "url": "https://footballclubsmap.com/games/guess-the-logo/ko/",
+  "kind": "sport",
+  "line": "엠블럼을 보고 어느 클럽인지 맞혀요.",
+  "maker": "footballclubsmap.com",
+  "daily": 1,
+  "lang": "ko",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "유니폼 맞히기 (Footballclubsmap)",
+  "url": "https://footballclubsmap.com/games/guess-the-kit/ko/",
+  "kind": "sport",
+  "line": "유니폼을 보고 어느 클럽인지 맞혀요.",
+  "maker": "footballclubsmap.com",
+  "daily": 1,
+  "lang": "ko",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "클럽 찾기 (Footballclubsmap)",
+  "url": "https://footballclubsmap.com/games/find-the-club/ko/",
+  "kind": "maps",
+  "line": "지도에서 문제로 나온 클럽의 위치를 찾아요.",
+  "maker": "footballclubsmap.com",
+  "daily": 1,
+  "lang": "ko",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "순위표 맞히기 (Footballclubsmap)",
+  "url": "https://footballclubsmap.com/games/guess-the-table/ko/",
+  "kind": "sport",
+  "line": "리그 순위표를 보고 답을 맞혀요.",
+  "maker": "footballclubsmap.com",
+  "daily": 1,
+  "lang": "ko",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Planetrotter",
+  "url": "https://planetrotter.com/ko/",
+  "kind": "maps",
+  "line": "단서를 보고 오늘의 도시가 어디인지 맞혀요.",
+  "daily": 1,
+  "lang": "ko",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Guessong",
+  "url": "https://guessong.co/ko/play/",
+  "kind": "music",
+  "line": "매일 다섯 곡, 짧은 소리를 듣고 노래를 맞혀요.",
+  "daily": 1,
+  "lang": "ko",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Connections (connections.game)",
+  "url": "https://connections.game/ko/",
+  "kind": "words",
+  "line": "낱말을 비슷한 것끼리 네 묶음으로 나눠요.",
+  "daily": 1,
+  "lang": "ko",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "국기 맞추기 (GeoGames)",
+  "url": "https://geogames.io/ko/games/guess-the-flag",
+  "kind": "maps",
+  "line": "국기를 보고 어느 나라인지 맞혀요.",
+  "maker": "GeoGames",
+  "daily": 0,
+  "lang": "ko",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "나라 모양 맞추기 (GeoGames)",
+  "url": "https://geogames.io/ko/games/guess-the-shape/all",
+  "kind": "maps",
+  "line": "나라의 모양을 보고 어느 나라인지 맞혀요.",
+  "maker": "GeoGames",
+  "daily": 0,
+  "lang": "ko",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "세계 지도 퀴즈 (GeoGames)",
+  "url": "https://geogames.io/ko/games/world-map-guessing/all",
+  "kind": "maps",
+  "line": "지도에서 모든 나라의 이름을 맞혀요.",
+  "maker": "GeoGames",
+  "daily": 0,
+  "lang": "ko",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "수도 맞추기 (GeoGames)",
+  "url": "https://geogames.io/ko/games/guess-the-capital/all",
+  "kind": "maps",
+  "line": "나라를 보고 그 나라의 수도를 맞혀요.",
+  "maker": "GeoGames",
+  "daily": 0,
+  "lang": "ko",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "나라 행맨 (GeoGames)",
+  "url": "https://geogames.io/ko/games/country-hangman/all",
+  "kind": "maps",
+  "line": "글자를 골라 숨은 나라 이름을 맞혀요.",
+  "maker": "GeoGames",
+  "daily": 0,
+  "lang": "ko",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Puzoro 스도쿠",
+  "url": "https://puzoro.com/ko/sudoku/",
+  "kind": "numbers",
+  "line": "가로 세로 칸에 같은 숫자가 없게 채워요.",
+  "daily": 1,
+  "lang": "ko",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Puzoro 카쿠로",
+  "url": "https://puzoro.com/ko/kakuro/",
+  "kind": "numbers",
+  "line": "힌트의 합이 되도록 칸에 숫자를 넣어요.",
+  "daily": 1,
+  "lang": "ko",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Puzoro 킬러 스도쿠",
+  "url": "https://puzoro.com/ko/killer-sudoku/",
+  "kind": "numbers",
+  "line": "구역의 합을 보며 스도쿠를 채워요.",
+  "daily": 1,
+  "lang": "ko",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "오늘의 워들",
+  "url": "https://www.todaygame.co.kr/games/wordle/",
+  "kind": "words",
+  "line": "힌트를 보고 영어 다섯 글자 단어를 맞혀요.",
+  "maker": "오늘의 게임",
+  "daily": 0,
+  "lang": "ko",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "프리셀 (오늘의 게임)",
+  "url": "https://www.todaygame.co.kr/games/freecell/",
+  "kind": "other",
+  "line": "카드를 무늬별로 A부터 K까지 모아요.",
+  "maker": "오늘의 게임",
+  "daily": 1,
+  "lang": "ko",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "숫자전쟁 (오늘의 게임)",
+  "url": "https://www.todaygame.co.kr/games/number-war/",
+  "kind": "numbers",
+  "line": "숫자 타일을 잘 놓아서 높은 점수를 노려요.",
+  "maker": "오늘의 게임",
+  "daily": 1,
+  "lang": "ko",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "오목 (오늘의 게임)",
+  "url": "https://www.todaygame.co.kr/games/omok/",
+  "kind": "other",
+  "line": "AI와 겨루며 다섯 알을 먼저 나란히 놓아요.",
+  "maker": "오늘의 게임",
+  "daily": 0,
+  "lang": "ko",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "오늘의 밸런스 게임",
+  "url": "https://www.todaygame.co.kr/games/balance-game/",
+  "kind": "other",
+  "line": "둘 중 하나를 고르고 다른 사람들의 선택을 봐요.",
+  "maker": "오늘의 게임",
+  "daily": 1,
+  "lang": "ko",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "스도쿠 (Sudoku.com)",
+  "url": "https://sudoku.com/ko",
+  "kind": "numbers",
+  "line": "가로 세로 칸에 같은 숫자가 겹치지 않게 채워요.",
+  "daily": 0,
+  "lang": "ko",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "축구선수 맞추기 (Football Lineup Builder)",
+  "url": "https://footballlineupbuilder.com/ko/quizzes/guess-the-player",
+  "kind": "sport",
+  "line": "사진을 보고 축구 선수를 맞혀요.",
+  "maker": "Football Lineup Builder",
+  "daily": 1,
+  "lang": "ko",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Football Tenable (Football Lineup Builder)",
+  "url": "https://footballlineupbuilder.com/ko/quizzes/football-tenable",
+  "kind": "sport",
+  "line": "주제에 맞는 상위 답을 모두 맞혀 봐요.",
+  "maker": "Football Lineup Builder",
+  "daily": 1,
+  "lang": "ko",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Higher or Lower 축구 (Football Lineup Builder)",
+  "url": "https://footballlineupbuilder.com/ko/quizzes/higher-or-lower",
+  "kind": "sport",
+  "line": "두 선수 중 능력치가 더 높은 쪽을 골라요.",
+  "maker": "Football Lineup Builder",
+  "daily": 0,
+  "lang": "ko",
+  "checked": "2026-12-04"
+ }
+]

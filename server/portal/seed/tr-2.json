@@ -1,0 +1,382 @@
+[
+ {
+  "name": "Sonido",
+  "url": "https://sonido.juegalo.eu/tr",
+  "lang": "tr",
+  "kind": "music",
+  "line": "Sesleri dinle, ayarı çevirip doğru sesi bul",
+  "daily": 1,
+  "maker": "juegalo",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Colores",
+  "url": "https://colores.juegalo.eu/tr",
+  "lang": "tr",
+  "kind": "other",
+  "line": "Gördüğün rengi aklında tutup yeniden yap",
+  "daily": 1,
+  "maker": "juegalo",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Kakuru",
+  "url": "https://kakuru.juegalo.eu/tr",
+  "lang": "tr",
+  "kind": "numbers",
+  "line": "Kutuları doldur, her toplam ipucuna eşit olsun",
+  "daily": 1,
+  "maker": "juegalo",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Shikaku",
+  "url": "https://shikaku.juegalo.eu/tr",
+  "lang": "tr",
+  "kind": "numbers",
+  "line": "Izgarayı sayılara göre dikdörtgenlere böl",
+  "daily": 1,
+  "maker": "juegalo",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Trazo",
+  "url": "https://trazo.juegalo.eu/tr",
+  "lang": "tr",
+  "kind": "words",
+  "line": "Şekli çizilirken günün kelimesini tahmin et",
+  "daily": 1,
+  "maker": "juegalo",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Globle (GeoGames)",
+  "url": "https://geogames.io/tr/games/globle",
+  "lang": "tr",
+  "kind": "maps",
+  "line": "Mesafe ipuçlarıyla günün ülkesini bul",
+  "daily": 1,
+  "maker": "GeoGames",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Bayrağı Tahmin Et",
+  "url": "https://geogames.io/tr/games/guess-the-flag",
+  "lang": "tr",
+  "kind": "maps",
+  "line": "Dünya bayraklarını bil, quiz hiç bitmez",
+  "daily": 0,
+  "maker": "GeoGames",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Ülkeyi Şeklinden Tahmin Et",
+  "url": "https://geogames.io/tr/games/guess-the-shape/all",
+  "lang": "tr",
+  "kind": "maps",
+  "line": "Ülkeyi haritadaki şeklinden tanı",
+  "daily": 0,
+  "maker": "GeoGames",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Harita Quizi (GeoGames)",
+  "url": "https://geogames.io/tr/games/world-map-guessing/all",
+  "lang": "tr",
+  "kind": "maps",
+  "line": "Haritada gösterilen her ülkenin adını yaz",
+  "daily": 0,
+  "maker": "GeoGames",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Başkent Quizi (GeoGames)",
+  "url": "https://geogames.io/tr/games/guess-the-capital/all",
+  "lang": "tr",
+  "kind": "maps",
+  "line": "Her ülkenin başkentini tahmin et",
+  "daily": 0,
+  "maker": "GeoGames",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Cumhuriyet: 1 Kelime 1 Sayı",
+  "url": "https://www.cumhuriyet.com.tr/oyun/kelime-sayi/",
+  "lang": "tr",
+  "kind": "words",
+  "line": "Harflerden uzun kelime kur, sayılarla hedefe ulaş",
+  "daily": 0,
+  "maker": "Cumhuriyet",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Cumhuriyet: Günlük Kare Bulmaca",
+  "url": "https://www.cumhuriyet.com.tr/oyun/gunluk-kare-bulmaca/",
+  "lang": "tr",
+  "kind": "words",
+  "line": "Günün kare bulmacasını ipuçlarına bakarak çöz",
+  "daily": 1,
+  "maker": "Cumhuriyet",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Cumhuriyet: Kelime Oyunu",
+  "url": "https://www.cumhuriyet.com.tr/oyun/kelime-oyunu/",
+  "lang": "tr",
+  "kind": "words",
+  "line": "Harfleri birleştirip gizli kelimeleri bul",
+  "daily": 0,
+  "maker": "Cumhuriyet",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Cumhuriyet: Sudoku",
+  "url": "https://www.cumhuriyet.com.tr/oyun/sudoku/",
+  "lang": "tr",
+  "kind": "numbers",
+  "line": "Dört zorluktan birini seç ve sudokuyu çöz",
+  "daily": 0,
+  "maker": "Cumhuriyet",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Futbol Grid",
+  "url": "https://gridsport.games/tr/futbol/grid",
+  "lang": "tr",
+  "kind": "sport",
+  "line": "İki kulüpte de oynayan futbolcuyu bulup kareyi doldur",
+  "daily": 1,
+  "maker": "GridSport",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Futbol Bingo",
+  "url": "https://gridsport.games/tr/futbol/bingo",
+  "lang": "tr",
+  "kind": "sport",
+  "line": "Kartındaki şartlara uyan futbolcuları bul",
+  "daily": 1,
+  "maker": "GridSport",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Futbol Wordle",
+  "url": "https://gridsport.games/tr/futbol/wordle",
+  "lang": "tr",
+  "kind": "sport",
+  "line": "Günün futbolcusunu ipuçlarıyla tahmin et",
+  "daily": 1,
+  "maker": "GridSport",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Futbolle: Kariyer Yolu",
+  "url": "https://futbolle.com/tr/career-path",
+  "lang": "tr",
+  "kind": "sport",
+  "line": "Oynadığı kulüplere bakıp futbolcuyu bul",
+  "daily": 1,
+  "maker": "Futbolle",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Futbolle: Futbol Grid",
+  "url": "https://futbolle.com/tr/football-grid",
+  "lang": "tr",
+  "kind": "sport",
+  "line": "İki kulüpte de oynamış futbolcuyu bul",
+  "daily": 1,
+  "maker": "Futbolle",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Futbolle: Top Ten",
+  "url": "https://futbolle.com/tr/football-top-10",
+  "lang": "tr",
+  "kind": "sport",
+  "line": "Listedeki on ismi tek tek bul",
+  "daily": 1,
+  "maker": "Futbolle",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Futbolle: Kim Bu? (Bulanık Foto)",
+  "url": "https://futbolle.com/tr/whos-that",
+  "lang": "tr",
+  "kind": "sport",
+  "line": "Bulanık fotoğraftaki futbolcuyu tanı",
+  "daily": 1,
+  "maker": "Futbolle",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Futbolle: Nadir Cevap",
+  "url": "https://futbolle.com/tr/rare-answer",
+  "lang": "tr",
+  "kind": "sport",
+  "line": "Az kişinin verdiği doğru cevabı bulmaya çalış",
+  "daily": 1,
+  "maker": "Futbolle",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Futbolcu Bilme Oyunu",
+  "url": "https://footballlineupbuilder.com/tr/quizzes/guess-the-player",
+  "lang": "tr",
+  "kind": "sport",
+  "line": "Futbolcuyu ipuçlarıyla tahmin et",
+  "daily": 1,
+  "maker": "Football Lineup Builder",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Football Bingo",
+  "url": "https://footballlineupbuilder.com/tr/quizzes/football-bingo",
+  "lang": "tr",
+  "kind": "sport",
+  "line": "Bingo kartındaki futbolcu şartlarını tamamla",
+  "daily": 1,
+  "maker": "Football Lineup Builder",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Football Tenable",
+  "url": "https://footballlineupbuilder.com/tr/quizzes/football-tenable",
+  "lang": "tr",
+  "kind": "sport",
+  "line": "Bir futbol sorusunun on cevabını bulmaya çalış",
+  "daily": 1,
+  "maker": "Football Lineup Builder",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Football Wordle",
+  "url": "https://footballlineupbuilder.com/tr/quizzes/football-wordle",
+  "lang": "tr",
+  "kind": "sport",
+  "line": "Futbolcuyu Wordle gibi harf harf tahmin et",
+  "daily": 1,
+  "maker": "Football Lineup Builder",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Higher or Lower Futbol",
+  "url": "https://footballlineupbuilder.com/tr/quizzes/higher-or-lower",
+  "lang": "tr",
+  "kind": "sport",
+  "line": "İki futbolcudan hangisinin puanı yüksek, bil",
+  "daily": 0,
+  "maker": "Football Lineup Builder",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Connections Mini",
+  "url": "https://connections.game/tr/mini/",
+  "lang": "tr",
+  "kind": "words",
+  "line": "Dokuz kelimeyi üç gruba ayır",
+  "daily": 1,
+  "maker": "Connections.game",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Uzman Connections",
+  "url": "https://connections.game/tr/expert/",
+  "lang": "tr",
+  "kind": "words",
+  "line": "Yirmi kelimeyi beş gruba ayır, tuzaklara dikkat et",
+  "daily": 1,
+  "maker": "Connections.game",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Büyük Connections",
+  "url": "https://connections.game/tr/large/",
+  "lang": "tr",
+  "kind": "words",
+  "line": "Yirmi dört kelimeyi altı gruba ayır",
+  "daily": 1,
+  "maker": "Connections.game",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Emojili Connections",
+  "url": "https://connections.game/tr/emoji/",
+  "lang": "tr",
+  "kind": "words",
+  "line": "On altı emojiyi dört gizli gruba ayır",
+  "daily": 1,
+  "maker": "Connections.game",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sınırsız Connections",
+  "url": "https://connections.game/tr/unlimited/",
+  "lang": "tr",
+  "kind": "words",
+  "line": "Bitmeyen gruplama bulmacalarıyla istediğin kadar oyna",
+  "daily": 0,
+  "maker": "Connections.game",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sudoku.com",
+  "url": "https://sudoku.com/tr",
+  "lang": "tr",
+  "kind": "numbers",
+  "line": "Sayıları yerleştir, satır ve sütunda tekrar etmesin",
+  "daily": 0,
+  "maker": "Sudoku.com",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Günün Bağlantıları",
+  "url": "https://www.sosyalvadi.com/baglantilar/",
+  "lang": "tr",
+  "kind": "words",
+  "line": "Kelimeleri ortak yönlerine göre dört gruba ayır",
+  "daily": 1,
+  "maker": "Sosyal Vadi",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Atasözü Bul",
+  "url": "https://www.sosyalvadi.com/atasozu/",
+  "lang": "tr",
+  "kind": "knowledge",
+  "line": "Günün atasözünü bulmaya çalış",
+  "daily": 1,
+  "maker": "Sosyal Vadi",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Kelime Tırmanışı",
+  "url": "https://www.sosyalvadi.com/kelime-tirmanisi/",
+  "lang": "tr",
+  "kind": "words",
+  "line": "Kelime bul ve harf harf yukarı tırman",
+  "daily": 1,
+  "maker": "Sosyal Vadi",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Kelime Zinciri",
+  "url": "https://www.sosyalvadi.com/kelime-zinciri/",
+  "lang": "tr",
+  "kind": "words",
+  "line": "Son harften yeni kelime bul, en uzun zinciri kur",
+  "daily": 1,
+  "maker": "Sosyal Vadi",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Şehir Bilgi Yarışması",
+  "url": "https://www.sosyalvadi.com/bilgi-yarismasi/",
+  "lang": "tr",
+  "kind": "knowledge",
+  "line": "Günün beş sorusunu çöz, şehrini yukarı taşı",
+  "daily": 1,
+  "maker": "Sosyal Vadi",
+  "checked": "2026-12-04"
+ }
+]

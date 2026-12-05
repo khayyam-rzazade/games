@@ -71,7 +71,7 @@ test("3. the seeds: one game, one page; seed/wait/ gone; each file's games in it
   }
   const at = new Map();
   for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".json")).sort()) {
-    const code = f.replace(/\.json$/, "");
+    const code = f.replace(/\.json$/, "").replace(/-(\d+|e\d+)$/, "");   // phase 2 (Q5): es-2.json, en-e1.json… are more games of one language
     const games = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
     assert.ok(LANG.has(code), f + ": a language of Play");
     for (const g of games) {

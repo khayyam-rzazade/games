@@ -1,0 +1,2191 @@
+[
+  {
+    "name": "100 Guesses",
+    "url": "https://100guesses.com/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Name the top survey answers in daily player-made games",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "10Everyday",
+    "url": "https://10everyday.com/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "A ten-question news quiz, fresh every weekday",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "15 Puzzle",
+    "url": "https://15puzzleonline.com/",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "The classic sliding-tile puzzle, plus a daily challenge",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "18 Words",
+    "url": "https://18words.online/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Unscramble 18 words, 30 seconds each, new set daily",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "1D Chess",
+    "url": "https://1dchess.org/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Chess on eight squares, with a daily puzzle",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "23-0",
+    "url": "https://23-0.com/",
+    "lang": "en",
+    "kind": "sport",
+    "line": "Build an all-era AFL side and try to go 23-0",
+    "checked": "2026-12-04",
+    "daily": 0
+  },
+  {
+    "name": "37, The Math Puzzle",
+    "url": "https://37themathpuzzle.app/",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "A math puzzle that starts from the year you were born",
+    "checked": "2026-12-04",
+    "daily": 0
+  },
+  {
+    "name": "38-0",
+    "url": "https://38nil.fun/",
+    "lang": "en",
+    "kind": "sport",
+    "line": "Draft a football team, simulate a season, aim for 38-0",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "3ColourTheorem",
+    "url": "https://3colourtheorem.com/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Colour the graph with three colours, one puzzle a day",
+    "maker": "6thDev",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "5eSpellDLE",
+    "url": "https://5espelldle.com/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Guess the daily D&D 5e spell from its clues",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "7 Little Words",
+    "url": "https://7littlewords.com/7lw",
+    "lang": "en",
+    "kind": "words",
+    "line": "Combine tiles to make words that match the clues",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "9Daily",
+    "url": "https://9daily.golf/",
+    "lang": "en",
+    "kind": "sport",
+    "line": "Nine new golf holes every day, aim your shot",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "A Little Think",
+    "url": "https://alittlethink.com/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Three short daily puzzles to wake up your brain",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "A Stone's Throw",
+    "url": "https://astonesthrow.app/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Guess the number for each question, as close as you can",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "A to Z Today",
+    "url": "https://atoztoday.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Find the five-letter word with alphabet hints",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Abako Daily",
+    "url": "https://abako.games/daily/en",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "Build the target number from the digits you get",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Abrakadaver",
+    "url": "https://abrakadaver.com/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Daily anatomy: make body parts vanish till one is left",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Absurdle",
+    "url": "https://qntm.org/files/absurdle/absurdle.html",
+    "lang": "en",
+    "kind": "words",
+    "line": "Wordle where the answer keeps dodging you",
+    "maker": "qntm",
+    "checked": "2026-12-04",
+    "daily": 0
+  },
+  {
+    "name": "Achoo",
+    "url": "https://achoo.fun/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Five rooms, a new rule in each, 30 seconds apiece",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Acrobeat",
+    "url": "https://acrobeat.app/",
+    "lang": "en",
+    "kind": "music",
+    "line": "Match the gap of silence between two beeps by ear",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Advent of Puzzles",
+    "url": "https://adventofpuzzles.io/",
+    "lang": "en",
+    "kind": "other",
+    "line": "25 logic puzzles, one a day from Dec 1 to Dec 25",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "After Dark",
+    "url": "https://billiem.uk/games/after-dark/",
+    "lang": "en",
+    "kind": "maps",
+    "line": "Guess the place on Earth from its night lights",
+    "maker": "BillieM",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Afterimage",
+    "url": "https://bludle.com/afterimage/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Rebuild a colour from memory after it fades",
+    "maker": "Bludle",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Afternym",
+    "url": "https://boomchuk.com/afternym/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Find the word that links the clues",
+    "maker": "Boomchuk",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Age of the Day",
+    "url": "https://ageoftheday.com/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Guess people's ages in a quick daily quiz",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Agreedle",
+    "url": "https://agreedle.app/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Read the room: guess how others answered today's poll",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Ahamora Daily Five",
+    "url": "https://www.ahamora.com/today",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Flip five flashcards a day and learn something new",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "AI or Real?",
+    "url": "https://aiorreal.games/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Tell the AI image from the real one, ten times",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Airport Duel",
+    "url": "https://airport-duel.pages.dev/",
+    "lang": "en",
+    "kind": "maps",
+    "line": "Pin five airports a day and beat the bot",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Albumdle",
+    "url": "https://albumdle.com/daily",
+    "lang": "en",
+    "kind": "music",
+    "line": "Guess the album as its cover appears tile by tile",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "AlbumLink",
+    "url": "https://www.albumlink.app/",
+    "lang": "en",
+    "kind": "music",
+    "line": "Link two albums through what they share",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Alchemdle",
+    "url": "https://alchemdle.com/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Mix elements each day to brew the target one",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Alchemy Logic",
+    "url": "https://bossfeed.fun/games/alchemy-logic/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Combine elements to make today's goal in few moves",
+    "maker": "Final Boss Garage",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "All Ten",
+    "url": "https://beastacademy.com/puzzles/daily/allten",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "Use four numbers once each to make every target 1 to 10",
+    "maker": "Beast Academy",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "All/Some",
+    "url": "https://allsome.app/",
+    "lang": "en",
+    "kind": "words",
+    "line": "A daily word and logic puzzle",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Allegedly",
+    "url": "https://playallegedly.com/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Name the celebrity from a blind item",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Alline",
+    "url": "https://allinegame.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Slide the letters around the board to make words",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Alpha-Bit",
+    "url": "https://alphabit.run/",
+    "lang": "en",
+    "kind": "words",
+    "line": "A daily alphabet quest: find the letters A to Z",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "alphaguess",
+    "url": "https://alphaguess.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Guess the word by whether yours sorts before or after",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Alphalock",
+    "url": "https://www.alphalockgame.net/",
+    "lang": "en",
+    "kind": "words",
+    "line": "A daily letter puzzle to crack",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Am I Dead?",
+    "url": "https://www.amidead.gg/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Alive or not? Ten famous faces, one guess each",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Amist",
+    "url": "https://amist.app/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Put five things in the right order, every day",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Amountle",
+    "url": "https://www.amountle.dev/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Estimate how many objects are in the picture",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Anagardens",
+    "url": "https://anagardens.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Chain anagrams: each answer adds one letter to the last",
+    "checked": "2026-12-04",
+    "daily": 0
+  },
+  {
+    "name": "Anagram Jam",
+    "url": "https://www.anagramjam.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Race friends to unscramble words in a party room",
+    "checked": "2026-12-04",
+    "daily": 0
+  },
+  {
+    "name": "anagramish",
+    "url": "https://anagramish.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Climb a ladder of five-letter anagrams",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Anagramle",
+    "url": "https://anagramle.vercel.app/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Wordle crossed with Scrabble letter scores",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Analyst Eye",
+    "url": "https://analyst-eye.github.io/",
+    "lang": "en",
+    "kind": "maps",
+    "line": "Spot five things in satellite photos",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Anatodle",
+    "url": "https://anatodle.com/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Guess the muscle from six clues",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Anatomle",
+    "url": "https://anatomle.com/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Daily anatomy games: bone routes and a muscle mini crossword",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Anatomy Ace: Rare Find",
+    "url": "https://theanatomyace.com/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Name rare answers to seven anatomy prompts",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Angle",
+    "url": "https://angle.wtf/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Guess the size of an angle",
+    "checked": "2026-12-04",
+    "daily": 0
+  },
+  {
+    "name": "Angledle",
+    "url": "https://angledle.com/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Guess today's angle, then draw one",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Anidle",
+    "url": "https://anidle.net/",
+    "lang": "en",
+    "kind": "screen",
+    "line": "Guess the anime from clues",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Anidoku",
+    "url": "https://www.anidoku.moe/",
+    "lang": "en",
+    "kind": "screen",
+    "line": "Fill the grid with anime that fit each clue",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "AniGuessr",
+    "url": "https://aniguessr.com/",
+    "lang": "en",
+    "kind": "screen",
+    "line": "Guess the anime from a screenshot",
+    "checked": "2026-12-04",
+    "daily": 0
+  },
+  {
+    "name": "Animal Guessr",
+    "url": "https://animalguessr.com/",
+    "lang": "en",
+    "kind": "maps",
+    "line": "Pin where animals live, or pick the right animal photo",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Animaldle",
+    "url": "https://animaldle.fun/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Guess the animal in eight kinds of daily challenge",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "AnimalGrid",
+    "url": "https://animalgridgame.com/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Fill the grid with animals that fit both clues",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Animdle",
+    "url": "https://animdle.com/",
+    "lang": "en",
+    "kind": "screen",
+    "line": "Guess the anime from its opening song",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Anime to Anime",
+    "url": "https://animetoanime.vercel.app/",
+    "lang": "en",
+    "kind": "screen",
+    "line": "Connect two anime through their voice actors",
+    "checked": "2026-12-04",
+    "daily": 0
+  },
+  {
+    "name": "Animedle",
+    "url": "https://www.animedle.lat/",
+    "lang": "en",
+    "kind": "screen",
+    "line": "Guess the daily anime or character from clues",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "AnimeGrids",
+    "url": "https://animegrids.app/",
+    "lang": "en",
+    "kind": "screen",
+    "line": "Match both clues in each square of the anime grid",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "AnimeLink",
+    "url": "https://www.animelink.lat/",
+    "lang": "en",
+    "kind": "screen",
+    "line": "Sort anime items into three groups of three",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Animla",
+    "url": "https://animla.pages.dev/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Guess the mystery animal, living or extinct",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Anirealm",
+    "url": "https://anirealm.letsdle.com/",
+    "lang": "en",
+    "kind": "screen",
+    "line": "Four animated-movie quizzes, fresh every day",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Annyeong Daily",
+    "url": "https://annyeongdaily.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Learn Korean with a daily word game and quiz",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "anoun",
+    "url": "https://anoun.online/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Find the secret noun by narrowing it down",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Anthropeum",
+    "url": "https://anthropeum.com/",
+    "lang": "en",
+    "kind": "maps",
+    "line": "Guess where and when, ten rounds a day",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Antipodal",
+    "url": "https://antipodal.fun/",
+    "lang": "en",
+    "kind": "maps",
+    "line": "Find the point on the opposite side of the Earth",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Any Human Ever",
+    "url": "https://anyhumanever.com/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Draw a random life from history, one step at a time",
+    "checked": "2026-12-04",
+    "daily": 0
+  },
+  {
+    "name": "Anything Categories",
+    "url": "https://anythinggrid.com/categories",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Anything Grid in reverse: unscramble the grid each day",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Anything Grid",
+    "url": "https://anythinggrid.com/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Fill nine cells with answers that fit both clues",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Ao3dle",
+    "url": "https://www.ao3dle.co/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Higher or lower on fanfiction works, daily or endless",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Apartle",
+    "url": "https://apartle.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "A daily word puzzle played on the alphabet",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Apexdle",
+    "url": "https://apexdle.day/",
+    "lang": "en",
+    "kind": "screen",
+    "line": "Guess the Apex Legends character of the day",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "ApotheClosure",
+    "url": "https://apotheclosure.com/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Daily garden resource puzzle, plus a level maker",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Appdle",
+    "url": "https://playappdle.com/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Guess the daily app, software or game",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Appraisle",
+    "url": "https://appraisle.goldfishwatercooler.com/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Guess what three homes really sold for, then build one",
+    "maker": "goldfish water cooler",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Aquaticdle",
+    "url": "https://aquaticdle.com/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Guess the sea mammal in six tries",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Arc Shift",
+    "url": "https://bludle.com/arcshift/",
+    "lang": "en",
+    "kind": "other",
+    "line": "One-button arcade: tap when the runner hits the arc",
+    "maker": "Bludle",
+    "checked": "2026-12-04",
+    "daily": 0
+  },
+  {
+    "name": "ArcadeStreak Price Guesser",
+    "url": "https://arcadestreak.com/price-guesser-game",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Guess the price of everyday things",
+    "maker": "ArcadeStreak",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Arkdle",
+    "url": "https://www.arkdle.com/",
+    "lang": "en",
+    "kind": "screen",
+    "line": "Daily guessing games for ARK: Survival fans",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Around Here Somewhere",
+    "url": "https://aroundheresomewhere.co/",
+    "lang": "en",
+    "kind": "maps",
+    "line": "Hunt for things in Street View, one hunt a day",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Arrow Away",
+    "url": "https://arrowaway.com/",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "Clear the board by sliding arrows out of the way",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Arrow Puzzle",
+    "url": "https://arrowpuzzle.app/daily",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "Slide every arrow off the board, a new board each day",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Arrowdle",
+    "url": "https://arrowdle.net/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Rotate the arrows until they match every number",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "ArtZoom",
+    "url": "https://art-zoom.com/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Name the painter or painting from a close-up crop",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Ascendle",
+    "url": "https://ascendlegame.com/play/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Five word puzzles, one running score",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Ascent",
+    "url": "https://climbascent.com/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Climb Everest with rare answers to trivia prompts",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Ask and Guess",
+    "url": "https://askandguess.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Find the mystery word with yes-or-no questions",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Asmrandle",
+    "url": "https://asmrandle.com/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Pick which card ranks higher, daily and practice modes",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "ASSEMBDLE",
+    "url": "https://assembdle.com/",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "Crack a new assembly code puzzle every day",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Asteroidle",
+    "url": "https://amitjoshi2724.github.io/Spaceship-Flight/asteroidle/index.html",
+    "lang": "en",
+    "kind": "other",
+    "line": "Watch an asteroid for a second, predict its path, fire",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "At What Point?",
+    "url": "https://atwhatpoint.gg/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Predict what the crowd will do, one question a day",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Athletele",
+    "url": "https://athletele.com/",
+    "lang": "en",
+    "kind": "sport",
+    "line": "Daily NBA, NFL, MLB and NHL player guess, plus multiplayer",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Atlas Aviator",
+    "url": "https://atlas-aviator.com/",
+    "lang": "en",
+    "kind": "maps",
+    "line": "Fly a plane and drop packages in the right country",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "AtlasGenie",
+    "url": "https://atlasgenie.world/daily",
+    "lang": "en",
+    "kind": "maps",
+    "line": "Ten geography questions, the same for every player",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "AtomixQuest",
+    "url": "https://atomixquest.com/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Daily puzzles about the periodic table",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Aura Clue",
+    "url": "https://auraclue.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Find the hidden word using alphabet hints",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Aussie Words",
+    "url": "https://aussiewords.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Hidden five-letter word and a slang word, Aussie style",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Autopedle",
+    "url": "https://autopedle.com/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Eight daily puzzles about cars",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Avatardle",
+    "url": "https://avatardle.com/",
+    "lang": "en",
+    "kind": "screen",
+    "line": "Guess the Avatar: The Last Airbender character of the day",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Aviationary",
+    "url": "https://aviationary.netlify.app/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Find a synonym for seven words; rare ones score more",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "AXIOM",
+    "url": "https://axiomduel.com/proof",
+    "lang": "en",
+    "kind": "other",
+    "line": "Daily strategy puzzle: find the best answer, one attempt",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Babelle",
+    "url": "https://babelle.terrylaire.fr/",
+    "lang": "en",
+    "kind": "maps",
+    "line": "Name the country of a city from its name and population",
+    "maker": "Terry Laire",
+    "checked": "2026-12-04",
+    "daily": 0
+  },
+  {
+    "name": "Bable",
+    "url": "https://bablegame.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Crack the code of four linked five-letter words",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Backgammle",
+    "url": "https://backgammle.com/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Daily backgammon puzzle: find the best move",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Backstory",
+    "url": "https://playbackstory.app/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Solve a short mystery by asking the right questions",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Badgedle",
+    "url": "https://badgedle.com/?lang=en",
+    "lang": "en",
+    "kind": "sport",
+    "line": "Guess the football club from its badge",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Badly Drawn",
+    "url": "https://badlydrawn.com/",
+    "lang": "en",
+    "kind": "other",
+    "line": "A new thing to draw badly every day",
+    "maker": "Sporcle",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Baffle",
+    "url": "https://baffle.games/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Guess the mystery object from clues",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "BagTag",
+    "url": "https://bagtag.fun/",
+    "lang": "en",
+    "kind": "maps",
+    "line": "Guess airport codes over five daily rounds",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "BAKA!dle",
+    "url": "https://didyouknowanime.com/",
+    "lang": "en",
+    "kind": "screen",
+    "line": "Seven anime questions, fifteen seconds each",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Balancdle",
+    "url": "https://balancdle.com/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Five rounds of balancing weights, new set every day",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Balance Grid Daily",
+    "url": "https://playbalancegrid.com/daily/",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "A fresh 6x6 takuzu puzzle every day",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Balance It Game",
+    "url": "https://balanceitgame.com/",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "Place the pieces so the whole thing balances",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Balatrodle",
+    "url": "https://www.balatrodle.com/",
+    "lang": "en",
+    "kind": "screen",
+    "line": "Guess today's Balatro joker from clues",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Ball Don't Cry",
+    "url": "https://www.balldontcry.com/",
+    "lang": "en",
+    "kind": "sport",
+    "line": "Name the NBA player from his season stats",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Ball Recall",
+    "url": "https://ballrecall.io/",
+    "lang": "en",
+    "kind": "sport",
+    "line": "NFL trivia where rarer answers gain more yards",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Ballast",
+    "url": "https://ballast.yukigames.workers.dev/",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "A daily balance-scale logic puzzle: weigh the crates",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Ballometry",
+    "url": "https://www.ballometry.com/",
+    "lang": "en",
+    "kind": "sport",
+    "line": "Draw how a player's stats go, to show you know ball",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Ballot Blocks",
+    "url": "https://ballotblocks.com/",
+    "lang": "en",
+    "kind": "maps",
+    "line": "Guess how places voted in a past election",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Ballpark Daily",
+    "url": "https://ballparkdaily.com/",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "Answer five questions with a number range",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Ballpark It",
+    "url": "https://www.ballparkit.xyz/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Five impossible questions, five educated guesses a day",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Ballpark: Guess the Price",
+    "url": "https://playballparkgame.com/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Guess the price of five everyday things",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Bandiz",
+    "url": "https://bandiz.app/",
+    "lang": "en",
+    "kind": "music",
+    "line": "Guess the song track by track until it clicks",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Bandle Pro",
+    "url": "https://bandle.pro/",
+    "lang": "en",
+    "kind": "music",
+    "line": "Name the song from a short clip, pick any artist or genre",
+    "checked": "2026-12-04",
+    "daily": 0
+  },
+  {
+    "name": "Battledle",
+    "url": "https://battledle.com/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Name the battle from its map, a clue row per guess",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Battuta",
+    "url": "https://playbattuta.com/daily",
+    "lang": "en",
+    "kind": "maps",
+    "line": "Follow one long route through countries, new each day",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "BazaarDoku",
+    "url": "https://bazaardb.gg/doku",
+    "lang": "en",
+    "kind": "screen",
+    "line": "Fill the grid with The Bazaar items that fit",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Beam Room",
+    "url": "https://billiem.uk/games/beam-room/",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "A daily mirror puzzle: plan where the beam goes",
+    "maker": "BillieM",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Beamzag",
+    "url": "https://beamzag.app/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Place mirrors to light every gem with one laser",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Bearing",
+    "url": "https://arkai.win/games/bearing/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Rotate, listen and triangulate the hidden sources",
+    "maker": "Arkai",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Bearings",
+    "url": "https://bearings.quest/",
+    "lang": "en",
+    "kind": "maps",
+    "line": "Drop a pin on a 3D globe, five rounds a day",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Beat Darwin",
+    "url": "https://beatdarwin.com/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Name the mystery animal from a photo in four tries",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Beat Me at Boggle",
+    "url": "https://beatmeatboggle.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Daily Boggle board, see if you can beat the bot",
+    "maker": "Ava",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Beat the Bots",
+    "url": "https://beatthebots.ai/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Race an AI to find five hidden words each day",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Beatle",
+    "url": "https://beatle.buzz/",
+    "lang": "en",
+    "kind": "music",
+    "line": "Make a beat that fits a new challenge every day",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Beeswax",
+    "url": "https://spellbeeswax.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Spell five words read aloud, each one harder than the last",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Bell Dash",
+    "url": "https://barumba.gg/play/bell-dash",
+    "lang": "en",
+    "kind": "other",
+    "line": "Run three lanes, grab notes, dodge the blocks",
+    "checked": "2026-12-04",
+    "daily": 0
+  },
+  {
+    "name": "Best Guess",
+    "url": "https://bestguess.it/",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "Estimate a number by setting a range, a new one daily",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Betweenle",
+    "url": "https://betweenle.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Find the secret word hidden between two others",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Betwixtle",
+    "url": "https://betwixtle.web.app/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Find every word that sits between two letters",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Bevel",
+    "url": "https://bevel.ink/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Read a passage, guess who wrote it, when and where",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "BibleGamesHub Daily Bible Challenge",
+    "url": "https://biblegameshub.com/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Five Bible questions a day, answers with sources",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Big Print Word Search",
+    "url": "https://bigprintgames.com/word-search/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Large-print word search, a new theme each day",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Bigbangdle",
+    "url": "https://bingedle.com/big-bang-theory/",
+    "lang": "en",
+    "kind": "screen",
+    "line": "Guess the Big Bang Theory character of the day",
+    "maker": "Bingedle",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Bigger vs",
+    "url": "https://biggervs.com/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Resize the red shape to match the real thing",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Binary Puzzle",
+    "url": "https://binarypuzzlegame.com/daily",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "Fill the grid with 0s and 1s, a new one each day",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Binding of Isaacdle",
+    "url": "https://bingedle.com/binding-of-isaac/",
+    "lang": "en",
+    "kind": "screen",
+    "line": "Guess the Binding of Isaac character of the day",
+    "maker": "Bingedle",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Bingewatcher",
+    "url": "https://bingewatcher.org/",
+    "lang": "en",
+    "kind": "screen",
+    "line": "Daily cinema trivia: guess today's movie",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Bingle",
+    "url": "https://bingle.app/",
+    "lang": "en",
+    "kind": "music",
+    "line": "Music bingo: guess songs by year and artist",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "BirdForum Birdle",
+    "url": "https://www.birdforum.net/games/birdle/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "One mystery bird a day, six guesses, family and size clues",
+    "maker": "BirdForum",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Birdie Game",
+    "url": "https://birdiegame.net/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Name the North American bird from a photo or call",
+    "checked": "2026-12-04",
+    "daily": 0
+  },
+  {
+    "name": "Birdle",
+    "url": "https://birdle.co.za/?lang=en",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Guess the daily South African bird, clue by clue",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Birdle UK",
+    "url": "https://www.birdlegame.com/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Name the pictured UK bird, new one every day",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "BitEra",
+    "url": "https://playbitera.com/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Put inventions in the right decade, one run a day",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Blackcloverdle",
+    "url": "https://bingedle.com/black-clover/",
+    "lang": "en",
+    "kind": "screen",
+    "line": "Guess the Black Clover character of the day",
+    "maker": "Bingedle",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "BlankSpaces",
+    "url": "https://blankspaces.swiftgrids.com/",
+    "lang": "en",
+    "kind": "music",
+    "line": "Wordle for Taylor Swift fans, six tries a day",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Blather",
+    "url": "https://blatherround.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Describe a word with limited words so friends guess it",
+    "checked": "2026-12-04",
+    "daily": 0
+  },
+  {
+    "name": "Bleachdle",
+    "url": "https://bingedle.com/bleach/",
+    "lang": "en",
+    "kind": "screen",
+    "line": "Guess the Bleach character of the day",
+    "maker": "Bingedle",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Blind Boxdle",
+    "url": "https://blindboxdle.com/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Pick a collection and name today's mystery blind box figure",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Blind Corners",
+    "url": "https://arkai.win/games/blind-corners/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Fire beams into a dark box and find what's hidden",
+    "maker": "Arkai",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Blind Tasting",
+    "url": "https://blindtasting.fun/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Daily tasting menu: guess what you are sipping blind",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "BlindCut",
+    "url": "https://blindcut.app/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Watch a shape fade, then cut it in half by eye",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Blindspot",
+    "url": "https://blindspot-jet.vercel.app/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Five pool tables, three shots each: pot the ball",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Blinkle",
+    "url": "https://blinklegame.com/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "A daily quiz: name the image that flashes by",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "BLIP",
+    "url": "https://guessthatblip.com/",
+    "lang": "en",
+    "kind": "music",
+    "line": "Guess the song from a tenth of a second",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Blipsong",
+    "url": "https://blipsong.app/",
+    "lang": "en",
+    "kind": "music",
+    "line": "One song a day, name it from the shortest clip",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "BLJdle",
+    "url": "https://bljdle.com/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Chain backwards long jumps in a 15-second daily climb",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Blockle",
+    "url": "https://blockle.au/5x5",
+    "lang": "en",
+    "kind": "words",
+    "line": "A daily 5x5 letter-grid word puzzle",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Bloodbornedle",
+    "url": "https://bingedle.com/bloodborne/",
+    "lang": "en",
+    "kind": "screen",
+    "line": "Guess the Bloodborne character of the day",
+    "maker": "Bingedle",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Bloom",
+    "url": "https://bloom.stoop.games/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Flood the grid from a corner in as few moves as you can",
+    "maker": "Stoop",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Bloonsdle",
+    "url": "https://bingedle.com/bloons/",
+    "lang": "en",
+    "kind": "screen",
+    "line": "Guess the Bloons TD 6 character of the day",
+    "maker": "Bingedle",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Blossom Game",
+    "url": "https://blossomgamez.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Tap petals to spell real words in a flower puzzle",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Blossom Word",
+    "url": "https://blossompuzzle.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Make words from seven letters, spelling-bee style",
+    "checked": "2026-12-04",
+    "daily": 0
+  },
+  {
+    "name": "Bludle",
+    "url": "https://bludle.com/bludle/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Five blue shades hide a five-letter word",
+    "maker": "Bludle",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Blur",
+    "url": "https://playblur.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "A free word-guessing game, play as often as you like",
+    "checked": "2026-12-04",
+    "daily": 0
+  },
+  {
+    "name": "Blurt.",
+    "url": "https://blurt.gg/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Three topics a day, 30 seconds each, say every answer",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Blynk",
+    "url": "https://blynk.fun/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Memorize the board for 2 seconds, then find all 8 pairs",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Boardle",
+    "url": "https://playboardle.com/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Wordle-style chess puzzle with a few tries",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Boggdle",
+    "url": "https://simenmh.com/boggdle/",
+    "lang": "en",
+    "kind": "words",
+    "line": "A Boggle-style daily word game with a score to beat",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Bombshelle",
+    "url": "https://bombshelle.netlify.app/",
+    "lang": "en",
+    "kind": "screen",
+    "line": "Guess today's Love Island USA islander",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Bonddle",
+    "url": "https://bingedle.com/bond/",
+    "lang": "en",
+    "kind": "screen",
+    "line": "Guess the James Bond character of the day",
+    "maker": "Bingedle",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Bonedle",
+    "url": "https://bonedle.rito.lol/",
+    "lang": "en",
+    "kind": "screen",
+    "line": "Guess the League of Legends champion from their bones",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Bonedoggle",
+    "url": "https://bonedoggle.com/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Hunt the mystery bone through the skeleton",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Bonkle",
+    "url": "https://bonkle.io/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Launch five balls and bonk today's monster",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "BonoMyWordsAreGone",
+    "url": "https://bonomywordsaregone.com/",
+    "lang": "en",
+    "kind": "sport",
+    "line": "Daily F1 puzzles, starting with find the driver",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "BookCover-dle",
+    "url": "https://bookcover-dle.com/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Guess which book a cover belongs to",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Bookdörk",
+    "url": "https://bookdork.app/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "A daily game built around the books you've read",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Bookends",
+    "url": "https://bookendsdaily.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "A daily word puzzle with a new letter pair each day",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Booky",
+    "url": "https://90books.com/booky",
+    "lang": "en",
+    "kind": "words",
+    "line": "Wordle for romantasy readers: guess the book-coded word",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Boomdle",
+    "url": "https://boomdle.com/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Free daily trivia with a fresh quiz every day",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Border Guesser",
+    "url": "https://borderguesser.com/",
+    "lang": "en",
+    "kind": "maps",
+    "line": "Hold to draw a border and name the country early",
+    "maker": "Joyspark Games",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Borderlandsdle",
+    "url": "https://bingedle.com/borderlands/",
+    "lang": "en",
+    "kind": "screen",
+    "line": "Guess the Borderlands character of the day",
+    "maker": "Bingedle",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Borderline",
+    "url": "https://borderline.world/",
+    "lang": "en",
+    "kind": "maps",
+    "line": "Find the country on the map, five rounds a day",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "BORDLE",
+    "url": "https://bordle.roow.us/",
+    "lang": "en",
+    "kind": "maps",
+    "line": "Name the country from an outline of just five vertices",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Bored Panda Daily Games",
+    "url": "https://www.boredpanda.com/daily-trivia/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Five daily games: famous faces, word search, timelines",
+    "maker": "Bored Panda",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Boreen",
+    "url": "https://boreen.org/",
+    "lang": "en",
+    "kind": "maps",
+    "line": "An Irish road-trip quiz with a new route daily",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "BornThere",
+    "url": "https://www.bornthere.app/",
+    "lang": "en",
+    "kind": "maps",
+    "line": "Five photo stops: name where in the world you landed",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Borrowed Letters",
+    "url": "https://bludle.com/borrowedletters/",
+    "lang": "en",
+    "kind": "words",
+    "line": "A circular word puzzle where each word holds a stray letter",
+    "maker": "Bludle",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Bounce Jelly",
+    "url": "https://barumba.gg/play/bounce-jelly",
+    "lang": "en",
+    "kind": "other",
+    "line": "Bounce one jelly along a course of pads and spikes",
+    "checked": "2026-12-04",
+    "daily": 0
+  },
+  {
+    "name": "Bounciful",
+    "url": "https://bounciful.io/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Six timed rounds a day: aim high, don't fall",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Box Office Game",
+    "url": "https://boxofficega.me/",
+    "lang": "en",
+    "kind": "screen",
+    "line": "Guess the top movies from a past box office weekend",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "BoxArt Games",
+    "url": "https://boxart-guessr.com/games/",
+    "lang": "en",
+    "kind": "screen",
+    "line": "Guess the video game from its box art",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "BoxArt Movies",
+    "url": "https://boxart-guessr.com/movies/",
+    "lang": "en",
+    "kind": "screen",
+    "line": "Guess the movie from its poster",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Boxes Game",
+    "url": "https://boxesgame.com/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Dots and boxes with point values, versus the computer",
+    "checked": "2026-12-04",
+    "daily": 0
+  },
+  {
+    "name": "Boxters",
+    "url": "https://www.boxters.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Find words on a hex board and unlock new modes",
+    "checked": "2026-12-04",
+    "daily": 0
+  },
+  {
+    "name": "Boxxy",
+    "url": "https://boxxy.io/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Sokoban box pushing, a daily board plus 50 originals",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Bracketdle",
+    "url": "https://bracketdle.com/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Settle a tournament bracket, new one each day",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "BrainBashers Daily 30 Seconds",
+    "url": "https://www.brainbashers.com/30seconds.asp",
+    "lang": "en",
+    "kind": "other",
+    "line": "A thirty-second puzzle, new each day",
+    "maker": "BrainBashers",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Brainblox",
+    "url": "https://brainblox-a-code-breaking-challenge.lovable.app/jeopardy/brainblox",
+    "lang": "en",
+    "kind": "other",
+    "line": "Build the wall against the clock, same puzzle for everyone",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "BrainiLab Daily",
+    "url": "https://brainilabgames.com/daily-quiz/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "One fresh quiz and puzzle every day",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "BrainPickle Daily",
+    "url": "https://www.brainpickle.app/daily",
+    "lang": "en",
+    "kind": "other",
+    "line": "A new daily brain challenge, every day",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Brainprint",
+    "url": "https://brainprint.pages.dev/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Four quick rounds: what kind of smart are you today?",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Brains or None?",
+    "url": "https://brains-or-none-mark.fond-wood-5406.chatgpt.site/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "A daily brain check you can send to your mates",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Branchline",
+    "url": "https://branchline.fun/",
+    "lang": "en",
+    "kind": "words",
+    "line": "A daily word-connection game: link the two ends",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Brandoozle",
+    "url": "https://brandoozle.co/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Guess the brand from a hidden logo and text hints",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Brawldle",
+    "url": "https://www.brawlhalla.com/brawldle",
+    "lang": "en",
+    "kind": "screen",
+    "line": "Guess the Brawlhalla legend of the day from stat clues",
+    "maker": "Brawlhalla",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Brawldly",
+    "url": "https://brawldly.com/",
+    "lang": "en",
+    "kind": "screen",
+    "line": "Guess the Brawl Stars brawler and keep your daily streak",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Brawldoku",
+    "url": "https://www.brawldoku.fun/",
+    "lang": "en",
+    "kind": "screen",
+    "line": "A 3x3 Brawl Stars grid puzzle, new each day",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Brawlstarsdle",
+    "url": "https://bingedle.com/brawl-stars/",
+    "lang": "en",
+    "kind": "screen",
+    "line": "Guess the Brawl Stars brawler of the day",
+    "maker": "Bingedle",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "BRDL",
+    "url": "https://brdl.alex.gd/",
+    "lang": "en",
+    "kind": "words",
+    "line": "A tiny Wordle-style daily word game",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Breadle",
+    "url": "https://breadle.us/",
+    "lang": "en",
+    "kind": "words",
+    "line": "A daily food-word puzzle, now in two flavors",
+    "maker": "Daily Bread Games",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Break 5",
+    "url": "https://break5.co.uk/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Word ladder on a clock: change one letter per rung",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Breakdown",
+    "url": "https://breakdown.today/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Guess how a real-world stat breaks down, new one daily",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Breakingbaddle",
+    "url": "https://bingedle.com/breaking-bad/",
+    "lang": "en",
+    "kind": "screen",
+    "line": "Guess the Breaking Bad character of the day",
+    "maker": "Bingedle",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Brellick",
+    "url": "https://brellick.com/",
+    "lang": "en",
+    "kind": "sport",
+    "line": "Guess the NFL player of the day in six tries",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Bridge Words",
+    "url": "https://playbridgewords.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Find the word that links the two sides of a daily bridge",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Bridges",
+    "url": "https://barumba.gg/play/bridges",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "Join numbered islands with bridges, no crossings",
+    "checked": "2026-12-04",
+    "daily": 0
+  },
+  {
+    "name": "bridj",
+    "url": "https://bridj.link/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Connect two words by building a bridge of your own words",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "BRUNDLE",
+    "url": "https://brundle.co/",
+    "lang": "en",
+    "kind": "screen",
+    "line": "Guess the film from clues, Jeff Goldblum style",
+    "checked": "2026-12-04",
+    "daily": 0
+  },
+  {
+    "name": "Bubble Shooter",
+    "url": "https://bubbleshooterultra.com/daily-bubble-shooter",
+    "lang": "en",
+    "kind": "other",
+    "line": "One fresh bubble-shooter puzzle every UTC day",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Bubble Sudoku",
+    "url": "https://bubblesudoku.com/play/?d=daily",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "Sudoku where streaks of correct bubbles multiply your score",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Bubble Thread",
+    "url": "https://bubblethread.dayplaygames.com/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Draw one line through every bubble on three daily sheets",
+    "maker": "Dayplay Games",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Build a Hooper",
+    "url": "https://buildahooper.net/",
+    "lang": "en",
+    "kind": "sport",
+    "line": "The daily basketball builder: assemble your ultimate hooper",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Bullpen Call",
+    "url": "https://bullpencall.io/",
+    "lang": "en",
+    "kind": "sport",
+    "line": "Manage a real tied MLB game and make the bullpen call",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Bumper Daily",
+    "url": "https://bumperdaily.com/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Slide cars out of the jam within a fare budget",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Burgerdle",
+    "url": "https://billiem.uk/games/burgerdle/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "A daily burger-guessing game",
+    "maker": "BillieM",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Busted Words",
+    "url": "https://bustedwords.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "A daily word game with a score to beat",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Buzzillion",
+    "url": "https://buzzillion.io/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Daily trivia where the rare answers score best",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "By a Whisker",
+    "url": "https://byawhisker.io/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Get as close as you can without going over, 7 rounds",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Bypass",
+    "url": "https://bypassgame.com/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Link every dot so the network survives the breaking zones",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Byrdle",
+    "url": "https://www.byrdle.net/",
+    "lang": "en",
+    "kind": "words",
+    "line": "The choral word-guessing game, a new word daily",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Chess Puzzle Blitz",
+    "url": "https://bossfeed.fun/games/chess-blitz/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Spot the checkmate against the clock",
+    "maker": "Final Boss Garage",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Clueless",
+    "url": "https://beastacademy.com/puzzles/daily/clueless",
+    "lang": "en",
+    "kind": "words",
+    "line": "Fill in six crossing words with no clues",
+    "maker": "Beast Academy",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Color Gates",
+    "url": "https://bossfeed.fun/games/color-gates/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Slide every block out through the gate of its color",
+    "maker": "Final Boss Garage",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Crease",
+    "url": "https://blamenick.com/crease/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Fold the paper until it matches the shape",
+    "maker": "Blame Nick",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Crystal Chaos",
+    "url": "https://bossfeed.fun/games/crystal-chaos/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Drag crystals to match three or more in a few moves",
+    "maker": "Final Boss Garage",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "DailyBead",
+    "url": "https://www.dailybead.net/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Two letters: how many words can you make?",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Folds",
+    "url": "https://beastacademy.com/puzzles/daily/folds",
+    "lang": "en",
+    "kind": "other",
+    "line": "Fold triangles across grid lines to match the pattern",
+    "maker": "Beast Academy",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Honeycombs",
+    "url": "https://beastacademy.com/puzzles/daily/honeycombs",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "Number the hexagons in order to make a connected path",
+    "maker": "Beast Academy",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Killer Clues",
+    "url": "https://blamenick.com/killer-clues/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Decode one cryptic clue to work out the culprit",
+    "maker": "Blame Nick",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Knot Really",
+    "url": "https://blamenick.com/knot-really/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Untangle a trivia question, then guess the number or year",
+    "maker": "Blame Nick",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Lakeshift",
+    "url": "https://bossfeed.fun/games/lakeshift/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Idle fishing game on a hex lake, with a daily leaderboard",
+    "maker": "Final Boss Garage",
+    "checked": "2026-12-04",
+    "daily": 0
+  },
+  {
+    "name": "Mimi's Coloring Carnival",
+    "url": "https://bossfeed.fun/games/coloring-carnival/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Calm daily color-by-number, fill spaces or trace lines",
+    "maker": "Final Boss Garage",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Morning Mysteries",
+    "url": "https://bossfeed.fun/games/morning-mystery/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Daily logic puzzle with a continuing story around a caravan",
+    "maker": "Final Boss Garage",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Name Chain",
+    "url": "https://baseballchaingame.com/",
+    "lang": "en",
+    "kind": "sport",
+    "line": "Chain MLB and NFL players by their names",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "One Is True",
+    "url": "https://bot-or-bluff.whelmed.workers.dev/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Spot the true one, keep your streak going",
+    "maker": "Whelmed Studios",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Prediction (Bossfeed)",
+    "url": "https://bossfeed.fun/games/prediction/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Launch a ball and call where it lands in slow-mo",
+    "maker": "Final Boss Garage",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Scurry",
+    "url": "https://beastacademy.com/puzzles/daily/scurry",
+    "lang": "en",
+    "kind": "other",
+    "line": "Place bugs to fill every square, each shoos its neighbors",
+    "maker": "Beast Academy",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Snug",
+    "url": "https://blamenick.com/snug/",
+    "lang": "en",
+    "kind": "other",
+    "line": "A daily packing puzzle: fit every piece into the tray",
+    "maker": "Blame Nick",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Wing It",
+    "url": "https://blamenick.com/wing-it/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "A quiz show where nobody knows the topic",
+    "maker": "Blame Nick",
+    "checked": "2026-12-04"
+  }
+]

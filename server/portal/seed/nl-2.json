@@ -1,0 +1,362 @@
+[
+ {
+  "name": "Sonido",
+  "url": "https://sonido.juegalo.eu/nl",
+  "lang": "nl",
+  "kind": "music",
+  "line": "Luister naar klanken en draai de knop naar de juiste toon",
+  "daily": 1,
+  "maker": "juegalo",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Colores",
+  "url": "https://colores.juegalo.eu/nl",
+  "lang": "nl",
+  "kind": "other",
+  "line": "Onthoud de kleur en maak hem zo precies mogelijk na",
+  "daily": 1,
+  "maker": "juegalo",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Kakuru",
+  "url": "https://kakuru.juegalo.eu/nl",
+  "lang": "nl",
+  "kind": "numbers",
+  "line": "Vul het raster zodat elke som klopt met de hint",
+  "daily": 1,
+  "maker": "juegalo",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Shikaku",
+  "url": "https://shikaku.juegalo.eu/nl",
+  "lang": "nl",
+  "kind": "numbers",
+  "line": "Verdeel het raster in rechthoeken volgens de cijfers",
+  "daily": 1,
+  "maker": "juegalo",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Trazo",
+  "url": "https://trazo.juegalo.eu/nl",
+  "lang": "nl",
+  "kind": "words",
+  "line": "Raad het woord van de dag terwijl de vorm getekend wordt",
+  "daily": 1,
+  "maker": "juegalo",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Globle (GeoGames)",
+  "url": "https://geogames.io/nl/games/globle",
+  "lang": "nl",
+  "kind": "maps",
+  "line": "Vind het land van de dag met afstandshints",
+  "daily": 1,
+  "maker": "GeoGames",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Raad de Vlag",
+  "url": "https://geogames.io/nl/games/guess-the-flag",
+  "lang": "nl",
+  "kind": "maps",
+  "line": "Herken vlaggen van de wereld in een eindeloze quiz",
+  "daily": 0,
+  "maker": "GeoGames",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Raad het Land op Vorm",
+  "url": "https://geogames.io/nl/games/guess-the-shape/all",
+  "lang": "nl",
+  "kind": "maps",
+  "line": "Herken elk land aan zijn vorm op de kaart",
+  "daily": 0,
+  "maker": "GeoGames",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Kaartquiz: noem het land (GeoGames)",
+  "url": "https://geogames.io/nl/games/world-map-guessing/all",
+  "lang": "nl",
+  "kind": "maps",
+  "line": "Noem elk land dat op de kaart wordt getoond",
+  "daily": 0,
+  "maker": "GeoGames",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Hoofdstedenquiz (GeoGames)",
+  "url": "https://geogames.io/nl/games/guess-the-capital/all",
+  "lang": "nl",
+  "kind": "maps",
+  "line": "Raad de hoofdstad van elk land",
+  "daily": 0,
+  "maker": "GeoGames",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Football Tenable",
+  "url": "https://footballlineupbuilder.com/nl/quizzes/football-tenable",
+  "lang": "nl",
+  "kind": "sport",
+  "line": "Vind de tien antwoorden op een voetbalvraag",
+  "daily": 1,
+  "maker": "Football Lineup Builder",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Football Bingo",
+  "url": "https://footballlineupbuilder.com/nl/quizzes/football-bingo",
+  "lang": "nl",
+  "kind": "sport",
+  "line": "Vul je bingokaart met voetballers die bij de eisen passen",
+  "daily": 1,
+  "maker": "Football Lineup Builder",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Football Wordle",
+  "url": "https://footballlineupbuilder.com/nl/quizzes/football-wordle",
+  "lang": "nl",
+  "kind": "sport",
+  "line": "Raad de voetballer van de dag zoals in Wordle",
+  "daily": 1,
+  "maker": "Football Lineup Builder",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Higher or Lower Voetbal",
+  "url": "https://footballlineupbuilder.com/nl/quizzes/higher-or-lower",
+  "lang": "nl",
+  "kind": "sport",
+  "line": "Kies welke voetballer de hoogste rating heeft",
+  "daily": 0,
+  "maker": "Football Lineup Builder",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Football Tic Tac Toe",
+  "url": "https://footballlineupbuilder.com/nl/quizzes/football-tic-tac-toe",
+  "lang": "nl",
+  "kind": "sport",
+  "line": "Speel boter-kaas-en-eieren door voetballers te noemen",
+  "daily": 1,
+  "maker": "Football Lineup Builder",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Voetbal Wordle",
+  "url": "https://gridsport.games/nl/voetbal/wordle",
+  "lang": "nl",
+  "kind": "sport",
+  "line": "Raad de speler van de dag met hints",
+  "daily": 1,
+  "maker": "GridSport",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Mini-Connections",
+  "url": "https://connections.game/nl/mini/",
+  "lang": "nl",
+  "kind": "words",
+  "line": "Verdeel negen woorden in drie groepen",
+  "daily": 1,
+  "maker": "Connections.game",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Connections Expert",
+  "url": "https://connections.game/nl/expert/",
+  "lang": "nl",
+  "kind": "words",
+  "line": "Verdeel twintig woorden in vijf groepen",
+  "daily": 1,
+  "maker": "Connections.game",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Connections Groot",
+  "url": "https://connections.game/nl/large/",
+  "lang": "nl",
+  "kind": "words",
+  "line": "Verdeel vierentwintig woorden in zes groepen",
+  "daily": 1,
+  "maker": "Connections.game",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Connections Emoji",
+  "url": "https://connections.game/nl/emoji/",
+  "lang": "nl",
+  "kind": "words",
+  "line": "Groepeer zestien emoji in vier verborgen groepen",
+  "daily": 1,
+  "maker": "Connections.game",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Connections Onbeperkt",
+  "url": "https://connections.game/nl/unlimited/",
+  "lang": "nl",
+  "kind": "words",
+  "line": "Speel eindeloos woordpuzzels, zoveel je wilt",
+  "daily": 0,
+  "maker": "Connections.game",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Woordzoeker van de dag",
+  "url": "https://puzzelscore.nl/puzzel/woordzoeker/dagelijks",
+  "lang": "nl",
+  "kind": "words",
+  "line": "Zoek de verborgen woorden in het letterraster",
+  "daily": 1,
+  "maker": "Puzzelscore",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Anagram van de dag",
+  "url": "https://puzzelscore.nl/puzzel/anagram/dagelijks",
+  "lang": "nl",
+  "kind": "words",
+  "line": "Maak van de door elkaar gehusselde letters een woord",
+  "daily": 1,
+  "maker": "Puzzelscore",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Rangorde (Futoshiki)",
+  "url": "https://puzzelscore.nl/puzzel/rangorde/dagelijks",
+  "lang": "nl",
+  "kind": "numbers",
+  "line": "Vul het raster in en let op de grotere-dan-tekens",
+  "daily": 1,
+  "maker": "Puzzelscore",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Emojipuzzel van de dag",
+  "url": "https://puzzelscore.nl/puzzel/emoji/dagelijks",
+  "lang": "nl",
+  "kind": "other",
+  "line": "Raad wat de emoji samen betekenen",
+  "daily": 1,
+  "maker": "Puzzelscore",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Letterjacht",
+  "url": "https://puzzelscore.nl/puzzel/letterjacht/dagelijks",
+  "lang": "nl",
+  "kind": "words",
+  "line": "Maak zoveel mogelijk woorden van de letters",
+  "daily": 1,
+  "maker": "Puzzelscore",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "MAX Woordkraker",
+  "url": "https://www.maxvandaag.nl/max-puzzels/woordkraker/",
+  "lang": "nl",
+  "kind": "words",
+  "line": "Raad het geheime woord in een paar pogingen",
+  "daily": 0,
+  "maker": "MAX Vandaag",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "MAX Woordwiel",
+  "url": "https://www.maxvandaag.nl/max-puzzels/woordwiel/",
+  "lang": "nl",
+  "kind": "words",
+  "line": "Vind alle woorden in het wiel van letters",
+  "daily": 0,
+  "maker": "MAX Vandaag",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "MAX Tectonic",
+  "url": "https://www.maxvandaag.nl/max-puzzels/tectonic/",
+  "lang": "nl",
+  "kind": "numbers",
+  "line": "Vul de vakken met cijfers, zonder herhaling per gebied",
+  "daily": 0,
+  "maker": "MAX Vandaag",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "MAX Zweedse puzzel",
+  "url": "https://www.maxvandaag.nl/max-puzzels/zweeds/",
+  "lang": "nl",
+  "kind": "words",
+  "line": "Los de puzzel op met de omschrijvingen in de vakjes",
+  "daily": 0,
+  "maker": "MAX Vandaag",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "MAX Cryptogram mini",
+  "url": "https://www.maxvandaag.nl/max-puzzels/cryptogram-mini/",
+  "lang": "nl",
+  "kind": "words",
+  "line": "Ontcijfer de zin door cijfers in letters om te zetten",
+  "daily": 0,
+  "maker": "MAX Vandaag",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Puzzelsamen Kruiswoordpuzzel",
+  "url": "https://puzzelsamen.nl/kruiswoordpuzzel-spelen",
+  "lang": "nl",
+  "kind": "words",
+  "line": "Los een kruiswoordpuzzel op, alleen of samen",
+  "daily": 0,
+  "maker": "Puzzel Samen",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Puzzelsamen Zweedse puzzel",
+  "url": "https://puzzelsamen.nl/zweedse-puzzel",
+  "lang": "nl",
+  "kind": "words",
+  "line": "Los een Zweedse puzzel op, alleen of samen",
+  "daily": 0,
+  "maker": "Puzzel Samen",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Puzzelsamen Amerikaanse kruiswoordpuzzel",
+  "url": "https://puzzelsamen.nl/amerikaanse-kruiswoordpuzzel",
+  "lang": "nl",
+  "kind": "words",
+  "line": "Los een genummerde kruiswoordpuzzel op, alleen of samen",
+  "daily": 0,
+  "maker": "Puzzel Samen",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Puzzelsamen Invulpuzzel",
+  "url": "https://puzzelsamen.nl/invulpuzzel",
+  "lang": "nl",
+  "kind": "words",
+  "line": "Zet de woorden op de juiste plek in het raster",
+  "daily": 0,
+  "maker": "Puzzel Samen",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Puzzelsamen Sudoku",
+  "url": "https://puzzelsamen.nl/sudoku",
+  "lang": "nl",
+  "kind": "numbers",
+  "line": "Speel sudoku op vijf niveaus, alleen of samen",
+  "daily": 0,
+  "maker": "Puzzel Samen",
+  "checked": "2026-12-04"
+ }
+]

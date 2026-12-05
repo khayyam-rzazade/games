@@ -227,8 +227,9 @@ export async function gamesApi(env, req, url, lang) {
    else, so the page can pick one at random on the device (a tap opens it at once, in a new tab, counted as any Play is).
    Logicers' own games are in it only where Logicers has the language (an English row with the EN chip is not "a game of
    this language"). The most it holds is DICE_MAX, in id order. Kept by the edge 5 minutes (index.js). Daily games only (chat
-   Beyond, 3 Dec 2026: the dice is a daily routine; a game to play any time is found in its row and by search). */
-export const DICE_MAX = 2000;
+   Beyond, 3 Dec 2026: the dice is a daily routine; a game to play any time is found in its row and by search). DICE_MAX was 2000
+   until chat Q5 (4 Dec 2026): English's 2,657 daily games of phase 2 went past it, and a game past the cap never came up. */
+export const DICE_MAX = 4000;
 export async function diceApi(env, req, url, lang) {
   if (!isLang(lang) || !(await openSet(env)).has(lang)) return bad("nolang", 404);
   const own = lgRowLang(lang) === lang ? 1 : 0;

@@ -1,0 +1,322 @@
+[
+ {
+  "name": "Trazo",
+  "url": "https://trazo.juegalo.eu/fr",
+  "kind": "words",
+  "line": "Devine le mot du jour pendant que sa forme apparaît.",
+  "maker": "juegalo.eu",
+  "daily": 1,
+  "lang": "fr",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Melodía",
+  "url": "https://melodia.juegalo.eu/fr",
+  "kind": "music",
+  "line": "Écoute la mélodie, puis rejoue-la sur la portée.",
+  "maker": "juegalo.eu",
+  "daily": 1,
+  "lang": "fr",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Kakuru",
+  "url": "https://kakuru.juegalo.eu/fr",
+  "kind": "numbers",
+  "line": "Remplis la grille pour que chaque somme tombe juste.",
+  "maker": "juegalo.eu",
+  "daily": 1,
+  "lang": "fr",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Reinas",
+  "url": "https://reinas.juegalo.eu/fr",
+  "kind": "numbers",
+  "line": "Place une reine par ligne, colonne et zone de couleur.",
+  "maker": "juegalo.eu",
+  "daily": 1,
+  "lang": "fr",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Colores",
+  "url": "https://colores.juegalo.eu/fr",
+  "kind": "other",
+  "line": "Recrée de mémoire la couleur que tu viens de voir.",
+  "maker": "juegalo.eu",
+  "daily": 1,
+  "lang": "fr",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Futbolle: Joueur du Jour",
+  "url": "https://futbolle.com/fr/player-of-the-day",
+  "kind": "sport",
+  "line": "Trouve le joueur de foot du jour grâce aux indices.",
+  "maker": "Futbolle",
+  "daily": 1,
+  "lang": "fr",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Futbolle: Devine le Logo",
+  "url": "https://futbolle.com/fr/football-logo-quiz",
+  "kind": "sport",
+  "line": "Reconnais le club du jour à partir de son logo.",
+  "maker": "Futbolle",
+  "daily": 1,
+  "lang": "fr",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Futbolle: Grille Foot",
+  "url": "https://futbolle.com/fr/football-grid",
+  "kind": "sport",
+  "line": "Remplis la grille 3×3 avec des joueurs qui collent.",
+  "maker": "Futbolle",
+  "daily": 1,
+  "lang": "fr",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Futbolle: Connections Foot",
+  "url": "https://futbolle.com/fr/connections",
+  "kind": "sport",
+  "line": "Range 16 joueurs de foot en quatre groupes.",
+  "maker": "Futbolle",
+  "daily": 1,
+  "lang": "fr",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Geodle",
+  "url": "https://geogames.io/fr/games/geodle",
+  "kind": "maps",
+  "line": "Trouve le pays du jour en six essais.",
+  "maker": "GeoGames",
+  "daily": 1,
+  "lang": "fr",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Devinez le Drapeau",
+  "url": "https://geogames.io/fr/games/guess-the-flag",
+  "kind": "maps",
+  "line": "Reconnais les drapeaux du monde, un par un.",
+  "maker": "GeoGames",
+  "daily": 0,
+  "lang": "fr",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Devinez la Forme des Pays",
+  "url": "https://geogames.io/fr/games/guess-the-shape/all",
+  "kind": "maps",
+  "line": "Reconnais chaque pays à sa forme sur la carte.",
+  "maker": "GeoGames",
+  "daily": 0,
+  "lang": "fr",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Devine le stade",
+  "url": "https://footballclubsmap.com/games/guess-the-stadium/fr/",
+  "kind": "sport",
+  "line": "Retrouve le stade de foot du jour.",
+  "maker": "footballclubsmap.com",
+  "daily": 1,
+  "lang": "fr",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Devine le logo",
+  "url": "https://footballclubsmap.com/games/guess-the-logo/fr/",
+  "kind": "sport",
+  "line": "Retrouve le club du jour grâce à son écusson.",
+  "maker": "footballclubsmap.com",
+  "daily": 1,
+  "lang": "fr",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Devine le maillot",
+  "url": "https://footballclubsmap.com/games/guess-the-kit/fr/",
+  "kind": "sport",
+  "line": "Retrouve le club du jour grâce à son maillot.",
+  "maker": "footballclubsmap.com",
+  "daily": 1,
+  "lang": "fr",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Trouve le club",
+  "url": "https://footballclubsmap.com/games/find-the-club/fr/",
+  "kind": "maps",
+  "line": "Place sur la carte le club de foot du jour.",
+  "maker": "footballclubsmap.com",
+  "daily": 1,
+  "lang": "fr",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Devine le classement",
+  "url": "https://footballclubsmap.com/games/guess-the-table/fr/",
+  "kind": "sport",
+  "line": "Retrouve le classement du championnat du jour.",
+  "maker": "footballclubsmap.com",
+  "daily": 1,
+  "lang": "fr",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "GridSport: Grille Foot",
+  "url": "https://gridsport.games/fr/football/grid",
+  "kind": "sport",
+  "line": "Trouve un joueur pour chaque case de la grille du jour.",
+  "maker": "GridSport.Games",
+  "daily": 1,
+  "lang": "fr",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "GridSport: Bingo Foot",
+  "url": "https://gridsport.games/fr/football/bingo",
+  "kind": "sport",
+  "line": "Coche des joueurs pour faire une ligne de bingo foot.",
+  "maker": "GridSport.Games",
+  "daily": 1,
+  "lang": "fr",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "GridSport: Wordle Foot",
+  "url": "https://gridsport.games/fr/football/wordle",
+  "kind": "sport",
+  "line": "Devine le joueur de foot du jour, indice après indice.",
+  "maker": "GridSport.Games",
+  "daily": 1,
+  "lang": "fr",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Planetrotter",
+  "url": "https://planetrotter.com/fr/",
+  "kind": "maps",
+  "line": "Devine la ville du jour en faisant tourner le globe.",
+  "maker": "",
+  "daily": 1,
+  "lang": "fr",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Kryss: Mots fléchés",
+  "url": "https://kryss.app/fr/mots-fleches",
+  "kind": "words",
+  "line": "Résous la grille de mots fléchés du jour.",
+  "maker": "Kryss",
+  "daily": 1,
+  "lang": "fr",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Guessong",
+  "url": "https://guessong.co/fr/play/",
+  "kind": "music",
+  "line": "Blind test : devine cinq chansons par jour.",
+  "maker": "",
+  "daily": 1,
+  "lang": "fr",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "CineGuessr",
+  "url": "https://cineguessr.com/fr/daily",
+  "kind": "screen",
+  "line": "Un film par jour : devine-le grâce aux indices.",
+  "maker": "",
+  "daily": 1,
+  "lang": "fr",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "QuizFury: Question du Jour",
+  "url": "https://quizfury.com/fr/daily",
+  "kind": "knowledge",
+  "line": "Une question de culture générale chaque jour.",
+  "maker": "",
+  "daily": 1,
+  "lang": "fr",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Gamedle Mots-clés",
+  "url": "https://www.gamedle.wtf/keywords?lang=fr",
+  "kind": "screen",
+  "line": "Retrouve le jeu vidéo du jour grâce à ses mots-clés.",
+  "maker": "",
+  "daily": 1,
+  "lang": "fr",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Connections",
+  "url": "https://connections.game/fr/",
+  "kind": "words",
+  "line": "Range seize mots en quatre groupes secrets.",
+  "maker": "",
+  "daily": 1,
+  "lang": "fr",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Mathorio: Calcul rapide",
+  "url": "https://mathorio.com/fr/games/speed-math",
+  "kind": "numbers",
+  "line": "Combien de calculs résous-tu en 60 secondes ?",
+  "maker": "Mathorio",
+  "daily": 0,
+  "lang": "fr",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Mathorio: Fractions en paires",
+  "url": "https://mathorio.com/fr/games/fraction-match",
+  "kind": "numbers",
+  "line": "Associe chaque fraction à son nombre décimal.",
+  "maker": "Mathorio",
+  "daily": 0,
+  "lang": "fr",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Mathorio: Plus grand ou plus petit ?",
+  "url": "https://mathorio.com/fr/games/compare",
+  "kind": "numbers",
+  "line": "Touche le plus grand nombre à chaque tour.",
+  "maker": "Mathorio",
+  "daily": 0,
+  "lang": "fr",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Mathorio: Trouve x",
+  "url": "https://mathorio.com/fr/games/solve-x",
+  "kind": "numbers",
+  "line": "Trouve x le plus vite possible dans chaque équation.",
+  "maker": "Mathorio",
+  "daily": 0,
+  "lang": "fr",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Wonderhop",
+  "url": "https://wonderhop.io/fr/",
+  "kind": "knowledge",
+  "line": "Devine la réponse la plus donnée, quatre parties par jour.",
+  "maker": "",
+  "daily": 1,
+  "lang": "fr",
+  "checked": "2026-12-04"
+ }
+]

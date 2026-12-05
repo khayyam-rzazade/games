@@ -973,6 +973,20 @@
     }
   }
 
+  /* a kind page's head (chat Q5, 4 Dec 2026): it has no dice to give way, so where the magnifier pushes the name onto a second line
+     on a phone ("Play Nederlands" at 320 px, once Dutch passed 40 games), the name is drawn a step smaller, two steps at most; where
+     even that is not one line, it stays as it was */
+  function fitSub() {
+    var h = $(".top-sub.has-find .brand");
+    if (!h) return;
+    h.classList.remove("brand-fit", "brand-fit2");
+    if (nameLines(h) < 2) return;
+    h.classList.add("brand-fit");
+    if (nameLines(h) < 2) return;
+    h.classList.remove("brand-fit"); h.classList.add("brand-fit2");
+    if (nameLines(h) > 1) h.classList.remove("brand-fit2");
+  }
+
   /* ---- My Logicers (chat M, 26 Nov 2026) ----
      The page data's "me" (pages.js meOf): the bridge's address on logicers.com, My Logicers' address in the page's language (or
      English) and its name there, and how Logicers writes a Logicer number in that language ("№{n}", "n.º {n}"…). The bridge is
@@ -1198,6 +1212,12 @@
     if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(fitMark);
     /* and again at once when a word of the row changes (the flame's number, the run's, a longer name): never a moment with Yours cut */
     if (window.MutationObserver) new MutationObserver(fitMark).observe(closest($("#me-mark"), ".row-top"), { subtree: true, childList: true, characterData: true });
+  }
+  if ($(".top-sub.has-find .brand")) {                     // a kind page's head with search: the name on one line (chat Q5)
+    var subAt = 0;
+    window.addEventListener("resize", function () { if (!subAt) subAt = window.requestAnimationFrame(function () { subAt = 0; fitSub(); }); });
+    fitSub();
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(fitSub);
   }
   if ($(".top-lang .brand")) {                              // the head: the dice fits beside the name, or gives way (search; a cut word)
     var fitAt = 0, refit = function () { if (!fitAt) fitAt = window.requestAnimationFrame(function () { fitAt = 0; fitDice(); }); };

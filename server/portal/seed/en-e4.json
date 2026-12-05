@@ -1,0 +1,2312 @@
+[
+  {
+    "name": "Halfsies",
+    "url": "https://halfsies.dev/",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "Cut 3D things in half by weight",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Halfwits",
+    "url": "https://halfwit.game",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Guess a number, then it mixes with a partner's guess",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Halve",
+    "url": "https://halve.letsdle.com/",
+    "lang": "en",
+    "kind": "maps",
+    "line": "Cut a country into two equal halves with a straight line",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Halves",
+    "url": "https://puzzfix.com/halves/",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "Fill the grid with two colors, half and half in each row",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Hammerdle",
+    "url": "https://hammerdle.com/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Guess how much an artwork or item sold for",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "HammerHigher",
+    "url": "https://hammerhigher.com/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Did the next item sell for more or less at auction?",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Hangdle",
+    "url": "https://hangdle.com",
+    "lang": "en",
+    "kind": "words",
+    "line": "Daily hangman with hints and three levels",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "HardWordSearch Daily",
+    "url": "https://hardwordsearch.com/daily",
+    "lang": "en",
+    "kind": "words",
+    "line": "Find all the hidden words in a new grid every day",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Harmonies",
+    "url": "https://harmonies.io",
+    "lang": "en",
+    "kind": "music",
+    "line": "Sort 16 music squares into four groups of four",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Harrypotterdle",
+    "url": "https://harrypotterdle.com",
+    "lang": "en",
+    "kind": "screen",
+    "line": "Guess the Harry Potter character, quote or spell",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Harry Potter Guess Who",
+    "url": "https://guess-who-character.com/harry_potter/",
+    "lang": "en",
+    "kind": "screen",
+    "line": "Guess the Harry Potter character from clues",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Hawfold",
+    "url": "https://hawfold.com",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "Plant hedges so every field gets the right count",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Headle",
+    "url": "https://www.headle.app/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Guess a hidden word in six tries, with a twist",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Headlines",
+    "url": "https://www.headlines.games/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Put five news headlines on the right year",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Heardle 1950s",
+    "url": "https://50s.heardledecades.com/",
+    "lang": "en",
+    "kind": "music",
+    "line": "Name a 1950s song from a short clip",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Heardle 1960s",
+    "url": "https://60s.heardledecades.com/",
+    "lang": "en",
+    "kind": "music",
+    "line": "Name a 1960s song from a short clip",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Heardle 1970s",
+    "url": "https://70s.heardledecades.com/",
+    "lang": "en",
+    "kind": "music",
+    "line": "Name a 1970s song from a short clip",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Heardle 1980s",
+    "url": "https://80s.heardledecades.com/",
+    "lang": "en",
+    "kind": "music",
+    "line": "Name a 1980s hit from a short clip",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Heardle 1990s",
+    "url": "https://90s.heardledecades.com/",
+    "lang": "en",
+    "kind": "music",
+    "line": "Name a 1990s song from a short clip",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Heardle 2000s",
+    "url": "https://00s.heardledecades.com/",
+    "lang": "en",
+    "kind": "music",
+    "line": "Name a 2000s hit from a two-second clip",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Heardle 2010s",
+    "url": "https://heardle10s.com/",
+    "lang": "en",
+    "kind": "music",
+    "line": "Name a 2010s hit from a one-second clip",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Heardle 2020s",
+    "url": "https://20s.heardledecades.com",
+    "lang": "en",
+    "kind": "music",
+    "line": "Name a 2020s hit from its first seconds",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Heardle K-pop",
+    "url": "https://kpop.heardledecades.com",
+    "lang": "en",
+    "kind": "music",
+    "line": "Name a K-pop song from a short clip",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Heardle TV Themes",
+    "url": "https://tv.heardledecades.xyz/",
+    "lang": "en",
+    "kind": "music",
+    "line": "Name a TV theme song from a short clip",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "HeatMapQuest",
+    "url": "https://heatmapquest.com/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Guess a hidden country stat on a globe",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Heightle",
+    "url": "https://www.heightle.com/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Guess how many small things stack up to one tall thing",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Heistle",
+    "url": "https://heistle.com/",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "Crack a 4-digit vault code from the clues",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Hemiscope",
+    "url": "https://hemiscope.com/hemiscope",
+    "lang": "en",
+    "kind": "maps",
+    "line": "Guess the mystery country in six tries",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Hence",
+    "url": "https://hencegame.com/",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "Solve a logic puzzle with no guessing needed",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Heritagle",
+    "url": "https://heritagle.com",
+    "lang": "en",
+    "kind": "maps",
+    "line": "Guess the UNESCO World Heritage Site in six tries",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Hertzle",
+    "url": "https://www.halfquiz.com/hertz",
+    "lang": "en",
+    "kind": "music",
+    "line": "Hear a tone, then type its pitch in hertz",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Hexcodle Mini",
+    "url": "https://www.hexcodle.com/mini",
+    "lang": "en",
+    "kind": "other",
+    "line": "Guess the color code in a few tries",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "HexHunt",
+    "url": "https://thehexhunt.com/",
+    "lang": "en",
+    "kind": "maps",
+    "line": "Place seven spots on a world map with hexagons",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Hexle",
+    "url": "https://frankljin.github.io/hexle/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Guess the hex color of the day in six tries",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Hexordle",
+    "url": "https://hexordle.pages.dev/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Solve six words at once",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Hidden Joey",
+    "url": "https://hiddenjoey.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Find words that hide their own synonym",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Hidden Mirrors",
+    "url": "https://www.hidden-mirrors.com",
+    "lang": "en",
+    "kind": "other",
+    "line": "Rebuild a pattern with taps and mirror flips",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Hidden Rule",
+    "url": "https://hidden-rule-game.com/",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "Test numbers to find the secret rule",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Hideling",
+    "url": "https://hideling.com/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Find three hidden animals on a 3D island",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Higher Lower",
+    "url": "https://playhigherlower.com/daily",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Is the next one higher or lower? One daily run",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Higher or Lower Daily Game",
+    "url": "https://www.higherorlowergame.com/daily/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Pick which item has the bigger number, five rounds",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Higher or Lower (Hemiscope)",
+    "url": "https://hemiscope.com/higher-lower",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Which country has more? Keep going, three lives",
+    "checked": "2026-12-04",
+    "daily": 0
+  },
+  {
+    "name": "Historia",
+    "url": "https://historiagame.com/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Five clues point to one thing from this day in history",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Historic Places Atlas Road Trip",
+    "url": "https://historicplacesatlas.com/play",
+    "lang": "en",
+    "kind": "maps",
+    "line": "Guess where five old landmarks are on the map",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Historic Places Atlas Year Built",
+    "url": "https://historicplacesatlas.com/year",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Guess what year five old landmarks were built",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Historigame",
+    "url": "https://historigame.com",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Guess the blurred historical person",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Historydle",
+    "url": "https://historydle.com",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Guess the historical figure from era and role clues",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "HistoryGuesser",
+    "url": "https://historyguesser.app/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Pin a historic scene on the map and guess the year",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "HistoryGuesso",
+    "url": "https://historyguesso.com/play",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Guess a historic event from clues and letters",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "History Timeline Game",
+    "url": "https://historytimelinegame.com/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Put history cards in order on a timeline",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Hitori Conquest",
+    "url": "https://hitoriconquest.com/",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "Black out cells so no number repeats in a row",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "HONICIAN Daily",
+    "url": "https://app-honician.web.app/daily",
+    "lang": "en",
+    "kind": "other",
+    "line": "Place orbs and clear groups of five or more",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Hopdown",
+    "url": "https://hopdown.io",
+    "lang": "en",
+    "kind": "words",
+    "line": "Name things that fit a prompt before time runs out",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Hordle",
+    "url": "https://hordle.legboot.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Wordle where every answer is a spelling of HORSE",
+    "checked": "2026-12-04",
+    "daily": 0
+  },
+  {
+    "name": "Horrordle",
+    "url": "https://horrordle.app",
+    "lang": "en",
+    "kind": "words",
+    "line": "Guess the horror movie word in six tries",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Horsle",
+    "url": "https://cabletwo.net/horsle/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Wordle joke: the word is always HORSE",
+    "checked": "2026-12-04",
+    "daily": 0
+  },
+  {
+    "name": "HOTSdle",
+    "url": "https://hotsdle.zgame.studio",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Guess the hidden Heroes of the Storm hero",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "HouseCat Daily",
+    "url": "https://housecatfm.com/daily",
+    "lang": "en",
+    "kind": "music",
+    "line": "Name a house music classic from clues",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Howabouts",
+    "url": "https://whenabouts.io/howabouts",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Put four Wikipedia pages in the right order",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "How Close?",
+    "url": "https://playhowclose.com/",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "Guess five numbers and score by how close you are",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "How Long to Earn It",
+    "url": "https://earndle.org/hours",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "Guess how many work hours it takes to buy things",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "HoyHop Daily Word",
+    "url": "https://hoyhop.net/en/daily-word/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Guess a hidden word, five to seven letters",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Huedle Game",
+    "url": "https://huedlegame.com/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Swap color tiles into a smooth gradient",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Huedle Wiki",
+    "url": "https://huedle.wiki/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Sort color tiles into a smooth gradient",
+    "checked": "2026-12-04",
+    "daily": 0
+  },
+  {
+    "name": "Hukola",
+    "url": "https://hukola.com/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Solve six puzzles to build a Finnish sauna",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Humppadle",
+    "url": "https://www.humppadle.de",
+    "lang": "en",
+    "kind": "music",
+    "line": "Name the pop song hidden in a humppa cover",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Hunchy",
+    "url": "https://playhunchy.com",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Solve five word clues, then guess what links them",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Hungerillion",
+    "url": "https://hungerillion.net/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Hunger Games trivia, rare answers score more",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "I Called Game",
+    "url": "https://icalledgame.hoopgrids.com/",
+    "lang": "en",
+    "kind": "sport",
+    "line": "Name the NBA game from broadcast stills",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "IdentiFIVE Wheels",
+    "url": "https://identifive.com/wheels",
+    "lang": "en",
+    "kind": "other",
+    "line": "Spin letter wheels to find 3, 4 and 5-letter words",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "iKnowBall",
+    "url": "https://iknowball.co.uk/",
+    "lang": "en",
+    "kind": "sport",
+    "line": "Guess the football player from clues",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "illivia",
+    "url": "https://illivia.com",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "Daily trivia where every answer is a number",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Imply",
+    "url": "https://playimply.com",
+    "lang": "en",
+    "kind": "words",
+    "line": "Give one-word clues so Imply guesses the hidden word",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Importle",
+    "url": "https://importle.com",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Which country sells the US the most of a product?",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Impress",
+    "url": "https://impress.ink/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Spell words from a shared board, then the hidden word",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "In a Beeline",
+    "url": "https://inabeeline.app",
+    "lang": "en",
+    "kind": "other",
+    "line": "Fly a bee to every flower and back to the hive",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Infinidle",
+    "url": "https://www.infinidle.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Endless Wordle-style game, score grows each solve",
+    "checked": "2026-12-04",
+    "daily": 0
+  },
+  {
+    "name": "Inklosure",
+    "url": "https://inklosure.app/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Draw a loop around where you think the answer is",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "iQiQGame Killer Sudoku",
+    "url": "https://iqiqgame.com/play/play-killer-sudoku-online-free",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "Sudoku with dashed cages that add up to a clue",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "iQiQGame Kropki Sudoku",
+    "url": "https://iqiqgame.com/play/play-kropki-sudoku-online-free",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "Sudoku with black and white dots between cells",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "iQiQGame Sudoku",
+    "url": "https://iqiqgame.com/play/play-sudoku-online-free-game",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "Classic sudoku, easy to hard",
+    "checked": "2026-12-04",
+    "daily": 0
+  },
+  {
+    "name": "Isaacle",
+    "url": "https://isaacle.net",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Guess the Binding of Isaac item from color clues",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Isaaconnect",
+    "url": "https://isaaconnect.com",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Sort 16 Binding of Isaac items into four groups",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Isekaidle",
+    "url": "https://63kitsune.github.io/isekaidle/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Guess the isekai anime from genre and studio clues",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "ITS PRICE",
+    "url": "https://itsprice.fun/",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "Guess an item's price in five tries",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "It Took",
+    "url": "https://ittook.day",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "Guess how many things it takes to make a stunt work",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "ItWord",
+    "url": "https://itword.io",
+    "lang": "en",
+    "kind": "words",
+    "line": "Make six words that start and end on given letters",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Jaardle",
+    "url": "https://jaardle.com/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Guess the year of a historic event in six tries",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Jacob's Ladder",
+    "url": "https://just-tinkering-quizzes.pages.dev/games/jacobs-ladder/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Seven Bible prompts, 25 seconds each",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Jamband Games",
+    "url": "https://jambandgames.com/",
+    "lang": "en",
+    "kind": "music",
+    "line": "Name the jam band song from a lyric",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Jeopardiem",
+    "url": "https://jeopardiem.com/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Answer 11 real Jeopardy clues, then Final Jeopardy",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Jetways",
+    "url": "https://jetways.io",
+    "lang": "en",
+    "kind": "maps",
+    "line": "Find the fastest flights between today's cities",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Jigsaway Daily Jigsaw",
+    "url": "https://jigsaway.com/daily",
+    "lang": "en",
+    "kind": "other",
+    "line": "A new jigsaw puzzle to solve every day",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Jigsaw Explorer",
+    "url": "https://www.jigsawexplorer.com",
+    "lang": "en",
+    "kind": "other",
+    "line": "Two new jigsaw puzzles every day",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Jigsaw Grove",
+    "url": "https://jigsawgrove.com/",
+    "lang": "en",
+    "kind": "other",
+    "line": "A calm jigsaw site with a new puzzle each day",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Jigsy",
+    "url": "https://jigsy.app",
+    "lang": "en",
+    "kind": "other",
+    "line": "Fit shapes you can turn and scale into the grid",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Jingle.rs",
+    "url": "https://jingle.rs",
+    "lang": "en",
+    "kind": "music",
+    "line": "Place an OldSchool RuneScape song on the map",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Jinx Bee",
+    "url": "https://jinxbee.com",
+    "lang": "en",
+    "kind": "words",
+    "line": "Type the word that links two clues, same as the bee",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Jinxed",
+    "url": "https://jinxed.party/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Answer three prompts, rarer answers score more",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Jinxed Game",
+    "url": "https://jinxedgame.com/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Type trivia answers fast in three 30-second rounds",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "jjkdle",
+    "url": "https://jjkdle.org/play/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Guess the Jujutsu Kaisen character from clues",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Jjsdle",
+    "url": "https://jjsdle.org",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Guess the Jujutsu Shenanigans fighter from clues",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Jojodle",
+    "url": "https://www.jojodle.app/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Guess the secret JoJo Stand User of the day",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Jumblie",
+    "url": "https://jumblie.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Find four hidden words using every letter once",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Junctures",
+    "url": "https://junctures.app/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Turn one word into another, one step at a time",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Kabloom",
+    "url": "https://kabloom.io/play/daily",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Seven timed trivia questions, no answer used twice",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Kamidle",
+    "url": "https://kamiquiz.com/en/dle/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Guess a pop culture character, power or emoji clue",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "KamiQuiz",
+    "url": "https://kamiquiz.com/en/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Quizzes on anime, TV, films, games and more",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Karat",
+    "url": "https://karat.auronymous.com/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Turn rings to line letters up into words",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Kart Chaos",
+    "url": "https://kartchaos.com/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Race a 3D kart, same daily course for everyone",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Kaukana",
+    "url": "https://kaukana.app",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Ride a train between two cities, answer questions",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Kegillion",
+    "url": "https://kegillion.site/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Seven college campus prompts, one typed answer each",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Kickoff League",
+    "url": "https://kickoffleague.com",
+    "lang": "en",
+    "kind": "sport",
+    "line": "Replay soccer goals with chess-piece footballers",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Killer Sudoku",
+    "url": "https://thekillersudoku.com/daily",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "Daily Killer Sudoku, same board for everyone",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Kilordle",
+    "url": "https://www.kilordle.net/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Wordle with 1000 hidden words at once",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Kinda Hard Golf",
+    "url": "https://kindahardgolf.com",
+    "lang": "en",
+    "kind": "other",
+    "line": "Shoot a golf ball up a tall course of platforms",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "KindClue",
+    "url": "https://kindclue.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Group 12 word cards by the missing word",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Kindred Piles",
+    "url": "https://wordassociationsgame.com",
+    "lang": "en",
+    "kind": "words",
+    "line": "Sort cards into hidden piles of four",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "KINO",
+    "url": "https://www.dailykino.com/",
+    "lang": "en",
+    "kind": "screen",
+    "line": "Guess the movie or TV show, new one each day",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Kinopy",
+    "url": "https://kinopy.day/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Swap word tiles until linked pairs make phrases",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Kino.wtf",
+    "url": "https://www.kino.wtf/",
+    "lang": "en",
+    "kind": "screen",
+    "line": "Guess actors, movies and directors from clues",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Knotilus",
+    "url": "https://knotil.us",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "Find number sequences like Fibonacci",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Kode",
+    "url": "https://kodethegame.com/play",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "Crack the hidden four-digit code from clues",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Koma Moe",
+    "url": "https://koma.moe/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Anime guessing games with pixel characters and quizzes",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "KPopdle",
+    "url": "https://kpopdle.pandarr.games/",
+    "lang": "en",
+    "kind": "music",
+    "line": "Guess today's K-pop group and idol",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Krillion UFC",
+    "url": "https://krillionufc.org/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "UFC trivia: name a fighter who fits the clue",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Ladder",
+    "url": "https://hemiscope.com/top10",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Drag six photos into order by a hidden stat",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Landle",
+    "url": "https://calibratedaily.com/",
+    "lang": "en",
+    "kind": "maps",
+    "line": "Guess countries to fly a plane to the target",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "LandmarkGuessr",
+    "url": "https://landmarkguessr.com/play/daily/",
+    "lang": "en",
+    "kind": "maps",
+    "line": "Pin five famous landmarks on the world map",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "LangGuesser",
+    "url": "https://www.langguesser.com/daily-challenge",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Hear a language and pick where it's spoken",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Langle",
+    "url": "https://langle.uk",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Guess the world language from example sentences",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Language Tree",
+    "url": "https://languagetree.app",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Find a hidden language on the language family tree",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Lapdle",
+    "url": "https://lapdle.com/",
+    "lang": "en",
+    "kind": "sport",
+    "line": "Pick the racing line for each corner, then drive",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "LastControl",
+    "url": "https://game.last-control.com/play",
+    "lang": "en",
+    "kind": "other",
+    "line": "Timed brain test with maths, patterns and memory",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Late Innings",
+    "url": "https://playlateinnings.com",
+    "lang": "en",
+    "kind": "sport",
+    "line": "Manage real MLB playoff games from either dugout",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Layers Game",
+    "url": "https://layersgame.org/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Solve four mini puzzles in three connected layers",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Leaguenames",
+    "url": "https://leaguenames.net/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "League of Legends puzzles like Connections",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Leapy Hue",
+    "url": "https://leapyhue.com/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Move tiles to make a smooth color gradient",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Learnle",
+    "url": "https://learnle.net/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Learn new facts by solving daily puzzles",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "LetterFall",
+    "url": "https://letterfall.lovable.app/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Make words from falling letters",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "LetterLinks",
+    "url": "https://playletterlinks.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "A small daily Scrabble board",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Letterlock",
+    "url": "https://in10city.online/letterlock.html",
+    "lang": "en",
+    "kind": "words",
+    "line": "Guess a 5-letter word while one letter stays locked",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "LetterLoop",
+    "url": "https://theletterloop.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Find two 5-letter words that share two letters",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "level",
+    "url": "https://leveldaily.app/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Put twelve things in order, like who weighs more",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Lex Blast",
+    "url": "https://lexblast.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "A quick word puzzle to play online",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Lexdle",
+    "url": "https://www.lexdle.us/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Find the hidden word patterns in a six-letter roll",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Lex.Games By A Vowel",
+    "url": "https://lex.games/byavowel/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Add a vowel to unjumble five words",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Lex.Games Conlextions",
+    "url": "https://lex.games/connections/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Group words that share a link, like Connections",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Lex.Games Mini Crossword",
+    "url": "https://lex.games/mini",
+    "lang": "en",
+    "kind": "words",
+    "line": "A mini crossword, one new one a day",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Lex.Games Square Dance",
+    "url": "https://lex.games/squaredance",
+    "lang": "en",
+    "kind": "words",
+    "line": "Add one letter to each group to make words",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Lexicle",
+    "url": "https://lexicle.com",
+    "lang": "en",
+    "kind": "words",
+    "line": "Guess the secret word from its meaning",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Lexicogs",
+    "url": "https://lex.games/lexicogs/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Solve seven word clues by joining cogs",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "LexiSnack",
+    "url": "https://lexisnack.com",
+    "lang": "en",
+    "kind": "words",
+    "line": "Find hidden words in as few guesses as you can",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Licenseplatedle",
+    "url": "https://www.licenseplatedle.com/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Get a random license plate and see how it scores",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Light the Sea",
+    "url": "https://lightthesea.com",
+    "lang": "en",
+    "kind": "other",
+    "line": "Build lighthouses to light up the night sea",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "LINEUP",
+    "url": "https://dailylineup.co.uk/",
+    "lang": "en",
+    "kind": "screen",
+    "line": "Narrow 24 movie posters down with five yes-or-no questions",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "LinguaBoard",
+    "url": "https://www.machinetranslation.com/games/linguaboard",
+    "lang": "en",
+    "kind": "words",
+    "line": "Place languages on a 3x3 board using region clues",
+    "maker": "MachineTranslation.com",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "LinkCue",
+    "url": "https://www.linerko.com/link",
+    "lang": "en",
+    "kind": "words",
+    "line": "Find four hidden groups in a board of 16 words",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "LinkedIn Queens",
+    "url": "https://www.linkedin.com/games/queens",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "Put one queen in each row, column and color",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "LinkedIn Tango",
+    "url": "https://www.linkedin.com/games/tango",
+    "lang": "en",
+    "kind": "other",
+    "line": "Fill the grid with suns and moons",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "LinkedIn Zip",
+    "url": "https://www.linkedin.com/games/zip",
+    "lang": "en",
+    "kind": "other",
+    "line": "Connect the numbered dots in order",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Linklit",
+    "url": "https://linklit.github.io/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Link two words with five phrase-making words between",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Linkora",
+    "url": "https://linkoragame.pages.dev/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Connect five words with clever clues",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Link the Flick",
+    "url": "https://linktheflick.com",
+    "lang": "en",
+    "kind": "screen",
+    "line": "Link two movies with films that share an actor",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "LinkyGrid Geo",
+    "url": "https://www.linkygrid.com/geo",
+    "lang": "en",
+    "kind": "maps",
+    "line": "Place countries so neighbors share a border or language",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "LinkyGrid Wiki",
+    "url": "https://www.linkygrid.com/wiki",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Chain Wikipedia pages so each one links to the next",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "LinkyGrid World Cup",
+    "url": "https://www.linkygrid.com/worldcup",
+    "lang": "en",
+    "kind": "sport",
+    "line": "Link footballers who played in the same World Cup match",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "linqed",
+    "url": "https://playlinqed.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Four questions, four answers, one linking word",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Linxicon",
+    "url": "https://linxicon.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Link two words by adding words that bridge them",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Lirdle",
+    "url": "https://lirdle.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Guess the word by spotting the lies in each line",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Little Chef",
+    "url": "https://littlechef.letsdle.com/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Find the six ingredients of a dish from around the world",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Little Plot",
+    "url": "https://littleplotgame.com/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Place twelve buildings on a map to score points",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Lizard Button Clicker",
+    "url": "https://lizardbutton.org",
+    "lang": "en",
+    "kind": "other",
+    "line": "Click the lizard as fast as you can",
+    "checked": "2026-12-04",
+    "daily": 0
+  },
+  {
+    "name": "Locabulary",
+    "url": "https://locabulary.fun/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Chain countries until you reach the mystery one",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Locatle",
+    "url": "https://locatle.strct.net/",
+    "lang": "en",
+    "kind": "maps",
+    "line": "Guess the country from one picture in six tries",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Lockle",
+    "url": "https://www.lockle.app",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Guess the Deadlock hero from items bought in a match",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Logic Grid Puzzles",
+    "url": "https://www.logicgridpuzzles.com",
+    "lang": "en",
+    "kind": "other",
+    "line": "Solve logic grid puzzles with written clues",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "LogiCue",
+    "url": "https://www.linerko.com/logic",
+    "lang": "en",
+    "kind": "other",
+    "line": "Find the secret rule inside a number machine",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Logiquiz",
+    "url": "https://www.logiquiz.com/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Mark answers right or wrong to solve tricky questions",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "LoLdoku",
+    "url": "https://www.loldoku.gg/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "League of Legends champion grids and guessing games",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Longshot Game",
+    "url": "https://longshotgame.net/",
+    "lang": "en",
+    "kind": "sport",
+    "line": "Five sports quiz questions with clues you can buy",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Loopdle",
+    "url": "https://discloops.com/daily",
+    "lang": "en",
+    "kind": "other",
+    "line": "Swap video game discs around the table until all match",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Loopy",
+    "url": "https://loopy.wtf",
+    "lang": "en",
+    "kind": "other",
+    "line": "Draw a loop that matches the numbers in the grid",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Lordle",
+    "url": "https://lordle.digitaltolkien.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Guess a word from The Lord of the Rings in six tries",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Lost in Translation",
+    "url": "https://lostintranslationdaily.com",
+    "lang": "en",
+    "kind": "screen",
+    "line": "Guess the movie from its translated title",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Luckle",
+    "url": "https://luckle.org",
+    "lang": "en",
+    "kind": "other",
+    "line": "Roll random numbers to hit the target, pure luck",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Hemiscope No Idea",
+    "url": "https://hemiscope.com/no-idea",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "Guess one wild number, like how many pigs live in China",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Hemiscope Vault",
+    "url": "https://hemiscope.com/vault",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "Solve three riddles to open a safe",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Hemiscope Timeline",
+    "url": "https://hemiscope.com/timeline",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Drag history events into the right order",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Hemiscope Atlas",
+    "url": "https://hemiscope.com/atlas",
+    "lang": "en",
+    "kind": "maps",
+    "line": "Tap where a country's capital is on a 3D globe",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Hemiscope Pinpoint",
+    "url": "https://hemiscope.com/pinpoint",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Slide a mystery country into place on five scales",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Hemiscope Odd One Out",
+    "url": "https://hemiscope.com/odd",
+    "lang": "en",
+    "kind": "maps",
+    "line": "Spot the country that doesn't fit the other three",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "GeoCue",
+    "url": "https://www.linerko.com/geo",
+    "lang": "en",
+    "kind": "maps",
+    "line": "Guess countries from clues and build a streak",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "OrderCue",
+    "url": "https://www.linerko.com/order",
+    "lang": "en",
+    "kind": "other",
+    "line": "Put five items in the right order",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "PriceCue",
+    "url": "https://www.linerko.com/price",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Estimate the price of five real things",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "PrintCue",
+    "url": "https://www.linerko.com/print",
+    "lang": "en",
+    "kind": "other",
+    "line": "Turn printing plates and stack them in the right order",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "NumCue",
+    "url": "https://www.linerko.com/math",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "Crack a secret four-digit code, no repeated digits",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "WordCue",
+    "url": "https://www.linerko.com/word",
+    "lang": "en",
+    "kind": "words",
+    "line": "Guess the hidden five-letter word in six tries",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Six Appeal",
+    "url": "https://lex.games/six/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Guess a six-letter word in eight tries",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Songle",
+    "url": "https://histordle.com/songle",
+    "lang": "en",
+    "kind": "music",
+    "line": "Guess the year three songs came out",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "PopCultured",
+    "url": "https://histordle.com/popcultured",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Guess the one year three pop culture hits came out",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Moviedle",
+    "url": "https://histordle.com/moviedle",
+    "lang": "en",
+    "kind": "screen",
+    "line": "Guess the year a set of films came out",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Ragedle",
+    "url": "https://ragedle.letsdle.com/",
+    "lang": "en",
+    "kind": "other",
+    "line": "A platformer where the traps lie about the rules",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Letsdle Relay",
+    "url": "https://relay.letsdle.com",
+    "lang": "en",
+    "kind": "words",
+    "line": "Guess words other players hinted at with one clue",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Train Tracks",
+    "url": "https://logicpuzzlesonline.com/games/tracks",
+    "lang": "en",
+    "kind": "other",
+    "line": "Build a full railway route on the grid",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Cross Math",
+    "url": "https://logicpuzzlesonline.com/games/cross-math",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "Fill a crossword-shaped grid with math sums",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Per Diem",
+    "url": "https://perdiem.loch.tools/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Roll five dice a day and score every pattern",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "The Comet",
+    "url": "https://lira-ia.github.io/sevenfair/comet/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Swipe lanes and jump on a neon space track",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "The Range",
+    "url": "https://lira-ia.github.io/sevenfair/range/",
+    "lang": "en",
+    "kind": "other",
+    "line": "60-second target shooting in a night alley",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "haggle",
+    "url": "https://haggle.gg/",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "Guess the price of 5 trending products",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "LeConnections",
+    "url": "https://www.leconnections.app/",
+    "lang": "en",
+    "kind": "sport",
+    "line": "Connections for NBA fans",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Little Worlds",
+    "url": "https://pfs-little-worlds.vercel.app/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Two cozy daily puzzles, Tidewinks and Belonglet",
+    "maker": "Phoenix Feather Studios",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Long Story Short",
+    "url": "https://sheets.works/long-story-short",
+    "lang": "en",
+    "kind": "words",
+    "line": "Cut a sentence down to five of its own words",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Hexalexagons",
+    "url": "https://hexalexagons.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Find words on a hex grid without crossing walls",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Hooked",
+    "url": "https://hookeddailygame.com/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Name fish in five categories, 30 seconds each",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Huedle",
+    "url": "https://www.huedle.uk/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Move color tiles into a smooth gradient",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Letterrankd",
+    "url": "https://www.letterrankd.com/",
+    "lang": "en",
+    "kind": "screen",
+    "line": "Is the next film rated higher or lower?",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Infoboxing",
+    "url": "https://www.infoboxing.net/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Guess five Wikipedia articles from their infoboxes",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Hueman",
+    "url": "https://huemangame.com/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Spot the one tile with a different color",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Legacy Run",
+    "url": "https://legacyruns.com/",
+    "lang": "en",
+    "kind": "sport",
+    "line": "Draft five basketball legends and play a season",
+    "checked": "2026-12-04",
+    "daily": 0
+  },
+  {
+    "name": "Lostgamer",
+    "url": "https://lostgamer.io/",
+    "lang": "en",
+    "kind": "maps",
+    "line": "Guess where you are in a video game world",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Lumic",
+    "url": "https://getlumic.com/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Bend colored light with mirrors to light the crystals",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Hues",
+    "url": "https://lucidwinds.com/satellites/hues/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Match a target color before the clock runs out",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Letterinth",
+    "url": "https://letterinth.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Find the hidden quote to escape the letter maze",
+    "maker": "G. T. Karber",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Letter Shape",
+    "url": "https://lettershape.day/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Move letters to form the target shape",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Logohue",
+    "url": "https://logohue.app/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Guess the brand color of a gray logo",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Hertl",
+    "url": "https://www.hertl.app/",
+    "lang": "en",
+    "kind": "sport",
+    "line": "Guess the NHL player from clues",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Latticle",
+    "url": "https://latticle.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Fill a letter grid by deduction, 3x3 or 4x4",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Liftle",
+    "url": "https://www.liftle.fit/",
+    "lang": "en",
+    "kind": "sport",
+    "line": "Guess the gym exercise from a muscle heat map",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "HowBig.Fun",
+    "url": "https://howbig.fun/daily/",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "Five yes-or-no questions on how big things really are",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Kablamagram",
+    "url": "https://kablamagram.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Spell words from touching letters in ten moves",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Kezaco?",
+    "url": "https://www.kezaco.app/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Five clues to crack one mystery",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Letterbox",
+    "url": "https://www.lostartgames.com/letterbox",
+    "lang": "en",
+    "kind": "words",
+    "line": "Stack letters from the bottom, like a reverse word search",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Jetlagged",
+    "url": "https://playjetlagged.com/",
+    "lang": "en",
+    "kind": "maps",
+    "line": "Ten geography questions a day",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Letter Flick",
+    "url": "https://letterflick.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "A word puzzle with a bit of physics",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Kickoff Trivia",
+    "url": "https://1kick.app/",
+    "lang": "en",
+    "kind": "sport",
+    "line": "Daily football true or false quiz",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Hunch",
+    "url": "https://hunch.game/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Wordle meets Mastermind",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Historic Firsts",
+    "url": "https://playhistoricfirsts.com/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Put famous firsts in order by date",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Cut in Half",
+    "url": "https://hunchdaily.com/cut-in-half/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Cut a shape in half with one straight line",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Scale It",
+    "url": "https://hunchdaily.com/size-it-up/",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "Resize things to their true scale",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Guess the Weight",
+    "url": "https://hunchdaily.com/guess-the-weight/",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "How many grapes balance a football? Guess the weight",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Balance It",
+    "url": "https://hunchdaily.com/balance-game/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Slide a stand under a shape to find its balance point",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Wrap It",
+    "url": "https://hunchdaily.com/wrap-it/",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "Guess how long the rope is that wraps an object",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Pour It",
+    "url": "https://hunchdaily.com/pour-it/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Guess where a drink will settle in another glass",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Guess How Many",
+    "url": "https://hunchdaily.com/guess-how-many/",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "Look for five seconds, then guess how many you saw",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Light Loop",
+    "url": "https://hunchdaily.com/light-loop/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Draw one loop of wire through every bulb",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Border Recall",
+    "url": "https://hunchdaily.com/draw-the-country/",
+    "lang": "en",
+    "kind": "maps",
+    "line": "Draw countries from memory",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Hindsight",
+    "url": "https://hindsighthistory.app/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Match ten people to the moments they made",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Hurtle",
+    "url": "https://hurtle.me/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Timed word search where rare finds send you farther",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Half It",
+    "url": "https://playhalfit.com/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Cut five shapes as close to half as you can",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Krawlion",
+    "url": "https://krawlion.io/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Beat four foes with trivia and win their tarot card",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Hearoglyphics",
+    "url": "https://www.hearoglyphics.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Mix picture glyphs by sound to spell the answer",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Letterpeak",
+    "url": "https://letterpeak.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Climb from short words to long ones using clues",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Jointter",
+    "url": "https://www.jointter.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Decode a word from its connected letter patterns",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Keiko's Words",
+    "url": "https://keikowords.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Guess three words a day from one-word clues",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Limina",
+    "url": "https://liminawordgame.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "A daily word puzzle with letter-order clues",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Icepicks",
+    "url": "https://icepicks.io/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Pick the 6 right answers out of 9 to save penguins",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Letterkin",
+    "url": "https://letterkin.io/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Find five words that reuse the same few letters",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Letter Loaf",
+    "url": "https://letterloaf.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Daily word games baked fresh",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "KitSniff",
+    "url": "https://kitsniff.com/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Guess the mystery ingredient from color and flavor",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Hisorty",
+    "url": "https://hisorty.app/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Put six historic events in order",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Higher or Lager",
+    "url": "https://higherorlager.co.uk/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Guess if a pint costs more or less than another",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Linguistle",
+    "url": "https://linguistle.com/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Find the hidden language by deduction",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Lexagon",
+    "url": "https://lexagon.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Find words in a hex grid, then the longest one",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Lawndle",
+    "url": "https://johalloran.dev/lawndle/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Mow today's lawn in as few steps as you can",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Landmarkr",
+    "url": "https://www.landmarkr.app/",
+    "lang": "en",
+    "kind": "maps",
+    "line": "Name the place in the world from pictures",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Jeffgoldblumle",
+    "url": "https://jeffgoldblumle.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Wordle where the answer is almost always Jeff Goldblum",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Immortal Snail Chess",
+    "url": "https://chess.stbinf.com/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Play chess while snails hunt the kings",
+    "checked": "2026-12-04",
+    "daily": 0
+  },
+  {
+    "name": "Jamballdle",
+    "url": "https://jamballdle.vercel.app/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Daily Pong round scored by hits",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Hüely",
+    "url": "https://www.playhuely.com/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Color a daily flower, touching spaces can't match",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Languagle",
+    "url": "https://languagle.com/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Guess the language from a daily phrase in six tries",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Inflationdle",
+    "url": "https://inflationdle.com/",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "Guess a historic price in six tries",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Hilo",
+    "url": "https://hilogame.cc/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Solve a 7-letter word with higher and lower clues",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "HistoPin",
+    "url": "https://www.histopin.com/",
+    "lang": "en",
+    "kind": "maps",
+    "line": "Pin world events on the map",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Logo Quiz",
+    "url": "https://www.logoquiz.net/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Name the brand from its logo, level by level",
+    "checked": "2026-12-04",
+    "daily": 0
+  },
+  {
+    "name": "Huekle",
+    "url": "https://huekle.com/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Daily color games, no login needed",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Hingeword",
+    "url": "https://hingeword.com/",
+    "lang": "en",
+    "kind": "words",
+    "line": "Find words that work two ways",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Loconundrum",
+    "url": "https://loconundrum.aaronc.cc/",
+    "lang": "en",
+    "kind": "maps",
+    "line": "Find today's UK train station by journey time",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Knowire",
+    "url": "https://knowire.fyi/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Wire eight questions to their answers",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Lootdle",
+    "url": "https://lootdle.org/",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "Five daily video game guessing modes",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Imposter: Spot the AI",
+    "url": "https://play-imposter.lol/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Find the AI-made photo among four",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Kakuro",
+    "url": "https://www.puzzle-kakuro.com/",
+    "lang": "en",
+    "kind": "numbers",
+    "line": "A crossword made of sums instead of words",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Light Up",
+    "url": "https://www.puzzle-light-up.com/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Place bulbs so every cell is lit, no glare",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "Jigsudo",
+    "url": "https://jigsudo.com/",
+    "lang": "en",
+    "kind": "other",
+    "line": "Daily mix of logic, memory, jigsaw and sudoku",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "HistoGuessr",
+    "url": "https://www.histoguessr.com/",
+    "lang": "en",
+    "kind": "maps",
+    "line": "Pin famous historic events on the world map",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "JamBase Name That Artist",
+    "url": "https://games.jambase.com/",
+    "lang": "en",
+    "kind": "music",
+    "line": "Name the musician from their photo",
+    "maker": "JamBase",
+    "checked": "2026-12-04"
+  },
+  {
+    "name": "JetPunk Quiz of the Day",
+    "url": "https://www.jetpunk.com/daily-trivia",
+    "lang": "en",
+    "kind": "knowledge",
+    "line": "A new 10-question multiple choice quiz each day",
+    "checked": "2026-12-04"
+  }
+]

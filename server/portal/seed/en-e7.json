@@ -1,0 +1,2441 @@
+[
+ {
+  "name": "Salarydle",
+  "url": "https://salarydle.com/",
+  "lang": "en",
+  "kind": "knowledge",
+  "line": "Guess what a job pays in six tries",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Same Hand",
+  "url": "https://samehand.fun/",
+  "lang": "en",
+  "kind": "screen",
+  "line": "Spot the artist who painted only one of three pictures",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sampledle",
+  "url": "https://www.sampledle.com/",
+  "lang": "en",
+  "kind": "music",
+  "line": "Name the song from a tiny sample, one clip at a time",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Satisfactorydle",
+  "url": "https://satisfactorydle.net/",
+  "lang": "en",
+  "kind": "screen",
+  "line": "Guess the Satisfactory item from its attributes",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Satle",
+  "url": "https://satle.ca/",
+  "lang": "en",
+  "kind": "maps",
+  "line": "Guess the city from a satellite picture",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "SatPin",
+  "url": "https://satpixel.com/en/satellite-pin-guess/",
+  "lang": "en",
+  "kind": "maps",
+  "line": "Pin where a satellite picture was taken, in five rounds",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "SatZoom",
+  "url": "https://satpixel.com/en/satellite-zoom-game/",
+  "lang": "en",
+  "kind": "maps",
+  "line": "Guess the city as a satellite picture zooms out",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Scamper",
+  "url": "https://playscamper.com/",
+  "lang": "en",
+  "kind": "screen",
+  "line": "Guess the link between seven pictures, 30 seconds each",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Schizle",
+  "url": "https://schizle.org/",
+  "lang": "en",
+  "kind": "numbers",
+  "line": "Use the clues to flag the one thing that does not add up",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Schizle Game",
+  "url": "https://schizlegame.org/",
+  "lang": "en",
+  "kind": "knowledge",
+  "line": "Answer fast conspiracy-lore trivia, five cases a day",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Schuss du jour",
+  "url": "https://schussdujour.com/",
+  "lang": "en",
+  "kind": "other",
+  "line": "Ski one new run a day and dodge what is in your way",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Scramble",
+  "url": "https://playscramble.vercel.app/?daily=1",
+  "lang": "en",
+  "kind": "words",
+  "line": "Find words in a scrambled grid before ten minutes run out",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Scrandle",
+  "url": "https://scrandle.com/",
+  "lang": "en",
+  "kind": "knowledge",
+  "line": "Compare foods from around the world and guess which wins",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Scraple",
+  "url": "https://scraple.io/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Build words from letter tiles on a board to score points",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Scraps",
+  "url": "https://letterscraps.com/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Build words from vowel and consonant tiles and score points",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Scrimp",
+  "url": "https://playscrimp.com/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Pack every clue's answer into one row of tiles",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Seadle",
+  "url": "https://seadle.muhashi.com/",
+  "lang": "en",
+  "kind": "maps",
+  "line": "Guess the sea of the day",
+  "maker": "muhashi",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Searchle",
+  "url": "https://searchle.net/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Finish the search the way Google would",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Secret Roomle",
+  "url": "https://roomle.net/",
+  "lang": "en",
+  "kind": "screen",
+  "line": "Place bombs to find both secret rooms on today's floor",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sections Puzzle",
+  "url": "https://www.sectionspuzzle.com/",
+  "lang": "en",
+  "kind": "numbers",
+  "line": "Fill the grid so each section holds 1 up to its size",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Seedle: Minecraft Seed",
+  "url": "https://seedle.loch.tools/",
+  "lang": "en",
+  "kind": "screen",
+  "line": "Roll one Minecraft seed a day and score its world",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sentle",
+  "url": "https://sentle.app/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Put the phrases of a famous sentence back in order",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Septence",
+  "url": "https://septence.org/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Write one sentence that uses all seven words",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Septogrid",
+  "url": "https://septogrid.com/",
+  "lang": "en",
+  "kind": "numbers",
+  "line": "Slide and merge tiles to reach 49 in the fewest moves",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Septonum",
+  "url": "https://septonum.com/",
+  "lang": "en",
+  "kind": "numbers",
+  "line": "Solve seven number targets with six numbers each",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Set Fury",
+  "url": "https://www.setfury.com/",
+  "lang": "en",
+  "kind": "other",
+  "line": "Drag across tiles to link sets and top the daily scores",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "SevenLetters",
+  "url": "https://sevenlettersdaily.com/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Play daily word boards, unscrambles and ladders",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Seven Summits",
+  "url": "https://sevensummits.io/",
+  "lang": "en",
+  "kind": "maps",
+  "line": "Answer seven mountain questions, rarer answers climb higher",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "SF6DLE",
+  "url": "https://sf6dle.day/",
+  "lang": "en",
+  "kind": "screen",
+  "line": "Guess the Street Fighter 6 character of the day",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "SGOAT",
+  "url": "https://sgoat.app/",
+  "lang": "en",
+  "kind": "music",
+  "line": "Draft a supergroup of legends and hear how they sound",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Shabaash!",
+  "url": "https://playshabaash.com/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Work out the hidden word with a few smart guesses",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Shapdle",
+  "url": "https://shapdle.com/",
+  "lang": "en",
+  "kind": "other",
+  "line": "Remember, place and rebuild shapes in three daily rounds",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Shaple",
+  "url": "https://swag.github.io/shaple/",
+  "lang": "en",
+  "kind": "other",
+  "line": "Rotate five shapes back the right way up, fast",
+  "maker": "Ravi Parikh",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "SheepVote",
+  "url": "https://sheepvote.eu/en",
+  "lang": "en",
+  "kind": "knowledge",
+  "line": "Answer two questions, then guess the least popular answer",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Shikakle",
+  "url": "https://www.shikakle.com/",
+  "lang": "en",
+  "kind": "numbers",
+  "line": "Divide the grid into rectangles, in three daily sizes",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Shikaku Grove",
+  "url": "https://shikaku-grove.pages.dev/daily/",
+  "lang": "en",
+  "kind": "numbers",
+  "line": "Solve a fresh Shikaku in three sizes, no account needed",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "ShikakuOfThe.Day",
+  "url": "https://shikakuofthe.day/",
+  "lang": "en",
+  "kind": "numbers",
+  "line": "Cut the grid into rectangles, from easy to master",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Shooting Blanks",
+  "url": "https://emh.io/shootingblanks/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Guess the phrase as its hidden letters appear one by one",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Shople",
+  "url": "https://playshople.com/",
+  "lang": "en",
+  "kind": "knowledge",
+  "line": "Guess the brand in ten tries with clues",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Shuffix",
+  "url": "https://shuffix.com/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Change one to three letters to find new words in 3 minutes",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Shuffled",
+  "url": "https://shuffled.app/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Swap letters to complete every word before moves run out",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Siftle",
+  "url": "https://www.siftle.net/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Dig up five clues and find the question they answer",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Silksongdle",
+  "url": "https://silksongdle.com/",
+  "lang": "en",
+  "kind": "screen",
+  "line": "Guess the Silksong character, tool or voice of the day",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Silver Screen Grid",
+  "url": "https://silverscreengrid.com/",
+  "lang": "en",
+  "kind": "screen",
+  "line": "Fill the movie grid with films that fit both clues",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Size Comparison Game",
+  "url": "https://sizecomparisongame.org/",
+  "lang": "en",
+  "kind": "knowledge",
+  "line": "Resize things beside a known object in five rounds",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "SizeGuess",
+  "url": "https://sizeguess.com/",
+  "lang": "en",
+  "kind": "knowledge",
+  "line": "Guess how big a whale, a tower or a tennis ball really is",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Size It Up Game",
+  "url": "https://sizeitup.games/",
+  "lang": "en",
+  "kind": "knowledge",
+  "line": "Slide to resize an object to its true size in five rounds",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Skillion",
+  "url": "https://skillion.net/",
+  "lang": "en",
+  "kind": "knowledge",
+  "line": "Name the rarest answers to a hidden prompt",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Skombo",
+  "url": "https://skombo.com/",
+  "lang": "en",
+  "kind": "knowledge",
+  "line": "Guess the price of the day's item",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Slangeum",
+  "url": "https://slangeum.com/",
+  "lang": "en",
+  "kind": "knowledge",
+  "line": "Drop a pin and pick a year for where five slang words began",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Slice (Percent Guess)",
+  "url": "https://playslice.fun/",
+  "lang": "en",
+  "kind": "knowledge",
+  "line": "Drag the dial to guess seven percentages",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Slice (Shape Cuts)",
+  "url": "https://slice-game-eight.vercel.app/",
+  "lang": "en",
+  "kind": "other",
+  "line": "Cut a shape in five swipes to hit a target split",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Slopdle",
+  "url": "https://slopdle.fun/",
+  "lang": "en",
+  "kind": "screen",
+  "line": "Guess the AI prompt that made today's picture",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Slydle",
+  "url": "https://slydle.app/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Slide letter tiles into place to spell words",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "SKID!",
+  "url": "https://skid-game-delta.vercel.app/",
+  "lang": "en",
+  "kind": "other",
+  "line": "Tap once to stop a vehicle as close to the edge as you can",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Smartle",
+  "url": "https://smartle.net/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Swap letters on a 5 by 5 grid to build five words",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Smashdle",
+  "url": "https://smashdle.net/",
+  "lang": "en",
+  "kind": "screen",
+  "line": "Guess the Smash Bros. fighter from clues, emoji or a shadow",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Smixed",
+  "url": "https://smixed.com/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Build words that each start with a different featured letter",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Snamble",
+  "url": "https://snamble.com/",
+  "lang": "en",
+  "kind": "knowledge",
+  "line": "Work through seven trivia clues down a daily trail",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sobosuba",
+  "url": "https://sobosuba.app/",
+  "lang": "en",
+  "kind": "other",
+  "line": "Launch squishy blobs and merge matching numbers",
+  "checked": "2026-12-04",
+  "daily": 0
+ },
+ {
+  "name": "Solvedle",
+  "url": "https://solvedle.com/",
+  "lang": "en",
+  "kind": "numbers",
+  "line": "Solve three logic puzzles a day, like Tango and Star Battle",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Solvent",
+  "url": "https://solventgames.com/",
+  "lang": "en",
+  "kind": "numbers",
+  "line": "Solve a fresh daily Sudoku, Nonogram or mini crossword",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sonar",
+  "url": "https://sonarpuzzle.com/",
+  "lang": "en",
+  "kind": "numbers",
+  "line": "Hunt the hidden fleet with sonar pings in a daily mission",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "SongDuel",
+  "url": "https://songduel.game/daily",
+  "lang": "en",
+  "kind": "music",
+  "line": "Name the song from a clip of 0.1 seconds, then a bit more",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Song Guessing",
+  "url": "https://songguessing.com/",
+  "lang": "en",
+  "kind": "music",
+  "line": "Name one track in six shots, starting with a tiny clip",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "SongSlice",
+  "url": "https://sillybakery.com/songslice/",
+  "lang": "en",
+  "kind": "music",
+  "line": "Guess five songs from the shortest clips",
+  "maker": "Silly Bakery",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Songspot",
+  "url": "https://songspot.net/",
+  "lang": "en",
+  "kind": "music",
+  "line": "Guess the song from a 0.1-second clip in many languages",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Songswipe",
+  "url": "https://play.songswipe.fun/",
+  "lang": "en",
+  "kind": "music",
+  "line": "Guess when each song was released",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "SongToSong",
+  "url": "https://songtosong.app/",
+  "lang": "en",
+  "kind": "music",
+  "line": "Link two artists through the songs they made together",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sortdle",
+  "url": "https://sortdle.com/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Pour letters between tubes to sort them into words",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sorted",
+  "url": "https://www.playsorted.app/",
+  "lang": "en",
+  "kind": "numbers",
+  "line": "Place ten numbers in order as they come, one at a time",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sortem",
+  "url": "https://www.playsortem.com/",
+  "lang": "en",
+  "kind": "knowledge",
+  "line": "Drag trivia items into the right order by one measure",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Souldle",
+  "url": "https://souldle.com/",
+  "lang": "en",
+  "kind": "screen",
+  "line": "Guess the Soulslike boss of the day",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Soulsborndle",
+  "url": "https://malthesers.github.io/soulsborndle/",
+  "lang": "en",
+  "kind": "screen",
+  "line": "Guess a Soulsborne boss from hints on each guess",
+  "checked": "2026-12-04",
+  "daily": 0
+ },
+ {
+  "name": "SoulsDoku",
+  "url": "https://www.soulsdoku.com/classic",
+  "lang": "en",
+  "kind": "screen",
+  "line": "Guess today's Soulsborne boss from clues",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sound of Sliver",
+  "url": "https://soundofsliver.com/",
+  "lang": "en",
+  "kind": "music",
+  "line": "Name tunes fast, with a new theme every day",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sourceword",
+  "url": "https://froobaloo.com/sourceword/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Build as many words as you can from the daily source word",
+  "maker": "froobaloo",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "SpaceWord",
+  "url": "https://spaceword.org/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Place 21 tiles in space to score the most each day",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Spamle Game",
+  "url": "https://spamlegame.com/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Name category answers on a seven-second timer",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "SPAN",
+  "url": "https://span-game.com/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Guess a word that can be any length from 4 to 9 letters",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Spankle",
+  "url": "https://spankle.io/",
+  "lang": "en",
+  "kind": "knowledge",
+  "line": "Put six cards in order along the day's line, in three stages",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Spanzo",
+  "url": "https://spanzo.app/",
+  "lang": "en",
+  "kind": "knowledge",
+  "line": "Place a number on a scale between two known values",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sparkle",
+  "url": "https://sparkledaily.com/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Change one letter at a time to climb from word to word",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Spawnle",
+  "url": "https://www.spawnle.online/",
+  "lang": "en",
+  "kind": "screen",
+  "line": "Find the mystery video game in ten guesses",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Specdle",
+  "url": "https://specdle.com/",
+  "lang": "en",
+  "kind": "knowledge",
+  "line": "Guess the graphics card or processor from its specs",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Spectra",
+  "url": "https://spectra.quest/",
+  "lang": "en",
+  "kind": "knowledge",
+  "line": "Sort items high to low by working out the hidden measure",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Speedle",
+  "url": "https://playspeedle.web.app/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Make a five-letter word from one colour clue per round",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Spell Bee",
+  "url": "https://www.spell-bee.com/game-daily.html",
+  "lang": "en",
+  "kind": "words",
+  "line": "Make words from seven letters and climb the daily ranking",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Spellcase",
+  "url": "https://www.playspellcase.com/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Solve the case of the missing words in a letter grid",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Spellie",
+  "url": "https://spelliegame.com/",
+  "lang": "en",
+  "kind": "words",
+  "line": "A friendly Wordle for kids with easy, medium and hard words",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Spindle",
+  "url": "https://playspindle.com/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Spin words in a letter grid until the target word appears",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Spiredle",
+  "url": "https://www.spiredle.net/",
+  "lang": "en",
+  "kind": "screen",
+  "line": "Guess the Slay the Spire 2 card, relic or power of the day",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "SplitEvens",
+  "url": "https://splitevens.dfrankiej.com/",
+  "lang": "en",
+  "kind": "numbers",
+  "line": "Tap piles and split them into equal halves in a daily puzzle",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Spongedle",
+  "url": "https://spongedle.onrender.com/",
+  "lang": "en",
+  "kind": "screen",
+  "line": "Guess the SpongeBob episode in six tries",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Spoondle",
+  "url": "https://spoondle.app/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Pair two words and swap a letter to reveal four answers",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sporcle Daily Acrostic",
+  "url": "https://www.sporcle.com/acrostic/todays-acrostic",
+  "lang": "en",
+  "kind": "words",
+  "line": "Fill in clues to uncover a hidden trivia phrase",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sports Krillion",
+  "url": "https://www.sportskrillion.com/",
+  "lang": "en",
+  "kind": "sport",
+  "line": "Pick a sport and answer seven timed trivia questions",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Samey",
+  "url": "https://samey.uk/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Find the hidden word that means the same, in four goes",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Spinonym",
+  "url": "https://samey.uk/spinonym/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Spin the wheel, then find today's kind of word",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Dotty",
+  "url": "https://samey.uk/dotty/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Put the missing accents and punctuation back in place",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Syntaxed",
+  "url": "https://samey.uk/syntaxed/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Fix grammar slips in four quick, silly rounds",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Passé",
+  "url": "https://samey.uk/passe/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Pick the real meaning of four old, forgotten words",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Natter",
+  "url": "https://samey.uk/natter/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Tell real UK dialect words from made-up ones",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Roots",
+  "url": "https://samey.uk/roots/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Trace where words came from and what they once meant",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Rizz",
+  "url": "https://samey.uk/rizz/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Spot the invented one among brand-new words",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Babel",
+  "url": "https://samey.uk/babel/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Spin the reels and work out a word in four languages",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Rhymey",
+  "url": "https://samey.uk/rhymey/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Spot the odd rhyme, finish the line and tap the beat",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Quartets",
+  "url": "https://scramboard.com/games/quartets",
+  "lang": "en",
+  "kind": "words",
+  "line": "Sort sixteen words into four groups of four",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Threadline",
+  "url": "https://scramboard.com/games/threadline",
+  "lang": "en",
+  "kind": "words",
+  "line": "Trace theme words along one path through every square",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Lattice",
+  "url": "https://scramboard.com/games/lattice",
+  "lang": "en",
+  "kind": "words",
+  "line": "Slide rows and columns until six crossing words line up",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Clueboard",
+  "url": "https://scramboard.com/games/clueboard",
+  "lang": "en",
+  "kind": "words",
+  "line": "Solve a small daily crossword at four difficulty levels",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Ascent (Scramboard)",
+  "url": "https://scramboard.com/games/ascent",
+  "lang": "en",
+  "kind": "words",
+  "line": "Climb from three letters to seven, adding one each step",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Linkage",
+  "url": "https://scramboard.com/games/linkage",
+  "lang": "en",
+  "kind": "words",
+  "line": "Fill a chain where each word joins the next",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Reckon",
+  "url": "https://scramboard.com/games/reckon",
+  "lang": "en",
+  "kind": "numbers",
+  "line": "Hit three targets from six numbers, Countdown style",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Dovetail",
+  "url": "https://scramboard.com/games/dovetail",
+  "lang": "en",
+  "kind": "numbers",
+  "line": "Lay dominoes so every coloured zone meets its rule",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Snug (Scramboard)",
+  "url": "https://scramboard.com/games/snug",
+  "lang": "en",
+  "kind": "other",
+  "line": "Rotate and flip seven pieces to fill the outline",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Strata",
+  "url": "https://scramboard.com/games/strata",
+  "lang": "en",
+  "kind": "other",
+  "line": "Link tiles sharing a colour, shape or ring and peel layers",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Scorewit Baseball",
+  "url": "https://www.scorewit.com/baseball",
+  "lang": "en",
+  "kind": "sport",
+  "line": "Six daily World Series trivia questions, no spoilers",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Scorewit Basketball",
+  "url": "https://www.scorewit.com/basketball",
+  "lang": "en",
+  "kind": "sport",
+  "line": "Six daily basketball questions from real season records",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Scorewit Cricket",
+  "url": "https://www.scorewit.com/cricket",
+  "lang": "en",
+  "kind": "sport",
+  "line": "Six daily Cricket World Cup trivia questions",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Scorewit F1",
+  "url": "https://www.scorewit.com/f1",
+  "lang": "en",
+  "kind": "sport",
+  "line": "Six daily Formula 1 history questions",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Scorewit Footyphoria",
+  "url": "https://www.scorewit.com/footyphoria",
+  "lang": "en",
+  "kind": "sport",
+  "line": "Six daily Premier League trivia questions",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Scorewit Gridiron",
+  "url": "https://www.scorewit.com/gridiron",
+  "lang": "en",
+  "kind": "sport",
+  "line": "Six daily NFL history trivia questions",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Scorewit SuperOver",
+  "url": "https://www.scorewit.com/superover",
+  "lang": "en",
+  "kind": "sport",
+  "line": "Six daily IPL history trivia questions",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Scorewit World Cup",
+  "url": "https://www.scorewit.com/worldcup",
+  "lang": "en",
+  "kind": "sport",
+  "line": "Six daily World Cup history questions",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "ScreenIdle Posters",
+  "url": "https://screenidle.app/posters",
+  "lang": "en",
+  "kind": "screen",
+  "line": "Guess the movie from a pixelated poster",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "ScreenIdle Blankbuster",
+  "url": "https://screenidle.app/blank-buster",
+  "lang": "en",
+  "kind": "screen",
+  "line": "Fill in the blanks of a movie title",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "ScreenIdle Taglines",
+  "url": "https://screenidle.app/taglines",
+  "lang": "en",
+  "kind": "screen",
+  "line": "Guess the movie from its tagline",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Silly Sims Daily Challenge",
+  "url": "https://sillysims.com/daily/",
+  "lang": "en",
+  "kind": "other",
+  "line": "Hit one exact silly result, the same target for everyone",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Silly Sims Bottle Flip",
+  "url": "https://sillysims.com/bottle-flip/",
+  "lang": "en",
+  "kind": "other",
+  "line": "Fill a bottle and flick it to land it upright",
+  "checked": "2026-12-04",
+  "daily": 0
+ },
+ {
+  "name": "Silly Sims Bubble Gum",
+  "url": "https://sillysims.com/bubble-gum/",
+  "lang": "en",
+  "kind": "other",
+  "line": "Blow the biggest bubble you can before it pops",
+  "checked": "2026-12-04",
+  "daily": 0
+ },
+ {
+  "name": "Silly Sims Burger Stack",
+  "url": "https://sillysims.com/burger-stack/",
+  "lang": "en",
+  "kind": "other",
+  "line": "Smash a patty, melt the cheese and stack a burger tower",
+  "checked": "2026-12-04",
+  "daily": 0
+ },
+ {
+  "name": "Silly Sims Cake Frosting",
+  "url": "https://sillysims.com/cake-frosting/",
+  "lang": "en",
+  "kind": "other",
+  "line": "Frost a cake, pipe a border and drop on the cherry",
+  "checked": "2026-12-04",
+  "daily": 0
+ },
+ {
+  "name": "Silly Sims Latte Art",
+  "url": "https://sillysims.com/latte-art/",
+  "lang": "en",
+  "kind": "other",
+  "line": "Steam the milk, pour and pull through a foam design",
+  "checked": "2026-12-04",
+  "daily": 0
+ },
+ {
+  "name": "Silly Sims Pancake Flip",
+  "url": "https://sillysims.com/pancake-flip/",
+  "lang": "en",
+  "kind": "other",
+  "line": "Pour, cook and flip a pancake with one flick",
+  "checked": "2026-12-04",
+  "daily": 0
+ },
+ {
+  "name": "Silly Sims Pizza Toss",
+  "url": "https://sillysims.com/pizza-toss/",
+  "lang": "en",
+  "kind": "other",
+  "line": "Stretch, toss, catch and bake a pizza",
+  "checked": "2026-12-04",
+  "daily": 0
+ },
+ {
+  "name": "Silly Sims Steak Sear",
+  "url": "https://sillysims.com/steak-sear/",
+  "lang": "en",
+  "kind": "other",
+  "line": "Sear, flip, baste and slice a thick steak",
+  "checked": "2026-12-04",
+  "daily": 0
+ },
+ {
+  "name": "Silly Sims Sushi Roll",
+  "url": "https://sillysims.com/sushi-roll/",
+  "lang": "en",
+  "kind": "other",
+  "line": "Spread rice, add fillings and roll your own maki",
+  "checked": "2026-12-04",
+  "daily": 0
+ },
+ {
+  "name": "Sizele",
+  "url": "https://size-it.net/games/sizele/",
+  "lang": "en",
+  "kind": "knowledge",
+  "line": "Guess the mystery object in five tries from scale clues",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Size Up Business",
+  "url": "https://size-it.net/games/size-up-business/",
+  "lang": "en",
+  "kind": "knowledge",
+  "line": "Scale company boxes to guess market cap and headcount",
+  "checked": "2026-12-04",
+  "daily": 0
+ },
+ {
+  "name": "Sort It",
+  "url": "https://size-it.net/games/sort-it/",
+  "lang": "en",
+  "kind": "knowledge",
+  "line": "Put five things in order from smallest to largest",
+  "checked": "2026-12-04",
+  "daily": 0
+ },
+ {
+  "name": "Stack It",
+  "url": "https://size-it.net/games/stack-it/",
+  "lang": "en",
+  "kind": "numbers",
+  "line": "Stack silhouettes to exactly 100 metres without busting",
+  "checked": "2026-12-04",
+  "daily": 0
+ },
+ {
+  "name": "Fit It",
+  "url": "https://size-it.net/games/fit-it/",
+  "lang": "en",
+  "kind": "knowledge",
+  "line": "Guess how many of one thing fit into another",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Higher or Lower Size",
+  "url": "https://size-it.net/games/higher-or-lower/",
+  "lang": "en",
+  "kind": "knowledge",
+  "line": "Say which is bigger and build a streak",
+  "checked": "2026-12-04",
+  "daily": 0
+ },
+ {
+  "name": "Sportdle NBA",
+  "url": "https://sportdle.net/nba-wordle",
+  "lang": "en",
+  "kind": "sport",
+  "line": "Guess today's NBA player from colour-coded clues",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sportdle NFL",
+  "url": "https://sportdle.net/nfl-wordle",
+  "lang": "en",
+  "kind": "sport",
+  "line": "Guess today's NFL player from colour-coded clues",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sportdle NHL",
+  "url": "https://sportdle.net/nhl-wordle",
+  "lang": "en",
+  "kind": "sport",
+  "line": "Guess today's NHL player from colour-coded clues",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sportdle Premier League",
+  "url": "https://sportdle.net/premier-league-wordle",
+  "lang": "en",
+  "kind": "sport",
+  "line": "Guess today's Premier League player from clues",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sportdle Champions League",
+  "url": "https://sportdle.net/champions-league-wordle",
+  "lang": "en",
+  "kind": "sport",
+  "line": "Guess today's Champions League player from clues",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sportdle F1",
+  "url": "https://sportdle.net/f1-wordle",
+  "lang": "en",
+  "kind": "sport",
+  "line": "Guess the F1 driver from team, age and wins clues",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sportdle UFC",
+  "url": "https://sportdle.net/ufc-wordle",
+  "lang": "en",
+  "kind": "sport",
+  "line": "Guess today's UFC fighter from colour-coded clues",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sportdle Tennis",
+  "url": "https://sportdle.net/tennis-wordle",
+  "lang": "en",
+  "kind": "sport",
+  "line": "Guess today's tennis player from colour-coded clues",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sportdle MotoGP",
+  "url": "https://sportdle.net/motogp-wordle",
+  "lang": "en",
+  "kind": "sport",
+  "line": "Guess today's MotoGP rider from colour-coded clues",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sportdle EuroLeague",
+  "url": "https://sportdle.net/euroleague-wordle",
+  "lang": "en",
+  "kind": "sport",
+  "line": "Guess today's EuroLeague player from clues",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sportsdle NHL",
+  "url": "https://www.sportsdle.com/nhl/daily-guessing-game",
+  "lang": "en",
+  "kind": "sport",
+  "line": "Guess the hockey player from team, age and stat clues",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sportsdle NFL",
+  "url": "https://www.sportsdle.com/nfl/daily-guessing-game",
+  "lang": "en",
+  "kind": "sport",
+  "line": "Guess the NFL player from team, position and college",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sportsdle NBA",
+  "url": "https://www.sportsdle.com/nba/daily-guessing-game",
+  "lang": "en",
+  "kind": "sport",
+  "line": "Guess the NBA player from team, height and jersey clues",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sportsdle MLB",
+  "url": "https://www.sportsdle.com/mlb/daily-guessing-game",
+  "lang": "en",
+  "kind": "sport",
+  "line": "Guess the MLB player from team, position and bats",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sportsdle F1",
+  "url": "https://www.sportsdle.com/f1/daily-guessing-game",
+  "lang": "en",
+  "kind": "sport",
+  "line": "Guess the F1 driver from team, age and car number",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sportsdle College Football",
+  "url": "https://www.sportsdle.com/cfb/daily-guessing-game",
+  "lang": "en",
+  "kind": "sport",
+  "line": "Guess the college football player from school clues",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sportsdle Soccer",
+  "url": "https://www.sportsdle.com/soccer/daily-guessing-game",
+  "lang": "en",
+  "kind": "sport",
+  "line": "Guess the footballer from club, league and nationality",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sportsdle UFC",
+  "url": "https://www.sportsdle.com/ufc/daily-guessing-game",
+  "lang": "en",
+  "kind": "sport",
+  "line": "Guess the UFC fighter from weight class, record and reach",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "CaddieDLE",
+  "url": "https://www.sportsdle.com/caddiedle",
+  "lang": "en",
+  "kind": "sport",
+  "line": "Read the lie and pick the right golf club in four tries",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sportsdle F1 Track",
+  "url": "https://www.sportsdle.com/f1/guess-the-track",
+  "lang": "en",
+  "kind": "sport",
+  "line": "Name the F1 circuit from its layout, zooming out per miss",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Spider Solitaire World",
+  "url": "https://spidersolitaireworld.com/",
+  "lang": "en",
+  "kind": "other",
+  "line": "Play spider solitaire with one, two or four suits",
+  "checked": "2026-12-04",
+  "daily": 0
+ },
+ {
+  "name": "Spotle Actor",
+  "url": "https://spotle.actor/",
+  "lang": "en",
+  "kind": "screen",
+  "line": "Guess the mystery actor from nine clues in ten tries",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Spotle Movies",
+  "url": "https://spotle.movie/",
+  "lang": "en",
+  "kind": "screen",
+  "line": "Guess the movie in ten tries from attribute clues",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "SpotOn",
+  "url": "https://spoton.letsdle.com/",
+  "lang": "en",
+  "kind": "numbers",
+  "line": "Hit five targets using six numbers",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Spot the Difference",
+  "url": "https://spotthedifference.io/daily/",
+  "lang": "en",
+  "kind": "other",
+  "line": "Find the changes in a new picture every day",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sprout",
+  "url": "https://spankle.io/sprout",
+  "lang": "en",
+  "kind": "words",
+  "line": "Grow a short word into a longer one, a letter at a time",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Spypher",
+  "url": "https://spypher.co.uk/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Find as many words as you can in two minutes on a 4x4 grid",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Squares",
+  "url": "https://squares.org/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Guess words from letter clues in a grid, new puzzle daily",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Squeezy",
+  "url": "https://imsqueezy.com/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Squeeze a letter into each word of a stack to make new ones",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Squillion",
+  "url": "https://squillion.games/",
+  "lang": "en",
+  "kind": "knowledge",
+  "line": "Type rare but valid answers to send a squirrel up a tree",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Squint",
+  "url": "https://nomadmates.app/squint",
+  "lang": "en",
+  "kind": "maps",
+  "line": "Guess the city from three photos that sharpen on each miss",
+  "maker": "NomadMates",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Squirrle",
+  "url": "https://willriceauthor.com/play/digital/squirrle",
+  "lang": "en",
+  "kind": "words",
+  "line": "Make a word each turn and squirrel away a letter for later",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Stackdle",
+  "url": "https://stackdle.dev/",
+  "lang": "en",
+  "kind": "other",
+  "line": "Stack 20 odd-shaped blocks into the tallest tower you can",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Stackdle.io",
+  "url": "https://stackdle.io/",
+  "lang": "en",
+  "kind": "other",
+  "line": "Clear the whole board with falling blocks in a daily puzzle",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Stackle",
+  "url": "https://www.stackle.fun/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Stack five-letter words, swapping a letter at each step",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Stadium Showdown",
+  "url": "https://stadiumshowdown.fun/",
+  "lang": "en",
+  "kind": "maps",
+  "line": "Pin five football stadiums on a globe, scored by distance",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Stampdle",
+  "url": "https://stampdle.com/",
+  "lang": "en",
+  "kind": "maps",
+  "line": "Guess a traveller's country from everyday-life clues",
+  "checked": "2026-12-04",
+  "daily": 0
+ },
+ {
+  "name": "Stardewdle",
+  "url": "https://stardewdle.com/game",
+  "lang": "en",
+  "kind": "screen",
+  "line": "Guess the Stardew Valley crop of the day in six tries",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Starspell",
+  "url": "https://starspell.io/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Spell words through three daily rounds, or play friends",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Stars Ultimate",
+  "url": "https://starsultimate.com/",
+  "lang": "en",
+  "kind": "numbers",
+  "line": "Place stars in every row, column and region, none touching",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "StarTap",
+  "url": "https://startap.fun/",
+  "lang": "en",
+  "kind": "maps",
+  "line": "Tap on the map where five famous stars come from",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Starting 5 Trivia",
+  "url": "https://www.starting5trivia.com/",
+  "lang": "en",
+  "kind": "sport",
+  "line": "Answer daily NBA trivia about legends, stars and moments",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Star Wars Guessr",
+  "url": "https://starwarsguessr.com/",
+  "lang": "en",
+  "kind": "screen",
+  "line": "Guess the Star Wars character from hints or a pixel picture",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Statedoku",
+  "url": "https://statedoku.com/",
+  "lang": "en",
+  "kind": "maps",
+  "line": "Fill a 3 by 3 grid with US states that fit each clue",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Statle",
+  "url": "https://statle.gg/",
+  "lang": "en",
+  "kind": "screen",
+  "line": "Roll a Pokémon and claim a unique stat each round",
+  "checked": "2026-12-04",
+  "daily": 0
+ },
+ {
+  "name": "STAT Mini Crossword",
+  "url": "https://www.statnews.com/stat-mini-crossword/",
+  "lang": "en",
+  "kind": "words",
+  "line": "A weekday mini crossword, often about health and medicine",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Statwindow",
+  "url": "https://www.statwindow.app/",
+  "lang": "en",
+  "kind": "sport",
+  "line": "Guess a range for each of five NBA answers",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Statzle NFL Career Path",
+  "url": "https://statzle.com/nfl/career-path",
+  "lang": "en",
+  "kind": "sport",
+  "line": "Guess the NFL player from the teams they played for",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Statzle NFL Stat Line",
+  "url": "https://statzle.com/nfl/stat-line",
+  "lang": "en",
+  "kind": "sport",
+  "line": "Guess the NFL player from one real box score",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Statzle NFL Higher or Lower",
+  "url": "https://statzle.com/nfl/higher-lower",
+  "lang": "en",
+  "kind": "sport",
+  "line": "Is the next NFL player's career stat higher or lower?",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Statzle NFL Grid",
+  "url": "https://statzle.com/nfl/grid",
+  "lang": "en",
+  "kind": "sport",
+  "line": "Name NFL players who fit both the row and the column",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Statzle NFL Connections",
+  "url": "https://statzle.com/nfl/connections",
+  "lang": "en",
+  "kind": "sport",
+  "line": "Sort 16 NFL players into four secret groups",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Statzle NFL Odd One Out",
+  "url": "https://statzle.com/nfl/odd-one-out",
+  "lang": "en",
+  "kind": "sport",
+  "line": "Spot the NFL player who doesn't fit, over five rounds",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Statzle NFL Teammates",
+  "url": "https://statzle.com/nfl/teammates",
+  "lang": "en",
+  "kind": "sport",
+  "line": "Were these two NFL players ever teammates? Five rounds",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Statzle NFL Two Truths",
+  "url": "https://statzle.com/nfl/two-truths",
+  "lang": "en",
+  "kind": "sport",
+  "line": "Spot the lie among three facts about an NFL player",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Statzle NBA Grid",
+  "url": "https://statzle.com/nba/grid",
+  "lang": "en",
+  "kind": "sport",
+  "line": "Name NBA players who fit both the row and the column",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Statzle UFC Opponents",
+  "url": "https://statzle.com/ufc/opponents",
+  "lang": "en",
+  "kind": "sport",
+  "line": "Did these two UFC fighters ever fight each other?",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Steamdle",
+  "url": "https://steamdle.com/",
+  "lang": "en",
+  "kind": "screen",
+  "line": "Guess the Steam game from six real reviews",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "SteamVestigate",
+  "url": "https://www.steamvestigate.com/",
+  "lang": "en",
+  "kind": "screen",
+  "line": "Reveal player reviews one by one to guess the Steam game",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Stepdle",
+  "url": "https://www.stepdle.com/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Solve words from four to seven letters in twenty tries",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Stepwords",
+  "url": "https://stepwords.xyz/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Climb an anagram ladder using crossword clues",
+  "maker": "Ben Reich",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Stewardle",
+  "url": "https://stewardle.com/",
+  "lang": "en",
+  "kind": "sport",
+  "line": "Find the hidden F1 driver in six tries",
+  "maker": "syhr",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "StonkRider",
+  "url": "https://stonkrider.fun/",
+  "lang": "en",
+  "kind": "other",
+  "line": "Ride a motorbike over stock and crypto charts as tracks",
+  "checked": "2026-12-04",
+  "daily": 0
+ },
+ {
+  "name": "Stopover",
+  "url": "https://playstopover.me/",
+  "lang": "en",
+  "kind": "maps",
+  "line": "Drive between two cities by typing real places on the way",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Streetfighterdle",
+  "url": "https://streetfighterdle.net/",
+  "lang": "en",
+  "kind": "screen",
+  "line": "Guess the Street Fighter character of the day",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Strumdle",
+  "url": "https://strumdle.com/",
+  "lang": "en",
+  "kind": "music",
+  "line": "Name the song from a Guitar Hero-style note chart",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "SubtleSpot",
+  "url": "https://subtlespot.com/",
+  "lang": "en",
+  "kind": "other",
+  "line": "Spot five differences between two photos each day",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Subwaydle",
+  "url": "https://www.subwaydle.com/",
+  "lang": "en",
+  "kind": "maps",
+  "line": "Guess the NYC subway route between two stops in six tries",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sudoker",
+  "url": "https://sudoker.io/",
+  "lang": "en",
+  "kind": "other",
+  "line": "Swap cards to make the best hands in rows and columns",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "SudokuGame.pro",
+  "url": "https://sudokugame.pro/",
+  "lang": "en",
+  "kind": "numbers",
+  "line": "Solve a fresh daily Sudoku with candidate notes",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sumbreak",
+  "url": "https://sumbreak.app/",
+  "lang": "en",
+  "kind": "numbers",
+  "line": "Merge matching numbers until one tile is left",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sumdrop",
+  "url": "https://playsumdrop.com/",
+  "lang": "en",
+  "kind": "numbers",
+  "line": "Cross out numbers so each row and column hits its sum",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "SumGrids",
+  "url": "https://sumgrids.com/",
+  "lang": "en",
+  "kind": "numbers",
+  "line": "Find the missing numbers in a grid where sums must match",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "SumHunt",
+  "url": "https://sumhunt.com/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Spell words from a cryptic clue to hit an exact number",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Summit",
+  "url": "https://summit-puzzle.me/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Arrange all the letters into five interlocking words",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Survivle",
+  "url": "https://lazyguyy.github.io/survivle/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Wordle in reverse: dodge the secret word as long as you can",
+  "checked": "2026-12-04",
+  "daily": 0
+ },
+ {
+  "name": "Suspectle",
+  "url": "https://suspectle.com/",
+  "lang": "en",
+  "kind": "other",
+  "line": "Place the suspects from the clues and name the murderer",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Swapcakes",
+  "url": "https://swapcakes.com/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Swap tiles on a waffle board to fix six words in 15 moves",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Swapping Heck",
+  "url": "https://swappingheck.com/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Swap tiles to form five themed words in the fewest moves",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Swapple",
+  "url": "https://nibble.games/swapple/swapple-easy.html",
+  "lang": "en",
+  "kind": "words",
+  "line": "Swap letters into a 5x5 word grid in as few swaps as you can",
+  "maker": "nibble.games",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Swervle",
+  "url": "https://swervle.com/",
+  "lang": "en",
+  "kind": "other",
+  "line": "Race a brand new map every day and chase a better time",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Swordle",
+  "url": "https://wordle.starwars.guide/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Guess the five-letter Star Wars word in six tries",
+  "maker": "AurebeshFiles",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Swudoku",
+  "url": "https://swudoku.com/",
+  "lang": "en",
+  "kind": "numbers",
+  "line": "Swap tiles to solve a daily sudoku, no timer",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sylladle",
+  "url": "https://sylladle.com/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Solve an eight-word syllable puzzle",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Symble",
+  "url": "https://www.symble.app/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Crack a secret code Wordle-style using logic",
+  "maker": "Daniel Baamonde",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Synthmaze",
+  "url": "https://synthmaze.heliante.io/#/daily",
+  "lang": "en",
+  "kind": "other",
+  "line": "Solve a daily maze puzzle, plus 500 star-rated levels",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Swirldle",
+  "url": "https://swirldle.com/",
+  "lang": "en",
+  "kind": "other",
+  "line": "Mix paints to match five colors from a famous artwork",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Stacked",
+  "url": "https://stacked.clevergoat.com/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Find hidden links to reveal groups of 1 to 5 words",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "STRANDED",
+  "url": "https://stranded.run/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Answer six questions, rare answers earn the most points",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Save the Wedding",
+  "url": "https://savethewedding.com/",
+  "lang": "en",
+  "kind": "other",
+  "line": "Seat couples together and keep feuding guests apart",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Snapdle",
+  "url": "https://snapdle.github.io/classic",
+  "lang": "en",
+  "kind": "knowledge",
+  "line": "Guess the Marvel Snap card from clues on its stats",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "SortWise",
+  "url": "https://sortwise.fun/",
+  "lang": "en",
+  "kind": "knowledge",
+  "line": "Place answer cards in the right order on a line",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sums",
+  "url": "https://sums.games/",
+  "lang": "en",
+  "kind": "numbers",
+  "line": "Add up numbers on a grid so every target is hit",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Stow",
+  "url": "https://stow.day/",
+  "lang": "en",
+  "kind": "other",
+  "line": "Push each box onto its matching ring in a daily Sokoban",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Subsolo",
+  "url": "https://subsolo.day/en",
+  "lang": "en",
+  "kind": "knowledge",
+  "line": "Guess entries from four Top 100 lists, one guess each",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Slime Cross",
+  "url": "https://slimecross.com/",
+  "lang": "en",
+  "kind": "other",
+  "line": "Cross slimes to find hidden genes and hatch the daily one",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Snackle",
+  "url": "https://snacklegame.com/",
+  "lang": "en",
+  "kind": "maps",
+  "line": "Guess which country today's snack comes from",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sequation",
+  "url": "https://sequation.app/",
+  "lang": "en",
+  "kind": "numbers",
+  "line": "Find the digit sequence behind today's target in 5 tries",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Shunt",
+  "url": "https://www.shunt.im/",
+  "lang": "en",
+  "kind": "other",
+  "line": "Sort the sidings into today's five-wagon train",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Spaceillion",
+  "url": "https://spaceillion.com/",
+  "lang": "en",
+  "kind": "knowledge",
+  "line": "Name something rare in seven daily prompts, 25 seconds each",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Shoale",
+  "url": "https://shoale.xyz/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Fish for the hidden word by guessing words close in meaning",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sample Sample Sample",
+  "url": "https://samplesamplesample.com/",
+  "lang": "en",
+  "kind": "music",
+  "line": "Guess the original record behind a few seconds of a sample",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Surmise",
+  "url": "https://playsurmise.com/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Find the hidden spelling rule from words that are in or out",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "SoReal",
+  "url": "https://soreal.fun/",
+  "lang": "en",
+  "kind": "other",
+  "line": "Pick which of two images was made by AI",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Strong Suit",
+  "url": "https://strongsuitgame.com/",
+  "lang": "en",
+  "kind": "knowledge",
+  "line": "Rank five quiz categories and skip your weakest",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Spectrle",
+  "url": "https://spectrle.games/",
+  "lang": "en",
+  "kind": "screen",
+  "line": "Guess the daily movie from its Spectrle",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Shrinkle",
+  "url": "https://shrinkle.org/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Remove letters to make new words until the phrase appears",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sundaydle",
+  "url": "https://sundaydle.com/",
+  "lang": "en",
+  "kind": "sport",
+  "line": "A daily NFL trivia game, free and without ads",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Seldom",
+  "url": "https://playseldom.com/",
+  "lang": "en",
+  "kind": "knowledge",
+  "line": "Answer a daily prompt, the rarest answer wins",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Syndles",
+  "url": "https://syndles.com/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Crack synonym clues so the rest of the grid falls into place",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Spelt",
+  "url": "https://spelt.day/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Fill in missing letters to finish a board of five words",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Seqle",
+  "url": "https://seqle.vercel.app/",
+  "lang": "en",
+  "kind": "other",
+  "line": "Find the hidden path across a grid in six guesses",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sequencd",
+  "url": "https://sequencd.com.au/",
+  "lang": "en",
+  "kind": "numbers",
+  "line": "Fill in the missing number of a sequence",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Speciedle",
+  "url": "https://speciedle.com/",
+  "lang": "en",
+  "kind": "knowledge",
+  "line": "Guess the mystery animal, branching through the tree of life",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Tectonic (Scalargame)",
+  "url": "https://www.scalargame.com/tectonic",
+  "lang": "en",
+  "kind": "maps",
+  "line": "Build the world country by country on a 3D globe",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Scalar",
+  "url": "https://www.scalargame.com/scalar",
+  "lang": "en",
+  "kind": "maps",
+  "line": "Guess the mystery country from distance and number clues",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Whenabouts",
+  "url": "https://www.scalargame.com/whenabouts",
+  "lang": "en",
+  "kind": "knowledge",
+  "line": "Place five historical events on a timeline by year",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Scentle",
+  "url": "https://scentle.cc/",
+  "lang": "en",
+  "kind": "knowledge",
+  "line": "Guess today's fragrance from its notes in six tries",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Swivia",
+  "url": "https://www.playswivia.com/",
+  "lang": "en",
+  "kind": "knowledge",
+  "line": "Swipe yes or no on trivia against the clock",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sortl",
+  "url": "https://sortl.stoop.games/",
+  "lang": "en",
+  "kind": "other",
+  "line": "Pour coloured layers between tubes until each is one colour",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "DailyGuessr",
+  "url": "https://dailyguessr.app/",
+  "lang": "en",
+  "kind": "maps",
+  "line": "Place a 360° street panorama on the map in five guesses",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Palette",
+  "url": "https://palette.stoop.games/",
+  "lang": "en",
+  "kind": "other",
+  "line": "Mix sliders to match the day's target colour",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Higher Lower (Stoop)",
+  "url": "https://higher.stoop.games/",
+  "lang": "en",
+  "kind": "maps",
+  "line": "Pick which of two countries has the bigger stat",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "QuackDrop",
+  "url": "https://drop.quack.stoop.games/",
+  "lang": "en",
+  "kind": "other",
+  "line": "Drop ducks and merge them into bigger birds",
+  "checked": "2026-12-04",
+  "daily": 0
+ },
+ {
+  "name": "Sudorkle",
+  "url": "https://sudorkle.com/",
+  "lang": "en",
+  "kind": "numbers",
+  "line": "Guess each Sudoku row, then use the clues to solve it",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sharkdle",
+  "url": "https://sharkdle.online/",
+  "lang": "en",
+  "kind": "knowledge",
+  "line": "Guess the shark species from its classification clues",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Smush",
+  "url": "https://www.hankgreen.com/smush/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Make words from nine letters and find the daily pangram",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Slyde",
+  "url": "https://www.dailyslyde.com/",
+  "lang": "en",
+  "kind": "other",
+  "line": "Slide the pieces back into a daily photo in few moves",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Scenedle Movies",
+  "url": "https://scenedle.com/movies",
+  "lang": "en",
+  "kind": "screen",
+  "line": "Name the movie from a muted clip that de-blurs",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Scenedle Music",
+  "url": "https://scenedle.com/music",
+  "lang": "en",
+  "kind": "music",
+  "line": "Name the music video from a muted clip that de-blurs",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Scenedle TV",
+  "url": "https://scenedle.com/tv",
+  "lang": "en",
+  "kind": "screen",
+  "line": "Name the TV show from a muted clip that de-blurs",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Scenedle Games",
+  "url": "https://scenedle.com/games",
+  "lang": "en",
+  "kind": "screen",
+  "line": "Name the video game from a muted clip that de-blurs",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Scenedle Anime",
+  "url": "https://scenedle.com/anime",
+  "lang": "en",
+  "kind": "screen",
+  "line": "Name the anime from a muted clip that de-blurs",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Shelf Life",
+  "url": "https://shelflifegame.netlify.app/",
+  "lang": "en",
+  "kind": "knowledge",
+  "line": "Guess the release year of five real product photos",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Squigdle",
+  "url": "https://squigdle.com/",
+  "lang": "en",
+  "kind": "other",
+  "line": "Arrange three random squiggles and draw them into doodles",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Slide",
+  "url": "https://playslide.app/",
+  "lang": "en",
+  "kind": "other",
+  "line": "Push the ball across the ice onto the ring in three boards",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Simpsonsdle",
+  "url": "https://www.simpsonsdle.com/",
+  "lang": "en",
+  "kind": "screen",
+  "line": "Guess the daily Simpsons character",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sudoku of the Day",
+  "url": "https://www.sudokuoftheday.com/",
+  "lang": "en",
+  "kind": "numbers",
+  "line": "Six new Sudokus a day, from beginner to diabolical",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Spacedle",
+  "url": "https://spacedle.com/",
+  "lang": "en",
+  "kind": "knowledge",
+  "line": "Meet one real star, planet or galaxy a day and guess it",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Synergyle",
+  "url": "https://synergyle.com/",
+  "lang": "en",
+  "kind": "knowledge",
+  "line": "Find the secret link between a set of daily specimens",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Streetdle",
+  "url": "https://streetdle.app/",
+  "lang": "en",
+  "kind": "maps",
+  "line": "Guess the city from its street map in five zoom steps",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "SPNle",
+  "url": "https://spnle.vercel.app/",
+  "lang": "en",
+  "kind": "words",
+  "line": "A Wordle of Scottish place names",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sumday",
+  "url": "https://www.playsumday.com/",
+  "lang": "en",
+  "kind": "numbers",
+  "line": "Turn today's date into a true equation",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Scramgram",
+  "url": "https://scramgram.com/play",
+  "lang": "en",
+  "kind": "words",
+  "line": "Find as many four-letter words as you can before time is up",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Star Words",
+  "url": "https://starwords.today/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Build a connected word grid that reaches every star",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "StreetSeekr",
+  "url": "https://streetseekr.com/daily",
+  "lang": "en",
+  "kind": "maps",
+  "line": "A daily Street View scavenger hunt against the clock",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Skulled",
+  "url": "https://skulled.fun/en/daily",
+  "lang": "en",
+  "kind": "knowledge",
+  "line": "Guess the animal from skull images, five daily modes",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Survivordle",
+  "url": "https://survivordle.com/",
+  "lang": "en",
+  "kind": "screen",
+  "line": "Guess the Survivor castaway, plus archive and side modes",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "SongGuess",
+  "url": "https://songguess.net/",
+  "lang": "en",
+  "kind": "music",
+  "line": "Guess the song from a short clip, by genre or daily",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Sea of Opinions",
+  "url": "https://seaofopinions.com/",
+  "lang": "en",
+  "kind": "knowledge",
+  "line": "Pick the survey answers most people gave, seven questions",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "SixtyPop",
+  "url": "https://sixtypop.com/daily/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Tap word bubbles that match a topic in 60 seconds",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Spotted",
+  "url": "https://spotted.day/",
+  "lang": "en",
+  "kind": "other",
+  "line": "Pan and zoom a busy scene to find five things",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Salary Cap Clash",
+  "url": "https://salarycapclash.com/",
+  "lang": "en",
+  "kind": "sport",
+  "line": "Build a historical NFL roster under a $50,000 salary cap",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "SolitaireDaily",
+  "url": "https://www.solitairedaily.com/",
+  "lang": "en",
+  "kind": "other",
+  "line": "Eight daily solitaire deals, plus unlimited random games",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Scrollabouts",
+  "url": "https://www.scrollabouts.com/",
+  "lang": "en",
+  "kind": "other",
+  "line": "Pick a tool and tap the matching hazard to save a life",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Spinagram",
+  "url": "https://spinagram.com/",
+  "lang": "en",
+  "kind": "words",
+  "line": "Race the clock on scrambled letters, one run a day",
+  "checked": "2026-12-04"
+ },
+ {
+  "name": "Stilval",
+  "url": "https://stilval.com/play/",
+  "lang": "en",
+  "kind": "other",
+  "line": "Play thirty pieces a day, the same for everyone",
+  "checked": "2026-12-04"
+ }
+]

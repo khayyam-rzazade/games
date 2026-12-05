@@ -283,7 +283,7 @@ Its tests: `test/test_beyond.mjs`; its look in a browser: `portal/tests/check.py
 npm test
 ```
 
-254 tests (one needs `LIVE=1`, one the folder to be `~/games`; on 3 Dec 2026 with chat Beyond's `test_beyond.mjs`, 252 pass and none fail): every page and its `<html lang>`, title, canonical, JSON-LD and noindex; every API route and error key; one count
+255 tests (one needs `LIVE=1`, one the folder to be `~/games`; on 4 Dec 2026 with chat Q5's `test_q5.mjs`, 254 pass and none fail): every page and its `<html lang>`, title, canonical, JSON-LD and noindex; every API route and error key; one count
 per device, game and UTC day; robots and other sites not counted; the duplicate rule; the add check (a redirect to another
 host, a page in another language, the blocklist, a page that does not open, at most 5 redirects, never an IP or localhost);
 the review key refused on hide, delete and import; a language opening at its first listed game (1 since 25 Nov 2026) and not on the English Logicers games; Graj
@@ -342,7 +342,8 @@ daily and beyond, each test failing before it: the daily mark (made in an older 
 place 3 in every row, the dice and My run daily only, the add sheet's switch into the queue, the cards' mark for both keys and the Not
 daily report as a mark change, the seeds' mark, "and more" in the lines and descriptions only where a page has a game that is not
 daily and only in one language, Play any time on such a game's page, the nightly look leaving the mark alone, the three words in
-every file, and the rule in About and on the queue page.
+every file, and the rule in About and on the queue page. `test/test_q5.mjs` (chat Q5, 4 Dec 2026): the dice holds every daily game
+of the English seeds (phase 2 took English past the old cap of 2000).
 
 Logicers' own 72 addresses: `npm test` checks each is a page in this repository and that the six homes still name them so.
 To fetch each from logicers.com (200): `LIVE=1 node --test test/test_logicers.mjs`.
@@ -396,7 +397,7 @@ pages (the Origin `https://play.logicers.com`); the queue's POSTs may also come 
 |---|---|---|
 | `GET /api/langs` | | `{ day, today, langs: [{ code, name, play_word, endonym, dir, games, today }] }` |
 | `GET /api/<lang>/games` | `kind`, `from`, `n` (≤100), or `ids=a,b,c` (Yours) | `{ games: [{ id, slug, name, kind, line, maker, url, page, ring, new, slot, sold, logicers, en, today, all, daily }], next }`, in row order (`daily` 1 or 0: chat Beyond) |
-| `GET /api/<lang>/dice` | none | `{ games: [[id, address], ...] }`: every listed daily game of the language (Logicers' own only where Logicers has the language; since chat Beyond, never one marked daily 0), at most 2000 in id order; the page picks one at random on the device for the dice. Kept by the edge 5 minutes |
+| `GET /api/<lang>/dice` | none | `{ games: [[id, address], ...] }`: every listed daily game of the language (Logicers' own only where Logicers has the language; since chat Beyond, never one marked daily 0), at most 4000 in id order (2000 until chat Q5, 4 Dec 2026); the page picks one at random on the device for the dice. Kept by the edge 5 minutes |
 | `GET /api/<lang>/names` | none | `{ games: [[id, where, name, maker, kind, pic], ...] }` (chat S, search): every game the language's page can show, in its order (From Logicers, then the kind rows), no numbers; `where` is the slug of a maker's game (its page here) or the address of one of Logicers' own; `pic` a maker's logo (`/p/...`), a Logicers drawing's key, or null. The page fetches it once, when search opens, and matches on the device. Kept as the dice; a closed language: 404 `nolang` |
 | `POST /api/miss` | `{ lang, q }` | `{ kept }` (chat S): a search that found nothing, sent once per term and page view by the page. Kept in its matched form (`src/search.js` `fold`), at most 40 characters, counted per language and UTC day in `misses`; dropped when it holds `@`, `://` or 6 digits in a row; no device id, no address; at most 30 a day from one address (`nets`); deleted after 90 days (the nightly job); e `nolang`, `bad`, `busy` |
 | `GET /api/counts` | `lang` | `{ day, games: { id: { t, a } }, page }` (t today, a in all; without `lang`: `page` is every language's players today) |
