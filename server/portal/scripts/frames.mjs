@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /* How many listed games on Play Logicers may be shown inside another site (27 Nov 2026, for "Play here").
 
-   It reads the live list (play.logicers.com/api/langs, then /api/<lang>/dice for each open language), opens each game's
+   It reads the live list (play.logicers.com/api/langs, then /api/<lang>/games in pages of 100 for each open language: every
+   listed game, daily or not; until chat Q5, 5 Dec 2026, the dice's list, daily games only since Beyond), opens each game's
    address once, as a browser would, and reads what the site tells browsers about frames:
      Content-Security-Policy frame-ancestors (it wins when present), else X-Frame-Options.
    yes      nothing forbids it
@@ -24,6 +25,7 @@ import fs from "node:fs";
 import readline from "node:readline";
 import { pathToFileURL } from "node:url";
 import { verdict } from "../src/check.js";
+import { listGames } from "./alive.mjs";
 
 const BASE = process.env.PLAY_BASE || "https://play.logicers.com";
 const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15";
@@ -71,6 +73,14 @@ function ask(q) {
 
 /* the yes and no of rows -> the site, in parts of 200 (the site takes 500); the games the site does not know (taken off the
    list since) or that moved to another site are named, nothing else is changed there */
+/* every listed game that is not Logicers' own, daily or not, one entry per game and language -> { langs, entries: [{ lang, id, url }] }
+   (chat Q5, 5 Dec 2026: it read /api/<lang>/dice, which since Beyond holds daily games only, so games to play any time never got
+   "Play here" from this script) */
+export async function gamesToLook(get) {
+  const { langs, games } = await listGames(get);
+  return { langs, entries: games.filter((g) => !OURS.test(host(g.url))).map((g) => ({ lang: g.lang, id: g.id, url: g.url })) };
+}
+
 export async function send(rows, to, key) {
   const list = rows.filter((r) => r.result === "yes" || r.result === "no").map((r) => ({ id: r.id, result: r.result, final: r.final }));
   let set = 0;
@@ -97,12 +107,7 @@ async function main() {
     const kept = JSON.parse(fs.readFileSync(argOf("--only-send"), "utf8"));
     return sendRows(kept.games || []);
   }
-  const langs = (await getJson("/api/langs")).langs.map((l) => l.code);
-  const entries = [];                                          // one per listed game, per language
-  for (const lang of langs) {
-    const d = await getJson(`/api/${lang}/dice`);
-    for (const [id, url] of d.games || []) if (!OURS.test(host(url))) entries.push({ lang, id, url });
-  }
+  const { langs, entries } = await gamesToLook(getJson);
   const urls = [...new Set(entries.map((e) => e.url))];
   const byHost = new Map();
   for (const u of urls) { const h = host(u); if (!byHost.has(h)) byHost.set(h, []); byHost.get(h).push(u); }
