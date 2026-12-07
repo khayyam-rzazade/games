@@ -146,5 +146,17 @@
   "mail.on": "{game} dabar svetainėje {play}: {page}",
   "mail.n": "Iki šiol jam nusiuntėme žaidėjų: {n}",
   "mail.claim": "Pareikšk teises į jį, pridėk logotipą ir matyk jo žaidėjus pagal dienas ir šalis: {link}",
-  "mail.reply": "Daugiau nieko nereikia. Jei nori jį pašalinti, tiesiog atsakyk."
+  "mail.reply": "Daugiau nieko nereikia. Jei nori jį pašalinti, tiesiog atsakyk.",
+  "sp.lists": "Sąrašai",
+  "sp.new": "Naujas sąrašas",
+  "sp.name": "Sąrašo pavadinimas",
+  "sp.join": "Prisijungti",
+  "sp.leave": "Išeiti",
+  "sp.share": "Bendrinti",
+  "sp.delete": "Ištrinti",
+  "sp.embed": "Įterpti",
+  "sp.keep": "Išsaugok šią nuorodą. Ja galėsi redaguoti savo sąrašą.",
+  "sp.taken": "Šis vardas jau užimtas.",
+  "sp.full": "Sąrašas pilnas.",
+  "sp.paste": "Įklijuok savo rezultatą"
 }

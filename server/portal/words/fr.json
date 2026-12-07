@@ -143,5 +143,17 @@
   "mail.on": "{game} est maintenant sur {play} : {page}",
   "mail.n": "Joueurs envoyés jusqu'ici : {n}",
   "mail.claim": "Revendique-le pour ajouter ton logo et voir ses joueurs par jour et par pays : {link}",
-  "mail.reply": "Rien d'autre à faire. Pour le retirer, réponds simplement à ce message."
+  "mail.reply": "Rien d'autre à faire. Pour le retirer, réponds simplement à ce message.",
+  "sp.lists": "Listes",
+  "sp.new": "Nouvelle liste",
+  "sp.name": "Nom de la liste",
+  "sp.join": "Rejoindre",
+  "sp.leave": "Quitter",
+  "sp.share": "Partager",
+  "sp.delete": "Supprimer",
+  "sp.embed": "Intégrer",
+  "sp.keep": "Garde ce lien. Il ouvre ta liste pour la modifier.",
+  "sp.taken": "Ce nom est déjà pris.",
+  "sp.full": "Elle est pleine.",
+  "sp.paste": "Colle ton résultat"
 }

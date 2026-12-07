@@ -37,6 +37,13 @@
      wanted       .wanted (ul)  .wanted-k (button; data-kind)  .wanted-t
      kind page    .kind-h  .kind-ico  .kind-n  .tiles-all (the ul: Logicers' games of the kind first, then the kind's games,
                   KIND_MAX of them)  .btn-more (the rest, by portal.js: data-more, data-from)
+     lists        (chat Lists, 7 Dec 2026; drawn by chat Look) the list's page, the embed and a language's .row-spaces: src/space_pages.js
+                  says theirs. On Play's own pages: .game-sp (a game page's add to a list, beside Save: data-sp-add, shown by portal.js
+                  where this device holds a list's key) and .tile-sp (the same on a tile, made by portal.js on a computer)
+     topics       (chat Topics, 6 Dec 2026) nav.topics (one row of chips, names only: on the English page after From Logicers;
+                  .topics-kind on a kind page, under its line: the topics that have games of the kind) .topics-l (ul) .topic-a (a chip:
+                  a link to /<lang>/<topic>/)   a topic's page: the kind page's markup, body .pl-kind.pl-topic, main .main-topic,
+                  its More carries data-topic   a game page: .game-topic-a (each of its topics, beside .game-kind-a)
      game page    .game (article; data-game; .is-crown: the game of the week)  .game-tile (the big coin: plays, as Play does)  .game-crown
                   (its crown)  .game-gotw (the words "Game of the week", above the name)  .btn-vote (data-vote: the vote, shown by
                   portal.js once this device played the game this UTC week; aria-pressed once voted) .vote-i .vote-ok .vote-t
@@ -91,24 +98,26 @@
    Icons: <svg><use href="/a/icons.svg?v=…#ID"> with the ids k-words k-numbers k-maps k-knowledge (a light bulb) k-music
    k-screen k-sport (a trophy) k-other (the kinds) and i-star (Save: a bookmark) i-plus i-globe i-close i-play i-flag i-more
    i-check i-down i-back i-dice (the random game) i-flame (the streak) i-crown (the game of the week) i-search (search).
-   data- attributes portal.js reads: data-game, data-kind, data-count, data-count-label, data-hit (a link whose click sends
+   data- attributes portal.js reads: data-game, data-kind, data-topic (a topic page's More, chat Topics), data-count, data-count-label, data-hit (a link whose click sends
    /api/hit), data-open="sheet-add" | "sheet-report" | "sheet-langs" | "sheet-find" (opens that dialog; with data-kind it sets the kind), data-close,
    data-star, data-lang, data-e, data-more, data-from, data-filter, data-vote. */
 import { LANGS, LANG, htmlLang, numTag, nameParts, pageName, byEndonym } from "./langs.js";
 import { WORDS, wordsOf, word, num, aroundN, withN, fill, OWN_WORDS, isEnglish, pluralTag } from "./words.js";
-import { KINDS, picUrl, lgLogo, NUM_DAYS, indexable, SEARCH_MIN, insideOf, RACE_MIN, isDaily } from "./db.js";
+import { KINDS, picUrl, lgLogo, NUM_DAYS, indexable, SEARCH_MIN, insideOf, RACE_MIN, isDaily, isStudio, frameSrc, studioMaker } from "./db.js";
 import { ring, dayAdd, LOOKS, LOOK_DEFAULT, setLook, getLook } from "./util.js";
 import { lgEn } from "./logicers.js";
 import { HUBS, PDL_CHECKED, PDL_CHECKED_TEXT } from "./playdle.js";
+import { TOPICS, TOPIC_ICON, topicsOn, topicName, topicLine, topicsLabel } from "./topics.js";
+import { rowSpaces } from "./space_pages.js";
 
 /* the static files under /a/, with the start of their SHA-256 as a stamp (npm run stamp writes this line; a test checks it) */
-export const ASSET = { css: "/a/portal.css?v=c5d3f84e15", js: "/a/portal.js?v=05dba5db57", admin: "/a/admin.js?v=f193a7772a", icons: "/a/icons.svg?v=c337aa1e5b", icon: "/a/icon.svg?v=adb3f8129b", maker: "/a/maker.js?v=7691685761" };
+export const ASSET = { css: "/a/portal.css?v=11a1c7fc53", js: "/a/portal.js?v=697bfe4c26", admin: "/a/admin.js?v=ab267c0e85", icons: "/a/icons.svg?v=2024f3713b", icon: "/a/icon.svg?v=adb3f8129b", maker: "/a/maker.js?v=7691685761", space: "/a/space.js?v=a543cf3f4e", spaceCss: "/a/space.css?v=c9d854728b" };
 /* how many tiles a row shows before More (the rest is on the kind page) */
 export const ROW_MAX = 12;
 /* how many tiles a kind page shows before its More button (portal.js asks /api/<lang>/games for the rest): full lines at
    every width (2, 3, 4, 5 and 6 to a line) */
 export const KIND_MAX = 60;
-export const CONTACT = "logicers.world@gmail.com";
+export const CONTACT = "khayyam@logicers.com";
 /* the pages' security headers (2.16); the admin page adds Trusted Types (its policy is named "portal-admin") */
 export const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'";
 export const CSP_ADMIN = CSP + "; require-trusted-types-for 'script'; trusted-types portal-admin";
@@ -177,8 +186,8 @@ export const RULE = "A game here is free, plays in the browser, is in the page's
 export const anyNotDaily = (games) => (games || []).some((g) => !isDaily(g));
 /* "and more": seo.more after a line (seo.lede, seo.desc, seo.kind.<kind>, seo.words_d) where the page holds a game that is not daily,
    so nothing changes for a language with none. Only where both are in the same language: while a language's seo.more is still the
-   English copy and its line is its own, the line stays alone (no English is tacked onto a line in another language). seo.daily stays
-   "Daily games" in every title: that is what people search. */
+   English copy and its line is its own, the line stays alone (no English is tacked onto a line in another language). seo.daily leads
+   every language page's title ("Daily games · Play English", chat Trail): that is what people search. */
 export function withMore(lang, base, text, any) {
   return any && isEnglish(lang, "seo.more") === englishLine(lang, base) ? text + " " + word(lang, "seo.more") : text;
 }
@@ -218,6 +227,7 @@ function doc(o) {
     `<link rel="icon" href="${ASSET.icon}" type="image/svg+xml">`,
     `<link rel="preload" href="/a/fonts/geologica-latin.v1.woff2" as="font" type="font/woff2" crossorigin>`,
     `<link rel="stylesheet" href="${ASSET.css}">`,
+    o.css2 ? `<link rel="stylesheet" href="${o.css2}">` : "",
     `<script src="${o.script || ASSET.js}" defer></script>`,
     o.script2 ? `<script src="${o.script2}" defer></script>` : "",
     o.jsonld ? `<script type="application/ld+json">${jsonIn(o.jsonld)}</script>` : "",
@@ -257,6 +267,10 @@ function pageData(d, more, own) {
   return Object.assign({ lang: d.lang, site: d.site, page: d.page, words: pageWords(d.lang, own), contact: CONTACT, tag: htmlLang(d.lang), nt: numTag(d.lang),
     pr: pluralTag(d.lang) || "", enk: enKeys(d.lang), nums: d.nums === false ? 0 : 1 }, more || {});
 }
+/* Lists (chat Look, 7 Dec 2026): what portal.js needs to load space.js and space.css when a list's sheet is asked for on a page
+   with Play's tiles (New list, add to a list), and the one sentence of Play's own words those sheets may show there
+   ("Some of these words can't be used here."; the claim and maker words stay off the public pages' words, test_n) */
+const spLoad = (L) => ({ js: ASSET.space, css: ASSET.spaceCss, e: word(L, "maker.e_blocked") });
 /* The numbers are counted and, for now, not shown (Khayyam, 21 Nov 2026; util.js showNums; plan 2.8). A page whose data says
    nums: false is drawn as on a day with nobody: every "today", "in all" and "players today" it was given is 0, so each coin
    shows its picture, no line of players is written, and nothing on the page or in its source says how few came. A claimed
@@ -524,7 +538,7 @@ ${KINDS.map((k) => `<label class="kind-opt"><input type="radio" name="kind" valu
 </div>
 <label class="hp" aria-hidden="true">Leave empty <input name="pl_x9" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore data-bwignore></label>
 <p class="sheet-err" data-e="link" role="alert" hidden>${T(L, "f.e_link")}</p>
-<p class="sheet-err sheet-here" data-e="here" role="alert" hidden><span class="sheet-here-t">${T(L, "f.e_here")}</span><a class="btn btn-claim sheet-claim" href="/claim/" hidden>${T(L, "claim")}</a></p>
+<p class="sheet-err sheet-here" data-e="here" role="alert" hidden><span class="sheet-here-t">${T(L, "f.e_here")}</span><a class="btn btn-claim sheet-claim" href="/claim/" rel="nofollow" hidden>${T(L, "claim")}</a></p>
 <p class="sheet-err" data-e="busy" role="alert" hidden>${T(L, "f.e_busy")}</p>
 <button class="btn btn-send" type="submit">${T(L, "f.send")}</button>
 <p class="sheet-ok" role="status" hidden>${icon("i-check")}<span>${T(L, "f.thanks")}</span></p>
@@ -584,11 +598,56 @@ ${REASONS.map((r) => `<label class="reason-opt"><input type="radio" name="reason
 
 /* ---- JSON-LD ---- */
 const gameUrl = (d, g) => `${d.site}/${d.lang}/g/${g.slug}/`;
-function itemList(name, items) {
+function itemList(name, items, start) {
   return { "@type": "ItemList", name, numberOfItems: items.length,
-    itemListElement: items.map((x, i) => ({ "@type": "ListItem", position: i + 1, url: x.url, name: x.name })) };
+    itemListElement: items.map((x, i) => ({ "@type": "ListItem", position: (start || 0) + i + 1, url: x.url, name: x.name })) };
 }
 const graph = (lists) => ({ "@context": "https://schema.org", "@graph": lists });
+/* The site's name for Google (chat Trail, 6 Dec 2026; developers.google.com "site names"): WebSite with name and url, on the home
+   page only. One name: Google supports one name per site and alternateName is optional (an acronym or a shorter name), so none. */
+const webSite = (d) => ({ "@type": "WebSite", name: "Play Logicers", url: d.site + "/" });
+/* The trail instead of the address (chat Trail; developers.google.com "breadcrumb"): items are { name, url }; the last has no url,
+   and so no `item`, as in Google's own example (Google takes the page's own address for it). */
+const breadcrumb = (items) => ({ "@type": "BreadcrumbList", itemListElement: items.map((x, i) => {
+  const o = { "@type": "ListItem", position: i + 1, name: x.name };
+  if (x.url) o.item = x.url;
+  return o;
+}) });
+/* A kind page's title in the searched words (chat Trail, 6 Dec 2026): the first part of the kind's line (seo.kind.<kind>, up to
+   its first colon, : or ：), then " · {page name}" while the whole stays within 60 characters (what Google shows), else the first
+   part alone. A line with no colon (Armenian, Amharic, Japanese, Thai) keeps the old title: kind · seo.daily · page name. */
+export const TITLE_MAX = 60;
+/* Chat Links, 6 Dec 2026: from the kind's page 2 on, the title ends with its number (" · 2"), counted in the 60 characters. */
+export const pageNo = (n) => (n > 1 ? " · " + n : "");
+export function kindTitle(lang, kind, name, n) {
+  const no = pageNo(n), room = TITLE_MAX - [...no].length;
+  const m = /^([^:：]*)[:：]/.exec(word(lang, "seo.kind." + kind));
+  if (!m || !m[1].trim()) return word(lang, "cat." + kind) + " · " + word(lang, "seo.daily") + " · " + name + no;
+  const first = m[1].trim(), whole = first + " · " + name;
+  return ([...whole].length <= room ? whole : first) + no;
+}
+/* A topic page's title (chat Topics, 6 Dec 2026): as a kind page's, from its line (topics.js): the words up to the colon, then
+   " · {page name}" while the whole stays within 60 characters, then the page's number from page 2 */
+export function topicTitle(lang, t, name, n) {
+  const no = pageNo(n), room = TITLE_MAX - [...no].length;
+  const m = /^([^:：]*)[:：]/.exec(topicLine(lang, t));
+  const first = m && m[1].trim() ? m[1].trim() : topicName(lang, t) + " · " + word(lang, "seo.daily"), whole = first + " · " + name;
+  return ([...whole].length <= room ? whole : first) + no;
+}
+/* a topic's line, with "and more" (seo.more) where its games hold one that is not daily, as the kinds' lines (withMore): only where
+   the language's seo.more is its own, as its topic lines are */
+export const topicLineMore = (lang, t, any) => (any && !isEnglish(lang, "seo.more") ? topicLine(lang, t) + " " + word(lang, "seo.more") : topicLine(lang, t));
+/* the topics' chips (chat Topics): one row, names only, each a link to its topic's page; list: [{ tag }], shown in its order. Named
+   for a screen reader by topics.js label; nothing where the language has no topics or none has a page. */
+function topicChips(d, list, cls) {
+  if (!topicsOn(d.lang) || !list || !list.length) return "";
+  return `<nav class="topics${cls ? " " + cls : ""}" aria-label="${esc(topicsLabel(d.lang))}"><ul class="topics-l" role="list">
+${list.map((t) => `<li><a class="topic-a" href="/${d.lang}/${t.tag}/">${esc(topicName(d.lang, t.tag))}</a></li>`).join("\n")}
+</ul></nav>`;
+}
+/* a kind page's topics: those with a page that hold games of the kind, most of the kind's games first (ties in the vocabulary's order) */
+export const kindTopics = (topics, kind) => (topics || []).filter((t) => (t.kinds[kind] || 0) > 0)
+  .sort((a, b) => b.kinds[kind] - a.kinds[kind] || TOPICS.indexOf(a.tag) - TOPICS.indexOf(b.tag));
 /* a wall tile; a long number a step smaller (numCls: "2,162" beside "games" in a 320 px phone's tile; chat Tail) */
 const langTile = (l) => `<li class="lang" data-lang="${l.code}" lang="${esc(htmlLang(l.code))}"><a class="lang-a" href="/${l.code}/"><span class="lang-name" dir="${l.dir}">${esc(l.endonym)}</span><span class="lang-n${numCls(num("en", l.games))}">${esc(num("en", l.games))}</span><span class="lang-g" lang="en">games</span></a></li>`;
 
@@ -610,7 +669,7 @@ ${footer(d)}
 ${sheetAdd(d)}`;
   return doc({ lang: "en", cls: "pl-wall", title: "Play Logicers", canonical: d.site + "/",
     desc: "The world's daily games, one page for each language: words, numbers, maps and more.",
-    jsonld: graph([itemList("Play Logicers", langs.map((l) => ({ url: d.site + "/" + l.code + "/", name: pageName(l.code) })))]),
+    jsonld: graph([itemList("Play Logicers", langs.map((l) => ({ url: d.site + "/" + l.code + "/", name: pageName(l.code) }))), webSite(d)]),
     body, data: pageData(d, { langs: langs.map((l) => l.code) }) });
 }
 
@@ -624,7 +683,9 @@ export function pageLang(d) {
   const body = `${headerLang(d)}
 <main class="main main-lang">
 ${rowMine(d)}
+${rowSpaces(d)}
 ${rowLg(d)}
+${topicChips(d, d.topics)}
 ${kinds.map((k) => rowKind(d, k, d.byKind[k], ROW_MAX)).join("\n")}
 ${rowWanted(d, wanted)}
 </main>
@@ -635,9 +696,9 @@ ${sheetFind(d)}
 ${tplTile(d)}`;
   const lists = [itemList(word(d.lang, "from_logicers"), d.lgRow.map((g) => ({ url: g.url, name: g.name })))]
     .concat(kinds.map((k) => itemList(word(d.lang, "cat." + k), d.byKind[k].slice(0, ROW_MAX).map((g) => ({ url: gameUrl(d, g), name: g.name })))));
-  return doc({ lang: d.lang, cls: "pl-lang", title: name + " · " + word(d.lang, "seo.daily"), canonical: d.site + "/" + d.lang + "/",
+  return doc({ lang: d.lang, cls: "pl-lang", title: word(d.lang, "seo.daily") + " · " + name, canonical: d.site + "/" + d.lang + "/",
     desc: withMore(d.lang, "seo.desc", word(d.lang, "seo.desc").replace("{lang}", endonym), d.anyNotDaily), jsonld: graph(lists), body,
-    data: pageData(d, { lgLang: d.lgLang, me: meOf(d) }) });
+    data: pageData(d, { lgLang: d.lgLang, me: meOf(d), sp: spLoad(d.lang) }) });
 }
 
 /* a kind page's count in its head (chat Tail, 30 Nov 2026): "133 in all" (total_n), quiet as the language page's place line, the
@@ -647,21 +708,31 @@ function kindCount(L, n) {
   const w = (t) => (t.trim() ? `<span class="kind-n-w">${esc(t.trim())}</span>` : "");
   return `<span class="kind-n">${w(a)}<b class="kind-n-n">${esc(num(L, n))}</b>${w(b)}</span>`;
 }
-/* one kind in a language "/<lang>/<kind>/": KIND_MAX tiles, then More (portal.js asks for the rest) */
+/* one kind in a language "/<lang>/<kind>/": KIND_MAX tiles, then More (portal.js asks for the rest).
+   Chat Links, 6 Dec 2026 (every game reachable by links): the kind has real pages, "/<lang>/<kind>/2/", "/3/" ... of KIND_MAX
+   games each, in the order of the API (d.pg: the page, 1 by default). More is a link to the next page; portal.js still takes it
+   over and puts the tiles in place, as before. From page 2 a link goes back (the number of the page before, no word), and
+   Logicers' own tiles stay on page 1. */
 export function pageKind(d) {
   d = quiet(d);
-  d = Object.assign({}, d, { page: "kind" });
-  const games = d.byKind[d.kind], shown = games.slice(0, KIND_MAX), any = anyNotDaily(games);   // a kind with a game that is not daily: "and more" (chat Beyond)
+  const pg = d.pg > 1 ? d.pg : 1;
+  d = Object.assign({}, d, { page: "kind", pg });
+  const games = d.byKind[d.kind], from = (pg - 1) * KIND_MAX, shown = games.slice(from, from + KIND_MAX), any = anyNotDaily(games);   // a kind with a game that is not daily: "and more" (chat Beyond)
+  const kpath = (n) => `/${d.lang}/${d.kind}/${n > 1 ? n + "/" : ""}`;
+  const next = from + KIND_MAX < games.length
+    ? `<a class="btn btn-more" href="${kpath(pg + 1)}" rel="next" data-more="${esc(d.kind)}" data-from="${from + KIND_MAX}">${T(d.lang, "more")}</a>` : "";
+  const back = pg > 1 ? `<a class="btn btn-more btn-prev" href="${kpath(pg - 1)}" rel="prev">${icon("i-back", "ico-flip")}<span>${pg - 1}</span></a>` : "";
   const body = `${headerSub(d)}
 <main class="main main-kind">
 <h1 class="kind-h">${icon("k-" + d.kind, "kind-ico")}<span>${T(d.lang, "cat." + d.kind)}</span>${kindCount(d.lang, games.length + (lgEn(d.lang) ? 0 : (d.lgKind || []).length))}</h1>
 <p class="lede lede-kind">${esc(withMore(d.lang, "seo.kind." + d.kind, word(d.lang, "seo.kind." + d.kind), any))}</p>
+${topicChips(d, kindTopics(d.topics, d.kind), "topics-kind")}
 ${rowMine(d)}
 <ul class="tiles tiles-all" role="list" data-kind="${esc(d.kind)}">
-${(d.lgKind || []).map((g) => tile(d, g, { lg: true, en: lgEn(d.lang) })).join("\n")}
+${pg === 1 ? (d.lgKind || []).map((g) => tile(d, g, { lg: true, en: lgEn(d.lang) })).join("\n") : ""}
 ${shown.map((g) => tile(d, g)).join("\n")}
 </ul>
-${games.length > KIND_MAX ? `<button class="btn btn-more" type="button" data-more="${esc(d.kind)}" data-from="${KIND_MAX}" hidden>${T(d.lang, "more")}</button>` : ""}
+${next}${back}
 </main>
 ${footer(d)}
 ${sheetAdd(d)}
@@ -674,10 +745,46 @@ ${tplTile(d)}`;
      Every kind page shows its own line under its name (Khayyam, 29 Nov 2026: so search finds Play by the words people type;
      words seo.kind.<kind>, never "Wordle"), and the line is its description, except on the Words page (seo.words_d). */
   const sw = d.kind === "words", head = sw ? word(d.lang, "seo.words_t") : cat;
-  return doc({ lang: d.lang, cls: "pl-kind", title: sw ? head + " · " + name : cat + " · " + word(d.lang, "seo.daily") + " · " + name,
-    canonical: `${d.site}/${d.lang}/${d.kind}/`, desc: sw ? withMore(d.lang, "seo.words_d", word(d.lang, "seo.words_d"), any) : withMore(d.lang, "seo.kind." + d.kind, word(d.lang, "seo.kind." + d.kind), any),
-    jsonld: graph([itemList(head, shown.map((g) => ({ url: gameUrl(d, g), name: g.name })))]), body,
-    data: pageData(d, { kind: d.kind, lgLang: d.lgLang, me: meOf(d) }) });
+  /* the title says the searched words first (chat Trail, 6 Dec 2026): the kind's line up to its colon, see kindTitle; the trail
+     (BreadcrumbList) follows the list in the @graph, its names as the page shows them (the heading's kind name, the head's page name) */
+  return doc({ lang: d.lang, cls: "pl-kind", title: sw ? head + " · " + name + pageNo(pg) : kindTitle(d.lang, d.kind, name, pg),
+    canonical: d.site + kpath(pg), desc: sw ? withMore(d.lang, "seo.words_d", word(d.lang, "seo.words_d"), any) : withMore(d.lang, "seo.kind." + d.kind, word(d.lang, "seo.kind." + d.kind), any),
+    jsonld: graph([itemList(head, shown.map((g) => ({ url: gameUrl(d, g), name: g.name })), from),
+      breadcrumb([{ name: "Play Logicers", url: d.site + "/" }, { name, url: `${d.site}/${d.lang}/` }].concat(pg > 1 ? [{ name: cat, url: d.site + kpath(1) }, { name: String(pg) }] : [{ name: cat }]))]), body,
+    data: pageData(d, { kind: d.kind, lgLang: d.lgLang, me: meOf(d), sp: spLoad(d.lang) }) });
+}
+
+/* a topic's page "/<lang>/<topic>/" (chat Topics, 6 Dec 2026; topics.js): a kind page's look and paging (KIND_MAX games a page, in
+   row order: d.topicGames; More a link to the next page that portal.js takes over, with data-topic; from page 2 the way back), with
+   the topic's name (beside its kind's icon, topics.js TOPIC_ICON), its count and its line. No Logicers tiles and no Yours row (those
+   are a kind's). Its title from the line (topicTitle), the line its description, its own list and the trail in JSON-LD. */
+export function pageTopic(d) {
+  d = quiet(d);
+  const pg = d.pg > 1 ? d.pg : 1, t = d.topic, L = d.lang;
+  d = Object.assign({}, d, { page: "kind", pg });
+  const games = d.topicGames, from = (pg - 1) * KIND_MAX, shown = games.slice(from, from + KIND_MAX), any = anyNotDaily(games);
+  const tpath = (n) => `/${L}/${t}/${n > 1 ? n + "/" : ""}`;
+  const next = from + KIND_MAX < games.length
+    ? `<a class="btn btn-more" href="${tpath(pg + 1)}" rel="next" data-more="${esc(t)}" data-topic="${esc(t)}" data-from="${from + KIND_MAX}">${T(L, "more")}</a>` : "";
+  const back = pg > 1 ? `<a class="btn btn-more btn-prev" href="${tpath(pg - 1)}" rel="prev">${icon("i-back", "ico-flip")}<span>${pg - 1}</span></a>` : "";
+  const name = topicName(L, t), line = topicLineMore(L, t, any), pname = pageName(L);
+  const body = `${headerSub(d)}
+<main class="main main-kind main-topic">
+<h1 class="kind-h">${icon("k-" + (TOPIC_ICON[t] || "other"), "kind-ico")}<span>${esc(name)}</span>${kindCount(L, games.length)}</h1>
+<p class="lede lede-kind">${esc(line)}</p>
+<ul class="tiles tiles-all" role="list" data-topic="${esc(t)}">
+${shown.map((g) => tile(d, g)).join("\n")}
+</ul>
+${next}${back}
+</main>
+${footer(d)}
+${sheetAdd(d)}
+${sheetFind(d)}
+${tplTile(d)}`;
+  return doc({ lang: L, cls: "pl-kind pl-topic", title: topicTitle(L, t, pname, pg), canonical: d.site + tpath(pg), desc: line,
+    jsonld: graph([itemList(name, shown.map((g) => ({ url: gameUrl(d, g), name: g.name })), from),
+      breadcrumb([{ name: "Play Logicers", url: d.site + "/" }, { name: pname, url: `${d.site}/${L}/` }].concat(pg > 1 ? [{ name, url: d.site + tpath(1) }, { name: String(pg) }] : [{ name }]))]),
+    body, data: pageData(d, { topic: t, lgLang: d.lgLang, me: meOf(d), sp: spLoad(d.lang) }) });
 }
 
 /* one game "/<lang>/g/<slug>/" */
@@ -692,7 +799,7 @@ export const yoursQ = (L) => { const s = word(L, "yours_q"), m = QMARK.exec(s); 
 export function pageGame(d) {
   d = quiet(d);
   d = Object.assign({}, d, { page: "game" });
-  const g = d.game, L = d.lang, pic = picUrl(g), mk = g.maker_id && d.maker ? d.maker : null;
+  const g = d.game, L = d.lang, pic = picUrl(g), mk = g.maker_id && d.maker ? d.maker : null, sk = studioMaker(g);
   /* where its site allows a frame and nobody turned it off, Play and the big coin open the game inside this page (same tab); the
      small arrow beside Play always opens the game's own site in a new tab (chat Inside, 27 Nov 2026) */
   const inside = insideOf(g), out = inside ? "" : ' target="_blank" rel="noopener"';
@@ -704,7 +811,8 @@ export function pageGame(d) {
 <div class="game-head">
 <h1 class="game-name" dir="auto">${esc(g.name)}</h1>
 ${d.crown ? `<p class="game-gotw">${icon("i-crown")}<span>${T(L, "gotw")}</span></p>` : ""}
-<p class="game-meta"><a class="game-kind-a" href="/${L}/${esc(g.kind)}/">${T(L, "cat." + g.kind)}</a>${mk ? `<span class="game-dot" aria-hidden="true">·</span><a class="game-maker game-maker-a" href="/m/${esc(mk.slug)}/?l=${L}" dir="auto">${esc(mk.name)}</a>`
+<p class="game-meta"><a class="game-kind-a" href="/${L}/${esc(g.kind)}/">${T(L, "cat." + g.kind)}</a>${topicsOn(L) ? (d.topics || []).map((t) => `<span class="game-dot" aria-hidden="true">·</span><a class="game-topic-a" href="/${L}/${t}/">${esc(topicName(L, t))}</a>`).join("") : ""}${mk ? `<span class="game-dot" aria-hidden="true">·</span><a class="game-maker game-maker-a" href="/m/${esc(mk.slug)}/?l=${L}" dir="auto">${esc(mk.name)}</a>`
+    : sk ? `<span class="game-dot" aria-hidden="true">·</span><a class="game-maker game-maker-a" href="${esc(sk.url)}" rel="noopener" dir="auto">${esc(sk.name)}</a>`
     : g.maker ? `<span class="game-dot" aria-hidden="true">·</span><span class="game-maker" dir="auto">${esc(g.maker)}</span>` : ""}</p>
 </div>
 ${g.line ? `<p class="game-line">${esc(g.line)}</p>` : ""}
@@ -714,12 +822,13 @@ ${isDaily(g) ? "" : `<p class="game-any"${enOf(L, "anytime")}>${T(L, "anytime")}
 ${inside ? `<a class="btn-site" href="${esc(g.url)}" target="_blank" rel="noopener" data-hit aria-label="${T(L, "open_site")}" title="${T(L, "open_site")}">${icon("i-out")}</a>` : ""}
 ${d.vote ? `<button class="btn btn-vote" type="button" data-vote="${esc(g.id)}" aria-pressed="false" hidden>${icon("i-crown", "vote-i")}${icon("i-check", "vote-ok")}<span class="vote-t">${T(L, "vote")}</span></button>` : ""}
 <button class="tile-star game-star" type="button" aria-pressed="false" aria-label="${T(L, "star")}" data-star="${esc(g.id)}">${icon("i-star")}</button>
+<button class="game-star game-sp" type="button" data-sp-add="${esc(g.id)}" aria-label="${T(L, "sp.lists")}" title="${T(L, "sp.lists")}" hidden>${icon("i-list")}</button>
 </div>
 </div>
 </article>
 <aside class="game-foot">
-${g.maker_id || g.source === "logicers" ? `<p class="yours-q">${T(L, "yours_q")} <span class="mail" dir="ltr">${esc(CONTACT)}</span></p>`
-    : `<p class="yours-q yours-q-claim"><span class="yours-q-t">${esc(yoursQ(L))}</span> <a class="btn btn-claim" href="/claim/?g=${esc(g.id)}">${T(L, "claim")}</a></p>`}
+${g.maker_id || g.source === "logicers" || isStudio(g) ? `<p class="yours-q">${T(L, "yours_q")} <span class="mail" dir="ltr">${esc(CONTACT)}</span></p>`
+    : `<p class="yours-q yours-q-claim"><span class="yours-q-t">${esc(yoursQ(L))}</span> <a class="btn btn-claim" href="/claim/?g=${esc(g.id)}" rel="nofollow">${T(L, "claim")}</a></p>`}
 ${g.maker_id ? editLink(L, "game", g.id) : ""}<button class="btn btn-report" type="button" data-open="sheet-report">${icon("i-flag")}<span>${T(L, "report")}</span></button>
 </aside>
 ${numbersBlock(d)}
@@ -735,16 +844,20 @@ ${footer(d)}
 ${sheetAdd(d)}
 ${sheetReport(d, g)}
 ${tplTile(d)}`;
-  const vg = { "@context": "https://schema.org", "@type": "VideoGame", name: g.name, url: g.url, inLanguage: htmlLang(L),
+  const vg = { "@type": "VideoGame", name: g.name, url: g.url, inLanguage: htmlLang(L),
     genre: word(L, "cat." + g.kind), gamePlatform: "Web browser", mainEntityOfPage: gameUrl(d, g) };
   if (g.line) vg.description = g.line;
   if (g.maker) vg.author = { "@type": "Organization", name: g.maker };
   if (mk) vg.author = { "@type": "Organization", name: mk.name, url: `${d.site}/m/${mk.slug}/` };
+  else if (sk) vg.author = { "@type": "Organization", name: sk.name, url: sk.url };
   if (pic) vg.image = d.site + pic;
   return doc({ lang: L, cls: "pl-game", title: g.name + " · " + pageName(L), canonical: gameUrl(d, g), noindex: indexable(g) ? null : "noindex, follow",
     image: pic ? d.site + pic : null,
-    desc: g.line || word(L, "seo.desc").replace("{lang}", LANG.get(L).endonym), jsonld: vg, body,
-    data: pageData(d, { game: g.id, url: g.url, lgLang: d.lgLang, me: meOf(d) }) });
+    desc: g.line || word(L, "seo.desc").replace("{lang}", LANG.get(L).endonym), body,
+    /* the VideoGame and the trail go together in one @graph (chat Trail, 6 Dec 2026); the last item is the game, its name as the heading shows it */
+    jsonld: graph([vg, breadcrumb([{ name: "Play Logicers", url: d.site + "/" }, { name: pageName(L), url: `${d.site}/${L}/` },
+      { name: word(L, "cat." + g.kind), url: `${d.site}/${L}/${g.kind}/` }, { name: g.name }])]),
+    data: pageData(d, { game: g.id, url: g.url, lgLang: d.lgLang, me: meOf(d), sp: spLoad(d.lang) }) });
 }
 
 /* The inside page (chat Inside, 27 Nov 2026; claude/play-here-27nov.md): one game under one slim bar. The bar holds, in this
@@ -787,7 +900,7 @@ ${name}<span class="in-sep" aria-hidden="true"></span>
 <div class="in-main">
 <div class="in-card">
 ${wait}
-<iframe class="in-frame" src="${esc(g.url)}" title="${esc(g.name)}" sandbox="${SANDBOX}" allow="${FRAME_ALLOW}" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<iframe class="in-frame" src="${esc(frameSrc(g))}" title="${esc(g.name)}" sandbox="${SANDBOX}" allow="${FRAME_ALLOW}" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
 </div>${rail}
 </div>
 </div>`;
@@ -874,7 +987,7 @@ export function pageAbout(d) {
 <main class="main main-about">
 <article class="about">
 ${local}<h1 class="about-h">About Play Logicers</h1>
-${p("Play Logicers is a shelf of the world's daily games, one page for each language. Each page shows the daily games that exist in that language, sorted by kind: words, numbers, maps, knowledge, music, screen, sport and other, and with them games of the same kind to play any time. Logicers' own games are in the first row. Play Logicers is part of Logicers.")}
+${p("Play Logicers is a shelf of the world's daily games, one page for each language. Each page shows the daily games that exist in that language, sorted by kind: words, numbers, maps, knowledge, music, screen, sport and other, and with them games of the same kind to play any time. Logicers' own games are in the first row. Games that can be played here come first, and a maker's site allows it by letting play.logicers.com show it in a frame. Play Logicers is part of Logicers.")}
 ${h("How games get here")}
 ${p("Anyone can add a game with its link. A machine looks at the page first. Every week, Claude (an AI made by Anthropic) opens the new games, plays a little and decides: on the list, not on the list, or left for Khayyam, who makes Logicers. " + RULE + " A game without a new puzzle each day says \u201cPlay any time\u201d on its page. The words under a game are ours, never copied from its site. Part of the starting list comes from Wordles of the World, which is in the public domain (CC0).")}
 ${h("What the numbers count")}
@@ -883,6 +996,7 @@ ${h("What we keep")}
 ${p("Nothing about you. No cookies, no accounts. Your device makes one random number and keeps it; it is sent with a count only so the same device is counted once a day. We keep a scrambled form of it for that day only, and delete it every night. We never keep your IP address: for one day we keep a scrambled form of it, only to stop fake counts, and delete it every night. We keep the counts by game, day and country. When a search here finds nothing, we keep only its words, for 90 days, to see which games are missing. Cloudflare, which serves these pages, also counts visits for us, without cookies.")}
 ${p("The games you save and your streak stay on your device. If you keep a My Logicers code on logicers.com, they also go with it to your other devices, locked so that only your code opens them.")}
 ${p("A game shown inside Play Logicers keeps its own saved progress apart from the same game on its own site.")}
+${p("Anyone can make a list of games at its own link, with no sign-up. We keep its name, its line, the maker's name if given and its games; the device that made it keeps its key, and we keep only a scrambled form of it. If you join a list, we keep the name you choose and which of its games you played on which day (and a result you paste), for this month and the last. Leave deletes you and your days at once; the key deletes the whole list; a list nobody opens for a year is deleted.")}
 ${p("When you add a game, we keep its link, and your name and email if you give them; only Khayyam sees your email. We keep them while the game is on the list, so we can tell its maker the numbers, and delete them 90 days after a game is turned down or taken off. A report keeps its reason and the day.")}
 ${p(`Other sites collect daily games too. <a class="about-a" href="/playdle/">Playdle</a> lists them all, with how makers can list a game on each.`)}
 ${h("Your game")}
@@ -1127,7 +1241,7 @@ export function pageAdmin(d) {
 <button class="btn admin-lock" type="button">Lock</button>
 </div>
 <nav class="admin-filters" aria-label="Filters" hidden>
-${[["todo", "To do"], ["left", "Left for Khayyam"], ["reports", "Reports"], ["dead", "Dead links"], ["edits", "Edits"], ["tell", "To tell"], ["all", "All"], ["numbers", "Numbers"], ["searches", "Searches"]].map(([f, t]) => `<button class="admin-filter" type="button" data-filter="${f}" aria-pressed="false"${f === "tell" || f === "searches" ? " hidden" : ""}>${t}<span class="admin-filter-n"></span></button>`).join("\n")}
+${[["todo", "To do"], ["left", "Left for Khayyam"], ["reports", "Reports"], ["dead", "Dead links"], ["edits", "Edits"], ["lists", "Lists"], ["tell", "To tell"], ["all", "All"], ["numbers", "Numbers"], ["searches", "Searches"]].map(([f, t]) => `<button class="admin-filter" type="button" data-filter="${f}" aria-pressed="false"${f === "tell" || f === "searches" ? " hidden" : ""}>${t}<span class="admin-filter-n"></span></button>`).join("\n")}
 </nav>
 <section class="admin-cards" id="admin-cards" aria-live="polite"></section>
 <button class="btn admin-more" type="button" hidden>More</button>
@@ -1136,3 +1250,5 @@ ${[["todo", "To do"], ["left", "Left for Khayyam"], ["reports", "Reports"], ["de
     data: { lang: "en", site: d.site, page: "admin", kinds: KINDS, langs: LANGS.map((l) => ({ code: l.code, endonym: l.endonym })),
       reasons: ["notgame", "broken", "unsafe", "copy", "other"] } });      // "Not daily" is no reason since 26 Nov 2026 (chat Beyond: a mark, admin.js REJECT)
 }
+/* what src/space_pages.js (chat Lists, 7 Dec 2026) draws with */
+export { doc, pageData, headerSub, footer, sheetAdd, icon, T };

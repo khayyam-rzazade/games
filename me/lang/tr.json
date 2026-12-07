@@ -215,5 +215,6 @@
  "game.o24.name": "24 Saatte",
  "game.altitude.name": "Altitude",
   "mine.gone_s": "Silindi",
-  "play.note": "Kaydettiğin oyunları ve serini kodun taşır. Onları yalnızca kodun açar."
+  "play.note": "Kaydettiğin oyunları ve serini kodun taşır. Onları yalnızca kodun açar.",
+  "play.lists": "Listeler"
 }

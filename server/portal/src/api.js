@@ -5,6 +5,7 @@
      GET  /api/<lang>/dice                   { games: [[id, address], ...] }  every daily game of the language (Logicers' own where it has it), for the dice; cached 5 min
      GET  /api/counts?lang=                  { games: { id: { t, a } }, page: t }  t today (UTC day), a in all; cached 60 s
      POST /api/hit   { game, id }            a tap on Play (or a Logicers tile): one count per device, game and UTC day
+                     sp?, day?: the device's lists (chat Lists, 7 Dec 2026): each that holds the game gets the day's mark
      POST /api/view  { lang, id }            a language's page opened: one count per device, language and UTC day
      POST /api/add   { url, lang, kind, daily?, name?, email?, hp }   -> {} or e: link | here (with game: { id, name } for a listed game
                      that is not Logicers' and not claimed: the sheet offers Claim, chat N) | busy | bad; the look at the page
@@ -29,6 +30,8 @@ import { linkOk, norm, addCheck } from "./check.js";
 import { lookNow } from "./cron.js";
 import { REASONS } from "./pages.js";
 import { lgRowLang } from "./logicers.js";
+import { isTopic, topicsOn } from "./topics.js";
+import { markPlays } from "./spaces.js";
 
 export const CAP = { add: 500, report: 2000 };
 
@@ -42,6 +45,7 @@ export async function hit(env, req, b) {
   const game = typeof b.game === "string" ? b.game : "";
   if (!game || game.length > 40 || !deviceOk(b.id)) return bad("bad");
   if (isRobot(req) || !hashReady(env)) return json({ ok: true, counted: false });
+  if (b.sp !== undefined) await markPlays(env, b, game);                // the lists this device is a member of (chat Lists: sp, day)
   const day = utcDay();
   const h = await h32(env, day + "|" + b.id + "|" + game);
   const r = await run(env, `INSERT INTO seen (day, h) SELECT ?, ? WHERE EXISTS (SELECT 1 FROM games WHERE id = ? AND status = 'listed')
@@ -117,7 +121,7 @@ export async function add(env, req, b, ctx) {
   const was = await one(env, "SELECT id, name, status, source, maker_id FROM games WHERE lang = ? AND norm = ?", b.lang, n);
   /* already here: a listed game that is not Logicers' and not claimed is named, so the sheet can offer Claim (chat N, 22 Nov
      2026); a waiting, rejected or hidden one says nothing more */
-  if (was) return bad("here", 400, was.status === "listed" && was.source !== "logicers" && !was.maker_id ? { game: { id: was.id, name: was.name } } : null);
+  if (was) return bad("here", 400, was.status === "listed" && was.source !== "logicers" && was.source !== "studio" && !was.maker_id ? { game: { id: was.id, name: was.name } } : null);
   /* at most 10 a day from one address (a keyed hash in nets, never the address; only with the secret set) */
   if (hashReady(env) && !changed(await netStmt(env, await netHash(env, req, utcDay(), "add"), NET.add).run())) return bad("busy", 429);
   if (!(await capOk(env, "add", CAP.add))) return bad("busy", 429);
@@ -202,13 +206,18 @@ export async function gamesApi(env, req, url, lang) {
        AND (lang = ? OR (source = 'logicers' AND lang = ?))`, ...ids, lang, lgRowLang(lang));
     list.sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
   } else {
-    const kind = url.searchParams.get("kind");
+    const kind = url.searchParams.get("kind"), topic = url.searchParams.get("topic");
     if (kind && !KINDS.includes(kind)) return bad("bad");
-    const rows = await all(env, `SELECT * FROM games WHERE status = 'listed' AND source <> 'logicers' AND lang = ?${kind ? " AND kind = ?" : ""}`, ...(kind ? [lang, kind] : [lang]));
+    /* a topic's games (chat Topics, 6 Dec 2026): its page's More, in the page's order (one row: rowOrder over the topic's games) */
+    if (topic && !(topicsOn(lang) && isTopic(topic))) return bad("bad");
+    const rows = topic
+      ? await all(env, `SELECT g.* FROM games g JOIN tags t ON t.game = g.id WHERE g.status = 'listed' AND g.source <> 'logicers' AND g.lang = ? AND t.tag = ?`, lang, topic)
+      : await all(env, `SELECT * FROM games WHERE status = 'listed' AND source <> 'logicers' AND lang = ?${kind ? " AND kind = ?" : ""}`, ...(kind ? [lang, kind] : [lang]));
     const week = Object.fromEntries((await all(env, `SELECT c.game, SUM(c.n) AS n FROM counts c JOIN games g ON g.id = c.game
        WHERE c.day >= ? AND g.lang = ? AND g.status = 'listed' GROUP BY c.game`, dayAdd(day, -6), lang)).map((r) => [r.game, r.n]));
     list = [];
-    for (const k of kind ? [kind] : KINDS) list = list.concat(rowOrder(rows.filter((g) => g.kind === k), week));
+    if (topic) list = rowOrder(rows, week);
+    else for (const k of kind ? [kind] : KINDS) list = list.concat(rowOrder(rows.filter((g) => g.kind === k), week));
   }
   const from = Math.max(0, parseInt(url.searchParams.get("from"), 10) || 0);
   const n = Math.min(100, Math.max(1, parseInt(url.searchParams.get("n"), 10) || 48));
@@ -230,10 +239,16 @@ export async function gamesApi(env, req, url, lang) {
    Beyond, 3 Dec 2026: the dice is a daily routine; a game to play any time is found in its row and by search). DICE_MAX was 2000
    until chat Q5 (4 Dec 2026): English's 2,657 daily games of phase 2 went past it, and a game past the cap never came up. */
 export const DICE_MAX = 4000;
+/* Chat Links, 6 Dec 2026 (Khayyam: games that do not open inside Play are pushed down): where the language has at least
+   DICE_INSIDE_MIN daily games that play inside Play (db.js insideOf), the dice draws among those only (Logicers' own, where
+   Logicers has the language, stay in: they are Logicers' rows); with fewer it draws among all, as before. A game not looked at
+   yet (frame NULL) is one of "all" until the nightly look reaches it. */
+export const DICE_INSIDE_MIN = 10;
 export async function diceApi(env, req, url, lang) {
   if (!isLang(lang) || !(await openSet(env)).has(lang)) return bad("nolang", 404);
   const own = lgRowLang(lang) === lang ? 1 : 0;
-  const rows = await all(env, `SELECT id, url, lang, slug, status, source, frame, frame_off FROM games WHERE ${DICE_DAILY} ORDER BY id LIMIT ?`, lang, own, DICE_MAX);
+  let rows = await all(env, `SELECT id, url, lang, slug, status, source, frame, frame_off FROM games WHERE ${DICE_DAILY} ORDER BY id LIMIT ?`, lang, own, DICE_MAX);
+  if (rows.filter((g) => insideOf(g)).length >= DICE_INSIDE_MIN) rows = rows.filter((g) => insideOf(g) || g.source === "logicers");
   /* [id, address] and, for a game that plays inside Play Logicers, a third: its inside page (chat Inside, 27 Nov 2026) */
   return json({ ok: true, lang, games: rows.map((g) => (insideOf(g) ? [g.id, g.url, insideOf(g)] : [g.id, g.url])) }, 200, { "Cache-Control": "public, max-age=300, s-maxage=300" });
 }

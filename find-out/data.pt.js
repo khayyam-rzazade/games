@@ -1581,7 +1581,7 @@ export const COPY = {
    "Até agora nada saiu do seu celular. Se você disser não, tudo fica aqui.",
    "Suas respostas entram num estudo sobre como as pessoas do mundo todo veem a política e a si mesmas. Os resultados são publicados só em grupos, nunca de uma pessoa sozinha.",
    "Você pode apagar quando quiser: o link está embaixo deste “?”. Em outro celular, digite antes o seu código. Dados já publicados não podem ser retirados.",
-   "Dúvidas: logicers.world@gmail.com",
+   "Dúvidas: khayyam@logicers.com",
    "Em uma sala, um único número por jogo vai para a tela da sala enquanto você joga: onde seu ponto ficou. Mais nada, e nunca seu nome."
   ],
   "counter": "{n} pessoas de {c} países disseram sim."

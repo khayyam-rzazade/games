@@ -70,7 +70,7 @@ test("1. the bridge's own page: on logicers.com, noindex, its own CSP, its scrip
   /* it answers Play only, and only its parent */
   assert.match(js, /var ALLOW = \["https:\/\/play\.logicers\.com"\];/);
   assert.match(js, /e\.source !== window\.parent/);
-  assert.match(js, /if \(!out\.code \|\| !obj\(data\.play\)\) return Promise\.resolve\(out\);/, "put: nothing without a code");
+  assert.match(js, /if \(!out\.code \|\| \(!obj\(data\.play\) && !obj\(data\.lists\)\)\) return Promise\.resolve\(out\);/, "put: nothing without a code (and nothing without Yours or Lists: 7 Dec 2026, chat Mine)");
   const ignore = read("portal/.assetsignore").split("\n").map((s) => s.trim());
   assert.ok(ignore.includes("bridge.html") && ignore.includes("bridge.js"), "the Worker does not upload the bridge");
 });

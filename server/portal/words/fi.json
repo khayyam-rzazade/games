@@ -142,5 +142,17 @@
   "mail.on": "{game} on nyt sivulla {play}: {page}",
   "mail.n": "Sinne lähettämiämme pelaajia tähän mennessä: {n}",
   "mail.claim": "Vahvista omistajuus lisätäksesi logosi ja nähdäksesi pelaajat päivittäin ja maittain: {link}",
-  "mail.reply": "Muuta ei tarvita. Jos haluat poistaa sen, vastaa vain tähän viestiin."
+  "mail.reply": "Muuta ei tarvita. Jos haluat poistaa sen, vastaa vain tähän viestiin.",
+  "sp.lists": "Listat",
+  "sp.new": "Uusi lista",
+  "sp.name": "Listan nimi",
+  "sp.join": "Liity",
+  "sp.leave": "Poistu",
+  "sp.share": "Jaa",
+  "sp.delete": "Poista",
+  "sp.embed": "Upota",
+  "sp.keep": "Säilytä tämä linkki. Sillä voit muokata listaasi.",
+  "sp.taken": "Nimi on varattu.",
+  "sp.full": "Lista on täynnä.",
+  "sp.paste": "Liitä tuloksesi"
 }

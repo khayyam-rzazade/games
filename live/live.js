@@ -46,7 +46,7 @@
      otherwise stand in for it: a string set by a script on this computer only) */
   var SERVER = (LOCAL && typeof window.LIVE_SERVER === "string" && window.LIVE_SERVER) || (LOCAL ? "http://127.0.0.1:8787" : SERVER_NEW);
   var SITE = "logicers.com";
-  var CONTACT = "logicers.world@gmail.com";
+  var CONTACT = "khayyam@logicers.com";
   var KEYP = "logicers-live:";
   var LOC = { en: "en-US", it: "it-IT", tr: "tr-TR", es: "es-ES", pt: "pt-BR", fr: "fr-FR" };
   var COLOURS = ["indigo", "blue", "teal", "red", "pink", "green", "orange", "slate"];

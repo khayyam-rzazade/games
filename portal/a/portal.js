@@ -29,6 +29,11 @@
        merged with the copy kept there (pmMerge below) and every change goes there too, so it follows the code to every device.
        Beside the flame, Logicers' mark (#me-mark) leads to My Logicers, with the Logicer number when the device has one
        (portal.me keeps it, so it shows at once on the next page). Without an answer from logicers.com the page is as before.
+     - Lists (chat Look, 7 Dec 2026; server/portal/README.md, "Lists"): the device's own and joined lists (portal.lists) on a language's
+       page under Yours, drawn at once from the device and then from /api/sp/few; New list; add a game to a list from a game's page
+       (and a tile's, on a computer) where the device holds a list's key; a play also marks the lists this device has joined (/api/hit
+       carries sp and the device's day); the inside page's Next game follows a list's run across languages. The sheets and a list's
+       own page are space.js (loaded only where they are asked for); this file gives it what it shares with Play (window.PL)
    Words come only from the page's own data (#pl-data), never from this file. No inline style, no HTML strings: the CSP
    forbids them, so everything is built with the DOM. */
 (function () {
@@ -248,6 +253,73 @@
   }
   /* play-merge: to here */
 
+  /* lists-merge: from here */
+  /* Play Logicers' Lists as My Logicers carries them from device to device (chat Mine, 7 Dec 2026). What a device keeps of its lists
+     in portal.lists (the keys of the lists it made, its memberships in the lists it joined), with each list's name where the
+     device knows it and the time each entry last changed:
+       { v: 1, made: { code: { k: the key, n: the list's name, t: when, ms } },
+         joined: { code: { tok, id, name: the member's name, n: the list's name, t } },
+         off: { made: { code: when the list was deleted here }, joined: { code: when the list was left } } }
+     A code in off and in neither made nor joined was taken off at that time. Two copies merge so that a list is never lost by a
+     merge and never comes back from a device that missed its end: of one list's two entries the later one wins (a tie: b's; an entry
+     with no time, from before the times, has t 1); an entry older than the time off of its list loses to it, one made at that very
+     moment stays; times are cut to a day past now, so a wrong clock cannot make an entry that nothing ends. At most 60 of a kind
+     and 60 times off are carried (the newest); off is forgotten after 400 days. The server never reads any of it. b is the copy of
+     the side that merges: its words win a tie. The same text is in portal/a/portal.js and assets/js/me.js
+     (server/portal/test/test_mine_lists.mjs compares them). */
+  var LM_CODE = /^[23456789abcdefghjkmnpqrstvwxyz]{10}$/, LM_KEY = /^[A-Za-z0-9_-]{32}$/, LM_MID = /^[23456789abcdefghjkmnpqrstvwxyz]{8}$/;
+  var LM_MAX = 60, LM_OFF = 60, LM_KEEP = 400;                         // lists of a kind carried; times off remembered (at most, and days)
+  function lmNew() { return { v: 1, made: {}, joined: {}, off: { made: {}, joined: {} } }; }
+  function lmT(v) { return typeof v === "number" && isFinite(v) && v >= 1 ? Math.min(Math.floor(v), Date.now() + 864e5) : 1; }
+  function lmWord(v, n) { return typeof v === "string" ? v.replace(/[\u0000-\u001f]/g, " ").trim().slice(0, n) : ""; }
+  function lmCap(o) {
+    var cut = Date.now() - LM_KEEP * 864e5;
+    ["made", "joined"].forEach(function (kind) {
+      var e = o[kind], f = o.off[kind];
+      Object.keys(e).sort(function (x, y) { return e[y].t - e[x].t || (x < y ? -1 : 1); }).forEach(function (c, i) { if (i >= LM_MAX) delete e[c]; });
+      Object.keys(f).sort(function (x, y) { return f[y] - f[x] || (x < y ? -1 : 1); }).forEach(function (c, i) { if (i >= LM_OFF || f[c] < cut) delete f[c]; });
+      o[kind] = pmSort(e); o.off[kind] = pmSort(f);
+    });
+    return o;
+  }
+  function lmClean(x) {
+    var o = lmNew();
+    x = pmObj(x);
+    if (!x) return o;
+    var m = pmObj(x.made) || {}, j = pmObj(x.joined) || {}, f = pmObj(x.off) || {}, fm = pmObj(f.made) || {}, fj = pmObj(f.joined) || {};
+    Object.keys(m).forEach(function (c) {
+      var v = pmObj(m[c]);
+      if (LM_CODE.test(c) && v && typeof v.k === "string" && LM_KEY.test(v.k)) o.made[c] = { k: v.k, n: lmWord(v.n, 40), t: lmT(v.t) };
+    });
+    Object.keys(j).forEach(function (c) {
+      var v = pmObj(j[c]);
+      if (LM_CODE.test(c) && v && typeof v.tok === "string" && LM_KEY.test(v.tok)) o.joined[c] = { tok: v.tok, id: LM_MID.test(String(v.id)) ? v.id : "", name: lmWord(v.name, 20), n: lmWord(v.n, 40), t: lmT(v.t) };
+    });
+    Object.keys(fm).forEach(function (c) { if (LM_CODE.test(c) && typeof fm[c] === "number") o.off.made[c] = lmT(fm[c]); });
+    Object.keys(fj).forEach(function (c) { if (LM_CODE.test(c) && typeof fj[c] === "number") o.off.joined[c] = lmT(fj[c]); });
+    return lmCap(o);
+  }
+  function lmHas(r) { return !!(r && (Object.keys(r.made).length || Object.keys(r.joined).length || Object.keys(r.off.made).length || Object.keys(r.off.joined).length)); }
+  function lmMerge(a, b) {
+    a = lmClean(a); b = lmClean(b);
+    var o = lmNew();
+    ["made", "joined"].forEach(function (kind) {
+      var seen = {};
+      Object.keys(a[kind]).concat(Object.keys(b[kind]), Object.keys(a.off[kind]), Object.keys(b.off[kind])).forEach(function (c) {
+        if (seen[c]) return;
+        seen[c] = 1;
+        var ea = a[kind][c], eb = b[kind][c], off = Math.max(a.off[kind][c] || 0, b.off[kind][c] || 0);
+        var pick = ea && eb ? (ea.t > eb.t ? ea : eb) : ea || eb, other = pick === ea ? eb : ea;
+        if (pick && pick.t >= off) {
+          o[kind][c] = JSON.parse(JSON.stringify(pick));
+          if (!o[kind][c].n && other && other.n) o[kind][c].n = other.n;
+        } else if (off) o.off[kind][c] = off;
+      });
+    });
+    return lmCap(o);
+  }
+  /* lists-merge: to here */
+
   /* ---- icons (the sprite the page already uses, with its stamp) ---- */
   var SPRITE = (function () { var u = $("svg use"); var h = u ? u.getAttribute("href") || "" : ""; return h.split("#")[0] || "/a/icons.svg"; })();
   var SVG = "http://www.w3.org/2000/svg";                // the SVG namespace, not an address
@@ -410,7 +482,10 @@
     if (PAGE !== "inside" || !a || held) return;
     var r = null;
     try { r = JSON.parse(get("portal.run") || "null"); } catch (e) { r = null; }
-    var show = /^#run$/.test(window.location.hash) && r && r.lang === LANG && r.day === localDay() && Array.isArray(r.list);
+    var lst = r && typeof r.sp === "string" && SP_CODE.test(r.sp);   // a list's run (chat Look): any language, its back button to the list
+    var show = /^#run$/.test(window.location.hash) && r && (r.lang === LANG || lst) && r.day === localDay() && Array.isArray(r.list);
+    var back = $(".in-bar .back");
+    if (show && lst && back) { back.setAttribute("href", "/s/" + r.sp + "/"); if (typeof r.name === "string" && r.name.trim()) back.setAttribute("aria-label", r.name.slice(0, 40)); }
     var list = show ? r.list.filter(function (p) { return p && GAME_ID.test(p.id || "") && SAFE.test(p.url || ""); }) : [];
     var m = readMine(), today = localDay(), r = runNext(list, m.played, today, D.game), k = r.k, next = r.next;
     if (!next || list.length < 2) { a.hidden = true; a.removeAttribute("href"); a.setAttribute("data-game", ""); return; }
@@ -578,7 +653,7 @@
   function played(el) {
     var host = closest(el, "[data-game]"), id = host ? host.getAttribute("data-game") : "";
     if (!GAME_ID.test(id || "")) return;
-    beacon("/api/hit", { game: id, id: deviceId() });
+    beacon("/api/hit", hitBody(id));
     hitAt = Date.now();
     var m = readMine(), first = m.played[id] !== localDay();
     m.played[id] = localDay();
@@ -605,6 +680,7 @@
     }
     paintTicks(m);
     paintVote(m);
+    spEvent("pl:played", id);
   }
 
   /* ---- the game of the week: the vote on a game's page ---- */
@@ -808,12 +884,12 @@
       .catch(function () { busy(form, false); showErr(form, "busy"); });
   }
 
-  /* ---- More on a kind's page: the rest of the kind, a page at a time ---- */
+  /* ---- More on a kind's page: the rest of the kind, a page at a time (a topic's page, chat Topics: data-topic, the topic's games) ---- */
   function more(btn) {
-    var kind = btn.getAttribute("data-more"), from = parseInt(btn.getAttribute("data-from"), 10) || 0, ul = $(".tiles-all");
+    var kind = btn.getAttribute("data-more"), topic = btn.getAttribute("data-topic"), from = parseInt(btn.getAttribute("data-from"), 10) || 0, ul = $(".tiles-all");
     if (!ul || !window.fetch) return;
     btn.setAttribute("aria-busy", "true");
-    window.fetch("/api/" + encodeURIComponent(LANG) + "/games?kind=" + encodeURIComponent(kind) + "&from=" + from + "&n=60", { credentials: "omit" })
+    window.fetch("/api/" + encodeURIComponent(LANG) + "/games?" + (topic ? "topic=" + encodeURIComponent(topic) : "kind=" + encodeURIComponent(kind)) + "&from=" + from + "&n=60", { credentials: "omit" })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) {
         btn.removeAttribute("aria-busy");
@@ -1043,7 +1119,12 @@
     if (push && JSON.stringify(merged) !== JSON.stringify(pmClean(remote))) mePut();
   }
   function mePut() {
-    return bridge("put", { play: meRec(readMine()) }).then(function (r) { if (r && r.ok && r.kept && r.play) meTake(r.play, false); });
+    var data = { play: meRec(readMine()) }, ls = lsLook();
+    if (lmHas(ls)) data.lists = ls;                                   // Lists (7 Dec 2026): a device with none sends none
+    return bridge("put", data).then(function (r) {
+      if (r && r.ok && r.kept && r.play) meTake(r.play, false);
+      if (r && r.ok && r.kept && r.lists) lsTake(r.lists, false);
+    });
   }
   /* a change here (a game saved or unsaved, a game played) goes to My Logicers a moment later, on a device that keeps a code */
   function mePush() {
@@ -1110,7 +1191,7 @@
       if (!r || !r.ok) return;
       meNum(typeof r.n === "number" ? r.n : null);
       meCode = r.code === true;
-      if (meCode) meTake(r.play || null, true);
+      if (meCode) { meTake(r.play || null, true); if ("lists" in r) lsTake(r.lists || null, true); }
     });
   }
   /* after the page has settled: its load, a moment, and the browser's next quiet time */
@@ -1124,6 +1205,237 @@
     if (doc.readyState === "complete") go(); else window.addEventListener("load", go);
   }
 
+  /* ---- Lists (chat Look, 7 Dec 2026; server/portal/README.md, "Lists") ----
+     What the device keeps (the contract chat Mine carries to My Logicers): portal.lists = { v: 1, made: { <code>: <key> },
+     joined: { <code>: { tok, id, name } } }; nothing else of a list is a secret. portal.spc is this device's own cache of what its
+     lists look like (name, how many games, the first coins), so the row under Yours is drawn at once and the answer moves nothing.
+     A list this device made is never dropped here: only Delete takes its key away (and Leave a membership). */
+  /* lists-store: from here (server/portal/test/test_look.mjs runs this block as it stands) */
+  var SP_CODE = /^[23456789abcdefghjkmnpqrstvwxyz]{10}$/, SP_SECRET = /^[A-Za-z0-9_-]{32}$/, SP_MID = /^[23456789abcdefghjkmnpqrstvwxyz]{8}$/;
+  var HOVER = !!(window.matchMedia && window.matchMedia("(hover: hover)").matches);
+  function readLists() {
+    var x = null, out = { v: 1, made: {}, joined: {} };
+    try { x = JSON.parse(get("portal.lists") || "null"); } catch (e) { x = null; }
+    if (!x || typeof x !== "object") return out;
+    var made = pmObj(x.made) || {}, joined = pmObj(x.joined) || {};
+    Object.keys(made).forEach(function (c) { if (SP_CODE.test(c) && typeof made[c] === "string" && SP_SECRET.test(made[c])) out.made[c] = made[c]; });
+    Object.keys(joined).forEach(function (c) {
+      var j = pmObj(joined[c]);
+      if (SP_CODE.test(c) && j && typeof j.tok === "string" && SP_SECRET.test(j.tok)) out.joined[c] = { tok: j.tok, id: SP_MID.test(j.id || "") ? j.id : "", name: typeof j.name === "string" ? j.name.slice(0, 20) : "" };
+    });
+    return out;
+  }
+  function saveLists(l) { put("portal.lists", JSON.stringify({ v: 1, made: l.made || {}, joined: l.joined || {} })); }
+  /* the device's lists in the row's order (after New list): the ones it made, then the ones it joined; 20 at most (what /api/sp/few
+     answers) */
+  function listCodes(l) {
+    var out = [];
+    Object.keys(l.made).concat(Object.keys(l.joined)).forEach(function (c) { if (out.indexOf(c) < 0) out.push(c); });
+    return out.slice(0, 20);
+  }
+  function readCache() { var c = null; try { c = JSON.parse(get("portal.spc") || "null"); } catch (e) { c = null; } return pmObj(c) || {}; }
+  function keepCache(code, v) {
+    var c = readCache();
+    if (v) c[code] = v; else delete c[code];
+    var keys = Object.keys(c);
+    if (keys.length > 40) keys.slice(0, keys.length - 40).forEach(function (k) { delete c[k]; });
+    put("portal.spc", JSON.stringify(c));
+  }
+  /* a play marks the lists this device has joined that hold the game (the server checks each one) on the device's own day */
+  function hitBody(id) {
+    var b = { game: id, id: deviceId() }, j = readLists().joined, sp = Object.keys(j).slice(0, 20).map(function (c) { return [c, j[c].tok]; });
+    if (sp.length) { b.sp = sp; b.day = localDay(); }
+    return b;
+  }
+  /* lists-store: to here */
+
+  /* ---- Lists in My Logicers (chat Mine, 7 Dec 2026; server/portal/README.md, "Lists in My Logicers") ----
+     On a device that keeps a My Logicers code, the lists it made (their keys) and the lists it joined (its memberships) ride in the
+     locked box as Yours does: the bridge carries them (lmMerge, above), so a list made on one device is edited on another with the
+     same code. portal.lists stays as Look wrote it; portal.lsync is this device's own note of when each entry last changed (never
+     synced), so a merge can tell a new entry from an old one and a list that ended from one never heard of:
+       { v: 1, e: { "m<code>" | "j<code>": { s: what the entry was, cn: the name the cache gave, n: the name carried, t } },
+         off: { made: { code: when }, joined: { code: when } } }
+     A change made on a page that has no bridge (a list's own page) is stamped when it is made and reaches My Logicers at the next
+     language, kind or game page. */
+  function lsLoad() {
+    var m = null;
+    try { m = JSON.parse(get("portal.lsync") || "null"); } catch (e) { m = null; }
+    m = pmObj(m);
+    if (!m) return { e: null, off: { made: {}, joined: {} } };
+    var f = pmObj(m.off) || {};
+    return { e: pmObj(m.e) || {}, off: { made: pmObj(f.made) || {}, joined: pmObj(f.joined) || {} } };
+  }
+  function lsName(code) { var c = readCache()[code]; return c && typeof c.name === "string" ? c.name : ""; }
+  function lsSig(kind, v) { return kind === "made" ? v : [v.tok, v.id, v.name].join("|"); }
+  /* the device's lists as a record; what changed since the last look (an entry new, changed, named or gone) is stamped now, and
+     on a device with no note yet what it holds is of unknown age (t 1) */
+  function lsLook() {
+    var L = readLists(), m = lsLoad(), unknown = !m.e, was = m.e || {}, now = {}, rec = lmNew(), at = Date.now();
+    [["made", "m"], ["joined", "j"]].forEach(function (kk) {
+      var kind = kk[0], p = kk[1];
+      Object.keys(L[kind]).forEach(function (c) {
+        var v = L[kind][c], w = was[p + c], cur = lsName(c), s = lsSig(kind, v);
+        var named = !!(cur && (!w || cur !== w.cn)), n = named ? cur : w ? w.n : cur;
+        var t = w && w.s === s && !named ? w.t : unknown ? 1 : at;
+        now[p + c] = { s: s, cn: cur, n: n || "", t: t };
+        rec[kind][c] = kind === "made" ? { k: v, n: n || "", t: t } : { tok: v.tok, id: v.id, name: v.name, n: n || "", t: t };
+        delete m.off[kind][c];
+      });
+      Object.keys(was).forEach(function (k) { if (k.charAt(0) === p && !now[k]) m.off[kind][k.slice(1)] = at; });
+    });
+    rec.off = m.off;
+    var out = lmClean(rec), note = JSON.stringify({ v: 1, e: now, off: out.off });
+    if (note !== get("portal.lsync")) put("portal.lsync", note);
+    return out;
+  }
+  /* a merged record becomes the device's lists: an entry that came or changed is written, one that ended is taken off; an entry the
+     merge only left out for its cap stays */
+  function lsApply(merged) {
+    var L = readLists(), m = lsLoad(), e = m.e || {}, ch = false;
+    [["made", "m"], ["joined", "j"]].forEach(function (kk) {
+      var kind = kk[0], p = kk[1];
+      Object.keys(merged[kind]).forEach(function (c) {
+        var x = merged[kind][c], v = kind === "made" ? x.k : { tok: x.tok, id: x.id, name: x.name };
+        if (JSON.stringify(L[kind][c]) !== JSON.stringify(v)) { L[kind][c] = v; ch = true; }
+        e[p + c] = { s: lsSig(kind, v), cn: lsName(c), n: x.n, t: x.t };
+      });
+      Object.keys(merged.off[kind]).forEach(function (c) { if (L[kind][c]) { delete L[kind][c]; ch = true; } delete e[p + c]; });
+    });
+    if (ch) saveLists(L);
+    put("portal.lsync", JSON.stringify({ v: 1, e: e, off: merged.off }));
+    if (ch) paintLists(true);
+  }
+  /* what came from My Logicers, merged into the device's lists; push: send the merged copy back when it holds something the other did not */
+  function lsTake(remote, push) {
+    var rec = lsLook(), merged = lmMerge(remote, rec);
+    if (JSON.stringify(merged) !== JSON.stringify(rec)) lsApply(merged);
+    if (push && JSON.stringify(merged) !== JSON.stringify(lmClean(remote))) { window.clearTimeout(meT); meT = window.setTimeout(mePut, 300); }
+  }
+  /* saveLists as space.js and the sheets call it (window.PL.saveLists): the same write, with the change stamped and sent on */
+  function lsSave(l) { lsLook(); saveLists(l); lsLook(); mePush(); }
+  function spEvent(name, id) { try { doc.dispatchEvent(new CustomEvent(name, { detail: { id: id } })); } catch (e) { /* an old browser: space.js asks again on its own */ } }
+  /* a list's coin, as the Worker draws it (space_pages.js mosaic): up to four of its games' coins; past four, "+n" in the fourth place */
+  function spCoin(c) {
+    var lg = !!c.logo && /^[a-z0-9]{2,12}$/.test(c.logo), kind = KIND_OK.test(c.kind || "") ? c.kind : "other";
+    var el = doc.createElement("span");
+    el.className = "sp-mc " + (/^t\d{1,2}$/.test(c.ring || "") ? c.ring : ringOf(c.id || "")) + (lg ? " sp-mc-lg" : "");
+    if (lg) { var s = icon("lg-" + c.logo, "sp-ml sp-ml-lg"); s.setAttribute("class", "sp-ml sp-ml-lg"); el.appendChild(s); }
+    else if (c.pic && /^\/p\/[a-z0-9-]{1,40}\/[0-9a-f]{16}\.(png|jpg|webp)$/.test(c.pic)) {
+      var i = doc.createElement("img"); i.className = "sp-ml"; i.src = c.pic; i.alt = ""; i.width = 64; i.height = 64; i.decoding = "async"; el.appendChild(i);
+    } else el.appendChild(icon("k-" + kind, "sp-mi"));
+    return el;
+  }
+  function spMosaic(coins, n) {
+    coins = (coins || []).slice(0, 4);
+    var box = doc.createElement("span"), more = n > 4, cells = [];
+    box.setAttribute("aria-hidden", "true");
+    if (!coins.length) { var z = doc.createElement("span"); z.className = "sp-mc sp-mz"; z.appendChild(icon("k-other", "sp-mi")); cells.push(z); }
+    else coins.slice(0, more ? 3 : 4).forEach(function (c) { cells.push(spCoin(c)); });
+    if (coins.length && more) {
+      var m = doc.createElement("span"), t = doc.createElement("span");
+      m.className = "sp-mc sp-mn"; t.className = "sp-mn-t"; t.setAttribute("dir", "ltr"); t.textContent = "+" + fmt(n - 3); m.appendChild(t); cells.push(m);
+    }
+    box.className = "sp-mo mo" + cells.length;
+    cells.forEach(function (c) { box.appendChild(c); });
+    return box;
+  }
+  /* one tile of the row (a Play tile: the coin and the name under it, one link to the list) */
+  function spTile(code, v) {
+    var li = doc.createElement("li"), a = doc.createElement("a"), nm = doc.createElement("a"), vh = doc.createElement("span");
+    var name = v && typeof v.name === "string" ? v.name : "";
+    li.className = "tile " + ringOf(code) + " is-0 space-tile space-own" + (name ? "" : " is-wait");
+    li.setAttribute("data-space", code);
+    a.className = "tile-a space-a"; a.href = "/s/" + code + "/";
+    a.appendChild(spMosaic(v ? v.c : [], v ? v.n : 0));
+    vh.className = "vh"; vh.setAttribute("dir", "auto"); vh.textContent = name; a.appendChild(vh);
+    nm.className = "tile-name space-t"; nm.href = "/s/" + code + "/"; nm.tabIndex = -1; nm.setAttribute("aria-hidden", "true"); nm.setAttribute("dir", "auto"); nm.textContent = name || " ";
+    li.appendChild(a); li.appendChild(nm);
+    return li;
+  }
+  var spAsked = 0;
+  function paintLists(fresh) {
+    var sec = $(".row-spaces"), ul = sec && $("ul.spaces", sec);
+    if (!ul) return;
+    var codes = listCodes(readLists()), cache = readCache(), plus = $("li.sp-plus", ul);
+    $$("li.space-own", ul).forEach(function (li) { ul.removeChild(li); });
+    codes.slice().reverse().forEach(function (c) {             // after New list, in the row's order
+      var at = plus ? plus.nextSibling : ul.firstChild;
+      var feat = $('li.space-tile:not(.space-own) a.space-a[href="/s/' + c + '/"]', ul), fli = feat && closest(feat, "li");
+      if (fli) { ul.insertBefore(fli, at); return; }        // a featured list of this device's own: once, first
+      if (cache[c] && cache[c].gone) return;
+      ul.insertBefore(spTile(c, cache[c]), at);
+    });
+    if (!fresh || !codes.length || !window.fetch) return;
+    var ask = ++spAsked;
+    window.fetch("/api/sp/few?c=" + codes.join(","), { credentials: "omit" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (ask !== spAsked || !j || !j.ok) return;
+        (j.lists || []).forEach(function (x) {
+          if (!SP_CODE.test(x.code || "")) return;
+          keepCache(x.code, { name: String(x.name || "").slice(0, 40), n: +x.n || 0, c: (x.coins || []).slice(0, 4).map(function (c) { return { id: c.id, kind: c.kind, ring: c.ring, pic: c.pic || "", logo: c.logo || "" }; }) });
+        });
+        (j.hidden || []).concat(j.gone || []).forEach(function (c) { if (SP_CODE.test(c)) keepCache(c, { gone: 1 }); });
+        paintLists(false);
+      })
+      .catch(function () { /* the row stays as the device drew it */ });
+  }
+  /* add to a list: where this device holds a list's key, beside Save on a game's page, and on each tile on a computer */
+  function hasKey() { return Object.keys(readLists().made).length > 0; }
+  function paintSpAdd(root) {
+    var on = hasKey();
+    $$("[data-sp-add].game-sp").forEach(function (b) { b.hidden = !on; });
+    if (!on || !HOVER || PAGE === "space" || PAGE === "inside") return;
+    $$("li.tile[data-game]:not(.space-tile):not(.emb-coin)", root || doc).forEach(function (li) {
+      if ($(".tile-sp", li)) return;
+      var id = li.getAttribute("data-game"), star = $(".tile-star", li);
+      if (!GAME_ID.test(id || "") || !star) return;
+      var b = doc.createElement("button");
+      b.className = "tile-sp"; b.type = "button"; b.setAttribute("data-sp-add", id);
+      b.setAttribute("aria-label", W["sp.lists"] || ""); b.setAttribute("title", W["sp.lists"] || "");
+      b.appendChild(icon("i-list"));
+      li.insertBefore(b, star);
+    });
+  }
+  /* what a tile or a game's page says of its game, for the sheet that adds it to a list */
+  function gameOf(btn) {
+    var id = btn.getAttribute("data-sp-add"), li = closest(btn, "li.tile"), art = li ? null : $("article.game");
+    var nm = li ? $(".tile-name", li) : art && $(".game-name", art), href = li ? (nm ? nm.getAttribute("href") : "") : window.location.pathname;
+    var p = /^\/([a-z]{2,3}(?:-[a-z]{4})?)\/g\/([a-z0-9-]{1,64})\//.exec(href || ""), host = li || art;
+    var img = host && $("img.tile-logo, img.game-logo", host), lgo = host && $("svg.tile-logo use", host);
+    var ring = host && /\bt(\d{1,2})\b/.exec(host.className), kind = host ? host.getAttribute("data-kind") : "";
+    return { id: id, name: nm ? String(nm.textContent || "").trim() : "", lang: p ? p[1] : LANG, slug: p ? p[2] : "", kind: KIND_OK.test(kind || "") ? kind : "other",
+      ring: ring ? "t" + ring[1] : ringOf(id), pic: img ? img.getAttribute("src") : "", logo: lgo ? String(lgo.getAttribute("href") || "").split("#lg-")[1] || "" : "",
+      logicers: !!(li && li.classList.contains("tile-lg")), url: li && li.classList.contains("tile-lg") ? (href || "") : "" };
+  }
+  /* space.js and space.css, loaded once, when a sheet of Lists is asked for (a list's own page has them from the start) */
+  var spWait = null;
+  function loadSpace() {
+    if (window.PLS) return Promise.resolve(window.PLS);
+    if (spWait) return spWait;
+    var L = D.sp && typeof D.sp === "object" ? D.sp : null, ok = /^\/a\/space\.(js|css)\?v=[0-9a-f]{10}$/;
+    if (!L || !ok.test(L.js || "") || !ok.test(L.css || "")) return Promise.reject(new Error("no lists here"));
+    spWait = new Promise(function (resolve, reject) {
+      var css = doc.createElement("link"), js = doc.createElement("script"), n = 0;
+      var done = function () { if (++n === 2) { if (window.PLS) resolve(window.PLS); else { spWait = null; reject(new Error("space.js")); } } };
+      css.rel = "stylesheet"; css.href = L.css; css.onload = done; css.onerror = done;
+      js.src = L.js; js.async = true; js.onload = done; js.onerror = function () { spWait = null; reject(new Error("space.js")); };
+      doc.head.appendChild(css); doc.head.appendChild(js);
+    });
+    return spWait;
+  }
+  function spOpen(btn, run) {
+    btn.setAttribute("aria-busy", "true");
+    loadSpace().then(function (S) { btn.removeAttribute("aria-busy"); run(S); }).catch(function () { btn.removeAttribute("aria-busy"); });
+  }
+  /* what space.js shares with Play: one copy of each thing (the words, the storage, the matching, the run, the sheets) */
+  window.PL = { D: D, W: W, LANG: LANG, $: $, $$: $$, closest: closest, icon: icon, clear: clear, get: get, put: put, localDay: localDay, dayBack: dayBack,
+    fmt: fmt, wordN: wordN, withN: withN, fold: fold, foldGame: foldGame, rankOf: rankOf, ringOf: ringOf, readMine: readMine, saveMine: saveMine,
+    paintStars: paintStars, paintTicks: paintTicks, post: post, SAFE: SAFE, GAME_ID: GAME_ID, INSIDE: INSIDE, KIND_OK: KIND_OK, openOf: openOf,
+    runNext: runNext, yoursIds: yoursIds, readLists: readLists, saveLists: lsSave, readCache: readCache, keepCache: keepCache, spMosaic: spMosaic,
+    spCoin: spCoin, paintLists: paintLists, paintSpAdd: paintSpAdd, hold: function (on) { held = !!on; }, mePush: mePush };
+
   /* ---- one listener for every tap ---- */
   doc.addEventListener("click", function (e) {
     var t = e.target;
@@ -1131,6 +1443,10 @@
     if (star) { e.preventDefault(); toggleStar(star); return; }
     var vt = closest(t, "[data-vote]");
     if (vt) { e.preventDefault(); sendVote(vt); return; }
+    var spn = closest(t, "[data-sp-new]");
+    if (spn) { e.preventDefault(); spOpen(spn, function (S) { S.make({ opener: spn }); }); return; }
+    var spa = closest(t, "[data-sp-add]");
+    if (spa) { e.preventDefault(); var sg = gameOf(spa); spOpen(spa, function (S) { S.addTo(sg, spa); }); return; }
     var hit = closest(t, "[data-hit]");
     if (hit && !hit.getAttribute("href")) { e.preventDefault(); return; }   // the dice before its list has come
     if (hit) { played(hit); return; }                       // the link opens the game as it is
@@ -1201,6 +1517,12 @@
   paintEdit();
   paintMark();
   renderMine();
+  paintLists(true);
+  paintSpAdd();
+  if (window.MutationObserver && HOVER && hasKey() && PAGE !== "space") {   // tiles drawn later (Yours, More, search) get theirs too
+    new MutationObserver(function (rec) { rec.forEach(function (r) { Array.prototype.forEach.call(r.addedNodes, function (n) { if (n.nodeType === 1) paintSpAdd(n.parentNode || n); }); }); })
+      .observe(doc.body, { childList: true, subtree: true });
+  }
   paintInside();
   waitInside();
   counts();
@@ -1234,6 +1556,8 @@
     paintTicks(m);
     paintVote(m);
     paintInside();
+    paintLists(false);
+    paintSpAdd();
     if (diceList && Date.now() - diceAt > 600000) { diceAt = Date.now(); diceList = null; diceInit(); } else pickDice();
     if (Date.now() - lastCounts > 30000 || hitAt > lastCounts) { counts(); renderMine(); }
   });

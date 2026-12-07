@@ -146,5 +146,17 @@
   "mail.on": "{game} jest teraz na stronie {play}: {page}",
   "mail.n": "Graczy, których tam wysłaliśmy: {n}",
   "mail.claim": "Potwierdź grę, aby dodać logo i zobaczyć jej graczy według dni i krajów: {link}",
-  "mail.reply": "Nic więcej nie trzeba. Żeby ją usunąć, wystarczy odpowiedzieć."
+  "mail.reply": "Nic więcej nie trzeba. Żeby ją usunąć, wystarczy odpowiedzieć.",
+  "sp.lists": "Listy",
+  "sp.new": "Nowa lista",
+  "sp.name": "Nazwa listy",
+  "sp.join": "Dołącz",
+  "sp.leave": "Opuść",
+  "sp.share": "Udostępnij",
+  "sp.delete": "Usuń",
+  "sp.embed": "Osadź",
+  "sp.keep": "Zachowaj ten link. Otwiera twoją listę do edycji.",
+  "sp.taken": "Ta nazwa jest zajęta.",
+  "sp.full": "Jest pełna.",
+  "sp.paste": "Wklej swój wynik"
 }

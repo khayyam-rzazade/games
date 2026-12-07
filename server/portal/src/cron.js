@@ -20,7 +20,9 @@
           gone    404, 410, a name that does not resolve: fails + 1; the third night in a row: dead (hidden), a "dead" card
           check   403, 5xx, a timeout, anything else: a "check" card (one open at a time), never hidden
           held    429, 503: nothing changes for the game (no card, no fail, no new last_check); the host's turn is over tonight
-        Logicers' own games are checked by test/test_logicers.mjs, not here.
+        Logicers' own games are checked by test/test_logicers.mjs, not here; nor are the games made in the Studio (source "studio",
+        chat Own, 7 Dec 2026): the Studio's list says whether they live (studio_in.js, the part "studio" below), and their
+        game pages may not be framed, so a look at them would read the frame wrong.
      3  numbers jump: a game whose day (yesterday, UTC) passed 100 players and ten times its average of the 7 days before
         gets a "jump" card, made left for Khayyam; nothing changes on the page (plan 2.8)
      4  New closes: new_until cleared once passed (the pages read it anyway)
@@ -28,6 +30,8 @@
      6  the senders' names and emails of a game off the list (rejected, hidden, dead) for 90 days are deleted (plan 2.16)
      7  the tidy-up: queue rows closed more than 90 days ago, caps rows older than a week, claim links older than 90 days
         (chat J: they no longer work anyway), searches that found nothing older than 90 days (chat S, 24 Nov 2026)
+     8  Lists (chat Lists, 7 Dec 2026; src/spaces.js spacesTidy): the marks and results of the months before the last (UTC) go,
+        and a list nobody opened for 365 days goes whole
      8  the game of the week (chat J, 20 Nov 2026, plan 2.20): every week before this one (UTC, from Monday 00:00) that still
         has votes is closed: in each language the game with most votes wins, among the games with at least VOTE_MIN.votes
         votes from VOTE_MIN.nets different addresses; a tie goes to the game that sent fewer players that week, then to
@@ -44,6 +48,8 @@
    and leaves the rest, the oldest looks, for the next night. */
 import { clock, utcDay, dayAdd, weekOf } from "./util.js";
 import { all, one, st, queueRow, openLangs } from "./db.js";
+import { studioNight } from "./studio_in.js";
+import { spacesTidy } from "./spaces.js";
 import { linkCheck } from "./check.js";
 import { MISS } from "./search.js";
 import { pingIndexNow, indexNowKey, siteOf } from "./indexnow.js";
@@ -185,7 +191,7 @@ function apply(env, g, r, at, o) {
 
 /* the look at one listed game now (a "Not safe" report) */
 export async function lookNow(env, id) {
-  const g = await one(env, "SELECT id, url, lang, fails, block, status FROM games WHERE id = ? AND status = 'listed' AND source <> 'logicers'", id);
+  const g = await one(env, "SELECT id, url, lang, fails, block, status FROM games WHERE id = ? AND status = 'listed' AND source NOT IN ('logicers', 'studio')", id);
   if (!g) return null;
   let r;
   try { r = await linkCheck(g.url, g.lang); } catch (e) { r = { state: "check", status: 0, error: "throw" }; }
@@ -210,9 +216,9 @@ export async function nightly(env, o) {
     /* the list: the games of a host that answered 429 or 503 the night before first, then as before. NIGHT.spare more than
        the night's checks are read: the games of a host stopped tonight are passed over and do not use up the 300. */
     const games = limit > 0 ? await all(env, `WITH w AS (SELECT game, SUM(n) AS n FROM counts WHERE day >= ? GROUP BY game),
-         top AS (SELECT g.id FROM games g JOIN w ON w.game = g.id WHERE g.status = 'listed' AND g.source <> 'logicers' ORDER BY w.n DESC, g.id LIMIT ?)
+         top AS (SELECT g.id FROM games g JOIN w ON w.game = g.id WHERE g.status = 'listed' AND g.source NOT IN ('logicers', 'studio') ORDER BY w.n DESC, g.id LIMIT ?)
        SELECT g.id, g.url, g.host, g.lang, g.fails, g.block, g.status, (g.id IN (SELECT id FROM top)) AS top FROM games g
-       WHERE g.status = 'listed' AND g.source <> 'logicers'
+       WHERE g.status = 'listed' AND g.source NOT IN ('logicers', 'studio')
        ORDER BY (g.host IN (SELECT host FROM throttled)) DESC, top DESC, (g.fails > 0) DESC, COALESCE(g.last_check, 0), g.id LIMIT ?`,
       dayAdd(today, -7), NIGHT.top, limit + NIGHT.spare) : [];
     const open = new Set((await all(env, "SELECT DISTINCT game FROM queue WHERE done = 0 AND kind = 'check'")).map((r) => r.game));
@@ -320,6 +326,9 @@ export async function nightly(env, o) {
     await env.DB.prepare("DELETE FROM wseen WHERE week < ?").bind(week).run();
   });
 
+  /* the Studio's games (chat Own, 7 Dec 2026; studio_in.js): behind STUDIO_IN, the Studio's list is the truth, read before New closes
+     and the languages open, so a game that came tonight is counted */
+  await part("studio", async () => { out.studio = await studioNight(env); });
   await part("new", async () => { await env.DB.prepare("UPDATE games SET new_until = NULL WHERE new_until IS NOT NULL AND new_until < ?").bind(now).run(); });
   await part("open", async () => { out.opened = await openLangs(env); });
   /* the search engines of IndexNow hear what is new, changed or gone since the last night they took (indexnow.js; 29 Nov 2026) */
@@ -330,6 +339,7 @@ export async function nightly(env, o) {
        (SELECT id FROM games WHERE status IN ('rejected', 'hidden', 'dead') AND off_at IS NOT NULL AND off_at < ?)`).bind(now - NIGHT.keepSender * DAY).run();
     out.senders = r.meta ? r.meta.changes : 0;
   });
+  await part("spaces", async () => { out.spaces = await spacesTidy(env, now); });   // Lists (chat Lists): marks of this month and the last; idle lists
   await part("tidy", async () => {
     await env.DB.batch([
       st(env, "DELETE FROM queue WHERE done > 0 AND done < ?", now - NIGHT.keepDone * DAY),

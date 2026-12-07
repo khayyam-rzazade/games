@@ -140,5 +140,17 @@
   "mail.on": "{game} đã có trên {play}: {page}",
   "mail.n": "Số người chơi chúng tôi đã gửi đến cho đến nay: {n}",
   "mail.claim": "Hãy xác nhận game là của bạn để thêm logo và xem người chơi theo ngày và quốc gia: {link}",
-  "mail.reply": "Bạn không cần làm gì thêm. Muốn gỡ game xuống, chỉ cần trả lời email này."
+  "mail.reply": "Bạn không cần làm gì thêm. Muốn gỡ game xuống, chỉ cần trả lời email này.",
+  "sp.lists": "Danh sách",
+  "sp.new": "Danh sách mới",
+  "sp.name": "Tên danh sách",
+  "sp.join": "Tham gia",
+  "sp.leave": "Rời đi",
+  "sp.share": "Chia sẻ",
+  "sp.delete": "Xóa",
+  "sp.embed": "Nhúng",
+  "sp.keep": "Giữ liên kết này. Nó mở danh sách của bạn để chỉnh sửa.",
+  "sp.taken": "Tên này đã có người dùng.",
+  "sp.full": "Đã đầy.",
+  "sp.paste": "Dán kết quả của bạn"
 }

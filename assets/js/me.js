@@ -30,6 +30,9 @@
    played, the streak) on its own site; on a phone that keeps a code its bridge (portal/bridge.html) writes it here too, under
    "logicers-play:mine" (PLAY below), and this file carries it in the box, merged on the phone (pmMerge): it follows the code to every
    phone, and the server never reads it. play() gives it to My Logicers' page; playMerge is the bridge's merge.
+   Play's Lists (7 Dec 2026, chat Mine of claude/play-lists-6dec.md): the keys of the lists a phone made and its memberships in the lists
+   it joined go the same way, under "logicers-play:lists" (LISTS below), in the box, merged on the phone (lmMerge); lists() gives them to
+   My Logicers' page and listsMerge is the bridge's merge.
    The code is kept under one key, lg.me.v1: { v: 1, code, lang, at, last, rec } (rec = the last record the server sent).
    Never sent anywhere but the My Logicers server (logicers-me): the code, the record, the sealed box. */
 (function () {
@@ -64,6 +67,7 @@
   var STUDIO_SITE = "https://by.logicers.com/";
   var KEEP_PLAYED = 400;                   // the last days kept for each game of others
   var PLAY = "logicers-play:mine";         // Play Logicers' Yours, as its bridge writes it here (26 Nov 2026): carried in the box
+  var LISTS = "logicers-play:lists";       // Play Logicers' Lists (7 Dec 2026): the keys and memberships, as its bridge writes them: carried in the box
 
   /* play-merge: from here */
   /* Play Logicers' Yours as My Logicers carries it from device to device (chat M, 26 Nov 2026):
@@ -137,6 +141,73 @@
     return o;
   }
   /* play-merge: to here */
+
+  /* lists-merge: from here */
+  /* Play Logicers' Lists as My Logicers carries them from device to device (chat Mine, 7 Dec 2026). What a device keeps of its lists
+     in portal.lists (the keys of the lists it made, its memberships in the lists it joined), with each list's name where the
+     device knows it and the time each entry last changed:
+       { v: 1, made: { code: { k: the key, n: the list's name, t: when, ms } },
+         joined: { code: { tok, id, name: the member's name, n: the list's name, t } },
+         off: { made: { code: when the list was deleted here }, joined: { code: when the list was left } } }
+     A code in off and in neither made nor joined was taken off at that time. Two copies merge so that a list is never lost by a
+     merge and never comes back from a device that missed its end: of one list's two entries the later one wins (a tie: b's; an entry
+     with no time, from before the times, has t 1); an entry older than the time off of its list loses to it, one made at that very
+     moment stays; times are cut to a day past now, so a wrong clock cannot make an entry that nothing ends. At most 60 of a kind
+     and 60 times off are carried (the newest); off is forgotten after 400 days. The server never reads any of it. b is the copy of
+     the side that merges: its words win a tie. The same text is in portal/a/portal.js and assets/js/me.js
+     (server/portal/test/test_mine_lists.mjs compares them). */
+  var LM_CODE = /^[23456789abcdefghjkmnpqrstvwxyz]{10}$/, LM_KEY = /^[A-Za-z0-9_-]{32}$/, LM_MID = /^[23456789abcdefghjkmnpqrstvwxyz]{8}$/;
+  var LM_MAX = 60, LM_OFF = 60, LM_KEEP = 400;                         // lists of a kind carried; times off remembered (at most, and days)
+  function lmNew() { return { v: 1, made: {}, joined: {}, off: { made: {}, joined: {} } }; }
+  function lmT(v) { return typeof v === "number" && isFinite(v) && v >= 1 ? Math.min(Math.floor(v), Date.now() + 864e5) : 1; }
+  function lmWord(v, n) { return typeof v === "string" ? v.replace(/[\u0000-\u001f]/g, " ").trim().slice(0, n) : ""; }
+  function lmCap(o) {
+    var cut = Date.now() - LM_KEEP * 864e5;
+    ["made", "joined"].forEach(function (kind) {
+      var e = o[kind], f = o.off[kind];
+      Object.keys(e).sort(function (x, y) { return e[y].t - e[x].t || (x < y ? -1 : 1); }).forEach(function (c, i) { if (i >= LM_MAX) delete e[c]; });
+      Object.keys(f).sort(function (x, y) { return f[y] - f[x] || (x < y ? -1 : 1); }).forEach(function (c, i) { if (i >= LM_OFF || f[c] < cut) delete f[c]; });
+      o[kind] = pmSort(e); o.off[kind] = pmSort(f);
+    });
+    return o;
+  }
+  function lmClean(x) {
+    var o = lmNew();
+    x = pmObj(x);
+    if (!x) return o;
+    var m = pmObj(x.made) || {}, j = pmObj(x.joined) || {}, f = pmObj(x.off) || {}, fm = pmObj(f.made) || {}, fj = pmObj(f.joined) || {};
+    Object.keys(m).forEach(function (c) {
+      var v = pmObj(m[c]);
+      if (LM_CODE.test(c) && v && typeof v.k === "string" && LM_KEY.test(v.k)) o.made[c] = { k: v.k, n: lmWord(v.n, 40), t: lmT(v.t) };
+    });
+    Object.keys(j).forEach(function (c) {
+      var v = pmObj(j[c]);
+      if (LM_CODE.test(c) && v && typeof v.tok === "string" && LM_KEY.test(v.tok)) o.joined[c] = { tok: v.tok, id: LM_MID.test(String(v.id)) ? v.id : "", name: lmWord(v.name, 20), n: lmWord(v.n, 40), t: lmT(v.t) };
+    });
+    Object.keys(fm).forEach(function (c) { if (LM_CODE.test(c) && typeof fm[c] === "number") o.off.made[c] = lmT(fm[c]); });
+    Object.keys(fj).forEach(function (c) { if (LM_CODE.test(c) && typeof fj[c] === "number") o.off.joined[c] = lmT(fj[c]); });
+    return lmCap(o);
+  }
+  function lmHas(r) { return !!(r && (Object.keys(r.made).length || Object.keys(r.joined).length || Object.keys(r.off.made).length || Object.keys(r.off.joined).length)); }
+  function lmMerge(a, b) {
+    a = lmClean(a); b = lmClean(b);
+    var o = lmNew();
+    ["made", "joined"].forEach(function (kind) {
+      var seen = {};
+      Object.keys(a[kind]).concat(Object.keys(b[kind]), Object.keys(a.off[kind]), Object.keys(b.off[kind])).forEach(function (c) {
+        if (seen[c]) return;
+        seen[c] = 1;
+        var ea = a[kind][c], eb = b[kind][c], off = Math.max(a.off[kind][c] || 0, b.off[kind][c] || 0);
+        var pick = ea && eb ? (ea.t > eb.t ? ea : eb) : ea || eb, other = pick === ea ? eb : ea;
+        if (pick && pick.t >= off) {
+          o[kind][c] = JSON.parse(JSON.stringify(pick));
+          if (!o[kind][c].n && other && other.n) o[kind][c].n = other.n;
+        } else if (off) o.off[kind][c] = off;
+      });
+    });
+    return lmCap(o);
+  }
+  /* lists-merge: to here */
 
   /* ---------------- this phone's storage ---------------- */
   function get(k) { try { var v = window.localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
@@ -373,6 +444,9 @@
     /* Play Logicers' Yours (26 Nov 2026): only in the box, never in the open record */
     var pl = get(PLAY);
     if (obj(pl)) { var pc = pmClean(pl); if (pc.star.length || Object.keys(pc.t).length || Object.keys(pc.played).length || pc.streak.n) open.play = pc; }
+    /* Play Logicers' Lists (7 Dec 2026): the keys of the lists this phone made and its memberships: only in the box too */
+    var ls = get(LISTS);
+    if (obj(ls)) { var lc = lmClean(ls); if (lmHas(lc)) open.lists = lc; }
 
     rec.langs = langs;
     var f = Math.min.apply(null, firsts.filter(isFinite).concat([Infinity]));
@@ -450,7 +524,7 @@
     rec = M.clean(rec) || L.record;
     if (s.rec && s.rec.doors) rec.doors = s.rec.doors;
     if (s.rec && num(s.rec.pk)) rec.pk = s.rec.pk;
-    Object.defineProperty(rec, "_open", { value: { ci: L.open.ci, mine: linksOf(L.open), rooms: L.open.rooms || null, maker: L.open.maker || null, play: L.open.play || null }, enumerable: false });
+    Object.defineProperty(rec, "_open", { value: { ci: L.open.ci, mine: linksOf(L.open), rooms: L.open.rooms || null, maker: L.open.maker || null, play: L.open.play || null, lists: L.open.lists || null }, enumerable: false });
     return rec;
   }
   function stripSecret(r) { var x = JSON.parse(JSON.stringify(r)); delete x.box; delete x.pk; return x; }
@@ -517,6 +591,7 @@
         try { writeRooms(open.rooms); } catch (e) { /* idem */ }
         try { writeMaker(open.maker); } catch (e) { /* idem */ }
         try { writePlay(open.play); } catch (e) { /* idem */ }
+        try { writeLists(open.lists); } catch (e) { /* idem */ }
       }
       /* the portrait is asked for only when a code is typed or a door opened (restore, adopt): never on an ordinary sync */
       var q = claim && open && open.fo ? claimFindouts(open.fo) : Promise.resolve();
@@ -736,6 +811,13 @@
     var here = get(PLAY), merged = pmMerge(p, here);
     if (JSON.stringify(merged) !== JSON.stringify(pmClean(here))) put(PLAY, merged);
   }
+  /* Play Logicers' Lists from the box: merged with this phone's own copy (lmMerge: a list is never lost, one that was deleted or left
+     on another phone stays gone); the bridge gives it to play.logicers.com on the next page there */
+  function writeLists(p) {
+    if (!obj(p)) return;
+    var here = get(LISTS), merged = lmMerge(p, here);
+    if (JSON.stringify(merged) !== JSON.stringify(lmClean(here))) put(LISTS, merged);
+  }
   /* the days of the games of others: the days of both, never fewer */
   function writeStudioPlays(record) {
     if (!record || !obj(record.sp)) return;
@@ -826,7 +908,7 @@
      the oldest check-ins' answers), sealed */
   function sealed(c, salt, extra) {
     var L = local(), rec = L.record;
-    var data = { ci: L.open.ci, mine: L.open.mine, rooms: L.open.rooms || null, st: L.open.st, recent: L.open.recent, fo: L.open.fo || null, maker: L.open.maker || null, play: L.open.play || null };
+    var data = { ci: L.open.ci, mine: L.open.mine, rooms: L.open.rooms || null, st: L.open.st, recent: L.open.recent, fo: L.open.fo || null, maker: L.open.maker || null, play: L.open.play || null, lists: L.open.lists || null };
     if (extra) data = mergeOpen(extra, data);
     goneList().forEach(function (k) { if (data.mine) delete data.mine[k]; });
     rec.upd = new Date().toISOString();
@@ -839,6 +921,7 @@
         var full = (d.ci || []).filter(function (e) { return e.a; });
         if (full.length > 1) { delete full[0].a; return fit(d); }
         if ((d.ci || []).length > 2) { d.ci = d.ci.slice(-Math.max(2, Math.floor(d.ci.length / 2))); return fit(d); }
+        if (d.lists) { d.lists = null; return fit(d); }             // the keys of Play's lists go last: they stay on each phone (7 Dec 2026)
         delete rec.box;                                             // nothing secret fits: the open record still goes
         return { record: rec, data: null };
       });
@@ -849,7 +932,7 @@
   function mergeOpen(a, b) {
     a = a || {}; b = b || {};
     var ci = {}, out = { ci: [], mine: {}, rooms: b.rooms || a.rooms || null, st: {}, recent: {}, fo: b.fo || a.fo || null, maker: b.maker || a.maker || null,
-                         play: a.play || b.play ? pmMerge(a.play, b.play) : null };
+                         play: a.play || b.play ? pmMerge(a.play, b.play) : null, lists: a.lists || b.lists ? lmMerge(a.lists, b.lists) : null };
     (a.ci || []).concat(b.ci || []).forEach(function (e) {
       if (!obj(e) || !num(e.at)) return;
       if (!ci[e.at] || (!ci[e.at].a && e.a)) ci[e.at] = e;
@@ -1003,7 +1086,7 @@
   /* remove: the record goes from the server; with { local: true } every key of the inventory goes from this phone too */
   var LOCAL_KEYS = ["turnsout:v1", "altitude:v1", "lookalike:v1", "passport:v1", "altitude.lang", "lookalike.lang", "passport.lang",
                     "story:v1", "story:readers", "lg.findout.v1", "lg.findout.marks", "lg.findout.room.host", "lg.checkin.v1",
-                    "logicers-make:games", "logicers-room:tab", "logicers-studio:maker", "logicers-studio:games", "logicers-studio:played", PLAY];
+                    "logicers-make:games", "logicers-room:tab", "logicers-studio:maker", "logicers-studio:games", "logicers-studio:played", PLAY, LISTS];
   function remove(opts) {
     var c = code();
     var p = c && apiBase() ? call("/delete", { code: c }).then(function (r) { return r.status === 200; }, function () { return false; }) : Promise.resolve(true);
@@ -1113,6 +1196,8 @@
     remove: remove, leave: leave, forget: forget, openBox: openBox, sealBox: sealBox, code: code, normalize: normalize, isCode: function (c) { return CODE_RE.test(normalize(c)); },
     /* Play Logicers (26 Nov 2026): its Yours as kept on this phone (null when there is none), and the merge its bridge uses */
     play: function () { var p = obj(get(PLAY)); return p ? pmClean(p) : null; }, playMerge: pmMerge,
+    /* Play Logicers' Lists (7 Dec 2026): the keys and memberships as kept on this phone (null when there are none), and the bridge's merge */
+    lists: function () { var p = obj(get(LISTS)); return p ? lmClean(p) : null; }, listsMerge: lmMerge,
     _test: { local: local, mergeOpen: mergeOpen, RULES: RULES, hook: hook }
   };
 })();

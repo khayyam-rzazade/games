@@ -140,5 +140,17 @@
   "mail.on": "{game} mostantól a {play} oldalon van: {page}",
   "mail.n": "Ennyi játékost küldtünk oda eddig: {n}",
   "mail.claim": "Igényeld a játékot, hogy logót adhass hozzá, és napok és országok szerint lásd a játékosait: {link}",
-  "mail.reply": "Más nem kell. Ha le akarod venni, csak válaszolj."
+  "mail.reply": "Más nem kell. Ha le akarod venni, csak válaszolj.",
+  "sp.lists": "Listák",
+  "sp.new": "Új lista",
+  "sp.name": "A lista neve",
+  "sp.join": "Csatlakozás",
+  "sp.leave": "Kilépés",
+  "sp.share": "Megosztás",
+  "sp.delete": "Törlés",
+  "sp.embed": "Beágyazás",
+  "sp.keep": "Mentsd el ezt a linket. Ezzel szerkesztheted a listád.",
+  "sp.taken": "Ez a név már foglalt.",
+  "sp.full": "Megtelt.",
+  "sp.paste": "Illeszd be az eredményed"
 }

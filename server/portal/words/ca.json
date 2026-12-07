@@ -144,5 +144,17 @@
   "mail.on": "{game} ara és a {play}: {page}",
   "mail.n": "Jugadors que hi hem enviat fins ara: {n}",
   "mail.claim": "Reclama’l per afegir-hi el teu logotip i veure’n els jugadors per dia i país: {link}",
-  "mail.reply": "No cal res més. Per treure’l, respon."
+  "mail.reply": "No cal res més. Per treure’l, respon.",
+  "sp.lists": "Llistes",
+  "sp.new": "Llista nova",
+  "sp.name": "Nom de la llista",
+  "sp.join": "Uneix-te",
+  "sp.leave": "Surt",
+  "sp.share": "Comparteix",
+  "sp.delete": "Elimina",
+  "sp.embed": "Incrusta",
+  "sp.keep": "Desa aquest enllaç. Obre la teva llista per editar-la.",
+  "sp.taken": "Aquest nom ja està en ús.",
+  "sp.full": "Ja està plena.",
+  "sp.paste": "Enganxa el teu resultat"
 }

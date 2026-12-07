@@ -146,5 +146,17 @@
   "mail.on": "{game} je zdaj na {play}: {page}",
   "mail.n": "Doslej poslanih igralcev: {n}",
   "mail.claim": "Potrdi igro, dodaj logotip in poglej njene igralce po dnevih in državah: {link}",
-  "mail.reply": "Nič drugega ni potrebno. Če jo želiš odstraniti, samo odgovori."
+  "mail.reply": "Nič drugega ni potrebno. Če jo želiš odstraniti, samo odgovori.",
+  "sp.lists": "Seznami",
+  "sp.new": "Nov seznam",
+  "sp.name": "Ime seznama",
+  "sp.join": "Pridruži se",
+  "sp.leave": "Zapusti",
+  "sp.share": "Deli",
+  "sp.delete": "Izbriši",
+  "sp.embed": "Vdelaj",
+  "sp.keep": "Shrani to povezavo. Z njo lahko urejaš svoj seznam.",
+  "sp.taken": "To ime je že zasedeno.",
+  "sp.full": "Seznam je poln.",
+  "sp.paste": "Prilepi svoj rezultat"
 }

@@ -142,5 +142,17 @@
   "mail.on": "Mchezo {game} sasa uko kwenye {play}: {page}",
   "mail.n": "Wachezaji tuliowatuma huko hadi sasa: {n}",
   "mail.claim": "Dai mchezo huu ili uongeze nembo yako na uone wachezaji wake kwa siku na kwa nchi: {link}",
-  "mail.reply": "Hakuna kingine kinachohitajika. Ili kuuondoa, jibu tu."
+  "mail.reply": "Hakuna kingine kinachohitajika. Ili kuuondoa, jibu tu.",
+  "sp.lists": "Orodha",
+  "sp.new": "Orodha mpya",
+  "sp.name": "Jina la orodha",
+  "sp.join": "Jiunge",
+  "sp.leave": "Ondoka",
+  "sp.share": "Shiriki",
+  "sp.delete": "Futa",
+  "sp.embed": "Pachika",
+  "sp.keep": "Hifadhi kiungo hiki. Kinakuwezesha kuhariri orodha yako.",
+  "sp.taken": "Jina hili tayari linatumika.",
+  "sp.full": "Imejaa.",
+  "sp.paste": "Bandika matokeo yako"
 }

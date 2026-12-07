@@ -103,6 +103,8 @@ Running it again changes nothing that is already there except a starting game's 
 - **The kind pages' lines** (the same day): each kind page shows its own quiet line under its name (`seo.kind.<kind>`, 8 per
   language, e.g. "Azərbaycanca gündəlik söz oyunları: hər gün yeni oyun. ..."), and the line is the page's description, except
   on the Words page, which keeps `seo.words_d`.
+- **Titles and trail (chat Trail, 6 Dec 2026):** a language page's title is `{seo.daily} · {page name}`, a kind page's the first part of `seo.kind.<kind>` (up to its colon) and ` · {page name}` while it fits in 60 characters (`kindTitle` in `pages.js`; no colon, or the Words page: as before); JSON-LD: WebSite on the wall only, a BreadcrumbList on kind and game pages (`test/test_trail.mjs`).
+- **Links (chat Links, 6 Dec 2026):** a kind has real pages `/<lang>/<kind>/2/`, `/3/` … of `KIND_MAX` (60) games each in the API's order (More is a link that `portal.js` still takes over; page 1 alone keeps Logicers' own tiles; `/1/` goes to the kind, a page past the end is a 404; each page is in the language's sitemap); a game page shows the four games that follow it in the kind; the games that play inside Play (`insideOf`) come first in `rowOrder`, the inside page's rail and the dice (`DICE_INSIDE_MIN`); claim links are `nofollow` (`test/test_links.mjs`).
 - **Game pages are indexed** and every listed game's page is in its language's sitemap (`db.js indexable`). Hidden, dead and
   rejected games answer 410 with `noindex`; the inside page and the maker's page stay `noindex`.
 - **IndexNow:** `vars.INDEXNOW_KEY` in `wrangler.jsonc` (public by design; the Worker answers it at `/<key>.txt`). Every night
@@ -116,6 +118,157 @@ Running it again changes nothing that is already there except a starting game's 
   Play Logicers among them, marked "Ours". The list is `src/playdle.js` (`HUBS`, opened by hand on `PDL_CHECKED`): to change a
   number or a line, edit it there, set `PDL_CHECKED` and `PDL_CHECKED_TEXT` to the day, and push. Every page's foot links it,
   About names it, it is in `/sitemap-root.xml` and in IndexNow's first message. Tests: `test/test_playdle.mjs`.
+
+## Topics (chat Topics, 6 Dec 2026; claude/play-findability-6dec.md)
+
+People type a topic with "like Wordle" ("dle games anime"), so each topic has a page in those words: `/en/anime/`.
+- **The vocabulary** is `src/topics.js`: 26 topics (`anime movies tv video-games pokemon football basketball american-football
+  baseball hockey motorsport flags countries cities history science animals food cars books art math sudoku crossword chess
+  kids`; `football` is soccer), each with its English name and one line in the pattern of the kind lines; none has a kind's name.
+  English only for now (`TOPIC_LANGS`): another language opens when its names and lines are written there.
+- **A game's topics** (0 to 3) are in the table `tags (game, tag)`. They come from `seed/tags-<lang>-<n>.json`
+  (`[{ "url": "<the seed's address>", "tags": ["anime"] }]`, written by the chats Tag1 and Tag2; the import and the seed tests
+  leave these files out). After the deploy that has the table: `node scripts/tags.mjs` (checks and counts, sends nothing), then
+  `node scripts/tags.mjs --send` (asks for the admin key; `POST /admin/tags`, 200 a call). Sending again changes nothing; a
+  corrected file corrects (each game's topics become the file's). A deleted game takes its topics with it.
+- **A topic's page** opens once 12 listed games carry it (`TOPIC_MIN`): its name, its line, the games in row order (those that
+  play inside first), 60 a page as the kinds (`/en/anime/2/` …, More a link `portal.js` takes over), its title from the line
+  ("Daily anime games in English · Play English"), the line as description, the list and the trail in JSON-LD, every page in the
+  language's sitemap; under 12 games, or in another language: 404.
+- **Where they show:** one row of chips (names only) on `/en/` after From Logicers; on a kind page, under its line, the topics
+  that have games of that kind; on a game page, its topics beside its kind. Only topics with a page. Tests: `test/test_topics.mjs`.
+
+## Lists (chat Lists, 7 Dec 2026; claude/play-lists-6dec.md)
+
+A **list** is a named set of games at its own link, made by anyone with no sign-in: alone (my games, played in one run), shared
+(a teacher's set; a QR code on a classroom screen; an embed on another site), together (people join with a name; the table says
+who played today). On the page the word is List; in the code and the addresses it is `space` (`src/spaces.js` the server,
+`src/space_pages.js` the pages, plain until chat Look redraws them; `src/qr.js` the QR code). This section is the contract chats
+Look and Mine build on.
+
+**What a list has.** A code: 10 letters and digits drawn by the server from `23456789abcdefghjkmnpqrstvwxyz` (the rooms' alphabet).
+The link is the permission to see it. A name (1–40 characters), a line (0–60), the maker's name (0–30), the language of its words
+(the page it was made on; never changed), 1–40 games of Play in the maker's order (any language, Logicers' own too; a game taken off
+Play stays in the list's order and shows again if it comes back), joining on or off (on by default), live or hidden, featured or
+not. **The key** is drawn on the device when the list is made: 32 characters `[A-Za-z0-9_-]` (24 random bytes, base64url). The
+server keeps only HMAC-SHA256(`PORTAL_KEY`, `sp-key|<code>|<key>`) in `spaces.key_hash`, as `makers.key_hash` is kept; the same key
+in two lists makes two hashes. The key edits, adds a game, removes a member, deletes the list. A wrong key changes nothing (`key`,
+403); 20 wrong keys in ten minutes from one address: `busy`. The device always keeps the keys of the lists it made; the make sheet
+shows the edit link once: `/s/<code>/#k=<key>` (the part after `#` never reaches the server). **A member** joins with a name and a
+token drawn on the device (the key's shape), kept as HMAC of `sp-tok|<code>|<tok>`; the server gives it a public id of 8 letters.
+**Played**: a member's device sends its memberships with each `/api/hit`; a list that holds the game gets (member, game, the
+device's own day), taken only within one day of UTC's; the first mark of a day stands. Play cannot see a score inside another
+maker's game, so the table says played or not. **A result** (behind `SPACE_RESULTS`, `"0"` in `wrangler.jsonc` at the start: none
+taken, none shown): what the game gave, pasted by a member; other members see it only once they have played that game that day.
+
+**What the device keeps** (for Look and Mine to agree on): `localStorage["portal.lists"]` = `{ v: 1, made: { <code>: <key> },
+joined: { <code>: { tok, id, name } } }`. My Logicers carries it in its locked box as `logicers-play:lists` (chat Mine), merged both
+ways, so a list made on one device can be edited on another with the same code. How: "Lists in My Logicers" below.
+
+**For Look (the device).** `/api/hit` carries `sp` (the joined lists only, `[[code, tok], …]`) and `day` (portal.js `localDay()`).
+A list's run crosses languages, and the inside page's Next game reads `portal.run` only for its own language (`paintInside`:
+`r.lang === LANG`): the list's page must hand the run over so that check passes for each game (for example `portal.run` written
+with each opened game's language, or a list's run kept apart and read there too). The list's page draws its actions hidden; space.js
+shows them. Nothing on these pages may use a word beyond Play's and the 12.
+
+**On the device (chat Look, 7 Dec 2026).** `portal/a/space.js` and `space.css` (a list's page loads them; a language's, kind, topic and game page name them in the data's `sp` and portal.js loads them when New list or add to a list is tapped); portal.js draws the device's lists after New list on a language's page at once from `portal.spc` (this device's cache of each list's name, count and first coins; never synced), then from `/api/sp/few`, shows add to a list (`.game-sp`, `.tile-sp`) where the device holds a key, sends `sp` and `day` with each play, and lets the inside page's Next game follow a list's run (`portal.run` with `sp` and `name`) in any language, its back button to the list; tests `test/test_look.mjs`, browser `portal/tests/check.py --only-look`.
+
+**Calls.** POSTs come from Play's own pages only (the Origin rule, `origin`), as JSON of at most 8 KB; answers are `{ ok: true, … }`
+or `{ ok: false, e, field?, game? }`. A day is `YYYY-MM-DD`, the device's own, taken within one day of UTC's (else `field` with
+`field: "day"`); none given: UTC's.
+
+| Call | Body or query | Answer and errors |
+|---|---|---|
+| `POST /api/sp/make` | `{ key, lang, name, games, line?, maker?, join? }` (`join` 1 or 0) | `{ code, page }`; one card in the queue (kind `space`, filter Lists). `field` (with `field`: `key lang name line maker games join`), `link` and `words` (with `field`), `nogame` (with `field: "games"` and the `game`: not listed), `full` (409, more than 40 games), `busy` (429: 10 lists a day from one address, 2,000 a day over everyone, 20 an hour in one running copy), `server` (503: `PORTAL_KEY` unset) |
+| `POST /api/sp/edit` | `{ code, key, name?, line?, maker?, games?, join? }` | `{}`; the same rules as make; a change of the name, line or maker's name writes a card, a change of the games or the switch does not. `key` (403), `gone` (404), `hidden` (410), `busy` |
+| `POST /api/sp/add` | `{ code, key, game }` | `{ n }` (games now); the game at the end, once (already there: nothing changes). `field`, `nogame`, `full` (409), `key`, `gone`, `hidden`, `busy` |
+| `POST /api/sp/delete` | `{ code, key }` | `{}`: the list, its members, marks and cards, at once (a hidden list too). `key`, `gone`, `busy` |
+| `POST /api/sp/join` | `{ code, tok, name }` | `{ member, name }`; the same token again renames (if the name is free). The name: 1–20 characters, the rooms' name rule (`server/rooms/worker.js` `nameOk`: none of the characters of markup, paths or links, no control or zero-width character, one character that is not a space, `'`, `.` or `-`), no link, Play's blocklist in the list's language; no two alike once folded (NFKC, lower case, no spaces). `field` (`tok`, `name`), `link`, `words`, `taken` (409), `full` (409: 300 members), `nojoin` (403: joining is off), `gone`, `hidden`, `busy` (300 joins in ten minutes and 600 a day from one address: a school is one address), `server` |
+| `POST /api/sp/leave` | `{ code, tok }` | `{}`: the member and its marks, at once (a hidden list too). `nomember` (403) |
+| `POST /api/sp/kick` | `{ code, key, member }` | `{}`: the key removes a member and its marks. `field` (`member`), `key` |
+| `POST /api/sp/table` | `{ code, tok? \| key?, day? }` | `{ day, me, games, members: [{ id, name, you, n, ticks, streak }] }`: for a member (`me` its id) or the key (`me` null); `games` the list's listed games; `n` how many of them the member played that day, `ticks` which; `streak` the days in a row with one played, ending that day (or the day before, while today is still to play); me first, then by `n`, then `streak`, then the name. `nomember` (403: neither a member nor a key), `key`, `field`, `gone`, `hidden`, `busy` |
+| `POST /api/sp/member` | `{ code, tok? \| key?, member, day? }` | `{ day, member: { id, name }, ticks, results: { <game>: text } }`: one member's games of the day; `results` only with `SPACE_RESULTS` `"1"`, only for a member asking (not the key), and only the games the asker has played that day (its own: all). `nomember` (404: no such member), as table |
+| `POST /api/sp/result` | `{ code, tok, game, text, day? }` | `{}`: a member's result for a game of the list on its day (the mark too, if the play was not counted here); again: it replaces its own; `text: ""` takes it off. The text: links taken out first (a share text often ends with its address), then at most 300 characters and 15 lines, no `@`, no 7 digits in a row, Play's blocklist. `noresults` (404: `SPACE_RESULTS` is not `"1"`), `field` (`text`, `day`), `words`, `link`, `nogame` (not in the list, or off Play), `nomember` |
+| `POST /api/sp/report` | `{ code }` | `{}`: one card for Khayyam (one open at a time a list). `busy` (20 in ten minutes from one address) |
+| `GET /api/sp/<code>` | | `{ space: { code, name, line, maker, lang, join, members, featured, results, page, games: [{ id, slug, lang, name, kind, url, page, ring, pic, logo, inside, daily, logicers }], run: [{ id, url, inside, lang }] } }`: counts as opened. `hidden` (410), `gone` (404), `busy` (600 unknown codes an hour from one address: a school is one address) |
+| `GET /api/sp/few` | `?c=<code>,<code>…` (at most 20) | `{ lists: [{ code, name, n, coins: [{ id, kind, ring, pic, logo }] }], hidden: [codes], gone: [codes] }`: the device's own and joined lists beside Yours, each with its first 4 coins, in the order asked; not counted as opened |
+| `POST /api/hit` | `{ game, id, sp?: [[code, tok], …], day? }` (at most 20 pairs) | as before (`{ counted }`); each live list the device is a member of that holds the game, a listed one, gets the day's mark. A robot, a wrong token, a hidden list, a day more than one away: no mark |
+| `POST /admin/queue` | `{ key, filter: "lists", before? }` | `{ cards: [{ space: true, code, name, line, maker, lang, games, members, join, state, featured, made, edited, opened, page, rows: [{ id, text, made }] }], next, open: { …, lists } }`: the lists with an open card (`made: …`, `edited: …`, `report`), oldest first, then the featured, then the hidden; 20 a page; both keys |
+| `POST /admin/space` | `{ key, code, action }` | `{ role, card }`, or `{ deleted }` for `delete`. `done` (both keys: its cards closed); `hide` (its page and embed answer 410, "Nothing here."), `show`, `feature`, `unfeature`, `delete` (the admin key: `admin_only`, 403). `action`, `gone`, `key`, `busy` |
+
+**Pages.**
+- `/s/<code>/` (`/s/<code>` 301 to it): the list's name, maker, line; Play (a real link to the first game of the run: its inside
+  page where it plays inside Play, else its own site in a new tab; portal.js counts it, `data-hit`); the games as Play's tiles in
+  the maker's order (Save on each); the actions drawn hidden for the device's script, `[data-sp="save share join leave report edit
+  embed delete"]`; `#sp-today`, `.space-qr` (the QR code) and `#sp-table` empty for it. Title `{name} · {page name}`; canonical;
+  `noindex` (meta and `X-Robots-Tag`) unless featured; CSP as every public page (never framed); never kept by the edge (an edit is
+  live at once, a hidden list answers 410 at once). Hidden: 410 "Nothing here." in the list's language; none: 404. The page's data
+  (`#pl-data`): `page: "space"`, `space: { code, lang, join, results, featured, games }`, `run`, `share` (the link), `qr`, `embed`
+  (the HTML to copy: the frame and a plain link under it, the name escaped), and the words: the page's, the 12 `sp.*`, `claim.copy`,
+  `claim.copied` (Copy, Copied) and `maker.e_blocked` ("Some of these words can't be used here.").
+- `/s/<code>/embed/`: the name and up to 8 coins in a small frame, one link to the list on Play in a new tab; no script; CSP
+  `default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors *`
+  and no `X-Frame-Options` (any site may frame it); `noindex`; kept by a browser 5 minutes; nothing counted but the list's day of
+  being opened. Hidden: 410; none: 404.
+- `/s/<code>/qr.svg`: the list's link as a QR code (byte mode, error correction M, the smallest version: 3 for a list's link), black
+  on white, `default-src 'none'; sandbox`, kept a day; drawn from the code alone (the database is not asked).
+- A language's page: its featured lists (`.row-spaces`, under Yours), for everyone; they are indexed and in the language's
+  sitemap. About has a paragraph on what a list keeps and how to delete it.
+
+**Words.** Twelve new keys at the end of `words/en.json`, outside the page set (a language without them shows English, key by key):
+`sp.lists sp.new sp.name sp.join sp.leave sp.share sp.delete sp.embed sp.keep sp.taken sp.full sp.paste`. The words chats Wl1–Wl3
+write them after each file's last key, all 12 in that order, within the lengths of `SP_WORD_MAX` (`test/test_sp_pages.mjs` holds
+every file to it). Everything else on a list's pages is a word Play has.
+
+**Kept.** `spaces` (the list), `spaces_members` (id, the token's keyed hash, name, its folded form, when), `spaces_marks` (list,
+member, game, the device's day, when, the result): marks and results of this month and the last (UTC), deleted by the nightly tidy
+(`cron.js`, part `spaces`); a member who leaves (or is removed) goes at once with its marks; the key or the admin deletes a list whole;
+a list nobody opened (its page, its embed or `GET /api/sp/<code>`) for 365 days goes whole. No email, no address: the brakes
+(`util.js` `BRAKE` `sp*`, in memory) and the caps per address and day (`nets`: `sp-make` 50, wide for a school of many teachers (Khayyam, 7 Dec 2026), `sp-join` 600) and over everyone
+(`caps`: `spmake` 2,000, `spreport` 2,000). Tests: `test/test_sp.mjs` (the calls) and `test/test_sp_pages.mjs` (the pages, the embed,
+the QR code read back by a decoder of the test's own, featuring, the queue, the words).
+
+## Studio games on Play (chat Own, 7 Dec 2026; claude/play-lists-6dec.md)
+
+Games made in the Logicers Studio (by.logicers.com) show on Play's language pages as listed games. The Studio's own directory,
+`GET https://by.logicers.com/list?from=&n=` (n up to 100, `next` to page on), is the truth: **off there, off here**. The code is
+`src/studio_in.js`; the nightly job runs it as the part `studio` (before New closes and the languages open).
+
+**The switch.** `STUDIO_IN` in `wrangler.jsonc`, `"0"` until Khayyam turns it on: `"0"` reads nothing and writes nothing (the night
+says `{ on: false }`). `POST /admin/studio { key, dry? }` (the admin key only) with `dry: true` shows what a night would do and
+writes nothing, even while `"0"`: `{ add: [{ lang, name, maker, slug, url, kind, daily }], show, hide, update, skipped, clash, partial }`.
+Without `dry`, `"0"` answers `{ ok: true, off: true }` and `"1"` runs the night now. A list that cannot be read answers 502 with
+`e`: `studio_status`, `studio_fetch`, `studio_json`, `studio_shape`, `studio_next` or `studio_big`.
+
+**What a Studio game is here.** A row of `games` like any other, no new column and no new table. `source` `studio`; `id`
+`st-` and 16 hex digits of SHA-256 of `studio:<maker>/<game>` (so it is the same row every night, and within the 40 characters
+every id route takes); `lang` the Studio's (en it tr es pt fr); `name` the title; `maker` the maker's Studio name; `url`
+`https://by.logicers.com/<maker>/<game>/`, **always built here from the two validated slugs, never taken from the answer**;
+`daily` 1 for the mode `daily`, 0 for `open`; `kind` once, from the template (number, line: numbers; pick, read, picture: knowledge;
+rank and any other: other), and a kind, line or logo Khayyam sets on the card stays; `line` empty (a line would be a new word, so
+`listable` asks none of a Studio game); `slug` from the title, free in the language, kept for life (a new title changes the name,
+not the address); listed at once with the New ribbon.
+
+**Always inside.** `frame` 1 and `frame_at` the Studio's origin. The Studio's game page may be framed by logicers.com alone; only
+`/<maker>/<game>/embed/` may be framed by any site, so the inside page frames `<url>embed/` (`db.js` `frameSrc`) and its CSP
+`frame-src` is the Studio's origin. The game's page on Play links the maker's name to the maker's Studio page,
+`https://by.logicers.com/<maker>/` (`db.js` `studioMaker`; the maker's slug is the first part of the address), shows the contact
+line and not the claim button (a Studio game is not claimed on Play: `/claim/?g=` and the claim API refuse it), and names the maker
+in its JSON-LD. The nightly look (`cron.js`) and `POST /admin/frames` leave a Studio game alone (the list says if it lives, and
+the game's page cannot be framed, so a look would read the frame wrong). `frame_off` is Khayyam's and is never touched.
+
+**The night.** Read the whole list (30 pages of 100 at most). Skip an entry whose maker or game slug, language, title or maker's name
+is not right, or hits the blocklist (`skipped`). Add what is new (a game that someone sent by the add form at the same address is
+left as it is and counted as `clash`). Update the name, maker, daily and language of what is listed. Show again what the sync hid
+and the Studio lists again. Hide what is listed here and not in the list. `check_state` is the marker: `studio` while listed by the
+sync, `studio-off` when the sync hid it (with `off_at`); Khayyam's own hide leaves `studio`, so the night does not show it again,
+and a game Khayyam shows that is off in the Studio is hidden again the next night. **A list that cannot be read changes nothing**
+(a status, a page that is not JSON, `ok` not true, a wrong shape, a page number that does not move, no answer); **a list cut by the
+page limit (`partial`) adds and updates what it read and hides nothing**; an empty list that was read whole is the truth: every
+Studio game goes off. A night that changed something writes one closed `act` card (`studio: +2, updated 0, shown 0, hidden 1`); a
+quiet night writes nothing. To take a Studio game off for good, hide it: a deleted row is added again while the Studio lists it.
+
+Tests: `test/test_own.mjs`.
 
 ## Deploy again
 
@@ -173,6 +326,51 @@ device. Beside the flame, Logicers' mark leads to My Logicers (in the page's lan
 the Logicer number where it fits. When logicers.com does not answer, the page is as before. Locally: `--var BRIDGE:http://127.0.0.1:4197/portal/bridge.html`
 (taken only with `ALLOW_ORIGINS` `localhost`), and `node portal/tests/me-site.mjs` serves logicers.com there (check.py section 18
 starts it itself).
+
+## Lists in My Logicers (chat Mine, 7 Dec 2026; claude/play-lists-6dec.md)
+
+The keys of the lists a device made and its memberships in the lists it joined ride in My Logicers' locked box beside Yours, so a
+list made on one device is edited on another with the same code. The same bridge, the same box, the same way; the My Logicers
+Worker did not change (it never reads the box).
+
+- **The record** (`lmClean`/`lmMerge`, the same text in `portal/a/portal.js` and `assets/js/me.js`, between `lists-merge: from here`
+  and `to here`): `{ v: 1, made: { <code>: { k: key, n: the list's name, t } }, joined: { <code>: { tok, id, name: the member's name,
+  n: the list's name, t } }, off: { made: { <code>: when }, joined: { <code>: when } } }`. `t` is when the entry last changed
+  (ms); `off` says a list was deleted (made) or left (joined) at that time. `portal.lists` itself stays as Look wrote it (`readLists`
+  keeps only `v`, `made`, `joined`).
+- **The merge:** of one list's two entries the later `t` wins, a tie is the merging side's (`b`); an entry older than its list's
+  `off` loses to it (so a list deleted or left on one device does not come back from a device that missed it), an entry made at that
+  very moment stays (a key is never lost on a tie); an entry with no time (a device from before the times) has `t` 1 and loses to
+  any end; a list's name is filled in, never blanked; times are cut to a day past now; at most 60 lists of each kind and 60 times off
+  (the newest), off forgotten after 400 days. The same two lists on two devices are one membership: the later join wins, so both
+  devices act as one member (the other member row stays on the list's table until a member is taken out).
+- **The bridge** (`portal/bridge.js`): `hello` answers `lists` (the copy kept on logicers.com, `null` when none) beside `play`, only
+  with a code; `put` takes `{ play }`, `{ lists }` or both, each merged into its own key (`logicers-play:mine`, `logicers-play:lists`),
+  only with a code, and answers the merged copies. An older `me.js` (a page cached from before) leaves the lists for the next page.
+- **My Logicers' script** (`assets/js/me.js`): `logicers-play:lists` goes in `open.lists`, never in the open record (the keys, codes,
+  tokens and names are not on the server in plain: `test/test_mine_lists.mjs`, `me/tests/lists.test.mjs`); merged on the phone
+  (`writeLists`, `mergeOpen`); when the box is too big for My Logicers' cap the lists go last (after Yours, the recent days and the
+  check-ins' answers); Exit takes the key off the phone. `LogicersMe.lists()` and `listsMerge` are for the page and the bridge.
+- **On the device** (`portal/a/portal.js`, after Look's `lists-store` block, which is untouched): `portal.lsync` (never synced)
+  notes when each entry last changed, so a merge can tell a new entry from an old one: `window.PL.saveLists` (what `space.js`
+  calls) is the same write followed by a look at what changed (new, changed, named, gone: stamped now; a device with no note yet
+  stamps what it holds `t` 1). The list's name is the one `portal.spc` caches. A language page's `hello` merges what the bridge
+  keeps into `portal.lists` (new lists and a changed membership written, an ended list taken off, the row drawn again) and sends
+  the merged copy back when it holds something the bridge did not; `mePut` sends `lists` only when the device has some (or a time
+  off). A list's own page has no frame (its CSP), so a change made there is stamped when it is made and reaches My Logicers at the
+  next language, kind or game page.
+- **My Logicers' page** (`me/me.js`): in the part "Play Logicers", under the saved games, the row **Lists** (the word is Play's own
+  `sp.lists` in the six languages, key `play.lists`; nothing else is new, `play.note` is as it was): one tile per list (its name, or
+  its code where the device has never seen the name), the lists made here first, then the joined, the newest first, 20 at most. A
+  list made here opens `https://play.logicers.com/s/<code>/#k=<key>` (the edit link: the key after `#` never reaches a server, and
+  the page adopts it once the server confirms it, as for any edit link; so the phone can edit the list at once, before a page of Play
+  has handed over the keys); a joined list opens plain. A phone with lists and no saved game shows the part too.
+- **Tests:** `test/test_mine_lists.mjs` (merge text, rules, cleaning, caps, the properties; the device's code run as the page runs
+  it; two devices and the box end to end; the sources; the words) and `node me/tests/lists.test.mjs` (the real bridge and the real
+  scripts in Chrome: nothing without a code, the box only, two phones, delete and leave, the cap, Exit, six languages at 320 px,
+  light and dark); `node me/tests/lists-live.test.mjs` runs Play's real language page (the real Worker in that process) with the real bridge and
+  My Logicers on two phones with one code: made and joined lists reach the other phone, a deletion and a leaving come back, a change
+  made on a list's own page goes at the next language page. Neither is part of `npm test`; both need Chrome).
 
 ## Play it here (chat Inside, 27 Nov 2026; claude/play-here-27nov.md)
 
@@ -326,7 +524,7 @@ holds Yours in My Logicers, each test failing before it: the bridge's one frame 
 game page and of no other page (a local address only in a local run); the bridge's own page (noindex, its own CSP, its script
 stamped, not uploaded); Logicers' mark beside the flame and My Logicers' address in the page's language or English; the merge,
 one text in Play's page script and My Logicers' script (a saved game never lost, a streak never lowered, an unsave made later
-wins, what goes is cleaned). The two browsers with one code: `node me/tests/play.test.mjs` and check.py section 18. D1 is Node's
+wins, what goes is cleaned). The two browsers with one code: `node me/tests/play.test.mjs` and check.py section 18. `test/test_mine_lists.mjs` (chat Mine, 7 Dec 2026) holds Lists in My Logicers, each test failing before it (see that section); its browser twin is `node me/tests/lists.test.mjs`. D1 is Node's
 own SQLite (`test/d1shim.mjs`, as in the Studio); the web the checks open is a stand-in (`test/lib.mjs`). `test/test_q3.mjs`
 (chat Q3, 27 Nov 2026, the check of wave 3) holds its fixes, each test failing before it: the page's name and the wall's names
 never cut inside a word; Hindi typed without the nukta (ज़ is ज) in search; Welsh's "Last 90 days" within its 20 characters.
@@ -371,6 +569,7 @@ Pages (HTML, rendered by the Worker, cached at the edge 5 minutes; the numbers c
 |---|---|
 | `/` | the wall: "{games} games in {languages} languages" (the sum and the count of its tiles, a link to the race), Play Logicers, today's players in every language, the race's first eight coins (More: `/langs/`), one tile per open language |
 | `/<lang>/` | Play Español: today's players (from 1), Yours (filled on the device), From Logicers (where Logicers lacks the language: the English games, one line, The Club first), one row per kind (12 tiles, then More), Wanted |
+| `/<lang>/<topic>/` | a topic's games (chat Topics: English only, from 12 listed games; see Topics), paged as the kinds |
 | `/<lang>/<kind>/` | Logicers' games of that kind first (two where they are English), then every game of one kind (`words numbers maps knowledge music screen sport other`); none: 404 |
 | `/<lang>/g/<slug>/` | one game (indexed and in its language's sitemap since 29 Nov 2026; before, only a claimed game with the maker's own line and a logo; a claimed game shows its players by day for 90 days and by country); taken off (hidden, dead, rejected): 410 |
 | `/<lang>/g/<slug>/play/` | the game inside Play Logicers (chat Inside): one slim bar over the game's own page in a sandboxed frame; `noindex`; a game that cannot play inside: 302 to its page, else 404 |
@@ -396,7 +595,7 @@ pages (the Origin `https://play.logicers.com`); the queue's POSTs may also come 
 | Call | Body or query | Answer |
 |---|---|---|
 | `GET /api/langs` | | `{ day, today, langs: [{ code, name, play_word, endonym, dir, games, today }] }` |
-| `GET /api/<lang>/games` | `kind`, `from`, `n` (≤100), or `ids=a,b,c` (Yours) | `{ games: [{ id, slug, name, kind, line, maker, url, page, ring, new, slot, sold, logicers, en, today, all, daily }], next }`, in row order (`daily` 1 or 0: chat Beyond) |
+| `GET /api/<lang>/games` | `kind` or `topic` (a topic's page, chat Topics), `from`, `n` (≤100), or `ids=a,b,c` (Yours) | `{ games: [{ id, slug, name, kind, line, maker, url, page, ring, new, slot, sold, logicers, en, today, all, daily }], next }`, in row order (`daily` 1 or 0: chat Beyond) |
 | `GET /api/<lang>/dice` | none | `{ games: [[id, address], ...] }`: every listed daily game of the language (Logicers' own only where Logicers has the language; since chat Beyond, never one marked daily 0), at most 4000 in id order (2000 until chat Q5, 4 Dec 2026); the page picks one at random on the device for the dice. Kept by the edge 5 minutes |
 | `GET /api/<lang>/names` | none | `{ games: [[id, where, name, maker, kind, pic], ...] }` (chat S, search): every game the language's page can show, in its order (From Logicers, then the kind rows), no numbers; `where` is the slug of a maker's game (its page here) or the address of one of Logicers' own; `pic` a maker's logo (`/p/...`), a Logicers drawing's key, or null. The page fetches it once, when search opens, and matches on the device. Kept as the dice; a closed language: 404 `nolang` |
 | `POST /api/miss` | `{ lang, q }` | `{ kept }` (chat S): a search that found nothing, sent once per term and page view by the page. Kept in its matched form (`src/search.js` `fold`), at most 40 characters, counted per language and UTC day in `misses`; dropped when it holds `@`, `://` or 6 digits in a row; no device id, no address; at most 30 a day from one address (`nets`); deleted after 90 days (the nightly job); e `nolang`, `bad`, `busy` |
@@ -418,6 +617,7 @@ pages (the Origin `https://play.logicers.com`); the queue's POSTs may also come 
 | `POST /admin/act` | `{ key, game, action, fields?, reason? }` | `{ role, card, opened }` |
 | `POST /admin/import` | `{ key, games: [{ name, url, lang, kind, line, maker?, checked?, daily? }] }` (≤500) | `{ added, updated, skipped: [{ i, e }], opened }` (`daily` 1 or 0, none: 1; a seed already there gets it only when the seed says it) |
 | `POST /admin/frames` | `{ key, games: [{ id, result: "yes"\|"no", final? }] }` (<=500; the admin key only) | `{ ok, set, skipped: [{ i, e }] }` |
+| `POST /admin/tags` | `{ key, games: [{ url, tags: [topic, ...], lang? }] }` (<=500; the admin key only; `lang` none: `en`) | `{ ok, set, tags, skipped: [{ i, e }] }` (e `url lang tags tag twice nogame`); each game's topics become the list |
 
 Actions (chat J adds `nocrown`, admin key: the game of the week's crown taken off, its card closed; `pic_ok`, `pic_no`, `pic_off`, both keys: the waiting logo shown or refused, the shown one taken off — Done leaves a waiting logo open; `told`, admin key: the To tell email is sent): `list` and `show` (need kind, name, line ≤ 60 characters and lang), `reject` (with `reason`: `notdaily notgame
 broken unsafe copy other`), `leave`, `edit`, `done` — both keys; `hide`, `delete`, the `url` of a game that has been on the
@@ -538,7 +738,9 @@ the one shown, `games.pic`), and when the To tell email went (`games.told_at`); 
 nothing, as words only (`misses`: the day, the language, the term as it was compared, how many times; chat S), 90 days; and the hosts
 that answered 429 or 503 to the nightly look (`throttled`: the host, the nights in a row, the last day, the status; chat F2), 30
 days after the last. A sender's name and email
-stay while the game may be listed and go 90 days after it is rejected, hidden or dead (at once with a delete).
+stay while the game may be listed and go 90 days after it is rejected, hidden or dead (at once with a delete). Lists (chat Lists): see
+Lists above (a list's words and games, its members' names and the keyed hashes of their tokens and its key, the days they played, this
+month and the last).
 
 ## A new language
 

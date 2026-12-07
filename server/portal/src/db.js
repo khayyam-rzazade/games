@@ -56,6 +56,17 @@
                   known: an older row, taken as 1 (isDaily). Set by the seed (its "daily"), by the add sheet's switch ("New puzzle
                   every day", on by default) and by the queue's cards (both keys); the nightly look never changes it. From place 3
                   of a row the daily games come first (rowOrder); the dice and My run take daily games only (DICE_DAILY, portal.js)
+   Chat Topics, 6 Dec 2026 (claude/play-findability-6dec.md, "Topics"; topics.js):
+     tags         a game's topics, one row each (game, tag), at most TOPIC_MAX a game, only from the vocabulary (topics.js TOPICS);
+                  written by POST /admin/tags (scripts/tags.mjs --send), which replaces a game's set; deleted with the game. A topic
+                  of a language in TOPIC_LANGS has its page (/<lang>/<topic>/) once TOPIC_MIN listed games carry it
+   Chat Lists, 7 Dec 2026 (claude/play-lists-6dec.md; src/spaces.js says what each column holds and for how long):
+     spaces         a list: its code, name, line, maker's name, language, games (a JSON array of ids, the maker's order), the keyed
+                    hash of its key, joins (1 joining on), state (live, hidden), featured, made, edited, opened (the UTC day it was
+                    last opened: a list nobody opens for 365 days goes)
+     spaces_members a member: its public id, the keyed hash of its token, its name and the name folded (unique in a list), joined
+     spaces_marks   (list, member, game, the device's day) of a play counted from Play, and the result pasted, if any; this month
+                    and the last
    Chat F2, 27 Nov 2026 (one site at a time in the nightly look, cron.js):
      throttled    the hosts (games.host) that answered 429 or 503 to the nightly look: how many nights in a row (`nights`,
                   counted by calendar day), the UTC `day` of the last and the `status`. Their games go first the next night; at
@@ -65,6 +76,7 @@ import { clock, utcDay, dayAdd, weekOf, DAY } from "./util.js";
 import { LOGICERS } from "./logicers.js";
 import { CODES } from "./langs.js";
 import { norm } from "./check.js";
+import { topicsOn, isTopic, inOrder, TOPICS, TOPIC_MIN } from "./topics.js";
 
 export const KINDS = ["words", "numbers", "maps", "knowledge", "music", "screen", "sport", "other"];
 export const STATUSES = ["waiting", "listed", "rejected", "hidden", "dead", "left"];
@@ -143,6 +155,21 @@ export const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS misses (day TEXT NOT NULL, lang TEXT NOT NULL, q TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (day, lang, q))`,
   `CREATE TABLE IF NOT EXISTS throttled (host TEXT PRIMARY KEY, nights INTEGER NOT NULL, day TEXT NOT NULL, status INTEGER NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS marks (k TEXT PRIMARY KEY, at INTEGER NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS tags (game TEXT NOT NULL, tag TEXT NOT NULL, PRIMARY KEY (game, tag))`,
+  `CREATE INDEX IF NOT EXISTS tags_tag ON tags (tag, game)`,
+  `CREATE TABLE IF NOT EXISTS spaces (code TEXT PRIMARY KEY, name TEXT NOT NULL, line TEXT NOT NULL DEFAULT '', maker TEXT NOT NULL DEFAULT '',
+     lang TEXT NOT NULL, games TEXT NOT NULL DEFAULT '[]', key_hash TEXT NOT NULL, joins INTEGER NOT NULL DEFAULT 1, state TEXT NOT NULL DEFAULT 'live',
+     featured INTEGER NOT NULL DEFAULT 0, made INTEGER NOT NULL, edited INTEGER, opened TEXT NOT NULL)`,
+  `CREATE INDEX IF NOT EXISTS spaces_featured ON spaces (featured, lang)`,
+  `CREATE INDEX IF NOT EXISTS spaces_opened ON spaces (opened)`,
+  `CREATE TABLE IF NOT EXISTS spaces_members (space TEXT NOT NULL, id TEXT NOT NULL, tok TEXT NOT NULL, name TEXT NOT NULL, folded TEXT NOT NULL,
+     joined INTEGER NOT NULL, PRIMARY KEY (space, id))`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS spaces_members_tok ON spaces_members (space, tok)`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS spaces_members_name ON spaces_members (space, folded)`,
+  `CREATE TABLE IF NOT EXISTS spaces_marks (space TEXT NOT NULL, member TEXT NOT NULL, game TEXT NOT NULL, day TEXT NOT NULL, made INTEGER NOT NULL,
+     result TEXT, PRIMARY KEY (space, member, game, day))`,
+  `CREATE INDEX IF NOT EXISTS spaces_marks_day ON spaces_marks (space, day)`,
+  `CREATE INDEX IF NOT EXISTS spaces_marks_old ON spaces_marks (day)`,
 ];
 /* indexes on columns an older database gets from MIGRATE: made after it */
 export const AFTER = [
@@ -265,14 +292,21 @@ export async function capOk(env, kind, max) {
    game keeps place 2; the second newest joins the earned order where its players put it. Place 1 is marked slot 1 in what
    the pages get (drawn with a filled ring), from day one. `week`: { id: players in the last 7 days }.
    Chat Beyond, 3 Dec 2026: from place 3 the daily games come before the rest (isDaily), then the order above; places 1 and 2 stay
-   the newest, daily or not. */
+   the newest, daily or not.
+   Chat Links, 6 Dec 2026 (Khayyam: "games that do not open inside Play are pushed down"): the games that play inside Play (insideOf)
+   come first. The sold place stays first; the New places go to the newest games that play inside (to the newest of all only where
+   the row has none, so a row of games not looked at yet is ordered as before); then every game that plays inside, in the order
+   above (daily first, then the week's players, the listing date, the name); then the others in that same order. A game whose look
+   has not run (frame NULL) is one of the others until the nightly look reaches it. Logicers' own rows are not ordered here. */
 export function rowOrder(games, week) {
   week = week || {};
   const byNew = (a, b) => (b.listed_at || 0) - (a.listed_at || 0) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+  const plays = (g) => (insideOf(g) ? 0 : 1);
   const sold = games.filter((g) => g.slot === 1).sort(byNew)[0] || null;
   const rest = games.filter((g) => g !== sold).sort(byNew);
-  const news = rest.slice(0, sold ? 1 : 2);
-  const earned = rest.slice(news.length).sort((a, b) => (isDaily(b) ? 1 : 0) - (isDaily(a) ? 1 : 0) || (week[b.id] || 0) - (week[a.id] || 0)
+  const inside = rest.filter((g) => plays(g) === 0);
+  const news = (inside.length ? inside : rest).slice(0, sold ? 1 : 2);
+  const earned = rest.filter((g) => !news.includes(g)).sort((a, b) => plays(a) - plays(b) || (isDaily(b) ? 1 : 0) - (isDaily(a) ? 1 : 0) || (week[b.id] || 0) - (week[a.id] || 0)
     || (a.listed_at || 0) - (b.listed_at || 0) || String(a.name).localeCompare(String(b.name)) || (a.id < b.id ? -1 : 1));
   return (sold ? [sold] : []).concat(news, earned).map((g, i) => Object.assign({}, g, { place: i + 1, sold: g === sold }));
 }
@@ -288,11 +322,33 @@ export const crownWeek = (t) => dayAdd(weekOf(t), -7);
 export const crownStmt = (env, lang) => st(env, "SELECT lang, game FROM gotw WHERE week = ? AND off = 0" + (lang ? " AND lang = ?" : ""), ...[crownWeek()].concat(lang ? [lang] : []));
 export const crownSet = (rows) => new Set(rows.map((r) => r.game));
 
-/* ---- what a language page needs, in one database call ---- */
-export async function langData(env, lang, lgLang) {
-  const day = utcDay(), from = dayAdd(day, -6);
-  const [games, today, week, lg, views, crown, dice, race] = (await env.DB.batch([
-    st(env, `SELECT id, slug, lang, name, kind, line, maker, url, listed_at, new_until, slot, hits, pic, maker_id, daily FROM games
+/* ---- topics (chat Topics, 6 Dec 2026; topics.js) ----
+   the topics of a language with their listed games, by kind: rows (tag, kind, n). Logicers' own games carry none. */
+export const topicCountStmt = (env, lang) => st(env, `SELECT t.tag, g.kind, COUNT(*) AS n FROM tags t JOIN games g ON g.id = t.game
+     WHERE g.lang = ? AND g.status = 'listed' AND g.source <> 'logicers' GROUP BY t.tag, g.kind`, lang);
+/* rows of topicCountStmt -> the topics that have a page (TOPIC_MIN listed games or more), most games first (ties in the vocabulary's
+   order), each { tag, n, kinds: { kind: n } } (a game of no known kind counts in "other", as the rows count it) */
+export function topicList(rows) {
+  const m = new Map();
+  for (const r of rows) {
+    if (!isTopic(r.tag)) continue;
+    const t = m.get(r.tag) || { tag: r.tag, n: 0, kinds: {} }, k = KINDS.includes(r.kind) ? r.kind : "other";
+    t.n += r.n; t.kinds[k] = (t.kinds[k] || 0) + r.n;
+    m.set(r.tag, t);
+  }
+  return [...m.values()].filter((t) => t.n >= TOPIC_MIN).sort((a, b) => b.n - a.n || TOPICS.indexOf(a.tag) - TOPICS.indexOf(b.tag));
+}
+const topicIdsStmt = (env, lang, topic) => st(env, `SELECT t.game FROM tags t JOIN games g ON g.id = t.game
+     WHERE t.tag = ? AND g.lang = ? AND g.status = 'listed' AND g.source <> 'logicers'`, topic, lang);
+
+/* ---- what a language page needs, in one database call ----
+   Chat Topics: where the language has topics (topics.js TOPIC_LANGS), the same call also brings its topics (topics: topicList) and,
+   for a topic's page (topic), that topic's games in row order (topicGames: rowOrder over the topic's games alone, with the same
+   week's players as the kinds' rows, so the API's topic order is the page's) */
+export async function langData(env, lang, lgLang, topic) {
+  const day = utcDay(), from = dayAdd(day, -6), tl = topicsOn(lang), tp = tl && isTopic(topic);
+  const res = (await env.DB.batch([
+    st(env, `SELECT id, slug, lang, name, kind, line, maker, url, listed_at, new_until, slot, hits, pic, maker_id, daily, status, source, frame, frame_off FROM games
        WHERE lang = ? AND status = 'listed' AND source <> 'logicers'`, lang),
     st(env, `SELECT c.game, SUM(c.n) AS n FROM counts c JOIN games g ON g.id = c.game
        WHERE c.day = ? AND ((g.lang = ? AND g.status = 'listed') OR (g.source = 'logicers' AND g.lang = ?)) GROUP BY c.game`, day, lang, lgLang),
@@ -302,8 +358,10 @@ export async function langData(env, lang, lgLang) {
     st(env, "SELECT n FROM views WHERE lang = ? AND day = ?", lang, day),
     crownStmt(env, lang),
     st(env, `SELECT COUNT(*) AS n FROM games WHERE ${DICE_WHERE}`, lang, lgLang === lang ? 1 : 0),
+    ...(tl ? [topicCountStmt(env, lang)] : []), ...(tp ? [topicIdsStmt(env, lang, topic)] : []),
     raceStmt(env),
   ])).map(rowsOf);
+  const [games, today, week, lg, views, crown, dice] = res, race = res[res.length - 1];
   const crowned = crownSet(crown);
   const place = raceRank(race).find((r) => r.code === lang) || null;     // its place in the race, or null with no game of the makers
   const t = Object.fromEntries(today.map((r) => [r.game, r.n]));
@@ -315,7 +373,10 @@ export async function langData(env, lang, lgLang) {
     (byKind[g.kind] || byKind.other).push(g);
   }
   for (const k of KINDS) byKind[k] = rowOrder(byKind[k], w);
-  return { byKind, lg: lgMap(lg), page: views[0] ? views[0].n : 0, count: games.length, dice: dice[0] ? dice[0].n : 0, place };
+  const out = { byKind, lg: lgMap(lg), page: views[0] ? views[0].n : 0, count: games.length, dice: dice[0] ? dice[0].n : 0, place };
+  if (tl) out.topics = topicList(res[7]);
+  if (tp) { const ids = new Set(res[8].map((r) => r.game)); out.topicGames = rowOrder(games.filter((g) => ids.has(g.id)), w); }
+  return out;
 }
 
 /* Logicers' own games of a language with today's players, the last 7 days' and the total, in one statement (chat H: the
@@ -361,11 +422,24 @@ export async function wallData(env) {
    nobody turned it off (frame_off); one of Logicers' own games never (its site is ours), nor a game with no page -> the path, or null */
 export const insideOf = (g) => (g && g.status === "listed" && g.source !== "logicers" && g.slug && g.frame === 1 && !g.frame_off ? "/" + g.lang + "/g/" + g.slug + "/play/" : null);
 
+/* games made in the Logicers Studio (chat Own, 7 Dec 2026; claude/play-lists-6dec.md; studio_in.js): source "studio", the address
+   https://by.logicers.com/<maker>/<game>/ (built from two slugs, never taken from the Studio's answer). The Studio frames only the
+   game's /embed/ page (its game page allows Logicers alone), so the inside page frames that; the maker's name links to the maker's
+   page in the Studio (the maker's slug is the first part of the address, no new column). */
+export const STUDIO_SITE = "https://by.logicers.com";
+export const isStudio = (g) => !!(g && g.source === "studio");
+const STUDIO_URL = /^https:\/\/by\.logicers\.com\/([a-z0-9-]+)\/[a-z0-9-]+\/$/;
+export const frameSrc = (g) => (isStudio(g) && STUDIO_URL.test(g.url || "") ? g.url + "embed/" : g.url);
+export function studioMaker(g) {
+  const m = isStudio(g) && g.maker ? STUDIO_URL.exec(g.url || "") : null;
+  return m ? { name: g.maker, url: STUDIO_SITE + "/" + m[1] + "/" } : null;
+}
+
 /* the inside page's rail (chat Frame, 27 Nov 2026, claude/play-here-27nov.md): RAIL_N more games of the game's language, beside the
    game on a computer (1100 px and wider). The same kind first; within that, those that play inside Play first (a tap goes on playing
    in Play); then the most players in the last 7 days, then the newest. Chat Beyond, 3 Dec 2026: the daily ones before the rest,
-   right after the kind. Never this game, never Logicers' own (they have no inside
-   page). Each comes with its inside page (insideOf) or none. */
+   right after the kind; chat Links, 6 Dec 2026: the games that play inside come before the daily ones. Never this game, never
+   Logicers' own (they have no inside page). Each comes with its inside page (insideOf) or none. */
 export const RAIL_N = 6;
 export async function railData(env, g) {
   const from = dayAdd(utcDay(), -6);
@@ -377,7 +451,7 @@ export async function railData(env, g) {
     crownStmt(env, g.lang),
   ])).map(rowsOf);
   const w = Object.fromEntries(week.map((r) => [r.game, r.n])), crowned = crownSet(crown), now = clock();
-  const rank = (x) => [x.kind === g.kind ? 0 : 1, isDaily(x) ? 0 : 1, insideOf(x) ? 0 : 1, -(w[x.id] || 0), -(x.listed_at || 0)];   // daily first after the kind (chat Beyond)
+  const rank = (x) => [x.kind === g.kind ? 0 : 1, insideOf(x) ? 0 : 1, isDaily(x) ? 0 : 1, -(w[x.id] || 0), -(x.listed_at || 0)];   // after the kind: the games that play inside, then the daily ones (chat Beyond, chat Links 6 Dec 2026)
   const order = (a, b) => { const p = rank(a), q = rank(b); for (let i = 0; i < p.length; i++) if (p[i] !== q[i]) return p[i] - q[i]; return a.id < b.id ? -1 : a.id > b.id ? 1 : 0; };
   return games.sort(order).slice(0, RAIL_N).map((x) => Object.assign({}, x, { today: 0, inside: insideOf(x),
     isNew: !!(x.new_until && x.new_until > now), crown: crowned.has(x.id) }));
@@ -388,24 +462,30 @@ export const gameById = (env, id) => (typeof id === "string" && id.length <= 40 
 
 /* a game page's numbers, its row (for "same kind") and Logicers' games of the row's language (two tiles) */
 export async function gameData(env, g, lgLang) {
-  const day = utcDay(), from = dayAdd(day, -6);
-  const [today, kind, week, lg, crown] = (await env.DB.batch([
+  const day = utcDay(), from = dayAdd(day, -6), tl = topicsOn(g.lang);
+  const [today, kind, week, lg, crown, tags] = (await env.DB.batch([
     st(env, "SELECT COALESCE(SUM(n), 0) AS n FROM counts WHERE game = ? AND day = ?", g.id, day),
-    st(env, `SELECT id, slug, lang, name, kind, line, maker, url, listed_at, new_until, slot, hits, pic, maker_id, daily FROM games
+    st(env, `SELECT id, slug, lang, name, kind, line, maker, url, listed_at, new_until, slot, hits, pic, maker_id, daily, status, source, frame, frame_off FROM games
        WHERE lang = ? AND kind = ? AND status = 'listed' AND source <> 'logicers'`, g.lang, g.kind),
     st(env, `SELECT c.game, SUM(c.n) AS n FROM counts c JOIN games g ON g.id = c.game
        WHERE c.day >= ? AND g.lang = ? AND g.kind = ? AND g.status = 'listed' GROUP BY c.game`, from, g.lang, g.kind),
     lgStmt(env, lgLang || g.lang, day, from),
     crownStmt(env, g.lang),
-  ])).map(rowsOf);
+  /* its topics (chat Topics), each with the language's listed games that carry it: only a topic with a page is shown */
+  ].concat(tl ? [st(env, `SELECT t.tag, (SELECT COUNT(*) FROM tags u JOIN games x ON x.id = u.game WHERE u.tag = t.tag AND x.lang = ?
+       AND x.status = 'listed' AND x.source <> 'logicers') AS n FROM tags t WHERE t.game = ?`, g.lang, g.id)] : []))).map(rowsOf);
   const crowned = crownSet(crown);
   const w = Object.fromEntries(week.map((r) => [r.game, r.n]));
-  const same = rowOrder(kind, w).filter((x) => x.id !== g.id).slice(0, 4);
+  /* Chat Links, 6 Dec 2026 (every game reachable by links): the four games that follow this one in the kind's order, round at
+     the end (not the first four of the kind, which every page linked): each game points on, so a crawl walks the whole kind */
+  const order = rowOrder(kind, w), at = order.findIndex((x) => x.id === g.id);
+  const same = (at < 0 ? order : order.slice(at + 1).concat(order.slice(0, at))).slice(0, 4);
   const t = same.length ? Object.fromEntries((await all(env, `SELECT game, SUM(n) AS n FROM counts WHERE day = ? AND game IN (${same.map(() => "?").join(",")}) GROUP BY game`,
     day, ...same.map((x) => x.id))).map((r) => [r.game, r.n])) : {};
   const now = clock();
   for (const x of same) { x.today = t[x.id] || 0; x.all = x.hits || 0; x.isNew = !!(x.new_until && x.new_until > now); x.crown = crowned.has(x.id); }
-  return { today: today[0] ? today[0].n : 0, all: g.hits || 0, same, more: kind.length > 5, lg: lgMap(lg), crown: crowned.has(g.id) };
+  const topics = inOrder((tags || []).filter((r) => isTopic(r.tag) && r.n >= TOPIC_MIN).map((r) => r.tag));
+  return { today: today[0] ? today[0].n : 0, all: g.hits || 0, same, more: kind.length > 5, lg: lgMap(lg), crown: crowned.has(g.id), topics };
 }
 
 /* a claimed game's numbers (chat J, plan 2.20): players sent by UTC day for the last 90 days and the countries they came from

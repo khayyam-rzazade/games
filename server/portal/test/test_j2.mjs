@@ -223,9 +223,9 @@ test("the pages: Your game? and Claim on a game not claimed, the address on a cl
   const e = await fresh();
   const [g, h] = await seeds(e);
   const gp = await get(e, "/es/g/" + g.slug + "/");
-  assert.match(gp.text, new RegExp(`<p class="yours-q yours-q-claim"><span class="yours-q-t">¿Es tu juego\\?</span> <a class="btn btn-claim" href="/claim/\\?g=${g.id}">Reclamar</a></p>`));
+  assert.match(gp.text, new RegExp(`<p class="yours-q yours-q-claim"><span class="yours-q-t">¿Es tu juego\\?</span> <a class="btn btn-claim" href="/claim/\\?g=${g.id}" rel="nofollow">Reclamar</a></p>`));
   await claimWithLine(e, h);
-  assert.match((await get(e, "/es/g/" + h.slug + "/")).text, /<p class="yours-q">¿Es tu juego\? Escribe a <span class="mail" dir="ltr">logicers.world@gmail.com<\/span><\/p>/);
+  assert.match((await get(e, "/es/g/" + h.slug + "/")).text, /<p class="yours-q">¿Es tu juego\? Escribe a <span class="mail" dir="ltr">khayyam@logicers.com<\/span><\/p>/);
 
   const c = await get(e, "/claim/?g=" + g.id);
   assert.equal(c.status, 200);

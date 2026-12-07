@@ -171,7 +171,9 @@ test("the crown: on the winner's coins in the rows, the kind page, the game page
     assert.match(page.text, /<article class="game t\d+ is-crown"/);
     assert.match(page.text, /<p class="game-gotw"><svg[^>]*><use[^>]*#i-crown"><\/use><\/svg><span>Juego de la semana<\/span><\/p>/, "the words on its game page");
     assert.match(page.text, /class="ico game-crown"/, "and the crown on its big coin");
-    const other = await get(e, `/es/g/${(await one(e, "SELECT slug FROM games WHERE id = ?", list[0])).slug}/`);
+    /* a game page shows the four games that follow it in the kind's order (chat Links, 6 Dec 2026): the one before the winner shows it */
+    const ord = (await get(e, "/api/es/games?kind=words&n=100")).json.games.map((x) => x.id), before1 = ord[(ord.indexOf(w) + ord.length - 1) % ord.length];
+    const other = await get(e, `/es/g/${(await one(e, "SELECT slug FROM games WHERE id = ?", before1)).slug}/`);
     assert.doesNotMatch(other.text, /game-gotw|is-crown/);
     assert.match(other.text, new RegExp(`tile-crown[^"]*" data-game="${w}"`), "among the same kind on another game's page");
     const api = await get(e, "/api/es/games?n=100");

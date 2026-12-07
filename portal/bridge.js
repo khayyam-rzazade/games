@@ -5,12 +5,15 @@
    It is the Studio's bridge (studio/bridge.js) for Play.
 
    Messages in:  { lg: "play", op, id, data }     out: { lg: "play", id, ok, code, n, ... }   and { lg: "play", op: "ready" } once
-     hello          -> { code: true|false, n: the Logicer number on this device or null, play: Play's Yours kept here (only with a code) }
+     hello          -> { code: true|false, n: the Logicer number on this device or null, play: Play's Yours kept here, lists: Play's Lists
+                       kept here (both only with a code) }
                        A copy older than a minute is brought up to date from the My Logicers server first (at most 5 s).
-     put {play}     -> merged into Play's own key here, only when this device keeps a My Logicers code: { kept, play: the merged copy };
-                       without a code nothing is written ({ kept: false })
-   Kept here, in My Logicers' own key (assets/js/me.js carries it from device to device, inside the locked box):
+     put {play, lists} -> each merged into Play's own key here, only when this device keeps a My Logicers code: { kept, play: the merged
+                       copy, lists: the merged copy } (either can be left out); without a code nothing is written ({ kept: false })
+   Kept here, in My Logicers' own keys (assets/js/me.js carries them from device to device, inside the locked box):
      logicers-play:mine   { v: 1, star, t, g, played, streak, lang }   (the shape and the merge: pmMerge in assets/js/me.js)
+     logicers-play:lists  { v: 1, made, joined, off }   (Lists, 7 Dec 2026: the keys of the lists this device made and its memberships
+                          in the lists it joined; the shape and the merge: lmMerge in assets/js/me.js)
    My Logicers' scripts (me-stats.js, me.js) are loaded before a write, so their storage watcher sees it and syncs, as on any of
    Logicers' pages. Nothing else of this device is read or written, and nothing is sent anywhere but the My Logicers server. */
 (function () {
@@ -20,7 +23,7 @@
   var HERE_LOCAL = /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname);
   function allowed(o) { return ALLOW.indexOf(o) >= 0 || (HERE_LOCAL && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o)); }
   var CODE_RE = /^[a-z]{4,7}-[a-z]{4,7}-[a-z]{4,7}-[1-9][0-9]$/;
-  var K_PLAY = "logicers-play:mine", FRESH = 60000, WAIT = 5000;
+  var K_PLAY = "logicers-play:mine", K_LISTS = "logicers-play:lists", FRESH = 60000, WAIT = 5000;
 
   function obj(v) { return v && typeof v === "object" && !Array.isArray(v) ? v : null; }
   function get(k) { try { var v = window.localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
@@ -59,18 +62,26 @@
       return p.then(null, function () { return null; }).then(function () {
         out.code = hasCode(); out.n = logicer();
         out.play = out.code ? obj(get(K_PLAY)) : null;
+        out.lists = out.code ? obj(get(K_LISTS)) : null;
         return out;
       });
     }
     if (d.op === "put") {
       out.kept = false;
-      if (!out.code || !obj(data.play)) return Promise.resolve(out);
+      if (!out.code || (!obj(data.play) && !obj(data.lists))) return Promise.resolve(out);
       return ready().then(function (ok) {
         var L = window.LogicersMe;
         if (!ok || !L || typeof L.playMerge !== "function" || !hasCode()) return out;   // My Logicers' scripts did not come: the next page tries again
-        var merged = L.playMerge(get(K_PLAY), data.play);
-        out.kept = set(K_PLAY, merged);
-        out.play = merged;
+        if (obj(data.play)) {
+          var merged = L.playMerge(get(K_PLAY), data.play);
+          out.kept = set(K_PLAY, merged);
+          out.play = merged;
+        }
+        if (obj(data.lists) && typeof L.listsMerge === "function") {      // an older me.js (a page cached before Lists) leaves them for the next page
+          var lists = L.listsMerge(get(K_LISTS), data.lists);
+          if (set(K_LISTS, lists)) out.kept = true;
+          out.lists = lists;
+        }
         return out;
       });
     }

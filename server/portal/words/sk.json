@@ -146,5 +146,17 @@
   "mail.on": "{game} je teraz na {play}: {page}",
   "mail.n": "Doteraz poslaných hráčov: {n}",
   "mail.claim": "Potvrď hru, pridaj logo a pozri si jej hráčov podľa dní a krajín: {link}",
-  "mail.reply": "Nič iné nie je potrebné. Ak ju chceš odstrániť, stačí odpovedať."
+  "mail.reply": "Nič iné nie je potrebné. Ak ju chceš odstrániť, stačí odpovedať.",
+  "sp.lists": "Zoznamy",
+  "sp.new": "Nový zoznam",
+  "sp.name": "Názov zoznamu",
+  "sp.join": "Pridať sa",
+  "sp.leave": "Opustiť",
+  "sp.share": "Zdieľať",
+  "sp.delete": "Vymazať",
+  "sp.embed": "Vložiť",
+  "sp.keep": "Ulož si tento odkaz. Otvoríš ním svoj zoznam na úpravy.",
+  "sp.taken": "Toto meno je už obsadené.",
+  "sp.full": "Je plný.",
+  "sp.paste": "Prilep svoj výsledok"
 }

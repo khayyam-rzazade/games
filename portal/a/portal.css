@@ -456,8 +456,21 @@ img.tile-logo { background: var(--card); box-shadow: 0 0 0 1px var(--line); }
 .kind-n-n { font-family: var(--f); font-weight: 500; font-size: 15px; color: var(--ink); font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
 .main-kind .row-mine { margin-block-end: 28px; }
 .main-kind .row-mine .row-top { margin-block-start: 0; }
-.btn-more { display: flex; margin: 28px auto 0; min-inline-size: 180px; }
+.btn-more { display: flex; inline-size: fit-content; margin: 28px auto 0; min-inline-size: 180px; }   /* fit-content: More is a link since chat Links (6 Dec 2026), and a link would fill the line */
 @media (min-width: 1024px) { .main-kind { padding-block-start: 44px; } .kind-h { font-size: 44px; margin-block-end: 32px; } .lede-kind { margin-block: -14px 30px; font-size: 15px; } .kind-ico { inline-size: 32px; block-size: 32px; } .kind-n { font-size: 14px; padding-block-end: 8px; } .kind-n-n { font-size: 17px; } }
+
+/* ---------------------------------------------------------------- topics (chat Topics, 6 Dec 2026) ---- */
+/* one row of chips, names only, each a link to its topic's page: on the English page after From Logicers, on a kind page under its
+   line. A phone scrolls the row sideways, as the rows of tiles; from 700 px the chips wrap, so every topic is in sight. */
+.topics { margin-block-start: 24px; }
+.topics-kind { margin-block: -6px 24px; }
+.topics-l { display: flex; gap: 8px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; margin-inline: calc(-1 * var(--gut)); padding: 2px var(--gut); }
+.topics-l::-webkit-scrollbar { display: none; }
+.topics-l > li { flex: none; }
+.topic-a { display: inline-flex; align-items: center; block-size: 40px; padding-inline: 16px; border: 1.5px solid var(--line); border-radius: 999px; font-size: 14px; font-weight: 500; white-space: nowrap; transition: border-color .15s var(--ease); }
+.topic-a:hover { border-color: var(--ink); }
+@media (min-width: 700px) { .topics-l { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding: 0; } }
+@media (min-width: 1024px) { .topics-kind { margin-block: -12px 32px; } }
 
 /* ---------------------------------------------------------------- a game's page ---- */
 .main-game { padding-block-start: 30px; }
@@ -477,8 +490,8 @@ img.tile-logo { background: var(--card); box-shadow: 0 0 0 1px var(--line); }
 .game-name { font-size: 34px; font-weight: 500; line-height: 1.05; letter-spacing: -0.02em; overflow-wrap: anywhere; }
 .game-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; font-size: 13px; color: var(--soft); }
 .game-line, .game-nums, .game-acts { grid-column: 1 / -1; }
-.game-kind-a { display: inline-flex; align-items: center; min-block-size: 24px; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; text-decoration-thickness: 1.5px; transition: color .15s var(--ease); }
-.game-kind-a:hover { color: var(--ink); }
+.game-kind-a, .game-topic-a { display: inline-flex; align-items: center; min-block-size: 24px; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; text-decoration-thickness: 1.5px; transition: color .15s var(--ease); }
+.game-kind-a:hover, .game-topic-a:hover { color: var(--ink); }   /* a game's topics beside its kind (chat Topics) */
 .game-maker { overflow-wrap: anywhere; }
 .game-line { font-size: 19px; line-height: 1.4; font-weight: 300; }
 /* a game that is not daily (chat Beyond, 3 Dec 2026): one quiet line under its line, "Play any time", led by a dot in its ring colour;
@@ -1069,3 +1082,81 @@ body.pl-inside { overflow: hidden; background: var(--card); }
 /* the wall's line is a link to the race */
 .brand-n-a { display: inline-flex; align-items: baseline; gap: 6px; padding-block: 12px; margin-block: -12px; border-radius: 6px; }
 .brand-n-a:hover .brand-n-w { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------------------------------------------------------------- Lists (chat Look, 7 Dec 2026; space.css has the rest) ---- */
+/* A language's row of lists, under Yours, for everyone: its head says Lists; its first tile is New list, a coin drawn in a dashed
+   line with a filled "+" (as the Wanted row's), so the row has its full height from the first paint; this device's own and joined
+   lists come beside it (portal.js draws them at once from the device: nothing moves), then the language's featured lists. One line
+   that slides sideways at every width, as a phone's rows do. A list is a Play tile whose coin holds up to four of its games' coins,
+   each in its own ring, the list's own ring around them; past four, the fourth place says how many more. */
+.row-spaces .row-h { min-inline-size: 0; overflow-wrap: anywhere; }
+@media (min-width: 700px) {
+  .row-spaces .tiles { display: flex; gap: 14px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: thin;
+    margin: -4px -8px 0; padding: 8px 8px 10px; scroll-padding-inline: 8px; }   /* room for the focus ring (2 px, 4 px out) inside the scroller, which clips; the tiles stay where they were (Q6) */
+  .row-spaces .tiles > .tile { flex: 0 0 calc((100% - 3 * 14px) / 4); scroll-snap-align: start; }
+}
+@media (min-width: 900px) { .row-spaces .tiles > .tile { flex-basis: calc((100% - 4 * 14px) / 5); } }
+@media (min-width: 1100px) { .row-spaces .tiles > .tile { flex-basis: calc((100% - 5 * 14px) / 6); } }
+.sp-plus-b { display: flex; flex-direction: column; inline-size: 100%; padding: 0; border: 0; background: none; color: var(--ink); text-align: start; cursor: pointer; }
+.sp-plus-c { place-items: center; border: 1.5px dashed #CBD0D8; background: transparent; transition: border-color .15s var(--ease), transform .18s var(--ease); }
+@media (prefers-color-scheme: dark) { .sp-plus-c { border-color: #3A4150; } }
+.sp-plus-c .sp-plus-i { grid-area: 1 / 1 / -1 / -1; inline-size: 34cqi; block-size: 34cqi; padding: 8cqi; border-radius: 999px; background: var(--ink); color: var(--bg); stroke-width: 2.2; }
+.sp-plus-t { min-block-size: calc(2.5em + 13px); }
+@media (min-width: 700px) { .sp-plus-t { min-block-size: calc(2.5em + 14px); } }
+.sp-plus-b:focus-visible { outline: none; }
+.sp-plus-b:focus-visible .sp-plus-c { outline: 2px solid var(--ink); outline-offset: 4px; }
+@media (hover: hover) { .sp-plus-b:hover .sp-plus-c { border-color: var(--ink); transform: translateY(-3px); } }
+.sp-plus-b:active .sp-plus-c { transform: scale(.985); }
+.sp-plus-b[aria-busy="true"] { opacity: .6; pointer-events: none; }
+/* New list as a pill (the add-to-a-list sheet's): a filled "+" and the word, never a bare word */
+.sp-new { display: inline-flex; align-items: center; gap: 9px; flex: 0 1 auto; min-inline-size: 0; min-block-size: 44px; padding-block: 6px; padding-inline: 6px 16px;
+  border: 1.5px solid var(--line); border-radius: 999px; background: none; font-size: 14px; font-weight: 500; line-height: 1.2; text-align: start;
+  overflow-wrap: anywhere; transition: border-color .15s var(--ease); }
+.sp-new .ico { inline-size: 28px; block-size: 28px; padding: 6px; border-radius: 999px; background: var(--ink); color: var(--bg); stroke-width: 2.6; }
+.sp-new:hover { border-color: var(--ink); }
+.sp-new:active { transform: scale(.985); }
+/* a list's coin: the grid of its games' coins fills the coin (the li is the size container, as for every coin) */
+.space-a { place-items: stretch; padding: 13px; }
+.sp-mo { grid-area: 1 / 1 / -1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 7cqi; inline-size: 100%; block-size: 100%; min-block-size: 0; }
+.sp-mc { position: relative; display: grid; place-items: center; min-inline-size: 0; min-block-size: 0; aspect-ratio: 1; border: 2px solid var(--r, var(--line)); border-radius: 30%;
+  background: var(--bg); color: var(--r, var(--soft)); overflow: hidden; }
+.sp-ml { display: block; inline-size: 74%; block-size: 74%; border-radius: 999px; object-fit: cover; }
+.sp-ml-lg { inline-size: 70%; block-size: 70%; border-radius: 0; color: var(--bg); }
+.sp-mc-lg { background: var(--ink); border-color: var(--ink); }
+.sp-mi { inline-size: 48%; block-size: 48%; stroke-width: 1.6; }
+.sp-mn { border: 1.5px dashed var(--line); background: transparent; color: var(--soft); }
+.sp-mn-t { font-family: var(--f); font-weight: 500; font-size: 11cqi; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+.sp-mz { border: 1.5px dashed var(--line); background: transparent; color: var(--soft); }
+@media (prefers-color-scheme: dark) { .sp-mn, .sp-mz { border-color: #3A4150; } }
+.mo1 { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+.mo1 .sp-mc { inline-size: 62%; place-self: center; }
+.mo2 .sp-mc:nth-child(2) { grid-area: 2 / 2; }
+.mo3 .sp-mc:nth-child(3) { grid-column: 1 / -1; justify-self: center; inline-size: calc(50% - 3.5cqi); }
+/* the name under it keeps the height of two lines, so a name that comes later moves nothing */
+.space-tile .tile-name { min-block-size: calc(2.5em + 13px); }
+@media (min-width: 700px) { .space-a { padding: 15px; } .space-tile .tile-name { min-block-size: calc(2.5em + 14px); } }
+.space-tile.is-wait .space-t { color: transparent; }
+/* add to a list: on a game's page beside Save (where this device holds a list's key), and on a tile beside Save on a computer */
+.game-sp { display: grid; place-items: center; padding: 0; background: transparent; cursor: pointer; }
+.game-sp .ico { inline-size: 20px; block-size: 20px; }
+.game-sp:hover, .game-sp[aria-expanded="true"] { border-color: var(--ink); }
+@media (max-width: 459px) {
+  .game-acts:has(> .game-sp:not([hidden])) { gap: 8px; }
+  .game-acts:has(> .game-sp:not([hidden])) .btn-play { min-block-size: 52px; padding-inline: 14px; gap: 8px; font-size: 17px; }
+  .game-acts:has(> .game-sp:not([hidden])) .game-star, .game-acts:has(> .game-sp:not([hidden])) .game-sp { inline-size: 52px; block-size: 52px; }
+  .game-acts:has(> .game-sp:not([hidden])) .btn-site { inline-size: 44px; }
+}
+@media (max-width: 359px) { .game-acts:has(> .game-sp:not([hidden])) .btn-play .ico { display: none; } }
+.game-acts:has(> .game-sp:not([hidden])):has(> .btn-vote:not([hidden])) { flex-wrap: wrap; }
+.tile-sp {
+  position: absolute; inset-block-start: 2px; inset-inline-end: 42px; inline-size: 44px; block-size: 44px; border-radius: 999px;
+  display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: var(--rt); opacity: 0;
+  transition: opacity .15s var(--ease), transform .18s var(--ease);
+}
+.tile-sp .ico { inline-size: 18px; block-size: 18px; }
+.tile-sp:focus-visible { opacity: 1; outline-offset: -4px; }
+.tile-one .tile-sp { color: var(--ro); }
+.tile-lg .tile-sp { color: var(--bg); }
+.tile:has(.tile-sp:focus-visible) .tile-kind { visibility: hidden; }
+@media (hover: hover) { .tile:hover .tile-sp { opacity: 1; transform: translateY(-3px); } }
+@media (hover: none) { .tile-sp { display: none; } }

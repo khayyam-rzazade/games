@@ -61,7 +61,7 @@ test("the page: English, indexed, every hub in alphabetical order with its numbe
   const ld = JSON.parse(r.text.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   assert.equal(ld["@graph"][0]["@type"], "ItemList");
   assert.equal(ld["@graph"][0].numberOfItems, HUBS.length);
-  assert.match(r.text, /Write to <span class="mail" dir="ltr">logicers\.world@gmail\.com<\/span>/);
+  assert.match(r.text, /Write to <span class="mail" dir="ltr">khayyam@logicers\.com<\/span>/);
   assert.equal((await get(e, "/playdle")).status, 301, "without its slash: to its address");
   assert.equal((await get(e, "/playdle/x/")).status, 404);
 });

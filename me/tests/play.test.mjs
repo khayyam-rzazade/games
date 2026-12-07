@@ -31,7 +31,7 @@ console.log('the words');
 const LANGS = ['en', 'es', 'fr', 'it', 'pt', 'tr'], WORDS = Object.fromEntries(LANGS.map((l) => [l, JSON.parse(fs.readFileSync(path.resolve(HERE, '../lang/' + l + '.json'), 'utf8'))]));
 check('play.note is in all six languages, one line, no placeholder', LANGS.every((l) => typeof WORDS[l]['play.note'] === 'string' && WORDS[l]['play.note'].length > 20 && WORDS[l]['play.note'].length < 120 && !/[{}\n]/.test(WORDS[l]['play.note'])));
 check('the six files have the same keys, in the same order', LANGS.every((l) => Object.keys(WORDS[l]).join() === Object.keys(WORDS.en).join()));
-check('the only new word is play.note', LANGS.every((l) => Object.keys(WORDS[l]).filter((k) => /^play\./.test(k)).join() === 'play.note'));
+check('the only new words are play.note and, since Lists (7 Dec 2026, chat Mine), play.lists: Play\'s own word', LANGS.every((l) => Object.keys(WORDS[l]).filter((k) => /^play\./.test(k)).join() === 'play.note,play.lists'));
 
 /* ---------------------------------------------------------------- the servers: the site with the fake My Logicers Worker, and Play's stand-in */
 const srv = await start(4195, { real: true });

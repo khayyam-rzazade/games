@@ -140,5 +140,17 @@
   "mail.on": "{game} sekarang ada di {play}: {page}",
   "mail.n": "Pemain yang sudah kami arahkan ke sana sejauh ini: {n}",
   "mail.claim": "Klaim game ini untuk menambahkan logo kamu dan melihat pemainnya per hari dan per negara: {link}",
-  "mail.reply": "Tidak perlu melakukan apa-apa lagi. Untuk menghapusnya, cukup balas email ini."
+  "mail.reply": "Tidak perlu melakukan apa-apa lagi. Untuk menghapusnya, cukup balas email ini.",
+  "sp.lists": "Daftar game",
+  "sp.new": "Daftar game baru",
+  "sp.name": "Nama daftar",
+  "sp.join": "Gabung",
+  "sp.leave": "Keluar",
+  "sp.share": "Bagikan",
+  "sp.delete": "Hapus",
+  "sp.embed": "Sematkan",
+  "sp.keep": "Simpan link ini. Link ini membuka daftarmu untuk diedit.",
+  "sp.taken": "Nama ini sudah dipakai.",
+  "sp.full": "Sudah penuh.",
+  "sp.paste": "Tempel hasilmu"
 }

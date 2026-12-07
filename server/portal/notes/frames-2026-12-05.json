@@ -1,20 +1,20 @@
 {
- "when": "2026-12-05T10:37:29.970Z",
+ "when": "2026-12-05T12:11:01.338Z",
  "base": "https://play.logicers.com",
  "total": {
-  "all": 4241,
-  "yes": 2587,
-  "no": 1473,
-  "unknown": 181,
-  "bust": 47
+  "all": 4391,
+  "yes": 2675,
+  "no": 1531,
+  "unknown": 185,
+  "bust": 49
  },
  "byLang": {
   "en": {
-   "all": 2816,
-   "yes": 1914,
-   "no": 869,
-   "unknown": 33,
-   "bust": 45
+   "all": 2965,
+   "yes": 2002,
+   "no": 929,
+   "unknown": 34,
+   "bust": 47
   },
   "es": {
    "all": 92,
@@ -24,10 +24,10 @@
    "bust": 0
   },
   "fr": {
-   "all": 68,
+   "all": 69,
    "yes": 35,
    "no": 28,
-   "unknown": 5,
+   "unknown": 6,
    "bust": 0
   },
   "it": {
@@ -123,16 +123,16 @@
   },
   "da": {
    "all": 24,
-   "yes": 13,
+   "yes": 14,
    "no": 6,
-   "unknown": 5,
+   "unknown": 4,
    "bust": 0
   },
   "el": {
    "all": 13,
    "yes": 4,
-   "no": 9,
-   "unknown": 0,
+   "no": 7,
+   "unknown": 2,
    "bust": 0
   },
   "fa": {
@@ -214,9 +214,9 @@
   },
   "zh-hans": {
    "all": 16,
-   "yes": 10,
+   "yes": 9,
    "no": 3,
-   "unknown": 3,
+   "unknown": 4,
    "bust": 0
   },
   "zh-hant": {
@@ -734,23 +734,23 @@
  "games": [
   {
    "lang": "en",
-   "id": "23mu2zqomp",
-   "url": "https://samey.uk/passe/",
+   "id": "2mmul2m2cm",
+   "url": "https://wordssquared.com/",
    "result": "yes",
    "reason": "",
    "status": 200,
-   "final": "https://samey.uk/passe/",
+   "final": "https://wordssquared.com/",
    "moved": false,
    "bust": false
   },
   {
    "lang": "en",
-   "id": "23qjkce5kg",
-   "url": "https://wordnerd.co/wordhunt/",
+   "id": "53b24gn57b",
+   "url": "https://thedailycryptic.com/",
    "result": "yes",
    "reason": "",
    "status": 200,
-   "final": "https://wordnerd.co/wordhunt/",
+   "final": "https://thedailycryptic.com/",
    "moved": false,
    "bust": false
   },
@@ -1523,6 +1523,17 @@
    "final": "https://www.byrdle.net/",
    "moved": false,
    "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "jdg7i66p2d",
+   "url": "https://www.onelook.com/cadgy/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://www.onelook.com/cadgy/",
+   "moved": false,
+   "bust": true
   },
   {
    "lang": "en",
@@ -4155,6 +4166,17 @@
   },
   {
    "lang": "en",
+   "id": "23mu2zqomp",
+   "url": "https://samey.uk/passe/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://samey.uk/passe/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
    "id": "vsl4wh2dlf",
    "url": "https://patchword.run.place/",
    "result": "yes",
@@ -4949,12 +4971,10 @@
    "lang": "en",
    "id": "sswc3eboam",
    "url": "https://scraple.io/",
-   "result": "yes",
-   "reason": "",
-   "status": 200,
+   "result": "unknown",
+   "status": 0,
    "final": "https://scraple.io/",
-   "moved": false,
-   "bust": false
+   "reason": "timeout"
   },
   {
    "lang": "en",
@@ -6102,10 +6122,12 @@
    "lang": "en",
    "id": "momzmvbe3g",
    "url": "https://verticle.netlify.app/",
-   "result": "unknown",
-   "status": 0,
+   "result": "yes",
+   "reason": "",
+   "status": 200,
    "final": "https://verticle.netlify.app/",
-   "reason": "no answer"
+   "moved": false,
+   "bust": false
   },
   {
    "lang": "en",
@@ -6188,10 +6210,12 @@
    "lang": "en",
    "id": "pmno6grsz6",
    "url": "https://weredle.netlify.app/",
-   "result": "unknown",
-   "status": 0,
+   "result": "yes",
+   "reason": "",
+   "status": 200,
    "final": "https://weredle.netlify.app/",
-   "reason": "no answer"
+   "moved": false,
+   "bust": false
   },
   {
    "lang": "en",
@@ -6241,10 +6265,12 @@
    "lang": "en",
    "id": "llxllfzaqw",
    "url": "https://www.wordbeforeorafter.com/daily/",
-   "result": "unknown",
-   "status": 0,
+   "result": "no",
+   "reason": "frame-ancestors",
+   "status": 200,
    "final": "https://www.wordbeforeorafter.com/daily/",
-   "reason": "no answer"
+   "moved": false,
+   "bust": false
   },
   {
    "lang": "en",
@@ -6340,6 +6366,17 @@
    "reason": "",
    "status": 200,
    "final": "https://wordgrid.clevergoat.com/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "23qjkce5kg",
+   "url": "https://wordnerd.co/wordhunt/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://wordnerd.co/wordhunt/",
    "moved": false,
    "bust": false
   },
@@ -7027,6 +7064,400 @@
   },
   {
    "lang": "en",
+   "id": "knicsbfrey",
+   "url": "https://boxofplay.com/",
+   "result": "no",
+   "reason": "x-frame-options deny",
+   "status": 200,
+   "final": "https://boxofplay.com/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "fumcjpivr2",
+   "url": "https://www.puzzmo.com/game/bongo",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://www.puzzmo.com/game/bongo",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "dspsak5jrv",
+   "url": "https://greatest.games/g/categlorious",
+   "result": "yes",
+   "reason": "frame-ancestors allows",
+   "status": 200,
+   "final": "https://greatest.games/g/categlorious",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "n7qkw2722x",
+   "url": "https://pzlr.app/today/DABL",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://pzlr.app/today/DABL",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "kxicthp5qr",
+   "url": "https://edhrec.com/games/crossword",
+   "result": "no",
+   "reason": "x-frame-options sameorigin",
+   "status": 200,
+   "final": "https://edhrec.com/games/crossword",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "xdytxc67d3",
+   "url": "https://pzlr.app/today/HAGL",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://pzlr.app/today/HAGL",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "55pimgldod",
+   "url": "https://greatest.games/g/looplink",
+   "result": "yes",
+   "reason": "frame-ancestors allows",
+   "status": 200,
+   "final": "https://greatest.games/g/looplink",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "iul6x3a2af",
+   "url": "https://brainsnack.games/mindmatch/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://brainsnack.games/mindmatch/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "knfhyjnzes",
+   "url": "https://www.puzzmo.com/game/crossword",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://www.puzzmo.com/game/crossword",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "xb36qd7li2",
+   "url": "https://pzlr.app/today/SHFL",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://pzlr.app/today/SHFL",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "kqitamyuvs",
+   "url": "https://greatest.games/g/slideword",
+   "result": "yes",
+   "reason": "frame-ancestors allows",
+   "status": 200,
+   "final": "https://greatest.games/g/slideword",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "i7mydnw4x6",
+   "url": "https://www.kurchanpuzzles.com/games/spell-weaving",
+   "result": "no",
+   "reason": "frame-ancestors",
+   "status": 200,
+   "final": "https://www.kurchanpuzzles.com/games/spell-weaving",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "zhr7i6xqly",
+   "url": "https://puzzabl.com/spellabl/easy",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://puzzabl.com/spellabl/easy",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "a5ixwawis4",
+   "url": "https://www.puzzmo.com/game/spelltower",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://www.puzzmo.com/game/spelltower",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "rvjthgjdp3",
+   "url": "https://word.connections.run/strands/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://word.connections.run/strands/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "cjivvgheua",
+   "url": "https://thatthatgame.com/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://thatthatgame.com/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "y4foeqiprl",
+   "url": "https://thedailyfive.net/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://www.thedailyfive.net/",
+   "moved": true,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "mthlqnfmby",
+   "url": "https://www.thedictionarygame.net/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://thedictionarygame.net/",
+   "moved": true,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "qefxxjhhry",
+   "url": "https://tiledwords.com/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://tiledwords.com/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "a7itt6gaog",
+   "url": "https://www.puzzmo.com/game/typeshift",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://www.puzzmo.com/game/typeshift",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "mlyvbtlhvr",
+   "url": "https://vennections.com/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://vennections.com/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "s6uyv6gsd7",
+   "url": "https://bythomas.co.uk/vowelplay/",
+   "result": "no",
+   "reason": "x-frame-options sameorigin",
+   "status": 200,
+   "final": "https://bythomas.co.uk/vowelplay/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "qwr4252ofa",
+   "url": "https://wayword.fun/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://wayword.fun/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "wt2xarr42u",
+   "url": "https://word.connections.run/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://word.connections.run/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "zqdciydbxi",
+   "url": "https://virtuousenglishacademy.com/word-game",
+   "result": "no",
+   "reason": "frame-ancestors",
+   "status": 200,
+   "final": "https://virtuousenglishacademy.com/word-game",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "gxrppzfh2c",
+   "url": "https://puzzleofmyday.com/word-jumble",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://puzzleofmyday.com/word-jumble",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "buaakjl5zd",
+   "url": "https://vegeta897.github.io/word-peaks/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://vegeta897.github.io/word-peaks/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "f5k4tpw2ep",
+   "url": "https://w2ym.org/",
+   "result": "no",
+   "reason": "x-frame-options sameorigin",
+   "status": 200,
+   "final": "https://w2ym.org/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "g5ckza2umv",
+   "url": "https://puzzlebun.co/wordcrawl",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://puzzlebun.co/wordcrawl",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "nloxpeoogn",
+   "url": "https://wordcrux.com/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://wordcrux.com/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "5x3nczsq36",
+   "url": "https://wordga.com/daily",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://wordga.com/daily",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "e3pifulmnp",
+   "url": "https://wordlander.klurium.com/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://wordlander.klurium.com/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "rr3kg3uydy",
+   "url": "https://puzzmallow.com/wordspan",
+   "result": "no",
+   "reason": "x-frame-options sameorigin",
+   "status": 200,
+   "final": "https://puzzmallow.com/wordspan",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "sxucsvudgn",
+   "url": "https://wordsplice.com/",
+   "result": "unknown",
+   "status": 0,
+   "final": "https://wordsplice.com/",
+   "reason": "timeout"
+  },
+  {
+   "lang": "en",
+   "id": "qf7w4aex5v",
+   "url": "https://wordtide.app/daily",
+   "result": "no",
+   "reason": "frame-ancestors",
+   "status": 200,
+   "final": "https://wordtide.app/daily",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "ljcj725iat",
+   "url": "https://wordtrak.com/",
+   "result": "no",
+   "reason": "frame-ancestors",
+   "status": 200,
+   "final": "https://wordtrak.com/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
    "id": "ndivxtn43a",
    "url": "https://qntm.org/files/absurdle/absurdle.html",
    "result": "no",
@@ -7357,23 +7788,89 @@
   },
   {
    "lang": "en",
-   "id": "22ml6hlgzk",
-   "url": "https://abako.games/daily/en",
-   "result": "no",
-   "reason": "frame-ancestors",
+   "id": "cup2itecvz",
+   "url": "https://word.connections.run/sedecordle/",
+   "result": "yes",
+   "reason": "",
    "status": 200,
-   "final": "https://abako.games/daily/en",
+   "final": "https://word.connections.run/sedecordle/",
    "moved": false,
    "bust": false
   },
   {
    "lang": "en",
-   "id": "26oiqf3ryi",
-   "url": "https://extraplot.net/",
+   "id": "yibyey72n7",
+   "url": "https://www.tomedes.com/games/translate-or-die",
+   "result": "no",
+   "reason": "x-frame-options sameorigin",
+   "status": 200,
+   "final": "https://www.tomedes.com/games/translate-or-die",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "5aorwg42ta",
+   "url": "https://spellingjoy.com/word-games/unscramble",
+   "result": "no",
+   "reason": "x-frame-options sameorigin",
+   "status": 200,
+   "final": "https://spellingjoy.com/word-games/unscramble",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "xn27mimink",
+   "url": "https://word.connections.run/wordsearch/",
    "result": "yes",
    "reason": "",
    "status": 200,
-   "final": "https://extraplot.net/",
+   "final": "https://word.connections.run/wordsearch/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "kaassn4rsx",
+   "url": "https://spellingjoy.com/word-games/word-search",
+   "result": "no",
+   "reason": "x-frame-options sameorigin",
+   "status": 200,
+   "final": "https://spellingjoy.com/word-games/word-search",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "5bzoizdz74",
+   "url": "https://wordable.live/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://wordable.live/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "4cxzbc7fth",
+   "url": "https://www.kurchanpuzzles.com/games/one-up-diagonal",
+   "result": "no",
+   "reason": "frame-ancestors",
+   "status": 200,
+   "final": "https://www.kurchanpuzzles.com/games/one-up-diagonal",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "7su7kd6hpq",
+   "url": "https://tally-game.com/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://tally-game.com/",
    "moved": false,
    "bust": false
   },
@@ -7616,6 +8113,17 @@
    "reason": "",
    "status": 200,
    "final": "https://15puzzleonline.com/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "22ml6hlgzk",
+   "url": "https://abako.games/daily/en",
+   "result": "no",
+   "reason": "frame-ancestors",
+   "status": 200,
+   "final": "https://abako.games/daily/en",
    "moved": false,
    "bust": false
   },
@@ -8177,6 +8685,17 @@
    "reason": "",
    "status": 200,
    "final": "https://morningcoffee.games/expressions",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "26oiqf3ryi",
+   "url": "https://extraplot.net/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://extraplot.net/",
    "moved": false,
    "bust": false
   },
@@ -10019,6 +10538,83 @@
   },
   {
    "lang": "en",
+   "id": "ummcwjngyx",
+   "url": "https://brainsnack.games/math-sprint/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://brainsnack.games/math-sprint/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "ts7rkwnmrp",
+   "url": "https://www.puzzmo.com/game/memoku",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://www.puzzmo.com/game/memoku",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "ocax3ojcjz",
+   "url": "https://www.kurchanpuzzles.com/games/one-up",
+   "result": "no",
+   "reason": "frame-ancestors",
+   "status": 200,
+   "final": "https://www.kurchanpuzzles.com/games/one-up",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "gcypayxwyo",
+   "url": "https://www.kurchanpuzzles.com/games/sudomino",
+   "result": "no",
+   "reason": "frame-ancestors",
+   "status": 200,
+   "final": "https://www.kurchanpuzzles.com/games/sudomino",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "n7kpep4psd",
+   "url": "https://puzzabl.com/sumabl/easy",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://puzzabl.com/sumabl/easy",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "dc4ffhdt66",
+   "url": "https://playtotle.com/",
+   "result": "no",
+   "reason": "frame-ancestors",
+   "status": 200,
+   "final": "https://playtotle.com/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "hwnffx3k6e",
+   "url": "https://sundrymill.com/games/wayfold",
+   "result": "no",
+   "reason": "frame-ancestors",
+   "status": 200,
+   "final": "https://sundrymill.com/games/wayfold",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
    "id": "sl7vnugnsl",
    "url": "https://37themathpuzzle.app/",
    "result": "no",
@@ -10173,23 +10769,23 @@
   },
   {
    "lang": "en",
-   "id": "2gsom4pllt",
-   "url": "https://www.geographygames.net/guess-the-flag",
+   "id": "3anh7ey743",
+   "url": "https://tubedoku.com/",
    "result": "yes",
    "reason": "",
    "status": 200,
-   "final": "https://www.geographygames.net/guess-the-flag",
+   "final": "https://tubedoku.com/",
    "moved": false,
    "bust": false
   },
   {
    "lang": "en",
-   "id": "2ivbvoxw3r",
-   "url": "https://mappast.com/",
+   "id": "442iggfrli",
+   "url": "https://vexle.org/",
    "result": "yes",
    "reason": "",
    "status": 200,
-   "final": "https://mappast.com/",
+   "final": "https://vexle.org/",
    "moved": false,
    "bust": false
   },
@@ -11678,10 +12274,12 @@
    "lang": "en",
    "id": "hb5dn7hkgo",
    "url": "https://georiddle.org/",
-   "result": "unknown",
-   "status": 0,
+   "result": "yes",
+   "reason": "",
+   "status": 200,
    "final": "https://georiddle.org/",
-   "reason": "no answer"
+   "moved": false,
+   "bust": false
   },
   {
    "lang": "en",
@@ -11911,6 +12509,17 @@
    "reason": "",
    "status": 200,
    "final": "https://guessthechain.com/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "2gsom4pllt",
+   "url": "https://www.geographygames.net/guess-the-flag",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://www.geographygames.net/guess-the-flag",
    "moved": false,
    "bust": false
   },
@@ -12195,6 +12804,17 @@
    "reason": "",
    "status": 200,
    "final": "https://mapminute.com/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "2ivbvoxw3r",
+   "url": "https://mappast.com/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://mappast.com/",
    "moved": false,
    "bust": false
   },
@@ -13188,6 +13808,83 @@
   },
   {
    "lang": "en",
+   "id": "lbccwhudu4",
+   "url": "https://gameosaic.com/geography/play/geo",
+   "result": "no",
+   "reason": "frame-ancestors",
+   "status": 200,
+   "final": "https://gameosaic.com/geography/play/geo",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "ehn73kl2ky",
+   "url": "https://gameosaic.com/geography/play/ranking",
+   "result": "no",
+   "reason": "frame-ancestors",
+   "status": 200,
+   "final": "https://gameosaic.com/geography/play/ranking",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "cyjmwmn34y",
+   "url": "https://terratempus.app/",
+   "result": "no",
+   "reason": "frame-ancestors",
+   "status": 200,
+   "final": "https://terratempus.app/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "4jbnkqvk6q",
+   "url": "https://tubele.app/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://tubele.app/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "kbgriotqhe",
+   "url": "https://tuble.co.uk/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://tuble.co.uk/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "5mko3ermcp",
+   "url": "https://wen-ware.com/",
+   "result": "no",
+   "reason": "frame-ancestors",
+   "status": 200,
+   "final": "https://wen-ware.com/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "fvqn4j5isa",
+   "url": "https://www.wheredle.com/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://www.wheredle.com/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
    "id": "enddl4zlnm",
    "url": "https://babelle.terrylaire.fr/",
    "result": "yes",
@@ -13254,23 +13951,34 @@
   },
   {
    "lang": "en",
-   "id": "25u7d7ksjc",
-   "url": "https://crowdlegg.com/",
+   "id": "cmzpcilwdg",
+   "url": "https://www.worldguessr.com/",
    "result": "yes",
    "reason": "",
    "status": 200,
-   "final": "https://crowdlegg.com/",
+   "final": "https://www.worldguessr.com/",
    "moved": false,
    "bust": false
   },
   {
    "lang": "en",
-   "id": "2726jsnset",
-   "url": "https://guessandmatch.com/daily/superhero",
+   "id": "5zsrlcxhjw",
+   "url": "https://dailylowball.com/",
    "result": "yes",
    "reason": "",
    "status": 200,
-   "final": "https://guessandmatch.com/daily/superhero",
+   "final": "https://dailylowball.com/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "adnqmfmdk5",
+   "url": "https://whensly.com/",
+   "result": "no",
+   "reason": "frame-ancestors",
+   "status": 200,
+   "final": "https://whensly.com/",
    "moved": false,
    "bust": false
   },
@@ -14457,6 +15165,17 @@
    "final": "https://crowdict.com/",
    "moved": false,
    "bust": true
+  },
+  {
+   "lang": "en",
+   "id": "25u7d7ksjc",
+   "url": "https://crowdlegg.com/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://crowdlegg.com/",
+   "moved": false,
+   "bust": false
   },
   {
    "lang": "en",
@@ -17164,6 +17883,17 @@
   },
   {
    "lang": "en",
+   "id": "2726jsnset",
+   "url": "https://guessandmatch.com/daily/superhero",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://guessandmatch.com/daily/superhero",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
    "id": "fbe2fgv7bi",
    "url": "https://realbirdfakebird.com/",
    "result": "yes",
@@ -17681,12 +18411,10 @@
    "lang": "en",
    "id": "xabuawa7yb",
    "url": "https://taranche.io/",
-   "result": "yes",
-   "reason": "",
-   "status": 200,
+   "result": "unknown",
+   "status": 503,
    "final": "https://taranche.io/",
-   "moved": false,
-   "bust": false
+   "reason": "status 503"
   },
   {
    "lang": "en",
@@ -18434,6 +19162,191 @@
   },
   {
    "lang": "en",
+   "id": "mele6ok53q",
+   "url": "https://greatest.games/g/birdzillion",
+   "result": "yes",
+   "reason": "frame-ancestors allows",
+   "status": 200,
+   "final": "https://greatest.games/g/birdzillion",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "b55aixbzgo",
+   "url": "https://greatest.games/g/plinkle-trivia",
+   "result": "yes",
+   "reason": "frame-ancestors allows",
+   "status": 200,
+   "final": "https://greatest.games/g/plinkle-trivia",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "d6y5vul6mb",
+   "url": "https://brainsnack.games/quizzical/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://brainsnack.games/quizzical/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "iofr2uolo5",
+   "url": "https://edhrec.com/games/spellify",
+   "result": "no",
+   "reason": "x-frame-options sameorigin",
+   "status": 200,
+   "final": "https://edhrec.com/games/spellify",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "ruqh2gi6vq",
+   "url": "https://edhrec.com/games/spellify/hard",
+   "result": "no",
+   "reason": "x-frame-options sameorigin",
+   "status": 200,
+   "final": "https://edhrec.com/games/spellify/hard",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "o7mvdblc7a",
+   "url": "https://chronologygame.com/daily",
+   "result": "no",
+   "reason": "frame-ancestors",
+   "status": 200,
+   "final": "https://chronologygame.com/daily",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "rxdgs6s6jw",
+   "url": "https://thrice.geekswhodrink.com/",
+   "result": "no",
+   "reason": "x-frame-options sameorigin",
+   "status": 200,
+   "final": "https://thrice.geekswhodrink.com/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "ea77o4fybv",
+   "url": "https://timedle.com/",
+   "result": "no",
+   "reason": "frame-ancestors",
+   "status": 200,
+   "final": "https://timedle.com/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "cce67ffy74",
+   "url": "https://topanswerclub.com/",
+   "result": "no",
+   "reason": "x-frame-options deny",
+   "status": 200,
+   "final": "https://topanswerclub.com/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "zx5aokzqdt",
+   "url": "https://www.wasthatbefore.com/",
+   "result": "no",
+   "reason": "frame-ancestors",
+   "status": 200,
+   "final": "https://www.wasthatbefore.com/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "c4hfbnyw4g",
+   "url": "https://www.weathrle.com/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://www.weathrle.com/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "roh6d7zu3e",
+   "url": "https://timedle.com/whodle",
+   "result": "no",
+   "reason": "frame-ancestors",
+   "status": 200,
+   "final": "https://timedle.com/whodle",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "qemei6lupa",
+   "url": "https://wiggle.day/",
+   "result": "no",
+   "reason": "frame-ancestors",
+   "status": 200,
+   "final": "https://wiggle.day/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "qoppcvhzhy",
+   "url": "https://wonderhop.io/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://wonderhop.io/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "dexdr2wq7w",
+   "url": "https://yearbook.hindsightgames.com/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://yearbook.hindsightgames.com/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "cetexcer7e",
+   "url": "https://yesternerd.app/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://yesternerd.app/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "db6ipajkly",
+   "url": "https://puznest.com/zoodle",
+   "result": "unknown",
+   "status": 404,
+   "final": "https://puznest.com/zoodle",
+   "reason": "status 404"
+  },
+  {
+   "lang": "en",
    "id": "qvn3svjxtz",
    "url": "https://anyhumanever.com/",
    "result": "no",
@@ -18654,23 +19567,23 @@
   },
   {
    "lang": "en",
-   "id": "226k7zchhj",
-   "url": "https://songguessing.com/",
-   "result": "yes",
-   "reason": "",
+   "id": "3rblhslc7h",
+   "url": "https://fretuodle.com/en/",
+   "result": "no",
+   "reason": "frame-ancestors",
    "status": 200,
-   "final": "https://songguessing.com/",
+   "final": "https://fretuodle.com/en/",
    "moved": false,
    "bust": false
   },
   {
    "lang": "en",
-   "id": "27ilstjdv7",
-   "url": "https://www.disney.heardledecades.com/",
-   "result": "no",
-   "reason": "x-frame-options sameorigin",
+   "id": "ehhog32e6z",
+   "url": "https://tempotuner.app/",
+   "result": "yes",
+   "reason": "",
    "status": 200,
-   "final": "https://www.disney.heardledecades.com/",
+   "final": "https://tempotuner.app/",
    "moved": false,
    "bust": false
   },
@@ -18957,6 +19870,17 @@
    "reason": "frame-ancestors",
    "status": 200,
    "final": "https://games.cyber-jack.uk/brassneck/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "27ilstjdv7",
+   "url": "https://www.disney.heardledecades.com/",
+   "result": "no",
+   "reason": "x-frame-options sameorigin",
+   "status": 200,
+   "final": "https://www.disney.heardledecades.com/",
    "moved": false,
    "bust": false
   },
@@ -19534,6 +20458,17 @@
   },
   {
    "lang": "en",
+   "id": "226k7zchhj",
+   "url": "https://songguessing.com/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://songguessing.com/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
    "id": "3ttx5kqey2",
    "url": "https://songduel.game/daily",
    "result": "no",
@@ -19708,6 +20643,61 @@
   },
   {
    "lang": "en",
+   "id": "ortan2c4qj",
+   "url": "https://gameosaic.com/music/play/artist",
+   "result": "no",
+   "reason": "frame-ancestors",
+   "status": 200,
+   "final": "https://gameosaic.com/music/play/artist",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "tari6qsayj",
+   "url": "https://brainsnack.games/secret-sound/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://brainsnack.games/secret-sound/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "gbcumwfajv",
+   "url": "https://filmle.io/tunele",
+   "result": "no",
+   "reason": "x-frame-options sameorigin",
+   "status": 200,
+   "final": "https://filmle.io/tunele",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "lnuws4qc34",
+   "url": "https://undersung.app/",
+   "result": "no",
+   "reason": "frame-ancestors",
+   "status": 200,
+   "final": "https://undersung.app/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "lpf6amj2kx",
+   "url": "https://vinylpeek.com/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://vinylpeek.com/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
    "id": "tcoqmuxax2",
    "url": "https://bandle.pro/",
    "result": "yes",
@@ -19763,21 +20753,23 @@
   },
   {
    "lang": "en",
-   "id": "2g2r4gw73r",
-   "url": "https://bazaardb.gg/doku",
-   "result": "unknown",
-   "status": 403,
-   "final": "https://bazaardb.gg/doku",
-   "reason": "status 403"
+   "id": "3zbox4b5lb",
+   "url": "https://gameosaic.com/movies/play/snake",
+   "result": "no",
+   "reason": "frame-ancestors",
+   "status": 200,
+   "final": "https://gameosaic.com/movies/play/snake",
+   "moved": false,
+   "bust": false
   },
   {
    "lang": "en",
-   "id": "2hlvdq4uvt",
-   "url": "https://www.xenobladle.com/",
+   "id": "dkmjb3esv2",
+   "url": "https://movies.whentaken.com/",
    "result": "yes",
    "reason": "",
    "status": 200,
-   "final": "https://www.xenobladle.com/",
+   "final": "https://movies.whentaken.com/",
    "moved": false,
    "bust": false
   },
@@ -20154,6 +21146,15 @@
    "final": "https://www.balatrodle.com/",
    "moved": false,
    "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "2g2r4gw73r",
+   "url": "https://bazaardb.gg/doku",
+   "result": "unknown",
+   "status": 403,
+   "final": "https://bazaardb.gg/doku",
+   "reason": "status 403"
   },
   {
    "lang": "en",
@@ -22335,6 +23336,17 @@
   },
   {
    "lang": "en",
+   "id": "2hlvdq4uvt",
+   "url": "https://www.xenobladle.com/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://www.xenobladle.com/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
    "id": "s2wqdnswwf",
    "url": "https://www.ygodle.net/",
    "result": "unknown",
@@ -22370,6 +23382,39 @@
    "reason": "",
    "status": 200,
    "final": "https://zwelda.com/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "vaahouv5ae",
+   "url": "https://gameosaic.com/movies/play/sixclues",
+   "result": "no",
+   "reason": "frame-ancestors",
+   "status": 200,
+   "final": "https://gameosaic.com/movies/play/sixclues",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "qvi4ranscp",
+   "url": "https://gameosaic.com/tv/play/tvclues",
+   "result": "no",
+   "reason": "frame-ancestors",
+   "status": 200,
+   "final": "https://gameosaic.com/tv/play/tvclues",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "i5effrhrk3",
+   "url": "https://threeclue.com/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://threeclue.com/",
    "moved": false,
    "bust": false
   },
@@ -22529,23 +23574,23 @@
   },
   {
    "lang": "en",
-   "id": "25exfkz33e",
-   "url": "https://playerdaily.com/",
-   "result": "no",
-   "reason": "frame-ancestors",
+   "id": "4kjuuv6742",
+   "url": "https://winfieldgame.com/",
+   "result": "yes",
+   "reason": "",
    "status": 200,
-   "final": "https://playerdaily.com/",
+   "final": "https://winfieldgame.com/",
    "moved": false,
    "bust": false
   },
   {
    "lang": "en",
-   "id": "2a3jqk6qaa",
-   "url": "https://darts.dayplaygames.com/",
-   "result": "yes",
-   "reason": "frame-ancestors allows",
+   "id": "5k3j623mbu",
+   "url": "https://www.teelabs.golf/",
+   "result": "no",
+   "reason": "frame-ancestors",
    "status": 200,
-   "final": "https://darts.dayplaygames.com/",
+   "final": "https://www.teelabs.golf/",
    "moved": false,
    "bust": false
   },
@@ -23053,6 +24098,17 @@
    "reason": "frame-ancestors",
    "status": 200,
    "final": "https://daily9.golf/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "2a3jqk6qaa",
+   "url": "https://darts.dayplaygames.com/",
+   "result": "yes",
+   "reason": "frame-ancestors allows",
+   "status": 200,
+   "final": "https://darts.dayplaygames.com/",
    "moved": false,
    "bust": false
   },
@@ -23900,6 +24956,17 @@
    "reason": "frame-ancestors",
    "status": 200,
    "final": "https://playbasket.games/basketball-wordle/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "25exfkz33e",
+   "url": "https://playerdaily.com/",
+   "result": "no",
+   "reason": "frame-ancestors",
+   "status": 200,
+   "final": "https://playerdaily.com/",
    "moved": false,
    "bust": false
   },
@@ -24829,6 +25896,191 @@
   },
   {
    "lang": "en",
+   "id": "q36d6drjuf",
+   "url": "https://gameosaic.com/sports/play/athlete",
+   "result": "no",
+   "reason": "frame-ancestors",
+   "status": 200,
+   "final": "https://gameosaic.com/sports/play/athlete",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "ud2q43mq3g",
+   "url": "https://playsportiz.com/sport/cricket/",
+   "result": "no",
+   "reason": "x-frame-options sameorigin",
+   "status": 200,
+   "final": "https://playsportiz.com/sport/cricket/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "mv7pmjbbsp",
+   "url": "https://playsportiz.com/sport/f1/",
+   "result": "no",
+   "reason": "x-frame-options sameorigin",
+   "status": 200,
+   "final": "https://playsportiz.com/sport/f1/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "lzudyzw556",
+   "url": "https://playsportiz.com/sport/football/",
+   "result": "no",
+   "reason": "x-frame-options sameorigin",
+   "status": 200,
+   "final": "https://playsportiz.com/sport/football/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "pnjpbxju7e",
+   "url": "https://playsportiz.com/sport/golf/",
+   "result": "no",
+   "reason": "x-frame-options sameorigin",
+   "status": 200,
+   "final": "https://playsportiz.com/sport/golf/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "nvhtk2fwrh",
+   "url": "https://playsportiz.com/sport/tennis/",
+   "result": "no",
+   "reason": "x-frame-options sameorigin",
+   "status": 200,
+   "final": "https://playsportiz.com/sport/tennis/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "lomrtwsksu",
+   "url": "https://playsportiz.com/sport/world-cup/",
+   "result": "no",
+   "reason": "x-frame-options sameorigin",
+   "status": 200,
+   "final": "https://playsportiz.com/sport/world-cup/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "yfk7omrgau",
+   "url": "https://connections.run/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://connections.run/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "zowc2vskeq",
+   "url": "https://gameosaic.com/sports/play/statline",
+   "result": "no",
+   "reason": "frame-ancestors",
+   "status": 200,
+   "final": "https://gameosaic.com/sports/play/statline",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "zwiinnixda",
+   "url": "https://tennisdle.com/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://tennisdle.com/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "kuyikk26tf",
+   "url": "https://chains-game.com/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://chains-game.com/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "yrvvwaup7v",
+   "url": "https://boxscore.email/games/time-machine",
+   "result": "no",
+   "reason": "x-frame-options sameorigin",
+   "status": 200,
+   "final": "https://boxscore.email/games/time-machine",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "k5wxgwdwsc",
+   "url": "https://playtipoff.com/",
+   "result": "no",
+   "reason": "x-frame-options deny",
+   "status": 200,
+   "final": "https://playtipoff.com/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "m2wm4eqx2f",
+   "url": "https://www.gamedaygrid.app/games/wheres-that-logo",
+   "result": "unknown",
+   "status": 429,
+   "final": "https://www.gamedaygrid.app/games/wheres-that-logo",
+   "reason": "status 429"
+  },
+  {
+   "lang": "en",
+   "id": "em5qfuwvzw",
+   "url": "https://jlatacticsboard.com/world-cup-dle/",
+   "result": "no",
+   "reason": "x-frame-options deny",
+   "status": 200,
+   "final": "https://jlatacticsboard.com/world-cup-dle/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "qwe2gbjnvm",
+   "url": "https://playworpel.com/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://playworpel.com/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "6ie6sajae3",
+   "url": "https://wrestleplay.com/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://wrestleplay.com/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
    "id": "hvcon7facf",
    "url": "https://23-0.com/",
    "result": "yes",
@@ -24873,23 +26125,89 @@
   },
   {
    "lang": "en",
-   "id": "22o6wkugws",
-   "url": "https://dailygamesindex.com/play/guess-the-daily/",
+   "id": "n7o4mcnzmw",
+   "url": "https://mlb.connections.run/",
    "result": "yes",
    "reason": "",
    "status": 200,
-   "final": "https://dailygamesindex.com/play/guess-the-daily/",
+   "final": "https://mlb.connections.run/",
    "moved": false,
    "bust": false
   },
   {
    "lang": "en",
-   "id": "22tnzwq33o",
-   "url": "https://minepuzzle.net/en/item-of-the-day/",
+   "id": "m4fzpsiya4",
+   "url": "https://mls.connections.run/",
    "result": "yes",
    "reason": "",
    "status": 200,
-   "final": "https://minepuzzle.net/en/item-of-the-day/",
+   "final": "https://mls.connections.run/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "d2u5fkahvi",
+   "url": "https://nba.connections.run/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://nba.connections.run/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "v2h3hdj4kc",
+   "url": "https://nfl.connections.run/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://nfl.connections.run/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "io3ye3zxlc",
+   "url": "https://nhl.connections.run/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://nhl.connections.run/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "fafdwguuki",
+   "url": "https://playfootball.games/football-tenable/",
+   "result": "no",
+   "reason": "x-frame-options deny",
+   "status": 200,
+   "final": "https://playfootball.games/football-tenable/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "2jmuq35u5u",
+   "url": "https://puzzmallow.com/terraformation",
+   "result": "no",
+   "reason": "x-frame-options sameorigin",
+   "status": 200,
+   "final": "https://puzzmallow.com/terraformation",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "3lczxmqo42",
+   "url": "https://greatest.games/g/angler",
+   "result": "yes",
+   "reason": "frame-ancestors allows",
+   "status": 200,
+   "final": "https://greatest.games/g/angler",
    "moved": false,
    "bust": false
   },
@@ -27565,6 +28883,17 @@
   },
   {
    "lang": "en",
+   "id": "22o6wkugws",
+   "url": "https://dailygamesindex.com/play/guess-the-daily/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://dailygamesindex.com/play/guess-the-daily/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
    "id": "6ncgwvqxq2",
    "url": "https://charadesclub.com/guess-the-drawing",
    "result": "yes",
@@ -27846,6 +29175,17 @@
    "reason": "",
    "status": 200,
    "final": "https://morningcoffee.games/islands",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "22tnzwq33o",
+   "url": "https://minepuzzle.net/en/item-of-the-day/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://minepuzzle.net/en/item-of-the-day/",
    "moved": false,
    "bust": false
   },
@@ -31061,6 +32401,259 @@
   },
   {
    "lang": "en",
+   "id": "oxmh35muhz",
+   "url": "https://greatest.games/g/amsterdammed",
+   "result": "yes",
+   "reason": "frame-ancestors allows",
+   "status": 200,
+   "final": "https://greatest.games/g/amsterdammed",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "bcb6w237ze",
+   "url": "https://www.puzzmo.com/game/circuits",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://www.puzzmo.com/game/circuits",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "mqsjmhd522",
+   "url": "https://puzzabl.com/colorabl/easy",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://puzzabl.com/colorabl/easy",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "s2gem4wqlg",
+   "url": "https://brainsnack.games/faceit/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://brainsnack.games/faceit/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "dhsr66zq6v",
+   "url": "https://www.puzzmo.com/game/flip-art",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://www.puzzmo.com/game/flip-art",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "afzxx4334n",
+   "url": "https://www.puzzmo.com/game/flipflop-solitaire",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://www.puzzmo.com/game/flipflop-solitaire",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "dlv6bwx6vd",
+   "url": "https://greatest.games/g/hounds-and-hydrants",
+   "result": "yes",
+   "reason": "frame-ancestors allows",
+   "status": 200,
+   "final": "https://greatest.games/g/hounds-and-hydrants",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "ngjmgfi2ji",
+   "url": "https://www.kurchanpuzzles.com/games/paint-tetrominos",
+   "result": "no",
+   "reason": "frame-ancestors",
+   "status": 200,
+   "final": "https://www.kurchanpuzzles.com/games/paint-tetrominos",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "klyl6ddxc3",
+   "url": "https://www.kurchanpuzzles.com/games/ray-launchers",
+   "result": "no",
+   "reason": "frame-ancestors",
+   "status": 200,
+   "final": "https://www.kurchanpuzzles.com/games/ray-launchers",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "jrcklgl2sg",
+   "url": "https://www.puzzmo.com/game/really-bad-chess",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://www.puzzmo.com/game/really-bad-chess",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "umhnmeayk5",
+   "url": "https://puzzlebun.co/scoot",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://puzzlebun.co/scoot",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "4wnulod4f5",
+   "url": "https://www.kurchanpuzzles.com/games/sentinels",
+   "result": "no",
+   "reason": "frame-ancestors",
+   "status": 200,
+   "final": "https://www.kurchanpuzzles.com/games/sentinels",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "du2trkefjj",
+   "url": "https://greatest.games/g/shrooms",
+   "result": "yes",
+   "reason": "frame-ancestors allows",
+   "status": 200,
+   "final": "https://greatest.games/g/shrooms",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "t5ccdiwfql",
+   "url": "https://www.kurchanpuzzles.com/games/snakes-in-boxes",
+   "result": "no",
+   "reason": "frame-ancestors",
+   "status": 200,
+   "final": "https://www.kurchanpuzzles.com/games/snakes-in-boxes",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "rri646sfbs",
+   "url": "https://puzzlebun.co/rotational-pipes",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://puzzlebun.co/rotational-pipes",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "nnd6rt7m6p",
+   "url": "https://tessellot.com/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://tessellot.com/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "xyrmdgkm2u",
+   "url": "https://www.playgeopoint.com/long-scroll",
+   "result": "no",
+   "reason": "frame-ancestors",
+   "status": 200,
+   "final": "https://www.playgeopoint.com/long-scroll",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "7zay2be6x6",
+   "url": "https://greatest.games/g/umbra",
+   "result": "yes",
+   "reason": "frame-ancestors allows",
+   "status": 200,
+   "final": "https://greatest.games/g/umbra",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "lixafgqhw6",
+   "url": "https://unstackthedock.com/cube/daily",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://unstackthedock.com/cube/daily",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "5dyepdwqab",
+   "url": "https://unstackthedock.com/daily",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://unstackthedock.com/daily",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "hcukfuu4ta",
+   "url": "https://wardlegame.com/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://wardlegame.com/en",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "jctpe2ywml",
+   "url": "https://puzzlebun.co/winding-path",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://puzzlebun.co/winding-path",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "haaw6oijan",
+   "url": "https://zeldle.xyz/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://zeldle.xyz/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
    "id": "z42rysm43d",
    "url": "https://angle.wtf/",
    "result": "yes",
@@ -31639,6 +33232,50 @@
    "reason": "frame-ancestors",
    "status": 200,
    "final": "https://lateralthinkingpuzzles.org/",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "w5im4egbso",
+   "url": "https://www.kurchanpuzzles.com/games/ipp17",
+   "result": "no",
+   "reason": "frame-ancestors",
+   "status": 200,
+   "final": "https://www.kurchanpuzzles.com/games/ipp17",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "5zgqppnbgc",
+   "url": "https://edhrec.com/games/quiz/salt-level",
+   "result": "no",
+   "reason": "x-frame-options sameorigin",
+   "status": 200,
+   "final": "https://edhrec.com/games/quiz/salt-level",
+   "moved": false,
+   "bust": false
+  },
+  {
+   "lang": "en",
+   "id": "v6itjvufko",
+   "url": "https://freehand.fun/timed",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://freehand.fun/timed",
+   "moved": false,
+   "bust": true
+  },
+  {
+   "lang": "en",
+   "id": "4bzbdri5kp",
+   "url": "https://witstep.vercel.app/",
+   "result": "yes",
+   "reason": "",
+   "status": 200,
+   "final": "https://witstep.vercel.app/",
    "moved": false,
    "bust": false
   },
@@ -33139,6 +34776,15 @@
    "final": "https://cineguessr.com/fr/daily",
    "moved": false,
    "bust": false
+  },
+  {
+   "lang": "fr",
+   "id": "dfq3ivgznt",
+   "url": "https://1jour1film.fr/",
+   "result": "unknown",
+   "status": 400,
+   "final": "https://onemoreguess.com/api/auth/sso/authorize?id=cmxadesko07910dmexut24wef&flow=vmGC4ZtOTTIlAPOnuRLPyXFfdf1hGJMAm2SqasIge00",
+   "reason": "status 400"
   },
   {
    "lang": "fr",
@@ -40812,10 +42458,12 @@
    "lang": "da",
    "id": "2stfqugqbr",
    "url": "https://videnskab.dk/noerdle/",
-   "result": "unknown",
-   "status": 429,
+   "result": "yes",
+   "reason": "",
+   "status": 200,
    "final": "https://videnskab.dk/noerdle/",
-   "reason": "status 429"
+   "moved": false,
+   "bust": false
   },
   {
    "lang": "da",
@@ -41132,12 +42780,10 @@
    "lang": "el",
    "id": "nbgrlhyzek",
    "url": "https://games.gazzetta.gr/wordle/",
-   "result": "no",
-   "reason": "frame-ancestors",
-   "status": 200,
+   "result": "unknown",
+   "status": 520,
    "final": "https://games.gazzetta.gr/wordle/",
-   "moved": false,
-   "bust": false
+   "reason": "status 520"
   },
   {
    "lang": "el",
@@ -41165,12 +42811,10 @@
    "lang": "el",
    "id": "miixi2fosm",
    "url": "https://games.gazzetta.gr/pou/",
-   "result": "no",
-   "reason": "frame-ancestors",
-   "status": 200,
+   "result": "unknown",
+   "status": 520,
    "final": "https://games.gazzetta.gr/pou/",
-   "moved": false,
-   "bust": false
+   "reason": "status 520"
   },
   {
    "lang": "el",
@@ -43052,12 +44696,10 @@
    "lang": "zh-hans",
    "id": "rozxnnfyjf",
    "url": "https://www.masmo.cn/tool/wordle-cn",
-   "result": "yes",
-   "reason": "",
-   "status": 200,
+   "result": "unknown",
+   "status": 0,
    "final": "https://www.masmo.cn/tool/wordle-cn",
-   "moved": false,
-   "bust": false
+   "reason": "timeout"
   },
   {
    "lang": "zh-hans",

@@ -73,6 +73,8 @@ export const BRAKE = {
   hit: [600, 6e5], view: [600, 6e5], add: [30, 36e5], report: [20, 6e5], vote: [60, 6e5], miss: [60, 6e5] /* searches that found nothing (chat S) */,
   claimcode: [20, 36e5], claim: [10, 36e5] /* looks at an outside page, and wrong links */, makerkey: [20, 6e5] /* wrong keys */, makeredit: [60, 6e5], makerpic: [20, 36e5],
   admin: [10, 6e5] /* wrong keys */, read: [3000, 6e5] /* API reads */, health: [60, 36e5],
+  /* Lists (chat Lists, 7 Dec 2026; src/spaces.js): makes, edits with the key, wrong keys, joins, members' calls, reports, unknown codes */
+  spmake: [50, 36e5], spedit: [120, 6e5], spkey: [20, 6e5], spjoin: [300, 6e5], sp: [1200, 6e5], spreport: [20, 6e5], spmiss: [600, 36e5] /* wide: a school is one address (Q6) */,
 };
 /* one more of `kind` from this address: true while within its limit */
 export function brake(kind, req) {

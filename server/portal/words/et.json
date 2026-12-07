@@ -142,5 +142,17 @@
   "mail.on": "{game} on nüüd saidil {play}: {page}",
   "mail.n": "Mängijaid, keda me sinna saatnud oleme: {n}",
   "mail.claim": "Taotle omanikuõigust, et lisada logo ja näha mängijaid päevade ja riikide kaupa: {link}",
-  "mail.reply": "Rohkem pole midagi vaja. Kui tahad selle eemaldada, vasta lihtsalt sellele kirjale."
+  "mail.reply": "Rohkem pole midagi vaja. Kui tahad selle eemaldada, vasta lihtsalt sellele kirjale.",
+  "sp.lists": "Loendid",
+  "sp.new": "Uus loend",
+  "sp.name": "Loendi nimi",
+  "sp.join": "Liitu",
+  "sp.leave": "Lahku",
+  "sp.share": "Jaga",
+  "sp.delete": "Kustuta",
+  "sp.embed": "Manusta",
+  "sp.keep": "Salvesta see link. Sellega saad oma loendit muuta.",
+  "sp.taken": "See nimi on juba võetud.",
+  "sp.full": "Loend on täis.",
+  "sp.paste": "Kleebi oma tulemus"
 }

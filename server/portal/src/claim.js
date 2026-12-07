@@ -42,10 +42,10 @@ async function codeOf(env, game, s) {
 const claimHash = (env, game, s) => mac(env, "claim:" + game + ":" + s);
 export const metaLine = (code) => `<meta name="logicers-portal" content="${code}">`;
 
-/* a game a maker may claim: listed, not Logicers' own */
+/* a game a maker may claim: listed, not Logicers' own, not one made in the Studio (its maker has the Studio; chat Own) */
 async function claimable(env, id) {
   const g = typeof id === "string" && id.length <= 40 ? await one(env, "SELECT * FROM games WHERE id = ?", id) : null;
-  return g && g.status === "listed" && g.source !== "logicers" ? g : null;
+  return g && g.status === "listed" && g.source !== "logicers" && g.source !== "studio" ? g : null;
 }
 /* the maker of a key, or null */
 export async function makerOf(env, key) {

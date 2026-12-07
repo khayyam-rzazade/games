@@ -215,5 +215,6 @@
  "game.o24.name": "Su 24 ore",
  "game.altitude.name": "Altitude",
   "mine.gone_s": "Non c’è più",
-  "play.note": "I giochi salvati e la tua serie vanno con il tuo codice. Solo il tuo codice li apre."
+  "play.note": "I giochi salvati e la tua serie vanno con il tuo codice. Solo il tuo codice li apre.",
+  "play.lists": "Liste"
 }

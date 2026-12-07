@@ -142,5 +142,17 @@
   "mail.on": "Nasa {play} na ang {game}: {page}",
   "mail.n": "Mga manlalarong naipadala namin sa laro mo hanggang ngayon: {n}",
   "mail.claim": "I-claim ito para idagdag ang logo mo at makita ang mga manlalaro nito kada araw at bansa: {link}",
-  "mail.reply": "Wala nang ibang kailangan. Para alisin ito, mag-reply ka lang."
+  "mail.reply": "Wala nang ibang kailangan. Para alisin ito, mag-reply ka lang.",
+  "sp.lists": "Mga listahan",
+  "sp.new": "Bagong listahan",
+  "sp.name": "Pangalan ng listahan",
+  "sp.join": "Sumali",
+  "sp.leave": "Umalis",
+  "sp.share": "I-share",
+  "sp.delete": "I-delete",
+  "sp.embed": "I-embed",
+  "sp.keep": "I-save ang link na ito. Dito mo mae-edit ang listahan.",
+  "sp.taken": "Kinuha na ang pangalang ito.",
+  "sp.full": "Puno na.",
+  "sp.paste": "I-paste ang resulta mo"
 }

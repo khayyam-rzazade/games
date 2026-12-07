@@ -143,5 +143,17 @@
   "mail.on": "{game} agora está no {play}: {page}",
   "mail.n": "Jogadores que enviamos até agora: {n}",
   "mail.claim": "Reivindique para adicionar o seu logo e ver os jogadores por dia e país: {link}",
-  "mail.reply": "Não é preciso fazer mais nada. Para tirá-lo da lista, é só responder."
+  "mail.reply": "Não é preciso fazer mais nada. Para tirá-lo da lista, é só responder.",
+  "sp.lists": "Listas",
+  "sp.new": "Nova lista",
+  "sp.name": "Nome da lista",
+  "sp.join": "Participar",
+  "sp.leave": "Sair",
+  "sp.share": "Compartilhar",
+  "sp.delete": "Excluir",
+  "sp.embed": "Incorporar",
+  "sp.keep": "Guarde este link. Com ele você edita a sua lista.",
+  "sp.taken": "Esse nome já está em uso.",
+  "sp.full": "Está cheia.",
+  "sp.paste": "Cole seu resultado"
 }

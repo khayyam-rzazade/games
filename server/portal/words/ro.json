@@ -144,5 +144,17 @@
   "mail.on": "{game} este acum pe {play}: {page}",
   "mail.n": "Jucători trimiși acolo până acum: {n}",
   "mail.claim": "Revendică-l ca să adaugi logoul și să vezi jucătorii lui pe zile și țări: {link}",
-  "mail.reply": "Nu e nevoie de nimic altceva. Ca să îl scoatem, răspunde pur și simplu."
+  "mail.reply": "Nu e nevoie de nimic altceva. Ca să îl scoatem, răspunde pur și simplu.",
+  "sp.lists": "Liste",
+  "sp.new": "Listă nouă",
+  "sp.name": "Numele listei",
+  "sp.join": "Alătură-te",
+  "sp.leave": "Părăsește",
+  "sp.share": "Distribuie",
+  "sp.delete": "Șterge",
+  "sp.embed": "Încorporează",
+  "sp.keep": "Păstrează linkul. Cu el îți deschizi lista pentru editare.",
+  "sp.taken": "Numele e deja folosit.",
+  "sp.full": "E plină.",
+  "sp.paste": "Lipește rezultatul tău"
 }

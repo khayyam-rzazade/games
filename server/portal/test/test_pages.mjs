@@ -38,7 +38,7 @@ test("a language page: name, lang, title, canonical, rows, JSON-LD, words from i
   const r = await get(e, "/es/");
   assert.equal(r.status, 200);
   assert.match(htmlTag(r.text), /lang="es" dir="ltr"/);
-  assert.equal(title(r.text), "Play Español · " + word("es", "seo.daily"));
+  assert.equal(title(r.text), word("es", "seo.daily") + " · Play Español", "the searched words first, then the page's name (chat Trail, 6 Dec 2026)");
   assert.equal(canon(r.text), SITE + "/es/");
   /* the name goes to Play's home page from every page (20 Nov 2026, evening; test_k.mjs has every page), "by Logicers" to Logicers' Spanish home */
   assert.match(flat(r.text), /<h1 class="brand"><a class="brand-a" href="\/"><span class="brand-play">Play<\/span> <span class="brand-lang">Español<\/span><\/a><\/h1>/);
@@ -79,7 +79,7 @@ test("Graj po polsku on the Polish page (chat C's choice; the wall and the chip 
   assert.equal(r.status, 200);
   assert.match(htmlTag(r.text), /lang="pl"/);
   assert.match(flat(r.text), /<span class="brand-play">Graj<\/span> <span class="brand-lang">po polsku<\/span>/);
-  assert.match(title(r.text), /^Graj po polsku · /);
+  assert.match(title(r.text), / · Graj po polsku$/, "the name ends the title now (chat Trail)");
   assert.match(r.text, /<span class="chip-lang-t">Polski<\/span>/);
   assert.doesNotMatch(flat(r.text), /<span class="brand-play">Play<\/span>/);
   const g = await get(e, "/pl/g/game-pl-1/");
@@ -118,15 +118,15 @@ test("a kind page, a game page (VideoGame), More, and a kind with no game", asyn
   assert.equal(g.status, 200);
   assert.equal(title(g.text), "Game es 1 · Play Español");
   assert.equal(canon(g.text), SITE + "/es/g/game-es-1/");
-  const vg = ld(g.text);
+  const vg = ld(g.text)["@graph"][0];                       // the VideoGame and the trail go together in one @graph (chat Trail, 6 Dec 2026)
   assert.equal(vg["@type"], "VideoGame");
   assert.equal(vg.inLanguage, "es");
   assert.equal(vg.url, "https://g1-es.example.org/");
   assert.ok(vg.genre);
   assert.match(g.text, /<a class="btn btn-play" href="https:\/\/g1-es.example.org\/" target="_blank" rel="noopener" data-hit>/);
-  assert.doesNotMatch(g.text, /nofollow/);
+  assert.doesNotMatch(g.text.replace(/<a class="btn btn-claim[^>]*rel="nofollow"[^>]*>/g, ""), /nofollow/, "only the two claim links say nofollow (chat Links, 6 Dec 2026)");
   /* not claimed: "Your game?" and Claim (chat J, plan 2.20; the address is on the claim page, and on a claimed game's page) */
-  assert.match(g.text, /<span class="yours-q-t">¿Es tu juego\?<\/span> <a class="btn btn-claim" href="\/claim\/\?g=[a-z0-9-]+">Reclamar<\/a>/);
+  assert.match(g.text, /<span class="yours-q-t">¿Es tu juego\?<\/span> <a class="btn btn-claim" href="\/claim\/\?g=[a-z0-9-]+" rel="nofollow">Reclamar<\/a>/);
   assert.equal((g.text.match(/id="h-same"[\s\S]*?<\/section>/)[0].match(/<li class="tile /g) || []).length, 4, "same kind: four tiles");
   assert.match(g.text, /<dialog class="sheet sheet-report"/);
   assert.match(g.text, /<meta name="description" content="Guess the word in six tries">/);
@@ -217,7 +217,7 @@ test("text from a sender or a seed never breaks out of the page", async () => {
   assert.match(r.text, /&lt;script&gt;alert\(1\)&lt;\/script&gt; &quot;x&quot;/);
   const data = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(r.text)[1];
   assert.doesNotMatch(data, /<\//);
-  assert.equal(JSON.parse(data).description, "</script><b>hi</b>");
+  assert.equal(JSON.parse(data)["@graph"][0].description, "</script><b>hi</b>");
 });
 
 test("the head: Add a game at the top of every page, the dice and the Yours row's streak and run on a language's page, a name that goes to Play's home page", async () => {

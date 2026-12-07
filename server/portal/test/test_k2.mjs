@@ -119,7 +119,7 @@ test("3. Claim sits right under the game, before the rows of other games; the di
   const t = (await get(e, "/es/g/game-es-1/")).text;
   const art = t.indexOf("</article>"), foot = t.indexOf('<aside class="game-foot">'), rowLg = t.indexOf('class="row row-lg'), same = t.indexOf('class="row row-same"');
   assert.ok(art > 0 && foot > art && rowLg > foot && same > foot, "the game, then Your game? Claim and Report, then the other games: " + [art, foot, rowLg, same]);
-  assert.match(t.slice(foot, rowLg), /<a class="btn btn-claim" href="\/claim\/\?g=[a-z0-9]+">[^<]+<\/a>[\s\S]*data-open="sheet-report"/);
+  assert.match(t.slice(foot, rowLg), /<a class="btn btn-claim" href="\/claim\/\?g=[a-z0-9]+" rel="nofollow">[^<]+<\/a>[\s\S]*data-open="sheet-report"/);
   assert.equal((t.match(/class="game-foot"/g) || []).length, 1);
   const es = (await get(e, "/es/")).text;
   assert.match(es, /<a class="dice" id="dice"[^>]*hidden><svg[\s\S]*?<\/svg><span class="dice-t" aria-hidden="true">[^<]+<\/span><\/a>/, "the dice's word, beside its icon");

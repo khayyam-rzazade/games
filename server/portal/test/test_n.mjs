@@ -48,7 +48,7 @@ const visible = (html) => html.replace(/<script[\s\S]*?<\/script>/g, " ").replac
 /* names, not English: Playdle is the footer's link to the directory of directories (29 Nov 2026) */
 function english(text, names) {
   let t = text.replace(/⟦[a-z0-9._]+⟧/g, " ");
-  for (const n of names.concat(["logicers.world@gmail.com", "logicers.com", "Play Logicers", "by Logicers", "Logicers", "Playdle", "Play", "<head>"])) t = t.split(n).join(" ");
+  for (const n of names.concat(["khayyam@logicers.com", "logicers.com", "Play Logicers", "by Logicers", "Logicers", "Playdle", "Play", "<head>"])) t = t.split(n).join(" ");
   return (t.match(/[A-Za-z]{2,}(?:['’][a-z]+)?/g) || []);
 }
 
@@ -71,7 +71,9 @@ test("a maker's coin opens the game's page in the same tab and counts nothing; t
   want((await get(e, "/es/words/")).text, g.id, "es", g.slug, "a kind page");
   const h = await game(e, "es", 1);
   const gp = (await get(e, "/es/g/" + h.slug + "/")).text;
-  want(gp, g.id, "es", g.slug, "the same-kind tiles of a game page");
+  /* a game page shows the four games that follow it in the kind's order (chat Links, 6 Dec 2026), not the first four of the kind */
+  const ord = (await get(e, "/api/es/games?kind=words&n=100")).json.games, nb = ord[(ord.findIndex((x) => x.id === h.id) + 1) % ord.length];
+  want(gp, nb.id, "es", nb.slug, "the same-kind tiles of a game page");
   /* the game's own page still plays: Play and the big coin, counted */
   assert.match(gp, /<a class="game-tile" href="https:\/\/g2-es\.example\.org\/" target="_blank" rel="noopener" data-hit tabindex="-1" aria-hidden="true">/);
   assert.match(gp, /<a class="btn btn-play" href="https:\/\/g2-es\.example\.org\/" target="_blank" rel="noopener" data-hit>/);
@@ -128,7 +130,7 @@ test("Add a game with a listed game's link: 'It's already here' names the game, 
   assert.deepEqual((await add("https://logicers.com/es/same-energy/")).json, { ok: false, e: "here" }, "Logicers' own game");
   /* the sheet: the Claim pill waits hidden beside "It's already here", in the page's words */
   const page = (await get(e, "/es/")).text;
-  assert.match(page, /<p class="sheet-err sheet-here" data-e="here" role="alert" hidden><span class="sheet-here-t">Ya está aquí\.<\/span><a class="btn btn-claim sheet-claim" href="\/claim\/" hidden>Reclamar<\/a><\/p>/);
+  assert.match(page, /<p class="sheet-err sheet-here" data-e="here" role="alert" hidden><span class="sheet-here-t">Ya está aquí\.<\/span><a class="btn btn-claim sheet-claim" href="\/claim\/" rel="nofollow" hidden>Reclamar<\/a><\/p>/);
   const js = fs.readFileSync(path.join(ROOT, "..", "..", "portal", "a", "portal.js"), "utf8");
   assert.match(js, /"\/claim\/\?g=" \+ encodeURIComponent\(j\.game\.id\)/, "portal.js points the pill at the game's claim page");
 });

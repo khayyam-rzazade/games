@@ -1,0 +1,285 @@
+/* Play Logicers — Lists (chat Look, 7 Dec 2026; claude/play-lists-6dec.md): a list's page, its embed and the sheets of Lists, in
+   Play's Gallery look (portal.css: white or graphite, hairlines, no shadows, coins with a 2 px ring, numbers in Geologica). Loaded
+   after portal.css, only where it is needed: a list's page and its embed from the start, the other pages with space.js when a sheet
+   of Lists is asked for. Its rules are portal.css's: logical properties only (a right-to-left page needs nothing more), the ring
+   colours as the classes .t0 to .t11, light and dark from the device, short calm motion and none where it is turned off. The row of
+   lists under Yours and the add-to-a-list buttons are in portal.css, since they are on the page before this file is. */
+
+/* ---------------------------------------------------------------- a list's page ---- */
+/* As a game's page: on a phone the list's coin and its name side by side, then its line, today and Play, the other buttons; on a
+   computer the coin large at the start and everything else beside it. The coin holds up to four of its games' coins. */
+.main-space { padding-block-start: 30px; }
+.space { display: grid; grid-template-columns: 120px minmax(0, 1fr); column-gap: 18px; row-gap: 20px; align-items: start; }
+.sp-coin { grid-column: 1; grid-row: 1; align-self: center; position: relative; display: grid; inline-size: 120px; aspect-ratio: 1; padding: 13px;
+  border: 2px solid var(--r); border-radius: 32px; background: var(--card); container-type: inline-size; transition: transform .18s var(--ease); }
+@media (hover: hover) { a.sp-coin:hover { transform: translateY(-3px); } }
+.sp-coin .sp-mo { gap: 8cqi; }
+.sp-coin .sp-mn-t { font-size: 13cqi; }
+.sp-body { display: contents; }
+.sp-head { grid-column: 2; grid-row: 1; align-self: center; display: flex; flex-direction: column; gap: 8px; min-inline-size: 0; }
+.space-h { display: block; margin: 0; font-size: 30px; line-height: 1.08; letter-spacing: -0.02em; overflow-wrap: anywhere; text-wrap: balance; }
+.space-name { overflow-wrap: anywhere; }
+.space-by { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--soft); overflow-wrap: anywhere; min-inline-size: 0; }
+.space-by::before { content: ""; flex: none; inline-size: 6px; block-size: 6px; border-radius: 50%; background: var(--r); }
+.space-line { grid-column: 1 / -1; font-size: 18px; line-height: 1.45; font-weight: 300; overflow-wrap: anywhere; text-wrap: pretty; }
+/* today and Play: the ring says how many of the list this device played today ("3/5"), in the list's own colour */
+.space-acts { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; min-inline-size: 0; }
+.sp-ring { position: relative; flex: none; display: grid; place-items: center; inline-size: 60px; block-size: 60px; }
+.sp-ring-s { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; transform: rotate(-90deg); overflow: visible; }
+[dir="rtl"] .sp-ring-s { transform: rotate(-90deg) scaleY(-1); }   /* right to left, the ring fills the other way round */
+.sp-ring-b { fill: none; stroke: var(--line); stroke-width: 3.5; }
+.sp-ring-f { fill: none; stroke: var(--r); stroke-width: 3.5; stroke-linecap: round; transition: stroke-dasharray .5s var(--ease); }
+.sp-ring.is-0 .sp-ring-f { visibility: hidden; }
+.sp-ring-t { position: relative; font-family: var(--f); font-weight: 500; font-size: 15px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; direction: ltr; unicode-bidi: isolate; }
+.sp-ring.is-all .sp-ring-t { color: var(--rt); }
+.space-acts .btn-play { flex: 1 1 auto; min-inline-size: 0; min-block-size: 60px; font-size: 19px; }
+.space-acts .btn-play > span, .sp-done > span { min-inline-size: 0; overflow-wrap: anywhere; }   /* a word longer than the button: on two lines, never out of it */
+.sp-done { flex: 1 1 auto; min-inline-size: 0; min-block-size: 60px; border-color: var(--line); color: var(--soft); font-size: 16px; cursor: default; overflow-wrap: anywhere; }
+.sp-done .ico { inline-size: 18px; block-size: 18px; stroke-width: 2.6; color: var(--rt); }
+.sp-save { flex: none; }
+.sp-save[aria-pressed="true"] { cursor: default; }
+/* the other buttons: pills with an icon and a word, never a bare word; they wrap onto a second line rather than squeeze */
+.sp-acts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; min-inline-size: 0; }
+.sp-acts:not(:has(> :not([hidden]))) { display: none; }
+.sp-btn { min-block-size: 44px; padding-inline: 14px 18px; gap: 8px; border-color: var(--line); font-size: 14px; overflow-wrap: anywhere; min-inline-size: 0; }
+.sp-btn .ico { inline-size: 18px; block-size: 18px; }
+.sp-btn:hover { border-color: var(--ink); }
+.sp-join { border-color: var(--ink); }
+@media (hover: hover) { .sp-join:hover { background: var(--ink); color: var(--bg); } }
+.sp-btn[aria-busy="true"], .sp-save[aria-busy="true"] { opacity: .55; pointer-events: none; }
+@media (max-width: 379px) {
+  .space { grid-template-columns: 96px minmax(0, 1fr); column-gap: 14px; }
+  .sp-coin { inline-size: 96px; border-radius: 28px; padding: 10px; }
+  .space-h { font-size: 26px; }
+  .space-acts { gap: 8px; }
+  .sp-ring { inline-size: 52px; block-size: 52px; }
+  .sp-ring-t { font-size: 14px; }
+  .space-acts .btn-play, .sp-done { min-block-size: 52px; padding-inline: 14px; gap: 8px; font-size: 17px; }
+  .space-acts .game-star { inline-size: 52px; block-size: 52px; }
+}
+@media (max-width: 339px) { .space-acts .btn-play .ico { display: none; } }
+@media (min-width: 700px) {
+  .space { grid-template-columns: 220px minmax(0, 1fr); column-gap: 44px; }
+  .sp-coin { align-self: start; inline-size: 220px; padding: 20px; border-radius: 48px; }
+  .sp-body { display: grid; grid-column: 2; grid-row: 1; grid-template-columns: minmax(0, 1fr); row-gap: 22px; align-content: start; }
+  .sp-head, .space-line, .space-acts, .sp-acts { grid-column: auto; grid-row: auto; }
+  .sp-head { gap: 12px; }
+  .space-h { font-size: 44px; }
+  .space-by { font-size: 15px; }
+  .space-line { font-size: 20px; max-inline-size: 36em; }
+  .space-acts { max-inline-size: 520px; }
+}
+@media (min-width: 1024px) {
+  .main-space { padding-block-start: 48px; }
+  .space { grid-template-columns: 300px minmax(0, 1fr); column-gap: 64px; }
+  .sp-coin { inline-size: 300px; padding: 26px; border-radius: 64px; }
+  .space-h { font-size: 56px; }
+}
+/* the games, in the maker's order, as Play's tiles (ticked where played today); their count heads them */
+.sp-games .row-top { margin-block-start: 34px; }
+.sp-games .row-t { font-family: var(--f); font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; color: var(--soft); }
+/* the members' table: one line each, the name, how many of today's games, the days in a row; a line opens its games of the day */
+.space-table .row-top { margin-block-start: 34px; }
+.space-table .row-h { display: flex; align-items: center; gap: 8px; }
+.sp-table-i { inline-size: 18px; block-size: 18px; }
+.sp-table-n { font-family: var(--f); font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+.sp-table-today { font-size: 13px; color: var(--soft); white-space: nowrap; }
+:where(.pl) :is(.sp-members, .sp-picked, .sp-m-g, .sp-res, .sp-lists) { list-style: none; margin: 0; padding: 0; }
+.sp-members { display: flex; flex-direction: column; padding-block-start: 4px; max-inline-size: 760px; }
+.sp-m { border-block-end: 1px solid var(--line); }
+.sp-m:last-child { border-block-end: 0; }
+.sp-m-row { display: flex; align-items: center; gap: 8px; }
+.sp-m-b { flex: 1 1 auto; min-inline-size: 0; display: grid; grid-template-columns: 40px minmax(0, 1fr) auto auto 20px; align-items: center; column-gap: 12px;
+  min-block-size: 64px; padding: 10px 6px; border: 0; border-radius: 16px; background: none; text-align: start; transition: background-color .15s var(--ease); }
+@media (hover: hover) { .sp-m-b:hover { background: var(--card); } }
+.sp-av { display: grid; place-items: center; inline-size: 40px; block-size: 40px; border: 2px solid var(--r); border-radius: 999px; background: var(--bg); color: var(--rt);
+  font-family: var(--f-sys); font-weight: 600; font-size: 16px; line-height: 1; overflow: hidden; }
+.sp-m.is-me .sp-av { background: var(--rf); border-color: var(--rf); color: var(--ro); }
+.sp-m-nm { min-inline-size: 0; font-size: 16px; font-weight: 500; line-height: 1.25; overflow-wrap: anywhere; }
+.sp-m.is-me .sp-m-nm { font-weight: 700; }
+.sp-m-pr { display: flex; align-items: center; gap: 10px; }
+.sp-bar { inline-size: 64px; block-size: 8px; }
+.sp-bar-b { fill: var(--line); }
+.sp-bar-f { fill: var(--ink); }
+[dir="rtl"] .sp-bar { transform: scaleX(-1); }
+.sp-m-k { min-inline-size: 3.4em; font-family: var(--f); font-weight: 500; font-size: 15px; text-align: end; font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; unicode-bidi: isolate; }
+.sp-m-st { display: inline-flex; align-items: center; gap: 3px; min-inline-size: 2.6em; color: var(--ink); font-family: var(--f); font-size: 14px; font-variant-numeric: tabular-nums; }
+.sp-m-st .ico { inline-size: 16px; block-size: 16px; fill: currentColor; stroke-width: 1.5; }
+.sp-m-st.is-off { visibility: hidden; }
+.sp-m-ch { display: grid; place-items: center; color: var(--soft); }
+.sp-m-ch .ico { inline-size: 16px; block-size: 16px; transition: transform .2s var(--ease); }
+.sp-m.is-open .sp-m-ch .ico { transform: rotate(180deg); }
+@media (max-width: 459px) { .sp-bar { display: none; } .sp-m-b { column-gap: 10px; grid-template-columns: 40px minmax(0, 1fr) auto auto 16px; } }
+/* with the key: take a member out, in two taps (the second one is red and says so) */
+.sp-kick { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-inline-size: 44px; min-block-size: 44px; padding-inline: 12px;
+  border: 1.5px solid var(--line); border-radius: 999px; background: none; color: var(--soft); font-size: 13px; font-weight: 500; transition: border-color .15s, background-color .15s, color .15s; }
+.sp-kick .ico { inline-size: 14px; block-size: 14px; stroke-width: 2.4; }
+.sp-kick:hover { border-color: var(--ink); color: var(--ink); }
+.sp-kick-t { display: none; }
+.sp-kick.is-arm { background: var(--err); border-color: var(--err); color: #FFFFFF; }
+.sp-kick.is-arm .sp-kick-t { display: inline; }
+/* a member's games of the day */
+.sp-m-d { padding: 4px 6px 18px; }
+.sp-m-g { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+@media (min-width: 700px) { .sp-m-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sp-mg { display: grid; grid-template-columns: 36px minmax(0, 1fr) 24px; align-items: center; column-gap: 12px; row-gap: 8px; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 16px; color: var(--soft); }
+.sp-mg.is-on { color: var(--ink); border-color: color-mix(in srgb, var(--ink) 22%, var(--line)); }
+.sp-mg .sp-mc { inline-size: 36px; border-radius: 11px; }
+.sp-mg:not(.is-on) .sp-mc { opacity: .55; }
+.sp-mg-n { min-inline-size: 0; font-size: 14px; font-weight: 500; line-height: 1.25; overflow-wrap: anywhere; }
+.sp-mg-t .ico { inline-size: 18px; block-size: 18px; stroke-width: 2.6; }
+.sp-mg-r { grid-column: 1 / -1; padding: 10px 12px; border-radius: 12px; background: var(--card); color: var(--ink); font-size: 14px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+.sp-paste { grid-column: 1 / -1; justify-self: start; min-block-size: 44px; padding-inline: 16px; border-color: var(--line); font-size: 14px; }
+.sp-paste:hover { border-color: var(--ink); }
+.sp-m-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-block-start: 12px; }
+/* the foot: Report, Leave, Delete, quiet */
+.sp-foot { flex-wrap: wrap; justify-content: flex-start; gap: 10px; border-block-start: 1.5px solid var(--line); margin-block-start: 34px; }
+.sp-foot:not(:has(> :not([hidden]))) { display: none; }
+.sp-foot .btn-report { overflow-wrap: anywhere; min-inline-size: 0; }
+.sp-foot .btn-report .ico { inline-size: 16px; block-size: 16px; }
+.sp-del { color: var(--err); }
+@media (hover: hover) { .sp-del:hover { background: var(--err) !important; border-color: var(--err); color: #FFFFFF !important; } }
+
+/* ---------------------------------------------------------------- the sheets of Lists ---- */
+dialog.sheet-sp .sheet-form { gap: 16px; }
+@media (min-width: 700px) { dialog.sheet-spm, dialog.sheet-spe, dialog.sheet-sps { max-inline-size: 620px; } }
+dialog.sheet-spm { block-size: calc(100dvh - 24px); }
+@media (min-width: 700px) { dialog.sheet-spm { block-size: min(860px, calc(100dvh - 64px)); } }
+.sheet-sp .sheet-h { overflow-wrap: anywhere; }
+.sheet-sp .sheet-err { line-height: 1.35; }
+.sheet-sp .btn-send[aria-busy="true"] { opacity: .55; pointer-events: none; }
+/* the name and its line: one card, the name large and its line under it, as the list's page will show them */
+.sp-namebox { display: flex; flex-direction: column; border: 1.5px solid var(--line); border-radius: 16px; overflow: hidden; transition: border-color .15s var(--ease); }
+.sp-namebox:focus-within { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.fld .sp-namebox input, .fld .sp-namebox input:hover, .fld .sp-namebox input:focus { inline-size: 100%; min-inline-size: 0; border: 0; border-radius: 0; background: transparent; color: var(--ink); padding-inline: 16px; outline: none; }
+.fld .sp-name-i { block-size: 58px; font-family: var(--f); font-size: 22px; font-weight: 500; letter-spacing: -0.01em; }
+.fld .sp-namebox .sp-line-i { block-size: 46px; border-block-start: 1px solid var(--line); font-size: 15px; font-weight: 300; }
+.sp-namebox input::placeholder { color: var(--soft); opacity: .8; }
+.sp-namebox:has([aria-invalid="true"]) { border-color: var(--err); }
+.fld .sp-namebox [aria-invalid="true"] { border-color: var(--line); }
+.sp-namebox input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+/* the games in the list: a grip, the coin, the name, the arrows and × (each 44 px) */
+.sp-pick { display: flex; flex-direction: column; gap: 8px; }
+.sp-pick-top { display: flex; align-items: center; gap: 8px; color: var(--soft); font-size: 13px; }
+.sp-pick-i { inline-size: 16px; block-size: 16px; }
+.sp-pick-n { font-family: var(--f); font-weight: 500; font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; color: var(--ink); }
+.sp-pick[data-invalid] .sp-pick-top { color: var(--err); }
+.sp-pick[data-invalid] .sp-fld, .sp-pick[data-invalid] ~ .sp-find .sp-fld { border-color: var(--err); }
+.sp-picked { display: flex; flex-direction: column; gap: 6px; }
+.sp-pi { display: grid; grid-template-columns: 32px 40px minmax(0, 1fr) 44px 44px 44px; align-items: center; column-gap: 6px; min-block-size: 56px; padding-inline: 2px 4px;
+  border: 1.5px solid var(--line); border-radius: 16px; background: var(--bg); transition: border-color .15s var(--ease); }
+.sp-pi.is-drag { border-color: var(--ink); background: var(--card); }
+.sp-picked.is-dragging { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+.sp-grip { display: grid; place-items: center; align-self: stretch; color: var(--soft); cursor: grab; touch-action: none; }
+.sp-grip .ico { inline-size: 20px; block-size: 20px; stroke-width: 3.2; }
+.sp-pi .sp-mc, .sp-r .sp-mc, .sp-for .sp-mc { inline-size: 40px; border-radius: 12px; }
+.sp-pi-n { min-inline-size: 0; font-size: 15px; font-weight: 500; line-height: 1.25; overflow-wrap: break-word; padding-inline: 4px; }
+.sp-pi-l { display: inline-block; margin-inline-start: 6px; padding: 1px 5px 0; border: 1px solid var(--line); border-radius: 6px; font-size: 10px; font-weight: 700; letter-spacing: .06em; color: var(--soft); vertical-align: 2px; }
+.sp-ib { display: grid; place-items: center; inline-size: 44px; block-size: 44px; padding: 0; border: 0; border-radius: 999px; background: none; color: var(--ink); transition: background-color .15s var(--ease); }
+.sp-ib .ico { inline-size: 18px; block-size: 18px; }
+.sp-ib:hover:not([disabled]) { background: var(--card); }
+.sp-ib[disabled] { color: var(--line); cursor: default; }
+.sp-rm { color: var(--soft); }
+/* a phone: the grip moves a game (the arrows stay for a keyboard and a screen reader, out of sight until a line has the focus), so the
+   name has the room */
+@media (max-width: 559px) {
+  .sp-pi { grid-template-columns: 32px 40px minmax(0, 1fr) 44px; }
+  .sp-pi:not(:has(:focus-visible)) :is(.sp-up, .sp-dn) { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: -1px; }
+  .sp-pi:has(:focus-visible) { grid-template-columns: 32px 40px minmax(0, 1fr) 44px 44px 44px; }
+}
+@media (max-width: 379px) { .sp-pi { column-gap: 4px; } .sp-pi .sp-mc { inline-size: 36px; } .sp-pi-n { font-size: 14px; } }
+/* adding games: the search's pill field, the language and Yours under it, the results as lines that add or take away */
+.sp-find { display: flex; flex-direction: column; gap: 10px; }
+.sp-fld { block-size: 52px; }
+.sp-find-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.sp-langf { flex: 1 1 160px; }
+.sp-langf select { block-size: 44px; border-radius: 999px; padding-inline-start: 16px; font-size: 15px; background-position: calc(100% - 22px) 19px, calc(100% - 17px) 19px; }
+[dir="rtl"] .sp-langf select { background-position: 17px 19px, 22px 19px; }
+.sp-yours { flex: 0 1 auto; min-block-size: 44px; padding-inline: 14px 18px; gap: 8px; border-color: var(--line); font-size: 14px; overflow-wrap: anywhere; }
+.sp-yours .ico { inline-size: 16px; block-size: 16px; }
+.sp-yours:hover { border-color: var(--ink); }
+.sp-yours[aria-busy="true"] { opacity: .55; pointer-events: none; }
+.sp-res { display: flex; flex-direction: column; gap: 6px; }
+.sp-res:empty { display: none; }
+.sp-r { display: grid; grid-template-columns: 40px minmax(0, 1fr) 36px; align-items: center; column-gap: 12px; inline-size: 100%; min-block-size: 56px; padding-block: 6px; padding-inline: 8px 6px;
+  border: 1.5px solid var(--line); border-radius: 16px; background: none; text-align: start; transition: border-color .15s var(--ease); }
+.sp-r:hover { border-color: var(--soft); }
+.sp-r-n { min-inline-size: 0; font-size: 15px; font-weight: 500; line-height: 1.25; overflow-wrap: break-word; }
+.sp-r-i { display: grid; place-items: center; inline-size: 32px; block-size: 32px; border-radius: 999px; border: 1.5px solid var(--line); }
+.sp-r-i .ico { inline-size: 16px; block-size: 16px; stroke-width: 2.4; }
+.sp-r[aria-pressed="true"], .sp-li[aria-pressed="true"] { border-color: var(--ink); }
+.sp-r[aria-pressed="true"] .sp-r-i, .sp-li[aria-pressed="true"] .sp-r-i { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.sp-res-nf { font-size: 18px; font-weight: 300; color: var(--soft); padding-block: 4px; }
+.sp-joinf { padding-block: 2px; }
+.sp-del-row, .sp-cf-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.sp-del-o { min-block-size: 48px; border-color: var(--line); color: var(--err); gap: 8px; font-size: 15px; }
+.sp-del-o:hover { border-color: var(--err); }
+.sp-danger { min-block-size: 52px; gap: 8px; background: var(--err); border-color: var(--err); color: #FFFFFF; font-size: 16px; }
+.sp-danger:hover { opacity: .9; }
+.sp-danger[aria-busy="true"] { opacity: .55; pointer-events: none; }
+.sp-no { min-block-size: 52px; border-color: var(--line); font-size: 16px; }
+.sp-cf-row > .btn { flex: 1 1 auto; min-inline-size: 0; overflow-wrap: anywhere; }
+.sp-cf-n { font-size: 22px; font-weight: 300; line-height: 1.3; overflow-wrap: anywhere; }
+/* add to a list: what is added, then each list this device made as a line that puts it in or takes it out */
+.sp-for { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 16px; background: var(--card); }
+.sp-for-n { min-inline-size: 0; font-size: 16px; font-weight: 500; overflow-wrap: anywhere; }
+.sp-lists { display: flex; flex-direction: column; gap: 8px; }
+.sp-li { display: grid; grid-template-columns: 56px minmax(0, 1fr) 36px; align-items: center; column-gap: 14px; inline-size: 100%; min-block-size: 72px; padding-block: 8px; padding-inline: 8px 10px;
+  border: 1.5px solid var(--line); border-radius: 18px; background: none; text-align: start; transition: border-color .15s var(--ease); }
+.sp-li:hover { border-color: var(--soft); }
+.sp-li[aria-busy="true"] { opacity: .6; }
+.sp-li-coin { display: grid; inline-size: 56px; aspect-ratio: 1; padding: 6px; border: 2px solid var(--r); border-radius: 16px; background: var(--card); container-type: inline-size; }
+.sp-li-coin .sp-mo { gap: 8cqi; }
+.sp-li-coin .sp-mc { border-width: 1.5px; }
+.sp-li-coin .sp-mn-t { font-size: 22cqi; }
+.sp-li-t { display: flex; flex-direction: column; gap: 2px; min-inline-size: 0; }
+.sp-li-n { font-size: 16px; font-weight: 500; line-height: 1.25; overflow-wrap: anywhere; }
+.sp-li-c { font-family: var(--f); font-size: 13px; color: var(--soft); font-variant-numeric: tabular-nums; }
+.sp-li-c:empty { display: none; }
+.sp-new-b { align-self: flex-start; }
+/* Share: the QR code large on white (a screen in a classroom reads it from afar), the link with Copy, and the phone's own sheet */
+.sp-qr { margin: 0; display: grid; place-items: center; padding: 14px; border-radius: 22px; background: #FFFFFF; border: 1.5px solid var(--line); align-self: center; }
+.sp-qr img { display: block; inline-size: min(232px, 62vw); block-size: auto; aspect-ratio: 1; image-rendering: pixelated; }
+.sp-code code { white-space: normal; }
+.sp-code-pre code { white-space: pre-wrap; font-size: 12px; }
+.sp-native .ico { inline-size: 18px; block-size: 18px; }
+/* Embed: the frame as another site will show it, then its code */
+.sp-emb { display: grid; place-items: center; padding: 16px; border-radius: 20px; background: var(--card); overflow: hidden; }
+.sp-emb-f { display: block; inline-size: 100%; max-inline-size: 360px; block-size: 280px; border: 0; border-radius: 14px; background: var(--bg); }
+/* the edit link, shown once */
+.sp-keep-p { font-size: 18px; font-weight: 300; line-height: 1.45; overflow-wrap: anywhere; }
+.sheet-spk .btn-done { min-block-size: 52px; }
+.sp-ta { inline-size: 100%; min-block-size: 132px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 14px; background: transparent; color: var(--ink);
+  font-family: var(--f-sys); font-size: 15px; line-height: 1.45; resize: vertical; }
+.sp-ta:focus { outline: 2px solid var(--ink); outline-offset: 1px; border-color: var(--ink); }
+.sp-ta[aria-invalid="true"] { border-color: var(--err); }
+.sheet-sp :is(.sp-r, .sp-li, .sp-pi):focus-visible, .sp-m-b:focus-visible { outline-offset: 2px; }
+
+/* ---------------------------------------------------------------- the embed (/s/<code>/embed/), framed by any site ---- */
+/* one card and one link: Play Logicers small, Play, the name, the coins; light or dark as the visitor's device is. It fills the frame
+   it is given (360 x 280 as the code gives it, any other size too) and never scrolls sideways. */
+html:has(> body.pl-embed) { background: transparent; }
+body.pl-embed { min-block-size: 0; background: transparent; }
+.pl-embed .emb { display: flex; flex-direction: column; gap: 12px; block-size: 100vh; block-size: 100dvh; margin: 0; padding: 16px; border: 1.5px solid var(--line); border-radius: 22px;
+  background: var(--bg); color: var(--ink); overflow: hidden; transition: border-color .15s var(--ease); }
+.pl-embed .emb:hover { border-color: var(--r); }
+.emb-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-inline-size: 0; }
+.emb-brand { font-size: 15px; letter-spacing: -0.01em; white-space: nowrap; }
+.emb-brand .brand-lang { font-family: var(--f); font-weight: 500; }
+.emb-go { display: inline-flex; align-items: center; gap: 6px; flex: none; min-block-size: 36px; padding-inline: 12px 14px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 14px; font-weight: 500; }
+.emb-go .ico { inline-size: 12px; block-size: 12px; }
+.pl-embed .emb-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; margin: 0; font-size: 22px; line-height: 1.15; overflow-wrap: anywhere; }
+.pl-embed .emb-coins { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: auto 0 0; padding: 0; overflow: hidden; align-content: end; }
+.emb-coins > .tile { inline-size: auto; }
+.emb-coins .tile-a { border-radius: 18px; padding: 8px; }
+.emb-coins .tile-zero { inline-size: 46cqi; block-size: 46cqi; stroke-width: 1.5; }
+.emb-coins .tile-logo { inline-size: 56cqi; block-size: 56cqi; }
+@media (max-height: 220px) { .pl-embed .emb-coins > .tile:nth-child(n+5) { display: none; } }
+@media (min-width: 520px) { .pl-embed .emb-coins { grid-template-columns: repeat(8, minmax(0, 1fr)); } .pl-embed .emb { padding: 20px; } }
+.pl-embed-gone .emb-nf { display: grid; place-items: center; block-size: 100vh; padding: 16px; font-size: 18px; color: var(--soft); }
+
+/* ---------------------------------------------------------------- motion off ---- */
+@media (prefers-reduced-motion: reduce) {
+  .sp-ring-f, .sp-m-ch .ico { transition: none !important; }
+  a.sp-coin:hover { transform: none !important; }
+}

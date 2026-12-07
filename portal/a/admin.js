@@ -8,7 +8,9 @@
    is built with the DOM (createElement, textContent), so nothing a sender wrote can become markup.
    Chat Beyond, 3 Dec 2026: each card shows the daily mark ("New puzzle every day", a switch that goes with List, Show again and Save
    changes; "any time" among its tags when off), a "Not daily" report gets "Mark not daily" (the mark off, the report closed: a mark
-   change, not a removal), and Reject no longer offers "Not daily" (the rule above the cards: pages.js RULE). */
+   change, not a removal), and Reject no longer offers "Not daily" (the rule above the cards: pages.js RULE).
+   Chat Lists, 7 Dec 2026: the filter Lists shows a list's card (its words, its open rows, its page) with Done, and for the admin key
+   Hide or Show again, Feature or Unfeature, Delete (POST /admin/space). */
 (function () {
   "use strict";
   var doc = document;
@@ -42,6 +44,7 @@
     key: "Wrong key.", busy: "Too many tries. Wait ten minutes, then try again.", server: "The server did not answer. Try again.",
     here: "Another game has this address in this language.", admin_only: "Only the admin key can do this.", logicers: "Logicers' own games change in src/logicers.js.",
     reason: "Choose a reason first.", action: "Not possible for this game now.", nogame: "This game is gone.", origin: "Open this page from play.logicers.com.",
+    gone: "This list is gone.",
   };
   var FIELD = { kind: "the kind", name: "the name", line: "the line (at most 60 characters)", lang: "the language", url: "the address (https only)", maker: "the maker", daily: "New puzzle every day" };
   function say(j) {
@@ -251,7 +254,59 @@
     a.appendChild(msgEl);
     return a;
   }
+  /* a list (chat Lists, 7 Dec 2026; the filter Lists): its words and its open rows (made, edited, report), its page; Done with both
+     keys; Hide or Show, Feature or Unfeature, Delete with the admin key (POST /admin/space). Every word a person wrote is text. */
+  var SP_DONE = { done: "Closed.", hide: "Hidden: its page answers 410.", show: "Live again.", feature: "Featured: indexed and on its language's page.", unfeature: "No longer featured." };
+  function spaceCard(c) {
+    var a = el("article", "card card-space");
+    a.setAttribute("data-id", c.code);
+    var flags = el("div", "card-flags");
+    if (c.state === "hidden") flags.appendChild(el("span", "card-flag", "Hidden"));
+    if (c.featured) flags.appendChild(el("span", "card-flag is-soft", "Featured"));
+    if ((c.rows || []).some(function (r) { return r.text === "report"; })) flags.appendChild(el("span", "card-flag", "Reported"));
+    if (flags.children.length) a.appendChild(flags);
+    var head = el("div", "card-head");
+    head.appendChild(el("h2", "card-name", c.name));
+    head.appendChild(link(c.page, c.page, "card-url"));
+    a.appendChild(head);
+    var tags = el("div", "card-tags");
+    ["List", (ENDONYM[c.lang] || c.lang) + " (" + c.lang + ")", c.games + " games", c.members + " members", c.join ? "joining on" : "joining off",
+      "made " + when(c.made).slice(0, 10), c.edited ? "edited " + when(c.edited).slice(0, 10) : "", "opened " + c.opened]
+      .filter(Boolean).forEach(function (t) { tags.appendChild(el("span", null, t)); });
+    a.appendChild(tags);
+    var dl = el("dl", "card-facts");
+    fact(dl, "Line", c.line); fact(dl, "Maker's name", c.maker);
+    (c.rows || []).forEach(function (r) { fact(dl, "Queue", r.text + " · " + when(r.made)); });
+    a.appendChild(dl);
+    var acts = el("div", "card-acts"), msgEl = el("p", "card-msg");
+    msgEl.setAttribute("role", "status"); msgEl.hidden = true;
+    var btn = function (text, cls, action) { var b = el("button", "btn" + (cls ? " " + cls : ""), text); b.type = "button"; b.addEventListener("click", function () { spaceAct(a, c, action, b); }); acts.appendChild(b); return b; };
+    if ((c.rows || []).length) btn("Done", "btn-send", "done");
+    if (role === "admin") {
+      btn(c.state === "hidden" ? "Show again" : "Hide", "", c.state === "hidden" ? "show" : "hide");
+      btn(c.featured ? "Unfeature" : "Feature", "", c.featured ? "unfeature" : "feature");
+      btn("Delete", "is-danger", "delete");
+    }
+    a.appendChild(acts);
+    a.appendChild(msgEl);
+    return a;
+  }
+  function spaceAct(cardEl, c, action, b) {
+    if (!key) return;
+    if (action === "delete" && b.getAttribute("data-sure") !== "1") { b.setAttribute("data-sure", "1"); b.textContent = "Delete for good? Click again"; return; }
+    cardEl.classList.add("is-busy");
+    post("/admin/space", { key: key, code: c.code, action: action }).then(function (j) {
+      cardEl.classList.remove("is-busy");
+      if (!j || !j.ok) { if (j && j.e === "key") { showForm(WORDS.key); return; } note($(".card-msg", cardEl), say(j), false); return; }
+      if (j.deleted) { cardEl.parentNode.removeChild(cardEl); refreshCounts(); return; }
+      var fresh = spaceCard(j.card);
+      cardEl.parentNode.replaceChild(fresh, cardEl);
+      note($(".card-msg", fresh), SP_DONE[action] || "Done.", true);
+      refreshCounts();
+    });
+  }
   function card(c) {
+    if (c.space) return spaceCard(c);
     if (c.tell) return tellCard(c);
     var a = el("article", "card");
     a.setAttribute("data-id", c.id);

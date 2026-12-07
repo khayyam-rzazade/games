@@ -150,5 +150,17 @@
   "mail.on": "Mae {game} ar {play} nawr: {page}",
   "mail.n": "Chwaraewyr rydyn ni wedi'u hanfon ati hyd yn hyn: {n}",
   "mail.claim": "Hawlia hi i ychwanegu dy logo a gweld ei chwaraewyr yn ôl dydd a gwlad: {link}",
-  "mail.reply": "Does dim angen dim byd arall. I'w thynnu oddi ar y rhestr, ateb yr e-bost."
+  "mail.reply": "Does dim angen dim byd arall. I'w thynnu oddi ar y rhestr, ateb yr e-bost.",
+  "sp.lists": "Rhestrau",
+  "sp.new": "Rhestr newydd",
+  "sp.name": "Enw'r rhestr",
+  "sp.join": "Ymuno",
+  "sp.leave": "Gadael",
+  "sp.share": "Rhannu",
+  "sp.delete": "Dileu",
+  "sp.embed": "Mewnosod",
+  "sp.keep": "Cadwa'r ddolen hon. Mae'n agor dy restr i'w golygu.",
+  "sp.taken": "Mae'r enw hwn wedi'i gymryd.",
+  "sp.full": "Mae'n llawn.",
+  "sp.paste": "Gludo dy ganlyniad"
 }

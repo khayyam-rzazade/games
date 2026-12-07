@@ -203,7 +203,7 @@ test("a game page is indexed before and after its claim (Khayyam, 29 Nov 2026; b
   const sm = (await get(e, "/es/sitemap.xml")).text;
   assert.match(sm, new RegExp(`<loc>https://play.logicers.com/es/g/${g.slug}/</loc>`));
   assert.equal((sm.match(/\/g\//g) || []).length, (await seeds(e)).length, "every listed Spanish game's page");
-  const ld = JSON.parse((await get(e, "/es/g/" + g.slug + "/")).text.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const ld = JSON.parse((await get(e, "/es/g/" + g.slug + "/")).text.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"][0];   // the VideoGame, first in the @graph (chat Trail, 6 Dec 2026)
   assert.match(ld.image, new RegExp(`^https://play.logicers.com/p/${g.id}/[0-9a-f]{16}\\.png$`));
   assert.match(ld.author.url, /^https:\/\/play\.logicers\.com\/m\/[a-z0-9-]+\/$/);
 });

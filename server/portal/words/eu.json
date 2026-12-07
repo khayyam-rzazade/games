@@ -142,5 +142,17 @@
   "mail.on": "{game} {play}-en dago orain: {page}",
   "mail.n": "Orain arte hara bidali ditugun jokalariak: {n}",
   "mail.claim": "Baieztatu zurea dela zure logoa gehitzeko eta jokalariak egunka eta herrialdeka ikusteko: {link}",
-  "mail.reply": "Ez da beste ezer behar. Kentzeko, erantzun mezu honi."
+  "mail.reply": "Ez da beste ezer behar. Kentzeko, erantzun mezu honi.",
+  "sp.lists": "Zerrendak",
+  "sp.new": "Zerrenda berria",
+  "sp.name": "Zerrendaren izena",
+  "sp.join": "Batu",
+  "sp.leave": "Irten",
+  "sp.share": "Partekatu",
+  "sp.delete": "Ezabatu",
+  "sp.embed": "Kapsulatu",
+  "sp.keep": "Gorde esteka hau. Horrekin zerrenda editatu dezakezu.",
+  "sp.taken": "Izen hori hartuta dago.",
+  "sp.full": "Beteta dago.",
+  "sp.paste": "Itsatsi zure emaitza"
 }

@@ -1449,7 +1449,7 @@ export const COPY = {
    "Nothing has left your phone until now. A no keeps everything here.",
    "Your answers go into a study of how people around the world see politics and themselves. Results are published only as groups, never as one person.",
    "Delete any time: the link is under this \"?\". On another phone, enter your code first. Data already published cannot be pulled back.",
-   "Questions: logicers.world@gmail.com",
+   "Questions: khayyam@logicers.com",
    "In a room, one number per game goes to the room's screen while you play: where your dot landed. Nothing else, and never your name."
   ],
   "counter": "{n} people from {c} countries said yes."

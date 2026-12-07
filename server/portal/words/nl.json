@@ -142,5 +142,17 @@
   "mail.on": "{game} staat nu op {play}: {page}",
   "mail.n": "Spelers die we er tot nu toe naartoe hebben gestuurd: {n}",
   "mail.claim": "Claim het om je logo toe te voegen en zijn spelers per dag en land te zien: {link}",
-  "mail.reply": "Verder hoef je niets te doen. Wil je het weghalen, antwoord dan gewoon."
+  "mail.reply": "Verder hoef je niets te doen. Wil je het weghalen, antwoord dan gewoon.",
+  "sp.lists": "Lijsten",
+  "sp.new": "Nieuwe lijst",
+  "sp.name": "Naam van de lijst",
+  "sp.join": "Meedoen",
+  "sp.leave": "Verlaten",
+  "sp.share": "Delen",
+  "sp.delete": "Verwijderen",
+  "sp.embed": "Insluiten",
+  "sp.keep": "Bewaar deze link. Hiermee open je je lijst om te bewerken.",
+  "sp.taken": "Deze naam is al in gebruik.",
+  "sp.full": "De lijst is vol.",
+  "sp.paste": "Plak je resultaat"
 }

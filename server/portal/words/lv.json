@@ -144,5 +144,17 @@
   "mail.on": "{game} tagad ir vietnē {play}: {page}",
   "mail.n": "Spēlētāji, kurus uz to nosūtījām līdz šim: {n}",
   "mail.claim": "Pieprasi īpašumtiesības, pievieno logotipu un redzi spēlētājus pa dienām un valstīm: {link}",
-  "mail.reply": "Nekas cits nav vajadzīgs. Ja gribi to noņemt, vienkārši atbildi."
+  "mail.reply": "Nekas cits nav vajadzīgs. Ja gribi to noņemt, vienkārši atbildi.",
+  "sp.lists": "Saraksti",
+  "sp.new": "Jauns saraksts",
+  "sp.name": "Saraksta nosaukums",
+  "sp.join": "Pievienoties",
+  "sp.leave": "Pamest",
+  "sp.share": "Kopīgot",
+  "sp.delete": "Dzēst",
+  "sp.embed": "Iegult",
+  "sp.keep": "Saglabā šo saiti. Ar to vari rediģēt savu sarakstu.",
+  "sp.taken": "Šis vārds jau ir aizņemts.",
+  "sp.full": "Saraksts ir pilns.",
+  "sp.paste": "Ielīmē savu rezultātu"
 }

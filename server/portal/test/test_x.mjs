@@ -56,7 +56,8 @@ test("1. the Words page's title, description and list name come from seo.words_t
   assert.ok(!seen.includes(t) && !seen.includes("Wordle"), "the search words are not on the page itself");
   /* other kinds keep their titles; their description is their line (seo.kind.<kind>, 29 Nov 2026) */
   const m = await get(e, "/es/maps/");
-  assert.equal(unesc(title(m.text)), word("es", "cat.maps") + " · " + word("es", "seo.daily") + " · Play Español");
+  /* a kind page is titled by the first part of its line (chat Trail, 6 Dec 2026; test_trail.mjs has every language and kind): with the name it would be 61 characters, so the first part stands alone */
+  assert.equal(unesc(title(m.text)), "Juegos diarios de mapas y geografía en español");
   assert.equal(unesc(meta(m.text, "description")), word("es", "seo.kind.maps"), "a kind page's description is its own line (29 Nov 2026)");
   assert.equal(ld(m.text)["@graph"][0].name, word("es", "cat.maps"));
   /* "Wordle" only describes: our name is never Wordle */
@@ -96,7 +97,7 @@ test("3. the 19 languages have a words file each, imported, with every key of en
   assert.deepEqual(files, LANGS.map((l) => l.code).sort(), "51 files: the 12 launch languages, the 19 of waves 1 and 2, and wave 3's 20 (chat S: test_s.mjs)");
   assert.deepEqual(LANGS.filter((l) => l.group === "phase2").map((l) => l.code).sort(), WAVE1.concat(WAVE2).sort(), "the 19 are langs.js's phase 2");
   const en = fs.readFileSync(path.join(ROOT, "words", "en.json"), "utf8");
-  const plain = (keys) => keys.filter((k) => !PLURAL.test(k));
+  const plain = (keys) => keys.filter((k) => !PLURAL.test(k) && !k.startsWith("sp."));   // sp.*: chat Lists's words (test_sp_pages.mjs)
   const bases = [...new Set(Object.keys(WORDS.en).filter((k) => PLURAL.test(k)).map((k) => k.replace(PLURAL, "")))];
   for (const c of WAVE1.concat(WAVE2)) {
     assert.ok(WORDS[c], c + ": imported in src/words.js");
@@ -192,7 +193,7 @@ test("3. a words file opens nothing: a new language opens at its first listed ga
   const n = await get(e, "/no/");
   assert.equal(n.status, 200, "Norwegian: 5 games, open");
   assert.match(n.text, /<html lang="nb" dir="ltr">/);
-  assert.equal(unesc(title(n.text)), "Play Norsk · " + word("no", "seo.daily"));
+  assert.equal(unesc(title(n.text)), word("no", "seo.daily") + " · Play Norsk", "the searched words first (chat Trail, 6 Dec 2026)");
   assert.equal(data(n.text).tag, "nb", "the page's script counts and plurals in nb");
   await importGames(e, seedGames("he", 1));
   const h = await get(e, "/he/");

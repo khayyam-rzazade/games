@@ -142,5 +142,17 @@
   "mail.on": "{game} er nå på {play}: {page}",
   "mail.n": "Spillere vi har sendt dit så langt: {n}",
   "mail.claim": "Gjør krav på det for å legge til logoen din og se spillerne per dag og land: {link}",
-  "mail.reply": "Du trenger ikke gjøre noe mer. Vil du ta det bort, er det nok å svare."
+  "mail.reply": "Du trenger ikke gjøre noe mer. Vil du ta det bort, er det nok å svare.",
+  "sp.lists": "Lister",
+  "sp.new": "Ny liste",
+  "sp.name": "Navn på listen",
+  "sp.join": "Bli med",
+  "sp.leave": "Forlat",
+  "sp.share": "Del",
+  "sp.delete": "Slett",
+  "sp.embed": "Bygg inn",
+  "sp.keep": "Lagre lenken. Den åpner listen din for redigering.",
+  "sp.taken": "Navnet er allerede tatt.",
+  "sp.full": "Den er full.",
+  "sp.paste": "Lim inn resultatet ditt"
 }

@@ -13,7 +13,8 @@ test("a kind with 130 games: 60 on the page, More for the rest, the API in pages
   assert.equal(k.status, 200);
   const onPage = [...k.text.matchAll(/<li class="tile (?![^"]*tile-lg)[^"]*" data-game="([^"]+)"/g)].map((m) => m[1]);   // Logicers' word games come first (chat H)
   assert.equal(onPage.length, KIND_MAX);
-  assert.match(k.text, new RegExp(`<button class="btn btn-more" type="button" data-more="words" data-from="${KIND_MAX}" hidden>`));
+  /* More is a link to the kind's second page, and portal.js still takes it over (chat Links, 6 Dec 2026) */
+  assert.match(k.text, new RegExp(`<a class="btn btn-more" href="/es/words/2/" rel="next" data-more="words" data-from="${KIND_MAX}">`));
   assert.match(k.text, /<span class="kind-n"><b class="kind-n-n">133<\/b><span class="kind-n-w">en total<\/span><\/span>/, "130 and Logicers' three Spanish word games (chat H), \"133 en total\" (total_n, chat Tail)");
   const a = await get(e, "/api/es/games?kind=words&n=100");
   assert.equal(a.json.ok, true, JSON.stringify(a.json));

@@ -81,7 +81,7 @@ test("the words: every launch file has every English key with its {n} and {lang}
   for (const [code, w] of Object.entries(WORDS)) {
     for (const k of Object.keys(w)) assert.ok(KEYS.includes(k) || /\.(zero|one|two|few|many)$/.test(k), code + ": unknown key " + k);
     /* the 51 keep whole files; a language of wave 4 holds the page set (chat Tail, 30 Nov 2026; its keys: test_tail.mjs) */
-    for (const k of FULL.has(code) ? KEYS : KEYS.filter((x) => PAGE_SET.includes(x))) {
+    for (const k of (FULL.has(code) ? KEYS : KEYS.filter((x) => PAGE_SET.includes(x))).filter((x) => !x.startsWith("sp."))) {   // sp.*: chat Lists's words, English until Wl1-Wl3 (test_sp_pages.mjs)
       if (/\.(zero|one|two|few|many)$/.test(k)) continue;
       assert.equal(typeof w[k], "string", code + " " + k);
       assert.ok(w[k].trim().length > 0, code + " " + k + " is empty");

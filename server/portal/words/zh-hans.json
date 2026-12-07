@@ -140,5 +140,17 @@
   "mail.on": "{game} 现在已上线 {play}：{page}",
   "mail.n": "到目前为止发给它的玩家数：{n}",
   "mail.claim": "申领后可以添加标志，并按日期和国家查看玩家：{link}",
-  "mail.reply": "不需要再做别的。想下架的话，直接回复就行。"
+  "mail.reply": "不需要再做别的。想下架的话，直接回复就行。",
+  "sp.lists": "列表",
+  "sp.new": "新建列表",
+  "sp.name": "列表名称",
+  "sp.join": "加入",
+  "sp.leave": "退出",
+  "sp.share": "分享",
+  "sp.delete": "删除",
+  "sp.embed": "嵌入",
+  "sp.keep": "留好这个链接。用它可以打开并编辑你的列表。",
+  "sp.taken": "这个名字已被使用。",
+  "sp.full": "已满。",
+  "sp.paste": "粘贴你的结果"
 }

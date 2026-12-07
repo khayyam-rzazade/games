@@ -140,5 +140,17 @@
   "mail.on": "{game} kini ada di {play}: {page}",
   "mail.n": "Pemain yang kami hantar ke sana setakat ini: {n}",
   "mail.claim": "Tuntut permainan ini untuk menambah logo kamu dan melihat pemainnya mengikut hari dan negara: {link}",
-  "mail.reply": "Tiada apa-apa lagi yang perlu dibuat. Untuk mengeluarkannya, balas sahaja."
+  "mail.reply": "Tiada apa-apa lagi yang perlu dibuat. Untuk mengeluarkannya, balas sahaja.",
+  "sp.lists": "Senarai",
+  "sp.new": "Senarai baru",
+  "sp.name": "Nama senarai",
+  "sp.join": "Sertai",
+  "sp.leave": "Keluar",
+  "sp.share": "Kongsi",
+  "sp.delete": "Padam",
+  "sp.embed": "Benam",
+  "sp.keep": "Simpan pautan ini. Dengannya kamu boleh edit senarai.",
+  "sp.taken": "Nama ini sudah digunakan.",
+  "sp.full": "Sudah penuh.",
+  "sp.paste": "Tampal keputusan kamu"
 }

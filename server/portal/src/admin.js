@@ -15,6 +15,9 @@
                   the claim links' keyed hashes are kept when the list is shown; chat J, stage 4) | all (every game but
                   Logicers', newest first); 20 cards
                   a page, before: the "next" of the last answer
+          lists (chat Lists, 7 Dec 2026): the lists with an open card (made, edited, report), then the featured, then the hidden;
+                  each card { space: true, code, name, line, maker, lang, games, members, join, state, featured, made, edited,
+                  opened, page, rows }; POST /admin/space acts on one (src/spaces.js)
      POST /admin/game   { key, game }              -> { role, card }
      POST /admin/act    { key, game, action, fields?, reason? }
           list    on the list (needs kind, name, line and lang, here or in fields); the language opens at once if it
@@ -37,11 +40,18 @@
           pic_off the logo shown taken off and deleted (both keys). "done" and the others leave a waiting logo's card open:
                   a logo is decided with pic_ok or pic_no.
           Logicers' own games: only "done" (they change in src/logicers.js).
+          Studio games (source "studio", chat Own): listed without a line; "hide" is how one is taken off for good (the night would add a deleted
+                  one again while the Studio lists it; a hidden one is left as it is); a kind, a logo or a line set here stays.
      POST /admin/pic    { key, game }              -> { data }: the waiting logo as a data: address, for the card (both keys)
      POST /admin/frames { key, games: [{ id, result: "yes" | "no", final? }] }   (admin key; at most 500 a call; chat Inside, 27 Nov
           2026) -> { set, skipped: [{ i, e }] }: what scripts/frames.mjs --send saw, written to games.frame (and frame_at, the
           origin of the page the frame ended on, if it is on the game's own site). Only listed games that are not Logicers';
           frame_off is never touched.
+     POST /admin/studio { key, dry? }   (admin key; chat Own, 7 Dec 2026) the Studio's list read now: see adminStudio below
+     POST /admin/tags   { key, games: [{ url, tags: [topic, ...], lang? }] }   (admin key; at most 500 a call; chat Topics, 6 Dec 2026)
+          -> { set, tags, skipped: [{ i, e }] }: a game's topics (topics.js), by its address in its language (lang, "en" when none);
+          what scripts/tags.mjs --send reads from seed/tags-<lang>-*.json. Each entry sets the game's topics to exactly its list (an
+          empty list takes them off), so a file sent again changes nothing; a game of the makers' only, listed or not.
      POST /admin/import { key, games: [{ name, url, lang, kind, line, maker?, checked?, daily? }] }   (admin key; at most 500 a call;
           daily: 1 or 0, none taken as 1; a seed already there gets it only when the seed says it, so a card's flip stays)
           -> { added, updated, skipped: [{ i, e }], opened }. Idempotent on language + address: a seed already there is
@@ -58,6 +68,9 @@ import { tokenFor } from "./claim.js";
 
 import { linkOk, norm, site, originOf } from "./check.js";
 import { searchesData } from "./search.js";
+import { isTopic, TOPIC_MAX } from "./topics.js";
+import { spaceCards, spaceOpen, spaceAct } from "./spaces.js";
+import { studioAct } from "./studio_in.js";
 
 export const ACTIONS = ["list", "reject", "leave", "show", "edit", "done", "hide", "delete", "nocrown", "pic_ok", "pic_no", "pic_off", "told", "frame_off", "frame_on"];
 export const ADMIN_ONLY = ["hide", "delete", "nocrown", "told", "frame_off", "frame_on"];
@@ -153,7 +166,7 @@ async function pick(env, filter, from) {
      FROM games g JOIN queue q ON q.game = g.id AND q.done = 0 AND q.kind = 'add'
      AND (q."by" IS NULL OR q."by" <> 'left') WHERE g.status = 'waiting' GROUP BY g.id ORDER BY flagged, first LIMIT ? OFFSET ?`, lim, from);
 }
-export const FILTERS = ["todo", "left", "reports", "dead", "edits", "tell", "all", "numbers", "searches"];
+export const FILTERS = ["todo", "left", "reports", "dead", "edits", "tell", "all", "numbers", "searches", "lists"];
 
 export async function adminQueue(env, req, b) {
   const who = await role(env, req, b);
@@ -163,7 +176,7 @@ export async function adminQueue(env, req, b) {
   if (filter === "tell" && who !== "admin") return bad("admin_only", 403);          // emails: Khayyam only
   if (filter === "searches" && who !== "admin") return bad("admin_only", 403);      // what people searched for: Khayyam only (chat S)
   const from = Number.isInteger(b.before) && b.before > 0 ? b.before : 0;
-  const games = filter === "numbers" || filter === "searches" ? [] : await pick(env, filter, from);
+  const games = filter === "numbers" || filter === "searches" || filter === "lists" ? [] : await pick(env, filter, from);
   const [todo, left, reports, dead, edits] = (await env.DB.batch([
     st(env, "SELECT COUNT(DISTINCT q.game) AS n FROM queue q JOIN games g ON g.id = q.game WHERE q.done = 0 AND q.kind = 'add' AND (q.\"by\" IS NULL OR q.\"by\" <> 'left') AND g.status = 'waiting'"),
     st(env, "SELECT COUNT(*) AS n FROM games g WHERE g.status = 'left' OR EXISTS (SELECT 1 FROM queue q WHERE q.game = g.id AND q.done = 0 AND q.\"by\" = 'left')"),
@@ -171,7 +184,8 @@ export async function adminQueue(env, req, b) {
     st(env, "SELECT COUNT(DISTINCT game) AS n FROM queue WHERE done = 0 AND kind IN ('dead', 'moved', 'blocked', 'check') AND (\"by\" IS NULL OR \"by\" <> 'left')"),
     st(env, "SELECT COUNT(DISTINCT game) AS n FROM queue WHERE done = 0 AND kind IN ('edit', 'pic') AND (\"by\" IS NULL OR \"by\" <> 'left')"),
   ])).map((r) => (rowsOf(r)[0] || { n: 0 }).n);
-  const open = { todo, left, reports, dead, edits };
+  const open = { todo, left, reports, dead, edits, lists: await spaceOpen(env) };
+  if (filter === "lists") return json(Object.assign({ ok: true, role: who, filter, open }, await spaceCards(env, from)));   // chat Lists: a list's cards
   if (who === "admin") open.tell = (await one(env, `SELECT COUNT(*) AS n FROM games g WHERE g.status = 'listed' AND g.source <> 'logicers' AND g.maker_id IS NULL
      AND g.told_at IS NULL AND g.listed_at >= ? AND EXISTS (SELECT 1 FROM adds a WHERE a.game = g.id AND a.email <> '')`, clock() - TELL_DAYS * DAY)).n;
   const shown = games.slice(0, PAGE), list = await cards(env, shown, who);
@@ -180,6 +194,25 @@ export async function adminQueue(env, req, b) {
   if (filter === "numbers") out.numbers = await numbers(env);
   if (filter === "searches") out.searches = await searchesData(env);
   return json(out);
+}
+
+/* POST /admin/space { key, code, action } (chat Lists, 7 Dec 2026; src/spaces.js spaceAct): done (both keys); hide, show, feature,
+   unfeature, delete (the admin key) */
+export async function adminSpace(env, req, b) {
+  const who = await role(env, req, b);
+  if (who instanceof Response) return who;
+  return spaceAct(env, who, b);
+}
+
+/* POST /admin/studio { key, dry? } (chat Own, 7 Dec 2026; src/studio_in.js studioAct): the admin key only. dry shows what tonight's
+   read of the Studio's list would do and writes nothing, even while STUDIO_IN is "0"; without dry, "0" answers { ok, off: true }
+   and "1" runs the read now. A game the Studio lists here, off the Studio's list off here. -> { ok, added, updated, shown, hidden,
+   skipped, clash, partial } (dry: { add: [...], show, hide, update, skipped, clash, partial }) or { ok: false, e: "studio_status" |
+   "studio_fetch" | "studio_json" | "studio_shape" | "studio_next" | "studio_big" } (502) when the list cannot be read. */
+export async function adminStudio(env, req, b) {
+  const who = await role(env, req, b);
+  if (who instanceof Response) return who;
+  return studioAct(env, who, b);
 }
 
 /* Numbers (chat K, 21 Nov 2026): what is counted, for Khayyam to look at while the pages show none of it (util.js showNums).
@@ -240,7 +273,8 @@ async function freeSlug(env, lang, g) {
   if (!taken.has(base)) return base;
   for (let i = 2; ; i++) if (!taken.has(base + "-" + i)) return base + "-" + i;
 }
-const listable = (g) => (!g.kind ? "kind" : !g.name ? "name" : !g.line ? "line" : !isLang(g.lang) ? "lang" : null);
+/* a game made in the Studio has no line (the Studio's list has none, and a line is Play's new word), so it is listed without one */
+const listable = (g) => (!g.kind ? "kind" : !g.name ? "name" : !g.line && g.source !== "studio" ? "line" : !isLang(g.lang) ? "lang" : null);
 
 export async function adminAct(env, req, b) {
   const who = await role(env, req, b);
@@ -311,7 +345,7 @@ export async function adminAct(env, req, b) {
     next.off_at = now;
     close(who);
   } else if (b.action === "delete") {
-    await env.DB.batch(["adds", "reports", "queue", "counts", "pics", "tokens"].map((t) => st(env, `DELETE FROM ${t} WHERE game = ?`, g.id))
+    await env.DB.batch(["adds", "reports", "queue", "counts", "pics", "tokens", "tags"].map((t) => st(env, `DELETE FROM ${t} WHERE game = ?`, g.id))
       .concat([st(env, "DELETE FROM games WHERE id = ?", g.id),
         /* a maker left with no game goes too, so its key opens nothing (chat Q, 23 Nov 2026: the claim test's third note) */
         st(env, "DELETE FROM makers WHERE id = ? AND NOT EXISTS (SELECT 1 FROM games WHERE maker_id = ?)", g.maker_id || "", g.maker_id || ""),
@@ -401,7 +435,7 @@ export async function adminFrames(env, req, b) {
   const hosts = new Map();
   for (let j = 0; j < items.length; j += 80) {
     const part = items.slice(j, j + 80);
-    for (const r of await all(env, `SELECT id, host FROM games WHERE status = 'listed' AND source <> 'logicers' AND id IN (${part.map(() => "?").join(",")})`, ...part.map((x) => x.id))) hosts.set(r.id, r.host);
+    for (const r of await all(env, `SELECT id, host FROM games WHERE status = 'listed' AND source NOT IN ('logicers', 'studio') AND id IN (${part.map(() => "?").join(",")})`, ...part.map((x) => x.id))) hosts.set(r.id, r.host);
   }
   const stmts = [];
   for (const x of items) {
@@ -413,10 +447,55 @@ export async function adminFrames(env, req, b) {
       if (site(new URL(o).hostname) !== site(hosts.get(x.id))) { skipped.push({ i: x.i, e: "moved" }); continue; }     // another site is a move, not an answer
       at = o;
     }
-    stmts.push(st(env, "UPDATE games SET frame = ?, frame_at = ? WHERE id = ? AND status = 'listed' AND source <> 'logicers'", x.f, at, x.id));
+    stmts.push(st(env, "UPDATE games SET frame = ?, frame_at = ? WHERE id = ? AND status = 'listed' AND source NOT IN ('logicers', 'studio')", x.f, at, x.id));
   }
   for (let j = 0; j < stmts.length; j += 90) await env.DB.batch(stmts.slice(j, j + 90));
   return json({ ok: true, set: stmts.length, skipped });
+}
+
+/* a game's topics, by address (chat Topics, 6 Dec 2026; claude/play-findability-6dec.md). skipped e: url (not an address), lang, tags
+   (not a list, or more than TOPIC_MAX), tag (not in the vocabulary; with the tag), twice (the same game twice in one call), nogame (no
+   game of the makers' at that address in that language). A game's DELETE and its INSERTs go in one batch, so a game is never half set. */
+export async function adminTags(env, req, b) {
+  const who = await role(env, req, b);
+  if (who instanceof Response) return who;
+  if (who !== "admin") return bad("admin_only", 403);
+  if (!Array.isArray(b.games) || !b.games.length) return bad("games");
+  if (b.games.length > IMPORT_MAX) return bad("big", 413);
+  const skipped = [], items = [], seen = new Set();
+  b.games.forEach((x, i) => {
+    if (!x || typeof x !== "object") { skipped.push({ i, e: "url" }); return; }
+    const u = linkOk(x.url), lang = x.lang === undefined ? "en" : x.lang;
+    if (!u) { skipped.push({ i, e: "url" }); return; }
+    if (!isLang(lang)) { skipped.push({ i, e: "lang" }); return; }
+    if (!Array.isArray(x.tags) || x.tags.length > TOPIC_MAX) { skipped.push({ i, e: "tags" }); return; }
+    const bad1 = x.tags.find((t) => !isTopic(t));
+    if (bad1 !== undefined) { skipped.push({ i, e: "tag", tag: String(bad1).slice(0, 40) }); return; }
+    const k = lang + " " + norm(u);
+    if (seen.has(k)) { skipped.push({ i, e: "twice" }); return; }
+    seen.add(k);
+    items.push({ i, lang, norm: norm(u), tags: [...new Set(x.tags)] });
+  });
+  const ids = new Map();
+  for (const lang of [...new Set(items.map((x) => x.lang))]) {
+    const norms = items.filter((x) => x.lang === lang).map((x) => x.norm);
+    for (let j = 0; j < norms.length; j += 90) {
+      const part = norms.slice(j, j + 90);
+      for (const r of await all(env, `SELECT id, norm FROM games WHERE lang = ? AND source <> 'logicers' AND norm IN (${part.map(() => "?").join(",")})`, lang, ...part)) ids.set(lang + " " + r.norm, r.id);
+    }
+  }
+  let set = 0, rows = 0, stmts = [];
+  for (const x of items) {
+    const id = ids.get(x.lang + " " + x.norm);
+    if (!id) { skipped.push({ i: x.i, e: "nogame" }); continue; }
+    if (stmts.length + 1 + x.tags.length > 90) { await env.DB.batch(stmts); stmts = []; }
+    stmts.push(st(env, "DELETE FROM tags WHERE game = ?", id));
+    for (const t of x.tags) stmts.push(st(env, "INSERT INTO tags (game, tag) VALUES (?, ?)", id, t));
+    set++; rows += x.tags.length;
+  }
+  if (stmts.length) await env.DB.batch(stmts);
+  skipped.sort((p, q) => p.i - q.i);
+  return json({ ok: true, set, tags: rows, skipped });
 }
 
 export async function adminImport(env, req, b) {

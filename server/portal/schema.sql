@@ -5,6 +5,7 @@
 -- games.frame, frame_off and frame_at (may a game be shown inside the page) by chat Inside, 27 Nov 2026.
 -- throttled (the hosts that answered 429 or 503 to the nightly look, night by night) by chat F2, 27 Nov 2026.
 -- games.daily (1 a new puzzle every day, 0 not, NULL not known: taken as daily) by chat Beyond, 3 Dec 2026.
+-- tags (a game's topics, src/topics.js: one row a game and topic, at most 3 a game) by chat Topics, 6 Dec 2026.
 -- A database made before a column was added gets it on the first request (src/db.js MIGRATE), then the indexes on it (AFTER).
 -- To make them by hand anyway: npx wrangler d1 execute logicers-portal --remote --file=schema.sql
 
@@ -91,5 +92,32 @@ CREATE TABLE IF NOT EXISTS misses (day TEXT NOT NULL, lang TEXT NOT NULL, q TEXT
 CREATE TABLE IF NOT EXISTS throttled (host TEXT PRIMARY KEY, nights INTEGER NOT NULL, day TEXT NOT NULL, status INTEGER NOT NULL);
 
 CREATE TABLE IF NOT EXISTS marks (k TEXT PRIMARY KEY, at INTEGER NOT NULL);
+
+CREATE TABLE IF NOT EXISTS tags (game TEXT NOT NULL, tag TEXT NOT NULL, PRIMARY KEY (game, tag));
+
+CREATE INDEX IF NOT EXISTS tags_tag ON tags (tag, game);
+
+-- Lists (chat Lists, 7 Dec 2026; src/spaces.js)
+CREATE TABLE IF NOT EXISTS spaces (code TEXT PRIMARY KEY, name TEXT NOT NULL, line TEXT NOT NULL DEFAULT '', maker TEXT NOT NULL DEFAULT '',
+  lang TEXT NOT NULL, games TEXT NOT NULL DEFAULT '[]', key_hash TEXT NOT NULL, joins INTEGER NOT NULL DEFAULT 1, state TEXT NOT NULL DEFAULT 'live',
+  featured INTEGER NOT NULL DEFAULT 0, made INTEGER NOT NULL, edited INTEGER, opened TEXT NOT NULL);
+
+CREATE INDEX IF NOT EXISTS spaces_featured ON spaces (featured, lang);
+
+CREATE INDEX IF NOT EXISTS spaces_opened ON spaces (opened);
+
+CREATE TABLE IF NOT EXISTS spaces_members (space TEXT NOT NULL, id TEXT NOT NULL, tok TEXT NOT NULL, name TEXT NOT NULL, folded TEXT NOT NULL,
+  joined INTEGER NOT NULL, PRIMARY KEY (space, id));
+
+CREATE UNIQUE INDEX IF NOT EXISTS spaces_members_tok ON spaces_members (space, tok);
+
+CREATE UNIQUE INDEX IF NOT EXISTS spaces_members_name ON spaces_members (space, folded);
+
+CREATE TABLE IF NOT EXISTS spaces_marks (space TEXT NOT NULL, member TEXT NOT NULL, game TEXT NOT NULL, day TEXT NOT NULL, made INTEGER NOT NULL,
+  result TEXT, PRIMARY KEY (space, member, game, day));
+
+CREATE INDEX IF NOT EXISTS spaces_marks_day ON spaces_marks (space, day);
+
+CREATE INDEX IF NOT EXISTS spaces_marks_old ON spaces_marks (day);
 
 CREATE INDEX IF NOT EXISTS games_maker ON games (maker_id);

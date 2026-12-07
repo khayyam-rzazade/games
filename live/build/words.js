@@ -243,7 +243,7 @@ window.MAKE_WORDS = {
     keepStep2: "A way back",
     optional: "optional",
     wayPh: "Your email",
-    wayHelp: "Lost the link? Write to logicers.world@gmail.com from this address: Logicers checks it, sends you a new link, and the old one stops working. Unless you tick feedback emails, only a one-way fingerprint of your address leaves this computer: an address can be checked against it, never read from it.",
+    wayHelp: "Lost the link? Write to khayyam@logicers.com from this address: Logicers checks it, sends you a new link, and the old one stops working. Unless you tick feedback emails, only a one-way fingerprint of your address leaves this computer: an address can be checked against it, never read from it.",
     keepDone: "Done",
     keepFirst: "Keep it in one place first.",
     keepAfterMail: "No email app? Copy it too.",
@@ -267,7 +267,7 @@ window.MAKE_WORDS = {
     waySave: "Save",
     wayAdded: "Added.",
     wayRemoved: "Removed.",
-    errReplaced: "This edit link was replaced by a new one on %s, so it no longer works. Use the newest link. If you didn't ask for one, write to logicers.world@gmail.com.",
+    errReplaced: "This edit link was replaced by a new one on %s, so it no longer works. Use the newest link. If you didn't ask for one, write to khayyam@logicers.com.",
     selfSubject: "Your edit link for “%s” · Logicers",
     selfBody: "Keep this email: the link below is the only key to your game “%s”. With it you change the game, host it live and see the results. Anyone who has it can do the same, so don't forward it.\n\n%s\n\nThe game's code: %s\n\nLogicers · logicers.com",
 
@@ -312,7 +312,7 @@ window.MAKE_WORDS = {
     stoppedH: "Logicers stopped this game",
     stoppedWhy: "The reason",
     stoppedNoWhy: "No reason was given.",
-    stoppedMail: "To ask about it, write to logicers.world@gmail.com."
+    stoppedMail: "To ask about it, write to khayyam@logicers.com."
   },
 
   it: {
@@ -545,7 +545,7 @@ window.MAKE_WORDS = {
     keepStep2: "Email di recupero",
     optional: "facoltativa",
     wayPh: "La tua email",
-    wayHelp: "Hai perso il link? Scrivi a logicers.world@gmail.com da questo indirizzo: Logicers lo verifica, ti manda un link nuovo e quello vecchio smette di funzionare. Se non attivi le email di feedback, da questo computer esce solo un'impronta del tuo indirizzo, che permette di riconoscerlo ma non di ricavarlo.",
+    wayHelp: "Hai perso il link? Scrivi a khayyam@logicers.com da questo indirizzo: Logicers lo verifica, ti manda un link nuovo e quello vecchio smette di funzionare. Se non attivi le email di feedback, da questo computer esce solo un'impronta del tuo indirizzo, che permette di riconoscerlo ma non di ricavarlo.",
     keepDone: "Fatto",
     keepFirst: "Prima mettilo al sicuro da qualche parte.",
     keepAfterMail: "Non usi un'app di posta? Copialo anche, per sicurezza.",
@@ -569,7 +569,7 @@ window.MAKE_WORDS = {
     waySave: "Salva",
     wayAdded: "Aggiunta.",
     wayRemoved: "Rimossa.",
-    errReplaced: "Questo link di modifica non funziona più: il %s è stato sostituito da uno nuovo. Usa il link più recente. Se non l'hai chiesto tu, scrivi a logicers.world@gmail.com.",
+    errReplaced: "Questo link di modifica non funziona più: il %s è stato sostituito da uno nuovo. Usa il link più recente. Se non l'hai chiesto tu, scrivi a khayyam@logicers.com.",
     selfSubject: "Il tuo link di modifica per «%s» · Logicers",
     selfBody: "Conserva questa email: il link qui sotto è l'unica chiave del tuo gioco «%s». Ti serve per modificare il gioco, avviarlo dal vivo e vederne i risultati. Chiunque lo abbia può fare lo stesso, quindi non inoltrarla a nessuno.\n\n%s\n\nCodice del gioco: %s\n\nLogicers · logicers.com",
 
@@ -614,7 +614,7 @@ window.MAKE_WORDS = {
     stoppedH: "Logicers ha fermato questo gioco",
     stoppedWhy: "Il motivo",
     stoppedNoWhy: "Nessun motivo indicato.",
-    stoppedMail: "Se hai domande, scrivi a logicers.world@gmail.com."
+    stoppedMail: "Se hai domande, scrivi a khayyam@logicers.com."
   },
 
   tr: {
@@ -847,7 +847,7 @@ window.MAKE_WORDS = {
     keepStep2: "Kurtarma e-postası",
     optional: "isteğe bağlı",
     wayPh: "E-posta adresin",
-    wayHelp: "Bağlantıyı kaybedersen bu adresten logicers.world@gmail.com adresine yaz. Logicers adresini doğrular, sana yeni bir bağlantı gönderir, eskisi de artık çalışmaz. Geri bildirim e-postalarını istemedikçe bu bilgisayardan adresinin kendisi değil, yalnızca ondan üretilen bir parmak izi gönderilir. Bir adresin bu izle eşleşip eşleşmediğine bakılabilir ama izden adres okunamaz.",
+    wayHelp: "Bağlantıyı kaybedersen bu adresten khayyam@logicers.com adresine yaz. Logicers adresini doğrular, sana yeni bir bağlantı gönderir, eskisi de artık çalışmaz. Geri bildirim e-postalarını istemedikçe bu bilgisayardan adresinin kendisi değil, yalnızca ondan üretilen bir parmak izi gönderilir. Bir adresin bu izle eşleşip eşleşmediğine bakılabilir ama izden adres okunamaz.",
     keepDone: "Tamam",
     keepFirst: "Önce bağlantıyı en az bir yerde sakla.",
     keepAfterMail: "E-posta uygulaman açılmadıysa bağlantıyı kopyala.",
@@ -871,7 +871,7 @@ window.MAKE_WORDS = {
     waySave: "Kaydet",
     wayAdded: "Eklendi.",
     wayRemoved: "Kaldırıldı.",
-    errReplaced: "Bu düzenleme bağlantısı %s tarihinde yenisiyle değiştirildi ve artık çalışmıyor. En son gelen bağlantıyı kullan. Yeni bağlantıyı sen istemediysen logicers.world@gmail.com adresine yaz.",
+    errReplaced: "Bu düzenleme bağlantısı %s tarihinde yenisiyle değiştirildi ve artık çalışmıyor. En son gelen bağlantıyı kullan. Yeni bağlantıyı sen istemediysen khayyam@logicers.com adresine yaz.",
     selfSubject: "«%s» için düzenleme bağlantın · Logicers",
     selfBody: "Bu e-postayı sakla: aşağıdaki bağlantı «%s» oyununun tek anahtarı. Bununla oyunu düzenler, canlı başlatır ve sonuçları görürsün. Bağlantıya sahip olan herkes aynısını yapabilir, o yüzden bu e-postayı kimseye iletme.\n\n%s\n\nOyunun kodu: %s\n\nLogicers · logicers.com",
 
@@ -916,7 +916,7 @@ window.MAKE_WORDS = {
     stoppedH: "Logicers bu oyunu durdurdu",
     stoppedWhy: "Nedeni",
     stoppedNoWhy: "Bir neden belirtilmedi.",
-    stoppedMail: "Bu konuda bir şey sormak istersen logicers.world@gmail.com adresine yaz."
+    stoppedMail: "Bu konuda bir şey sormak istersen khayyam@logicers.com adresine yaz."
   },
 
   es: {
@@ -1151,7 +1151,7 @@ window.MAKE_WORDS = {
     keepStep2: "Correo de recuperación",
     optional: "opcional",
     wayPh: "Tu correo",
-    wayHelp: "¿Perdiste el enlace? Escribe a logicers.world@gmail.com desde esta dirección: Logicers la comprueba, te envía un enlace nuevo y el anterior deja de funcionar. Salvo que marques los correos de comentarios, de este dispositivo solo sale una huella irreversible de tu dirección: con ella se puede comprobar si una dirección coincide, pero nunca sacar la dirección.",
+    wayHelp: "¿Perdiste el enlace? Escribe a khayyam@logicers.com desde esta dirección: Logicers la comprueba, te envía un enlace nuevo y el anterior deja de funcionar. Salvo que marques los correos de comentarios, de este dispositivo solo sale una huella irreversible de tu dirección: con ella se puede comprobar si una dirección coincide, pero nunca sacar la dirección.",
     keepDone: "Listo",
     keepFirst: "Primero guárdalo en algún lugar.",
     keepAfterMail: "¿No tienes app de correo? Cópialo también.",
@@ -1175,7 +1175,7 @@ window.MAKE_WORDS = {
     waySave: "Guardar",
     wayAdded: "Añadido.",
     wayRemoved: "Quitado.",
-    errReplaced: "Este enlace de edición se cambió por uno nuevo el %s, así que ya no funciona. Usa el enlace más reciente. Si no lo pediste, escribe a logicers.world@gmail.com.",
+    errReplaced: "Este enlace de edición se cambió por uno nuevo el %s, así que ya no funciona. Usa el enlace más reciente. Si no lo pediste, escribe a khayyam@logicers.com.",
     selfSubject: "Tu enlace de edición de «%s» · Logicers",
     selfBody: "Guarda este correo: el enlace de abajo es la única llave de tu juego «%s». Con él cambias el juego, lo diriges en vivo y ves los resultados. Quien lo tenga puede hacer lo mismo, así que no reenvíes este correo.\n\n%s\n\nEl código del juego: %s\n\nLogicers · logicers.com",
 
@@ -1220,7 +1220,7 @@ window.MAKE_WORDS = {
     stoppedH: "Logicers detuvo este juego",
     stoppedWhy: "El motivo",
     stoppedNoWhy: "No se indicó ningún motivo.",
-    stoppedMail: "Si tienes preguntas, escribe a logicers.world@gmail.com."
+    stoppedMail: "Si tienes preguntas, escribe a khayyam@logicers.com."
 },
 
   pt: {
@@ -1455,7 +1455,7 @@ window.MAKE_WORDS = {
     keepStep2: "E-mail de recuperação",
     optional: "opcional",
     wayPh: "Seu e-mail",
-    wayHelp: "Perdeu o link? Escreva para logicers.world@gmail.com deste endereço: o Logicers confere, manda um link novo para você, e o antigo para de funcionar. A não ser que você aceite os pedidos de opinião, só sai deste computador um código do seu endereço que não dá para desfazer: dá para conferir um endereço com ele, mas nunca ler o endereço a partir dele.",
+    wayHelp: "Perdeu o link? Escreva para khayyam@logicers.com deste endereço: o Logicers confere, manda um link novo para você, e o antigo para de funcionar. A não ser que você aceite os pedidos de opinião, só sai deste computador um código do seu endereço que não dá para desfazer: dá para conferir um endereço com ele, mas nunca ler o endereço a partir dele.",
     keepDone: "Pronto",
     keepFirst: "Primeiro guarde em algum lugar.",
     keepAfterMail: "Não tem app de e-mail? Copie também.",
@@ -1479,7 +1479,7 @@ window.MAKE_WORDS = {
     waySave: "Salvar",
     wayAdded: "Adicionado.",
     wayRemoved: "Removido.",
-    errReplaced: "Este link de edição foi trocado por um novo em %s, então não funciona mais. Use o link mais recente. Se você não pediu um link novo, escreva para logicers.world@gmail.com.",
+    errReplaced: "Este link de edição foi trocado por um novo em %s, então não funciona mais. Use o link mais recente. Se você não pediu um link novo, escreva para khayyam@logicers.com.",
     selfSubject: "Seu link de edição para “%s” · Logicers",
     selfBody: "Guarde este e-mail: o link abaixo é a única chave do seu jogo “%s”. Com ele você edita o jogo, abre um jogo ao vivo e vê os resultados. Quem tiver o link pode fazer o mesmo, então não encaminhe este e-mail.\n\n%s\n\nO código do jogo: %s\n\nLogicers · logicers.com",
 
@@ -1524,7 +1524,7 @@ window.MAKE_WORDS = {
     stoppedH: "O Logicers tirou este jogo do ar",
     stoppedWhy: "O motivo",
     stoppedNoWhy: "Nenhum motivo foi informado.",
-    stoppedMail: "Para perguntar sobre isso, escreva para logicers.world@gmail.com."
+    stoppedMail: "Para perguntar sobre isso, escreva para khayyam@logicers.com."
 },
 
   fr: {
@@ -1758,7 +1758,7 @@ window.MAKE_WORDS = {
     keepStep2: "E-mail de récupération",
     optional: "facultatif",
     wayPh: "Ton adresse e-mail",
-    wayHelp: "Tu as perdu le lien ? Écris à logicers.world@gmail.com depuis cette adresse : Logicers la vérifie, t’envoie un nouveau lien, et l’ancien ne fonctionne plus. Sauf si tu coches les demandes d’avis, seule une empreinte à sens unique de ton adresse quitte cet ordinateur : elle permet de vérifier une adresse, jamais de la lire.",
+    wayHelp: "Tu as perdu le lien ? Écris à khayyam@logicers.com depuis cette adresse : Logicers la vérifie, t’envoie un nouveau lien, et l’ancien ne fonctionne plus. Sauf si tu coches les demandes d’avis, seule une empreinte à sens unique de ton adresse quitte cet ordinateur : elle permet de vérifier une adresse, jamais de la lire.",
     keepDone: "Terminé",
     keepFirst: "Garde-le d’abord quelque part.",
     keepAfterMail: "Pas d’appli de messagerie ? Copie-le aussi.",
@@ -1782,7 +1782,7 @@ window.MAKE_WORDS = {
     waySave: "Enregistrer",
     wayAdded: "Ajouté.",
     wayRemoved: "Retiré.",
-    errReplaced: "Ce lien de modification a été remplacé par un nouveau le %s : il ne fonctionne donc plus. Utilise le lien le plus récent. Si tu ne l’as pas demandé, écris à logicers.world@gmail.com.",
+    errReplaced: "Ce lien de modification a été remplacé par un nouveau le %s : il ne fonctionne donc plus. Utilise le lien le plus récent. Si tu ne l’as pas demandé, écris à khayyam@logicers.com.",
     selfSubject: "Ton lien de modification pour « %s » · Logicers",
     selfBody: "Garde cet e-mail : le lien ci-dessous est la seule clé de ton jeu « %s ». Grâce à lui, tu peux modifier le jeu, l’animer en direct et voir les résultats. Toute personne qui l’a peut en faire autant, alors ne transfère pas cet e-mail.\n\n%s\n\nLe code du jeu : %s\n\nLogicers · logicers.com",
 
@@ -1827,6 +1827,6 @@ window.MAKE_WORDS = {
     stoppedH: "Logicers a bloqué ce jeu",
     stoppedWhy: "La raison",
     stoppedNoWhy: "Aucune raison n’a été donnée.",
-    stoppedMail: "Pour poser une question à ce sujet, écris à logicers.world@gmail.com."
+    stoppedMail: "Pour poser une question à ce sujet, écris à khayyam@logicers.com."
 }
 };

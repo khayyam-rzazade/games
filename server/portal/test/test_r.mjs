@@ -100,7 +100,7 @@ test("2. right to left: the 90 days and the countries from the right, Play's tri
   assert.match(claim, /<code dir="ltr">&lt;head&gt;<\/code>/);
   assert.match(claim, /<span class="claim-url" dir="ltr">https:\/\/g3-ar\.example\.org\/<\/span>/);
   assert.match(claim, /<span class="claim-name" dir="auto">Game ar 3<\/span>/);
-  assert.match(claim, /<span class="mail" dir="ltr">logicers\.world@gmail\.com<\/span>/);
+  assert.match(claim, /<span class="mail" dir="ltr">khayyam@logicers\.com<\/span>/);
   assert.match(claim, /<code class="claim-line" id="claim-line" dir="ltr"><\/code>/);
   assert.match((await get(e, "/maker/?l=ar")).text, /<input name="key"[^>]* dir="ltr">/);
   const wall = (await get(e, "/")).text;

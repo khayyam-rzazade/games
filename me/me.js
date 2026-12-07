@@ -24,9 +24,9 @@ const WORDS = ['altitude', 'lookalike', 'passport'];
 const QIDS = [1, 2, 3, 4, 5, 6, 7, 8];
 const CODE_RE = /^[a-z]+-[a-z]+-[a-z]+-\d{2}$/;
 
-const S = { stats: null, play: null, code: null, kind: null, openKind: null, flash: '', counted: false, doorsNow: null, quiet: false };
+const S = { stats: null, play: null, lists: null, code: null, kind: null, openKind: null, flash: '', counted: false, doorsNow: null, quiet: false };
 /* what the page draws from, as text: a pull or another tab that changed only Play Logicers' part draws the page again too (chat M) */
-const drawn = () => JSON.stringify([S.stats, S.play]);
+const drawn = () => JSON.stringify([S.stats, S.play, S.lists]);
 
 /* ---------- small tools ---------- */
 function safeHref(h) {
@@ -495,7 +495,26 @@ function playTileOf(x) {
   a.appendChild(el('span', 'sub', slug ? playLangName(lang) : 'Logicers'));
   return a;
 }
-function playCard(pl) {
+/* Play's Lists (7 Dec 2026, chat Mine): the lists this phone made (each opens with its edit link, so the list can be edited here too)
+   and joined, newest first, as { code, name, key }; the keys never leave the page except in that link, which opens on Play */
+const LIST_CODE = /^[23456789abcdefghjkmnpqrstvwxyz]{10}$/, LIST_KEY = /^[A-Za-z0-9_-]{32}$/;
+function listsOf(ls) {
+  if (!ls || typeof ls !== 'object') return [];
+  const out = [];
+  [['made', (c, v) => ({ code: c, name: v.n, key: LIST_KEY.test(String(v.k)) ? v.k : '', t: v.t })], ['joined', (c, v) => ({ code: c, name: v.n, key: '', t: v.t })]].forEach(([kind, mk]) => {
+    const o = ls[kind] && typeof ls[kind] === 'object' ? ls[kind] : {};
+    Object.keys(o).forEach((c) => { if (LIST_CODE.test(c) && o[c] && typeof o[c] === 'object' && !out.some((x) => x.code === c)) out.push(Object.assign(mk(c, o[c]), { made: kind === 'made' })); });
+  });
+  out.sort((a, b) => (b.made - a.made) || ((b.t || 0) - (a.t || 0)) || (a.code < b.code ? -1 : 1));
+  return out.slice(0, 20);
+}
+function listTileOf(x) {
+  const a = el('a', 'me-tile me-ptile me-ltile'); a.href = PLAY_SITE + 's/' + x.code + '/' + (x.key ? '#k=' + x.key : '');
+  a.style.setProperty('--c', playRing(x.code));
+  const nm = el('span', 'nm', x.name || x.code); nm.dir = x.name ? 'auto' : 'ltr'; a.appendChild(nm);
+  return a;
+}
+function playCard(pl, lists) {
   const sec = section(); sec.classList.add('full', 'me-play');
   const head = el('div', 'me-phead'); head.appendChild(el('h2', 'me-h', 'Play Logicers'));
   const n = playStreak(pl.streak);
@@ -507,6 +526,7 @@ function playCard(pl) {
   sec.appendChild(head);
   const list = playList(pl);
   if (list.length) sec.appendChild(strip(list.slice(0, 60), playTileOf));
+  if (lists && lists.length) { sec.appendChild(el('h3', 'me-h3 me-plists', T('play.lists'))); sec.appendChild(strip(lists, listTileOf)); }
   sec.appendChild(el('p', 'me-note me-pnote', T('play.note')));
   return sec;
 }
@@ -925,7 +945,7 @@ function homeScreen() {
   if (s.maker || studio.length) add(studioMadeCard(s.maker, studio));
   if (Array.isArray(s.others) && s.others.length) add(studioOthersCard(s.others));
   const pl = S.play;
-  if (pl && (playList(pl).length || playStreak(pl.streak))) add(playCard(pl));
+  if ((pl && (playList(pl).length || playStreak(pl.streak))) || listsOf(S.lists).length) add(playCard(pl || {}, listsOf(S.lists)));
 
   if (S.code) { add(codeCard(S.code)); add(loseCard()); }
   else if (s.logicer) add(getCard());
@@ -1223,6 +1243,7 @@ function chrome() {
 async function refresh() {
   try { S.stats = api.stats({}); } catch (e) { S.stats = null; }
   S.play = api.play();
+  S.lists = api.lists();
   S.code = api.getCode();
   if (!S.code) S.doorsNow = null;
   if (S.stats && S.doorsNow) S.stats.doors = Object.assign({}, S.stats.doors, S.doorsNow);

@@ -218,7 +218,7 @@ test("6. search engines: \"and more\" only where the page has a game that is not
   p = (await get(e, "/en/")).text;
   assert.equal(unesc(metaDesc(p)), en + " " + more, "one game to play any time: the description gets its second half");
   assert.equal(unesc(lede(p)), word("en", "seo.lede") + " " + more, "and the line under the name");
-  assert.match(p, /<title>[^<]*Daily games<\/title>/, "the title keeps Daily games");
+  assert.match(p, /<title>Daily games · [^<]*<\/title>/, "the title keeps Daily games, now first (chat Trail, 6 Dec 2026)");
   const words = (await get(e, "/en/words/")).text;
   assert.equal(unesc(ledeKind(words)), word("en", "seo.kind.words") + " " + more, "the kind that holds it");
   assert.equal(unesc(metaDesc(words)), word("en", "seo.words_d") + " " + more);
@@ -251,7 +251,7 @@ test("6. search engines: \"and more\" only where the page has a game that is not
   await importGames(e, [{ name: "Any ky", url: "https://anyky.example.com/", lang: "ky", kind: "maps", line: "x", daily: 0 }]);
   assert.equal(unesc(lede((await get(e, "/ky/")).text)), word("ky", "seo.lede") + " " + more);
   /* a game's JSON-LD is the same, daily or not */
-  const a = ld((await get(e, "/en/g/word-any/")).text), d = ld((await get(e, "/en/g/word-daily/")).text);
+  const a = ld((await get(e, "/en/g/word-any/")).text)["@graph"][0], d = ld((await get(e, "/en/g/word-daily/")).text)["@graph"][0];   // the VideoGame is first in the @graph (chat Trail)
   assert.deepEqual(Object.keys(a).sort(), Object.keys(d).sort());
   assert.equal(a["@type"], "VideoGame");
 });

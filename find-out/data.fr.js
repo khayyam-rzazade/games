@@ -1580,7 +1580,7 @@ export const COPY = {
    "Rien n'a quitté ton téléphone jusqu'ici. Avec un non, tout reste ici.",
    "Tes réponses entrent dans une étude sur la façon dont les gens du monde entier voient la politique et eux-mêmes. Les résultats sont publiés seulement par groupes, jamais pour une seule personne.",
    "Supprime quand tu veux : le lien est sous ce « ? ». Sur un autre téléphone, entre d'abord ton code. Les données déjà publiées ne peuvent pas être retirées.",
-   "Des questions : logicers.world@gmail.com",
+   "Des questions : khayyam@logicers.com",
    "Dans une salle, un seul nombre par jeu va sur l'écran de la salle pendant que tu joues : l'endroit où est tombé ton point. Rien d'autre, et jamais ton nom."
   ],
   "counter": "{n} personnes de {c} pays ont dit oui."

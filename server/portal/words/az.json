@@ -140,5 +140,17 @@
   "mail.on": "{game} indi {play} səhifəsindədir: {page}",
   "mail.n": "Oraya indiyədək göndərdiyimiz oyunçular: {n}",
   "mail.claim": "Loqo əlavə etmək və oyunçularını gün və ölkə üzrə görmək üçün oyunu təsdiqlə: {link}",
-  "mail.reply": "Başqa heç nə lazım deyil. Siyahıdan çıxarmaq üçün sadəcə cavab yaz."
+  "mail.reply": "Başqa heç nə lazım deyil. Siyahıdan çıxarmaq üçün sadəcə cavab yaz.",
+  "sp.lists": "Siyahılar",
+  "sp.new": "Yeni siyahı",
+  "sp.name": "Siyahının adı",
+  "sp.join": "Qoşul",
+  "sp.leave": "Tərk et",
+  "sp.share": "Paylaş",
+  "sp.delete": "Sil",
+  "sp.embed": "Yerləşdir",
+  "sp.keep": "Bu linki saxla. Onunla siyahını redaktə edə bilərsən.",
+  "sp.taken": "Bu ad artıq istifadə olunur.",
+  "sp.full": "Siyahı doludur.",
+  "sp.paste": "Nəticəni yapışdır"
 }

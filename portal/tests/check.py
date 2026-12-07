@@ -154,6 +154,21 @@ ways, a Not daily report's Mark not daily: still listed, daily 0, the report clo
 dark, also with words half as long again. Pictures: beyond-lede-en-390-*, beyond-any-<en|ar>-<390|1280>-*, beyond-sheet-<es|ar>-390-*-<on|off>,
 beyond-queue-1280.
 
+Chat Look, 7 Dec 2026 (claude/play-lists-6dec.md, Lists on the device): section 25 runs alone with --only-look (several minutes, against
+the Worker that shows numbers, with SPACE_RESULTS 1 if you like; every seed imported, or at least en es ar he fa ur de fi ta). In en, ar
+he fa ur (right to left) and de fi ta (long words), at 320, 390 and 1280, light and dark: a language's page with nothing of Lists on the
+device (the row under Yours, New list first and a button); New list's sheet (it opens on the name; no game: marked, nothing sent; the
+search in another language and the page's own; three games; an arrow moves one); Save makes the list and shows its edit link once, the
+key out of the address; the list's page as its maker sees it (which buttons, today's ring); Join, a play marked in the table, a line of
+the table open; Share, Embed, Edit and Delete's question, the focus back each time; the language's page again with the list beside New
+list, drawn at once while /api/sp/few waits (nothing below moves, no layout shift); a game's page with add to a list, the game put in;
+the embed at 360 x 280 (one link, it fits, nothing cut). Each place: nothing cut, wider than its box or the screen, every action 44 px
+at least, no plain text link, a name for every control, no CSP or script error, and where it says so with words half as long again.
+Then a list's run of three games that play inside, in two languages: Next game on each inside page, back to the list, all played
+today. It makes its lists from addresses of their own (CF-Connecting-IP) and marks four games as ones a page may frame; it takes the
+lists away and the marks back at the end. Pictures: look-<lang>-<w>-<scheme>-<make|list|table|row|share|embed|edit|delete|addto>.png,
+look-run-done-1280.png.
+
 What it looks at: the wall, a language page (the biggest), a kind page with More, a game page, About, the 404, the queue;
 phone 320, 360, 390, 414 and computer 1280, 1440; light and dark; motion on and off; nothing wider than the screen and
 nothing outside its box, in the 12 launch languages and again with every word made half as long again (Play 日本語,
@@ -276,12 +291,26 @@ STRETCH = r"""
 """
 
 # a 0 is never written; a coin with nobody today shows its kind's icon; "{n} players today" is hidden at 0 (chat H)
+# the focused control's ring: on the control, or on its coin where the control draws it there (New list, chat Look); whole when the
+# ring (outline-offset plus outline-width beyond the box) lies inside the nearest box that clips (Q6, 7 Dec 2026)
+FOCUS_RING = r"""
+() => {
+  let a = document.activeElement;
+  if (a && a.matches('.sp-plus-b')) a = a.querySelector('.sp-plus-c');
+  const cs = getComputedStyle(a), out = (parseFloat(cs.outlineOffset) || 0) + (parseFloat(cs.outlineWidth) || 0), r = a.getBoundingClientRect();
+  let p = a.parentElement, clip = null;
+  while (p && p !== document.body) { const c = getComputedStyle(p); if (c.overflowX !== 'visible' || c.overflowY !== 'visible') { clip = p; break; } p = p.parentElement; }
+  const k = clip ? clip.getBoundingClientRect() : { left: 0, top: 0, right: innerWidth, bottom: innerHeight };
+  return { style: cs.outlineStyle, el: a.className, out, inside: r.left - out >= k.left - 0.5 && r.top - out >= k.top - 0.5 && r.right + out <= k.right + 0.5 };
+}
+"""
 ZERO = r"""
 () => {
   const bad = [];
   const shown = (e) => !!e && getComputedStyle(e).display !== 'none' && !e.closest('[hidden], template') && e.getBoundingClientRect().width > 0;
   for (const li of document.querySelectorAll('li.tile')) {
     if (li.closest('template, [hidden]')) continue;
+    if (li.matches('.sp-plus, .space-tile')) continue;   // Lists (Q6, 7 Dec 2026): New list and a list's tile are no game's coin (section 25 looks at them)
     const n = li.querySelector('.tile-n'), z = li.querySelector('.tile-zero'), logo = li.querySelector('.tile-logo');   // a logo is the icon (chat J)
     if (li.classList.contains('is-0')) {
       if (!shown(z) && !shown(logo)) bad.push('is-0 without its icon: ' + li.dataset.game);
@@ -797,7 +826,11 @@ def main():
         for i in range(8):
             pg.keyboard.press("Tab"); seen.append(pg.evaluate("document.activeElement.className || document.activeElement.tagName"))
         ok("brand-a" in seen[0] and any("chip-lang" in s for s in seen), "Tab: the name, then the language chip, then the rows", seen)
-        ok(pg.evaluate("getComputedStyle(document.activeElement).outlineStyle") != "none", "the focus is visible", pg.evaluate("getComputedStyle(document.activeElement).outlineStyle"))
+        ok(pg.evaluate(FOCUS_RING)["style"] != "none", "the focus is visible", pg.evaluate(FOCUS_RING))
+        # New list (chat Look) takes the focus after the language chip; its ring is drawn on its coin and must not be cut by its row (Q6)
+        pg.focus(".row-spaces .sp-plus-b"); pg.keyboard.press("Shift+Tab"); pg.keyboard.press("Tab")
+        fr = pg.evaluate(FOCUS_RING)
+        ok(fr["style"] != "none" and fr["inside"], "New list: its focus ring is shown whole, not cut by the row", fr)
         t = pg.query_selector(".row-kind li.tile"); t.hover(); pg.wait_for_timeout(400)
         ok(pg.evaluate("(e) => getComputedStyle(e.querySelector('.tile-a')).transform", t) not in ("none", ""), "motion on: a coin lifts under the pointer")
         pg.focus(".foot .btn-add"); pg.keyboard.press("Enter"); pg.wait_for_timeout(100)
@@ -1131,7 +1164,7 @@ def section_j2(b):
     # the claimed game's page: the address line again, no Claim
     ctx, pg = new(b, 390)
     pg.goto(url(f"/es/g/{g['slug']}/"), wait_until="networkidle")
-    ok(not pg.evaluate(FOOT)["claim"] and "logicers.world@gmail.com" in pg.text_content(".yours-q"), "a claimed game: no Claim, the address")
+    ok(not pg.evaluate(FOOT)["claim"] and "khayyam@logicers.com" in pg.text_content(".yours-q"), "a claimed game: no Claim, the address")
     clean(pg, "claimed game page")
     ctx.close()
     # the queue: Edits, both keys see the maker and the change
@@ -1922,7 +1955,7 @@ def section_n_pages(b, pick, tokens, key, mg, ends):
         route.fulfill(response=r, body=body)
     def english(text, names):
         text = re.sub(r"⟦[a-z0-9._]+⟧", " ", text)
-        for n in names + ["Play Logicers", "Logicers", "logicers.world@gmail.com"]: text = text.replace(n, " ")
+        for n in names + ["Play Logicers", "Logicers", "khayyam@logicers.com"]: text = text.replace(n, " ")
         return re.findall(r"[A-Za-z]{2,}", text)
     ctx, pg = new(b, 390, storage={"portal.maker": key})
     ctx.grant_permissions(["clipboard-read", "clipboard-write"], origin=B)
@@ -2445,8 +2478,8 @@ def section_r_pages(b, games, slug, pick, key):
         ctx, pg = new(b, w)
         for lang, nm, tagw in (("zh-hans", "简体中文", "zh-Hans"), ("zh-hant", "繁體中文", "zh-Hant"), ("ja", "日本語", "ja"), ("ko", "한국어", "ko")):
             pg.goto(url(f"/{lang}/"), wait_until="networkidle")
-            z = pg.evaluate("() => { const e = document.querySelector('.top .brand-lang'), r = document.createRange(); r.selectNodeContents(e); return [document.documentElement.lang, e.textContent, new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size, document.title, [...document.querySelectorAll('main li.tile:not(.tile-lg)')].map((li) => li.dataset.game)]; }")
-            ok(z[0] == tagw and z[1] == nm and z[3].startswith("Play " + nm), f"16 {lang} {w}: its own page: lang {tagw}, Play {nm}", z[:4])
+            z = pg.evaluate("() => { const e = document.querySelector('.top .brand-lang'), r = document.createRange(); r.selectNodeContents(e); return [document.documentElement.lang, e.textContent, new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size, document.title, [...document.querySelectorAll('main li.tile:not(.tile-lg):not(.sp-plus):not(.space-tile)')].map((li) => li.dataset.game)]; }")   # New list and a list's tile are no game (Q6)
+            ok(z[0] == tagw and z[1] == nm and z[3].endswith(" · Play " + nm), f"16 {lang} {w}: its own page: lang {tagw}, Play {nm}", z[:4])   # the title: the searched words first, then Play's name (chat Trail, 6 Dec 2026)
             ok(z[2] == 1, f"16 {lang} {w}: the name {nm} whole on one line (a line breaks after Play, never inside it)", z[2])
             if lang in ids:
                 ok(z[4] and all(i in ids[lang] for i in z[4]), f"16 {lang} {w}: only its own games", [i for i in z[4] if i not in ids[lang]][:3])
@@ -4266,13 +4299,282 @@ def section_beyond_pages(b):
     ctx.close()
 
 
+# ---------------------------------------------------------------- section 25: Lists on the device (chat Look, 7 Dec 2026) ----
+LOOK_LANGS = (os.environ.get("LOOK_LANGS") or "en ar he fa ur de fi ta").split()     # right to left: ar he fa ur; long words: de fi ta
+LOOK_WIDTHS = [int(x) for x in (os.environ.get("LOOK_WIDTHS") or "320 390 1280").split()]
+LOOK_SCHEMES = (os.environ.get("LOOK_SCHEMES") or "light dark").split()
+# a list's name in each of them (the longest of its kind where it can be: one word of 37 letters in German, 39 in Finnish)
+LOOK_NAMES = {"en": "Look check · Class 5B week 3", "ar": "Look check ألعاب الصف الخامس", "he": "Look check המשחקים של הכיתה",
+              "fa": "Look check بازی‌های کلاس ما", "ur": "Look check ہماری جماعت کے کھیل", "de": "Pausenhofgemeinschaftslieblingsspiele",
+              "fi": "Luokkahuonesanapelikokoelmaharjoitukset", "ta": "Look check எங்கள் வகுப்பின்"}
+# every action of Lists: a real button (or a link drawn as one) of 44 px at least
+LOOK_TARGETS = r"""
+() => {
+  const vis = (e) => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && !e.closest('[hidden], dialog:not([open]), template') && s.position !== 'absolute' || (r.width > 2 && e.matches('.tile-star, .tile-sp, .sheet-x') && !e.closest('[hidden], dialog:not([open])')); };
+  const out = [];
+  for (const e of document.querySelectorAll('.row-spaces .sp-plus-b, .space-acts .btn, .space-acts .game-star, .sp-acts .btn, .sp-foot .btn, .sp-m-b, .sp-kick, .game-sp, dialog.sheet-sp[open] :is(button, select, a.btn, input:not([type=checkbox]))')) {
+    if (!vis(e) || e.closest('.vh')) continue;
+    const r = e.getBoundingClientRect();
+    if (r.width < 43.5 || r.height < 43.5) out.push((e.className.baseVal !== undefined ? e.className.baseVal : e.className) + ' ' + Math.round(r.width) + 'x' + Math.round(r.height));
+  }
+  return out;
+}
+"""
+# never a plain text link: in Lists' places every link is a coin, a tile's name or a button
+LOOK_LINKS = r"""
+() => [...document.querySelectorAll('.space a, .sp-foot a, .row-spaces a, dialog.sheet-sp a, .space-table a')]
+  .filter((a) => !a.matches('.btn, .tile-a, .tile-name, .sp-coin') && !a.closest('[hidden]')).map((a) => a.outerHTML.slice(0, 100))
+"""
+# what Lists draws: nothing wider than its box or the screen, nothing cut
+LOOK_BOXES = r"""
+() => {
+  const bad = [], vw = document.documentElement.clientWidth;
+  const R = (e) => e.getBoundingClientRect();
+  const vis = (e) => { const r = R(e), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && !e.closest('[hidden], .vh, dialog:not([open]), template'); };
+  const name = (e) => (e.className && e.className.baseVal !== undefined ? e.className.baseVal : e.className) + ' "' + (e.textContent || '').trim().slice(0, 30) + '"';
+  if (document.documentElement.scrollWidth > vw + 1) bad.push('page wider than the screen: ' + document.documentElement.scrollWidth + ' > ' + vw);
+  for (const e of document.querySelectorAll('.space-h, .space-by, .space-line, .sp-btn, .sp-done, .btn-play, .sp-foot .btn, .sp-m-nm, .sp-m-k, .sp-li-n, .sp-r-n, .sp-pi-n, .sp-keep-p, .sp-cf-n, .sheet-sp .sheet-h, .sp-new, .sp-plus-t, .space-t, .sp-ring-t, .sp-mn-t, .sp-table-today, .emb-name, .emb-go, .emb-brand')) {
+    if (!vis(e)) continue;
+    if (e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).webkitLineClamp === 'none') bad.push('cut: ' + name(e) + ' ' + e.scrollWidth + ' > ' + e.clientWidth);
+    const r = R(e); if ((r.left < -1 || r.right > vw + 1) && !e.closest('.tiles')) bad.push('off the screen: ' + name(e));   // a row slides sideways
+  }
+  for (const box of document.querySelectorAll('.sp-btn, .sp-done, .btn-play, .sp-foot .btn, .sp-m-b, .sp-li, .sp-r, .sp-pi, .sp-mc, .sp-ring, dialog.sheet-sp[open] .sheet-form')) {
+    if (!vis(box)) continue;
+    const q = R(box);
+    for (const c of box.querySelectorAll(':scope > span, :scope > svg, :scope > b, :scope > img, :scope > button')) {
+      if (!vis(c) || c.closest('.vh')) continue;
+      const r = R(c); if (r.left < q.left - 1 || r.right > q.right + 1 || r.top < q.top - 1 || r.bottom > q.bottom + 1) bad.push('outside its box: ' + name(c) + ' in ' + name(box));
+    }
+  }
+  return bad;
+}
+"""
+LOOK_STRETCH = r"""
+() => { for (const e of document.querySelectorAll('.sp-btn > span, .sp-done > span, .btn-play > span, .sp-foot .btn > span, .sp-plus-t, .row-spaces .row-t, .sp-new-t, .sheet-sp .sheet-h, .sheet-sp .btn > span, .sheet-sp .fld-l, .sheet-sp .sheet-err, .sp-keep-p, .sp-table-today'))
+  for (const n of [...e.childNodes]) if (n.nodeType === 3 && n.textContent.trim()) { const t = n.textContent.trim(); n.textContent = t + t.slice(0, Math.ceil(t.length / 2)).toLowerCase(); } }
+"""
+SHIFTS = r"""
+() => new Promise((res) => { const out = []; try { new PerformanceObserver((l) => { for (const e of l.getEntries()) out.push({ v: e.value, src: (e.sources || []).map((s) => s.node && s.node.className ? String(s.node.className.baseVal !== undefined ? s.node.className.baseVal : s.node.className) : '?') }); }).observe({ type: 'layout-shift', buffered: true }); } catch (e) {} setTimeout(() => res(out), 300); })
+"""
+LOOK_MAKE = r"""
+async ([lang, name, ids, maker]) => {
+  const b = new Uint8Array(24); crypto.getRandomValues(b);
+  const key = btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const r = await (await fetch('/api/sp/make', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key, lang, name, games: ids, maker, line: 'Look check: every morning, before class' }) })).json();
+  if (!r.ok) return r;
+  const L = JSON.parse(localStorage.getItem('portal.lists') || '{"v":1,"made":{},"joined":{}}'); L.made[r.code] = key; localStorage.setItem('portal.lists', JSON.stringify(L));
+  return { code: r.code, key };
+}
+"""
+
+
+def look_ctx(b, w, scheme, ip, h=None):
+    ctx, pg = new(b, w, scheme)
+    ctx.set_extra_http_headers({"CF-Connecting-IP": ip})     # each its own address: the caps of Lists stay out of the way
+    if h: pg.set_viewport_size({"width": w, "height": h})
+    return ctx, pg
+
+
+def look_ids(lang, n):
+    gs = json.loads(PG_API(f"/api/{lang}/names"))
+    own = [x[0] for x in gs.get("games", []) if not str(x[1]).startswith("https")]
+    lg = [x[0] for x in gs.get("games", []) if str(x[1]).startswith("https")]
+    return own[: max(0, n - 1)] + lg[:1]
+
+
+def look_check(pg, what, stretch=False):
+    pg.wait_for_timeout(150)
+    ok(not pg.evaluate(LOOK_BOXES), what + ": nothing cut, wider than its box or the screen", pg.evaluate(LOOK_BOXES))
+    ok(not pg.evaluate(LOOK_TARGETS), what + ": every action 44 px at least", pg.evaluate(LOOK_TARGETS))
+    ok(not pg.evaluate(LOOK_LINKS), what + ": no plain text link", pg.evaluate(LOOK_LINKS))
+    ok(not pg.evaluate(ACCNAME), what + ": a name for every control", pg.evaluate(ACCNAME))
+    if stretch:
+        pg.evaluate(LOOK_STRETCH)
+        pg.wait_for_timeout(100)
+        ok(not pg.evaluate(LOOK_BOXES), what + ", words half as long again: nothing cut or outside", pg.evaluate(LOOK_BOXES))
+
+
+def section_look(b):
+    sql("DELETE FROM nets; DELETE FROM caps; DELETE FROM seen;")
+    marked = [r["id"] for r in sql("SELECT id FROM games WHERE status = 'listed' AND source <> 'logicers' AND slug <> '' AND frame = 0 AND lang IN ('en', 'es') ORDER BY lang, name LIMIT 4")]
+    try:
+        if marked: sql("UPDATE games SET frame = 1 WHERE id IN (" + ",".join("'" + i + "'" for i in marked) + ")")
+        section_look_pages(b, marked)
+    finally:
+        if marked: sql("UPDATE games SET frame = 0 WHERE id IN (" + ",".join("'" + i + "'" for i in marked) + ")")
+        sql("DELETE FROM spaces_marks WHERE space IN (SELECT code FROM spaces WHERE name LIKE 'Look check%' OR name IN ('Pausenhofgemeinschaftslieblingsspiele', 'Luokkahuonesanapelikokoelmaharjoitukset')); "
+            "DELETE FROM spaces_members WHERE space IN (SELECT code FROM spaces WHERE name LIKE 'Look check%' OR name IN ('Pausenhofgemeinschaftslieblingsspiele', 'Luokkahuonesanapelikokoelmaharjoitukset')); "
+            "DELETE FROM queue WHERE kind = 'space' AND game IN (SELECT 'sp:' || code FROM spaces WHERE name LIKE 'Look check%' OR name IN ('Pausenhofgemeinschaftslieblingsspiele', 'Luokkahuonesanapelikokoelmaharjoitukset')); "
+            "DELETE FROM spaces WHERE name LIKE 'Look check%' OR name IN ('Pausenhofgemeinschaftslieblingsspiele', 'Luokkahuonesanapelikokoelmaharjoitukset'); DELETE FROM nets; DELETE FROM caps; DELETE FROM seen;")
+
+
+def section_look_pages(b, marked):
+    n_ip = [0]
+
+    def ip():
+        n_ip[0] += 1
+        return "10.25.%d.%d" % (n_ip[0] // 250, n_ip[0] % 250 + 1)
+    for lang in LOOK_LANGS:
+        ids = look_ids(lang, 7)
+        if len(ids) < 2:
+            ok(False, f"25 {lang}: games to make a list of (import its seed)", ids)
+            continue
+        for w in LOOK_WIDTHS:
+            for scheme in LOOK_SCHEMES:
+                tag = f"look-{lang}-{w}-{scheme}"
+                ctx, pg = look_ctx(b, w, scheme, ip())
+                # -- the language's page with nothing of Lists on the device: New list alone, first, a button
+                pg.goto(url(f"/{lang}/"), wait_until="networkidle")
+                row = pg.query_selector(".row-spaces")
+                ok(bool(row), f"25 {tag}: the row of lists on the language's page")
+                if not row: ctx.close(); continue
+                ok(pg.evaluate("[...document.querySelectorAll('.row-spaces li')].map(l => l.className)[0]") == "tile sp-plus", f"25 {tag}: New list first")
+                ok(pg.evaluate("document.querySelector('[data-sp-new]').tagName") == "BUTTON", f"25 {tag}: New list is a button")
+                look_check(pg, f"25 {tag} row, no list")
+                # -- New list: the sheet, the search in another language, Yours, the arrows; Save makes the list and shows its edit link once
+                pg.click("[data-sp-new]")
+                pg.wait_for_selector("dialog.sheet-spm[open]", timeout=8000)
+                ok(pg.evaluate("document.activeElement && document.activeElement.id") == "spm-name", f"25 {tag}: the sheet opens on the name")
+                look_check(pg, f"25 {tag} make sheet, empty")
+                pg.fill("#spm-name", LOOK_NAMES[lang])
+                pg.fill("#spm-maker", "Ms Aliyeva")
+                pg.click(".sheet-spm .btn-send")
+                ok(pg.evaluate("document.querySelector('.sp-pick').hasAttribute('data-invalid')"), f"25 {tag}: no game yet: the games are marked, nothing sent")
+                pg.select_option(".sp-lang", "en" if lang != "en" else "es")
+                pg.fill(".sp-q", "a")
+                pg.wait_for_timeout(900)
+                found = pg.query_selector_all(".sp-r")
+                ok(len(found) > 0, f"25 {tag}: the search finds games of another language")
+                for x in found[:2]: x.click()
+                pg.select_option(".sp-lang", lang)
+                names = json.loads(PG_API(f"/api/{lang}/names"))["games"]
+                q = next((x[2] for x in names if x[0] == ids[0]), "")[:4]
+                pg.fill(".sp-q", q); pg.wait_for_timeout(700)
+                hit = pg.query_selector(f'.sp-r[data-id="{ids[0]}"]')
+                ok(bool(hit), f"25 {tag}: the search finds a game of the page's own language by its name", q)
+                if hit: hit.click()
+                n = pg.evaluate("document.querySelectorAll('.sp-pi').length")
+                ok(n == 3, f"25 {tag}: three games in the list", n)
+                first = pg.evaluate("document.querySelector('.sp-pi').dataset.id")
+                pg.evaluate("document.querySelector('.sp-pi:nth-child(2) .sp-up').click()")
+                ok(pg.evaluate("document.querySelector('.sp-pi').dataset.id") != first, f"25 {tag}: the arrow moves a game up")
+                look_check(pg, f"25 {tag} make sheet, three games", stretch=False)
+                pg.screenshot(path=f"{SHOTS}/{tag}-make.png")
+                pg.click(".sheet-spm .btn-send")
+                pg.wait_for_url(re.compile(r"/s/[a-z0-9]{10}/$"), timeout=10000)
+                code = re.search(r"/s/([a-z0-9]{10})/", pg.url).group(1)
+                pg.wait_for_selector("dialog.sheet-spk[open]", timeout=8000)
+                link = pg.evaluate("document.querySelector('.sheet-spk code').textContent")
+                ok(re.search(r"/s/" + code + r"/#k=[A-Za-z0-9_-]{32}$", link or ""), f"25 {tag}: the edit link, shown once", link)
+                ok("#" not in pg.url, f"25 {tag}: nothing after # stays in the address", pg.url)
+                look_check(pg, f"25 {tag} the edit link")
+                pg.keyboard.press("Escape")
+                # -- the list's page, as its maker sees it
+                pg.wait_for_timeout(400)
+                for k, want in (("edit", True), ("embed", True), ("delete", True), ("report", False), ("leave", False), ("join", True), ("share", True)):
+                    ok(pg.evaluate(f"!document.querySelector('[data-sp=\"{k}\"]').hidden") == want, f"25 {tag}: {k} {'shown' if want else 'hidden'} for the maker")
+                ok(pg.evaluate("!document.getElementById('sp-today').hidden && document.querySelector('.sp-ring-t').textContent.includes('/')"), f"25 {tag}: today's ring")
+                look_check(pg, f"25 {tag} the list's page", stretch=False)
+                pg.screenshot(path=f"{SHOTS}/{tag}-list.png", full_page=True)
+                # -- Join, then a play marks the table
+                pg.click('[data-sp="join"]'); pg.wait_for_selector("dialog.sheet-spj[open]")
+                look_check(pg, f"25 {tag} join sheet")
+                pg.fill("#spj-name", "Aysel"); pg.click(".sheet-spj .btn-send")
+                pg.wait_for_selector("#sp-table:not([hidden]) .sp-m", timeout=8000)
+                ok(pg.evaluate("document.querySelector('[data-sp=\"join\"]').hidden && !document.querySelector('[data-sp=\"leave\"]').hidden"), f"25 {tag}: joined: Leave, no Join")
+                a = pg.query_selector("#sp-play")
+                if a and a.get_attribute("target") == "_blank":
+                    with ctx.expect_page() as np: a.click()
+                    np.value.close()
+                elif a:                                   # it plays inside Play: its inside page, then back to the list
+                    a.click(); pg.wait_for_url(re.compile(r"/g/[^/]+/play/"), timeout=10000)
+                    ok(pg.url.endswith("#run"), f"25 {tag}: a game that plays inside opens its inside page, in the run", pg.url)
+                    pg.go_back(wait_until="networkidle")
+                pg.wait_for_timeout(1800)
+                pg.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+                pg.wait_for_timeout(1500)
+                k = pg.evaluate("document.querySelector('.sp-m.is-me .sp-m-k') && document.querySelector('.sp-m.is-me .sp-m-k').textContent")
+                ok(k and not re.match(r"^[0٠۰]/", k), f"25 {tag}: the play is marked in the table", k)
+                pg.click(".sp-m.is-me .sp-m-b"); pg.wait_for_timeout(500)
+                look_check(pg, f"25 {tag} the table, a line open", stretch=True)
+                pg.screenshot(path=f"{SHOTS}/{tag}-table.png", full_page=True)
+                pg.reload(wait_until="networkidle"); pg.wait_for_timeout(800)
+                # -- Share, Embed, Edit, Delete's question
+                for k, sheet in (("share", "sheet-sps"), ("embed", "sheet-spe"), ("edit", "sheet-spm"), ("delete", "sheet-spd")):
+                    pg.click(f'[data-sp="{k}"]'); pg.wait_for_selector(f"dialog#{sheet}[open]", timeout=8000); pg.wait_for_timeout(500)
+                    look_check(pg, f"25 {tag} {k} sheet", stretch=k in ("share", "delete"))
+                    if w == 390: pg.screenshot(path=f"{SHOTS}/{tag}-{k}.png")
+                    pg.keyboard.press("Escape"); pg.wait_for_timeout(200)
+                    ok(pg.evaluate(f"document.activeElement && document.activeElement.getAttribute('data-sp')") == k, f"25 {tag}: {k}: the focus goes back")
+                # -- the language's page with the device's list: beside New list, drawn at once (nothing moves when the answer comes)
+                pg.route("**/api/sp/few*", lambda r: (time.sleep(1.2), r.continue_()))
+                pg.goto(url(f"/{lang}/"), wait_until="domcontentloaded"); pg.wait_for_timeout(300)
+                early = pg.evaluate("[document.querySelectorAll('.row-spaces .space-own').length, Math.round(document.querySelector('.row-lg, .row-kind').getBoundingClientRect().top)]")
+                pg.wait_for_timeout(2000)
+                late = pg.evaluate("[document.querySelectorAll('.row-spaces .space-own').length, Math.round(document.querySelector('.row-lg, .row-kind').getBoundingClientRect().top)]")
+                shifts = [s for s in pg.evaluate(SHIFTS) if any(re.search(r"row|tile|space", x) for x in s["src"])]
+                ok(early[0] >= 1 and early == late, f"25 {tag}: the device's list beside New list at once; the rows below do not move", [early, late])
+                ok(not shifts, f"25 {tag}: no layout shift from the lists", shifts)
+                ok(pg.evaluate("(c) => [...document.querySelectorAll('.row-spaces li')].map(l => l.className.includes('space-own') ? 'own' : l.className.includes('sp-plus') ? 'plus' : 'f').slice(0, 2).join()", code) == "plus,own", f"25 {tag}: New list, then the device's own")
+                look_check(pg, f"25 {tag} row with a list", stretch=True)
+                pg.unroute("**/api/sp/few*")
+                if w in (390, 1280): pg.screenshot(path=f"{SHOTS}/{tag}-row.png")
+                # -- a game's page: add to a list, beside Save
+                inl = [g["id"] for g in json.loads(PG_API(f"/api/sp/{code}")).get("space", {}).get("games", [])]
+                gp = pg.evaluate("(inl) => [...document.querySelectorAll('.row-kind li.tile')].filter(li => !inl.includes(li.dataset.game)).map(li => li.querySelector('.tile-name').getAttribute('href'))[0]", inl)
+                if gp:
+                    pg.goto(url(gp), wait_until="networkidle")
+                    ok(pg.evaluate("!document.querySelector('.game-sp').hidden"), f"25 {tag}: add to a list on a game's page, with the key here")
+                    look_check(pg, f"25 {tag} game page")
+                    pg.click(".game-sp"); pg.wait_for_selector("dialog.sheet-spa[open]"); pg.wait_for_timeout(1500)
+                    li = pg.query_selector(f'.sp-li[data-code="{code}"]')
+                    was = li and li.get_attribute("aria-pressed")
+                    if li: li.click(); pg.wait_for_timeout(1200)
+                    now = li and li.get_attribute("aria-pressed")
+                    ok(was == "false" and now == "true", f"25 {tag}: the game goes into the list", [was, now])
+                    look_check(pg, f"25 {tag} add to a list")
+                    if w == 390: pg.screenshot(path=f"{SHOTS}/{tag}-addto.png")
+                clean(pg, f"25 {tag}")
+                ctx.close()
+                # -- the embed, at the code's own size and a phone's: one link, no scroll, nothing cut
+                ctx, pg = look_ctx(b, 360, scheme, ip(), 280)
+                pg.goto(B + f"/s/{code}/embed/", wait_until="networkidle")
+                ok(pg.evaluate("document.querySelectorAll('a').length") == 1, f"25 {tag}: the embed is one link")
+                ok(pg.evaluate("document.documentElement.scrollHeight <= innerHeight + 1 && document.documentElement.scrollWidth <= innerWidth + 1"), f"25 {tag}: the embed fits its frame")
+                ok(not pg.evaluate(LOOK_BOXES), f"25 {tag}: the embed, nothing cut", pg.evaluate(LOOK_BOXES))
+                if w == 390: pg.screenshot(path=f"{SHOTS}/{tag}-embed.png")
+                ctx.close()
+    # -- a list's run across languages: inside pages with Next game, back to the list
+    if len(marked) >= 3:
+        ctx, pg = look_ctx(b, 1280, "light", ip())
+        pg.route(re.compile(r"^(?!" + re.escape(B) + ").*"), lambda r: r.abort())      # the games' own sites: not here
+        pg.goto(url("/en/"), wait_until="networkidle")
+        m = pg.evaluate(LOOK_MAKE, ["en", "Look check run", marked[:3], ""])
+        ok(m.get("code"), "25 run: a list of three games that play inside, in two languages", m)
+        if m.get("code"):
+            pg.goto(url(f"/s/{m['code']}/"), wait_until="networkidle")
+            seen = []
+            pg.click("#sp-play"); pg.wait_for_timeout(1200); seen.append(pg.url)
+            for i in range(2):
+                ok(pg.evaluate("!document.getElementById('run').hidden"), f"25 run: Next game on inside page {i + 1}", pg.url)
+                ok(pg.evaluate("document.querySelector('.in-bar .back').getAttribute('href')") == f"/s/{m['code']}/", f"25 run: back leads to the list ({i + 1})")
+                pg.click("#run"); pg.wait_for_timeout(1200); seen.append(pg.url)
+            ok(len(set(re.sub(r"^.*?/([a-z-]+)/g/.*$", r"\1", u) for u in seen)) == 2, "25 run: the run crosses languages", seen)
+            ok(pg.evaluate("document.getElementById('run').hidden"), "25 run: no Next game after the last")
+            pg.click(".in-bar .back"); pg.wait_for_timeout(1200)
+            ok(pg.evaluate("!document.getElementById('sp-done').hidden && document.getElementById('sp-play').hidden"), "25 run: the list says all played today", pg.url)
+            pg.screenshot(path=f"{SHOTS}/look-run-done-1280.png")
+        clean(pg, "25 run")
+        ctx.close()
+
+
 def only_j(k=False):
     global PG_API
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=os.environ.get("CHROME") or None, args=["--no-sandbox"])
         api_ctx = b.new_context(user_agent=UA)
         PG_API = lambda path: api_ctx.request.get(B + path).text()
-        section_beyond(b) if "--only-beyond" in sys.argv else section_q4(b) if "--only-q4" in sys.argv else section_tail(b) if "--only-tail" in sys.argv else section_frame(b) if "--only-frame" in sys.argv else section_inside(b) if "--only-inside" in sys.argv else section_q3(b) if "--only-q3" in sys.argv else section_m(b) if "--only-m" in sys.argv else section_s(b) if "--only-s" in sys.argv else section_r(b) if "--only-r" in sys.argv else section_q(b) if "--only-q" in sys.argv else section_x(b) if "--only-x" in sys.argv else section_n(b) if "--only-n" in sys.argv else section_l(b) if "--only-l" in sys.argv else section_k(b) if k else section_j(b)
+        section_look(b) if "--only-look" in sys.argv else section_beyond(b) if "--only-beyond" in sys.argv else section_q4(b) if "--only-q4" in sys.argv else section_tail(b) if "--only-tail" in sys.argv else section_frame(b) if "--only-frame" in sys.argv else section_inside(b) if "--only-inside" in sys.argv else section_q3(b) if "--only-q3" in sys.argv else section_m(b) if "--only-m" in sys.argv else section_s(b) if "--only-s" in sys.argv else section_r(b) if "--only-r" in sys.argv else section_q(b) if "--only-q" in sys.argv else section_x(b) if "--only-x" in sys.argv else section_n(b) if "--only-n" in sys.argv else section_l(b) if "--only-l" in sys.argv else section_k(b) if k else section_j(b)
         b.close()
     print(f"\n{passes} passed, {len(fails)} failed")
     sys.exit(1 if fails else 0)
@@ -4280,4 +4582,4 @@ def only_j(k=False):
 
 PG_API = None
 if __name__ == "__main__":
-    only_j("--only-k" in sys.argv) if any(a.startswith("--only-j") or a in ("--only-k", "--only-l", "--only-n", "--only-x", "--only-q", "--only-r", "--only-s", "--only-m", "--only-q3", "--only-inside", "--only-frame", "--only-tail", "--only-q4", "--only-beyond") for a in sys.argv) else main()
+    only_j("--only-k" in sys.argv) if any(a.startswith("--only-j") or a in ("--only-k", "--only-l", "--only-n", "--only-x", "--only-q", "--only-r", "--only-s", "--only-m", "--only-q3", "--only-inside", "--only-frame", "--only-tail", "--only-q4", "--only-beyond", "--only-look") for a in sys.argv) else main()

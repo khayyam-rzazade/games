@@ -25,7 +25,12 @@
    vars.SHOW_VOTE (Khayyam, 27 Nov 2026: "for now just take it out"): "1" shows the vote for the game of the week on a game's
    page and takes votes; "0" draws no vote and refuses one (src/util.js showVote).
    vars.INDEXNOW_KEY (29 Nov 2026): IndexNow's key, public by design (the engines check it at /<key>.txt); every night the Worker
-   tells Bing, Yandex and the other IndexNow engines what is new, changed or gone (src/indexnow.js). "" sends nothing. (No comment
+   tells Bing, Yandex and the other IndexNow engines what is new, changed or gone (src/indexnow.js). "" sends nothing.
+   vars.SPACE_RESULTS (chat Lists, 7 Dec 2026): "1" lets a list's members paste the result a game gave and see the others' once they
+   have played that game that day; "0" takes and shows none (src/spaces.js resultsOn).
+   vars.STUDIO_IN (chat Own, 7 Dec 2026): "1" lets the nightly job read the Studio's own directory (https://by.logicers.com/list) and
+   keep its games on the language pages as listed games, always playing inside; "0" reads nothing and writes nothing (src/studio_in.js;
+   README "Studio games on Play"). Khayyam turns it on, after looking at POST /admin/studio {dry:true}. (No comment
    may follow the "assets" block: a test reads this file with a simple comment stripper.) */
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
@@ -52,7 +57,9 @@
     "SHOW_NUMBERS": "0",
     "PLAY_LOOK": "rings",
     "SHOW_VOTE": "0",
-    "INDEXNOW_KEY": "f2042d56ac9dd14f7e4fd637e6ad5c8f"
+    "INDEXNOW_KEY": "f2042d56ac9dd14f7e4fd637e6ad5c8f",
+    "SPACE_RESULTS": "0",
+    "STUDIO_IN": "0"
   },
   "d1_databases": [
     { "binding": "DB", "database_name": "logicers-portal", "database_id": "750d52ac-feb4-4b37-bce0-7a86fe35dcec" }

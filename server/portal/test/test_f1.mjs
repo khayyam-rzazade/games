@@ -197,7 +197,7 @@ test("every name and line of the seed games hits nothing in its own language, an
   const dir = new URL("../seed/", import.meta.url);
   let n = 0;
   const hit = [];
-  for (const f of readdirSync(dir).filter((x) => x.endsWith(".json"))) {
+  for (const f of readdirSync(dir).filter((x) => x.endsWith(".json") && !x.startsWith("tags-"))) {   // tags-*.json: topics, not games (chat Topics)
     for (const g of JSON.parse(readFileSync(new URL(f, dir), "utf8"))) {
       n++;
       const words = blockHits([new URL(g.url).hostname], g.name, g.line, g.lang);

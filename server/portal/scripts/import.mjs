@@ -6,11 +6,13 @@
    Each file is an array of { name, url, lang, kind, line, maker, checked } (chats S1–S4), and since chat Beyond (3 Dec 2026)
    "daily": 1 or 0 (a new puzzle every day or not; none is 1). The games go in as listed, in parts of 200; running it again
    changes nothing that is already there except a seed's name, kind, line and maker, and its daily mark where the seed gives one.
-   The key is read from the variable ADMIN_KEY if set, else asked for (not shown while you type). */
+   The key is read from the variable ADMIN_KEY if set, else asked for (not shown while you type).
+   Chat Topics, 6 Dec 2026: seed/tags-<lang>-<n>.json are the games' topics, not games: left out here (scripts/tags.mjs sends them). */
 import fs from "node:fs";
 import path from "node:path";
 import readline from "node:readline";
 import { fileURLToPath } from "node:url";
+import { isGameSeed } from "./tags.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -22,7 +24,7 @@ for (let i = 0; i < args.length; i++) {
 }
 if (!files.length) {
   const dir = path.join(HERE, "..", "seed");
-  if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir).sort()) if (f.endsWith(".json")) files.push(path.join(dir, f));
+  if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir).sort()) if (isGameSeed(f)) files.push(path.join(dir, f));
 }
 if (!files.length) { console.log("No seed files (server/portal/seed/*.json)."); process.exit(1); }
 

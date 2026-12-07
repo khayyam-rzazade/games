@@ -144,5 +144,17 @@
   "mail.on": "{game} je sada na {play}: {page}",
   "mail.n": "Dosad poslanih igrača: {n}",
   "mail.claim": "Potvrdi igru, dodaj logo i vidi njezine igrače po danima i zemljama: {link}",
-  "mail.reply": "Ništa drugo nije potrebno. Ako je želiš ukloniti, samo odgovori."
+  "mail.reply": "Ništa drugo nije potrebno. Ako je želiš ukloniti, samo odgovori.",
+  "sp.lists": "Popisi",
+  "sp.new": "Novi popis",
+  "sp.name": "Ime popisa",
+  "sp.join": "Pridruži se",
+  "sp.leave": "Napusti",
+  "sp.share": "Podijeli",
+  "sp.delete": "Izbriši",
+  "sp.embed": "Ugradi",
+  "sp.keep": "Zadrži ovu poveznicu. Njome uređuješ svoj popis.",
+  "sp.taken": "To je ime već zauzeto.",
+  "sp.full": "Popis je pun.",
+  "sp.paste": "Zalijepi svoj rezultat"
 }

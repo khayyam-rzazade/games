@@ -140,5 +140,17 @@
   "mail.on": "{game} artık {play} sayfasında: {page}",
   "mail.n": "Ona şimdiye kadar gönderdiğimiz oyuncular: {n}",
   "mail.claim": "Logonu eklemek ve oyuncularını gün ve ülke bazında görmek için sahiplen: {link}",
-  "mail.reply": "Başka bir şey gerekmiyor. Listeden çıkarmak için yanıtlaman yeterli."
+  "mail.reply": "Başka bir şey gerekmiyor. Listeden çıkarmak için yanıtlaman yeterli.",
+  "sp.lists": "Listeler",
+  "sp.new": "Yeni liste",
+  "sp.name": "Listenin adı",
+  "sp.join": "Katıl",
+  "sp.leave": "Ayrıl",
+  "sp.share": "Paylaş",
+  "sp.delete": "Sil",
+  "sp.embed": "Yerleştir",
+  "sp.keep": "Bu linki sakla. Listeni düzenlemek için bununla açarsın.",
+  "sp.taken": "Bu ad zaten kullanılıyor.",
+  "sp.full": "Liste dolu.",
+  "sp.paste": "Sonucunu yapıştır"
 }

@@ -6,7 +6,9 @@
    browser without asking again; the numbers come live from /api/counts):
      /                      the wall, Play Logicers
      /<lang>/               a language's page (Play Español); a language that is not open: 302 to /
-     /<lang>/<kind>/        one kind in that language (a kind with no game: 404)
+     /<lang>/<kind>/        one kind in that language (a kind with no game: 404); /<lang>/<kind>/2/ ... its next pages (chat Links)
+     /<lang>/<topic>/       one topic in that language (chat Topics, 6 Dec 2026; topics.js: English only; fewer than TOPIC_MIN
+                            listed games: 404), paged as the kinds
      /<lang>/g/<slug>/      one game (a hidden, dead or rejected one: 410)
      /about/                About (English; ?l=<code> adds one line in that language)
      /admin/                the queue (English, never indexed, never cached)
@@ -19,14 +21,17 @@
      /p/<id>/<h>.<ext>      a game's logo, once a key said yes (pics.js)
      /b/<id>.svg            a listed game's optional badge (?d=1: for dark pages), kept a day, nothing counted (badge.js;
                             chat X, 23 Nov 2026)
+     /s/<code>/             a list (chat Lists, 7 Dec 2026; src/spaces.js, space_pages.js): /s/<code>/embed/ its frame for other
+                            sites, /s/<code>/qr.svg its link as a QR code; hidden: 410; none: 404
      /sitemap.xml  /sitemap-root.xml  /<lang>/sitemap.xml  /robots.txt  /health
      anything else: 404 in the page's language
    Static files under /a/ (chat B) never reach this Worker (wrangler.jsonc run_worker_first: "!/a/*"). Every other path
    does; a path with a file extension that is not ours is passed to the static files (a favicon, say).
    POST (JSON):  /api/hit /api/view /api/add /api/report /api/vote (api.js)  /api/miss (search.js)  /api/claim/code /api/claim/check /api/claim/token
                  /api/maker /api/maker/edit /api/maker/pic (claim.js, pics.js)    /admin/queue /admin/game /admin/act /admin/import
-                 /admin/pic (admin.js)
-   GET (JSON):   /api/langs  /api/<lang>/games  /api/<lang>/dice  /api/<lang>/names (search.js, chat S)  /api/counts
+                 /admin/frames /admin/tags /admin/pic /admin/space (admin.js)
+                 /api/sp/make edit add delete join leave kick table member result report (spaces.js, chat Lists)
+   GET (JSON):   /api/sp/<code>  /api/sp/few?c= (spaces.js)  /api/langs  /api/<lang>/games  /api/<lang>/dice  /api/<lang>/names (search.js, chat S)  /api/counts
    Kept: see api.js and db.js. Never kept: an IP address, a user agent, the device id itself. Workers Logs stay off. */
 import { json, bad, readJson, brake, isLocal, showNums, showVote } from "./util.js";
 import { indexNowKey } from "./indexnow.js";
@@ -36,19 +41,21 @@ import { originOf } from "./check.js";
 import { LANG, isLang, CODES } from "./langs.js";
 import { FULL, bestLang } from "./words.js";
 import { lgRowLang, lgShown, lgOfKind, lgForGame, lgEn, EN_LINE, LG_HOME } from "./logicers.js";
-import { pageWall, pageRace, pageLang, pageKind, pageGame, pageInside, cspInside, setLook, pageAbout, pagePlaydle, pageNotFound, pageAdmin, pageClaim, pageClaimLink, pageMaker, pageMakerPublic, CSP, CSP_PUBLIC, CSP_ADMIN, ASSET, BRIDGE, cspPlay } from "./pages.js";
+import { pageWall, pageRace, pageLang, pageKind, pageTopic, pageGame, pageInside, cspInside, setLook, pageAbout, pagePlaydle, pageNotFound, pageAdmin, pageClaim, pageClaimLink, pageMaker, pageMakerPublic, CSP, CSP_PUBLIC, CSP_ADMIN, ASSET, BRIDGE, cspPlay, KIND_MAX } from "./pages.js";
 import { claimCode, claimCheck, claimToken, makerGet, makerEdit, makerPicApi, tokenGame } from "./claim.js";
 import { servePic, PIC_BODY } from "./pics.js";
 import { badgeRoute } from "./badge.js";
 import { hit, view, add, report, vote, langsApi, gamesApi, diceApi, countsApi } from "./api.js";
-import { adminQueue, adminGame, adminAct, adminImport, adminFrames, adminPic } from "./admin.js";
+import { adminQueue, adminGame, adminAct, adminImport, adminFrames, adminTags, adminPic, adminSpace, adminStudio } from "./admin.js";
 import { namesApi, miss } from "./search.js";
 import { nightly } from "./cron.js";
+import { isTopic, topicsOn, TOPIC_MIN } from "./topics.js";
+import { SP_POSTS, spGet, spFew, spaceRoute, featuredOf, sitemapSpaces } from "./spaces.js";
 
 const SMALL = 8 * 1024, IMPORT = 1024 * 1024;
 const API_POSTS = { "/api/hit": hit, "/api/view": view, "/api/add": add, "/api/report": report, "/api/vote": vote, "/api/miss": miss,
-  "/api/claim/code": claimCode, "/api/claim/check": claimCheck, "/api/claim/token": claimToken, "/api/maker": makerGet, "/api/maker/edit": makerEdit, "/api/maker/pic": makerPicApi };
-const ADMIN_POSTS = { "/admin/queue": adminQueue, "/admin/game": adminGame, "/admin/act": adminAct, "/admin/import": adminImport, "/admin/frames": adminFrames, "/admin/pic": adminPic };
+  "/api/claim/code": claimCode, "/api/claim/check": claimCheck, "/api/claim/token": claimToken, "/api/maker": makerGet, "/api/maker/edit": makerEdit, "/api/maker/pic": makerPicApi, ...SP_POSTS };
+const ADMIN_POSTS = { "/admin/queue": adminQueue, "/admin/game": adminGame, "/admin/act": adminAct, "/admin/import": adminImport, "/admin/frames": adminFrames, "/admin/tags": adminTags, "/admin/pic": adminPic, "/admin/space": adminSpace, "/admin/studio": adminStudio };
 const siteOf = (env) => String(env.SITE || "https://play.logicers.com").replace(/\/+$/, "");
 
 /* which browser pages may call: the portal itself; ALLOW_ORIGINS adds more ("localhost" lets http://localhost:* in, for
@@ -157,11 +164,13 @@ async function cached(req, env, ctx, make) {
   return res;
 }
 
-async function langPageData(env, lang) {
+/* topic: a topic's page asks for that topic's games too (chat Topics: d.topicGames); d.topics: the language's topics that have a page */
+async function langPageData(env, lang, topic) {
   const lgLang = lgRowLang(lang);
-  const d = await langData(env, lang, lgLang);
+  const d = await langData(env, lang, lgLang, topic);
   const all = lgShown(lang, d.lg);
-  return { lang, lgLang, lgRow: lgEn(lang) ? all.slice(0, EN_LINE) : all, lgInfo: d.lg, byKind: d.byKind, page_today: d.page, lgHome: LG_HOME(lang), dice: d.dice, place: d.place };
+  return { lang, lgLang, lgRow: lgEn(lang) ? all.slice(0, EN_LINE) : all, lgInfo: d.lg, byKind: d.byKind, page_today: d.page, lgHome: LG_HOME(lang), dice: d.dice, place: d.place,
+    topics: d.topics || [], topicGames: d.topicGames || [] };
 }
 
 async function notFound(env, site, lang, open) {
@@ -184,16 +193,35 @@ async function sitemapIndex(env, site) {
     + maps.map((m) => "<sitemap><loc>" + xmlEsc(m) + "</loc></sitemap>").join("\n") + "\n</sitemapindex>\n";
 }
 /* a language's sitemap: its page, its kind pages and every listed game's page (Khayyam, 29 Nov 2026: the game pages go to
-   search, db.js indexable; until then only claimed games with a line and a logo). A game's date is its claim, else its listing. */
+   search, db.js indexable; until then only claimed games with a line and a logo). A game's date is its claim, else its listing.
+   Chat Links, 6 Dec 2026: a kind with more than KIND_MAX games has its pages 2, 3 ... too (/<lang>/<kind>/2/), as many as the
+   page serves; a game of no known kind is counted in "other", as the pages count it. */
 async function sitemapLang(env, site, lang) {
-  const rows = await all(env, "SELECT kind, MAX(listed_at) AS t FROM games WHERE lang = ? AND status = 'listed' AND source <> 'logicers' GROUP BY kind", lang);
+  const rows = await all(env, "SELECT kind, MAX(listed_at) AS t, COUNT(*) AS n FROM games WHERE lang = ? AND status = 'listed' AND source <> 'logicers' GROUP BY kind", lang);
   const day = (t) => (t ? new Date(t).toISOString().slice(0, 10) : null);
   const last = rows.reduce((m, r) => Math.max(m, r.t || 0), 0);
+  const kinds = {};
+  for (const r of rows) { const k = KINDS.includes(r.kind) ? r.kind : "other", c = kinds[k] || (kinds[k] = { t: 0, n: 0 }); c.t = Math.max(c.t, r.t || 0); c.n += r.n; }
   const own = await all(env, `SELECT slug, COALESCE(claimed_at, listed_at) AS t FROM games WHERE lang = ? AND status = 'listed' AND source <> 'logicers'
      AND slug IS NOT NULL ORDER BY slug`, lang);
-  return urlset([{ loc: site + "/" + lang + "/", lastmod: day(last) }].concat(KINDS.filter((k) => rows.some((r) => r.kind === k))
-    .map((k) => ({ loc: site + "/" + lang + "/" + k + "/", lastmod: day(rows.find((r) => r.kind === k).t) })))
-    .concat(own.map((g) => ({ loc: site + "/" + lang + "/g/" + g.slug + "/", lastmod: day(g.t) }))));
+  const kindUrls = [];
+  for (const k of KINDS) {
+    const c = kinds[k];
+    if (!c) continue;
+    for (let n = 1; n <= Math.ceil(c.n / KIND_MAX); n++) kindUrls.push({ loc: site + "/" + lang + "/" + k + "/" + (n > 1 ? n + "/" : ""), lastmod: day(c.t) });
+  }
+  /* a topic's pages (chat Topics, 6 Dec 2026), where the language has topics and the topic has TOPIC_MIN listed games: as the kinds' */
+  const topicUrls = [];
+  if (topicsOn(lang)) {
+    const ts = await all(env, `SELECT t.tag, COUNT(*) AS n, MAX(g.listed_at) AS t FROM tags t JOIN games g ON g.id = t.game
+       WHERE g.lang = ? AND g.status = 'listed' AND g.source <> 'logicers' GROUP BY t.tag ORDER BY t.tag`, lang);
+    for (const r of ts) {
+      if (!isTopic(r.tag) || r.n < TOPIC_MIN) continue;
+      for (let n = 1; n <= Math.ceil(r.n / KIND_MAX); n++) topicUrls.push({ loc: site + "/" + lang + "/" + r.tag + "/" + (n > 1 ? n + "/" : ""), lastmod: day(r.t) });
+    }
+  }
+  return urlset([{ loc: site + "/" + lang + "/", lastmod: day(last) }].concat(kindUrls, topicUrls)
+    .concat(own.map((g) => ({ loc: site + "/" + lang + "/g/" + g.slug + "/", lastmod: day(g.t) })), await sitemapSpaces(env, site, lang)));   // featured lists (chat Lists)
 }
 
 async function page(req, env, ctx, url) {
@@ -222,7 +250,7 @@ async function page(req, env, ctx, url) {
     }
     const id = url.searchParams.get("g");
     const g = id && /^[a-z0-9-]{1,40}$/.test(id) ? await one(env, "SELECT * FROM games WHERE id = ?", id) : null;
-    if (g && g.status === "listed" && g.source !== "logicers" && g.slug) return html(pageClaim(claimData(g.lang, { game: g })), 200, own);
+    if (g && g.status === "listed" && g.source !== "logicers" && g.source !== "studio" && g.slug) return html(pageClaim(claimData(g.lang, { game: g })), 200, own);
     return notFound(env, site, null, await openSet(env));
   }
   if (segs[0] === "maker" && segs.length === 1) {
@@ -236,6 +264,11 @@ async function page(req, env, ctx, url) {
   if (segs[0] === "b" && segs.length === 2 && segs[1].endsWith(".svg")) {   // a listed game's badge (chat X)
     return cached(req, env, ctx, () => badgeRoute(env, segs[1].slice(0, -4), url.searchParams.get("d") === "1"));
   }
+  /* a list (chat Lists, 7 Dec 2026): never kept by the edge (an edit is live at once, a hidden list answers 410 at once) */
+  if (segs[0] === "s" && segs.length >= 2) return spaceRoute(req, env, segs, { site, nf: async (status, lang) => {
+    const r = await notFound(env, site, lang, await openSet(env));
+    return status === 404 ? r : new Response(r.body, { status, headers: r.headers });
+  } });
   if (/\.[a-z0-9]{1,8}$/i.test(path) && !(segs.length === 2 && segs[1] === "sitemap.xml")) {
     if (env.ASSETS) { try { const r = await env.ASSETS.fetch(req); if (r.status !== 404) return r; } catch (x) { /* none */ } }
     return new Response("Not found", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8", "X-Robots-Tag": "noindex" } });
@@ -269,11 +302,32 @@ async function page(req, env, ctx, url) {
     if (!open.has(lang)) return redirect(site + "/", 302);
     if (segs.length === 2 && segs[1] === "sitemap.xml") return text(await sitemapLang(env, site, lang), "application/xml; charset=utf-8", "public, max-age=3600");
     const bridge = bridgeOf(env);
-    if (segs.length === 1) return play(env, pageLang(Object.assign({ site, nums, bridge, open: [...open] }, await langPageData(env, lang))));   // open: for the language button's list
-    if (segs.length === 2 && KINDS.includes(segs[1])) {
+    if (segs.length === 1) return play(env, pageLang(Object.assign({ site, nums, bridge, open: [...open], spaces: await featuredOf(env, lang) }, await langPageData(env, lang))));   // open: for the language button's list; spaces: its featured lists (chat Lists)
+    /* a kind's page, and from the second its numbered pages (chat Links, 6 Dec 2026): /<lang>/<kind>/2/ ... as many as the kind has
+       KIND_MAX games for; "/1/" goes to the kind's own address, anything past the last page (or not a number) is a 404 */
+    if ((segs.length === 2 || segs.length === 3) && KINDS.includes(segs[1])) {
+      let pg = 1;
+      if (segs.length === 3) {
+        if (!/^[1-9]\d{0,3}$/.test(segs[2])) return notFound(env, site, lang, open);
+        pg = +segs[2];
+        if (pg === 1) return redirect(site + "/" + lang + "/" + segs[1] + "/", 301);
+      }
       const d = await langPageData(env, lang);
-      if (!d.byKind[segs[1]].length) return notFound(env, site, lang, open);
-      return play(env, pageKind(Object.assign({ site, nums, bridge, kind: segs[1], lgKind: lgOfKind(lang, d.lgInfo, segs[1]) }, d)));
+      if (!d.byKind[segs[1]].length || (pg - 1) * KIND_MAX >= d.byKind[segs[1]].length) return notFound(env, site, lang, open);
+      return play(env, pageKind(Object.assign({ site, nums, bridge, kind: segs[1], pg, lgKind: lgOfKind(lang, d.lgInfo, segs[1]) }, d)));
+    }
+    /* a topic's page (chat Topics, 6 Dec 2026): /<lang>/<topic>/ and its numbered pages, as a kind's, where the language has topics
+       (topics.js) and the topic has TOPIC_MIN listed games; else a 404. The kinds are matched first, and no topic has a kind's name. */
+    if ((segs.length === 2 || segs.length === 3) && topicsOn(lang) && isTopic(segs[1])) {
+      let pg = 1;
+      if (segs.length === 3) {
+        if (!/^[1-9]\d{0,3}$/.test(segs[2])) return notFound(env, site, lang, open);
+        pg = +segs[2];
+        if (pg === 1) return redirect(site + "/" + lang + "/" + segs[1] + "/", 301);
+      }
+      const d = await langPageData(env, lang, segs[1]), n = d.topicGames.length;
+      if (n < TOPIC_MIN || (pg - 1) * KIND_MAX >= n) return notFound(env, site, lang, open);
+      return play(env, pageTopic(Object.assign({ site, nums, bridge, topic: segs[1], pg }, d)));
     }
     if (segs.length === 3 && segs[1] === "g") {
       const g = await gameBySlug(env, lang, segs[2]);
@@ -320,7 +374,7 @@ async function handle(req, env, ctx) {
     if (!fn) return bad("not_found", 404);
     /* the API counts only from the portal's own pages; the queue also takes calls with no Origin (Terminal: the import) */
     if (API_POSTS[route] ? !originOk(env, origin) : origin && !originOk(env, origin)) return bad("origin", 403);
-    const r = await readJson(req, route === "/admin/import" || route === "/admin/frames" ? IMPORT : route === "/api/maker/pic" ? PIC_BODY : SMALL);
+    const r = await readJson(req, route === "/admin/import" || route === "/admin/frames" || route === "/admin/tags" ? IMPORT : route === "/api/maker/pic" ? PIC_BODY : SMALL);
     if (r.e) return cors(bad(r.e, r.e === "big" ? 413 : 400), origin, env);
     await ensure(env);
     return cors(await fn(env, req, r.body, ctx), origin, env);
@@ -337,6 +391,8 @@ async function handle(req, env, ctx) {
     if (!brake("read", req)) return bad("busy", 429);
     await ensure(env);
     if (path === "/api/langs" || path === "/api/langs/") return cors(await langsApi(env), origin, env);
+    if (path === "/api/sp/few" || path === "/api/sp/few/") return cors(await spFew(env, req, url), origin, env);   // Lists (chat Lists)
+    if ((m = /^\/api\/sp\/([a-z0-9]{10})\/?$/.exec(path))) return cors(await spGet(env, req, m[1]), origin, env);
     if (path === "/api/counts" || path === "/api/counts/") return cors(await cached(req, env, ctx, () => countsApi(env, req, url)), origin, env);
     if ((m = /^\/api\/([a-z]{2,3}(?:-[a-z]{4})?)\/games\/?$/.exec(path))) return cors(await gamesApi(env, req, url, m[1]), origin, env);
     if ((m = /^\/api\/([a-z]{2,3}(?:-[a-z]{4})?)\/dice\/?$/.exec(path))) return cors(await cached(req, env, ctx, () => diceApi(env, req, url, m[1])), origin, env);

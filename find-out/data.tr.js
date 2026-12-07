@@ -1580,7 +1580,7 @@ export const COPY = {
    "Şimdiye kadar telefonundan hiçbir şey çıkmadı. Hayır dersen her şey burada kalır.",
    "Cevapların, dünyadaki insanların siyaseti ve kendilerini nasıl gördüğünü inceleyen bir çalışmaya girer. Sonuçlar yalnızca gruplar hâlinde yayımlanır, hiçbir zaman tek bir kişi olarak değil.",
    "İstediğin zaman sil: bağlantı bu “?” işaretinin altında. Başka bir telefondaysan önce kodunu gir. Yayımlanmış veriler geri alınamaz.",
-   "Sorular için yaz: logicers.world@gmail.com",
+   "Sorular için yaz: khayyam@logicers.com",
    "Bir odada, oynarken her oyun için tek bir sayı odanın ekranına gider: noktanın nereye düştüğü. Başka hiçbir şey, ve asla adın."
   ],
   "counter": "{c} ülkeden {n} kişi evet dedi."

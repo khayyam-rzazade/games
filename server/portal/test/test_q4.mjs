@@ -70,7 +70,7 @@ test("3. the seeds: one game, one page; seed/wait/ gone; each file's games in it
     for (const g of JSON.parse(fs.readFileSync(path.join(wait, f), "utf8"))) assert.ok(up.has(g.url), "seed/" + f + " holds " + g.name);
   }
   const at = new Map();
-  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".json")).sort()) {
+  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".json") && !x.startsWith("tags-")).sort()) {   // tags-*.json: topics (chat Topics)
     const code = f.replace(/\.json$/, "").replace(/-(\d+|e\d+)$/, "");   // phase 2 (Q5): es-2.json, en-e1.json… are more games of one language
     const games = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
     assert.ok(LANG.has(code), f + ": a language of Play");

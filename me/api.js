@@ -59,6 +59,10 @@ export async function sync() {
    lang }, assets/js/me.js pmClean), or null. It comes to other phones in the locked box, with the code. */
 export function play() { const m = Me(); try { return m && typeof m.play === 'function' ? m.play() : null; } catch (e) { return null; } }
 
+/* Play Logicers' Lists (7 Dec 2026, chat Mine): the keys of the lists this phone made and its memberships as the bridge keeps them on
+   this phone, a phone with a code ({ made, joined, off }, assets/js/me.js lmClean), or null. They come to other phones in the locked box. */
+export function lists() { const m = Me(); try { return m && typeof m.lists === 'function' ? m.lists() : null; } catch (e) { return null; } }
+
 /* Exit (7 Nov 2026): A's leave() sends what this phone holds, then takes the code and the games off this phone */
 export async function leave() {
   const m = Me(); if (!m || typeof m.leave !== 'function') return { ok: false, reason: 'fail' };
