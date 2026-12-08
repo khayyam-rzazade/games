@@ -272,7 +272,8 @@ test("4. the wall: \"{games} games in {languages} languages\", both live, the op
   const tiles = (t) => [...t.matchAll(/<span class="lang-n[^"]*">([^<]*)<\/span>/g)].map((m) => Number(m[1].replace(/,/g, "")));
   const e = await fresh([]);
   const w0 = (await get(e, "/")).text, t0 = tiles(w0);
-  assert.deepEqual(line(w0), [num("en", t0.reduce((a, b) => a + b, 0)), "games", String(t0.length), "languages"], "Logicers' six open at once");
+  assert.deepEqual(t0, [0, 0, 0, 0, 0, 0], "Logicers' six open at once; their tiles count the makers' games, as the race (8 Dec 2026)");
+  assert.equal(line(w0), null, "and no line while there is none (from 1, never a 0)");
   await importGames(e, seedGames("is", 3).concat(seedGames("gn", 1)));
   const big = seedGames("es", 1400, "words", "Big");
   for (let i = 0; i < big.length; i += 400) await importGames(e, big.slice(i, i + 400));
@@ -280,8 +281,8 @@ test("4. the wall: \"{games} games in {languages} languages\", both live, the op
   const [g, , n] = line(w1);
   assert.equal(g, num("en", t1.reduce((a, b) => a + b, 0)), "the sum of the wall's tiles");
   assert.match(g, /^\d,\d{3}$/, "English grouping");
-  assert.equal(Number(n), t1.length, "the number of tiles: the open languages");
-  assert.equal(Number(n), 8, "six of Logicers' and two that opened (Icelandic with 3, Guarani with 1)");
+  assert.equal(Number(n), t1.filter((x) => x > 0).length, "the open languages with a game of the makers'");
+  assert.equal(Number(n), 3, "Spanish (1,400), and two that opened (Icelandic with 3, Guarani with 1); Logicers' other five have none of the makers' here");
   assert.ok(w1.includes(`href="/langs/"`), "a link to the race");
   assert.ok(w1.indexOf('id="brand-n"') < w1.indexOf('class="brand"'), "on top, before Play Logicers");
   assert.match(flat(w1), /<h1 class="brand"><a class="brand-a" href="\/" aria-current="page"><span class="brand-play">Play<\/span> <span class="brand-lang">Logicers<\/span><\/a><\/h1>/, "Play in its look");
@@ -354,7 +355,7 @@ test("6. a language page shows its place beside \"by Logicers\": \"#2 · 5 in al
   /* a kind page: its count in its head, total_n, quiet as the place */
   const k = (await get(e, "/ky/words/")).text;
   assert.match(k, /<span class="kind-n"><b class="kind-n-n">5<\/b><span class="kind-n-w">in all<\/span><\/span>/);
-  assert.match((await get(e, "/es/words/")).text, /<span class="kind-n"><b class="kind-n-n">9<\/b><span class="kind-n-w">en total<\/span><\/span>/, "Spanish: 6 and Logicers' three word games");
+  assert.match((await get(e, "/es/words/")).text, /<span class="kind-n"><b class="kind-n-n">6<\/b><span class="kind-n-w">en total<\/span><\/span>/, "Spanish: the makers' 6, as its place counts them (Logicers' three word games aside, 8 Dec 2026)");
   /* one query for every language's place, kept as the page is */
   const db = fs.readFileSync(path.join(ROOT, "src", "db.js"), "utf8");
   assert.match(db, /raceStmt\(env\),\n  \]\)\)\.map\(rowsOf\);/, "the race is one statement of the language page's one batch");

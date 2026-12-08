@@ -367,7 +367,7 @@ export async function addCheck(url, lang) {
   for (const f of blockFlags([at.hostname, finalHost], out.title, out.desc, lang)) out.flags.push(f);
   out.block_words = blockHits([at.hostname, finalHost], out.title, out.desc, lang);
   /* may it be shown inside Play Logicers? Only a page that opened (2xx) on the game's own site tells (null: not known) */
-  out.frame = w.res && w.status >= 200 && w.status < 300 && out.same_site ? frameOf(w.res.headers) : null;
+  out.frame = w.res && w.status >= 200 && w.status < 300 && out.same_site ? framePage(w.res.headers, out.final, html) : null;   // its script too (8 Dec 2026)
   out.frame_at = out.frame === null ? null : originOf(out.final);
   return out;
 }
@@ -393,6 +393,41 @@ export function verdict(headers) {
 }
 /* the games.frame value of a verdict: 1 allowed, 0 forbidden */
 export const frameOf = (headers) => (verdict(headers).result === "yes" ? 1 : 0);
+
+/* A page that lets the frame in by its headers and then refuses it by its own script (8 Dec 2026, Khayyam's check of Play as a
+   player): inside Play the game is covered by a notice or left blank, which is worse than opening on its own site. Two ways to know:
+   - REFUSES_HOSTS: sites seen doing it from a script the look cannot read in the page itself (Teuteuf's games, all under teuteuf.fr:
+     Worldle, Statele, WhereTaken... cover the game with "ERROR! ... playing on a website that has stolen it"); the host and every name
+     under it.
+   - bustsFrame(html): a script written in the page that compares the top window with its own and then stops the page, alerts, or
+     writes over it (Movie to Movie: an alert "Please play this game directly at ...", then window.stop(): a blank frame). A script that
+     only sends the top window away is not one: Play's sandbox stops that and the game plays on (Noillirk, playdaily.org).
+   Either way the game opens on its own site, as one whose headers say no (games.frame = 0; db.js insideOf reads the hosts too, so it
+   holds from the deploy on). */
+export const REFUSES_HOSTS = ["teuteuf.fr"];
+export function refusesHost(u) {
+  let h = "";
+  try { h = new URL(u).hostname.toLowerCase(); } catch (x) { return false; }
+  return REFUSES_HOSTS.some((s) => h === s || h.endsWith("." + s));
+}
+const TOP_TEST = /\b(?:window\.)?top\s*!==?\s*(?:window\.)?self\b|\b(?:window\.)?self\s*!==?\s*(?:window\.)?top\b|\b(?:window\.)?top\s*!==?\s*window\b|\bwindow\s*!==?\s*(?:window\.)?top\b|\b(?:window\.)?parent\s*!==?\s*(?:window\.)?self\b|\b(?:window\.)?self\s*!==?\s*(?:window\.)?parent\b|\bwindow\.frameElement\b/;
+const TOP_ACT = /(?:^|[^\w.$]|\bwindow\.|\bdocument\.)(?:stop|alert)\s*\(|\.(?:body|documentElement)\.(?:inner|outer)HTML\s*=[^=]|\bdocument\.write(?:ln)?\s*\(|\.display\s*=\s*["']none["']|\.visibility\s*=\s*["']hidden["']/;
+export function bustsFrame(html) {
+  const re = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
+  let m;
+  while ((m = re.exec(String(html || "")))) {
+    if (/\bsrc\s*=/i.test(m[1]) || /\btype\s*=\s*["']?(?:application\/(?:ld\+)?json|text\/(?:template|html|x-template))/i.test(m[1])) continue;
+    if (TOP_TEST.test(m[2]) && TOP_ACT.test(m[2])) return true;
+  }
+  return false;
+}
+/* the page's whole answer: its script (by its host or its text), then its headers -> { result, reason } */
+export function verdictPage(headers, url, html) {
+  if (refusesHost(url)) return { result: "no", reason: "its own script refuses a frame (its site)" };
+  if (bustsFrame(html)) return { result: "no", reason: "its own script refuses a frame" };
+  return verdict(headers);
+}
+export const framePage = (headers, url, html) => (verdictPage(headers, url, html).result === "yes" ? 1 : 0);
 /* the origin of an address, "" if it has none */
 export const originOf = (u) => { try { return new URL(u).origin; } catch (x) { return ""; } };
 
@@ -413,14 +448,15 @@ export async function linkCheck(url, lang, opts) {
     let other = false;
     try { other = site(new URL(w.final).hostname) !== site(at.hostname); } catch (e) { other = true; }
     const ok = !other && w.res && w.status >= 200 && w.status < 300;
-    let words = [];
+    let words = [], text = "";
     if (ok && /html|xml|text\/plain/i.test(w.res.headers.get("Content-Type") || "text/html")) {
-      const h = readHead(await firstText(w.res, w.signal, HEAD_READ));
+      text = await firstText(w.res, w.signal, HEAD_READ);
+      const h = readHead(text);
       words = blockHits([at.hostname, new URL(w.final).hostname], h.title, h.desc, lang);
     } else if (w.res) { try { w.res.body && w.res.body.cancel(); } catch (x) { /* gone */ } }
     if (other) return { state: "moved", status: w.status, final: w.final };       // another site, an IP literal, localhost
     if (w.dns || w.status === 404 || w.status === 410 || w.status === 530) return { state: "gone", status: w.status, final: w.final };
-    if (ok) return { state: "ok", status: w.status, final: w.final, words, frame: frameOf(w.res.headers), frame_at: originOf(w.final) };
+    if (ok) return { state: "ok", status: w.status, final: w.final, words, frame: framePage(w.res.headers, w.final, text), frame_at: originOf(w.final) };
     return { state: "check", status: w.status, final: w.final, error: w.error || null };
   } finally { if (w.release) w.release(); }
 }

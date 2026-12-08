@@ -381,8 +381,10 @@ test("5. the number of games on the wall: the sum of its tiles, in English, from
   const num = (t) => { const m = /<p class="brand-n" id="brand-n">(?:<a class="brand-n-a" href="\/langs\/">)?<b class="brand-n-n" data-games>([^<]*)<\/b> <span class="brand-n-w" lang="en">games in<\/span> <b class="brand-n-n" data-langs>[^<]*<\/b> <span class="brand-n-w" lang="en">languages?<\/span>(?:<\/a>)?<\/p>/.exec(t); return m ? m[1] : null; };   // and the languages, a link to the race, since chat Tail
   const sumTiles = (t) => [...t.matchAll(/<span class="lang-n[^"]*">([^<]*)<\/span>/g)].reduce((s, m) => s + Number(m[1].replace(/,/g, "")), 0);
   const w0 = (await get(e, "/")).text;
-  const base = Number(String(num(w0)).replace(/,/g, ""));
-  assert.ok(base >= 1, "from 1, never a 0: Logicers' own games are on every language's tile");
+  /* 8 Dec 2026: the wall counts the makers' games, as the race and each language's place do (Logicers' own rows aside), so a wall
+     with Logicers' own games alone has no line (never a 0) and tiles of 0 */
+  const base = 0;
+  assert.equal(num(w0), null, "from 1, never a 0: Logicers' own games are not counted");
   assert.equal(sumTiles(w0), base, "the sum of the wall's tiles");
   await importGames(e, seedGames("es", 3).concat(seedGames("fr", 2), seedGames("pl", 1)));
   const w1 = (await get(e, "/")).text;

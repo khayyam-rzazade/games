@@ -149,7 +149,7 @@ test("2. a kind with 130 games has three pages: 60, 60 and 10, in the API's orde
   assert.match(p1.text, /<li class="tile [^"]*tile-lg/, "Logicers' own word games on page 1");
   assert.doesNotMatch(p2.text, /<li class="tile [^"]*tile-lg/, "and only there");
   assert.doesNotMatch(p3.text, /<li class="tile [^"]*tile-lg/);
-  assert.match(p2.text, /<b class="kind-n-n">133<\/b>/, "the count is the kind's whole");
+  assert.match(p2.text, /<b class="kind-n-n">130<\/b>/, "the count is the kind's whole: the makers' games, as the row's More (8 Dec 2026)");
   /* each page its own address and title; the number counts in the 60 characters */
   assert.equal(canon(p1.text), SITE + "/es/words/");
   assert.equal(canon(p2.text), SITE + "/es/words/2/");

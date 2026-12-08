@@ -412,7 +412,8 @@ its first request, `schema.sql` has it) is written by the add check and by the n
 CSP `frame-ancestors` decides if it has one (every policy must allow `*`, `https:`, logicers.com or play.logicers.com), else
 `X-Frame-Options` (`DENY`, `SAMEORIGIN`, `ALLOW-FROM` all keep us out). `verdict()` lives in `src/check.js`
 (`scripts/frames.mjs` uses it). A look the host held back (429, 503), a page that did not open and a move to another site change
-nothing; a page whose own script leaves a frame is fine. `frame_off` (1: switched off) and `frame_at` (the origin the look ended
+nothing; a page whose own script only sends the top window away is fine (the sandbox stops it). A page whose own script refuses
+the frame another way is a no (8 Dec 2026, "Khayyam's check as a player" below): `verdictPage()` / `framePage()`. `frame_off` (1: switched off) and `frame_at` (the origin the look ended
 on) sit beside it; the nightly look never touches `frame_off`, so an off stays off even if the site later allows frames.
 `node scripts/frames.mjs --send` (after a deploy: it asks for the admin key as `import.mjs` does) looks at every listed game and
 sends the yes and no to `POST /admin/frames` `{ key, games: [{ id, result: "yes"|"no", final? }] }` (admin key only, <=500, a
@@ -437,7 +438,8 @@ queue as every maker edit). The admin key has the same switch on a game's card (
 only; the review key gets `admin_only`).
 
 **The number of games.** On top of the wall, above Play Logicers: the sum of the wall's tiles (every open language's games,
-Logicers' own included), in English, live with the list and cached like the wall (`.brand-n`, from 1, never a 0). Not players.
+the makers' only since 8 Dec 2026, as the race counts them), in English, live with the list and cached like the wall (`.brand-n`,
+from 1, never a 0). Not players.
 
 **"Play" as the key word.** `vars.PLAY_LOOK` in `wrangler.jsonc` picks the one shown in every page's name and in the badge:
 `rings` (ring colours, one letter each where the script allows it: Latin, Cyrillic, Greek; Arabic, Indic, Thai and the Chinese,
@@ -467,6 +469,32 @@ stretched, right to left, a run, the waiting coin, the rail's tap). Also in chat
 page's name keeps to one line; where the head's buttons would push it onto a second (Malay with every word half as long again, check.py
 section 12) it is drawn a step smaller, 38 then 32 px (`portal.js` `fitDice`, `.brand-wide`), and fits again when a word of the head
 changes.
+
+## Khayyam's check as a player (8 Dec 2026)
+
+Khayyam had Play checked in Chrome as a player; what was broken, fixed (tests: `test/test_player.mjs`, 6, all fail on the code before;
+check.py `--only-frame` knows the phone's line):
+- **A game that refuses the frame by its own script plays on its own site.** Some sites let the frame in by their headers and then
+  cover the game ("ERROR! ... a website that has stolen it": Teuteuf's Worldle, Statele, WhereTaken) or stop it (Movie to Movie: an
+  alert, then `window.stop()`, a blank card). `src/check.js`: `REFUSES_HOSTS` (`teuteuf.fr` and every name under it; `refusesHost`) and
+  `bustsFrame(html)` (a script written in the page that compares the top window with its own and then alerts, stops, writes over
+  itself or hides itself; one that only sends the top away does not count). `verdictPage(headers, url, html)` puts them before the
+  headers; the add check, the nightly look (`framePage`, from the first 128 KB it already reads) and `scripts/frames.mjs` use it, and
+  `db.js insideOf` reads the hosts too, so Teuteuf's games leave the inside page from the deploy on. After the deploy:
+  `node scripts/frames.mjs --send` writes the others at once (else each waits for its night). A site seen doing it from a script the
+  look cannot read goes into `REFUSES_HOSTS`; one game alone: the admin switch (`frame_off`).
+- **One count.** The wall's tiles and its line count the makers' games (`wallData`: Logicers' own rows aside), as the race, each
+  language's place ("#1 · 2,961 in all") and the rows' More do; the wall's tiles are in the race's order; a kind's page head counts the
+  makers' games too (it added Logicers' own of the kind in their six languages: Words said 648 on English's page and 651 on its own).
+  A tile of one says "1 game".
+- **Playdle's own row** says the wall's numbers of today (its number, line and tag); `index.js` passes
+  `own` to `pagePlaydle`. The other hubs keep the number their site showed on `PDL_CHECKED`.
+- **The inside page on a phone** (narrower than 1100 px, where the rail is hidden) led nowhere but back: the rail's six games are now a
+  line of coins under the game (`pages.js` `pageInside` strip, `.in-s`, the run's line's look), drawn by the Worker; a coin of
+  a game that plays inside opens it there and counts, any other opens its page; a run's own line takes its place (`.has-q`). The game
+  gives up the line's height (about 56 px at 390).
+Not changed, as built: My run's first game is Logicers' own (on logicers.com, in a new tab) and a tap counts it played; My Logicers
+has six languages, so its link from another language's page carries `lang=en`.
 
 ## Is every listed game alive? (chat Alive, 30 Nov 2026; claude/play-big-29nov.md)
 

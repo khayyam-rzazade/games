@@ -116,7 +116,7 @@ import { TOPICS, TOPIC_ICON, topicsOn, topicName, topicLine, topicsLabel } from 
 import { rowSpaces } from "./space_pages.js";
 
 /* the static files under /a/, with the start of their SHA-256 as a stamp (npm run stamp writes this line; a test checks it) */
-export const ASSET = { css: "/a/portal.css?v=ef87bb0d62", js: "/a/portal.js?v=d3127698aa", admin: "/a/admin.js?v=ab267c0e85", icons: "/a/icons.svg?v=2024f3713b", icon: "/a/icon.svg?v=adb3f8129b", maker: "/a/maker.js?v=7691685761", space: "/a/space.js?v=5cc50048d7", spaceCss: "/a/space.css?v=c9d854728b" };
+export const ASSET = { css: "/a/portal.css?v=77630bea17", js: "/a/portal.js?v=d3127698aa", admin: "/a/admin.js?v=ab267c0e85", icons: "/a/icons.svg?v=2024f3713b", icon: "/a/icon.svg?v=adb3f8129b", maker: "/a/maker.js?v=7691685761", space: "/a/space.js?v=5cc50048d7", spaceCss: "/a/space.css?v=c9d854728b" };
 /* how many tiles a row shows before More (the rest is on the kind page) */
 export const ROW_MAX = 12;
 /* how many tiles a kind page shows before its More button (portal.js asks /api/<lang>/games for the rest): full lines at
@@ -656,7 +656,7 @@ ${list.map((t) => `<li><a class="topic-a" href="/${d.lang}/${t.tag}/">${esc(topi
 export const kindTopics = (topics, kind) => (topics || []).filter((t) => (t.kinds[kind] || 0) > 0)
   .sort((a, b) => b.kinds[kind] - a.kinds[kind] || TOPICS.indexOf(a.tag) - TOPICS.indexOf(b.tag));
 /* a wall tile; a long number a step smaller (numCls: "2,162" beside "games" in a 320 px phone's tile; chat Tail) */
-const langTile = (l) => `<li class="lang" data-lang="${l.code}" lang="${esc(htmlLang(l.code))}"><a class="lang-a" href="/${l.code}/"><span class="lang-name" dir="${l.dir}">${esc(l.endonym)}</span><span class="lang-n${numCls(num("en", l.games))}">${esc(num("en", l.games))}</span><span class="lang-g" lang="en">games</span></a></li>`;
+const langTile = (l) => `<li class="lang" data-lang="${l.code}" lang="${esc(htmlLang(l.code))}"><a class="lang-a" href="/${l.code}/"><span class="lang-name" dir="${l.dir}">${esc(l.endonym)}</span><span class="lang-n${numCls(num("en", l.games))}">${esc(num("en", l.games))}</span><span class="lang-g" lang="en">${l.games === 1 ? "game" : "games"}</span></a></li>`;
 
 /* ==== the pages. d: { site, lang, page, ... } as index.js gathers it ==== */
 
@@ -709,7 +709,8 @@ ${tplTile(d)}`;
 }
 
 /* a kind page's count in its head (chat Tail, 30 Nov 2026): "133 in all" (total_n), quiet as the language page's place line, the
-   number in Geologica; the words around it as the language puts them */
+   number in Geologica; the words around it as the language puts them. It counts the makers' games, as the row's More on the
+   language's page, the language's place and the wall do (8 Dec 2026: Words said 648 on the page of English and 651 on its own) */
 function kindCount(L, n) {
   const [a, b] = aroundN(L, "total_n", n);
   const w = (t) => (t.trim() ? `<span class="kind-n-w">${esc(t.trim())}</span>` : "");
@@ -731,7 +732,7 @@ export function pageKind(d) {
   const back = pg > 1 ? `<a class="btn btn-more btn-prev" href="${kpath(pg - 1)}" rel="prev">${icon("i-back", "ico-flip")}<span>${pg - 1}</span></a>` : "";
   const body = `${headerSub(d)}
 <main class="main main-kind">
-<h1 class="kind-h">${icon("k-" + d.kind, "kind-ico")}<span>${T(d.lang, "cat." + d.kind)}</span>${kindCount(d.lang, games.length + (lgEn(d.lang) ? 0 : (d.lgKind || []).length))}</h1>
+<h1 class="kind-h">${icon("k-" + d.kind, "kind-ico")}<span>${T(d.lang, "cat." + d.kind)}</span>${kindCount(d.lang, games.length)}</h1>
 <p class="lede lede-kind">${esc(withMore(d.lang, "seo.kind." + d.kind, word(d.lang, "seo.kind." + d.kind), any))}</p>
 ${topicChips(d, kindTopics(d.topics, d.kind), "topics-kind")}
 ${rowMine(d)}
@@ -903,7 +904,18 @@ export function pageInside(d) {
 ${d.rail.map((x) => tile(d, x, { play: true })).join("\n")}
 </ul>
 </aside>` : "";
-  const body = `<div class="in">
+  /* on a phone and a tablet (narrower than 1100 px, where the rail is not shown) the same games as one line of coins under the game
+     (8 Dec 2026, Khayyam's check as a player: there nothing led on from a game but the back button). Drawn here, so it is there
+     before any script; a run's own line (#in-q, .has-q) takes its place. A coin of a game that plays inside opens it here and counts,
+     as the rail does; the others open their page on Play. No new word: named by "more". */
+  const strip = (d.rail || []).length ? `
+<nav class="in-s" aria-labelledby="h-in-s">
+<h2 class="in-s-h" id="h-in-s">${T(L, "more")}</h2>
+<ol class="in-s-l" role="list">
+${d.rail.map((x) => stripItem(d, x)).join("\n")}
+</ol>
+</nav>` : "";
+  const body = `<div class="in${strip ? " has-strip" : ""}">
 <header class="in-bar">
 <a class="back" href="${esc(back)}" aria-label="${esc(g.name)}">${icon("i-back", "ico-flip")}</a>
 ${name}<span class="in-sep" aria-hidden="true"></span>
@@ -923,13 +935,21 @@ ${wait}
 <ol class="in-q-l" role="list"></ol>
 <a class="run in-q-go" id="run-q" data-hit data-game="" hidden>${icon("i-play")}<span class="run-w">${T(L, "run")}</span><span class="run-t"></span></a>
 <span class="run-done in-q-go in-fin" role="img" hidden>${icon("i-check")}<span class="run-w">${T(L, "run_done")}</span></span>
-</nav>${rail}
+</nav>${strip}${rail}
 </div>
 </div>`;
   return doc({ lang: L, cls: "pl-inside", title: g.name + " · " + pageName(L), noindex: true, body,
     data: pageData(d, { game: g.id, sp: spLoad(L) }) });
 }
 
+/* one coin of the inside page's line on a phone (pageInside's strip): the run's line's look (portal.js paintQueue), drawn here */
+function stripItem(d, x) {
+  const pic = picUrl(x), kind = KINDS.includes(x.kind) ? x.kind : "other";
+  const coin = `<span class="sp-mc in-s-c ${ring(x.id)}" aria-hidden="true">${pic
+    ? `<img class="sp-ml" src="${esc(pic)}" alt="" width="64" height="64" loading="lazy" decoding="async">` : icon("k-" + kind, "sp-mi")}</span>`;
+  const link = x.inside ? `href="${esc(x.inside)}" data-hit data-game="${esc(x.id)}"` : `href="/${esc(x.lang || d.lang)}/g/${esc(x.slug)}/"`;
+  return `<li class="in-s-i"><a class="in-s-a" ${link} title="${esc(x.name)}">${coin}<span class="in-s-t" dir="auto">${esc(x.name)}</span></a></li>`;
+}
 /* Edit, for the maker only: hidden, shown by portal.js on the device that holds this maker's key (portal.makerof) */
 function editLink(L, what, id) {
   return `<a class="btn btn-edit" href="/maker/?l=${L}" data-maker-${what}="${esc(id)}" hidden>${icon("i-edit")}<span>${T(L, "edit")}</span></a>`;
@@ -1039,7 +1059,12 @@ ${sheetAdd(d)}`;
 export function pagePlaydle(d) {
   d = quiet(d);
   d = Object.assign({}, d, { page: "playdle", wall: true, lang: "en" });
-  const hubs = HUBS.slice().sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
+  /* our own row says what the wall says today (8 Dec 2026: it still said 1,028 games in 51 languages when the wall said 4,459 in
+     103); the other hubs keep the number their site showed on PDL_CHECKED */
+  const o = d.own && d.own.games > 0 && d.own.langs > 0 ? d.own : null, nl = o ? num("en", o.langs) + (o.langs === 1 ? " language" : " languages") : "";
+  const live = (h) => (h.ours && o ? Object.assign({}, h, { n: o.games, unit: (o.games === 1 ? "game" : "games") + " in " + nl,
+    line: h.line.replace(/\b\d[\d,]* languages\b/, nl), tags: h.tags.map((t) => t.replace(/^\d[\d,]* languages$/, nl)) }) : h);
+  const hubs = HUBS.map(live).sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
   const others = hubs.filter((h) => !h.ours).length;
   const item = (h) => `<li class="pdl-item${h.ours ? " pdl-ours" : ""}" id="${esc(h.id)}">
 <div class="pdl-top">

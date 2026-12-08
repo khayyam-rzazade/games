@@ -1008,15 +1008,15 @@ body.pl-inside { overflow: hidden; background: var(--card); }
    the bar from 768 px (a phone's bar has room for its count only). */
 .in-bar .run-w { display: none; }
 .run-w { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; }
-.in-q { flex: none; display: flex; align-items: center; gap: 8px; min-inline-size: 0; }
-.in-q-h { display: none; }
-.in-q-l { flex: 1 1 auto; min-inline-size: 0; display: flex; align-items: center; gap: 2px; margin: 0; padding: 2px; list-style: none; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; }
-.in-q-l::-webkit-scrollbar { display: none; }
-.in-q-i { flex: none; min-inline-size: 0; }
-.in-q-a { position: relative; display: grid; place-items: center; inline-size: 46px; block-size: 46px; border-radius: 14px; color: var(--ink); -webkit-tap-highlight-color: transparent; }
-.in-q-c.sp-mc { inline-size: 34px; border-radius: 30%; transition: transform .15s var(--ease), opacity .15s var(--ease); }
-a.in-q-a:hover .in-q-c { transform: translateY(-1px); }
-.in-q-t { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.in-q, .in-s { flex: none; display: flex; align-items: center; gap: 8px; min-inline-size: 0; }
+.in-q-h, .in-s-h { display: none; }
+.in-q-l, .in-s-l { flex: 1 1 auto; min-inline-size: 0; display: flex; align-items: center; gap: 2px; margin: 0; padding: 2px; list-style: none; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; }
+.in-q-l::-webkit-scrollbar, .in-s-l::-webkit-scrollbar { display: none; }
+.in-q-i, .in-s-i { flex: none; min-inline-size: 0; }
+.in-q-a, .in-s-a { position: relative; display: grid; place-items: center; inline-size: 46px; block-size: 46px; border-radius: 14px; color: var(--ink); -webkit-tap-highlight-color: transparent; }
+.in-q-c.sp-mc, .in-s-c.sp-mc { inline-size: 34px; border-radius: 30%; transition: transform .15s var(--ease), opacity .15s var(--ease); }
+a.in-q-a:hover .in-q-c, a.in-s-a:hover .in-s-c { transform: translateY(-1px); }
+.in-q-t, .in-s-t { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .in-q-s { position: absolute; inset-block-end: 1px; inset-inline-end: 1px; inline-size: 17px; block-size: 17px; padding: 3px; border-radius: 999px; background: var(--ink); color: var(--card); stroke-width: 3; box-shadow: 0 0 0 2px var(--card); }
 .in-q-i.is-out:not(.is-done) .in-q-s { background: var(--card); color: var(--soft); stroke-width: 2.4; box-shadow: 0 0 0 1.5px var(--line); }
 .in-q-i.is-done:not(.is-now) .in-q-c { opacity: .45; }
@@ -1024,14 +1024,14 @@ a.in-q-a:hover .in-q-c { transform: translateY(-1px); }
 .in-q-go { flex: none; max-inline-size: 68%; }
 .run.in-q-go { padding-inline: 14px 16px; }
 .run-done.in-q-go { min-block-size: 44px; padding-inline: 14px 16px; }
-.in-q-a:focus-visible, .in-q-to:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.in-q-a:focus-visible, .in-s-a:focus-visible, .in-q-to:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .in.has-q .in-main { flex-direction: column; gap: 6px; }
 @media (max-width: 1099px) { .in.has-q .in-bar .in-run { display: none; } }
 @media (min-width: 768px) {
   .in-bar .run-w { display: inline; }
   .in.has-q .in-main { gap: 12px; }
-  .in-q-a { inline-size: 52px; block-size: 52px; }
-  .in-q-c.sp-mc { inline-size: 40px; }
+  .in-q-a, .in-s-a { inline-size: 52px; block-size: 52px; }
+  .in-q-c.sp-mc, .in-s-c.sp-mc { inline-size: 40px; }
 }
 @media (min-width: 1100px) {
   .in.has-q .in-main { flex-direction: row; gap: 20px; }
@@ -1056,6 +1056,15 @@ a.in-q-a:hover .in-q-c { transform: translateY(-1px); }
   .in-q-go { display: none; }
 }
 @media (min-width: 1100px) and (prefers-color-scheme: dark) { .in-q-i.is-now .in-q-a { box-shadow: 0 0 0 1px var(--line), 0 10px 24px -14px rgba(0, 0, 0, .7); } }
+/* the rail's games on a phone and a tablet (pages.js pageInside's strip, 8 Dec 2026): the run's line of coins (.in-s-*, beside .in-q-*
+   in the rules above), under the game; a run's own line takes its place (.has-q); from 1100 px the rail beside the game shows them */
+.in.has-strip .in-main { flex-direction: column; gap: 6px; }
+.in.has-q .in-s { display: none; }
+@media (min-width: 768px) { .in.has-strip .in-main { gap: 12px; } }
+@media (min-width: 1100px) {
+  .in.has-strip .in-main { flex-direction: row; gap: 20px; }
+  .in-s { display: none; }
+}
 /* Next game asks to be tapped (portal.js readySoon, after a minute; a list's Play when the run waits for a tap): three soft rings,
    again each minute; a still ring where motion is off */
 .run.is-ready, .btn-play.is-ready { animation: pl-ready 1.6s var(--ease) 3; }

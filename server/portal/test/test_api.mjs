@@ -241,7 +241,7 @@ test("the read API: langs, games in row order, ids for Yours, counts", async () 
   const l = await get(e, "/api/langs");
   assert.deepEqual(l.json.langs.map((x) => x.code).sort(), ["en", "es", "fr", "it", "pt", "tr"]);
   const es = l.json.langs.find((x) => x.code === "es");
-  assert.deepEqual([es.name, es.endonym, es.dir, es.games], ["Play Español", "Español", "ltr", 19]);
+  assert.deepEqual([es.name, es.endonym, es.dir, es.games], ["Play Español", "Español", "ltr", 7]);   // the makers' 7, as the wall and the race count them (Logicers' own 12 aside, 8 Dec 2026)
   const all = await get(e, "/api/es/games");
   assert.equal(all.json.games.length, 7);
   assert.equal(all.json.games[0].slot, 1); assert.equal(all.json.games[1].slot, null);

@@ -75,7 +75,7 @@
 import { clock, utcDay, dayAdd, weekOf, DAY } from "./util.js";
 import { LOGICERS } from "./logicers.js";
 import { CODES } from "./langs.js";
-import { norm } from "./check.js";
+import { norm, refusesHost } from "./check.js";
 import { topicsOn, isTopic, inOrder, TOPICS, TOPIC_MIN } from "./topics.js";
 
 export const KINDS = ["words", "numbers", "maps", "knowledge", "music", "screen", "sport", "other"];
@@ -407,11 +407,13 @@ export async function raceData(env) {
   return raceRank(rowsOf(await raceStmt(env).all()));
 }
 
-/* the wall: every open language with its number of listed games and its players today, and the day's total */
+/* the wall: every open language with its number of listed games and its players today, and the day's total. The games are counted
+   as the race and each language's page count them, Logicers' own rows aside (8 Dec 2026: the wall's tiles said English 2,973 under a
+   race that said 2,961, and the two lists were in different orders) */
 export async function wallData(env) {
   const day = utcDay();
   const [langs, totals] = (await env.DB.batch([
-    st(env, `SELECT l.code, (SELECT COUNT(*) FROM games g WHERE g.lang = l.code AND g.status = 'listed') AS games,
+    st(env, `SELECT l.code, (SELECT COUNT(*) FROM games g WHERE g.lang = l.code AND g.status = 'listed' AND g.source <> 'logicers') AS games,
        COALESCE((SELECT v.n FROM views v WHERE v.lang = l.code AND v.day = ?), 0) AS today FROM langs l WHERE l.open = 1`, day),
     st(env, "SELECT COALESCE(SUM(n), 0) AS n FROM views WHERE day = ?", day),
   ])).map(rowsOf);
@@ -419,8 +421,10 @@ export async function wallData(env) {
 }
 
 /* a game plays inside Play Logicers' own page (/<lang>/g/<slug>/play/) where its site allows a frame (games.frame = 1) and
-   nobody turned it off (frame_off); one of Logicers' own games never (its site is ours), nor a game with no page -> the path, or null */
-export const insideOf = (g) => (g && g.status === "listed" && g.source !== "logicers" && g.slug && g.frame === 1 && !g.frame_off ? "/" + g.lang + "/g/" + g.slug + "/play/" : null);
+   nobody turned it off (frame_off); one of Logicers' own games never (its site is ours), nor a game with no page, nor one whose site's
+   own script refuses a frame (check.js refusesHost, 8 Dec 2026: read here too, so it holds before the nightly look writes frame = 0)
+   -> the path, or null */
+export const insideOf = (g) => (g && g.status === "listed" && g.source !== "logicers" && g.slug && g.frame === 1 && !g.frame_off && !refusesHost(g.url) ? "/" + g.lang + "/g/" + g.slug + "/play/" : null);
 /* a playlist's order (chat Playlist, 8 Dec 2026; Khayyam: the games that do not let us show them inside Play go down the list): the
    games that play inside Play first, then the others, each part in the order it had */
 export const insideFirst = (games) => games.filter((g) => insideOf(g)).concat(games.filter((g) => !insideOf(g)));

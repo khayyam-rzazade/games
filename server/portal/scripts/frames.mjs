@@ -8,7 +8,9 @@
    yes      nothing forbids it
    no       the site forbids it (DENY, SAMEORIGIN, or frame-ancestors without play.logicers.com)
    unknown  the page did not open (an error, 403, 429, a timeout): asked again on a later run
-   Also noted: "bust" when the page's own script seems to leave a frame by itself (Play's frame can stop that).
+   Also noted: "bust" when the page's own script seems to leave a frame by itself (Play's frame can stop that). A page whose script
+   refuses the frame another way (it covers the game with a notice, alerts or stops the page: src/check.js verdictPage, 8 Dec 2026)
+   is a "no".
    Logicers' own games are left out. Nothing is written to the site; one look per address, one at a time per site,
    1 s apart, 8 sites at a time, 12 s each.
 
@@ -24,7 +26,7 @@
 import fs from "node:fs";
 import readline from "node:readline";
 import { pathToFileURL } from "node:url";
-import { verdict } from "../src/check.js";
+import { verdict, verdictPage } from "../src/check.js";
 import { listGames } from "./alive.mjs";
 
 const BASE = process.env.PLAY_BASE || "https://play.logicers.com";
@@ -46,14 +48,15 @@ async function look(url) {
     const r = await fetch(url, { redirect: "follow", headers: { "User-Agent": UA, "Accept": "text/html,*/*" }, signal: AbortSignal.timeout(TIMEOUT_MS) });
     const final = r.url || url;
     if (!r.ok) return { result: "unknown", status: r.status, final, reason: "status " + r.status };
-    const v = verdict(r.headers);
-    let bust = false;
+    let bust = false, text = "";
     try {
-      const reader = r.body.getReader(); let got = 0, text = "";
+      const reader = r.body.getReader(); let got = 0;
       while (got < READ_BYTES) { const { done, value } = await reader.read(); if (done) break; got += value.length; text += Buffer.from(value).toString("utf8"); }
       reader.cancel().catch(() => {});
       bust = BUST.test(text);
     } catch { /* the headers are what counts */ }
+    /* the page's whole answer (8 Dec 2026): a site whose own script covers or stops the game in a frame is a "no", as the nightly look says */
+    const v = verdictPage(r.headers, final, text);
     return { ...v, status: r.status, final, moved: host(final) !== host(url), bust };
   } catch (e) {
     return { result: "unknown", status: 0, final: url, reason: e.name === "TimeoutError" ? "timeout" : "no answer" };

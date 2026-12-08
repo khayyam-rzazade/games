@@ -3294,6 +3294,7 @@ INSIDEVIEW = r"""
   return { vw: de.clientWidth, vh: window.innerHeight, bar: box(bar), frame: box(f), back: box(q('.back')), open: box(q('.in-open')), run: run ? Object.assign({ hidden: run.hidden, game: run.getAttribute('data-game'), href: run.getAttribute('href'), target: run.getAttribute('target') }, box(run)) : null,
     name: Object.assign(box(nm), { cut: nm.scrollWidth > nm.clientWidth + 1, text: nm.textContent }), overlap: over, barOver: bar.scrollWidth > bar.clientWidth + 1,
     scroll: [de.scrollWidth, de.scrollHeight, de.clientHeight], sandbox: f.getAttribute('sandbox'), allow: f.getAttribute('allow'), src: f.getAttribute('src'),
+    line: (() => { const x = q('.in-s'); return x && R(x).width > 0 && getComputedStyle(x).display !== 'none' ? box(x) : null; })(),   // the rail's games under the game below 1100 px (8 Dec 2026)
     backHref: q('.back').getAttribute('href'), openHref: q('.in-open').getAttribute('href'), openTarget: q('.in-open').getAttribute('target'), openLabel: q('.in-open').getAttribute('aria-label') };
 }
 """
@@ -3459,7 +3460,9 @@ def section_inside(b):
                 tag = f"20 inside {w} {scheme}"
                 ok(v["bar"]["t"] == 0 and 44 <= v["bar"]["h"] <= (64 if w >= 768 else 52), tag + ": one slim bar at the top (44 to 52 px on a phone, 64 on a computer)", v["bar"])
                 gap, strip = (24, 4) if w >= 768 else (6, 3)   # chat Frame, 27 Nov 2026: the game is a card on Play's background, the Play colours on its top edge
-                ok(v["frame"]["l"] == gap and v["frame"]["t"] == v["bar"]["b"] + strip and abs(v["frame"]["b"] - (v["vh"] - gap)) <= 1 and (w >= 1100 or v["frame"]["r"] == v["vw"] - gap), tag + ": the game fills its card under the bar", [v["frame"], v["vw"], v["vh"]])
+                below = (v["line"]["t"] - (6 if w < 768 else 12)) if v["line"] else (v["vh"] - gap)   # 8 Dec 2026: below 1100 px the line of more games is under the card
+                ok((v["line"] is not None) == (w < 1100), tag + ": the line of more games under the game below 1100 px only", v["line"])
+                ok(v["frame"]["l"] == gap and v["frame"]["t"] == v["bar"]["b"] + strip and abs(v["frame"]["b"] - below) <= 1 and (w >= 1100 or v["frame"]["r"] == v["vw"] - gap), tag + ": the game fills its card under the bar", [v["frame"], v["vw"], v["vh"], v["line"]])
                 ok(v["scroll"][0] <= v["vw"] and v["scroll"][1] <= v["scroll"][2] + 1, tag + ": the page itself does not scroll", v["scroll"])
                 ok(v["back"]["w"] >= 44 and v["back"]["h"] >= 44 and v["open"]["w"] >= 44 and v["open"]["h"] >= 44, tag + ": back and the arrow are 44 px", [v["back"], v["open"]])
                 ok(not v["overlap"] and not v["barOver"] and v["name"]["w"] >= 40, tag + ": the parts of the bar do not meet, the name has room", v)
@@ -3534,6 +3537,7 @@ FRAMEVIEW = r"""
   const parts = [q('.back'), brand, q('.in-sep'), q('.in-coin'), q('.in-name-t'), q('.in-sp'), q('.in-open'), q('#run')].filter(vis).map(box).sort((a, b) => a.l - b.l);
   let over = false; for (let i = 1; i < parts.length; i++) if (parts[i].l < parts[i - 1].r - 1) over = true;
   return { vw: de.clientWidth, vh: window.innerHeight, sw: de.scrollWidth, sh: de.scrollHeight, bar: box(bar), card: box(card), frame: box(f), brand: box(brand), back: box(q('.back')), open: box(q('.in-open')),
+    sq: (() => { const x = q('.in-s'); return x ? { shown: vis(x), box: box(x), a: [...x.querySelectorAll('.in-s-a')].map((a) => ({ w: Math.round(R(a).width), h: Math.round(R(a).height), href: a.getAttribute('href') })) } : null; })(),
     restShown: vis(rest), playOne: tops === 1, brandCut: brand.scrollWidth > brand.clientWidth + 1 || R(brand).right > de.clientWidth + 1 || R(brand).left < -1,
     brandLabel: brand.getAttribute('aria-label'), brandHref: brand.getAttribute('href'), brandText: brand.textContent, playText: play.textContent,
     strip: Math.round(parseFloat(cs.paddingTop)), stripImg: bgi, radius: cs.borderTopLeftRadius, bodyBg: getComputedStyle(document.body).backgroundColor, cardBg: cs.backgroundColor,
@@ -3572,7 +3576,14 @@ def section_frame(b):
                 gap, strip = (6, 3) if phone else (24, 4)
                 ok(v["bodyBg"] != v["cardBg"], tag + ": the page is Play's background, the game a card on it", [v["bodyBg"], v["cardBg"]])
                 ok(v["bar"]["t"] == 0 and 44 <= v["bar"]["h"] <= (52 if phone else 64), tag + ": the bar, slim", v["bar"])
-                ok(v["card"]["l"] == gap and v["card"]["t"] == v["bar"]["b"] and abs(v["card"]["b"] - (v["vh"] - gap)) <= 1, tag + f": the card {gap} px from the edges, under the bar", [v["card"], v["vh"]])
+                # 8 Dec 2026 (Khayyam's check as a player): below 1100 px the rail's games are a line of coins under the card (.in-s)
+                sq = v["sq"]; narrow = w < 1100
+                ok(sq is not None and sq["shown"] == narrow, tag + (": the line of more games under the game" if narrow else ": no line: the rail is beside the game"), sq and [sq["shown"], sq["box"]])
+                below = (sq["box"]["t"] - (6 if phone else 12)) if (sq and sq["shown"]) else (v["vh"] - gap)
+                ok(v["card"]["l"] == gap and v["card"]["t"] == v["bar"]["b"] and abs(v["card"]["b"] - below) <= 1, tag + f": the card {gap} px from the edges, under the bar" + (", over the line" if narrow else ""), [v["card"], v["vh"], sq and sq["box"]])
+                if sq and sq["shown"]:
+                    ok(abs(sq["box"]["b"] - (v["vh"] - gap)) <= 3 and sq["box"]["l"] >= gap - 1 and sq["box"]["r"] <= v["vw"] - gap + 1, tag + ": the line along the page's bottom edge", [sq["box"], v["vh"], v["vw"]])
+                    ok(len(sq["a"]) == 6 and all(a["w"] >= 44 and a["h"] >= 44 for a in sq["a"]) and not any(one["slug"] + "/" in (a["href"] or "") for a in sq["a"]), tag + ": six coins of 44 px or more, never this game", sq["a"][:2])
                 ok(v["strip"] == strip and "linear-gradient" in v["stripImg"] and v["frame"]["t"] == v["card"]["t"] + strip and v["frame"]["l"] == v["card"]["l"] and v["frame"]["r"] == v["card"]["r"], tag + f": the Play colours along the card's top edge ({strip} px), the game under them", [v["strip"], v["stripImg"][:80], v["frame"]])
                 ok(v["stripImg"].count("rgb") >= 4, tag + ": the four ring colours of Play (the look on is rings)", v["stripImg"][:160])
                 ok(v["playOne"] and not v["brandCut"] and v["brandLabel"] == "Play Español" and v["brandHref"] == "/es/", tag + ": the page's name, whole, to the language's page, named in full", [v["brandText"], v["brandLabel"], v["brandHref"]])
@@ -3581,7 +3592,8 @@ def section_frame(b):
                 ok(v["back"]["w"] >= 44 and v["back"]["h"] >= 44 and v["open"]["w"] >= 44 and v["open"]["h"] >= 44 and v["brand"]["h"] >= 44, tag + ": 44 px targets", [v["back"], v["brand"], v["open"]])
                 if phone:
                     chrome = v["vh"] - v["frame"]["h"]
-                    ok(chrome <= 53.5 + 8, tag + f": the game keeps its height on a phone: {chrome} px around it, 53.5 before", chrome)
+                    line = (v["sq"]["box"]["h"] + 6) if v["sq"] and v["sq"]["shown"] else 0
+                    ok(chrome <= 53.5 + 8 + line, tag + f": the game keeps its height on a phone: {chrome} px around it, 53.5 before and the line of more games ({line} px, 8 Dec 2026)", chrome)
                 m = v["more"]
                 if w >= 1100:
                     ok(m and m["shown"] and m["n"] == 6 and m["h"] == WORDS["es"]["more"], tag + ": six more games beside the game, under the word More", m and [m["shown"], m["n"], m["h"]])

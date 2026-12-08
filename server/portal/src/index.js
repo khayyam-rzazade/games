@@ -278,7 +278,8 @@ async function page(req, env, ctx, url) {
     const open = await openSet(env), nums = showNums(env);                  // nums false: counted, not shown (util.js showNums)
     if (segs.length === 0) {
       const [w, race] = await Promise.all([wallData(env), raceData(env)]);       // the race's first coins on the wall (chat Tail)
-      w.langs.sort((a, b) => b.games - a.games || CODES.indexOf(a.code) - CODES.indexOf(b.code));
+      const at = new Map(race.map((r) => [r.code, r.place]));                // the race's order, ties too (8 Dec 2026: one order on the wall)
+      w.langs.sort((a, b) => (at.get(a.code) || 1e9) - (at.get(b.code) || 1e9) || b.games - a.games || CODES.indexOf(a.code) - CODES.indexOf(b.code));
       return pub(pageWall({ site, nums, race, langs: w.langs.filter((l) => LANG.has(l.code)), today: w.today, lgHome: "https://logicers.com/" }));
     }
     if (segs[0] === "m" && segs.length === 2) {                             // a maker's page (chat J, plan 2.20)
@@ -291,7 +292,9 @@ async function page(req, env, ctx, url) {
       return pub(pageRace({ site, nums, race, langs: w.langs.filter((l) => LANG.has(l.code)), lgHome: "https://logicers.com/" }));
     }
     if (segs[0] === "playdle" && segs.length === 1) {                       // Playdle, the directory of directories (29 Nov 2026)
-      return pub(pagePlaydle({ site, nums, lgHome: "https://logicers.com/" }));
+      const w = await wallData(env);                                         // our own row's numbers, as the wall counts them (8 Dec 2026)
+      const L = w.langs.filter((l) => LANG.has(l.code) && (l.games || 0) > 0);
+      return pub(pagePlaydle({ site, nums, lgHome: "https://logicers.com/", own: { games: L.reduce((n, l) => n + l.games, 0), langs: L.length } }));
     }
     if (segs[0] === "about" && segs.length === 1) {
       const l = url.searchParams.get("l");

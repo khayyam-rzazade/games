@@ -177,8 +177,8 @@ export async function report(env, req, b, ctx) {
 /* ---- reads ---- */
 export async function langsApi(env) {
   const day = utcDay(), show = showNums(env);                               // not shown: every number here is 0 (util.js showNums)
-  const rows = await all(env, `SELECT l.code, (SELECT COUNT(*) FROM games g WHERE g.lang = l.code AND g.status = 'listed') AS games,
-     COALESCE((SELECT v.n FROM views v WHERE v.lang = l.code AND v.day = ?), 0) AS today FROM langs l WHERE l.open = 1`, day);
+  const rows = await all(env, `SELECT l.code, (SELECT COUNT(*) FROM games g WHERE g.lang = l.code AND g.status = 'listed' AND g.source <> 'logicers') AS games,
+     COALESCE((SELECT v.n FROM views v WHERE v.lang = l.code AND v.day = ?), 0) AS today FROM langs l WHERE l.open = 1`, day);   // the makers' games, as the wall and the race count them (8 Dec 2026)
   return json({ ok: true, day, langs: rows.filter((r) => LANG.has(r.code)).map((r) => {
     const l = LANG.get(r.code);
     return { code: r.code, name: pageName(r.code), play_word: nameParts(r.code)[0], endonym: l.endonym, dir: l.dir, games: r.games, today: show ? r.today : 0 };

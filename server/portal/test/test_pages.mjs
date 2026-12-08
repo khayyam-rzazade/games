@@ -22,7 +22,7 @@ test("the six Logicers languages open at once; the wall lists them with their ga
   assert.equal(title(r.text), "Play Logicers");
   assert.equal(canon(r.text), SITE + "/");
   assert.match(htmlTag(r.text), /lang="en"/);
-  for (const c of ["en", "it", "tr", "es", "pt", "fr"]) assert.match(r.text, new RegExp(`<li class="lang" data-lang="${c}"[^>]*><a class="lang-a" href="/${c}/"><span class="lang-name" dir="ltr">[^<]+</span><span class="lang-n">12</span>`));
+  for (const c of ["en", "it", "tr", "es", "pt", "fr"]) assert.match(r.text, new RegExp(`<li class="lang" data-lang="${c}"[^>]*><a class="lang-a" href="/${c}/"><span class="lang-name" dir="ltr">[^<]+</span><span class="lang-n">0</span>`));   // the makers' games, as the race counts them: Logicers' own 12 aside (8 Dec 2026)
   assert.doesNotMatch(r.text, /data-lang="de"/);
   assert.doesNotMatch(r.text, /hreflang/i, "no hreflang (2.15)");
   assert.equal(ld(r.text)["@graph"][0]["@type"], "ItemList");
