@@ -4,11 +4,12 @@
    matching is done on the device (portal/a/portal.js), with one function; the Worker only gives the list and keeps the
    searches that found nothing.
 
-     GET  /api/<lang>/names    { ok, lang, games: [[id, where, name, maker, kind, pic], ...] }: every game the language's page
+     GET  /api/<lang>/names    { ok, lang, games: [[id, where, name, maker, kind, pic, inside?], ...] }: every game the language's page
                                can show, in the page's order (its From Logicers row, then its kind rows), no numbers. "where"
                                is the game's slug (its page here), or for one of Logicers' own, which has no page here, the
                                game's own address; "pic" is a maker's logo (/p/...) or the drawing of a Logicers game (its
-                               key in the sprite), else null. Kept as the dice is (5 minutes, the deploy's version in the
+                               key in the sprite), else null; "inside", 1, only where the game plays inside Play (chat Playlist:
+                               only those may go into a list). Kept as the dice is (5 minutes, the deploy's version in the
                                edge key); a closed language: 404 nolang.
      POST /api/miss { lang, q } a search that found nothing (sent by the page once per term and page view, at 3 characters or
                                more, when the player stops typing or closes the sheet). Kept in its matched form (fold,
@@ -22,7 +23,7 @@
    portal/a/portal.js (test/test_s.mjs reads both files and compares them), so a term is kept exactly as the device
    compared it. */
 import { json, bad, utcDay, dayAdd, brake, hashReady, isRobot, netHash } from "./util.js";
-import { all, run, netStmt, changed, NET, langData, openSet, picUrl, lgLogo } from "./db.js";
+import { all, run, netStmt, changed, NET, langData, openSet, picUrl, lgLogo, insideOf } from "./db.js";
 import { isLang, LANG } from "./langs.js";
 import { lgRowLang, lgShown } from "./logicers.js";
 import { kindOrder } from "./pages.js";
@@ -94,7 +95,8 @@ export async function namesApi(env, req, url, lang) {
   if (!isLang(lang) || !(await openSet(env)).has(lang)) return bad("nolang", 404);
   const lgLang = lgRowLang(lang), d = await langData(env, lang, lgLang);
   const out = lgShown(lang, d.lg).map((g) => [g.id, g.url, g.name, "Logicers", g.kind, lgLogo(g)]);
-  for (const k of kindOrder(d.byKind)) for (const g of d.byKind[k]) if (g.slug) out.push([g.id, g.slug, g.name, g.maker || "", g.kind, picUrl(g)]);
+  /* a seventh place, 1, where the game plays inside Play (chat Playlist, 8 Dec 2026: only those may go into a list); none elsewhere */
+  for (const k of kindOrder(d.byKind)) for (const g of d.byKind[k]) if (g.slug) out.push([g.id, g.slug, g.name, g.maker || "", g.kind, picUrl(g)].concat(insideOf(g) ? [1] : []));
   return json({ ok: true, lang, games: out }, 200, { "Cache-Control": "public, max-age=300, s-maxage=300" });
 }
 

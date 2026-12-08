@@ -6,7 +6,7 @@
      /s/<code>/         the list: its coin (up to four of its games' coins in one), its name, maker and line; today on this device as a
                         ring ("3/5"), Play (the run: the first game not played today; portal.js and space.js on the device) and Save
                         (every game into Yours); Join, Share, Edit and Embed as buttons, drawn hidden for space.js; the games as Play's
-                        tiles in the maker's order; the members' table (space.js); Report, Leave and Delete at the foot. Title
+                        tiles in the run's order (those that play inside Play first, then the others: chat Playlist); the members' table (space.js); Report, Leave and Delete at the foot. Title
                         "{name} · {page name}"; noindex unless featured (spaces.js sends X-Robots-Tag too)
      /s/<code>/embed/   the name, Play and the coins in a small frame any site may show; one link, to the list on Play in a new tab; no
                         script, nothing counted (the list's day of being opened aside); noindex
@@ -29,7 +29,7 @@
                  (.kind-h) .emb-coins (.tiles): each coin a Play tile with nobody today (li.tile.tN.is-0 > span.tile-a > img.tile-logo |
                  svg.tile-zero) */
 import { doc, pageData, headerSub, footer, sheetAdd, icon, T, esc, tile, ASSET, getLook, ringLetters } from "./pages.js";
-import { KINDS, lgLogo, picUrl } from "./db.js";
+import { KINDS, lgLogo, picUrl, insideFirst } from "./db.js";
 import { LANG, htmlLang, pageName } from "./langs.js";
 import { num, withN, isEnglish } from "./words.js";
 import { LG_HOME } from "./logicers.js";
@@ -67,7 +67,7 @@ export function pageSpace(d) {
   const first = v.run[0] || null;
   const runAttr = first ? `href="${esc(first.inside || first.url)}"${first.inside ? "" : ' target="_blank" rel="noopener"'} data-hit data-game="${esc(first.id)}"` : "";
   const play = first ? `<a class="btn btn-play" id="sp-play" ${runAttr}>${icon("i-play")}<span>${T(L, "play")}</span></a>` : "";
-  const tiles = d.games.map((g) => tile(d, Object.assign({}, g, { today: 0, isNew: false, place: 0, crown: false }), g.source === "logicers" ? { lg: true, en: g.lang === "en" && L !== "en" } : {}));
+  const tiles = insideFirst(d.games).map((g) => tile(d, Object.assign({}, g, { today: 0, isNew: false, place: 0, crown: false }), g.source === "logicers" ? { lg: true, en: g.lang === "en" && L !== "en" } : {}));
   const n = v.games.length;
   const body = `${headerSub(d)}
 <main class="main main-kind main-space">

@@ -961,6 +961,12 @@ body.pl-inside { overflow: hidden; background: var(--card); }
 .in-open { flex: none; display: inline-flex; align-items: center; justify-content: center; inline-size: 44px; block-size: 44px; border: 1.5px solid var(--line); border-radius: 999px; color: var(--ink); transition: border-color .15s var(--ease); }
 .in-open:hover { border-color: var(--ink); }
 .in-open .ico { inline-size: 18px; block-size: 18px; stroke-width: 2.2; }
+/* add to a list while playing (chat Playlist, 8 Dec 2026): round, beside the arrow, as Save is beside Play on a game's page */
+.in-sp { flex: none; display: inline-flex; align-items: center; justify-content: center; inline-size: 44px; block-size: 44px; padding: 0; border: 1.5px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink); cursor: pointer; transition: border-color .15s var(--ease); }
+.in-sp:hover { border-color: var(--ink); }
+.in-sp[aria-busy] { opacity: .5; }
+.in-sp .ico { inline-size: 19px; block-size: 19px; stroke-width: 2.2; }
+.in-sp:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .in-run { flex: none; margin-inline-start: 0; padding-inline: 14px 16px; }
 /* the card: the game on Play's background, the Play letters' colours along its top edge (the look's: one warm colour, or the four
    ring colours of "Play" in reading order) */
@@ -995,6 +1001,66 @@ body.pl-inside { overflow: hidden; background: var(--card); }
 @media (min-width: 1100px) {
   .in-more { display: block; flex: 0 0 232px; min-block-size: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-block: 2px 4px; }
 }
+/* the playlist (chat Playlist, 8 Dec 2026): in a run (a list's or Yours'), the run's games beside the game, as a music player shows
+   what comes next. On a phone and a tablet one line of coins under the game, the one on screen ringed, a tick on each played today,
+   an arrow on each that opens on its own site, and Next game at its end where the thumb is (the bar's own goes); on a computer (1100 px
+   and wider) a column in the place of More: the list's name, then each game with its coin and its name. Next game says its word in
+   the bar from 768 px (a phone's bar has room for its count only). */
+.in-bar .run-w { display: none; }
+.run-w { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; }
+.in-q { flex: none; display: flex; align-items: center; gap: 8px; min-inline-size: 0; }
+.in-q-h { display: none; }
+.in-q-l { flex: 1 1 auto; min-inline-size: 0; display: flex; align-items: center; gap: 2px; margin: 0; padding: 2px; list-style: none; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; }
+.in-q-l::-webkit-scrollbar { display: none; }
+.in-q-i { flex: none; min-inline-size: 0; }
+.in-q-a { position: relative; display: grid; place-items: center; inline-size: 46px; block-size: 46px; border-radius: 14px; color: var(--ink); -webkit-tap-highlight-color: transparent; }
+.in-q-c.sp-mc { inline-size: 34px; border-radius: 30%; transition: transform .15s var(--ease), opacity .15s var(--ease); }
+a.in-q-a:hover .in-q-c { transform: translateY(-1px); }
+.in-q-t { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.in-q-s { position: absolute; inset-block-end: 1px; inset-inline-end: 1px; inline-size: 17px; block-size: 17px; padding: 3px; border-radius: 999px; background: var(--ink); color: var(--card); stroke-width: 3; box-shadow: 0 0 0 2px var(--card); }
+.in-q-i.is-out:not(.is-done) .in-q-s { background: var(--card); color: var(--soft); stroke-width: 2.4; box-shadow: 0 0 0 1.5px var(--line); }
+.in-q-i.is-done:not(.is-now) .in-q-c { opacity: .45; }
+.in-q-i.is-now .in-q-a { background: var(--bg); box-shadow: 0 0 0 2px var(--ink); }
+.in-q-go { flex: none; max-inline-size: 68%; }
+.run.in-q-go { padding-inline: 14px 16px; }
+.run-done.in-q-go { min-block-size: 44px; padding-inline: 14px 16px; }
+.in-q-a:focus-visible, .in-q-to:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.in.has-q .in-main { flex-direction: column; gap: 6px; }
+@media (max-width: 1099px) { .in.has-q .in-bar .in-run { display: none; } }
+@media (min-width: 768px) {
+  .in-bar .run-w { display: inline; }
+  .in.has-q .in-main { gap: 12px; }
+  .in-q-a { inline-size: 52px; block-size: 52px; }
+  .in-q-c.sp-mc { inline-size: 40px; }
+}
+@media (min-width: 1100px) {
+  .in.has-q .in-main { flex-direction: row; gap: 20px; }
+  .in.has-q .in-more { display: none; }
+  .in-q { flex: 0 0 256px; flex-direction: column; align-items: stretch; gap: 6px; min-block-size: 0; }
+  .in-q-h { display: flex; align-items: center; gap: 10px; min-inline-size: 0; padding-inline: 10px 12px; font-size: 13px; font-weight: 600; line-height: 1.2; color: var(--soft); }
+  .in-q-to { flex: 1 1 auto; min-inline-size: 0; display: flex; align-items: center; min-block-size: 44px; border-radius: 10px; color: var(--ink); font-size: 16px; letter-spacing: -0.01em; transition: color .15s var(--ease); }
+  .in-q-to:hover { color: var(--soft); }
+  .in-q-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .in-q-n { flex: none; font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+  .in-q-l { flex: 1 1 auto; min-block-size: 0; flex-direction: column; align-items: stretch; gap: 2px; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .in-q-a { display: flex; align-items: center; justify-content: flex-start; gap: 12px; inline-size: auto; block-size: auto; min-block-size: 52px; padding: 6px 12px 6px 8px; transition: background-color .15s var(--ease); }
+  a.in-q-a:hover { background: var(--bg); }
+  a.in-q-a:hover .in-q-c { transform: none; }
+  .in-q-c.sp-mc { flex: none; inline-size: 38px; }
+  .in-q-t { position: static; flex: 1 1 auto; inline-size: auto; block-size: auto; min-inline-size: 0; overflow: hidden; clip-path: none; text-overflow: ellipsis; font-size: 15px; font-weight: 500; line-height: 1.25; }
+  .in-q-s { position: static; flex: none; inline-size: 20px; block-size: 20px; box-shadow: none; }
+  .in-q-i.is-out:not(.is-done) .in-q-s { background: transparent; box-shadow: none; padding: 1px; }
+  .in-q-i.is-done:not(.is-now) .in-q-t { color: var(--soft); }
+  .in-q-i.is-now .in-q-a { box-shadow: 0 0 0 1px var(--line), 0 10px 24px -16px rgba(11, 12, 16, .35); }
+  .in-q-i.is-now .in-q-t { font-weight: 600; }
+  .in-q-go { display: none; }
+}
+@media (min-width: 1100px) and (prefers-color-scheme: dark) { .in-q-i.is-now .in-q-a { box-shadow: 0 0 0 1px var(--line), 0 10px 24px -14px rgba(0, 0, 0, .7); } }
+/* Next game asks to be tapped (portal.js readySoon, after a minute; a list's Play when the run waits for a tap): three soft rings,
+   again each minute; a still ring where motion is off */
+.run.is-ready, .btn-play.is-ready { animation: pl-ready 1.6s var(--ease) 3; }
+@keyframes pl-ready { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ink) 45%, transparent); } 80%, 100% { box-shadow: 0 0 0 12px color-mix(in srgb, var(--ink) 0%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .run.is-ready, .btn-play.is-ready { animation: none; box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--ink); } }
 /* the switch under a listed game on the maker's form: on = players play it inside Play Logicers */
 .maker-frame { display: flex; flex-direction: column; gap: 4px; padding-block-start: 14px; border-block-start: 1px solid var(--line); min-inline-size: 0; }
 .maker-frame-l { display: flex; align-items: center; gap: 14px; min-block-size: 44px; cursor: pointer; font-size: 15px; font-weight: 500; line-height: 1.3; overflow-wrap: anywhere; }

@@ -444,11 +444,25 @@
       var id = li && li.getAttribute("data-game"), a = li && $(".tile-a", li), u = li && (li.getAttribute("data-url") || (a && a.getAttribute("href")));
       if (!id || !u || seen[id] || !SAFE.test(u) || li.hasAttribute("data-any")) return;   // a run is a daily routine: daily games only (chat Beyond)
       var ins = li.getAttribute("data-inside") || "";          // a game that plays inside Play (chat Inside): its inside page
-      seen[id] = 1; out.push({ id: id, url: u, inside: INSIDE.test(ins) ? ins : "" });
+      var p = { id: id, url: u, inside: INSIDE.test(ins) ? ins : "" }, t = tileMeta(li);   // its name and coin, for the playlist (chat Playlist)
+      p.name = t.name; p.kind = t.kind; p.ring = t.ring; p.pic = t.pic; p.logo = t.logo;
+      seen[id] = 1; out.push(p);
     }
     add($(".row-lg:not(.row-lg-en) li.tile"));
+    var lg = out.length;
     $$("#row-mine li.tile").forEach(add);
-    return out;
+    /* the playlist's order (chat Playlist, 8 Dec 2026; Khayyam: the games that do not let us show them inside go down the list):
+       after Logicers' own first game, the Yours games that play inside Play, then the others, each part in Yours' order */
+    var mine = out.slice(lg);
+    return out.slice(0, lg).concat(mine.filter(function (p) { return p.inside; }), mine.filter(function (p) { return !p.inside; }));
+  }
+  /* a tile's name and coin as the page draws them (its name, kind, ring colour, logo): the inside page shows them in the playlist */
+  function tileMeta(li) {
+    var nm = $(".tile-name", li), cls = String(li.className || ""), ring = /\bt(\d{1,2})\b/.exec(cls), kind = String(li.getAttribute("data-kind") || "");
+    var img = $("img.tile-logo", li), use = $("svg.tile-logo use", li), pic = img && !img.hidden ? img.getAttribute("src") || "" : "";
+    var logo = use ? String(use.getAttribute("href") || "").split("#lg-")[1] || "" : "";
+    return { name: nm ? String(nm.textContent || "").trim().slice(0, 80) : "", kind: /^[a-z]{1,12}$/.test(kind) ? kind : "other", ring: ring ? "t" + ring[1] : "",
+      pic: /^\/p\/[a-z0-9-]{1,40}\/[0-9a-f]{16}\.(png|jpg|webp)$/.test(pic) ? pic : "", logo: /^[a-z0-9]{2,12}$/.test(logo) ? logo : "" };
   }
   function paintRun(m) {
     var a = $("#run"), done = $("#run-done"), sec = $("#row-mine");
@@ -484,16 +498,74 @@
     try { r = JSON.parse(get("portal.run") || "null"); } catch (e) { r = null; }
     var lst = r && typeof r.sp === "string" && SP_CODE.test(r.sp);   // a list's run (chat Look): any language, its back button to the list
     var show = /^#run$/.test(window.location.hash) && r && (r.lang === LANG || lst) && r.day === localDay() && Array.isArray(r.list);
-    var back = $(".in-bar .back");
+    var back = $(".in-bar .back"), run = r;
     if (show && lst && back) { back.setAttribute("href", "/s/" + r.sp + "/"); if (typeof r.name === "string" && r.name.trim()) back.setAttribute("aria-label", r.name.slice(0, 40)); }
     var list = show ? r.list.filter(function (p) { return p && GAME_ID.test(p.id || "") && SAFE.test(p.url || ""); }) : [];
     var m = readMine(), today = localDay(), r = runNext(list, m.played, today, D.game), k = r.k, next = r.next;
-    if (!next || list.length < 2) { a.hidden = true; a.removeAttribute("href"); a.setAttribute("data-game", ""); return; }
-    var text = k ? fmt(k) + "/" + fmt(list.length) : fmt(list.length), label = W.run + ", " + text;
-    openAs(a, next);
-    a.setAttribute("data-game", next.id); a.setAttribute("aria-label", label); a.setAttribute("title", label);
-    $(".run-t", a).textContent = text;
-    a.hidden = false;
+    var go = [a, $("#run-q")].filter(Boolean), fin = $$(".in-fin");   // Next game: in the bar, and at the end of the playlist's line on a phone
+    var text = k ? fmt(k) + "/" + fmt(list.length) : fmt(list.length), label = W.run + ", " + text, all = W.run_done + ", " + text;
+    paintQueue(lst ? run : null, list, m, today, text);
+    fin.forEach(function (x) { x.hidden = !!next || list.length < 2; x.setAttribute("aria-label", all); x.setAttribute("title", all); });
+    if (!next || list.length < 2) { go.forEach(function (x) { x.hidden = true; x.removeAttribute("href"); x.setAttribute("data-game", ""); }); return; }
+    go.forEach(function (x) {
+      openAs(x, next);
+      x.setAttribute("data-game", next.id); x.setAttribute("aria-label", label); x.setAttribute("title", label);
+      $(".run-t", x).textContent = text;
+      x.hidden = false;
+    });
+    readySoon();
+  }
+  /* the playlist beside the game (chat Playlist, 8 Dec 2026; Khayyam: "when we play one, other games can be shown on the side of
+     window + when one game is done they are shown the Next game button"): in a run, its games in the run's order, each with its coin
+     and its name; the game on screen is marked (and is no link), a game played today has a tick, one that opens on its own site an
+     arrow. A tap plays it as Play does (inside, in this tab, with #run; else its own site in a new tab) and counts. On a computer
+     (1100 px and wider) a column beside the game in the place of More, headed by the list's name (Yours on a language's run), a link
+     back to it; narrower, one line of coins under the game, Next game at its end, where the thumb is. Drawn again only when it changed. */
+  var queueKey = "";
+  function paintQueue(run, list, m, today, text) {
+    var q = $("#in-q"), ol = q && $(".in-q-l", q), box = $(".in");
+    if (!q || !ol) return;
+    var on = list.length >= 2;
+    q.hidden = !on;
+    if (box) box.classList.toggle("has-q", on);
+    var to = $(".in-q-to", q), nm = $(".in-q-name", q), n = $(".in-q-n", q);
+    if (n) n.textContent = on ? text : "";
+    if (run && to && nm && typeof run.name === "string" && run.name.trim()) { to.setAttribute("href", "/s/" + run.sp + "/"); nm.textContent = run.name.trim().slice(0, 40); }
+    var key = on ? list.map(function (p) { return p.id + (p.id === D.game ? "*" : "") + (m.played[p.id] === today ? "+" : ""); }).join(",") : "";
+    if (key === queueKey) return;
+    queueKey = key;
+    clear(ol);
+    if (!on) return;
+    var now = null;
+    list.forEach(function (p) {
+      var li = doc.createElement("li"), cur = p.id === D.game, done = m.played[p.id] === today, out = !(p.inside && INSIDE.test(p.inside));
+      var name = typeof p.name === "string" && p.name.trim() ? p.name.trim().slice(0, 80) : hostOf(p.url);
+      var a = doc.createElement(cur ? "span" : "a"), t = doc.createElement("span");
+      li.className = "in-q-i" + (cur ? " is-now" : "") + (done ? " is-done" : "") + (out ? " is-out" : "");
+      a.className = "in-q-a";
+      if (cur) a.setAttribute("aria-current", "true");
+      else { openAs(a, p); a.setAttribute("data-hit", ""); a.setAttribute("data-game", p.id); }
+      a.setAttribute("title", name);
+      var c = spCoin({ id: p.id, kind: p.kind, ring: p.ring, pic: p.pic, logo: p.logo });
+      c.classList.add("in-q-c"); c.setAttribute("aria-hidden", "true");
+      t.className = "in-q-t"; t.setAttribute("dir", "auto"); t.textContent = name;
+      a.appendChild(c); a.appendChild(t);
+      if (done || (out && !cur)) a.appendChild(icon(done ? "i-check" : "i-out", "in-q-s"));
+      li.appendChild(a); ol.appendChild(li);
+      if (cur) now = li;
+    });
+    if (now && now.scrollIntoView) { try { now.scrollIntoView({ block: "nearest", inline: "nearest" }); } catch (e) { /* an old browser: it stays at the start */ } }
+  }
+  function hostOf(u) { var h = /^https:\/\/([^\/?#:]+)/i.exec(u || ""); return h ? h[1].replace(/^www\./, "") : ""; }
+  /* Next game asks to be tapped (chat Playlist): Play cannot see inside another site's game, so it cannot know the moment one ends;
+     after a minute on the page the button pulses three times, then again every minute (still, with a ring, where motion is off) */
+  var readyT = 0;
+  function readySoon() {
+    if (readyT) return;
+    readyT = window.setTimeout(function pulse() {
+      [$("#run"), $("#run-q")].forEach(function (x) { if (!x) return; x.classList.remove("is-ready"); void x.offsetWidth; x.classList.add("is-ready"); });
+      readyT = window.setTimeout(pulse, 60000);
+    }, 60000);
   }
   /* the inside page's card shows the game's coin until the game has drawn itself (chat Frame, 27 Nov 2026): it goes on the frame's
      load; a frame that loaded before this script ran is known by the browser's timing of it (an iframe's entry is written at its
@@ -664,7 +736,7 @@
     if (s.last !== today) { s.n = s.last === dayBack(1) ? s.n + 1 : 1; s.last = today; }
     saveMine(m);
     mePush();
-    if (host.id === "dice" || host.id === "run") {          // the tap's own link opens first; the next address comes a moment later
+    if (host.id === "dice" || host.id === "run" || host.id === "run-q" || closest(host, "#in-q")) {   // the tap's own link opens first; the next address comes a moment later
       held = true;
       window.setTimeout(function () { held = false; if (host.id === "dice") diceLast = id; pickDice(); paintRun(); paintInside(); }, 80);
     }
@@ -1340,16 +1412,18 @@
     cells.forEach(function (c) { box.appendChild(c); });
     return box;
   }
-  /* one tile of the row (a Play tile: the coin and the name under it, one link to the list) */
+  /* one tile of the row (a Play tile: the coin and the name under it, one link to the list). A list of this device's own or one it
+     joined opens to play (chat Playlist, 8 Dec 2026: "everyday i open the list and just play it"): /s/<code>/#play goes straight into
+     the first game of today not played yet (space.js); the list's page is one tap back from there */
   function spTile(code, v) {
     var li = doc.createElement("li"), a = doc.createElement("a"), nm = doc.createElement("a"), vh = doc.createElement("span");
     var name = v && typeof v.name === "string" ? v.name : "";
     li.className = "tile " + ringOf(code) + " is-0 space-tile space-own" + (name ? "" : " is-wait");
     li.setAttribute("data-space", code);
-    a.className = "tile-a space-a"; a.href = "/s/" + code + "/";
+    a.className = "tile-a space-a"; a.href = "/s/" + code + "/#play";
     a.appendChild(spMosaic(v ? v.c : [], v ? v.n : 0));
     vh.className = "vh"; vh.setAttribute("dir", "auto"); vh.textContent = name; a.appendChild(vh);
-    nm.className = "tile-name space-t"; nm.href = "/s/" + code + "/"; nm.tabIndex = -1; nm.setAttribute("aria-hidden", "true"); nm.setAttribute("dir", "auto"); nm.textContent = name || " ";
+    nm.className = "tile-name space-t"; nm.href = "/s/" + code + "/#play"; nm.tabIndex = -1; nm.setAttribute("aria-hidden", "true"); nm.setAttribute("dir", "auto"); nm.textContent = name || " ";
     li.appendChild(a); li.appendChild(nm);
     return li;
   }
@@ -1388,7 +1462,7 @@
     $$("[data-sp-add].game-sp").forEach(function (b) { b.hidden = !on; });
     if (!on || !HOVER || PAGE === "space" || PAGE === "inside") return;
     $$("li.tile[data-game]:not(.space-tile):not(.emb-coin)", root || doc).forEach(function (li) {
-      if ($(".tile-sp", li)) return;
+      if ($(".tile-sp", li) || !INSIDE.test(li.getAttribute("data-inside") || "")) return;   // only a game that plays inside Play goes into a list (chat Playlist)
       var id = li.getAttribute("data-game"), star = $(".tile-star", li);
       if (!GAME_ID.test(id || "") || !star) return;
       var b = doc.createElement("button");
@@ -1400,14 +1474,15 @@
   }
   /* what a tile or a game's page says of its game, for the sheet that adds it to a list */
   function gameOf(btn) {
-    var id = btn.getAttribute("data-sp-add"), li = closest(btn, "li.tile"), art = li ? null : $("article.game");
-    var nm = li ? $(".tile-name", li) : art && $(".game-name", art), href = li ? (nm ? nm.getAttribute("href") : "") : window.location.pathname;
-    var p = /^\/([a-z]{2,3}(?:-[a-z]{4})?)\/g\/([a-z0-9-]{1,64})\//.exec(href || ""), host = li || art;
-    var img = host && $("img.tile-logo, img.game-logo", host), lgo = host && $("svg.tile-logo use", host);
-    var ring = host && /\bt(\d{1,2})\b/.exec(host.className), kind = host ? host.getAttribute("data-kind") : "";
+    var id = btn.getAttribute("data-sp-add"), li = closest(btn, "li.tile"), art = li ? null : $("article.game"), ins = !li && !art && PAGE === "inside";
+    var nm = li ? $(".tile-name", li) : art ? $(".game-name", art) : ins ? $(".in-name-t") : null, href = li ? (nm ? nm.getAttribute("href") : "") : window.location.pathname;
+    var p = /^\/([a-z]{2,3}(?:-[a-z]{4})?)\/g\/([a-z0-9-]{1,64})\//.exec(href || ""), host = li || art || (ins ? $(".in-name") : null);   // the inside page's bar (chat Playlist)
+    var img = host && $("img.tile-logo, img.game-logo, img.in-logo", host), lgo = host && $("svg.tile-logo use", host);
+    var ring = host && /\bt(\d{1,2})\b/.exec(host.className), kind = ins ? btn.getAttribute("data-kind") : host ? host.getAttribute("data-kind") : "";
     return { id: id, name: nm ? String(nm.textContent || "").trim() : "", lang: p ? p[1] : LANG, slug: p ? p[2] : "", kind: KIND_OK.test(kind || "") ? kind : "other",
       ring: ring ? "t" + ring[1] : ringOf(id), pic: img ? img.getAttribute("src") : "", logo: lgo ? String(lgo.getAttribute("href") || "").split("#lg-")[1] || "" : "",
-      logicers: !!(li && li.classList.contains("tile-lg")), url: li && li.classList.contains("tile-lg") ? (href || "") : "" };
+      logicers: !!(li && li.classList.contains("tile-lg")), url: li && li.classList.contains("tile-lg") ? (href || "") : "",
+      inside: ins || !!(li ? INSIDE.test(li.getAttribute("data-inside") || "") : art && $('.game-acts a.btn-play[href$="/play/"]', art)) };
   }
   /* space.js and space.css, loaded once, when a sheet of Lists is asked for (a list's own page has them from the start) */
   var spWait = null;
@@ -1434,7 +1509,7 @@
     fmt: fmt, wordN: wordN, withN: withN, fold: fold, foldGame: foldGame, rankOf: rankOf, ringOf: ringOf, readMine: readMine, saveMine: saveMine,
     paintStars: paintStars, paintTicks: paintTicks, post: post, SAFE: SAFE, GAME_ID: GAME_ID, INSIDE: INSIDE, KIND_OK: KIND_OK, openOf: openOf,
     runNext: runNext, yoursIds: yoursIds, readLists: readLists, saveLists: lsSave, readCache: readCache, keepCache: keepCache, spMosaic: spMosaic,
-    spCoin: spCoin, paintLists: paintLists, paintSpAdd: paintSpAdd, hold: function (on) { held = !!on; }, mePush: mePush };
+    spCoin: spCoin, paintLists: paintLists, paintSpAdd: paintSpAdd, hold: function (on) { held = !!on; }, mePush: mePush, played: played };
 
   /* ---- one listener for every tap ---- */
   doc.addEventListener("click", function (e) {
@@ -1525,6 +1600,12 @@
   }
   paintInside();
   waitInside();
+  /* the inside page's address ends in #run, the id of its Next game: a browser takes that as the place to focus on arrival, and a
+     ring stays around the button until the first tap (chat Playlist). The ring is for a keyboard's own steps: on arrival, none. */
+  if (PAGE === "inside") {
+    var unring = function () { var r = $("#run"); if (r && doc.activeElement === r) r.blur(); };
+    unring(); window.addEventListener("load", function () { unring(); window.setTimeout(unring, 0); });
+  }
   counts();
   diceInit();
   meStart();

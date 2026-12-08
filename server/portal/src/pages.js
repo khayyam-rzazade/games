@@ -39,7 +39,9 @@
                   KIND_MAX of them)  .btn-more (the rest, by portal.js: data-more, data-from)
      lists        (chat Lists, 7 Dec 2026; drawn by chat Look) the list's page, the embed and a language's .row-spaces: src/space_pages.js
                   says theirs. On Play's own pages: .game-sp (a game page's add to a list, beside Save: data-sp-add, shown by portal.js
-                  where this device holds a list's key) and .tile-sp (the same on a tile, made by portal.js on a computer)
+                  where this device holds a list's key) and .tile-sp (the same on a tile, made by portal.js on a computer); only on a
+                  game that plays inside Play (chat Playlist, 8 Dec 2026: only those go into a list). The inside page has its own,
+                  .in-sp in its bar, for everyone (no list yet: the sheet offers New list with the game)
      topics       (chat Topics, 6 Dec 2026) nav.topics (one row of chips, names only: on the English page after From Logicers;
                   .topics-kind on a kind page, under its line: the topics that have games of the kind) .topics-l (ul) .topic-a (a chip:
                   a link to /<lang>/<topic>/)   a topic's page: the kind page's markup, body .pl-kind.pl-topic, main .main-topic,
@@ -69,6 +71,9 @@
      inside page  (chat Inside; its frame, chat Frame) .pl-inside .in .in-bar .in-brand .in-brand-rest .in-sep .in-name .in-name-t .in-coin
                   .in-ico .in-logo .in-open .in-run .in-main .in-card (.is-on: the game has loaded) .in-wait .in-wait-c .in-wait-ico
                   .in-wait-logo .in-frame .in-more .in-more-h .in-tiles
+                  the playlist (chat Playlist): .in.has-q (in a run) .run-w (Next game's word) .in-fin (All played today) .in-q #in-q .in-q-h
+                  .in-q-to .in-q-name .in-q-n .in-q-l .in-q-i (.is-now .is-done .is-out) .in-q-a .in-q-c .in-q-t .in-q-s .in-q-go #run-q
+                  .is-ready (Next game, a list's Play: asks to be tapped)
      numbers      (a claimed game's page) .nums .nums-days .nums-total .nums-svg .nums-bar .nums-axis .nums-where .nums-c
                   .nums-ci .nums-cn .nums-cv .nums-cb   the coins' logo: .tile-logo (img) .tile-logo-lg (svg) .game-logo
      footer       .foot  .btn-add  .foot-links  .foot-about  .foot-lg
@@ -111,7 +116,7 @@ import { TOPICS, TOPIC_ICON, topicsOn, topicName, topicLine, topicsLabel } from 
 import { rowSpaces } from "./space_pages.js";
 
 /* the static files under /a/, with the start of their SHA-256 as a stamp (npm run stamp writes this line; a test checks it) */
-export const ASSET = { css: "/a/portal.css?v=11a1c7fc53", js: "/a/portal.js?v=697bfe4c26", admin: "/a/admin.js?v=ab267c0e85", icons: "/a/icons.svg?v=2024f3713b", icon: "/a/icon.svg?v=adb3f8129b", maker: "/a/maker.js?v=7691685761", space: "/a/space.js?v=a543cf3f4e", spaceCss: "/a/space.css?v=c9d854728b" };
+export const ASSET = { css: "/a/portal.css?v=ef87bb0d62", js: "/a/portal.js?v=d3127698aa", admin: "/a/admin.js?v=ab267c0e85", icons: "/a/icons.svg?v=2024f3713b", icon: "/a/icon.svg?v=adb3f8129b", maker: "/a/maker.js?v=7691685761", space: "/a/space.js?v=5cc50048d7", spaceCss: "/a/space.css?v=c9d854728b" };
 /* how many tiles a row shows before More (the rest is on the kind page) */
 export const ROW_MAX = 12;
 /* how many tiles a kind page shows before its More button (portal.js asks /api/<lang>/games for the rest): full lines at
@@ -424,7 +429,9 @@ export function tile(d, g, o) {
   const en = o.en ? ' lang="en"' : "";
   const link = o.lg ? `href="${esc(g.url)}" target="_blank" rel="noopener" data-hit`
     : o.play && g.inside ? `href="${esc(g.inside)}" data-hit` : `href="/${esc(g.lang || d.lang)}/g/${esc(g.slug)}/"`;
-  return `<li class="${cls.join(" ")}" data-game="${esc(g.id)}" data-kind="${esc(g.kind)}"><a class="tile-a" ${link}>`
+  /* where the game plays inside Play, its inside page (chat Playlist, 8 Dec 2026): portal.js offers add to a list on such a tile only */
+  const ins = o.lg ? null : g.inside || insideOf(g);
+  return `<li class="${cls.join(" ")}" data-game="${esc(g.id)}" data-kind="${esc(g.kind)}"${ins ? ` data-inside="${esc(ins)}"` : ""}><a class="tile-a" ${link}>`
     + (!o.lg && g.isNew ? `<span class="tile-badge">${T(d.lang, "new")}</span>` : "")
     + (o.en ? `<span class="tile-chip" lang="en">${T(d.lang, "en_chip")}</span>` : "")
     + (!o.lg && g.crown ? icon("i-crown", "tile-crown-i") : "")
@@ -822,7 +829,7 @@ ${isDaily(g) ? "" : `<p class="game-any"${enOf(L, "anytime")}>${T(L, "anytime")}
 ${inside ? `<a class="btn-site" href="${esc(g.url)}" target="_blank" rel="noopener" data-hit aria-label="${T(L, "open_site")}" title="${T(L, "open_site")}">${icon("i-out")}</a>` : ""}
 ${d.vote ? `<button class="btn btn-vote" type="button" data-vote="${esc(g.id)}" aria-pressed="false" hidden>${icon("i-crown", "vote-i")}${icon("i-check", "vote-ok")}<span class="vote-t">${T(L, "vote")}</span></button>` : ""}
 <button class="tile-star game-star" type="button" aria-pressed="false" aria-label="${T(L, "star")}" data-star="${esc(g.id)}">${icon("i-star")}</button>
-<button class="game-star game-sp" type="button" data-sp-add="${esc(g.id)}" aria-label="${T(L, "sp.lists")}" title="${T(L, "sp.lists")}" hidden>${icon("i-list")}</button>
+${inside ? `<button class="game-star game-sp" type="button" data-sp-add="${esc(g.id)}" aria-label="${T(L, "sp.lists")}" title="${T(L, "sp.lists")}" hidden>${icon("i-list")}</button>` : ""}
 </div>
 </div>
 </article>
@@ -871,7 +878,14 @@ ${tplTile(d)}`;
    then the coin and the game's name. The game is a card on that background (.in-card) with the Play letters' colours along its top
    edge; until the game has drawn itself, the card shows the game's coin, large (.in-wait; portal.js takes it away on the frame's
    load). On a computer (1100 px and wider) the rail (.in-more) holds RAIL_N more games of the language (db.js railData), headed by
-   the word more; a coin of a game that plays inside opens it here and counts, as Play does. No new word. */
+   the word more; a coin of a game that plays inside opens it here and counts, as Play does. No new word.
+   The playlist (chat Playlist, 8 Dec 2026; claude/play-lists-6dec.md, "Playlist"): in a run, portal.js fills #in-q with the run's games
+   (a list's, or Yours'), the game on screen marked, a tick on each played today, an arrow on each that opens on its own site; on a
+   computer a column in the place of More, headed by the list's name (Yours on a language's run), a link back to it; narrower, one line
+   of coins under the game with Next game (#run-q) at its end. Next game says its word from 768 px; at the end of the run "All played
+   today" (.in-fin) takes its place. Words Play has: run, run_done, mine.
+   Add to a list while playing (Khayyam, 8 Dec 2026): .in-sp in the bar, before the arrow, for everyone (a device with no list yet gets
+   New list with this game); portal.js loads space.js for its sheet, as on a game's page. */
 export function pageInside(d) {
   d = Object.assign({}, d, { page: "inside", nums: false });
   const g = d.game, L = d.lang, pic = picUrl(g), back = `/${L}/g/${g.slug}/`, kind = KINDS.includes(g.kind) ? g.kind : "other";
@@ -894,18 +908,26 @@ ${d.rail.map((x) => tile(d, x, { play: true })).join("\n")}
 <a class="back" href="${esc(back)}" aria-label="${esc(g.name)}">${icon("i-back", "ico-flip")}</a>
 ${name}<span class="in-sep" aria-hidden="true"></span>
 <h1 class="in-name" dir="auto">${coin}<span class="in-name-t">${esc(g.name)}</span></h1>
+<button class="in-sp" type="button" data-sp-add="${esc(g.id)}" data-kind="${esc(kind)}" aria-label="${T(L, "sp.lists")}" title="${T(L, "sp.lists")}">${icon("i-list")}</button>
 <a class="in-open" href="${esc(g.url)}" target="_blank" rel="noopener" aria-label="${T(L, "open_site")}" title="${T(L, "open_site")}">${icon("i-out")}</a>
-<a class="run in-run" id="run" data-hit data-game="" hidden>${icon("i-play")}<span class="run-t"></span></a>
+<a class="run in-run" id="run" data-hit data-game="" hidden>${icon("i-play")}<span class="run-w">${T(L, "run")}</span><span class="run-t"></span></a>
+<span class="run-done in-run in-fin" role="img" hidden>${icon("i-check")}<span class="run-w">${T(L, "run_done")}</span></span>
 </header>
 <div class="in-main">
 <div class="in-card">
 ${wait}
 <iframe class="in-frame" src="${esc(frameSrc(g))}" title="${esc(g.name)}" sandbox="${SANDBOX}" allow="${FRAME_ALLOW}" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-</div>${rail}
+</div>
+<nav class="in-q" id="in-q" aria-labelledby="in-q-h" hidden>
+<h2 class="in-q-h" id="in-q-h"><a class="in-q-to" href="/${L}/"><span class="in-q-name" dir="auto">${T(L, "mine")}</span></a><span class="in-q-n"></span></h2>
+<ol class="in-q-l" role="list"></ol>
+<a class="run in-q-go" id="run-q" data-hit data-game="" hidden>${icon("i-play")}<span class="run-w">${T(L, "run")}</span><span class="run-t"></span></a>
+<span class="run-done in-q-go in-fin" role="img" hidden>${icon("i-check")}<span class="run-w">${T(L, "run_done")}</span></span>
+</nav>${rail}
 </div>
 </div>`;
   return doc({ lang: L, cls: "pl-inside", title: g.name + " · " + pageName(L), noindex: true, body,
-    data: pageData(d, { game: g.id }) });
+    data: pageData(d, { game: g.id, sp: spLoad(L) }) });
 }
 
 /* Edit, for the maker only: hidden, shown by portal.js on the device that holds this maker's key (portal.makerof) */

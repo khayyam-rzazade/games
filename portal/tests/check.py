@@ -3287,8 +3287,9 @@ INSIDEVIEW = r"""
 () => {
   const R = (e) => e.getBoundingClientRect(), q = (s) => document.querySelector(s), de = document.documentElement;
   const box = (e) => { const r = R(e); return { l: Math.round(r.left), t: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), r: Math.round(r.right), b: Math.round(r.bottom) }; };
-  const bar = q('.in-bar'), f = q('.in-frame'), nm = q('.in-name-t'), run = q('#run');
-  const parts = [q('.back'), q('.in-brand'), q('.in-sep'), q('.in-coin'), nm, q('.in-open')].filter(Boolean).filter((e) => R(e).width > 0).concat(run && !run.hidden ? [run] : []).map(box).sort((a, b) => a.l - b.l);   // the page's name and its line: chat Frame
+  const bar = q('.in-bar'), f = q('.in-frame'), nm = q('.in-name-t');
+  const run = [q('#run'), q('#run-q')].find((e) => e && !e.hidden && R(e).width > 0) || q('#run');   // Next game: in the bar, or at the playlist's end below 1100 px (chat Playlist)
+  const parts = [q('.back'), q('.in-brand'), q('.in-sep'), q('.in-coin'), nm, q('.in-sp'), q('.in-open')].filter(Boolean).filter((e) => R(e).width > 0).concat(run && !run.hidden && bar.contains(run) ? [run] : []).map(box).sort((a, b) => a.l - b.l);   // the page's name and its line: chat Frame
   let over = false; for (let i = 1; i < parts.length; i++) if (parts[i].l < parts[i - 1].r - 1) over = true;
   return { vw: de.clientWidth, vh: window.innerHeight, bar: box(bar), frame: box(f), back: box(q('.back')), open: box(q('.in-open')), run: run ? Object.assign({ hidden: run.hidden, game: run.getAttribute('data-game'), href: run.getAttribute('href'), target: run.getAttribute('target') }, box(run)) : null,
     name: Object.assign(box(nm), { cut: nm.scrollWidth > nm.clientWidth + 1, text: nm.textContent }), overlap: over, barOver: bar.scrollWidth > bar.clientWidth + 1,
@@ -3498,7 +3499,7 @@ def section_inside(b):
             ok(v["run"] and not v["run"]["hidden"] and v["run"]["game"] == two["id"] and v["run"]["href"].endswith("#run") and not v["run"]["target"] and v["run"]["w"] >= 44 and v["run"]["h"] >= 44, tag + ": Next game shows, to the next game, inside, this tab, 44 px", v["run"])
             ok(not v["overlap"] and not v["barOver"] and v["bar"]["h"] <= (64 if w >= 768 else 52) and v["back"]["w"] >= 44 and v["back"]["h"] >= 44 and v["open"]["w"] >= 44 and v["open"]["h"] >= 44, tag + ": the bar with Next game stays slim and whole, back and the arrow still 44 px", [v["bar"], v["back"], v["open"]])
             if w == 320: pg.screenshot(path=f"{SHOTS}/inside-run-{w}.png")
-            pg.click("#run"); pg.wait_for_timeout(900)
+            pg.locator("#run:visible, #run-q:visible").first.click(); pg.wait_for_timeout(900)   # the bar's, or the playlist's below 1100 px (chat Playlist)
             ok(pg.url.startswith(B + f"/es/g/{two['slug']}/play/") and pg.url.endswith("#run"), tag + ": a tap goes to the next game in the same tab", pg.url)
             m = pg.evaluate("() => JSON.parse(localStorage.getItem('portal.mine') || 'null')")
             ok(m and two["id"] in (m.get("played") or {}), tag + ": Next game counts the game it opens as played (as Play counts it)", m)
@@ -3530,7 +3531,7 @@ FRAMEVIEW = r"""
   const tops = new Set((pcs.length ? pcs : [play]).map((e) => Math.round(R(e).top))).size;
   const cs = getComputedStyle(card), bgi = cs.backgroundImage;
   const tiles = more ? [...more.querySelectorAll('li.tile')] : [];
-  const parts = [q('.back'), brand, q('.in-sep'), q('.in-coin'), q('.in-name-t'), q('.in-open'), q('#run')].filter(vis).map(box).sort((a, b) => a.l - b.l);
+  const parts = [q('.back'), brand, q('.in-sep'), q('.in-coin'), q('.in-name-t'), q('.in-sp'), q('.in-open'), q('#run')].filter(vis).map(box).sort((a, b) => a.l - b.l);
   let over = false; for (let i = 1; i < parts.length; i++) if (parts[i].l < parts[i - 1].r - 1) over = true;
   return { vw: de.clientWidth, vh: window.innerHeight, sw: de.scrollWidth, sh: de.scrollHeight, bar: box(bar), card: box(card), frame: box(f), brand: box(brand), back: box(q('.back')), open: box(q('.in-open')),
     restShown: vis(rest), playOne: tops === 1, brandCut: brand.scrollWidth > brand.clientWidth + 1 || R(brand).right > de.clientWidth + 1 || R(brand).left < -1,
@@ -3642,8 +3643,8 @@ def section_frame(b):
             pg.evaluate("(r) => { localStorage.setItem('portal.run', JSON.stringify(r)); }", run)
             pg.goto(url(page) + "#run", wait_until="load"); pg.wait_for_timeout(700)
             v = pg.evaluate(FRAMEVIEW)
-            rn = pg.evaluate("() => { const a = document.querySelector('#run'), r = a.getBoundingClientRect(); return { hidden: a.hidden, w: Math.round(r.width), h: Math.round(r.height) }; }")
-            ok(not rn["hidden"] and rn["w"] >= 44 and rn["h"] >= 44 and not v["overlap"] and not v["barOver"] and v["playOne"] and not v["brandCut"], f"21 run {w}: Next game beside the name, nothing meets", [rn, v["overlap"], v["barOver"]])
+            rn = pg.evaluate("() => { const a = [document.querySelector('#run'), document.querySelector('#run-q')].find((e) => e && !e.hidden && e.getBoundingClientRect().width > 0), r = a ? a.getBoundingClientRect() : { width: 0, height: 0 }; return { hidden: !a, id: a ? a.id : '', w: Math.round(r.width), h: Math.round(r.height) }; }")
+            ok(not rn["hidden"] and rn["id"] == ("run" if w >= 1100 else "run-q") and rn["w"] >= 44 and rn["h"] >= 44 and not v["overlap"] and not v["barOver"] and v["playOne"] and not v["brandCut"], f"21 run {w}: Next game beside the name on a computer, at the playlist's end on a phone (chat Playlist), nothing meets", [rn, v["overlap"], v["barOver"]])
             pg.screenshot(path=f"{SHOTS}/frame-run-{w}.png")
             clean(pg, f"21 run {w}"); ctx.close()
         # ---- the vote, out for now (Khayyam, 27 Nov 2026): the Worker as production runs it shows none and takes none
@@ -4376,10 +4377,9 @@ def look_ctx(b, w, scheme, ip, h=None):
 
 
 def look_ids(lang, n):
+    """games of the language that may go into a list: only those that play inside Play (chat Playlist, 8 Dec 2026; Logicers' own never do)"""
     gs = json.loads(PG_API(f"/api/{lang}/names"))
-    own = [x[0] for x in gs.get("games", []) if not str(x[1]).startswith("https")]
-    lg = [x[0] for x in gs.get("games", []) if str(x[1]).startswith("https")]
-    return own[: max(0, n - 1)] + lg[:1]
+    return [x[0] for x in gs.get("games", []) if not str(x[1]).startswith("https") and len(x) > 6 and x[6] == 1][:n]
 
 
 def look_check(pg, what, stretch=False):
@@ -4397,10 +4397,16 @@ def look_check(pg, what, stretch=False):
 def section_look(b):
     sql("DELETE FROM nets; DELETE FROM caps; DELETE FROM seen;")
     marked = [r["id"] for r in sql("SELECT id FROM games WHERE status = 'listed' AND source <> 'logicers' AND slug <> '' AND frame = 0 AND lang IN ('en', 'es') ORDER BY lang, name LIMIT 4")]
+    langs = ",".join("'" + l + "'" for l in sorted(set(LOOK_LANGS) | {"en", "es"}))
     try:
+        # chat Playlist, 8 Dec 2026: only a game that plays inside Play goes into a list, so for this section every game of its languages
+        # plays inside (each one's frame kept in look_frames and put back after)
+        sql(f"DROP TABLE IF EXISTS look_frames; CREATE TABLE look_frames AS SELECT id, frame FROM games WHERE source <> 'logicers' AND lang IN ({langs}); "
+            f"UPDATE games SET frame = 1 WHERE source <> 'logicers' AND lang IN ({langs});")
         if marked: sql("UPDATE games SET frame = 1 WHERE id IN (" + ",".join("'" + i + "'" for i in marked) + ")")
         section_look_pages(b, marked)
     finally:
+        sql("UPDATE games SET frame = (SELECT f.frame FROM look_frames f WHERE f.id = games.id) WHERE id IN (SELECT id FROM look_frames); DROP TABLE IF EXISTS look_frames;")
         if marked: sql("UPDATE games SET frame = 0 WHERE id IN (" + ",".join("'" + i + "'" for i in marked) + ")")
         sql("DELETE FROM spaces_marks WHERE space IN (SELECT code FROM spaces WHERE name LIKE 'Look check%' OR name IN ('Pausenhofgemeinschaftslieblingsspiele', 'Luokkahuonesanapelikokoelmaharjoitukset')); "
             "DELETE FROM spaces_members WHERE space IN (SELECT code FROM spaces WHERE name LIKE 'Look check%' OR name IN ('Pausenhofgemeinschaftslieblingsspiele', 'Luokkahuonesanapelikokoelmaharjoitukset')); "

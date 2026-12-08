@@ -17,7 +17,8 @@
      9. leave and kick delete a member's marks at once; the key deletes the list whole
     10. the tidy: marks of this month and the last kept; a list nobody opened for 365 days deleted whole; opening keeps it
     11. GET /api/sp/few: the device's lists with their first coins; hidden and gone named apart
-    12. the run's order: the maker's order, listed games only, inside where a game plays inside; portal.js's runNext over it */
+    12. the run's order: those that play inside Play first, then the others, each in the maker's order (chat Playlist, 8 Dec 2026),
+        listed games only, inside where a game plays inside; portal.js's runNext over it */
 import test from "node:test";
 import assert from "node:assert/strict";
 import crypto from "node:crypto";
@@ -37,6 +38,7 @@ async function fresh(extra) {
   resetBrakes();
   setNow(THU);
   await importGames(e, seedGames("en", 6, "words", "Sp").concat(seedGames("es", 2, "maps", "Sp")));
+  await e.DB.prepare("UPDATE games SET frame = 1 WHERE source = 'seed'").run();   // they play inside Play: only such a game goes into a list (chat Playlist)
   const ids = (await rows(e, "SELECT id FROM games WHERE source = 'seed' ORDER BY lang, name")).map((r) => r.id);
   return { e, en: ids.slice(0, 6), es: ids.slice(6) };
 }
@@ -73,9 +75,15 @@ test("1. make: a code, its page and a card; the key never stored plain; every re
   assert.notEqual((await one(e, "SELECT key_hash FROM spaces WHERE code = ?", other.json.code)).key_hash, s.key_hash, "the same key, another list: another hash");
   const card = await one(e, "SELECT kind, game, text, done FROM queue WHERE game = ?", "sp:" + code);
   assert.deepEqual(card, { kind: "space", game: "sp:" + code, text: "made: Class 5B | Our games this week | Ms Aliyeva", done: 0 }, "one card in the queue");
-  /* a game of Logicers' own may be in a list */
+  /* chat Playlist, 8 Dec 2026: only a game that plays inside Play goes into a list; Logicers' own never plays inside Play (its
+     progress would split from logicers.com), and a game whose site does not let Play show it stays out too */
   const lg = (await one(e, "SELECT id FROM games WHERE source = 'logicers' AND lang = 'en' LIMIT 1")).id;
-  assert.ok((await post(e, "make", { key: secret(), lang: "en", name: "With Logicers", games: [lg, en[0]] })).json.ok);
+  const wl = await post(e, "make", { key: secret(), lang: "en", name: "With Logicers", games: [lg, en[0]] });
+  assert.deepEqual([wl.json.e, wl.json.field, wl.json.game], ["nogame", "games", lg], "Logicers' own: not in a list");
+  await e.DB.prepare("UPDATE games SET frame = 0 WHERE id = ?").bind(en[4]).run();
+  const nf = await post(e, "make", { key: secret(), lang: "en", name: "Not here", games: [en[0], en[4]] });
+  assert.deepEqual([nf.json.e, nf.json.game], ["nogame", en[4]], "a game Play may not show: not in a list");
+  await e.DB.prepare("UPDATE games SET frame = 1 WHERE id = ?").bind(en[4]).run();
   /* refusals, each named */
   const no = async (b, e1, field, status) => {
     const x = await post(e, "make", Object.assign({ key: secret(), lang: "en", name: "A list", games: [en[0]] }, b));
@@ -107,7 +115,7 @@ test("1. make: a code, its page and a card; the key never stored plain; every re
   const many = Array.from({ length: 41 }, (_, i) => "g" + i);
   await no({ games: many }, "full", "games", 409);
   assert.equal((await post(e, "make", { key: secret(), lang: "en", name: "A list", games: [en[0]] }, { origin: "https://evil.example.org" })).json.e, "origin", "only Play's own pages");
-  assert.equal((await one(e, "SELECT COUNT(*) AS n FROM spaces")).n, 3, "nothing refused was kept");
+  assert.equal((await one(e, "SELECT COUNT(*) AS n FROM spaces")).n, 2, "nothing refused was kept (the list with Logicers' own is refused now: chat Playlist)");
 });
 
 test("2. a wrong key changes nothing; the right key edits (a card only for its words); add at the end, up to 40", async () => {
@@ -437,6 +445,7 @@ test("11. GET /api/sp/few: the device's lists, each with its name and first coin
   assert.deepEqual((await get(e, "/api/sp/few?c=")).json, { ok: true, lists: [], hidden: [], gone: [] });
   /* 20 lists of 8 games each, all different: more ids than D1 binds in one query (100), read in parts */
   await importGames(e, seedGames("en", 160, "numbers", "Few"));
+  await e.DB.prepare("UPDATE games SET frame = 1 WHERE source = 'seed'").run();   // they play inside Play: only such a game goes into a list (chat Playlist)
   const many = (await rows(e, "SELECT id FROM games WHERE name LIKE 'Few %' ORDER BY id")).map((r) => r.id);
   const codes = [];
   for (let i = 0; i < 20; i++) codes.push((await post(e, "make", { key: secret(), lang: "en", name: "Many " + i, games: many.slice(i * 8, i * 8 + 8) }, { ip: "10.40.0." + i })).json.code);
@@ -446,20 +455,20 @@ test("11. GET /api/sp/few: the device's lists, each with its name and first coin
   assert.deepEqual(big.json.lists[3].coins.map((x) => x.id), many.slice(24, 28));
 });
 
-test("12. the run: the maker's order, listed games only, each with where it opens; portal.js's runNext goes to the first not played today", async () => {
+test("12. the run: the games that play inside Play first, then the others, each in the maker's order (chat Playlist); listed games only, each with where it opens; portal.js's runNext goes to the first not played today", async () => {
   const { e, en, es } = await fresh();
-  await e.DB.prepare("UPDATE games SET frame = 1 WHERE id IN (?, ?)").bind(en[1], es[1]).run();
   const { code } = await make(e, [en[2], en[1], es[1], en[0], es[0]]);
+  await e.DB.prepare("UPDATE games SET frame = 0 WHERE id IN (?, ?, ?)").bind(en[2], en[0], es[0]).run();   // their sites stopped letting Play show them: they stay, last
   await e.DB.prepare("UPDATE games SET status = 'dead' WHERE id = ?").bind(en[0]).run();
   const g = (await get(e, "/api/sp/" + code)).json.space;
   const slugOf = async (id) => (await one(e, "SELECT slug FROM games WHERE id = ?", id)).slug;
-  assert.deepEqual(g.run.map((x) => x.id), [en[2], en[1], es[1], es[0]], "the maker's order; a game off the list left out");
-  assert.deepEqual(g.run.map((x) => x.inside), ["", "/en/g/" + await slugOf(en[1]) + "/play/", "/es/g/" + await slugOf(es[1]) + "/play/", ""], "inside where it plays inside");
+  assert.deepEqual(g.run.map((x) => x.id), [en[1], es[1], en[2], es[0]], "inside first, then the others, each part in the maker's order; a game off the list left out");
+  assert.deepEqual(g.run.map((x) => x.inside), ["/en/g/" + await slugOf(en[1]) + "/play/", "/es/g/" + await slugOf(es[1]) + "/play/", "", ""], "inside where it plays inside");
   assert.ok(g.run.every((x) => /^https:\/\/g\d-(en|es)-sp\.example\.org\/$/.test(x.url)));
-  assert.deepEqual(g.games.map((x) => x.id), g.run.map((x) => x.id));
-  /* the page's Play: the first game, opening as the run opens it */
+  assert.deepEqual(g.games.map((x) => x.id), [en[2], en[1], es[1], es[0]], "the list itself keeps the maker's order (the edit sheet shows it)");
+  /* the page's Play: the first game of the run, opening as the run opens it */
   const p = await get(e, "/s/" + code + "/");
-  assert.match(p.text, new RegExp(`<a class="btn btn-play" id="sp-play" href="${g.run[0].url.replace(/[.]/g, "\\.")}" target="_blank" rel="noopener" data-hit data-game="${en[2]}">`));
+  assert.match(p.text, new RegExp(`<a class="btn btn-play" id="sp-play" href="${g.run[0].inside}" data-hit data-game="${en[1]}">`));
   const data = JSON.parse(/<script type="application\/json" id="pl-data">([\s\S]*?)<\/script>/.exec(p.text)[1]);
   assert.deepEqual(data.run, g.run, "the page carries the run");
   /* portal.js's run-next block, as it stands, over the list's run */
@@ -467,9 +476,9 @@ test("12. the run: the maker's order, listed games only, each with where it open
   const box = vm.createContext({});
   vm.runInContext(src.slice(src.indexOf("/* run-next: from here */"), src.indexOf("/* run-next: to here */")) + "\n;this.runNext = runNext; this.openOf = openOf;", box);
   const t = "2026-11-19";
-  assert.equal(box.runNext(g.run, {}, t).next.id, en[2]);
-  const r2 = box.runNext(g.run, { [en[2]]: t, [en[1]]: t }, t);
-  assert.deepEqual([r2.k, r2.n, r2.next.id], [2, 4, es[1]], "two played today: the third, inside");
-  assert.deepEqual({ ...box.openOf(r2.next) }, { href: g.run[2].inside + "#run", blank: false });
+  assert.equal(box.runNext(g.run, {}, t).next.id, en[1]);
+  const r2 = box.runNext(g.run, { [en[1]]: t, [es[1]]: t }, t);
+  assert.deepEqual([r2.k, r2.n, r2.next.id], [2, 4, en[2]], "the two inside played today: the third, on its own site");
+  assert.deepEqual({ ...box.openOf(r2.next) }, { href: g.run[2].url, blank: true });
   assert.equal(box.runNext(g.run, Object.fromEntries(g.run.map((x) => [x.id, t])), t).next, null, "all played today");
 });

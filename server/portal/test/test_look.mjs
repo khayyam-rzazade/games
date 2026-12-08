@@ -38,6 +38,7 @@ async function fresh() {
   resetBrakes();
   setNow(THU);
   await importGames(e, seedGames("en", 6, "words", "Lk").concat(seedGames("es", 2, "maps", "Lk")));
+  await e.DB.prepare("UPDATE games SET frame = 1 WHERE source = 'seed'").run();   // they play inside Play: only such a game goes into a list (chat Playlist)
   const ids = (await rows(e, "SELECT id FROM games WHERE source = 'seed' ORDER BY lang, name")).map((r) => r.id);
   return { e, en: ids.slice(0, 6), es: ids.slice(6) };
 }

@@ -43,6 +43,7 @@ class Files {                                           // /a/* from portal/a, a
 lib.setNow(Date.now());
 const E = lib.env({ ALLOW_ORIGINS: 'localhost', BRIDGE, ASSETS: new Files(), SITE: PLAY });
 await lib.importGames(E, lib.seedGames('es', 8));
+await E.DB.prepare("UPDATE games SET frame = 1 WHERE source = 'seed'").run();   // they play inside Play: only such a game goes into a list (chat Playlist, 8 Dec 2026)
 const web = http.createServer(async (req, res) => {
   try {
     const chunks = []; for await (const c of req) chunks.push(c);

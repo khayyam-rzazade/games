@@ -421,6 +421,9 @@ export async function wallData(env) {
 /* a game plays inside Play Logicers' own page (/<lang>/g/<slug>/play/) where its site allows a frame (games.frame = 1) and
    nobody turned it off (frame_off); one of Logicers' own games never (its site is ours), nor a game with no page -> the path, or null */
 export const insideOf = (g) => (g && g.status === "listed" && g.source !== "logicers" && g.slug && g.frame === 1 && !g.frame_off ? "/" + g.lang + "/g/" + g.slug + "/play/" : null);
+/* a playlist's order (chat Playlist, 8 Dec 2026; Khayyam: the games that do not let us show them inside Play go down the list): the
+   games that play inside Play first, then the others, each part in the order it had */
+export const insideFirst = (games) => games.filter((g) => insideOf(g)).concat(games.filter((g) => !insideOf(g)));
 
 /* games made in the Logicers Studio (chat Own, 7 Dec 2026; claude/play-lists-6dec.md; studio_in.js): source "studio", the address
    https://by.logicers.com/<maker>/<game>/ (built from two slugs, never taken from the Studio's answer). The Studio frames only the

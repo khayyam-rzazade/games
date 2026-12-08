@@ -1,0 +1,321 @@
+/* Play Logicers, 8 Dec 2026: the playlist the whole way, in Chrome (chat Playlist; claude/play-lists-6dec.md, "Playlist").
+   node portal/tests/playlist.test.mjs        (PL_CHROME=<path to Chrome>, PL_SHOTS=<folder for the pictures>, default /tmp/playlist-shots)
+   The real Worker runs in this process over Node's SQLite and serves Play on 127.0.0.1 with portal/a as it stands; every game is a
+   small stand-in page on its own https address (Chrome is answered for them here). Nothing leaves this computer.
+     - a list of this device's own opens to play from the row beside Yours: straight into the first game of today that plays inside
+       Play, counted; the playlist under the game on a phone (Next game at its end), beside it on a computer (the list's name, each
+       game with its coin and name), the game on screen marked, a tick on each played, an arrow on each that opens on its own site;
+     - Next game goes on through the games that play inside, then opens the others in their own tab; the end says All played today;
+     - Next game pulses after a minute; Yours' run has the same playlist, headed Yours;
+     - a list whose games all open on their own sites stays on its page, its Play ready;
+     - only a game that plays inside Play goes into a list: add to a list in the inside page's bar (a device with no list too), on a
+       tile and a game's page only where the game plays inside, and the New list sheet finds only those;
+     - 320, 390, 1280 wide, light and dark, right to left (Arabic), long words (German): nothing off screen, every tap 44 px, no error. */
+import { createRequire } from "node:module";
+import http from "node:http";
+import fs from "node:fs";
+import path from "node:path";
+import crypto from "node:crypto";
+import { fileURLToPath } from "node:url";
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(HERE, "../..");
+const lib = await import(path.join(ROOT, "server/portal/test/lib.mjs"));
+const require = createRequire(import.meta.url);
+const { chromium } = require("playwright");
+const SHOTS = process.env.PL_SHOTS || "/tmp/playlist-shots";
+fs.mkdirSync(SHOTS, { recursive: true });
+let pass = 0; const fails = [];
+function check(name, ok, detail) { if (ok) { pass++; console.log("  ok  ", name); } else { fails.push(name + (detail !== undefined ? " — " + JSON.stringify(detail) : "")); console.log("  FAIL", name, detail !== undefined ? JSON.stringify(detail).slice(0, 400) : ""); } }
+
+/* ---- Play's Worker in this process ---- */
+const PORT = 4196, PLAY = "http://127.0.0.1:" + PORT;
+class Files {                                           // /a/* from portal/a, as a local run serves them
+  async fetch(req) {
+    const p = new URL(req.url).pathname, f = path.join(ROOT, "portal", p);
+    if (!p.startsWith("/a/") || p.includes("..") || !fs.existsSync(f) || !fs.statSync(f).isFile()) return new Response("not found", { status: 404 });
+    const type = { ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".woff2": "font/woff2" }[path.extname(f)] || "application/octet-stream";
+    return new Response(fs.readFileSync(f), { headers: { "Content-Type": type + "; charset=utf-8" } });
+  }
+}
+lib.setNow(Date.now());
+const E = lib.env({ ALLOW_ORIGINS: "localhost", ASSETS: new Files(), SITE: PLAY });
+const named = (lang, names, kind) => names.map((n, i) => ({ name: n, url: `https://p${i + 1}-${lang}.example.org/`, lang, kind: kind || "words", line: "A new puzzle every day", maker: "", checked: "2026-12-08" }));
+await lib.importGames(E, named("en", ["Morning Words", "Flag Hunt", "Six Letters", "Number Ladder", "City Guess", "Daily Crossword", "Word Chain"])
+  .concat(named("ar", ["كلمة اليوم", "أعلام", "أرقام", "مدن"], "knowledge"))
+  .concat(named("de", ["Wortschatzsuchmaschine", "Flaggenrätselspielplatz", "Zahlenleiterherausforderung"], "words")));
+const idOf = async (name) => (await lib.one(E, "SELECT id, slug FROM games WHERE name = ?", name));
+const ids = {};
+for (const n of ["Morning Words", "Flag Hunt", "Six Letters", "Number Ladder", "City Guess", "Daily Crossword", "Word Chain", "كلمة اليوم", "أعلام", "أرقام", "مدن", "Wortschatzsuchmaschine", "Flaggenrätselspielplatz", "Zahlenleiterherausforderung"]) ids[n] = await idOf(n);
+/* every game plays inside Play when the lists take them (only such a game goes into a list); then the sites of six stop letting Play
+   show them (OFF): they stay in their lists, last, and open on their own sites */
+await E.DB.prepare("UPDATE games SET frame = 1").run();
+const OFF = ["Morning Words", "Six Letters", "City Guess", "كلمة اليوم", "أرقام", "Flaggenrätselspielplatz"];
+await lib.get(E, "/en/");                                    // Logicers' own games are written on the first request
+const key = () => crypto.randomBytes(24).toString("base64url");
+async function makeList(lang, name, games) {
+  const k = key();
+  const r = await lib.call(E, "POST", "/api/sp/make", { key: k, lang, name, games }, { origin: PLAY });
+  if (!r.json || !r.json.ok) throw new Error("make: " + r.text);
+  return { code: r.json.code, key: k };
+}
+const EN_ORDER = ["Morning Words", "Flag Hunt", "Six Letters", "Number Ladder", "City Guess", "Daily Crossword"];
+const en = await makeList("en", "My mornings", EN_ORDER.map((n) => ids[n].id));
+const ar = await makeList("ar", "ألعاب الصباح", ["كلمة اليوم", "أعلام", "أرقام", "مدن"].map((n) => ids[n].id));
+const de = await makeList("de", "Meine Morgenspiele, lange Wörter", ["Flaggenrätselspielplatz", "Wortschatzsuchmaschine", "Zahlenleiterherausforderung"].map((n) => ids[n].id));
+const outOnly = await makeList("en", "Only elsewhere", ["Morning Words", "Six Letters"].map((n) => ids[n].id));
+for (const n of OFF) await E.DB.prepare("UPDATE games SET frame = 0 WHERE id = ?").bind(ids[n].id).run();
+const refused = await lib.call(E, "POST", "/api/sp/make", { key: key(), lang: "en", name: "Refused", games: [ids["Six Letters"].id] }, { origin: PLAY });
+
+const web = http.createServer(async (req, res) => {
+  try {
+    const chunks = []; for await (const c of req) chunks.push(c);
+    const headers = {}; for (const [k, v] of Object.entries(req.headers)) if (typeof v === "string" && !/^(host|connection|content-length)$/i.test(k)) headers[k] = v;
+    headers["CF-Connecting-IP"] = "10.9." + (Math.floor(Math.random() * 250) + 1) + "." + (Math.floor(Math.random() * 250) + 1);
+    const init = { method: req.method, headers, redirect: "manual" };
+    if (chunks.length && req.method !== "GET" && req.method !== "HEAD") init.body = Buffer.concat(chunks);
+    const r = new Request(PLAY + req.url, init);
+    Object.defineProperty(r, "cf", { value: { country: "IT" } });
+    const c = lib.ctx();
+    const out = await lib.worker.fetch(r, E, c);
+    const body = Buffer.from(await out.arrayBuffer());
+    await c.done();
+    const h = {}; out.headers.forEach((v, k) => { h[k] = v; });
+    res.writeHead(out.status, h); res.end(body);
+  } catch (e) { res.writeHead(500, { "Content-Type": "text/plain" }); res.end(String(e && e.stack || e)); }
+});
+await new Promise((r) => web.listen(PORT, "127.0.0.1", r));
+const browser = await chromium.launch({ executablePath: process.env.PL_CHROME || "/usr/bin/google-chrome" });
+
+/* a game: its own small page, on its own address */
+const GAME = (host) => `<!doctype html><html><head><meta name="viewport" content="width=device-width"><style>body{margin:0;font:600 22px system-ui;display:grid;place-items:center;min-height:100vh;background:#fdfaf3;color:#222}b{display:block;font-size:44px;letter-spacing:8px;margin-top:12px}</style></head><body><div>${host.split(".")[0]}<b>W O R D S</b></div></body></html>`;
+async function device(o) {
+  const ctx = await browser.newContext(Object.assign({ locale: "en-GB", timezoneId: "Europe/Rome" }, o.ctx));
+  await ctx.route(/^https:\/\/[a-z0-9-]+\.example\.org\//, (route) => route.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: GAME(new URL(route.request().url()).host) }));
+  await ctx.route(/^https:\/\/logicers\.com\//, (route) => route.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: GAME("logicers") }));
+  await ctx.addInitScript((c) => {
+    if (location.origin !== c.play || sessionStorage.getItem("pl.seeded")) return;
+    sessionStorage.setItem("pl.seeded", "1");
+    if (c.lists) localStorage.setItem("portal.lists", JSON.stringify(c.lists));
+    if (c.mine) localStorage.setItem("portal.mine", JSON.stringify(c.mine));
+  }, { play: PLAY, lists: o.lists || null, mine: o.mine || null });
+  const page = await ctx.newPage(), errors = [];
+  page.on("pageerror", (e) => errors.push("pageerror " + e.message));
+  page.on("console", (m) => { if (m.type() === "error" && !/Failed to load resource/.test(m.text())) errors.push("console " + m.text()); });
+  return { ctx, page, errors };
+}
+const PHONE = { viewport: { width: 390, height: 800 }, isMobile: true, hasTouch: true };
+const SMALL = { viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true };
+const COMPUTER = { viewport: { width: 1280, height: 800 } };
+const own = (l) => ({ v: 1, made: { [l.code]: l.key }, joined: {} });
+const slugOf = (n) => ids[n].slug;
+/* what the inside page shows of the playlist */
+const queue = (page) => page.evaluate(() => {
+  const q = document.querySelector("#in-q"), vis = (el) => !!el && !el.hidden && getComputedStyle(el).display !== "none" && el.getBoundingClientRect().width > 0;
+  const items = [...document.querySelectorAll(".in-q-i")].map((li) => {
+    const a = li.querySelector(".in-q-a"), r = a.getBoundingClientRect();
+    return { name: li.querySelector(".in-q-t").textContent, now: li.classList.contains("is-now"), done: li.classList.contains("is-done"), out: li.classList.contains("is-out"),
+      href: a.getAttribute("href"), blank: a.getAttribute("target") === "_blank", w: Math.round(r.width), h: Math.round(r.height), tick: !!li.querySelector(".in-q-s") };
+  });
+  const go = document.querySelector("#run-q"), bar = document.querySelector("#run"), fin = [...document.querySelectorAll(".in-fin")].filter(vis);
+  return { shown: vis(q), head: (document.querySelector(".in-q-name") || {}).textContent, headHref: (document.querySelector(".in-q-to") || { getAttribute: () => "" }).getAttribute("href"),
+    n: (document.querySelector(".in-q-n") || {}).textContent, items, go: vis(go), goText: go ? go.textContent : "", goHref: go && go.getAttribute("href"), goBlank: go && go.getAttribute("target") === "_blank",
+    bar: vis(bar), barWord: vis(bar && bar.querySelector(".run-w")), fin: fin.length, more: vis(document.querySelector(".in-more")),
+    overflow: document.documentElement.scrollWidth - innerWidth, card: Math.round(document.querySelector(".in-card").getBoundingClientRect().height),
+    off: [...document.querySelectorAll(".in-bar > *, #in-q, #in-q > *")].filter((el) => vis(el)).map((el) => el.getBoundingClientRect()).filter((r) => r.left < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1).length };
+});
+const playedToday = (page) => page.evaluate(() => { const m = JSON.parse(localStorage.getItem("portal.mine") || "{}"); const d = new Date(); const t = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); return Object.keys(m.played || {}).filter((k) => m.played[k] === t); });
+
+try {
+  /* ---------------------------------------------------------------- a phone: the list beside Yours opens to play */
+  console.log("A phone, light (390 × 800)");
+  const A = await device({ ctx: PHONE, lists: own(en) });
+  await A.page.goto(PLAY + "/en/");
+  await A.page.waitForSelector(`li.space-own a.space-a[href="/s/${en.code}/#play"]`, { timeout: 8000 }).catch(() => null);
+  const tileHref = await A.page.locator("li.space-own a.space-a").first().getAttribute("href").catch(() => "");
+  check("the row beside Yours: an own list opens to play", tileHref === `/s/${en.code}/#play`, tileHref);
+  await A.page.locator("li.space-own a.space-a").first().click();
+  await A.page.waitForURL(/\/play\/#run$/, { timeout: 8000 }).catch(() => null);
+  check("straight into the first game that plays inside Play (Flag Hunt)", A.page.url() === `${PLAY}/en/g/${slugOf("Flag Hunt")}/play/#run`, A.page.url());
+  await A.page.waitForSelector("#in-q:not([hidden])", { timeout: 5000 }).catch(() => null);
+  await A.page.waitForTimeout(400);
+  let q = await queue(A.page);
+  check("it counted as a play", (await playedToday(A.page)).includes(ids["Flag Hunt"].id));
+  check("the playlist shows, under the game", q.shown, q);
+  check("its order: inside first, then the others", q.items.map((x) => x.name).join(" | ") === "Flag Hunt | Number Ladder | Daily Crossword | Morning Words | Six Letters | City Guess", q.items.map((x) => x.name));
+  check("the game on screen marked and ticked; the others to come", q.items[0].now && q.items[0].done && q.items.slice(1).every((x) => !x.now && !x.done), q.items);
+  check("those on their own sites carry the arrow and open in a new tab", q.items.slice(3).every((x) => x.out && x.tick && x.blank), q.items.slice(3));
+  check("the next inside opens here, in the run", q.items[1].href === `/en/g/${slugOf("Number Ladder")}/play/#run` && !q.items[1].blank, q.items[1]);
+  check("Next game at the line's end, with its word; the bar's own goes", q.go && /Next game/.test(q.goText) && !q.bar, { go: q.go, text: q.goText, bar: q.bar });
+  check("every coin is a 44 px tap or more", q.items.every((x) => x.w >= 44 && x.h >= 44), q.items.map((x) => [x.w, x.h]));
+  check("nothing off screen, no sideways scroll", q.overflow <= 0 && q.off === 0, q);
+  check("the game keeps most of the screen", q.card >= 560, q.card);
+  await A.page.screenshot({ path: path.join(SHOTS, "phone-390-light.png") });
+  /* Next game, through the run */
+  await A.page.locator("#run-q").click();
+  await A.page.waitForURL(new RegExp(`/en/g/${slugOf("Number Ladder")}/play/#run$`), { timeout: 8000 }).catch(() => null);
+  await A.page.waitForTimeout(400);
+  q = await queue(A.page);
+  check("Next game: Number Ladder, here", A.page.url().endsWith(`/en/g/${slugOf("Number Ladder")}/play/#run`), A.page.url());
+  check("now the second is marked; two ticks", q.items[1].now && q.items.filter((x) => x.done).length === 2, q.items.map((x) => [x.name, x.now, x.done]));
+  await A.page.locator("#run-q").click();
+  await A.page.waitForURL(new RegExp(`/en/g/${slugOf("Daily Crossword")}/play/#run$`), { timeout: 8000 }).catch(() => null);
+  await A.page.waitForTimeout(400);
+  q = await queue(A.page);
+  check("the third inside; Next game now opens Morning Words on its own site, in a new tab", q.goHref === "https://p1-en.example.org/" && q.goBlank, [q.goHref, q.goBlank]);
+  await A.page.screenshot({ path: path.join(SHOTS, "phone-390-third.png") });
+  const [tab] = await Promise.all([A.ctx.waitForEvent("page"), A.page.locator("#run-q").click()]);
+  await tab.waitForLoadState().catch(() => null); await tab.close();
+  await A.page.waitForTimeout(500);
+  q = await queue(A.page);
+  check("back on Play: Morning Words ticked, Next game goes on (Six Letters)", q.items[3].done && q.goHref === "https://p3-en.example.org/", [q.items[3], q.goHref]);
+  for (let i = 0; i < 2; i++) { const [t] = await Promise.all([A.ctx.waitForEvent("page"), A.page.locator("#run-q").click()]); await t.close(); await A.page.waitForTimeout(400); }
+  q = await queue(A.page);
+  check("all played: All played today at the line's end, no Next game", !q.go && q.fin === 1 && q.items.every((x) => x.done), { go: q.go, fin: q.fin });
+  await A.page.screenshot({ path: path.join(SHOTS, "phone-390-all-played.png") });
+  check("no error on the phone", A.errors.length === 0, A.errors);
+  await A.ctx.close();
+
+  /* ---------------------------------------------------------------- Next game asks to be tapped after a minute */
+  console.log("The pulse");
+  const P = await device({ ctx: PHONE, lists: own(en) });
+  await P.page.clock.install();
+  await P.page.goto(PLAY + "/s/" + en.code + "/#play");
+  await P.page.waitForURL(/\/play\/#run$/, { timeout: 8000 }).catch(() => null);
+  await P.page.waitForSelector("#run-q:not([hidden])", { timeout: 5000 }).catch(() => null);
+  check("not before a minute", !(await P.page.locator("#run-q").evaluate((x) => x.classList.contains("is-ready"))));
+  await P.page.clock.runFor(61000);
+  check("after a minute it pulses", await P.page.locator("#run-q").evaluate((x) => x.classList.contains("is-ready") && getComputedStyle(x).animationName === "pl-ready"));
+  await P.ctx.close();
+
+  /* ---------------------------------------------------------------- a computer, light and dark */
+  for (const scheme of ["light", "dark"]) {
+    console.log("A computer, " + scheme + " (1280 × 800)");
+    const C = await device({ ctx: Object.assign({ colorScheme: scheme }, COMPUTER), lists: own(en) });
+    await C.page.goto(PLAY + "/s/" + en.code + "/#play");
+    await C.page.waitForURL(/\/play\/#run$/, { timeout: 8000 }).catch(() => null);
+    await C.page.waitForSelector("#in-q:not([hidden])", { timeout: 5000 }).catch(() => null);
+    await C.page.waitForTimeout(500);
+    const c = await queue(C.page);
+    check(scheme + ": the playlist beside the game, in More's place", c.shown && !c.more, c);
+    check(scheme + ": headed by the list's name, a link back to it, with today's count", c.head === "My mornings" && c.headHref === "/s/" + en.code + "/" && c.n === "1/6", [c.head, c.headHref, c.n]);
+    check(scheme + ": each game with its name", c.items.length === 6 && c.items.every((x) => x.name && x.h >= 44), c.items.map((x) => [x.name, x.h]));
+    check(scheme + ": Next game in the bar, with its word; none under the game", c.bar && c.barWord && !c.go, [c.bar, c.barWord, c.go]);
+    check(scheme + ": nothing off screen", c.overflow <= 0 && c.off === 0, c);
+    await C.page.screenshot({ path: path.join(SHOTS, "computer-1280-" + scheme + ".png") });
+    check(scheme + ": no error", C.errors.length === 0, C.errors);
+    await C.ctx.close();
+  }
+
+  /* ---------------------------------------------------------------- Yours' run has the same playlist */
+  console.log("Yours' run");
+  const today = new Date().toISOString().slice(0, 10);
+  const mine = { v: 1, star: [ids["Six Letters"].id, ids["Flag Hunt"].id, ids["City Guess"].id, ids["Number Ladder"].id], played: {}, streak: { n: 0, last: "" }, week: { w: "", ids: [] }, t: {},
+    g: Object.fromEntries(["Six Letters", "Flag Hunt", "City Guess", "Number Ladder"].map((n) => [ids[n].id, ["en", ids[n].slug, n, ""]])) };
+  const Y = await device({ ctx: COMPUTER, mine });
+  await Y.page.goto(PLAY + "/en/");
+  await Y.page.waitForSelector("#run:not([hidden])", { timeout: 8000 }).catch(() => null);
+  const [club] = await Promise.all([Y.ctx.waitForEvent("page"), Y.page.locator("#run").click()]);   // Logicers' own first, on logicers.com
+  check("Yours' run: Logicers' first game opens on logicers.com, in its own tab", /^https:\/\/logicers\.com\//.test(club.url()), club.url());
+  await club.close();
+  await Y.page.waitForTimeout(300);
+  await Y.page.locator("#run").click();
+  await Y.page.waitForURL(/\/play\/#run$/, { timeout: 8000 }).catch(() => null);
+  await Y.page.waitForSelector("#in-q:not([hidden])", { timeout: 5000 }).catch(() => null);
+  await Y.page.waitForTimeout(400);
+  const y = await queue(Y.page);
+  const yNames = y.items.map((x) => x.name);
+  check("Yours' run: headed Yours, back to the language's page", y.head === "Yours" && y.headHref === "/en/", [y.head, y.headHref]);
+  check("Yours' run: Logicers' first game first (Same Energy), then Yours inside, then the others", yNames[0] === "Same Energy" && yNames.slice(1).join(" | ") === "Flag Hunt | Number Ladder | Six Letters | City Guess", yNames);
+  void today;
+  await Y.page.screenshot({ path: path.join(SHOTS, "computer-1280-yours.png") });
+  check("Yours: no error", Y.errors.length === 0, Y.errors);
+  await Y.ctx.close();
+
+  /* ---------------------------------------------------------------- a list whose games all open on their own sites */
+  console.log("A list with no game that plays inside");
+  const O = await device({ ctx: PHONE, lists: own(outOnly) });
+  await O.page.goto(PLAY + "/s/" + outOnly.code + "/#play");
+  await O.page.waitForTimeout(800);
+  check("it stays on the list's page, #play taken out", O.page.url() === PLAY + "/s/" + outOnly.code + "/", O.page.url());
+  check("its Play is ready", await O.page.locator("#sp-play").evaluate((x) => x.classList.contains("is-ready")));
+  check("nothing counted", (await playedToday(O.page)).length === 0);
+  await O.page.screenshot({ path: path.join(SHOTS, "phone-390-list-ready.png") });
+  await O.ctx.close();
+
+  /* ---------------------------------------------------------------- only games that play inside Play go into a list */
+  console.log("Only games that play inside Play, and add to a list while playing");
+  check("the server refuses a game Play may not show", refused.json && refused.json.e === "nogame", refused.json);
+  for (const [w, ctx] of [[390, PHONE], [320, SMALL]]) {
+    const S = await device({ ctx, lists: own(en) });
+    await S.page.goto(PLAY + "/en/g/" + slugOf("Word Chain") + "/play/");
+    await S.page.waitForTimeout(500);
+    const bar = await S.page.evaluate(() => {
+      const R = (e) => e.getBoundingClientRect(), vis = (e) => !!e && R(e).width > 0 && getComputedStyle(e).display !== "none";
+      const parts = [".back", ".in-brand", ".in-sep", ".in-coin", ".in-name-t", ".in-sp", ".in-open"].map((s) => document.querySelector(s)).filter(vis).map(R).sort((a, b) => a.left - b.left);
+      let over = false; for (let i = 1; i < parts.length; i++) if (parts[i].left < parts[i - 1].right - 1) over = true;
+      const b = document.querySelector(".in-sp"), r = R(b), nm = R(document.querySelector(".in-name-t"));
+      return { over, w: Math.round(r.width), h: Math.round(r.height), name: Math.round(nm.width), out: parts.some((p) => p.right > innerWidth + 1), label: b.getAttribute("aria-label") };
+    });
+    check(w + ": add to a list in the bar, 44 px, a name, nothing meets, the game's name still shows", !bar.over && !bar.out && bar.w >= 44 && bar.h >= 44 && bar.label === "Lists" && bar.name >= 40, bar);
+    if (w === 390) {
+      await S.page.locator(".in-sp").click();
+      await S.page.waitForSelector("dialog.sheet-spa[open] button.sp-li[data-code]:not([aria-busy])", { timeout: 8000 }).catch(() => null);
+      await S.page.screenshot({ path: path.join(SHOTS, "phone-390-add-while-playing.png") });
+      await S.page.locator(`dialog.sheet-spa[open] button.sp-li[data-code="${en.code}"]`).click();
+      await S.page.waitForTimeout(800);
+      const pressed = await S.page.locator(`dialog.sheet-spa[open] button.sp-li[data-code="${en.code}"]`).getAttribute("aria-pressed");
+      const now = (await lib.get(E, "/api/sp/" + en.code)).json.space.games.map((g) => g.name);
+      check("tapped while playing: Word Chain is in My mornings", pressed === "true" && now.includes("Word Chain"), [pressed, now]);
+    }
+    check(w + ": no error", S.errors.length === 0, S.errors);
+    await S.ctx.close();
+  }
+  /* a device with no list yet: the sheet offers New list with the game */
+  const N = await device({ ctx: PHONE });
+  await N.page.goto(PLAY + "/en/g/" + slugOf("Flag Hunt") + "/play/");
+  await N.page.waitForTimeout(400);
+  await N.page.locator(".in-sp").click();
+  await N.page.waitForSelector("dialog.sheet-spa[open] .sp-new-b", { timeout: 8000 }).catch(() => null);
+  check("no list yet: New list, with this game", await N.page.locator("dialog.sheet-spa[open] .sp-new-b").isVisible().catch(() => false));
+  await N.ctx.close();
+  /* tiles and a game's page, on a computer that holds a list's key; the New list sheet's search */
+  const T = await device({ ctx: COMPUTER, lists: own(en) });
+  await T.page.goto(PLAY + "/en/");
+  await T.page.waitForTimeout(800);
+  const tiles = await T.page.evaluate(() => [...document.querySelectorAll("li.tile[data-game]:not(.space-tile)")].filter((li) => li.querySelector(".tile-sp")).map((li) => [li.querySelector(".tile-name").textContent, !!li.getAttribute("data-inside")]));
+  check("tiles: add to a list only on games that play inside Play", tiles.length > 0 && tiles.every((x) => x[1]) && !tiles.some((x) => /Six Letters|Morning Words|City Guess/.test(x[0])), tiles);
+  await T.page.goto(PLAY + "/en/g/" + slugOf("Six Letters") + "/");
+  check("a game's page that plays elsewhere: no add to a list", (await T.page.locator("article.game [data-sp-add]").count()) === 0);
+  await T.page.goto(PLAY + "/en/");
+  await T.page.locator("[data-sp-new]").click();
+  await T.page.waitForSelector("dialog.sheet-spm[open] input.sp-q", { timeout: 8000 }).catch(() => null);
+  const q1 = T.page.locator("dialog.sheet-spm[open] input.sp-q");
+  const find = async (t) => { await q1.fill(t); await T.page.waitForTimeout(700); return T.page.evaluate(() => [...document.querySelectorAll("dialog.sheet-spm[open] .sp-r .sp-r-n")].map((x) => x.textContent)); };
+  const f1 = await find("Six"), f2 = await find("Flag");
+  check("New list's search: a game that plays elsewhere is not offered, one that plays inside is", !f1.includes("Six Letters") && f2.includes("Flag Hunt"), [f1, f2]);
+  check("tiles and sheets: no error", T.errors.length === 0, T.errors);
+  await T.ctx.close();
+
+  /* ---------------------------------------------------------------- right to left, long words, a small phone */
+  for (const [name, list, ctx] of [["Arabic, 390", ar, PHONE], ["Arabic, 1280, dark", ar, Object.assign({ colorScheme: "dark" }, COMPUTER)], ["German, 320", de, SMALL], ["German, 1280", de, COMPUTER]]) {
+    console.log(name);
+    const D = await device({ ctx, lists: own(list) });
+    await D.page.goto(PLAY + "/s/" + list.code + "/#play");
+    await D.page.waitForURL(/\/play\/#run$/, { timeout: 8000 }).catch(() => null);
+    await D.page.waitForSelector("#in-q:not([hidden])", { timeout: 5000 }).catch(() => null);
+    await D.page.waitForTimeout(500);
+    const d = await queue(D.page);
+    check(name + ": the playlist shows, nothing off screen", d.shown && d.overflow <= 0 && d.off === 0, d);
+    check(name + ": every tap 44 px or more", d.items.every((x) => x.w >= 44 && x.h >= 44), d.items.map((x) => [x.w, x.h]));
+    if (ctx === SMALL || ctx === PHONE) check(name + ": Next game there, the game still big", d.go && d.card >= (ctx === SMALL ? 430 : 560), [d.go, d.card]);
+    await D.page.screenshot({ path: path.join(SHOTS, name.replace(/[^a-z0-9]+/gi, "-").toLowerCase() + ".png") });
+    check(name + ": no error", D.errors.length === 0, D.errors);
+    await D.ctx.close();
+  }
+} finally {
+  await browser.close();
+  web.close();
+}
+console.log(`\n${pass} passed, ${fails.length} failed` + (fails.length ? ":\n  " + fails.join("\n  ") : ""));
+console.log("pictures: " + SHOTS);
+process.exit(fails.length ? 1 : 0);

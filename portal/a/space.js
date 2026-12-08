@@ -58,7 +58,8 @@
     var lg = !!g.logicers, l = LANG_OK.test(g.lang || "") ? g.lang : lang || LANG;
     return { id: g.id, name: g.name, kind: P.KIND_OK.test(g.kind || "") ? g.kind : "other", ring: /^t\d{1,2}$/.test(g.ring || "") ? g.ring : P.ringOf(g.id),
       pic: !lg && PIC.test(g.pic || "") ? g.pic : "", logo: lg && LOGO.test(g.logo || "") ? g.logo : "", logicers: lg, lang: l,
-      slug: !lg && /^[a-z0-9-]{1,64}$/.test(g.slug || "") ? g.slug : "", url: P.SAFE.test(g.url || "") ? g.url : "" };
+      slug: !lg && /^[a-z0-9-]{1,64}$/.test(g.slug || "") ? g.slug : "", url: P.SAFE.test(g.url || "") ? g.url : "",
+      inside: !lg && !!g.inside };                         // it plays inside Play: only such a game goes into a list (chat Playlist)
   }
   function coin(g) { return P.spCoin({ id: g.id, kind: g.kind, ring: g.ring, pic: g.pic, logo: g.logo }); }
   /* a code box, as the claim's: the text, left to right, and Copy (Copied for a moment) */
@@ -130,7 +131,7 @@
         if (!Array.isArray(x) || !P.GAME_ID.test(x[0] || "") || typeof x[2] !== "string") return;
         var lg = P.SAFE.test(x[1] || ""), kind = P.KIND_OK.test(x[4] || "") ? x[4] : "other";
         if (!lg && !/^[a-z0-9-]{1,64}$/.test(x[1] || "")) return;
-        var g = shape({ id: x[0], slug: lg ? "" : x[1], url: lg ? x[1] : "", name: x[2], kind: kind, logicers: lg, pic: lg ? "" : x[5], logo: lg ? x[5] : "", lang: l }, l);
+        var g = shape({ id: x[0], slug: lg ? "" : x[1], url: lg ? x[1] : "", name: x[2], kind: kind, logicers: lg, pic: lg ? "" : x[5], logo: lg ? x[5] : "", lang: l, inside: x[6] === 1 }, l);
         if (g) out.push({ i: i, f: P.foldGame(x[2], x[3], w("cat." + kind), l), g: g });
       });
       return out;
@@ -264,7 +265,7 @@
       namesOf(findLang).then(function (list) {
         if (ask !== asked) return;
         var hits = [];
-        list.forEach(function (x) { var r = P.rankOf(x.f, qq); if (r >= 0) hits.push({ r: r, i: x.i, g: x.g }); });
+        list.forEach(function (x) { if (!x.g.inside) return; var r = P.rankOf(x.f, qq); if (r >= 0) hits.push({ r: r, i: x.i, g: x.g }); });   // only games that play inside Play (chat Playlist)
         hits.sort(function (a, b) { return a.r - b.r || a.i - b.i; });
         P.clear(res);
         hits.slice(0, FIND_MAX).forEach(function (x) {
@@ -300,7 +301,7 @@
       yoursGames().then(function (list) {
         busy(yours, false);
         clearErr(f);
-        list.forEach(function (g) { add(g); });
+        list.forEach(function (g) { if (g.inside) add(g); });   // Yours' games that play inside Play (chat Playlist)
         paintPicked();
       });
     });
@@ -439,10 +440,13 @@
       }).catch(function () { fullAsk = null; return null; });
       return fullAsk;
     }
-    /* the run: the list's listed games in the maker's order (the Worker's), each where it opens */
+    /* the run: the list's listed games in the Worker's order (those that play inside Play first: chat Playlist), each where it opens,
+       with its name and coin for the playlist beside the game on the inside page */
     function runList() {
+      var str = function (x, n) { return typeof x === "string" ? x.slice(0, n) : ""; };
       return (Array.isArray(D.run) ? D.run : []).filter(function (p) { return p && P.GAME_ID.test(p.id || "") && P.SAFE.test(p.url || ""); })
-        .map(function (p) { return { id: p.id, url: p.url, inside: P.INSIDE.test(p.inside || "") ? p.inside : "", lang: LANG_OK.test(p.lang || "") ? p.lang : LANG }; });
+        .map(function (p) { return { id: p.id, url: p.url, inside: P.INSIDE.test(p.inside || "") ? p.inside : "", lang: LANG_OK.test(p.lang || "") ? p.lang : LANG,
+          name: str(p.name, 80), kind: str(p.kind, 12), ring: str(p.ring, 3), pic: str(p.pic, 80), logo: str(p.logo, 12) }; });
     }
     var holdAt = 0;
     function paintRun() {
@@ -473,11 +477,17 @@
     }
     /* a tap on Play: the run is handed to the inside page (its Next game reads it: any language, back to this list), and the link
        keeps its address while the tab it opens takes it; then it moves on to the next game */
+    function handOver() {
+      var list = runList();
+      if (list.length) P.put("portal.run", JSON.stringify({ lang: LANG, day: P.localDay(), list: list, sp: code, name: String(sp.name || "").slice(0, 40) }));
+    }
+    var outAt = 0;                                           // when a game of the run last opened on its own site, in a new tab
     doc.addEventListener("click", function (e) {
       var a = P.closest(e.target, "#sp-play, a.sp-coin");
       if (!a) return;
-      var list = runList();
-      if (list.length) P.put("portal.run", JSON.stringify({ lang: LANG, day: P.localDay(), list: list, sp: code, name: String(sp.name || "").slice(0, 40) }));
+      handOver();
+      if (a.getAttribute("target") === "_blank") outAt = Date.now();
+      if (play) play.classList.remove("is-ready");
       holdAt = Date.now() + 120;
       window.setTimeout(paintRun, 150);
     }, true);
@@ -763,8 +773,8 @@
     });
 
     /* ---- start: a key in the address (the edit link) is kept once the server says it opens this list, then taken out ---- */
-    var hk = /^#k=([A-Za-z0-9_-]{32})$/.exec(window.location.hash), isNew = window.location.hash === "#new";
-    if (hk || isNew) { try { window.history.replaceState(null, "", window.location.pathname + window.location.search); } catch (e) { /* stays */ } }
+    var hk = /^#k=([A-Za-z0-9_-]{32})$/.exec(window.location.hash), isNew = window.location.hash === "#new", goPlay = window.location.hash === "#play";
+    if (hk || isNew || goPlay) { try { window.history.replaceState(null, "", window.location.pathname + window.location.search); } catch (e) { /* stays */ } }
     if (hk) {
       P.post("/api/sp/table", { code: code, key: hk[1], day: P.localDay() }).then(function (j) {
         if (!j || !j.ok) return;
@@ -774,11 +784,26 @@
     }
     paintActs();
     paintRun();
+    /* the playlist (chat Playlist, 8 Dec 2026): /s/<code>/#play (this device's own or joined list beside Yours) goes straight into the
+       first game of today not played yet where it plays inside Play, as a tap on Play would (it counts; the inside page has the list
+       beside the game and Next game). A game that opens on its own site needs a tap (a browser stops a tab opened without one), so
+       the page stays with Play ready; all played, the page stays. */
+    if (goPlay && play && !play.hidden && P.played) {
+      var first = P.runNext(runList(), P.readMine().played, P.localDay()).next;
+      if (first && first.inside && play.getAttribute("href") === first.inside + "#run") {
+        handOver();
+        P.played(play);
+        window.location.replace(first.inside + "#run");
+        return;
+      }
+      play.classList.add("is-ready");
+    }
     loadTable();
     if (isNew) keepLink();
     doc.addEventListener("visibilitychange", function () {
       if (doc.visibilityState !== "visible") return;
       paintActs(); paintRun();
+      if (play && outAt && Date.now() - outAt > 15000 && !play.hidden) { outAt = 0; play.classList.remove("is-ready"); void play.offsetWidth; play.classList.add("is-ready"); }   // back from a game on its own site: the next one is ready
       if (Date.now() - tableAt > 20000) loadTable();
     });
   }

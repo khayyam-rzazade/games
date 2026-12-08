@@ -29,7 +29,7 @@
                     kept: the brakes as Play's others (util.js BRAKE sp*), SP.perAddress lists a day from one address (nets),
                     SP.perDay a day over everyone (caps). */
 import { json, bad, clock, utcDay, dayAdd, DAY, brake, spent, mac, same, hashReady, cleanText, netHash, ring, isRobot } from "./util.js";
-import { one, all, run, st, rowsOf, KINDS, capOk, queueRow, netStmt, changed, insideOf, isDaily, picUrl, lgLogo } from "./db.js";
+import { one, all, run, st, rowsOf, KINDS, capOk, queueRow, netStmt, changed, insideOf, insideFirst, isDaily, picUrl, lgLogo } from "./db.js";
 import { isLang, LANG } from "./langs.js";
 import { blockText } from "./check.js";
 import { CSP_PUBLIC } from "./pages.js";
@@ -156,10 +156,16 @@ export function shapeGame(site, g) {
     page: lg || !g.slug ? null : site + "/" + g.lang + "/g/" + g.slug + "/", ring: ring(g.id), pic: lg ? null : picUrl(g), logo: lg ? lgLogo(g) : null,
     inside: insideOf(g), daily: isDaily(g) ? 1 : 0, logicers: lg };
 }
-/* the run (Play on the list's page): the list's listed games in the maker's order, each with where it opens: its inside page
-   where it plays inside Play (the inside page offers Next game), else its own site in a new tab while the run waits. The device
-   leaves out the games it played today (portal.js runNext over this list). */
-export const runOf = (games) => games.map((g) => ({ id: g.id, url: g.url, inside: insideOf(g) || "", lang: g.lang }));
+/* the run (Play on the list's page): the list's listed games, each with where it opens: its inside page where it plays inside Play
+   (the inside page offers Next game), else its own site in a new tab while the run waits. The device leaves out the games it played
+   today (portal.js runNext over this list). The playlist (chat Playlist, 8 Dec 2026): the games that play inside Play first, then the
+   others, each part in the maker's order (db.js insideFirst); each game carries its name and coin (kind, ring colour, logo), so the
+   inside page can show the rest of the list beside the game without asking the server. */
+export const runOf = (games) => insideFirst(games).map((g) => {
+  const lg = g.source === "logicers";
+  return { id: g.id, url: g.url, inside: insideOf(g) || "", lang: g.lang, name: g.name, kind: KINDS.includes(g.kind) ? g.kind : "other",
+    ring: ring(g.id), pic: lg ? "" : picUrl(g) || "", logo: lg ? lgLogo(g) || "" : "" };
+});
 /* a list as GET /api/sp/<code> gives it */
 function view(env, s, games, members) {
   const site = siteOf(env);
@@ -174,7 +180,10 @@ export function embedCode(site, s) {
 }
 
 /* ---- the fields of make and edit -> { set } | { e, field, game? } ---- */
-async function fieldsOf(env, b, lang, fresh) {
+/* kept: the games already in the list (Edit). Chat Playlist, 8 Dec 2026 (Khayyam: "only games that can be played within the Play may
+   be added, not others"): a game comes into a list only where it plays inside Play (db.js insideOf); one already in it stays, even
+   if its site has since stopped allowing it (the run puts it last) */
+async function fieldsOf(env, b, lang, fresh, kept) {
   const set = {};
   if (fresh || b.name !== undefined) { const r = textOf(b.name, 1, SP.name, lang, "name"); if (r.e) return r; set.name = r.v; }
   if (b.line !== undefined) { const r = textOf(b.line, 0, SP.line, lang, "line"); if (r.e) return r; set.line = r.v; }
@@ -188,7 +197,8 @@ async function fieldsOf(env, b, lang, fresh) {
     const ids = [...new Set(b.games)];
     if (ids.length < 1 || ids.some((x) => typeof x !== "string" || !GAME.test(x))) return { e: "field", field: "games" };
     if (ids.length > SP.games) return { e: "full", field: "games" };
-    const have = new Set((await gamesOf(env, ids)).map((g) => g.id));
+    const keep = new Set(kept || []);
+    const have = new Set((await gamesOf(env, ids)).filter((g) => insideOf(g) || keep.has(g.id)).map((g) => g.id));
     const miss = ids.find((x) => !have.has(x));
     if (miss) return { e: "nogame", field: "games", game: miss };
     set.games = JSON.stringify(ids);
@@ -231,7 +241,7 @@ export async function spEdit(env, req, b) {
   const o = await find(env, req, b.code);
   if (o.r) return o.r;
   if (!(await keyOk(env, req, o.s, b.key))) return bad("key", 403);
-  const f = await fieldsOf(env, b, o.s.lang, false);
+  const f = await fieldsOf(env, b, o.s.lang, false, gamesIn(o.s));
   if (f.e) return refuse(f);
   const keys = Object.keys(f.set).filter((k) => f.set[k] !== o.s[k]);
   if (!keys.length) return json({ ok: true });
@@ -251,7 +261,7 @@ export async function spAdd(env, req, b) {
   const ids = gamesIn(o.s);
   if (ids.includes(b.game)) return json({ ok: true, n: ids.length });
   if (ids.length >= SP.games) return bad("full", 409, { field: "games" });
-  if (!(await gamesOf(env, [b.game])).length) return bad("nogame", 400, { field: "games", game: b.game });
+  if (!(await gamesOf(env, [b.game])).some((g) => insideOf(g))) return bad("nogame", 400, { field: "games", game: b.game });   // only a game that plays inside Play (chat Playlist)
   ids.push(b.game);
   await run(env, "UPDATE spaces SET games = ?, edited = ? WHERE code = ?", JSON.stringify(ids), clock(), o.s.code);
   return json({ ok: true, n: ids.length });

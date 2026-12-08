@@ -36,6 +36,7 @@ test("1. a school's old links do not shut its lists: 100 unknown codes from one 
   resetBrakes();
   setNow(Date.UTC(2026, 10, 19, 9, 0));
   await importGames(e, seedGames("en", 3, "words", "Qs"));
+  await e.DB.prepare("UPDATE games SET frame = 1 WHERE source = 'seed'").run();   // they play inside Play: only such a game goes into a list (chat Playlist)
   const ids = (await rows(e, "SELECT id FROM games WHERE source = 'seed'")).map((r) => r.id);
   const made = await call(e, "POST", "/api/sp/make", { key: secret(), lang: "en", name: "Class 7A", games: ids });
   assert.ok(made.json.ok, made.text);
@@ -88,6 +89,7 @@ test("4. a school of many teachers: 50 new lists a day from one address, the 51s
   resetBrakes();
   setNow(Date.UTC(2026, 10, 19, 9, 0));
   await importGames(e, seedGames("en", 2, "words", "Qt"));
+  await e.DB.prepare("UPDATE games SET frame = 1 WHERE source = 'seed'").run();   // they play inside Play: only such a game goes into a list (chat Playlist)
   const ids = (await rows(e, "SELECT id FROM games WHERE source = 'seed'")).map((r) => r.id);
   assert.equal(SP.perAddress, 50);
   const school = "10.67.0.1";
