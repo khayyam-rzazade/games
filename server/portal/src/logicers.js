@@ -80,4 +80,11 @@ export function lgForGame(lang, info, kind) {
   const r = lgShown(lang, info);
   return r.filter((g) => g.kind === kind).concat(r.filter((g) => g.kind !== kind)).slice(0, GAME_LG);
 }
+/* Logicers' own games inside Play (chat Stay, 9 Dec 2026; Khayyam's D1 "yes", claude/play-stay-9dec.md): they have no page here, so
+   only an inside page, /<page's language>/g/lg-<key>/play/, playing the game of the page's row (its own language where Logicers has
+   it, else English) in its embed mode (?embed=1, the slim layout of 8 Nov). A maker's game whose slug is the same keeps its address
+   (index.js reads the slug first). The key from a row of LOGICERS or the games table (id "lg-<key>-<lang>"). */
+export const lgKey = (g) => { const k = g && (g.key || (/^lg-([a-z0-9]+)-[a-z]{2,3}(?:-[a-z]{4})?$/.exec(g.id || "") || [])[1]); return k && LG_GAMES.some((x) => x.key === k) ? k : null; };
+export const lgInside = (lang, g) => { const k = lgKey(g); return k ? "/" + lang + "/g/lg-" + k + "/play/" : null; };
+export const lgEmbed = (u) => u + (u.includes("?") ? "&" : "?") + "embed=1";
 export const LG_HOME = (lang) => SITE + "/" + (LG_LANGS.includes(lang) && lang !== "en" ? lang + "/" : "");

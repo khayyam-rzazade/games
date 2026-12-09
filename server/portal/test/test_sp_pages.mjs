@@ -187,7 +187,7 @@ test("4. featured: on its language's page, in its sitemap, indexed; not when hid
   assert.match(row[0], /<span class="row-t">Lists<\/span>/);
   assert.match(row[0], new RegExp(`<li class="tile t\\d+ is-0 space-tile"><a class="tile-a space-a" href="/s/${a.code}/">`)); assert.match(row[0], /<a class="tile-name space-t" href="[^"]+" tabindex="-1" aria-hidden="true" dir="auto">Best of English<\/a>/);
   assert.doesNotMatch(row[0], /Not featured|Lo mejor/, "only the featured lists of this language");
-  assert.ok(en1.text.indexOf('id="row-mine"') < en1.text.indexOf("row-spaces") && en1.text.indexOf("row-spaces") < en1.text.indexOf("row-lg"), "under Yours, before From Logicers");
+  assert.ok(en1.text.indexOf('id="row-mine"') < en1.text.indexOf("row-lg") && en1.text.indexOf("row-lg") < en1.text.indexOf("row-spaces"), "under Yours and From Logicers (chat Stay)");
   const map = await get(e, "/en/sitemap.xml");
   assert.match(map.text, new RegExp(`<loc>${SITE}/s/${a.code}/</loc><lastmod>2026-11-19</lastmod>`));
   assert.doesNotMatch(map.text, new RegExp(b.code + "|" + c.code));

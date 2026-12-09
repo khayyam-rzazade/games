@@ -1026,7 +1026,7 @@ a.in-q-a:hover .in-q-c, a.in-s-a:hover .in-s-c { transform: translateY(-1px); }
 .run-done.in-q-go { min-block-size: 44px; padding-inline: 14px 16px; }
 .in-q-a:focus-visible, .in-s-a:focus-visible, .in-q-to:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .in.has-q .in-main { flex-direction: column; gap: 6px; }
-@media (max-width: 1099px) { .in.has-q .in-bar .in-run { display: none; } }
+@media (max-width: 1099px) { .in.has-q .in-bar .in-run, .in.has-strip .in-bar .in-run { display: none; } }   /* the line's own Next game takes its place (chat Stay) */
 @media (min-width: 768px) {
   .in-bar .run-w { display: inline; }
   .in.has-q .in-main { gap: 12px; }
@@ -1235,3 +1235,37 @@ a.in-q-a:hover .in-q-c, a.in-s-a:hover .in-s-c { transform: translateY(-1px); }
 .tile:has(.tile-sp:focus-visible) .tile-kind { visibility: hidden; }
 @media (hover: hover) { .tile:hover .tile-sp { opacity: 1; transform: translateY(-3px); } }
 @media (hover: none) { .tile-sp { display: none; } }
+
+/* ---- chat Stay, 9 Dec 2026 (claude/play-stay-9dec.md): Play, Next game and + on every page ---- */
+/* the next game's coin in its button (S1) */
+.run.has-c > svg.ico { display: none; }
+.run .run-c.sp-mc { flex: none; inline-size: 24px; margin-inline-start: -6px; border-width: 1.5px; background: var(--card); }
+/* a Random game: the rail's last tile, the line's last coin, beside All played (S2) */
+.in-more-dice { inline-size: 100%; margin-block-start: 14px; margin-inline-start: 0; }
+.in-s .in-dice, .in-q .in-dice { margin-inline-start: 0; }
+.run-dice { margin-inline-start: 8px; }
+@media (max-width: 767px) {
+  .in-s .in-dice, .in-q .in-dice { inline-size: 44px; padding-inline: 0; }
+  .in-s .in-dice .run-w, .in-q .in-dice .run-w { display: none; }
+}
+/* + while playing: Save, filled when kept (S3). On the narrowest phones, a device that also shows the list button gives up Play's
+   name in the bar (back stays) so the game's name keeps its room */
+@media (max-width: 359px) { .in-bar:has(.in-sp[data-sp-add]:not([hidden])) :is(.in-brand, .in-sep) { display: none; } }
+.in-save[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.in-save[aria-pressed="true"] .in-save-off, .in-save:not([aria-pressed="true"]) .in-save-on { display: none; }
+/* Yours: its "+" coins (S4); Share (S6) */
+.mine-share { flex: none; display: inline-flex; align-items: center; justify-content: center; inline-size: 44px; block-size: 44px; margin-inline-start: auto; padding: 0; border: 1.5px solid var(--line); border-radius: 999px; background: none; color: var(--ink); cursor: pointer; }
+.mine-share:hover { border-color: var(--ink); }
+.mine-share .ico { inline-size: 18px; block-size: 18px; }
+.mine-share:not([hidden]) ~ .run, .mine-share:not([hidden]) ~ .run-done { margin-inline-start: 8px; }
+.mine-share:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.pick-i { position: absolute; inset-block-start: 8px; inset-inline-end: 8px; inline-size: 26px; block-size: 26px; padding: 5px; border-radius: 999px; background: var(--ink); color: var(--bg); stroke-width: 3; box-shadow: 0 0 0 2px var(--card); }
+.is-pick li.is-star .tile-a { box-shadow: 0 0 0 2.5px var(--ink); }
+/* the thumb's Play (S7): fixed at the bottom of a phone's screen, gone while a sheet is open */
+.run-f { display: none; }
+@media (max-width: 767px) {
+  .pl-lang #run:not([hidden]), .pl-lang .dice-fin:not([hidden]), .run-f:not([hidden]) { display: inline-flex; position: fixed; z-index: 30; inset-inline-end: 16px; inset-block-end: calc(16px + env(safe-area-inset-bottom)); min-block-size: 52px; padding-inline: 18px 22px; font-size: 16px; box-shadow: 0 12px 28px -12px rgba(0, 0, 0, .55), 0 0 0 3px var(--bg); }
+  .pl-lang #run .ico, .run-f .ico { inline-size: 16px; block-size: 16px; }
+  body:has(dialog[open]) #run, body:has(dialog[open]) .dice-fin, body:has(dialog[open]) .run-f { display: none !important; }
+  .pl-lang .main, .pl-kind .main, .pl-game .main, .pl-game .game { padding-block-end: 92px; }
+}

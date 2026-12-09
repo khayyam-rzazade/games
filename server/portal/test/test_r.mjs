@@ -86,7 +86,7 @@ test("2. right to left: the 90 days and the countries from the right, Play's tri
   assert.match(ta, /<svg class="nums-cb"[^>]*><rect x="\d+" width="\d+" height="4" rx="2"><\/rect><\/svg>/);
   assert.match(te, /<svg class="nums-cb"[^>]*><rect width="100" height="4" rx="2"><\/rect><\/svg>/, "left to right as before");
   for (const t of [ta, te]) {
-    assert.match(t, /<a class="btn btn-play"[^>]*><svg class="ico" aria-hidden="true" focusable="false"><use href="[^"]+#i-play"><\/use><\/svg>/, "Play's triangle has no ico-flip");
+    assert.match(t, /<a class="btn btn-play"[^>]*><svg class="ico" aria-hidden="true" focusable="false"><use href="[^"]+#i-(?:play|out)"><\/use><\/svg>/, "Play's triangle (or the arrow of a game on its own site, chat Stay) has no ico-flip");
     assert.match(t, /<h1 class="game-name" dir="auto">/);
     assert.match(t, /<a class="game-maker game-maker-a" href="[^"]+" dir="auto">100 of Us Team<\/a>/);
     assert.match(t, /<input name="url" type="url"[^>]* dir="ltr">/);

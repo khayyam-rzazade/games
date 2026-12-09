@@ -27,6 +27,7 @@ import { newCode, SP } from "../src/spaces.js";
 import { CONTACT } from "../src/pages.js";
 import { MAILER } from "../src/admin.js";
 import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const secret = () => crypto.randomBytes(24).toString("base64url");
@@ -111,6 +112,16 @@ function siteFiles(dir, out = []) {
   }
   return out;
 }
+/* the files the repo holds or will hold (9 Dec 2026): what git tracks and what it would add, never what it ignores. The Mac's r/
+   workshop is ignored by git (.gitignore, "/r/*") and never published, so its notes may name the Gmail. Without git: the walk. */
+function repoFiles() {
+  try {
+    const all = execFileSync("git", ["ls-files", "-z", "--cached", "--others", "--exclude-standard"], { cwd: REPO, encoding: "utf8", maxBuffer: 1 << 26 }).split("\0").filter(Boolean);
+    if (all.length) return all.filter((f) => /\.(html|js|mjs|json|md|py|txt)$/.test(f) && !f.split("/").some((x) => x.startsWith(".") || ["node_modules", "Claude outputs", "notes"].includes(x)))
+      .map((f) => path.join(REPO, f)).filter((f) => fs.existsSync(f));
+  } catch (e) { /* no git here */ }
+  return siteFiles(REPO);
+}
 const GMAIL = "logicers.world@gmail.com";
 /* where the Gmail stays: mail that arrives (the Tell form's inbox) or is sent (the weekly email to makers), web push's contact,
    the Studio's Cloudflare notices; and the tests and notes that say so */
@@ -120,7 +131,7 @@ const KEEPS = ["assets/js/turnsout.js", "server/portal/src/admin.js", "portal/a/
 test("5. the address people see is khayyam@logicers.com everywhere; the Gmail only where mail arrives or is sent", async () => {
   assert.equal(CONTACT, "khayyam@logicers.com", "Play's pages");
   assert.equal(MAILER, GMAIL, "the weekly email to makers is still written from the Gmail");
-  const found = siteFiles(REPO).filter((p) => fs.readFileSync(p, "utf8").includes(GMAIL)).map((p) => path.relative(REPO, p).split(path.sep).join("/"));
+  const found = repoFiles().filter((p) => fs.readFileSync(p, "utf8").includes(GMAIL)).map((p) => path.relative(REPO, p).split(path.sep).join("/"));
   assert.deepEqual(found.filter((f) => !KEEPS.includes(f)), [], "nothing else shows the Gmail");
   const py = fs.readFileSync(path.join(REPO, "portal", "tests", "check.py"), "utf8");
   assert.deepEqual(py.split("\n").filter((l) => l.includes(GMAIL)).map((l) => /To tell|ana\.j4@example\.com/.test(l)), [true], "check.py: only the weekly email's sender");

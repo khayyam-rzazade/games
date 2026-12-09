@@ -73,9 +73,10 @@ test("1. a list's page loads space.css and space.js, stamped; the other pages na
 test("2. a language's page: Lists under Yours and before From Logicers, for everyone; New list first, a button; featured after it", async () => {
   const { e, en } = await fresh();
   const t = (await get(e, "/en/")).text;
-  const row = /<section class="row row-spaces" aria-labelledby="h-spaces">[\s\S]*?<\/section>/.exec(t);
-  assert.ok(row, "the row, with no list anywhere yet");
-  assert.ok(t.indexOf('id="row-mine"') < t.indexOf("row-spaces") && t.indexOf("row-spaces") < t.indexOf("row-lg"), "under Yours, before From Logicers");
+  /* chat Stay, 9 Dec 2026 (S6): the row is hidden until there is a list to show, and stands after From Logicers */
+  const row = /<section class="row row-spaces" aria-labelledby="h-spaces" hidden>[\s\S]*?<\/section>/.exec(t);
+  assert.ok(row, "the row, with no list anywhere yet: hidden");
+  assert.ok(t.indexOf('id="row-mine"') < t.indexOf("row-lg") && t.indexOf("row-lg") < t.indexOf("row-spaces"), "under Yours and From Logicers");
   const lis = [...row[0].matchAll(/<li class="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(lis, ["tile sp-plus"], "New list alone, as a tile: the row has its height from the first paint");
   assert.match(row[0], /<li class="tile sp-plus"><button class="sp-plus-b" type="button" data-sp-new><span class="tile-a sp-plus-c"><svg class="ico sp-plus-i"[^>]*><use href="[^"]+#i-plus"><\/use><\/svg><\/span><span class="tile-name sp-plus-t">New list<\/span><\/button><\/li>/);
@@ -149,7 +150,7 @@ test("6. space.js and space.css keep Play's rules: the CSP, logical properties, 
   /* the words: every key space.js reads is in en.json; of them only the 12 of Lists are new */
   const keys = new Set([...js.matchAll(/\bw\("([a-z0-9_.]+)"\)/g), ...js.matchAll(/withN\("([a-z0-9_.]+)"/g)].map((m) => m[1]));
   const PLAYS = new Set(["play", "run_done", "star", "edit", "search", "close", "f.send", "claim.copy", "claim.copied", "f.name", "f.optional", "f.lang",
-    "report", "r.thanks", "streak_n", "today_n", "nf", "f.e_busy", "maker.e_blocked", "mine"]);
+    "report", "r.thanks", "streak_n", "today_n", "nf", "f.e_busy", "maker.e_blocked", "mine", "more"]);   // more: chat Stay's fold
   for (const k of keys) {
     assert.ok(WORDS.en[k] !== undefined, k + " is a word of en.json");
     assert.ok(k.startsWith("sp.") || PLAYS.has(k), k + ": a word Play has, or one of the 12");

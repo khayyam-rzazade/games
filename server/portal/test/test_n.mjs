@@ -78,8 +78,9 @@ test("a maker's coin opens the game's page in the same tab and counts nothing; t
   assert.match(gp, /<a class="game-tile" href="https:\/\/g2-es\.example\.org\/" target="_blank" rel="noopener" data-hit tabindex="-1" aria-hidden="true">/);
   assert.match(gp, /<a class="btn btn-play" href="https:\/\/g2-es\.example\.org\/" target="_blank" rel="noopener" data-hit>/);
   /* Logicers' own coins have no page here: they keep opening the game, counted */
-  assert.match(es.text, /<li class="tile [^"]*tile-lg[^"]*" data-game="lg-[a-z]+-es"[^>]*><a class="tile-a" href="https:\/\/logicers\.com\/[^"]*" target="_blank" rel="noopener" data-hit>/);
-  assert.match(gp, /<li class="tile [^"]*tile-lg[^"]*" data-game="lg-[a-z]+-es"[^>]*><a class="tile-a" href="https:\/\/logicers\.com\/[^"]*" target="_blank" rel="noopener" data-hit>/);
+  /* chat Stay, 9 Dec 2026 (D1): Logicers' own play inside Play, in this tab, and count */
+  assert.match(es.text, /<li class="tile [^"]*tile-lg[^"]*" data-game="lg-[a-z0-9]+-es"[^>]*><a class="tile-a" href="\/es\/g\/lg-[a-z0-9]+\/play\/" data-hit>/);
+  assert.match(gp, /<li class="tile [^"]*tile-lg[^"]*" data-game="lg-[a-z0-9]+-es"[^>]*><a class="tile-a" href="\/es\/g\/lg-[a-z0-9]+\/play\/" data-hit>/);
   /* the Save mark stays */
   assert.match(coin(es.text, g.id), new RegExp(`<button class="tile-star" type="button" aria-pressed="false" aria-label="Guardar" data-star="${g.id}">`));
   /* the template (Yours, More): a coin with no target and no count; portal.js fills it */
@@ -95,16 +96,16 @@ test("a maker's coin opens the game's page in the same tab and counts nothing; t
   /* a tap on a coin counts nothing: the click handler counts only [data-hit] */
   const html = [es.text, gp, mk].join("");
   const plays = [...html.matchAll(/<a class="tile-a"[^>]*>/g)].filter((m) => /data-hit/.test(m[0]));
-  assert.ok(plays.every((m) => /href="https:\/\/logicers\.com\//.test(m[0])), "only Logicers' coins count");
+  assert.ok(plays.every((m) => /href="\/[a-z-]+\/g\/lg-[a-z0-9]+\/play\/"/.test(m[0])), "only Logicers' coins count (inside Play since chat Stay)");
 });
 
 test("portal.js: a built coin goes to the game's page; the run takes each game's own address from its tile", () => {
   const js = fs.readFileSync(path.join(ROOT, "..", "..", "portal", "a", "portal.js"), "utf8");
   const build = js.slice(js.indexOf("function build("), js.indexOf("var mineAsked"));
   assert.match(build, /page = "\/" \+ \(g\.lang \|\| LANG\) \+ "\/g\/" \+ encodeURIComponent\(g\.slug\) \+ "\/"/, "the game's page, in its own language");
-  assert.match(build, /a\.setAttribute\("href", g\.logicers \? g\.url : page\)/, "the coin: the page, or Logicers' own game");
+  assert.match(build, /a\.setAttribute\("href", g\.logicers \? lgIn \|\| g\.url : page\)/, "the coin: the page, or Logicers' own game (inside Play since chat Stay)");
   assert.match(build, /li\.setAttribute\("data-url", g\.url\)/, "the game's own address kept on the tile for the run");
-  assert.match(build, /if \(g\.logicers\) \{\s*\[a, nm\]\.forEach\(function \(x\) \{ x\.setAttribute\("target", "_blank"\); x\.setAttribute\("rel", "noopener"\); x\.setAttribute\("data-hit", ""\); \}\);/, "Logicers' coins still play");
+  assert.match(build, /if \(g\.logicers\) \{\s*\[a, nm\]\.forEach\(function \(x\) \{ if \(!lgIn\) \{ x\.setAttribute\("target", "_blank"\); x\.setAttribute\("rel", "noopener"\); \} x\.setAttribute\("data-hit", ""\); \}\);/, "Logicers' coins still play: inside Play, in this tab, where they can (chat Stay)");
   const run = js.slice(js.indexOf("function runList("), js.indexOf("function paintRun("));
   assert.match(run, /li\.getAttribute\("data-url"\)/, "the run plays the game, not its page");
 });

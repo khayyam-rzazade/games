@@ -125,7 +125,10 @@ ${sheetAdd(d)}`;
 export const spaceTile = (lang, s) => `<li class="tile ${ring(s.code)} is-0 space-tile"><a class="tile-a space-a" href="/s/${esc(s.code)}/">${mosaic(lang, s.games || [], (s.n != null ? s.n : (s.games || []).length))}<span class="vh" dir="auto">${esc(s.name)}</span></a><a class="tile-name space-t" href="/s/${esc(s.code)}/" tabindex="-1" aria-hidden="true" dir="auto">${esc(s.name)}</a></li>`;
 export function rowSpaces(d) {
   const list = d.spaces || [], L = d.lang;
-  return `<section class="row row-spaces" aria-labelledby="h-spaces">
+  /* chat Stay, 9 Dec 2026 (S6): the row shows only where there is a list to show (a featured one here; portal.js shows it for the device's
+     own or joined lists); a new list starts from Share in Yours' head. It stands after the first kind's row, below the first screen, so its
+     showing (portal.js, from the device's cache) moves nothing on screen. */
+  return `<section class="row row-spaces" aria-labelledby="h-spaces"${list.length ? "" : " hidden"}>
 <div class="row-top"><h2 class="row-h" id="h-spaces"><span class="row-t"${enOf(L, "sp.lists")}>${T(L, "sp.lists")}</span></h2></div>
 <ul class="tiles spaces" role="list">
 <li class="tile sp-plus"><button class="sp-plus-b" type="button" data-sp-new><span class="tile-a sp-plus-c">${icon("i-plus", "sp-plus-i")}</span><span class="tile-name sp-plus-t"${enOf(L, "sp.new")}>${T(L, "sp.new")}</span></button></li>

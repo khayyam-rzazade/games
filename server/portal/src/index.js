@@ -36,11 +36,11 @@
 import { json, bad, readJson, brake, isLocal, showNums, showVote } from "./util.js";
 import { indexNowKey } from "./indexnow.js";
 import { PDL_CHECKED } from "./playdle.js";
-import { ensure, one, all, openSet, langData, wallData, raceData, gameBySlug, gameData, gameNumbers, makerData, indexable, insideOf, railData, KINDS } from "./db.js";
+import { ensure, one, all, openSet, langData, wallData, raceData, gameBySlug, gameById, gameData, gameNumbers, makerData, indexable, insideOf, railData, KINDS } from "./db.js";
 import { originOf } from "./check.js";
 import { LANG, isLang, CODES } from "./langs.js";
 import { FULL, bestLang } from "./words.js";
-import { lgRowLang, lgShown, lgOfKind, lgForGame, lgEn, EN_LINE, LG_HOME } from "./logicers.js";
+import { lgRowLang, lgShown, lgOfKind, lgForGame, lgEn, EN_LINE, LG_HOME, LG_GAMES } from "./logicers.js";
 import { pageWall, pageRace, pageLang, pageKind, pageTopic, pageGame, pageInside, cspInside, setLook, pageAbout, pagePlaydle, pageNotFound, pageAdmin, pageClaim, pageClaimLink, pageMaker, pageMakerPublic, CSP, CSP_PUBLIC, CSP_ADMIN, ASSET, BRIDGE, cspPlay, KIND_MAX } from "./pages.js";
 import { claimCode, claimCheck, claimToken, makerGet, makerEdit, makerPicApi, tokenGame } from "./claim.js";
 import { servePic, PIC_BODY } from "./pics.js";
@@ -356,6 +356,13 @@ async function page(req, env, ctx, url) {
         return html(pageInside({ site, lang, game: g, rail: await railData(env, g) }), 200, { csp: cspInside(origins), noindex: true });   // the rail: chat Frame
       }
       if (g && g.status === "listed" && g.source !== "logicers" && g.slug) return redirect(site + "/" + lang + "/g/" + g.slug + "/", 302);
+      /* Logicers' own game inside Play (chat Stay, 9 Dec 2026): /<lang>/g/lg-<key>/play/, where no maker's game has that slug here; the
+         page's row's game (lgRowLang), as the games table has it (a hidden one: none); back goes to the language's page */
+      const k = !g && /^lg-([a-z0-9]+)$/.exec(segs[2]), lgd = k && LG_GAMES.some((x) => x.key === k[1]) ? await gameById(env, "lg-" + k[1] + "-" + lgRowLang(lang)) : null;
+      if (lgd && lgd.status === "listed" && lgd.source === "logicers") {
+        const lg = Object.assign({}, lgd, { slug: segs[2], lang });
+        return html(pageInside({ site, lang, game: lg, rail: await railData(env, lg) }), 200, { csp: cspInside([originOf(lgd.url)]), noindex: true });
+      }
     }
     return notFound(env, site, lang, open);
   });

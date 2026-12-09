@@ -164,10 +164,14 @@
     var name = h("input.sp-name-i", { id: "spm-name", name: "name", maxlength: 40, required: true, dir: "auto", autocomplete: "off", spellcheck: "false" });
     var line = h("input.sp-line-i", { name: "line", maxlength: 60, dir: "auto", autocomplete: "off", placeholder: w("f.optional"), "aria-label": w("f.optional") });
     name.value = o.name || ""; line.value = o.line || "";
-    f.appendChild(h("div.fld.sp-namef", {}, [h("label.fld-l", { "for": "spm-name", text: w("sp.name") }), h("div.sp-namebox", {}, [name, line])]));
+    f.appendChild(h("div.fld.sp-namef", {}, [h("label.fld-l", { "for": "spm-name", text: w("sp.name") }), h("div.sp-namebox", {}, [name])]));
     var maker = h("input", { id: "spm-maker", name: "maker", maxlength: 30, autocomplete: "name", dir: "auto" });
     maker.value = o.maker || "";
-    f.appendChild(h("div.fld.sp-makerf", {}, [h("label.fld-l", { "for": "spm-maker" }, [w("f.name") + " ", h("span.fld-opt", { text: "· " + w("f.optional") })]), maker]));
+    /* chat Stay, 9 Dec 2026 (S6): the line, the maker's name and Join wait under More, closed (open when an edit has any of them) */
+    var moreBox = h("details.sp-more", { open: o.line || o.maker || o.join === 0 ? true : null }, [
+      h("summary.sp-more-s", {}, [h("span", { text: w("more") }), ico("i-down", "sp-more-i")]),
+      h("div.fld.sp-linef", {}, [h("div.sp-namebox", {}, [line])]),
+      h("div.fld.sp-makerf", {}, [h("label.fld-l", { "for": "spm-maker" }, [w("f.name") + " ", h("span.fld-opt", { text: "· " + w("f.optional") })]), maker])]);
     /* the games, in order: drag by the grip, or the arrows; each can go */
     var cnt = h("span.sp-pick-n", { dir: "ltr" }), ol = h("ol.sp-picked", { role: "list" });
     var pick = h("div.sp-pick", {}, [h("div.sp-pick-top", { "aria-hidden": "true" }, [ico("i-list", "sp-pick-i"), cnt]), ol]);
@@ -180,7 +184,8 @@
     f.appendChild(h("div.sp-find", {}, [h("label.find-fld.sp-fld", {}, [ico("i-search", "find-i"), q]),
       h("div.sp-find-row", {}, [h("label.fld.sp-langf", {}, [sel]), yours]), res, nf]));
     var jn = h("input", { type: "checkbox", name: "join", role: "switch", checked: o.join === 0 ? null : true });
-    f.appendChild(h("label.fld-daily.sp-joinf", {}, [jn, h("span.sw", { "aria-hidden": "true" }), h("span.fld-l", { text: w("sp.join") })]));
+    moreBox.appendChild(h("label.fld-daily.sp-joinf", {}, [jn, h("span.sw", { "aria-hidden": "true" }), h("span.fld-l", { text: w("sp.join") })]));
+    f.appendChild(moreBox);
     errs(f, ["words", "full", "busy", "gone"]);
     var send = sendBtn(w("star"));
     f.appendChild(send);

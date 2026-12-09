@@ -214,9 +214,11 @@ try {
   const Y = await device({ ctx: COMPUTER, mine });
   await Y.page.goto(PLAY + "/en/");
   await Y.page.waitForSelector("#run:not([hidden])", { timeout: 8000 }).catch(() => null);
-  const [club] = await Promise.all([Y.ctx.waitForEvent("page"), Y.page.locator("#run").click()]);   // Logicers' own first, on logicers.com
-  check("Yours' run: Logicers' first game opens on logicers.com, in its own tab", /^https:\/\/logicers\.com\//.test(club.url()), club.url());
-  await club.close();
+  await Y.page.locator("#run").click();                     // Logicers' own first, inside Play since chat Stay (9 Dec 2026, D1)
+  await Y.page.waitForURL(/\/en\/g\/lg-[a-z0-9]+\/play\/#run$/, { timeout: 8000 }).catch(() => null);
+  check("Yours' run: Logicers' first game plays inside Play, in this tab", /\/en\/g\/lg-[a-z0-9]+\/play\/#run$/.test(Y.page.url()), Y.page.url());
+  await Y.page.goto(PLAY + "/en/");
+  await Y.page.waitForSelector("#run:not([hidden])", { timeout: 8000 }).catch(() => null);
   await Y.page.waitForTimeout(300);
   await Y.page.locator("#run").click();
   await Y.page.waitForURL(/\/play\/#run$/, { timeout: 8000 }).catch(() => null);
@@ -251,14 +253,14 @@ try {
     await S.page.waitForTimeout(500);
     const bar = await S.page.evaluate(() => {
       const R = (e) => e.getBoundingClientRect(), vis = (e) => !!e && R(e).width > 0 && getComputedStyle(e).display !== "none";
-      const parts = [".back", ".in-brand", ".in-sep", ".in-coin", ".in-name-t", ".in-sp", ".in-open"].map((s) => document.querySelector(s)).filter(vis).map(R).sort((a, b) => a.left - b.left);
+      const parts = [".back", ".in-brand", ".in-sep", ".in-coin", ".in-name-t", ".in-save", ".in-sp[data-sp-add]", ".in-open"].map((s) => document.querySelector(s)).filter(vis).map(R).sort((a, b) => a.left - b.left);
       let over = false; for (let i = 1; i < parts.length; i++) if (parts[i].left < parts[i - 1].right - 1) over = true;
-      const b = document.querySelector(".in-sp"), r = R(b), nm = R(document.querySelector(".in-name-t"));
+      const b = document.querySelector(".in-sp[data-sp-add]"), r = R(b), nm = R(document.querySelector(".in-name-t"));
       return { over, w: Math.round(r.width), h: Math.round(r.height), name: Math.round(nm.width), out: parts.some((p) => p.right > innerWidth + 1), label: b.getAttribute("aria-label") };
     });
     check(w + ": add to a list in the bar, 44 px, a name, nothing meets, the game's name still shows", !bar.over && !bar.out && bar.w >= 44 && bar.h >= 44 && bar.label === "Lists" && bar.name >= 40, bar);
     if (w === 390) {
-      await S.page.locator(".in-sp").click();
+      await S.page.locator(".in-sp[data-sp-add]").click();
       await S.page.waitForSelector("dialog.sheet-spa[open] button.sp-li[data-code]:not([aria-busy])", { timeout: 8000 }).catch(() => null);
       await S.page.screenshot({ path: path.join(SHOTS, "phone-390-add-while-playing.png") });
       await S.page.locator(`dialog.sheet-spa[open] button.sp-li[data-code="${en.code}"]`).click();
@@ -270,13 +272,15 @@ try {
     check(w + ": no error", S.errors.length === 0, S.errors);
     await S.ctx.close();
   }
-  /* a device with no list yet: the sheet offers New list with the game */
+  /* a device with no list yet (chat Stay, 9 Dec 2026): the bar's + is Save, one tap; the list button waits for a list of its own */
   const N = await device({ ctx: PHONE });
   await N.page.goto(PLAY + "/en/g/" + slugOf("Flag Hunt") + "/play/");
   await N.page.waitForTimeout(400);
-  await N.page.locator(".in-sp").click();
-  await N.page.waitForSelector("dialog.sheet-spa[open] .sp-new-b", { timeout: 8000 }).catch(() => null);
-  check("no list yet: New list, with this game", await N.page.locator("dialog.sheet-spa[open] .sp-new-b").isVisible().catch(() => false));
+  check("no list yet: no list button in the bar", await N.page.locator(".in-sp[data-sp-add]").isHidden());
+  await N.page.locator(".in-save").click();
+  await N.page.waitForTimeout(200);
+  check("no list yet: + keeps the game in Yours", (await N.page.locator(".in-save").getAttribute("aria-pressed")) === "true"
+    && (await N.page.evaluate((id) => JSON.parse(localStorage.getItem("portal.mine") || "{}").star.includes(id), ids["Flag Hunt"].id)));
   await N.ctx.close();
   /* tiles and a game's page, on a computer that holds a list's key; the New list sheet's search */
   const T = await device({ ctx: COMPUTER, lists: own(en) });

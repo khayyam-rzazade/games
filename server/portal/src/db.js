@@ -73,7 +73,7 @@
                   the third night in a row one card for the host is made; a night in which the host is looked at and does not
                   answer 429 or 503 deletes its row; a row not touched for 30 days goes. */
 import { clock, utcDay, dayAdd, weekOf, DAY } from "./util.js";
-import { LOGICERS } from "./logicers.js";
+import { LOGICERS, lgEmbed } from "./logicers.js";
 import { CODES } from "./langs.js";
 import { norm, refusesHost } from "./check.js";
 import { topicsOn, isTopic, inOrder, TOPICS, TOPIC_MIN } from "./topics.js";
@@ -436,7 +436,7 @@ export const insideFirst = (games) => games.filter((g) => insideOf(g)).concat(ga
 export const STUDIO_SITE = "https://by.logicers.com";
 export const isStudio = (g) => !!(g && g.source === "studio");
 const STUDIO_URL = /^https:\/\/by\.logicers\.com\/([a-z0-9-]+)\/[a-z0-9-]+\/$/;
-export const frameSrc = (g) => (isStudio(g) && STUDIO_URL.test(g.url || "") ? g.url + "embed/" : g.url);
+export const frameSrc = (g) => (isStudio(g) && STUDIO_URL.test(g.url || "") ? g.url + "embed/" : g.source === "logicers" ? lgEmbed(g.url) : g.url);   // Logicers' own: its embed mode (chat Stay)
 export function studioMaker(g) {
   const m = isStudio(g) && g.maker ? STUDIO_URL.exec(g.url || "") : null;
   return m ? { name: g.maker, url: STUDIO_SITE + "/" + m[1] + "/" } : null;

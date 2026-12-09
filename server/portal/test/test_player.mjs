@@ -153,7 +153,7 @@ test("4. the inside page on a phone: the rail's games as a line of coins under t
   const g1 = await one(e, "SELECT * FROM games WHERE url = ?", "https://g1-en-in.example.org/");
   const t = (await get(e, `/en/g/${g1.slug}/play/`)).text;
   assert.match(t, /<div class="in has-strip">/);
-  const strip = /<nav class="in-s" aria-labelledby="h-in-s">\n<h2 class="in-s-h" id="h-in-s">More<\/h2>\n<ol class="in-s-l" role="list">\n([\s\S]*?)\n<\/ol>\n<\/nav>/.exec(t);
+  const strip = /<nav class="in-s" aria-labelledby="h-in-s">\n<h2 class="in-s-h" id="h-in-s">More<\/h2>\n<ol class="in-s-l" role="list">\n([\s\S]*?)\n<\/ol>\n[\s\S]*?<\/nav>/.exec(t);   // Next game, All played today and a Random game at its end (chat Stay)
   assert.ok(strip, "the line, named by More");
   const items = [...strip[1].matchAll(/<li class="in-s-i"><a class="in-s-a" ([^>]*)>/g)].map((m) => m[1]);
   assert.equal(items.length, 3, "the rail's games: the three others");

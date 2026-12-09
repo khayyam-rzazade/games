@@ -80,7 +80,7 @@ test("2. the mark beside the flame: My Logicers in the page's language where Log
   const es = await get(e, "/es/"), hi = await get(e, "/hi/"), ja = await get(e, "/ja/words/");
   const head = (html) => html.match(/<section class="row row-mine"[\s\S]*?<\/section>/)[0];
   const h = head(es.text);
-  assert.match(h, /<span class="streak" id="streak"[^>]*>[\s\S]*?<\/span><a class="me-mark" id="me-mark" href="https:\/\/logicers\.com\/me\/\?lang=es" aria-label="Mi Logicers" title="Mi Logicers"><svg class="me-mark-i" viewBox="0 0 64 64" aria-hidden="true" focusable="false">(<circle [^>]+\/>){3}<\/svg><span class="me-mark-n" hidden><\/span><\/a><a class="run"/, "after the flame, before the run");
+  assert.match(h, /<span class="streak" id="streak"[^>]*>[\s\S]*?<\/span><a class="me-mark" id="me-mark" href="https:\/\/logicers\.com\/me\/\?lang=es" aria-label="Mi Logicers" title="Mi Logicers"><svg class="me-mark-i" viewBox="0 0 64 64" aria-hidden="true" focusable="false">(<circle [^>]+\/>){3}<\/svg><span class="me-mark-n" hidden><\/span><\/a>(?:<button class="mine-share"[^>]*>[\s\S]*?<\/button>)?<a class="run"/, "after the flame, before Share and the run");
   assert.match(head(hi.text), /<a class="me-mark" id="me-mark" href="https:\/\/logicers\.com\/me\/\?lang=en" lang="en" aria-label="My Logicers"/, "Hindi: My Logicers in English");
   assert.match(head(ja.text), /<a class="me-mark" id="me-mark" href="https:\/\/logicers\.com\/me\/\?lang=en" lang="en"/, "a kind page too");
   assert.ok(!/style=/.test(h), "no inline style (the CSP forbids it)");

@@ -108,8 +108,8 @@ test("3. the inside page: the playlist's place, Next game's word, and the end of
     assert.ok(nav[1].includes('<ol class="in-q-l" role="list"></ol>'), "the games: drawn by portal.js");
     assert.ok(nav[1].includes(`<a class="run in-q-go" id="run-q" data-hit data-game="" hidden>`) && nav[1].includes(`<span class="run-w">${W("run")}</span>`), L + ": Next game at the line's end, for the thumb");
     assert.ok(nav[1].includes(`<span class="run-done in-q-go in-fin" role="img" hidden>`), "and All played today there");
-    assert.equal((t.match(/class="[^"]*\bin-fin\b/g) || []).length, 2);
-    assert.ok(!/[A-Z][a-z]+ [a-z]+/.test(nav[1].replace(/>[^<]*</g, "><")), "no word in the markup beyond the page's words");
+    assert.equal((t.match(/class="[^"]*\bin-fin\b/g) || []).length, t.includes('<nav class="in-s"') ? 3 : 2);   // and at the end of the phone's line of more games (chat Stay)
+    assert.ok(!/[A-Z][a-z]+ [a-z]+/.test(nav[1].replace(/>[^<]*</g, "><").replace(/ (?:aria-label|title)="[^"]*"/g, "")), "no word in the markup beyond the page's words");
   }
 });
 
@@ -153,7 +153,7 @@ test("5. own lists open to play; the playlist's taps count and are held; Next ga
   assert.match(go, /play\.classList\.add\("is-ready"\)/, "a game on its own site waits for a tap: Play is ready");
   assert.match(js, /mePush: mePush, played: played \};/, "Play's own count, shared with space.js");
   /* the playlist on the inside page */
-  assert.match(js, /if \(host\.id === "dice" \|\| host\.id === "run" \|\| host\.id === "run-q" \|\| closest\(host, "#in-q"\)\)/, "a tap in the playlist is held, then drawn again");
+  assert.match(js, /if \(dz \|\| \/\^run\(-\[qsf\]\)\?\$\/\.test\(host\.id\) \|\| closest\(host, "#in-q"\)\)/, "a tap in the playlist is held, then drawn again (and on the dice, the line's and the thumb's Play: chat Stay)");
   const ins = js.slice(js.indexOf("function paintInside()"), js.indexOf("function waitInside()"));
   assert.match(ins, /\(r\.lang === LANG \|\| lst\)/, "a list's run in any language, as before");
   assert.match(ins, /paintQueue\(lst \? run : null, list, m, today, text\)/);
@@ -161,7 +161,7 @@ test("5. own lists open to play; the playlist's taps count and are held; Next ga
   assert.match(ins, /readyT = window\.setTimeout\(function pulse\(\) \{[\s\S]*?60000\);\s*\}, 60000\);/, "after a minute, then each minute");
   assert.ok(!/innerHTML|insertAdjacentHTML|\.style\./.test(ins), "no HTML strings, no inline style");
   /* the look */
-  assert.match(css, /@media \(max-width: 1099px\) \{ \.in\.has-q \.in-bar \.in-run \{ display: none; \} \}/, "a phone: Next game at the line's end, not twice");
+  assert.match(css, /@media \(max-width: 1099px\) \{ \.in\.has-q \.in-bar \.in-run, \.in\.has-strip \.in-bar \.in-run \{ display: none; \} \}/, "a phone: Next game at the line's end, not twice (the line of more games too: chat Stay)");
   assert.match(css, /\.in\.has-q \.in-more \{ display: none; \}/, "a computer: the playlist in More's place");
   assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{ \.run\.is-ready, \.btn-play\.is-ready \{ animation: none;/, "motion off: a still ring");
   assert.ok(!/\b(left|right|margin-left|margin-right|padding-left|padding-right)\s*:/.test(css.slice(css.indexOf("/* the playlist (chat Playlist"), css.indexOf("@keyframes pl-ready"))), "logical properties only");
@@ -194,14 +194,14 @@ test("6. only a game that plays inside Play goes into a list; the names list, ti
   const slug0 = (await one(e, "SELECT slug FROM games WHERE id = ?", en[0])).slug;
   assert.ok(page.includes(`data-game="${en[0]}" data-kind="words" data-inside="/en/g/${slug0}/play/">`), "a tile that plays inside says so");
   assert.match(page, new RegExp(`data-game="${en[5]}" data-kind="words"><a`), "one that does not: no mark");
-  assert.match(page, new RegExp(`data-game="${lg}" data-kind="[a-z]+"><a`), "Logicers' own: no mark");
+  assert.match(page, new RegExp(`data-game="${lg}" data-kind="[a-z]+" data-inside="/en/g/lg-[a-z0-9]+/play/" data-url="https://logicers\\.com/[^"]*"><a`), "Logicers' own: they play inside Play now (chat Stay), and still go into no list");
   /* a game's page: add to a list beside Save only where the game plays inside */
   const slug5 = (await one(e, "SELECT slug FROM games WHERE id = ?", en[5])).slug;
   assert.ok((await get(e, `/en/g/${slug0}/`)).text.includes(`data-sp-add="${en[0]}"`));
   assert.ok(!(await get(e, `/en/g/${slug5}/`)).text.includes("data-sp-add"), "not on a game that does not play inside");
   /* the inside page: add to a list in the bar, before the arrow, for everyone (not drawn hidden); space.js can be loaded there */
   const t = (await get(e, `/en/g/${slug0}/play/`)).text, bar = t.split('<header class="in-bar">')[1].split("</header>")[0];
-  assert.match(bar, new RegExp(`<button class="in-sp" type="button" data-sp-add="${en[0]}" data-kind="words" aria-label="${word("en", "sp.lists")}" title="${word("en", "sp.lists")}"><svg[^>]*><use href="[^"]+#i-list"></use></svg></button>\\n<a class="in-open"`));
+  assert.match(bar, new RegExp(`<button class="in-sp" type="button" data-sp-add="${en[0]}" data-kind="words" aria-label="${word("en", "sp.lists")}" title="${word("en", "sp.lists")}" hidden><svg[^>]*><use href="[^"]+#i-list"></use></svg></button>\\n<a class="in-open"`));   // for a device that holds a list's key (chat Stay: Save is the bar's +)
   const d = dataOf(t);
   assert.ok(d.sp && /^\/a\/space\.js\?v=[0-9a-f]{10}$/.test(d.sp.js) && /^\/a\/space\.css\?v=[0-9a-f]{10}$/.test(d.sp.css), "the sheet's own files, named for portal.js to load");
   /* the device: only such games in the sheets and on the tiles */

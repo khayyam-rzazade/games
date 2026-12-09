@@ -103,7 +103,7 @@ test("2. the rail: More, six coins; a game that plays inside opens it here and c
   await set(e, g1.id, { frame: 1 });
   for (const n of [2, 3]) await set(e, (await bySlug(e, "game-es-" + n)).id, { frame: 1 });
   const t = (await get(e, "/es/g/game-es-1/play/")).text;
-  const aside = /<aside class="in-more" aria-labelledby="h-in-more">\s*<h2 class="in-more-h" id="h-in-more">([^<]*)<\/h2>\s*<ul class="in-tiles" role="list">([\s\S]*?)<\/ul>\s*<\/aside>/.exec(t);
+  const aside = /<aside class="in-more" aria-labelledby="h-in-more">\s*<h2 class="in-more-h" id="h-in-more">([^<]*)<\/h2>\s*<ul class="in-tiles" role="list">([\s\S]*?)<\/ul>\s*(?:<a class="run in-more-dice in-dice" data-dice[\s\S]*?<\/a>\s*)?<\/aside>/.exec(t);   // a Random game after the coins (chat Stay)
   assert.ok(aside, "the rail, after the card");
   assert.equal(aside[1], word("es", "more"), "under the word More (no new word)");
   const lis = aside[2].match(/<li class="tile[^"]*" data-game="[^"]+"[\s\S]*?<\/li>/g) || [];
@@ -115,7 +115,7 @@ test("2. the rail: More, six coins; a game that plays inside opens it here and c
   assert.ok(t.indexOf('class="in-card"') < t.indexOf('class="in-more"'), "the card first, the rail beside it");
   /* the other pages' coins are as before: their page, no count */
   const lang = (await get(e, "/es/")).text;
-  assert.doesNotMatch(lang, /<a class="tile-a" href="\/es\/g\/[^"]+\/play\/"/, "the language page's coins still open the game's page");
+  assert.doesNotMatch(lang, /<a class="tile-a" href="\/es\/g\/(?!lg-)[^"]+\/play\/"/, "the language page's coins still open the game's page (Logicers' own play inside: chat Stay)");
   /* a language with one game: no rail */
   await importGames(e, seedGames("pl", 1));
   const p1 = await one(e, "SELECT * FROM games WHERE lang = 'pl' AND source <> 'logicers'");

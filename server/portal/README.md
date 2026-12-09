@@ -496,6 +496,39 @@ check.py `--only-frame` knows the phone's line):
 Not changed, as built: My run's first game is Logicers' own (on logicers.com, in a new tab) and a tap counts it played; My Logicers
 has six languages, so its link from another language's page carries `lang=en`.
 
+## Stay and play (chat Stay, 9 Dec 2026)
+
+Plan: the project doc `claude/play-stay-9dec.md` (Khayyam: players come from Google, choose their own games and stay, playing one after
+another; the games that play inside Play first). Three actions on every page: **Play → Next game → +**. No new word. Tests:
+`test/test_stay.mjs` (6; 5 fail on the code before, the sixth guards a maker's slug).
+- **Logicers' own games play inside Play** (D1 "yes"): `/<lang>/g/lg-<key>/play/` frames the page's row's game (`lgRowLang`) in its
+  embed mode (`logicers.js lgInside`, `lgEmbed`; `db.js frameSrc`); its CSP lets in `https://logicers.com` only; back goes to the
+  language's page; a hidden one is a 404; a maker's game with that slug keeps it (`index.js` reads the slug first). Their tiles (Worker
+  and `portal.js lgPath`) open it in this tab and count, with their own address on the tile (`data-url`) for My run and My Logicers.
+  They still go into no list. play.logicers.com and logicers.com are one site, so a browser keeps one storage for both: the streak is
+  the same inside and outside.
+- **Next game, always** (S1): with no run, the inside page goes on to the rail's next game that plays here and is not played today, no
+  count and no `#run` (so the next page does the same); the button carries the next game's coin (`.run-c`); it pulses after a minute.
+  On a phone it is at the end of the line of more games (`#run-s`); the bar's own goes there (`.has-strip`).
+- **No dead end** (S2): a Random game (`[data-dice]`, every one on the page gets the same address) at the end of the rail, of the phone's
+  line, of a run's line, and beside All played on the language's page (`.dice-fin`). The dice picks the games that play here first and
+  never the game on screen.
+- **+ while playing** (S3): the bar's `.in-save` is Save (`data-star`); the list button (`.in-sp[data-sp-add]`) shows only where the
+  device holds a list's key.
+- **Yours, always there** (S4): three dashed "+" coins with no game, one after the games (`.mine-plus`, `data-pick`); a "+" opens Search as
+  a picker (`#sheet-find.is-pick`): before a word, the page's top games that play here; a tap keeps the game (a tick, `.pick-i`) and the
+  sheet stays. Where the page has no Search, it goes to the first kind's row.
+- **Play for everyone** (S5): the run button says Play and its count ("Play 2/5"); with nothing in Yours it runs today's picks (Logicers'
+  first game, then the first game that plays here of each kind's row, five at most). A game that plays inside may join a run without
+  its own address (`okP`).
+- **Lists step back** (S6): the Lists row stands after the first kind's row (below the first screen: its showing moves nothing on
+  screen) and shows only with a list to show (a featured one, or the device's);
+  Share in Yours' head (`[data-sp-share]`, shown once Yours has a game that plays here) opens New list with them; in the sheet the
+  line, the maker's name and Join are under More (`details.sp-more`, open when an edit has any of them).
+- **The thumb** (S7): on a phone the language page's Play (and its Random game when all is played) is fixed at the bottom; a kind's,
+  a topic's and a game's page draw `#run-f` from today's `portal.run`; all of them go while a sheet is open.
+- **Play that leaves Play** (S8) shows the arrow `i-out` on a game's page.
+
 ## Is every listed game alive? (chat Alive, 30 Nov 2026; claude/play-big-29nov.md)
 
 `node scripts/alive.mjs` (from the Mac; `--hide`, `--yes`, `--langs es,fr`, `--all`, `--to <address>`) opens every listed game as

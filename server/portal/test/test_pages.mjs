@@ -43,10 +43,10 @@ test("a language page: name, lang, title, canonical, rows, JSON-LD, words from i
   /* the name goes to Play's home page from every page (20 Nov 2026, evening; test_k.mjs has every page), "by Logicers" to Logicers' Spanish home */
   assert.match(flat(r.text), /<h1 class="brand"><a class="brand-a" href="\/"><span class="brand-play">Play<\/span> <span class="brand-lang">Español<\/span><\/a><\/h1>/);
   assert.match(r.text, new RegExp(`<p class="brand-by"><a class="brand-by-a" href="https://logicers.com/es/">${re(W("es", "by"))}</a></p>`));
-  assert.match(r.text, /<section class="row row-mine" id="row-mine"[^>]*hidden>/);
+  assert.match(r.text, /<section class="row row-mine" id="row-mine" aria-labelledby="h-mine">/, "Yours, always there (chat Stay)");
   const iLg = r.text.indexOf('class="row row-lg"'), iW = r.text.indexOf('id="k-words"'), iM = r.text.indexOf('id="k-maps"'), iWanted = r.text.indexOf('class="row row-wanted"');
   assert.ok(iLg > 0 && iLg < iW && iW < iM && iM < iWanted, "Yours, From Logicers, the kinds by their size, Wanted");
-  assert.match(r.text, /href="https:\/\/logicers.com\/es\/same-energy\/" target="_blank" rel="noopener" data-hit/);
+  assert.match(r.text, /data-inside="\/es\/g\/lg-energy\/play\/" data-url="https:\/\/logicers.com\/es\/same-energy\/"><a class="tile-a" href="\/es\/g\/lg-energy\/play\/" data-hit>/, "Logicers' own play inside Play (chat Stay)");
   assert.doesNotMatch(r.text.replace(/<template[\s\S]*?<\/template>/, ""), /tile-chip/, "no EN chip where Logicers has the language");
   assert.match(r.text, /data-open="sheet-add" data-kind="music"/, "Wanted: a kind with no game");
   assert.doesNotMatch(r.text, /data-kind="words"><svg[^>]*><use href="\/a\/icons.svg#k-words"><\/use><\/svg><span class="wanted-t">/);
@@ -68,8 +68,8 @@ test("a language without Logicers shows the English games with the EN chip", asy
   await importGames(e, seedGames("de", 5));
   const r = await get(e, "/de/");
   assert.equal(r.status, 200);
-  assert.match(r.text, /href="https:\/\/logicers.com\/same-energy\/"[^>]*data-hit><span class="tile-chip" lang="en">EN<\/span>/);
-  assert.match(r.text, /<a class="tile-name" href="https:\/\/logicers.com\/same-energy\/" target="_blank" rel="noopener" data-hit tabindex="-1" aria-hidden="true" dir="auto" lang="en">Same Energy<\/a>/);
+  assert.match(r.text, /href="\/de\/g\/lg-energy\/play\/" data-hit><span class="tile-chip" lang="en">EN<\/span>/);
+  assert.match(r.text, /<a class="tile-name" href="\/de\/g\/lg-energy\/play\/" data-hit tabindex="-1" aria-hidden="true" dir="auto" lang="en">Same Energy<\/a>/);
 });
 
 test("Graj po polsku on the Polish page (chat C's choice; the wall and the chip keep the endonym Polski)", async () => {
@@ -110,7 +110,7 @@ test("a kind page, a game page (VideoGame), More, and a kind with no game", asyn
   assert.equal(k.status, 200);
   assert.equal(title(k.text), word("es", "seo.words_t") + " · Play Español", "the Words page is titled for what people search (chat X)");
   assert.equal(canon(k.text), SITE + "/es/words/");
-  assert.equal((k.text.match(/<li class="tile (?![^"]*tile-lg)/g) || []).length, 14);
+  assert.equal((k.text.match(/<li class="tile (?![^"]*(?:tile-lg|sp-plus))/g) || []).length, 14);
   assert.equal((k.text.match(/<li class="tile [^"]*tile-lg/g) || []).length, 3, "Logicers' three word games first (chat H)");
   assert.equal(ld(k.text)["@graph"][0].numberOfItems, 14);
   assert.equal((await get(e, "/es/music/")).status, 404);
