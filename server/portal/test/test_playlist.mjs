@@ -201,7 +201,7 @@ test("6. only a game that plays inside Play goes into a list; the names list, ti
   assert.ok(!(await get(e, `/en/g/${slug5}/`)).text.includes("data-sp-add"), "not on a game that does not play inside");
   /* the inside page: add to a list in the bar, before the arrow, for everyone (not drawn hidden); space.js can be loaded there */
   const t = (await get(e, `/en/g/${slug0}/play/`)).text, bar = t.split('<header class="in-bar">')[1].split("</header>")[0];
-  assert.match(bar, new RegExp(`<button class="in-sp" type="button" data-sp-add="${en[0]}" data-kind="words" aria-label="${word("en", "sp.lists")}" title="${word("en", "sp.lists")}" hidden><svg[^>]*><use href="[^"]+#i-list"></use></svg></button>\\n<a class="in-open"`));   // for a device that holds a list's key (chat Stay: Save is the bar's +)
+  assert.match(bar, new RegExp(`<button class="in-sp" type="button" data-sp-add="${en[0]}" data-kind="words" aria-label="${word("en", "sp.lists")}" title="${word("en", "sp.lists")}" hidden><svg[^>]*><use href="[^"]+#i-list"></use></svg></button>\\n<button class="in-sp in-flag" type="button" data-broken="${en[0]}"[^>]*>[\\s\\S]*?</button>\\n<a class="in-open"`));   // chat Polish (P2): the flag, then the arrow   // for a device that holds a list's key (chat Stay: Save is the bar's +)
   const d = dataOf(t);
   assert.ok(d.sp && /^\/a\/space\.js\?v=[0-9a-f]{10}$/.test(d.sp.js) && /^\/a\/space\.css\?v=[0-9a-f]{10}$/.test(d.sp.css), "the sheet's own files, named for portal.js to load");
   /* the device: only such games in the sheets and on the tiles */

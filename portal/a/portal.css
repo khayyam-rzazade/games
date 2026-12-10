@@ -222,6 +222,11 @@ html:lang(yue) .lede, html:lang(zh) .lede { word-break: keep-all; }   /* Chinese
 .lang-n.n5 { font-size: min(34px, 19cqi); } .lang-n.n6, .lang-n.n7 { font-size: min(34px, 16cqi); }
 .lang-g { grid-area: g; font-size: 12px; color: var(--soft); }
 .lang-best .lang-a { border-color: var(--ink); border-width: 2.5px; padding: 17px; }
+/* a language with one game (chat Polish, P5): a small chip with its name after the tiles, 44 px high */
+.lang-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 20px; }
+.lang-chip-a { display: inline-flex; align-items: center; min-block-size: 44px; padding-inline: 16px; border: 1.5px solid var(--line); border-radius: 999px;
+  background: var(--bg); font-size: 15px; font-weight: 500; line-height: 1.2; overflow-wrap: anywhere; transition: border-color .15s var(--ease); }
+.lang-chip-a:hover { border-color: var(--ink); }
 @media (min-width: 700px) {
   .langs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .main-wall { padding-block: 44px 12px; }
@@ -334,7 +339,26 @@ iframe.me-frame { display: none; }
 /* nobody today: the kind's icon, large, in the ring colour, where the number will be (a 0 is never written, plan 2.6) */
 .tile-zero { display: none; grid-area: 1 / 1 / -1 / -1; place-self: center; inline-size: 40cqi; block-size: 40cqi; color: var(--r); stroke-width: 1.25; }
 .is-0 .tile-zero { display: block; }
-.is-0 .tile-n, .is-0 .tile-kind { display: none; }
+.is-0 .tile-n { display: none; }
+.is-0 .tile-a:not(:has(> .tile-l)) > .tile-kind { display: none; }
+/* chat Polish, 9 Dec 2026 (P4): a coin with no logo shows its first letter or two in its ring colour (the kind's icon small in the
+   corner), wherever a coin is drawn: .tile-l on a tile, .cl and .ck on every other coin (the line under a game, a list's coins, the
+   bar, the waiting card, a game's page, Next game). A game played today keeps its coin as it is, with a small tick in its corner. */
+.tile-zero.tile-l { inline-size: auto; block-size: auto; max-inline-size: 86%; overflow: hidden; font-size: 30px; font-size: 32cqi; font-weight: 400; line-height: 1;
+  letter-spacing: -0.03em; white-space: nowrap; text-align: center; }
+.cl { font-weight: 500; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; color: var(--r); }
+.ck { position: absolute; inset-block-end: 9%; inset-inline-end: 9%; inline-size: 24%; block-size: 24%; color: var(--r); stroke-width: 2; }
+.sp-mc { container-type: inline-size; }
+.sp-mc .cl { font-size: 14px; font-size: 40cqi; }
+.sp-mc .ck { inset-block-end: 6%; inset-inline-end: 6%; }
+.in-coin, .in-wait-c { position: relative; }
+.in-l { font-size: 11px; }
+.in-coin .ck, .run-c .ck { display: none; }                         /* a coin of 24 or 28 px: its letters alone, the kind's icon would cover them */
+.in-wait-l { font-size: 34px; font-weight: 400; }
+.game-l { font-size: 46px; font-weight: 400; letter-spacing: -0.03em; }
+.game-tile .ck { inline-size: 20%; block-size: 20%; }
+@media (max-width: 379px) { .game-l { font-size: 36px; } }
+@media (min-width: 700px) { .game-l { font-size: 84px; } }
 /* a logo (chat J, plan 2.20): a maker's picture once a key said yes, or the drawing of one of Logicers' own games. Nobody
    today: large and round where the kind's icon would be; from the first player the number stays the hero and the logo is
    small and round in the corner, in the kind icon's place. */
@@ -404,15 +428,15 @@ img.tile-logo { background: var(--card); box-shadow: 0 0 0 1px var(--line); }
 .wanted { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gut)); padding: 4px var(--gut) 12px; }
 .wanted::-webkit-scrollbar { display: none; }
 .wanted > li { flex: 0 0 100px; }
+/* chat Polish, 9 Dec 2026 (P6): a Wanted kind is a live button, not a switched-off one: a solid ring, ink, the card's ground */
 .wanted-k {
   inline-size: 100%; aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
-  padding: 8px; border: 1.5px dashed var(--line); border-radius: 24px; background: transparent; color: var(--soft); font-size: 12px; line-height: 1.15; text-align: center;
-  transition: border-color .15s var(--ease), color .15s var(--ease);
+  padding: 8px; border: 1.5px solid var(--line); border-radius: 24px; background: var(--card); color: var(--ink); font-size: 12px; font-weight: 500; line-height: 1.15; text-align: center;
+  cursor: pointer; transition: border-color .15s var(--ease), transform .15s var(--ease);
 }
 .wanted-k .ico { inline-size: 22px; block-size: 22px; }
-.wanted-k:hover { border-color: var(--ink); color: var(--ink); }
+.wanted-k:hover { border-color: var(--ink); transform: translateY(-2px); }
 .wanted-t { overflow-wrap: anywhere; max-inline-size: 100%; }
-@media (prefers-color-scheme: dark) { .wanted-k { border-color: #3A4150; } }
 @media (min-width: 700px) {
   .wanted { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; overflow: visible; margin-inline: 0; padding: 4px 0 0; }
   .wanted-k { border-radius: 26px; gap: 10px; font-size: 13px; }
@@ -435,7 +459,7 @@ img.tile-logo { background: var(--card); box-shadow: 0 0 0 1px var(--line); }
 /* ---------------------------------------------------------------- the foot ---- */
 .foot { display: flex; flex-direction: column; gap: 16px; margin-block-start: 28px; padding-block: 20px 40px; border-block-start: 1.5px solid var(--line); }
 .foot .btn-add { inline-size: 100%; min-block-size: 52px; font-size: 16px; }
-.foot-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; font-size: 13px; color: var(--soft); }   /* wraps rather than push the page wider (Playdle made three links; chat Q4) */
+.foot-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; font-size: 13px; color: var(--soft); }   /* wraps rather than push the page wider (Playdle made three links; chat Q4; two again since chat Polish) */
 .foot-links a { display: inline-flex; align-items: center; min-block-size: 44px; transition: color .15s var(--ease); }
 .foot-links a:hover { color: var(--ink); }
 @media (min-width: 700px) {
@@ -691,6 +715,13 @@ dialog.sheet-find { block-size: calc(100dvh - 24px); }
 .lang-opt-t { min-inline-size: 0; overflow-wrap: anywhere; }
 .lang-opt-t.lang-opt-fit { font-size: 15px; } .lang-opt-t.lang-opt-fit2 { font-size: 14px; } .lang-opt-t.lang-opt-fit3 { font-size: 13px; letter-spacing: -0.01em; }   /* never cut inside its word (portal.js, chat Tail) */
 .lang-opt .ico { inline-size: 18px; block-size: 18px; stroke-width: 2.4; }
+/* chat Polish, 9 Dec 2026 (P5): the sheet's search field, the search's own pill; nothing found: "Nothing here." */
+.lang-find { flex: none; block-size: 48px; }
+.lang-find .lang-q { flex: 1 1 auto; min-inline-size: 0; block-size: 100%; padding: 0; border: 0; background: none; color: var(--ink); font-family: var(--f-sys); font-size: 17px; outline: none; -webkit-appearance: none; appearance: none; }
+.lang-find .lang-q::placeholder { color: var(--soft); opacity: 1; }
+.lang-find .lang-q::-webkit-search-cancel-button, .lang-find .lang-q::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }
+.lang-opts > li[hidden] { display: none; }
+.lang-nf { font-size: 17px; font-weight: 300; color: var(--soft); padding-block: 4px; }
 @media (max-width: 359px) { .lang-opts { grid-template-columns: minmax(0, 1fr); } }
 @media (min-width: 700px) { .lang-opts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 /* the queue's Numbers (chat K, 21 Nov 2026): what is counted, as plain tables; a wide table scrolls inside its own box */
@@ -765,7 +796,19 @@ dialog.sheet-find { block-size: calc(100dvh - 24px); }
 .btn-send[aria-busy="true"] { opacity: .55; pointer-events: none; }
 .sheet-ok { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; font-size: 22px; font-weight: 300; line-height: 1.3; padding-block: 8px 4px; }
 .sheet-ok .ico { inline-size: 40px; block-size: 40px; padding: 9px; border-radius: 999px; border: 1.5px solid var(--ink); stroke-width: 2.4; }
-.sheet-form.is-sent > :not(.sheet-grab):not(.sheet-h):not(.sheet-x):not(.sheet-ok):not(.btn-done) { display: none !important; }
+.sheet-form.is-sent > :not(.sheet-grab):not(.sheet-h):not(.sheet-x):not(.sheet-ok):not(.sheet-frame):not(.btn-done) { display: none !important; }
+/* chat Polish, 9 Dec 2026 (P1): under the link, the rule in one quiet line; after Send, which this game is: ▶ Play it here, or
+   ↗ Open its own site with About (how a site allows it) */
+.fld-first { margin-block-start: -10px; font-size: 13px; line-height: 1.4; color: var(--soft); overflow-wrap: anywhere; }
+.sheet-frame { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; font-size: 17px; line-height: 1.3; overflow-wrap: anywhere; }
+.sheet-frame .ico { flex: none; inline-size: 40px; block-size: 40px; padding: 10px; border-radius: 999px; border: 1.5px solid var(--line); }
+.sheet-frame[data-f="1"] .ico { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.sheet-frame span { flex: 1 1 8em; min-inline-size: 0; }
+.sheet-frame-a { display: inline-flex; align-items: center; min-block-size: 44px; padding-inline: 16px; border: 1.5px solid var(--ink); border-radius: 999px;
+  font-size: 15px; font-weight: 500; color: var(--ink); }
+@media (hover: hover) { .sheet-frame-a:hover { background: var(--ink); color: var(--bg); } }
+.about-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; background: var(--card); border: 1px solid var(--line);
+  border-radius: 6px; padding: 1px 6px; overflow-wrap: anywhere; }
 
 /* ---------------------------------------------------------------- a claimed game's numbers, a maker's page (chat J) ---- */
 .game-maker-a { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; text-decoration-thickness: 1.5px; padding-block: 12px; margin-block: -12px; }
@@ -1019,7 +1062,7 @@ a.in-q-a:hover .in-q-c, a.in-s-a:hover .in-s-c { transform: translateY(-1px); }
 .in-q-t, .in-s-t { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .in-q-s { position: absolute; inset-block-end: 1px; inset-inline-end: 1px; inline-size: 17px; block-size: 17px; padding: 3px; border-radius: 999px; background: var(--ink); color: var(--card); stroke-width: 3; box-shadow: 0 0 0 2px var(--card); }
 .in-q-i.is-out:not(.is-done) .in-q-s { background: var(--card); color: var(--soft); stroke-width: 2.4; box-shadow: 0 0 0 1.5px var(--line); }
-.in-q-i.is-done:not(.is-now) .in-q-c { opacity: .45; }
+.in-s-i .in-s-a { position: relative; }
 .in-q-i.is-now .in-q-a { background: var(--bg); box-shadow: 0 0 0 2px var(--ink); }
 .in-q-go { flex: none; max-inline-size: 68%; }
 .run.in-q-go { padding-inline: 14px 16px; }
@@ -1253,6 +1296,25 @@ a.in-q-a:hover .in-q-c, a.in-s-a:hover .in-s-c { transform: translateY(-1px); }
 @media (max-width: 359px) { .in-bar:has(.in-sp[data-sp-add]:not([hidden])) :is(.in-brand, .in-sep) { display: none; } }
 .in-save[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 .in-save[aria-pressed="true"] .in-save-off, .in-save:not([aria-pressed="true"]) .in-save-on { display: none; }
+/* chat Polish, 9 Dec 2026. P2: the flag, "Doesn't work", one tap; sent, it is filled and stays so; "Thanks. We'll look." under the
+   bar for a moment. The bar on a phone (back, Play, the name, +, the list's button, the flag, the arrow; Next game is at the end of
+   the line under the game there): below 480 px the gaps are 4 px and the small coin goes (the card shows the big one), so the name
+   keeps 40 px and more at 320 px; below 360 px a device with a list drops "Play", as before (chat Stay). P3: the arrow pulses and
+   the card shows a large arrow when the game has not drawn after 10 s. */
+.in-flag.is-sent { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.in-flag[aria-disabled="true"] { cursor: default; }
+.in-thanks { position: fixed; inset-block-start: calc(54px + env(safe-area-inset-top)); inset-inline-end: 10px; z-index: 5; max-inline-size: min(320px, calc(100vw - 20px));
+  padding: 10px 16px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 15px; font-weight: 500; line-height: 1.3; box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .45); }
+@media (min-width: 768px) { .in-thanks { inset-block-start: calc(70px + env(safe-area-inset-top)); } }
+@media (max-width: 479px) { .in-bar { gap: 4px; } .in-name .in-coin { display: none; } }
+.in-open.is-stuck { border-color: var(--ink); animation: pl-ready 1.6s var(--ease) infinite; }
+@media (prefers-reduced-motion: reduce) { .in-open.is-stuck { animation: none; box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--ink); } }
+.in-stuck { position: absolute; inset: var(--strip) 0 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px;
+  background: var(--bg); color: var(--ink); text-align: center; font-size: 20px; font-weight: 500; line-height: 1.25; }
+.in-stuck-c { display: grid; place-items: center; inline-size: 96px; block-size: 96px; border-radius: 999px; background: var(--ink); color: var(--bg); }
+.in-stuck-c .ico { inline-size: 40px; block-size: 40px; stroke-width: 2; }
+.in-stuck-t { max-inline-size: 18em; overflow-wrap: anywhere; }
+@media (hover: hover) { .in-stuck:hover .in-stuck-t { text-decoration: underline; text-underline-offset: 4px; } }
 /* Yours: its "+" coins (S4); Share (S6) */
 .mine-share { flex: none; display: inline-flex; align-items: center; justify-content: center; inline-size: 44px; block-size: 44px; margin-inline-start: auto; padding: 0; border: 1.5px solid var(--line); border-radius: 999px; background: none; color: var(--ink); cursor: pointer; }
 .mine-share:hover { border-color: var(--ink); }

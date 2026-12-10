@@ -61,7 +61,7 @@
       slug: !lg && /^[a-z0-9-]{1,64}$/.test(g.slug || "") ? g.slug : "", url: P.SAFE.test(g.url || "") ? g.url : "",
       inside: !lg && !!g.inside };                         // it plays inside Play: only such a game goes into a list (chat Playlist)
   }
-  function coin(g) { return P.spCoin({ id: g.id, kind: g.kind, ring: g.ring, pic: g.pic, logo: g.logo }); }
+  function coin(g) { return P.spCoin({ id: g.id, kind: g.kind, ring: g.ring, pic: g.pic, logo: g.logo, name: g.name }); }   // its letters (chat Polish, P4)
   /* a code box, as the claim's: the text, left to right, and Copy (Copied for a moment) */
   function copy(text, btn) {
     var t = btn && $("span", btn);

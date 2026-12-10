@@ -100,7 +100,7 @@ test("the hidden field filled: the game is kept waiting, flagged hp; To do shows
   WEB.set("https://autofill.example.com/", { body: page("Juego", "es") });
   await addG(e, { url: "https://flagged.example.com/" });
   await addG(e, { url: "https://clean.example.com/" });
-  assert.deepEqual((await addG(e, { url: "https://autofill.example.com/", hp: "https://my-site.example.com/" })).json, { ok: true });
+  assert.deepEqual((await addG(e, { url: "https://autofill.example.com/", hp: "https://my-site.example.com/" })).json, { ok: true, frame: 1 });
   const [f, c, h] = [await idOf(e, "host = 'flagged.example.com'"), await idOf(e, "host = 'clean.example.com'"), await idOf(e, "host = 'autofill.example.com'")];
   assert.equal((await one(e, "SELECT status FROM games WHERE id = ?", h)).status, "waiting", "never lost");
   const card = (await admin(e, "game", { key: A, game: h })).json.card;
@@ -283,7 +283,7 @@ test("no 0 is ever written: a coin with nobody today shows its kind's icon; the 
   let p = await get(e, "/es/");
   const tile = (t, id) => new RegExp(`<li class="tile [^"]*" data-game="${id}"[\\s\\S]*?</li>`).exec(t)[0];
   assert.match(tile(p.text, g), /^<li class="tile t\d+( tile-one)? is-0"/);
-  assert.match(tile(p.text, g), /<svg class="ico tile-zero"[^>]*><use href="[^"]*#k-words"><\/use><\/svg><span class="tile-n" data-count="today" aria-hidden="true"><\/span>/);
+  assert.match(tile(p.text, g), /<svg class="ico tile-kind"[^>]*><use href="[^"]*#k-words"><\/use><\/svg><span class="tile-zero tile-l" aria-hidden="true" dir="auto">GE<\/span><span class="tile-n" data-count="today" aria-hidden="true"><\/span>/);   // chat Polish (P4): its letters, the kind's icon small
   assert.match(p.text, /<p class="today" hidden>/);
   assert.match((await get(e, "/")).text, /<p class="today" hidden>/);
   const gp = await get(e, "/es/g/game-es-1/");

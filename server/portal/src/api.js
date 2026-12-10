@@ -7,7 +7,8 @@
      POST /api/hit   { game, id }            a tap on Play (or a Logicers tile): one count per device, game and UTC day
                      sp?, day?: the device's lists (chat Lists, 7 Dec 2026): each that holds the game gets the day's mark
      POST /api/view  { lang, id }            a language's page opened: one count per device, language and UTC day
-     POST /api/add   { url, lang, kind, daily?, name?, email?, hp }   -> {} or e: link | here (with game: { id, name } for a listed game
+     POST /api/add   { url, lang, kind, daily?, name?, email?, hp }   -> {} (frame: 1 or 0 when the look answered within 4 s:
+                                             it plays here, or opens its own site; chat Polish) or e: link | here (with game: { id, name } for a listed game
                      that is not Logicers' and not claimed: the sheet offers Claim, chat N) | busy | bad; the look at the page
                                              runs after the answer (ctx.waitUntil) and lands on the queue card. daily: the
                                              sheet's switch "New puzzle every day" (1 or 0; chat Beyond, 3 Dec 2026); none: not
@@ -137,9 +138,11 @@ export async function add(env, req, b, ctx) {
     if (/UNIQUE/i.test(String(e && e.message))) return bad("here");                     // two people at the same moment
     throw e;
   }
+  let seen = null;                                      // the look's verdict on the frame, once it has one (P1)
   const look = (async () => {
     try {
       const c = await addCheck(url.href, b.lang);
+      seen = c.frame === 0 || c.frame === 1 ? c.frame : null;
       c.at = clock();
       if (hp) c.flags.unshift("hp");
       await env.DB.batch([
@@ -149,9 +152,15 @@ export async function add(env, req, b, ctx) {
       ]);
     } catch (e) { if (env.PORTAL_DEBUG) console.error("add check", e && e.stack || e); }
   })();
+  /* chat Polish, 9 Dec 2026 (P1): the answer waits up to ADD_WAIT for the look, so the sheet can say which this game is: frame 1,
+     it plays here; 0, it opens its own site. Not known by then: no frame, the sheet says only its thanks; the look goes on. */
+  let timer = null;
+  await Promise.race([look, new Promise((r) => { timer = setTimeout(r, ADD_WAIT); })]);
+  clearTimeout(timer);
   if (ctx && ctx.waitUntil) ctx.waitUntil(look); else await look;
-  return json({ ok: true });
+  return json(seen === null ? { ok: true } : { ok: true, frame: seen });
 }
+const ADD_WAIT = 4000;
 
 /* a report (2.12): never hides anything; one per browser and game while its card is open; the third browser raises the card.
    A "Not safe" report starts the nightly look at that game at once (once per game per UTC day, after the answer): the
@@ -167,12 +176,22 @@ export async function report(env, req, b, ctx) {
   if (!r.meta || r.meta.changes !== 1) return json({ ok: true });                       // this browser already reported it: once is enough
   if (!(await capOk(env, "report", CAP.report))) return json({ ok: true });
   await queueRow(env, "report", g.id, b.reason).run();
+  /* chat Polish, 9 Dec 2026 (P2): "Doesn't work" from three browsers in 7 days (open reports) turns playing here off by itself:
+     games.frame_off = 2 (1 is the maker's or the admin's switch), so the game opens on its own site until the admin's switch
+     (frame_on) clears it; one more row on the game's card says so */
+  if (b.reason === "broken") {
+    const n = await one(env, "SELECT COUNT(DISTINCT browser_hash) AS n FROM reports WHERE game = ? AND reason = 'broken' AND done = 0 AND day >= ? AND browser_hash <> 'none'", g.id, dayAdd(day, -(OFF_DAYS - 1)));
+    if (n && n.n >= OFF_AT && changed(await run(env, "UPDATE games SET frame_off = 2 WHERE id = ? AND frame_off = 0", g.id)))
+      await queueRow(env, "report", g.id, "playing here off: " + n.n + " browsers said it doesn't work in " + OFF_DAYS + " days").run();
+  }
   if (b.reason === "unsafe" && changed(await run(env, "INSERT INTO caps (day, kind, n) VALUES (?, ?, 1) ON CONFLICT(day, kind) DO NOTHING", day, "look:" + g.id))) {
     const look = lookNow(env, g.id).catch((e) => { if (env.PORTAL_DEBUG) console.error("report look", e && e.stack || e); });
     if (ctx && ctx.waitUntil) ctx.waitUntil(look); else await look;
   }
   return json({ ok: true });
 }
+
+const OFF_AT = 3, OFF_DAYS = 7;          // P2: "Doesn't work" from 3 browsers within 7 days turns playing here off (frame_off = 2)
 
 /* ---- reads ---- */
 export async function langsApi(env) {

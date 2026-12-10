@@ -89,7 +89,7 @@ test("2. the inside page: the page's name in the bar, a thin line, the game in i
   /* the card: the waiting coin, then the frame, exactly as Inside made it */
   const card = /<div class="in-card">([\s\S]*?)<\/div>/.exec(t);
   assert.ok(card, "the game sits in a card");
-  assert.match(card[1], /^\s*<span class="in-wait" aria-hidden="true"><span class="in-wait-c t\d+"><svg class="ico in-wait-ico"[^>]*><use href="[^"]*#k-words"><\/use><\/svg><\/span><\/span>\s*<iframe class="in-frame" src="https:\/\/g1-es\.example\.org\/" title="[^"]+" sandbox="[^"]+" allow="fullscreen; autoplay; clipboard-write" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"><\/iframe>\s*$/);
+  assert.match(card[1], /^\s*<span class="in-wait" aria-hidden="true"><span class="in-wait-c t\d+"><span class="cl in-wait-l" aria-hidden="true" dir="auto">GE<\/span><svg class="ico ck"[^>]*><use href="[^"]*#k-words"><\/use><\/svg><\/span><\/span>\s*<a class="in-stuck" href="https:\/\/g1-es\.example\.org\/" target="_blank" rel="noopener" hidden>[\s\S]*?<\/a>\s*<iframe class="in-frame" src="https:\/\/g1-es\.example\.org\/" title="[^"]+" sandbox="[^"]+" allow="fullscreen; autoplay; clipboard-write" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"><\/iframe>\s*$/);
   assert.equal((t.match(/<iframe/g) || []).length, 1, "one frame");
   assert.doesNotMatch(t, /<script(?![^>]*\bsrc=)(?![^>]*type="application\/json")/, "no inline script");
   /* a game with a logo waits as its logo */

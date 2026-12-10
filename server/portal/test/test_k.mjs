@@ -56,9 +56,10 @@ test("2. the language button opens the list of the open languages: their own nam
   assert.ok(dlg, "the sheet is in the page");
   assert.match(dlg[1], new RegExp(`<h2 class="sheet-h" id="sheet-langs-h">${re(word("es", "f.lang"))}</h2>`), "its title is the add sheet's word for Language");
   assert.match(dlg[1], new RegExp(`<button class="sheet-x" type="button" data-close aria-label="${re(word("es", "close"))}">`), "its × is Close");
-  const opts = [...dlg[1].matchAll(/<li><a class="lang-opt" href="\/([a-z-]+)\/" lang="([^"]+)" dir="(ltr|rtl)"( aria-current="page")?><span class="lang-opt-t">([^<]+)<\/span>/g)];
-  assert.deepEqual(opts.map((m) => m[5]), ["Deutsch", "English", "Español", "Français", "Italiano", "Português", "Türkçe"], "the open languages only, by their own names, in the add sheet's order");
-  assert.deepEqual(opts.map((m) => m[1]), ["de", "en", "es", "fr", "it", "pt", "tr"], "each a link to that language's page");
+  const opts = [...dlg[1].matchAll(/<li data-lang="[a-z-]+" data-q="[^"]*"(?: data-big)?><a class="lang-opt" href="\/([a-z-]+)\/" lang="([^"]+)" dir="(ltr|rtl)"( aria-current="page")?><span class="lang-opt-t">([^<]+)<\/span>/g)];
+  /* chat Polish (P5): the eight biggest first (those open), then the others in the add sheet's order */
+  assert.deepEqual(opts.map((m) => m[5]), ["English", "Español", "Français", "Português", "Deutsch", "Italiano", "Türkçe"], "the open languages only, by their own names, the biggest first");
+  assert.deepEqual(opts.map((m) => m[1]), ["en", "es", "fr", "pt", "de", "it", "tr"], "each a link to that language's page");
   assert.deepEqual(opts.filter((m) => m[4]).map((m) => m[1]), ["es"], "the page's own language is the one marked");
   assert.doesNotMatch(dlg[1], /日本語|\/ja\//, "a language that is not open is not offered");
   assert.equal((dlg[1].match(/<a /g) || []).length, 7, "nothing else in the list");
@@ -70,7 +71,7 @@ test("2. the language button opens the list of the open languages: their own nam
   /* no new words: the sheet uses f.lang and close, which every language already has in its own file */
   const dir = fileURLToPath(new URL("../words/", import.meta.url));
   const en = Object.keys(JSON.parse(fs.readFileSync(dir + "en.json", "utf8")));
-  assert.equal(en.filter((k) => !/\.(one|few|many)$/.test(k) && !/^(claim|maker|mail)\./.test(k) && !/^seo\.words_[td]$/.test(k) && k !== "search" && k !== "open_site" && k !== "seo.lede" && !k.startsWith("seo.kind.") && !["f.daily", "anytime", "seo.more"].includes(k) && !k.startsWith("sp.")).length, 57, "the words are the 57 of before chat K (chat N's claim words, chat X's two search words, chat S's search, chat Inside's open_site, the language and kind pages' lines of 29 Nov, chat Beyond's three of 3 Dec and chat Lists's twelve sp.* aside)");
+  assert.equal(en.filter((k) => !/\.(one|few|many)$/.test(k) && !/^(claim|maker|mail)\./.test(k) && !/^seo\.words_[td]$/.test(k) && k !== "search" && k !== "open_site" && k !== "seo.lede" && !k.startsWith("seo.kind.") && !["f.daily", "anytime", "seo.more", "f.first"].includes(k) && !k.startsWith("sp.")).length, 57, "the words are the 57 of before chat K (chat N's claim words, chat X's two search words, chat S's search, chat Inside's open_site, the language and kind pages' lines of 29 Nov, chat Beyond's three of 3 Dec, chat Lists's twelve sp.* and chat Polish's f.first aside)");
   for (const f of fs.readdirSync(dir)) { const w = JSON.parse(fs.readFileSync(dir + f, "utf8")); assert.ok(w["f.lang"] && w.close, f + " has both"); }
 });
 

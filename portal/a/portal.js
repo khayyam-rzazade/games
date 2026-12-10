@@ -399,6 +399,13 @@
       if (on && !i && a) { var k = $(".tile-kind", a); a.insertBefore(icon("i-check", "tile-tick-i"), k || null); }
       if (!on && i) i.parentNode.removeChild(i);
     });
+    $$(".in-s-c[data-id]").forEach(function (c) {                      // the phone's line under a game (chat Polish, P4)
+      var li = c.parentNode && c.parentNode.parentNode, on = m.played[c.getAttribute("data-id")] === today, a = c.parentNode, i = a && $(".in-q-s", a);
+      if (!li || !a) return;
+      li.classList.toggle("is-done", on);
+      if (on && !i && a) a.appendChild(icon("i-check", "in-q-s"));
+      if (!on && i) i.parentNode.removeChild(i);
+    });
     paintMarks(m);
     paintStreak(m);
     paintRun(m);
@@ -507,7 +514,7 @@
     if (c) c.parentNode.removeChild(c);
     x.classList.toggle("has-c", !!p);
     if (!p) return;
-    c = spCoin({ id: p.id, kind: p.kind, ring: p.ring, pic: p.pic, logo: p.logo });
+    c = spCoin({ id: p.id, kind: p.kind, ring: p.ring, pic: p.pic, logo: p.logo, name: p.name });
     c.classList.add("run-c"); c.setAttribute("aria-hidden", "true");
     x.insertBefore(c, x.firstChild);
   }
@@ -602,7 +609,7 @@
       if (cur) a.setAttribute("aria-current", "true");
       else { openAs(a, p); a.setAttribute("data-hit", ""); a.setAttribute("data-game", p.id); }
       a.setAttribute("title", name);
-      var c = spCoin({ id: p.id, kind: p.kind, ring: p.ring, pic: p.pic, logo: p.logo });
+      var c = spCoin({ id: p.id, kind: p.kind, ring: p.ring, pic: p.pic, logo: p.logo, name: p.name });
       c.classList.add("in-q-c"); c.setAttribute("aria-hidden", "true");
       t.className = "in-q-t"; t.setAttribute("dir", "auto"); t.textContent = name;
       a.appendChild(c); a.appendChild(t);
@@ -629,13 +636,43 @@
   function waitInside() {
     var c = $(".in-card"), f = c && $(".in-frame", c);
     if (PAGE !== "inside" || !c || !f) return;
-    var on = function () { c.classList.add("is-on"); };
+    var drawn = false, stuck = $(".in-stuck", c), out = $(".in-open");
+    var on = function (x) {
+      if (x === true || (x && x.type === "load")) {               // drawn: its load, or the browser's timing of it (not the 12 s)
+        drawn = true;
+        if (stuck) stuck.hidden = true;
+        c.classList.remove("is-stuck"); if (out) out.classList.remove("is-stuck");
+      }
+      c.classList.add("is-on");
+    };
     f.addEventListener("load", on);
     var src = f.getAttribute("src") || "";
     try {
-      if (window.performance && performance.getEntriesByType && performance.getEntriesByType("resource").some(function (e) { return e.initiatorType === "iframe" && e.name.indexOf(src) === 0; })) on();
+      if (window.performance && performance.getEntriesByType && performance.getEntriesByType("resource").some(function (e) { return e.initiatorType === "iframe" && e.name.indexOf(src) === 0; })) on(true);
     } catch (e) { /* no timing: the load or the 12 s */ }
+    /* a game that does not draw (chat Polish, P3): no load 10 s after the page opened: the bar's arrow pulses and the card shows a
+       large arrow, "Open its own site"; a load after that takes them away */
+    window.setTimeout(function () {
+      if (drawn) return;
+      on(); c.classList.add("is-stuck");
+      if (stuck) stuck.hidden = false;
+      if (out) out.classList.add("is-stuck");
+    }, 10000);
     window.setTimeout(on, 12000);
+  }
+  /* "Doesn't work" from the inside bar (chat Polish, P2): one tap, no menu, then "Thanks. We'll look." for a moment */
+  function sendBroken(b) {
+    if (b.getAttribute("aria-disabled") === "true") return;
+    b.setAttribute("aria-disabled", "true"); b.setAttribute("aria-busy", "true");
+    post("/api/report", { game: b.getAttribute("data-broken"), reason: "broken", browser: deviceId() })
+      .then(function (j) {
+        b.removeAttribute("aria-busy");
+        if (!(j && (j.ok || j.e === "nogame"))) { b.removeAttribute("aria-disabled"); return; }
+        b.classList.add("is-sent");
+        var p = $(".in-thanks");
+        if (p) { p.hidden = false; window.setTimeout(function () { p.hidden = true; }, 4000); }
+      })
+      .catch(function () { b.removeAttribute("aria-busy"); b.removeAttribute("aria-disabled"); });
   }
   /* the dice: the language's games (id and address) are fetched once, and the link is given a random one it can open at once
      (a tap is a real link in a new tab: no script between the tap and the page). Games played today are left out unless
@@ -727,6 +764,7 @@
     $(".tile-gotw", li).hidden = !(g.crown && !g.logicers);
     $(".tile-chip", li).hidden = !g.en;
     $$(".tile-kind use, .tile-zero use", li).forEach(function (u) { u.setAttribute("href", SPRITE + "#k-" + g.kind); });
+    var tl = $(".tile-l", li); if (tl) tl.textContent = letters(g.name);        // its letters (chat Polish, P4)
     /* the logo (chat J, plan 2.20): a maker's picture from our own /p/, or the drawing of one of Logicers' games */
     var img = $("img.tile-logo", li), lgo = $("svg.tile-logo", li);
     var drop = function (e) { if (e && e.parentNode) e.parentNode.removeChild(e); };
@@ -896,9 +934,11 @@
   }
 
   /* ---- the language ---- */
-  function bestOf(codes) {
-    var saved = get("portal.lang");
-    if (saved && codes.indexOf(saved) >= 0) return saved;
+  function bestOf(codes) { return mineOf(codes)[0] || null; }
+  /* the device's language, then the browser's ones, among codes, in that order (the wall's first tile; the languages' sheet, P5) */
+  function mineOf(codes) {
+    var out = [], add = function (c) { if (c && codes.indexOf(c) >= 0 && out.indexOf(c) < 0) out.push(c); };
+    add(get("portal.lang"));
     var tags = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""]);
     for (var i = 0; i < tags.length; i++) {
       var t = String(tags[i] || "").toLowerCase(), base = t.split("-")[0], c = null;
@@ -906,10 +946,27 @@
       else if (base === "nb" || base === "nn") c = "no";
       else if (base === "tl") c = "fil";
       else c = base;
-      if (codes.indexOf(t) >= 0) return t;
-      if (codes.indexOf(c) >= 0) return c;
+      if (codes.indexOf(t) >= 0) add(t); else add(c);
     }
-    return null;
+    return out;
+  }
+  /* the languages' sheet (chat Polish, P5): the device's and the browser's languages first, then the eight biggest, then all; the
+     field finds a language by its own name, its English name, its name in the page's language or its code */
+  function langsOrder(dlg) {
+    var ul = $(".lang-opts", dlg);
+    if (!ul || ul.getAttribute("data-mine")) return;
+    ul.setAttribute("data-mine", "1");
+    var items = $$("li[data-lang]", ul), codes = items.map(function (li) { return li.getAttribute("data-lang"); });
+    mineOf(codes).reverse().forEach(function (c) { ul.insertBefore(items[codes.indexOf(c)], ul.firstElementChild); });
+  }
+  function langsFind(dlg) {
+    var inp = $(".lang-q", dlg), q = fold(inp ? inp.value : "").trim(), n = 0;
+    $$(".lang-opts > li[data-lang]", dlg).forEach(function (li) {
+      if (li.plQ === undefined) li.plQ = fold(li.getAttribute("data-q") || "");
+      var on = !q || li.plQ.indexOf(q) >= 0;
+      li.hidden = !on; if (on) n++;
+    });
+    var nf = $(".lang-nf", dlg); if (nf) nf.hidden = n > 0;
   }
   function wall() {
     $$(".langs").forEach(function (ul) {
@@ -953,7 +1010,7 @@
     form.reset();
     form.classList.remove("is-sent");
     clearMarks(form);
-    $$(".sheet-ok, .btn-done", form).forEach(function (x) { x.hidden = true; });
+    $$(".sheet-ok, .btn-done, .sheet-frame", form).forEach(function (x) { x.hidden = true; });
     var b = $(".btn-send", form);
     if (b) b.removeAttribute("aria-busy");
     var sel = $('select[name="lang"]', form);
@@ -970,7 +1027,7 @@
     var first = form ? ($('input[name="url"]', form) || $('input[name="reason"]', form) || $(".find-q", form)) : $('[aria-current="page"]', dlg) || $("a[href]", dlg);   // the languages: the page's own
     if (first) { try { first.focus({ preventScroll: true }); } catch (e) { first.focus(); } }
     if (id === "sheet-find") { if (first && first.select) first.select(); findOpen(); }
-    if (id === "sheet-langs") fitNames($$(".lang-opt-t", dlg), LANGOPT_FIT);   // a long name (Davvisámegiella) a step smaller, never cut (chat Tail)
+    if (id === "sheet-langs") { langsOrder(dlg); var lq = $(".lang-q", dlg); if (lq && lq.value) { lq.value = ""; langsFind(dlg); } fitNames($$(".lang-opt-t", dlg), LANGOPT_FIT); }   // a long name (Davvisámegiella) a step smaller, never cut (chat Tail)
   }
   var LANGOPT_FIT = ["lang-opt-fit", "lang-opt-fit2", "lang-opt-fit3"];
   function closeSheet(dlg) {
@@ -978,9 +1035,11 @@
     if (typeof dlg.close === "function" && dlg.open) dlg.close(); else dlg.removeAttribute("open");
   }
   function busy(form, on) { var b = $(".btn-send", form); if (b) { if (on) b.setAttribute("aria-busy", "true"); else b.removeAttribute("aria-busy"); } }
-  function sent(form) {
+  function sent(form, j) {
     form.classList.add("is-sent");
     $$(".sheet-ok, .btn-done", form).forEach(function (x) { x.hidden = false; });
+    var f = j && (j.frame === 0 || j.frame === 1) ? $('.sheet-frame[data-f="' + j.frame + '"]', form) : null;   // P1: plays here, or its own site
+    if (f) f.hidden = false;
     var d = $(".btn-done", form);
     if (d) d.focus();
   }
@@ -1011,7 +1070,7 @@
       email: (email.value || "").trim(), hp: hpEl ? hpEl.value : "" })
       .then(function (j) {
         busy(form, false);
-        if (j && j.ok) return sent(form);
+        if (j && j.ok) return sent(form, j);
         var e = j && j.e;
         if (e === "link") { showErr(form, "link"); invalid(urlIn); urlIn.focus(); }
         else if (e === "here") {                            // a listed game, not claimed: Claim beside "It's already here" (chat N)
@@ -1478,6 +1537,27 @@
   function lsSave(l) { lsLook(); saveLists(l); lsLook(); mePush(); }
   function spEvent(name, id) { try { doc.dispatchEvent(new CustomEvent(name, { detail: { id: id } })); } catch (e) { /* an old browser: space.js asks again on its own */ } }
   /* a list's coin, as the Worker draws it (space_pages.js mosaic): up to four of its games' coins; past four, "+n" in the fourth place */
+  /* a coin with no logo (chat Polish, P4): its first letter or two in its ring colour, its kind's icon small in the corner; the
+     Worker's coinLetters (pages.js) is the same rule: the first letter of the first two words where the script has capitals,
+     one letter in any other, up to two digits for a name that starts with a number */
+  var SEG = null, NOTW = /[\s.,:;!?'"()\[\]\/&+_\-–—·]+/, NUM0 = /^[0-9]/, CASED = null;
+  try { SEG = window.Intl && Intl.Segmenter ? new Intl.Segmenter("en", { granularity: "grapheme" }) : null; } catch (e) { SEG = null; }
+  try { NOTW = new RegExp("[^\\p{L}\\p{M}\\p{N}]+", "u"); NUM0 = new RegExp("^\\p{N}", "u"); CASED = new RegExp("^[\\p{Lu}\\p{Ll}\\p{Lt}]", "u"); } catch (e) { /* an old browser: spaces and marks only */ }
+  function firstOf(w) {
+    if (SEG) { var it = SEG.segment(w)[Symbol.iterator]().next(); return it.done ? "" : it.value.segment; }
+    return Array.from ? Array.from(w)[0] || "" : w.charAt(0);
+  }
+  function letters(name) {
+    var words = String(name || "").normalize ? String(name || "").normalize("NFC").split(NOTW).filter(Boolean) : String(name || "").split(NOTW).filter(Boolean);
+    if (!words.length) return "";
+    if (NUM0.test(words[0])) return (Array.from ? Array.from(words[0]) : words[0].split("")).filter(function (c) { return NUM0.test(c); }).slice(0, 2).join("");
+    var a = firstOf(words[0]), cased = CASED ? CASED.test(a) : a.toUpperCase() !== a.toLowerCase();
+    return (a + (words[1] && cased ? firstOf(words[1]) : "")).toUpperCase();
+  }
+  function face(el, name, kind) {
+    var l = doc.createElement("span"); l.className = "cl"; l.setAttribute("aria-hidden", "true"); l.setAttribute("dir", "auto"); l.textContent = letters(name);
+    el.appendChild(l); el.appendChild(icon("k-" + kind, "ck"));
+  }
   function spCoin(c) {
     var lg = !!c.logo && /^[a-z0-9]{2,12}$/.test(c.logo), kind = KIND_OK.test(c.kind || "") ? c.kind : "other";
     var el = doc.createElement("span");
@@ -1485,7 +1565,8 @@
     if (lg) { var s = icon("lg-" + c.logo, "sp-ml sp-ml-lg"); s.setAttribute("class", "sp-ml sp-ml-lg"); el.appendChild(s); }
     else if (c.pic && /^\/p\/[a-z0-9-]{1,40}\/[0-9a-f]{16}\.(png|jpg|webp)$/.test(c.pic)) {
       var i = doc.createElement("img"); i.className = "sp-ml"; i.src = c.pic; i.alt = ""; i.width = 64; i.height = 64; i.decoding = "async"; el.appendChild(i);
-    } else el.appendChild(icon("k-" + kind, "sp-mi"));
+    } else if (typeof c.name === "string" && letters(c.name)) face(el, c.name, kind);
+    else el.appendChild(icon("k-" + kind, "sp-mi"));
     return el;
   }
   function spMosaic(coins, n) {
@@ -1600,13 +1681,15 @@
     fmt: fmt, wordN: wordN, withN: withN, fold: fold, foldGame: foldGame, rankOf: rankOf, ringOf: ringOf, readMine: readMine, saveMine: saveMine,
     paintStars: paintStars, paintTicks: paintTicks, post: post, SAFE: SAFE, GAME_ID: GAME_ID, INSIDE: INSIDE, KIND_OK: KIND_OK, openOf: openOf,
     runNext: runNext, yoursIds: yoursIds, readLists: readLists, saveLists: lsSave, readCache: readCache, keepCache: keepCache, spMosaic: spMosaic,
-    spCoin: spCoin, paintLists: paintLists, paintSpAdd: paintSpAdd, hold: function (on) { held = !!on; }, mePush: mePush, played: played };
+    spCoin: spCoin, letters: letters, paintLists: paintLists, paintSpAdd: paintSpAdd, hold: function (on) { held = !!on; }, mePush: mePush, played: played };
 
   /* ---- one listener for every tap ---- */
   doc.addEventListener("click", function (e) {
     var t = e.target;
     var star = closest(t, "[data-star]");
     if (star) { e.preventDefault(); toggleStar(star); return; }
+    var brk = closest(t, "[data-broken]");
+    if (brk) { e.preventDefault(); sendBroken(brk); return; }
     var vt = closest(t, "[data-vote]");
     if (vt) { e.preventDefault(); sendVote(vt); return; }
     var pk = closest(t, "[data-pick]");
@@ -1653,6 +1736,7 @@
     var t = e.target;
     if (t && t.getAttribute && t.getAttribute("aria-invalid")) t.removeAttribute("aria-invalid");
     if (t && t.classList && t.classList.contains("find-q")) findRun();
+    if (t && t.classList && t.classList.contains("lang-q")) langsFind(closest(t, "dialog"));
   });
   $$("dialog.sheet").forEach(function (dlg) {
     dlg.addEventListener("close", function () {

@@ -2224,7 +2224,7 @@ def section_q(b):
         ctx, pg = new(b, w)
         pg.goto(url("/"), wait_until="networkidle"); pg.wait_for_timeout(300)
         for lang in WAVE1 + ["pl", "ru", "pt"]:
-            f = fonts_of(pg, f'.langs li.lang[data-lang="{lang}"] .lang-name')
+            f = fonts_of(pg, f'.langs li.lang[data-lang="{lang}"] .lang-name, .lang-chips li[data-lang="{lang}"] .lang-chip-a')   # a language with one game is a chip (chat Polish, P5)
             ok(f and all(x and all(fam.startswith("Geologica") for fam, n in x) for x in f), f"15 the wall {w}: {lang}'s name all in Geologica, no letter from another font", f)
         for lang in WAVE1:
             pg.goto(url(f"/{lang}/"), wait_until="networkidle")
@@ -3109,7 +3109,7 @@ def section_q3_pages(b, games, slug, pick, key):
         ctx, pg = new(b, w)
         pg.goto(url("/"), wait_until="networkidle"); pg.wait_for_timeout(300)
         for lang in WAVE3:
-            f = fonts_of(pg, f'.langs li.lang[data-lang="{lang}"] .lang-name')
+            f = fonts_of(pg, f'.langs li.lang[data-lang="{lang}"] .lang-name, .lang-chips li[data-lang="{lang}"] .lang-chip-a')   # a language with one game is a chip (chat Polish, P5)
             if lang in TALL: ok(f and f[0] and len(f[0]) == 1 and not f[0][0][0].startswith("Geologica"), f"19 the wall {w}: {lang}'s name in one font (the system's)", f)
             else: ok(f and all(x and all(fam.startswith("Geologica") for fam, n in x) for x in f), f"19 the wall {w}: {lang}'s name all in Geologica, no letter from another font", f)
         for lang in WAVE3:
@@ -3357,7 +3357,7 @@ def section_inside(b):
                 ctx, pg = new(b, w, scheme)
                 pg.goto(url("/"), wait_until="networkidle")
                 n = pg.evaluate("""() => { const e = document.querySelector('.brand-n'), b = document.querySelector('.brand'), R = (x) => x.getBoundingClientRect(), r = e.getBoundingClientRect();
-                  return { text: e.textContent, num: document.querySelector('.brand-n-n').textContent, tiles: [...document.querySelectorAll('.lang-n')].reduce((s, x) => s + Number(x.textContent.replace(/,/g, '')), 0),
+                  return { text: e.textContent, num: document.querySelector('.brand-n-n').textContent, tiles: [...document.querySelectorAll('.lang-n')].reduce((s, x) => s + Number(x.textContent.replace(/,/g, '')), 0) + document.querySelectorAll('.lang-chip').length,   /* a language with one game: a chip (chat Polish, P5) */
                     above: r.bottom <= R(b).top + 1, lang: document.querySelector('.brand-n-w').lang, w: Math.round(r.width), over: r.right > document.documentElement.clientWidth }; }""")
                 tag = f"20 wall {w} {scheme}"
                 ok(n["num"] == f"{total:,}" and n["tiles"] == total, tag + ": the number is the sum of the wall's tiles and what the Worker counts", [n["num"], n["tiles"], total])
@@ -3767,7 +3767,7 @@ def section_tail_pages(b, rows):
                 ctx, pg = new(b, w, scheme)
                 tag = f"22 wall {who} {w} {scheme}"
                 pg.goto(base + "/?r=" + RUN, wait_until="networkidle"); pg.wait_for_timeout(250)
-                m = pg.evaluate("""() => { const t = [...document.querySelectorAll('.langs .lang-n')].map((e) => +e.textContent.replace(/,/g, ''));
+                m = pg.evaluate("""() => { const t = [...document.querySelectorAll('.langs .lang-n')].map((e) => +e.textContent.replace(/,/g, '')).concat([...document.querySelectorAll('.lang-chip')].map(() => 1));   /* chips: one game each (chat Polish, P5) */
                   const g = document.querySelector('[data-games]'), l = document.querySelector('[data-langs]'), a = document.querySelector('.brand-n-a');
                   return { sum: t.reduce((x, y) => x + y, 0), n: t.length, g: g && +g.textContent.replace(/,/g, ''), l: l && +l.textContent, href: a && a.getAttribute('href'),
                     text: (document.querySelector('.brand-n') || {}).textContent, row: document.querySelectorAll('.row-race .race-e').length }; }""")

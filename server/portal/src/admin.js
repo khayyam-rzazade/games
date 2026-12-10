@@ -35,7 +35,7 @@
           pic_ok  the waiting logo shown (both keys; chat J, stage 3)    pic_no  the waiting logo refused and deleted (both keys)
           told    the weekly email to the sender is sent (admin key; To tell): told_at
           frame_off / frame_on  playing the game inside Play Logicers turned off / on again (admin key only; chat Inside, 27 Nov
-                  2026): games.frame_off. The maker has the same switch on the maker's form. Players then play it on its own site
+                  2026): games.frame_off. frame_on also clears the 2 that three "Doesn't work" reports in 7 days set (api.js report). The maker has the same switch on the maker's form. Players then play it on its own site
                   (frame_off is kept even if the site later allows a frame)
           pic_off the logo shown taken off and deleted (both keys). "done" and the others leave a waiting logo's card open:
                   a logo is decided with pic_ok or pic_no.
@@ -137,6 +137,7 @@ async function cards(env, games, who) {
       maker_of: g.maker_id ? (makers.find((m) => m.id === g.maker_id) || null) : null,   // claimed: the maker (chat J)
       claimed_at: g.claimed_at || null, line_by: g.line_by || null,
       frame: g.frame === 1 || g.frame === 0 ? g.frame : null, frame_off: !!g.frame_off,     // may it play inside the page, and was that turned off (chat Inside)
+      frame_reports: g.frame_off === 2,                                  // turned off by three "Doesn't work" in 7 days (chat Polish)
       daily: g.daily === 0 ? 0 : 1, daily_known: g.daily === 0 || g.daily === 1,          // a new puzzle every day (chat Beyond); NULL: not known, daily
       pic: picUrl(g),                                                                   // the logo shown (chat J)
       pic_wait: (({ w, ht, type, size, made } = {}) => (type ? { w, h: ht, type, size, made } : null))(waits.find((x) => x.game === g.id)),

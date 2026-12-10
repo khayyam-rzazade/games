@@ -123,7 +123,7 @@ const tableKeys = () => {
 test("2. the page set: the list in notes/words-tail.md, each key's place and length; every key in en.json", () => {
   const t = tableKeys();
   assert.deepEqual(t.map((x) => x[0]), PAGE_SET, "words-tail.md lists the page set in its order");
-  assert.equal(PAGE_SET.length, 59);                         // 56, and chat Beyond's f.daily, anytime and seo.more (3 Dec 2026)
+  assert.equal(PAGE_SET.length, 60);                         // 56, chat Beyond's f.daily, anytime and seo.more (3 Dec 2026), chat Polish's f.first (9 Dec 2026)
   for (const k of PAGE_SET) assert.ok(k in WORDS.en, k);
   for (const k of ["play_word", "by", "add", "search", "seo.lede", "seo.daily", "seo.desc", "seo.words_t", "seo.words_d", "total_n", "f.send", "play", "report", "yours_q", "claim", "nf", "cat.words", "cat.other", "seo.kind.sport"]) assert.ok(PAGE_SET.includes(k), k);
   for (const k of ["players_today", "en_chip", "vote", "gotw", "r.broken", "claim.h", "maker.h", "mail.on", "days90", "about_en"]) assert.ok(!PAGE_SET.includes(k), k + " is not in the page set");
@@ -269,7 +269,8 @@ test("3. Geologica holds every Latin and Cyrillic name (the extra file: ʻ ɣ ʋ
 /* ==== 4. the wall's two numbers ==== */
 test("4. the wall: \"{games} games in {languages} languages\", both live, the open languages only, English grouping, from 1; a link to the race", async () => {
   const line = (t) => { const m = /<p class="brand-n" id="brand-n">(?:<a class="brand-n-a" href="\/langs\/">)?<b class="brand-n-n" data-games>([^<]+)<\/b> <span class="brand-n-w" lang="en">(games?) in<\/span> <b class="brand-n-n" data-langs>([^<]+)<\/b> <span class="brand-n-w" lang="en">(languages?)<\/span>/.exec(t); return m ? [m[1], m[2], m[3], m[4]] : null; };
-  const tiles = (t) => [...t.matchAll(/<span class="lang-n[^"]*">([^<]*)<\/span>/g)].map((m) => Number(m[1].replace(/,/g, "")));
+  const tiles = (t) => [...t.matchAll(/<span class="lang-n[^"]*">([^<]*)<\/span>/g)].map((m) => Number(m[1].replace(/,/g, "")))
+    .concat((t.match(/<li class="lang-chip"/g) || []).map(() => 1));    // a language with one game is a chip with its name (chat Polish, P5)
   const e = await fresh([]);
   const w0 = (await get(e, "/")).text, t0 = tiles(w0);
   assert.deepEqual(t0, [0, 0, 0, 0, 0, 0], "Logicers' six open at once; their tiles count the makers' games, as the race (8 Dec 2026)");

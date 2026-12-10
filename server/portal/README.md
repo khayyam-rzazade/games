@@ -501,6 +501,7 @@ has six languages, so its link from another language's page carries `lang=en`.
 Plan: the project doc `claude/play-stay-9dec.md` (Khayyam: players come from Google, choose their own games and stay, playing one after
 another; the games that play inside Play first). Three actions on every page: **Play → Next game → +**. No new word. Tests:
 `test/test_stay.mjs` (6; 5 fail on the code before, the sixth guards a maker's slug).
+Polish (chat Polish, 9 Dec 2026; `test/test_polish.mjs`, 11): `f.first` under the add sheet's link and `/api/add`'s `frame` (About `#frame`); the inside bar's flag (three browsers' "Doesn't work" in 7 days: `frame_off = 2`, cleared by `frame_on`); `.in-stuck` after 10 s; coins' letters (`pages.js coinLetters`, `portal.js letters`); the languages' search and `BIG8`, one-game chips on the wall; the foot: About and logicers.com.
 - **Logicers' own games play inside Play** (D1 "yes"): `/<lang>/g/lg-<key>/play/` frames the page's row's game (`lgRowLang`) in its
   embed mode (`logicers.js lgInside`, `lgEmbed`; `db.js frameSrc`); its CSP lets in `https://logicers.com` only; back goes to the
   language's page; a hidden one is a 404; a maker's game with that slug keeps it (`index.js` reads the slug first). Their tiles (Worker

@@ -345,7 +345,7 @@
       fact(dl, "Says daily", k.daily_hint ? "yes" : (k.status ? "no sign" : ""));
     }
     /* playing inside (chat Inside, 27 Nov 2026): what the look found, and the switch (the maker's form has the same one) */
-    if (!lg && c.status === "listed") fact(dl, "Playing here", c.frame_off ? "off (switched off; kept even if the site allows frames)" : c.frame === 1 ? "on (the site allows it)" : c.frame === 0 ? "no (the site does not allow it)" : "not known yet");
+    if (!lg && c.status === "listed") fact(dl, "Playing here", c.frame_reports ? "off (3 browsers said it doesn't work; on again with the button)" : c.frame_off ? "off (switched off; kept even if the site allows frames)" : c.frame === 1 ? "on (the site allows it)" : c.frame === 0 ? "no (the site does not allow it)" : "not known yet");
     if (c.link && (c.link.state || c.link.last)) fact(dl, "Night check", [c.link.state || "ok", c.link.fails ? c.link.fails + " fails" : "", when(c.link.last)].filter(Boolean).join(" · "));
     if (c.reports && c.reports.n) fact(dl, "Reports", c.reports.n + " (" + c.reports.browsers + " browsers): " + Object.keys(c.reports.reasons || {}).map(function (r) { return r + " " + c.reports.reasons[r]; }).join(", "));
     (c.rows || []).forEach(function (r) { fact(dl, ROW[r.kind] || "Queue: " + r.kind, r.text + " · " + when(r.made)); });

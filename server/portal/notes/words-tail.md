@@ -39,6 +39,7 @@ middle level where a language has three); very simple.
 | cat.words … cat.other | the kinds: each row's head, a kind page's name, the add sheet's eight buttons, Wanted | 16 | Words, Numbers (math and logic), Maps (geography, places, flags), Knowledge (quizzes, trivia), Music, Screen (film and TV), Sport, Other. The subject word, one word where the language has one |
 | wanted | the head of the row of kinds with no game yet | 16 | "Wanted" (as on a poster: games of these kinds are wanted) |
 | f.link | the add sheet: the field for the game's address | 30 | "Link to the game" |
+| f.first | the add sheet: the line under the link field (chat Polish, 9 Dec 2026; `claude/play-stay-9dec.md`, D2) | 120 | "Games you can play here come first. The others go lower." Two short sentences, the informal "you" |
 | f.kind | the add sheet: the label of the eight kinds | 14 | "Kind" |
 | f.daily | the add sheet: the switch under the kinds, on by default (chat Beyond, 3 Dec 2026; `notes/words-beyond.md`) | 30 | "New puzzle every day": the game gives a new puzzle each day. A label for a switch, no full stop |
 | f.name | the add sheet: the sender's name (optional) | 20 | "Your name" |
@@ -64,7 +65,7 @@ middle level where a language has three); very simple.
 | seo.words_d | the Words page's description for Google | 160 | "Daily word games in Icelandic, like Wordle. Free, no sign-up, a new puzzle every day." (names the language itself) |
 | seo.kind.words … seo.kind.other | each kind page's line under its name, and its description for Google | 160 | "Daily word games in Icelandic: a new game every day. Free, no sign-up." One per kind, each different, no mark, no "Wordle" |
 
-That is 59 keys (`src/pageset.js`, `PAGE_SET`; 56 until chat Beyond added `f.daily`, `anytime` and `seo.more` on 3 Dec 2026): the doc's `play_word by from_logicers play new mine more today_n total_n cat.* wanted
+That is 60 keys (`src/pageset.js`, `PAGE_SET`; 56 until chat Beyond added `f.daily`, `anytime` and `seo.more` on 3 Dec 2026, 59 until chat Polish added `f.first` on 9 Dec 2026): the doc's `play_word by from_logicers play new mine more today_n total_n cat.* wanted
 add f.* search nf seo.* line` (the line is `seo.lede`), plus what else these pages show: `dice close star streak_n run run_done`
 (the head and the Yours row), `open_site report yours_q claim` (a game's page) and `about` (the foot). Left out on purpose:
 `players_today` (not shown while the numbers are hidden), `en_chip` ("EN" in every language), `vote` and `gotw` (the vote is out),

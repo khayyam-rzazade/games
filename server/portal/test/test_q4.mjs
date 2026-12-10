@@ -138,7 +138,7 @@ test("4. scripts/move.mjs: the live Zidou and 六合 go from zh-hant to yue as t
 test("5. the footer's links wrap rather than push a phone's page wider (three since Playdle)", () => {
   const css = fs.readFileSync(path.join(ROOT, "..", "..", "portal", "a", "portal.css"), "utf8");
   assert.match(css, /\.foot-links \{ display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px;/);
-  assert.match(fs.readFileSync(path.join(ROOT, "src", "pages.js"), "utf8"), /<a class="foot-pdl" href="\/playdle\/" lang="en">Playdle<\/a>/, "the third link");
+  assert.doesNotMatch(fs.readFileSync(path.join(ROOT, "src", "pages.js"), "utf8"), /class="foot-pdl"/, "two links again: Playdle is linked from About (chat Polish, P6)");
 });
 
 test("6. the place keeps the line of \"by Logicers\": \"#9\" alone, then a smaller gap, then \"by Logicers\" a size smaller (Somali at 320 px)", () => {

@@ -28,7 +28,7 @@
      embed       body .pl-embed (and tN, the list's ring colour)  a.main.emb (the one link, around everything) .emb-top (.brand: Play Logicers; .emb-go: Play) .emb-name
                  (.kind-h) .emb-coins (.tiles): each coin a Play tile with nobody today (li.tile.tN.is-0 > span.tile-a > img.tile-logo |
                  svg.tile-zero) */
-import { doc, pageData, headerSub, footer, sheetAdd, icon, T, esc, tile, ASSET, getLook, ringLetters } from "./pages.js";
+import { doc, pageData, headerSub, footer, sheetAdd, icon, T, esc, tile, ASSET, getLook, ringLetters, coinFace, coinLetters } from "./pages.js";
 import { KINDS, lgLogo, picUrl, insideFirst } from "./db.js";
 import { LANG, htmlLang, pageName } from "./langs.js";
 import { num, withN, isEnglish } from "./words.js";
@@ -45,7 +45,7 @@ function miniInner(g) {
   const k = lg ? (g.logo || lgLogo(g)) : null, pic = lg ? null : (g.pic !== undefined ? g.pic : picUrl(g));
   if (k) return `<svg class="sp-ml sp-ml-lg" aria-hidden="true" focusable="false"><use href="${ASSET.icons}#lg-${esc(k)}"></use></svg>`;
   if (pic) return `<img class="sp-ml" src="${esc(pic)}" alt="" width="64" height="64" loading="lazy" decoding="async">`;
-  return icon("k-" + kind, "sp-mi");
+  return g.name ? coinFace(g.name, kind) : icon("k-" + kind, "sp-mi");          // its letters (chat Polish, P4)
 }
 export function mosaic(lang, games, n) {
   const total = typeof n === "number" ? n : games.length;
@@ -160,7 +160,7 @@ ${body}
 function coinInner(g) {
   const pic = g.source === "logicers" ? null : picUrl(g), k = g.source === "logicers" ? lgLogo(g) : null, kind = KINDS.includes(g.kind) ? g.kind : "other";
   return k ? `<svg class="tile-logo tile-logo-lg" aria-hidden="true" focusable="false"><use href="${ASSET.icons}#lg-${k}"></use></svg>`
-    : pic ? `<img class="tile-logo" src="${esc(pic)}" alt="" width="64" height="64" decoding="async">` : icon("k-" + kind, "tile-zero");
+    : pic ? `<img class="tile-logo" src="${esc(pic)}" alt="" width="64" height="64" decoding="async">` : icon("k-" + kind, "tile-kind") + `<span class="tile-zero tile-l" aria-hidden="true" dir="auto">${esc(coinLetters(g.name))}</span>`;
 }
 /* an embed's coin: Play's tile with nobody today; not a link of its own (the whole frame is one) */
 const embCoin = (g) => `<li class="tile ${ring(g.id)} is-0 emb-coin${g.source === "logicers" ? " tile-lg" : ""}"><span class="tile-a">${coinInner(g)}</span></li>`;

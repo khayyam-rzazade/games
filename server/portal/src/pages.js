@@ -116,7 +116,7 @@ import { TOPICS, TOPIC_ICON, topicsOn, topicName, topicLine, topicsLabel } from 
 import { rowSpaces } from "./space_pages.js";
 
 /* the static files under /a/, with the start of their SHA-256 as a stamp (npm run stamp writes this line; a test checks it) */
-export const ASSET = { css: "/a/portal.css?v=a64f15a8a3", js: "/a/portal.js?v=c7dce6d01e", admin: "/a/admin.js?v=ab267c0e85", icons: "/a/icons.svg?v=2024f3713b", icon: "/a/icon.svg?v=adb3f8129b", maker: "/a/maker.js?v=7691685761", space: "/a/space.js?v=435ce11bc1", spaceCss: "/a/space.css?v=303febdbe5" };
+export const ASSET = { css: "/a/portal.css?v=0962e6ef59", js: "/a/portal.js?v=8654bba801", admin: "/a/admin.js?v=7edd1a01ce", icons: "/a/icons.svg?v=2024f3713b", icon: "/a/icon.svg?v=adb3f8129b", maker: "/a/maker.js?v=7691685761", space: "/a/space.js?v=f712eb6dc1", spaceCss: "/a/space.css?v=303febdbe5" };
 /* how many tiles a row shows before More (the rest is on the kind page) */
 export const ROW_MAX = 12;
 /* how many tiles a kind page shows before its More button (portal.js asks /api/<lang>/games for the rest): full lines at
@@ -152,6 +152,23 @@ export const ringLetters = (word) => {
   const w = String(word || "").normalize("NFC");
   return SIMPLE_WORD.test(w) ? [...w].map((c, i) => `<span class="pc pc${i % 6}">${esc(c)}</span>`).join("") : esc(w);
 };
+
+/* a coin with no logo (chat Polish, 9 Dec 2026, P4): its first letter or two in its ring colour, its kind's icon small in the
+   corner, wherever a coin is drawn (portal.js letters is the same rule). The first letter of its first two words (Movie to Movie: MT;
+   one word, one letter: Contexto: C) in a script with capitals, upper case; one letter in any other script (Arabic, Devanagari,
+   Chinese...: two initials there read as a word); a name that starts with a number keeps up to two digits (100 of Us: 10); a letter
+   is one whole character as the eye sees it (a Devanagari letter with its vowel sign, an emoji). */
+const SEG = typeof Intl !== "undefined" && Intl.Segmenter ? new Intl.Segmenter("en", { granularity: "grapheme" }) : null;
+const firstOf = (w) => { if (SEG) for (const x of SEG.segment(w)) return x.segment; return [...w][0] || ""; };
+export function coinLetters(name) {
+  const words = String(name || "").normalize("NFC").split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean);
+  if (!words.length) return "";
+  if (/^\p{N}/u.test(words[0])) return (words[0].match(/^\p{N}{1,2}/u) || [""])[0];
+  const a = firstOf(words[0]), b = words[1] && /^[\p{Lu}\p{Ll}\p{Lt}]/u.test(a) ? firstOf(words[1]) : "";   // two only in a script with capitals
+  return (a + b).toUpperCase();
+}
+/* the face: the letters (.cl) and the kind's small icon (.ck); cls marks where it is drawn */
+export const coinFace = (name, kind, cls) => `<span class="cl${cls ? " " + cls : ""}" aria-hidden="true" dir="auto">${esc(coinLetters(name))}</span>${icon("k-" + (KINDS.includes(kind) ? kind : "other"), "ck")}`;
 
 /* The inside page (chat Inside, 27 Nov 2026; /<lang>/g/<slug>/play/) shows one game in a frame: its CSP lets in that game's origin
    and nothing else (a game that moved on its own site: the origin the look ended on too, db.js games.frame_at). The page loads
@@ -396,12 +413,13 @@ ${find ? findTop(d.lang) + "\n" : ""}${addTop(d.wall ? "en" : d.lang)}
 </header>`;
 }
 function about(d) { return d.wall || d.lang === "en" ? "/about/" : "/about/?l=" + d.lang; }
+/* the foot: Add a game, then About and logicers.com (chat Polish, 9 Dec 2026, P6: Playdle is linked from About, not from here) */
 function footer(d) {
   const L = d.wall ? "en" : d.lang;
-  const lg = d.wall ? `<a class="foot-lg" href="https://logicers.com/">${T("en", "by")}</a>` : `<a class="foot-lg" href="${esc(d.lgHome || "https://logicers.com/")}">logicers.com</a>`;
+  const lg = `<a class="foot-lg" href="${esc(d.wall ? "https://logicers.com/" : d.lgHome || "https://logicers.com/")}">logicers.com</a>`;
   return `<footer class="foot">
 <button class="btn btn-add" type="button" data-open="sheet-add">${T(L, "add")}</button>
-<nav class="foot-links"><a class="foot-about" href="${about(d)}">${T(L, "about")}</a><a class="foot-pdl" href="/playdle/" lang="en">Playdle</a>${lg}</nav>
+<nav class="foot-links"><a class="foot-about" href="${about(d)}">${T(L, "about")}</a>${lg}</nav>
 </footer>`;
 }
 
@@ -437,7 +455,7 @@ export function tile(d, g, o) {
     + (!o.lg && g.isNew ? `<span class="tile-badge">${T(d.lang, "new")}</span>` : "")
     + (o.en ? `<span class="tile-chip" lang="en">${T(d.lang, "en_chip")}</span>` : "")
     + (!o.lg && g.crown ? icon("i-crown", "tile-crown-i") : "")
-    + (logo || icon("k-" + g.kind, "tile-kind") + icon("k-" + g.kind, "tile-zero"))
+    + (logo || icon("k-" + g.kind, "tile-kind") + `<span class="tile-zero tile-l" aria-hidden="true" dir="auto">${esc(coinLetters(g.name))}</span>`)
     + `<span class="tile-n${today ? numCls(n) : ""}" data-count="today" aria-hidden="true">${today ? esc(n) : ""}</span>`
     + `<span class="vh"><span class="tile-vn">${o.lg ? T(d.lang, "play") + " " : ""}<span${en}>${esc(g.name)}</span></span>${!o.lg && g.crown ? `<span class="tile-gotw">, ${T(d.lang, "gotw")}</span>` : ""}<span data-count-label="today">${today ? ", " + esc(withN(d.lang, "today_n", today)) : ""}</span></span>`
     + `</a>`
@@ -460,7 +478,7 @@ function runFix(L) {
   return `<a class="run run-f" id="run-f" data-hit data-game="" hidden>${icon("i-play")}<span class="run-w">${T(L, "play")}</span><span class="run-t"></span></a>`;
 }
 function tplTile(d) {
-  return `<template id="tpl-tile"><li class="tile" data-game="" data-kind=""><a class="tile-a" href=""><span class="tile-badge" hidden>${T(d.lang, "new")}</span><span class="tile-chip" lang="en" hidden>${T(d.lang, "en_chip")}</span>${icon("i-crown", "tile-crown-i")}${icon("k-other", "tile-kind")}${icon("k-other", "tile-zero")}<img class="tile-logo" alt="" width="64" height="64" decoding="async" hidden><svg class="tile-logo tile-logo-lg" aria-hidden="true" focusable="false" hidden><use href=""></use></svg><span class="tile-n" data-count="today" aria-hidden="true"></span><span class="vh"><span class="tile-vn"><span class="tile-vp" hidden>${T(d.lang, "play")} </span><span class="tile-vt"></span></span><span class="tile-gotw" hidden>, ${T(d.lang, "gotw")}</span><span data-count-label="today"></span></span></a><a class="tile-name" href="" tabindex="-1" aria-hidden="true" dir="auto"></a><button class="tile-star" type="button" aria-pressed="false" aria-label="${T(d.lang, "star")}" data-star="">${icon("i-star")}</button></li></template>`;
+  return `<template id="tpl-tile"><li class="tile" data-game="" data-kind=""><a class="tile-a" href=""><span class="tile-badge" hidden>${T(d.lang, "new")}</span><span class="tile-chip" lang="en" hidden>${T(d.lang, "en_chip")}</span>${icon("i-crown", "tile-crown-i")}${icon("k-other", "tile-kind")}<span class="tile-zero tile-l" aria-hidden="true" dir="auto"></span><img class="tile-logo" alt="" width="64" height="64" decoding="async" hidden><svg class="tile-logo tile-logo-lg" aria-hidden="true" focusable="false" hidden><use href=""></use></svg><span class="tile-n" data-count="today" aria-hidden="true"></span><span class="vh"><span class="tile-vn"><span class="tile-vp" hidden>${T(d.lang, "play")} </span><span class="tile-vt"></span></span><span class="tile-gotw" hidden>, ${T(d.lang, "gotw")}</span><span data-count-label="today"></span></span></a><a class="tile-name" href="" tabindex="-1" aria-hidden="true" dir="auto"></a><button class="tile-star" type="button" aria-pressed="false" aria-label="${T(d.lang, "star")}" data-star="">${icon("i-star")}</button></li></template>`;
 }
 /* a row's head: its name, and More at the end. href: the name is a link to that page (a kind's row: its kind page, chat X,
    23 Nov 2026), so every kind page is reached from its language's page even when the row is short and has no More, and a
@@ -543,7 +561,10 @@ function sheetTop(L, id, title) {
 <button class="sheet-x" type="button" data-close aria-label="${T(L, "close")}">${icon("i-close")}</button>`;
 }
 /* the add sheet. Chat Beyond, 3 Dec 2026: under the kinds, one switch, "New puzzle every day" (f.daily), on by default: off, the game
-   is sent as one to play any time (games.daily 0), and the queue sees it so */
+   is sent as one to play any time (games.daily 0), and the queue sees it so.
+   Chat Polish, 9 Dec 2026 (P1): under the link, f.first ("Games you can play here come first. The others go lower."); after Send,
+   when the look at the page has answered in time (api.js add: frame), one line says which this game is: ▶ "Play it here"
+   (maker.frame) or ↗ "Open its own site" (open_site) with About, whose #frame says how a site allows it */
 function sheetAdd(d) {
   const L = d.wall ? "en" : d.lang;
   const langField = d.wall
@@ -552,7 +573,8 @@ function sheetAdd(d) {
   return `<dialog class="sheet sheet-add" id="sheet-add" aria-labelledby="sheet-add-h">
 <form class="sheet-form" method="post" action="/api/add" data-api="add" novalidate>
 ${sheetTop(L, "sheet-add-h", T(L, "add"))}
-<label class="fld fld-link"><span class="fld-l">${T(L, "f.link")}</span><input name="url" type="url" inputmode="url" required maxlength="500" autocomplete="url" spellcheck="false" placeholder="https://" dir="ltr"></label>
+<label class="fld fld-link"><span class="fld-l">${T(L, "f.link")}</span><input name="url" type="url" inputmode="url" required maxlength="500" autocomplete="url" spellcheck="false" placeholder="https://" aria-describedby="add-first" dir="ltr"></label>
+<p class="fld-first" id="add-first"${enOf(L, "f.first")}>${T(L, "f.first")}</p>
 ${langField}
 <fieldset class="fld fld-kind"><legend class="fld-l">${T(L, "f.kind")}</legend><div class="kinds">
 ${KINDS.map((k) => `<label class="kind-opt"><input type="radio" name="kind" value="${k}" required>${icon("k-" + k)}<span class="kind-opt-t">${T(L, "cat." + k)}</span></label>`).join("\n")}
@@ -568,22 +590,41 @@ ${KINDS.map((k) => `<label class="kind-opt"><input type="radio" name="kind" valu
 <p class="sheet-err" data-e="busy" role="alert" hidden>${T(L, "f.e_busy")}</p>
 <button class="btn btn-send" type="submit">${T(L, "f.send")}</button>
 <p class="sheet-ok" role="status" hidden>${icon("i-check")}<span>${T(L, "f.thanks")}</span></p>
+<p class="sheet-frame" data-f="1" hidden>${icon("i-play")}<span${enOf(L, "maker.frame")}>${T(L, "maker.frame")}</span></p>
+<p class="sheet-frame" data-f="0" hidden>${icon("i-out")}<span${enOf(L, "open_site")}>${T(L, "open_site")}</span><a class="sheet-frame-a" href="/about/#frame"${enOf(L, "about")}>${T(L, "about")}</a></p>
 <button class="btn btn-done" type="button" data-close hidden>${T(L, "close")}</button>
 </form>
 </dialog>`;
 }
 /* the languages (chat K, 20 Nov 2026): the open languages by their own names, in the add sheet's order, the page's own marked;
-   each a real link to that language's page. No new word: its title is "Language" (f.lang), its × is "Close". */
+   each a real link to that language's page. No new word: its title is "Language" (f.lang), its × is "Close".
+   Chat Polish, 9 Dec 2026 (P5): a search field on top (the word search; nothing found: nf), which finds a language by its own name,
+   its English name, its name in the page's language or its code (data-q); the eight biggest first (BIG8, by speakers), then all as
+   before; portal.js puts the device's language and the browser's ones before them. */
+export const BIG8 = ["en", "zh-hans", "hi", "es", "fr", "ar", "bn", "pt"];
+const namesIn = (() => {
+  const cache = new Map();
+  return (lang) => {
+    if (!cache.has(lang)) { let n = null; try { n = new Intl.DisplayNames([htmlLang(lang)], { type: "language" }); } catch (e) { n = null; } cache.set(lang, n); }
+    return cache.get(lang);
+  };
+})();
+const nameIn = (lang, code) => { const n = namesIn(lang); try { return n ? n.of(htmlLang(code)) || "" : ""; } catch (e) { return ""; } };
+export const langQ = (L, l) => [l.endonym, l.english || nameIn("en", l.code), nameIn(L, l.code), l.code].join(" ").normalize("NFD").replace(/\p{M}+/gu, "").toLowerCase();
 function sheetLangs(d) {
   const L = d.lang, open = new Set(d.open || []);
   open.add(L);
-  const list = byEndonym().filter((l) => open.has(l.code));
+  const all = byEndonym().filter((l) => open.has(l.code));
+  const big = BIG8.map((c) => all.find((l) => l.code === c)).filter(Boolean);
+  const list = big.concat(all.filter((l) => !BIG8.includes(l.code)));
   return `<dialog class="sheet sheet-langs" id="sheet-langs" aria-labelledby="sheet-langs-h">
 <div class="sheet-form sheet-box">
 ${sheetTop(L, "sheet-langs-h", T(L, "f.lang"))}
+<label class="find-fld lang-find">${icon("i-search", "find-i")}<span class="vh">${T(L, "search")}</span><input class="lang-q" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="${T(L, "search")}" dir="auto"></label>
 <ul class="lang-opts" role="list">
-${list.map((l) => `<li><a class="lang-opt" href="/${l.code}/" lang="${esc(htmlLang(l.code))}" dir="${l.dir}"${l.code === L ? ' aria-current="page"' : ""}><span class="lang-opt-t">${esc(l.endonym)}</span>${l.code === L ? icon("i-check") : ""}</a></li>`).join("\n")}
+${list.map((l) => `<li data-lang="${l.code}" data-q="${esc(langQ(L, l))}"${BIG8.includes(l.code) ? " data-big" : ""}><a class="lang-opt" href="/${l.code}/" lang="${esc(htmlLang(l.code))}" dir="${l.dir}"${l.code === L ? ' aria-current="page"' : ""}><span class="lang-opt-t">${esc(l.endonym)}</span>${l.code === L ? icon("i-check") : ""}</a></li>`).join("\n")}
 </ul>
+<p class="lang-nf" role="status" hidden>${T(L, "nf")}</p>
 </div>
 </dialog>`;
 }
@@ -677,6 +718,9 @@ export const kindTopics = (topics, kind) => (topics || []).filter((t) => (t.kind
 /* a wall tile; a long number a step smaller (numCls: "2,162" beside "games" in a 320 px phone's tile; chat Tail) */
 const langTile = (l) => `<li class="lang" data-lang="${l.code}" lang="${esc(htmlLang(l.code))}"><a class="lang-a" href="/${l.code}/"><span class="lang-name" dir="${l.dir}">${esc(l.endonym)}</span><span class="lang-n${numCls(num("en", l.games))}">${esc(num("en", l.games))}</span><span class="lang-g" lang="en">${l.games === 1 ? "game" : "games"}</span></a></li>`;
 
+/* a language with one game (chat Polish, 9 Dec 2026, P5): a small chip with its name after the tiles, a link to its page */
+const langChip = (l) => `<li class="lang-chip" data-lang="${l.code}" lang="${esc(htmlLang(l.code))}"><a class="lang-chip-a" href="/${l.code}/" dir="${l.dir}">${esc(l.endonym)}</a></li>`;
+
 /* ==== the pages. d: { site, lang, page, ... } as index.js gathers it ==== */
 
 /* the wall "/" (English words; portal.js puts the device's language first) */
@@ -688,8 +732,11 @@ export function pageWall(d) {
 <main class="main main-wall">
 ${rowRace(d.race)}
 <ul class="langs" role="list">
-${langs.map(langTile).join("\n")}
-</ul>
+${langs.filter((l) => l.games !== 1).map(langTile).join("\n")}
+</ul>${langs.some((l) => l.games === 1) ? `
+<ul class="lang-chips" role="list">
+${langs.filter((l) => l.games === 1).map(langChip).join("\n")}
+</ul>` : ""}
 </main>
 ${footer(d)}
 ${sheetAdd(d)}`;
@@ -834,7 +881,7 @@ export function pageGame(d) {
   const body = `${headerSub(d)}
 <main class="main main-game">
 <article class="game ${ring(g.id)}${d.crown ? " is-crown" : ""}" data-game="${esc(g.id)}" data-kind="${esc(g.kind)}">
-<a class="game-tile${pic ? " has-pic" : ""}" href="${esc(inside || g.url)}"${out} data-hit tabindex="-1" aria-hidden="true">${d.crown ? icon("i-crown", "game-crown") : ""}${pic ? `<img class="game-logo" src="${esc(pic)}" alt="" width="240" height="240" decoding="async">` : icon("k-" + g.kind, "game-ico")}</a>
+<a class="game-tile${pic ? " has-pic" : ""}" href="${esc(inside || g.url)}"${out} data-hit tabindex="-1" aria-hidden="true">${d.crown ? icon("i-crown", "game-crown") : ""}${pic ? `<img class="game-logo" src="${esc(pic)}" alt="" width="240" height="240" decoding="async">` : coinFace(g.name, g.kind, "game-l")}</a>
 <div class="game-body">
 <div class="game-head">
 <h1 class="game-name" dir="auto">${esc(g.name)}</h1>
@@ -907,16 +954,20 @@ ${tplTile(d)}`;
    of coins under the game with Next game (#run-q) at its end. Next game says its word from 768 px; at the end of the run "All played
    today" (.in-fin) takes its place. Words Play has: run, run_done, mine.
    Add to a list while playing (Khayyam, 8 Dec 2026): .in-sp in the bar, before the arrow, for everyone (a device with no list yet gets
-   New list with this game); portal.js loads space.js for its sheet, as on a game's page. */
+   New list with this game); portal.js loads space.js for its sheet, as on a game's page.
+   Chat Polish, 9 Dec 2026: P2, the flag (.in-flag, named "Doesn't work", r.broken) before the arrow: one tap sends that report, no
+   menu, and "Thanks. We'll look." (r.thanks, .in-thanks) shows for a moment; three browsers in 7 days turn playing here off (api.js
+   report). P3, a game that does not draw: 10 s after the page opens with no load of the frame, the arrow pulses and the card shows a
+   large arrow with "Open its own site" (.in-stuck). Words that exist. */
 export function pageInside(d) {
   d = Object.assign({}, d, { page: "inside", nums: false });
   const g = d.game, L = d.lang, pic = picUrl(g), back = g.source === "logicers" ? `/${L}/` : `/${L}/g/${g.slug}/`, kind = KINDS.includes(g.kind) ? g.kind : "other";   // Logicers' own has no page here (chat Stay)
   /* a Random game (chat Stay, S2): the last coin of the rail and of the phone's line, and at the end of a run's line: never a dead end */
   const dice = (cls) => `<a class="run ${cls} in-dice" data-dice data-hit data-game="" aria-label="${T(L, "dice")}" title="${T(L, "dice")}" hidden>${icon("i-dice")}<span class="run-w">${T(L, "dice")}</span></a>`;
   const coin = pic ? `<span class="in-coin has-pic ${ring(g.id)}"><img class="in-logo" src="${esc(pic)}" alt="" width="28" height="28" decoding="async"></span>`
-    : `<span class="in-coin ${ring(g.id)}">${icon("k-" + kind, "in-ico")}</span>`;
+    : `<span class="in-coin ${ring(g.id)}">${coinFace(g.name, kind, "in-l")}</span>`;
   const wait = `<span class="in-wait" aria-hidden="true"><span class="in-wait-c ${ring(g.id)}${pic ? " has-pic" : ""}">${pic
-    ? `<img class="in-wait-logo" src="${esc(pic)}" alt="" width="96" height="96" decoding="async">` : icon("k-" + kind, "in-wait-ico")}</span></span>`;
+    ? `<img class="in-wait-logo" src="${esc(pic)}" alt="" width="96" height="96" decoding="async">` : coinFace(g.name, kind, "in-wait-l")}</span></span>`;
   const [play, rest] = nameParts(L);
   const name = `<a class="in-brand" href="/${L}/" aria-label="${esc(pageName(L))}"><span class="brand-play">${getLook() === "rings" ? ringLetters(play) : esc(play)}</span>`
     + (rest ? `<span class="in-brand-rest"> ${esc(rest)}</span>` : "") + `</a>`;
@@ -949,6 +1000,7 @@ ${name}<span class="in-sep" aria-hidden="true"></span>
 <h1 class="in-name" dir="auto">${coin}<span class="in-name-t">${esc(g.name)}</span></h1>
 <button class="in-sp in-save" type="button" data-star="${esc(g.id)}" aria-pressed="false" aria-label="${T(L, "star")}" title="${T(L, "star")}">${icon("i-plus", "in-save-off")}${icon("i-check", "in-save-on")}</button>
 ${g.source === "logicers" ? "" : `<button class="in-sp" type="button" data-sp-add="${esc(g.id)}" data-kind="${esc(kind)}" aria-label="${T(L, "sp.lists")}" title="${T(L, "sp.lists")}" hidden>${icon("i-list")}</button>`}
+${g.source === "logicers" ? "" : `<button class="in-sp in-flag" type="button" data-broken="${esc(g.id)}" aria-label="${T(L, "r.broken")}" title="${T(L, "r.broken")}">${icon("i-flag")}</button>`}
 <a class="in-open" href="${esc(g.url)}" target="_blank" rel="noopener" aria-label="${T(L, "open_site")}" title="${T(L, "open_site")}">${icon("i-out")}</a>
 <a class="run in-run" id="run" data-hit data-game="" hidden>${icon("i-play")}<span class="run-w">${T(L, "run")}</span><span class="run-t"></span></a>
 <span class="run-done in-run in-fin" role="img" hidden>${icon("i-check")}<span class="run-w">${T(L, "run_done")}</span></span>
@@ -956,6 +1008,7 @@ ${g.source === "logicers" ? "" : `<button class="in-sp" type="button" data-sp-ad
 <div class="in-main">
 <div class="in-card">
 ${wait}
+<a class="in-stuck" href="${esc(g.url)}" target="_blank" rel="noopener" hidden><span class="in-stuck-c">${icon("i-out")}</span><span class="in-stuck-t"${enOf(L, "open_site")}>${T(L, "open_site")}</span></a>
 <iframe class="in-frame" src="${esc(frameSrc(g))}" title="${esc(g.name)}" sandbox="${SANDBOX}" allow="${FRAME_ALLOW}" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
 </div>
 <nav class="in-q" id="in-q" aria-labelledby="in-q-h" hidden>
@@ -966,6 +1019,7 @@ ${wait}
 ${dice("in-q-go")}
 </nav>${strip}${rail}
 </div>
+${g.source === "logicers" ? "" : `<p class="in-thanks" role="status" hidden${enOf(L, "r.thanks")}>${T(L, "r.thanks")}</p>`}
 </div>`;
   return doc({ lang: L, cls: "pl-inside", title: g.name + " · " + pageName(L), noindex: true, body,
     data: pageData(d, { game: g.id, sp: spLoad(L) }) });
@@ -974,8 +1028,8 @@ ${dice("in-q-go")}
 /* one coin of the inside page's line on a phone (pageInside's strip): the run's line's look (portal.js paintQueue), drawn here */
 function stripItem(d, x) {
   const pic = picUrl(x), kind = KINDS.includes(x.kind) ? x.kind : "other";
-  const coin = `<span class="sp-mc in-s-c ${ring(x.id)}" aria-hidden="true">${pic
-    ? `<img class="sp-ml" src="${esc(pic)}" alt="" width="64" height="64" loading="lazy" decoding="async">` : icon("k-" + kind, "sp-mi")}</span>`;
+  const coin = `<span class="sp-mc in-s-c ${ring(x.id)}" aria-hidden="true" data-id="${esc(x.id)}">${pic
+    ? `<img class="sp-ml" src="${esc(pic)}" alt="" width="64" height="64" loading="lazy" decoding="async">` : coinFace(x.name, kind)}</span>`;
   const link = x.inside ? `href="${esc(x.inside)}" data-hit data-game="${esc(x.id)}"` : `href="/${esc(x.lang || d.lang)}/g/${esc(x.slug)}/"`;
   return `<li class="in-s-i"><a class="in-s-a" ${link} title="${esc(x.name)}">${coin}<span class="in-s-t" dir="auto">${esc(x.name)}</span></a></li>`;
 }
@@ -1053,7 +1107,7 @@ export function pageAbout(d) {
   d = quiet(d);
   d = Object.assign({}, d, { page: "about", wall: true, lang: "en" });
   const local = d.local && d.local !== "en" ? `<p class="about-local" lang="${esc(htmlLang(d.local))}" dir="${LANG.get(d.local).dir}">${T(d.local, "about_en")}</p>\n` : "";
-  const p = (s) => `<p class="about-p">${s}</p>`, h = (s) => `<h2 class="about-h">${s}</h2>`;
+  const p = (s, id) => `<p class="about-p"${id ? ` id="${id}"` : ""}>${s}</p>`, h = (s) => `<h2 class="about-h">${s}</h2>`;
   const body = `${headerSub(d)}
 <main class="main main-about">
 <article class="about">
@@ -1073,6 +1127,9 @@ ${p(`Other sites collect daily games too. <a class="about-a" href="/playdle/">Pl
 ${h("Your game")}
 ${p(`To have a game changed or taken off, write to <span class="mail" dir="ltr">${esc(CONTACT)}</span>. It goes within days. Makers never need to do anything to be listed, and nothing is asked of them.`)}
 ${p("If you like, you can claim your game: open its page here and choose Claim, then put one line in your page's code for a moment, or use the link in our email. You get a maker key: it stays on your device, and we keep only a scrambled form of it. With it you can write your game's line, choose its kind and send its logo, and you see its players by day and by country. Your words show at once and we look at every change; a logo shows once we have looked at it. There is no account and no password. Your games get a page of their own here.")}
+${p("A game plays here when its site allows it. Games that play here come first; the others go lower.", "frame")}
+${p(`To allow it, the game's page sends this header: <code class="about-code" dir="ltr">Content-Security-Policy: frame-ancestors https://play.logicers.com</code>`)}
+${p(`And it sends no <code class="about-code" dir="ltr">X-Frame-Options</code> header. Our next look at the game sees it.`)}
 ${p("If you like, you can also put a small Play Logicers badge on your page: a picture with a link to your game here, with no script and no cookie; it counts nothing, and we never ask for it.")}
 </article>
 </main>

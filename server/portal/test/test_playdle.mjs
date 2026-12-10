@@ -66,13 +66,13 @@ test("the page: English, indexed, every hub in alphabetical order with its numbe
   assert.equal((await get(e, "/playdle/x/")).status, 404);
 });
 
-test("found: every page's foot links Playdle; About names it; the root sitemap and IndexNow's first message have it", async () => {
+test("found: About names it (every page's foot links About, chat Polish P6); the root sitemap and IndexNow's first message have it", async () => {
   resetBrakes();
   const e = env({ INDEXNOW_KEY: "0123456789abcdef0123456789abcdef" });
   await importGames(e, seedGames("es", 3).concat(seedGames("az", 2)));
   for (const p of ["/", "/es/", "/es/words/", "/es/g/game-es-1/", "/about/", "/az/", "/playdle/"]) {
     const t = (await get(e, p)).text;
-    assert.match(t, /<a class="foot-pdl" href="\/playdle\/" lang="en">Playdle<\/a>/, p + ": the foot");
+    assert.match(t, /<nav class="foot-links"><a class="foot-about" href="\/about\/[^"]*">[^<]+<\/a><a class="foot-lg" href="[^"]+">logicers\.com<\/a><\/nav>/, p + ": the foot: About and logicers.com (chat Polish, P6)");
   }
   assert.match((await get(e, "/about/")).text, /<a class="about-a" href="\/playdle\/">Playdle<\/a>/);
   assert.match((await get(e, "/sitemap-root.xml")).text, new RegExp(`<loc>https://play\\.logicers\\.com/playdle/</loc><lastmod>${PDL_CHECKED}</lastmod>`));

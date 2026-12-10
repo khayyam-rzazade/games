@@ -342,7 +342,7 @@ test("4. open at 1 (25 Nov 2026; it was 5): one listed game opens a language wit
   assert.match(r.text, /<html lang="ka" dir="ltr">/);
   assert.match(flat(r.text), /<span class="brand-play">Play<\/span> <span class="brand-lang">ქართული<\/span>/);
   const wall = (await get(e, "/")).text;
-  assert.match(wall, /<li class="lang" data-lang="ka" lang="ka"><a class="lang-a" href="\/ka\/"><span class="lang-name" dir="ltr">ქართული<\/span><span class="lang-n">1<\/span>/, "its tile on the wall, with its one game");
+  assert.match(wall, /<li class="lang-chip" data-lang="ka" lang="ka"><a class="lang-chip-a" href="\/ka\/" dir="ltr">ქართული<\/a><\/li>/, "on the wall, with its one game: a chip with its name (chat Polish, P5)");
   assert.ok((await get(e, "/api/langs")).json.langs.some((l) => l.code === "ka" && l.games === 1));
   assert.match((await get(e, "/sitemap.xml")).text, /<loc>https:\/\/play\.logicers\.com\/ka\/sitemap\.xml<\/loc>/, "its sitemap in the index");
   const sm = await get(e, "/ka/sitemap.xml");

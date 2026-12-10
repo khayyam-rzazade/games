@@ -124,7 +124,7 @@ test("add: every error key, the duplicate rule, the hidden field, the brakes and
   assert.equal((await one(e, "SELECT status FROM games WHERE host = 'robot.example.com'")).status, "waiting");
   /* the first: thanks; the same address written another way: here */
   WEB.set("https://www.game.example.com/es/juego?utm_source=x&n=1", { body: page("Juego diario", "es") });
-  assert.deepEqual((await addG(e, { url: "https://www.game.example.com/es/juego?utm_source=x&n=1", name: "Ana", email: "ana@example.com" })).json, { ok: true });
+  assert.deepEqual((await addG(e, { url: "https://www.game.example.com/es/juego?utm_source=x&n=1", name: "Ana", email: "ana@example.com" })).json, { ok: true, frame: 1 });
   for (const u of ["https://game.example.com/es/juego/?n=1", "https://WWW.GAME.example.com/es/juego?n=1&fbclid=abc#top", "https://game.example.com/es/juego?n=1&utm_medium=y"]) {
     assert.equal((await addG(e, { url: u })).json.e, "here", u);
   }

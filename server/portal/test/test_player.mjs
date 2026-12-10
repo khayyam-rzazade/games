@@ -110,7 +110,8 @@ test("2. one count: the wall's tiles and line count the makers' games as the rac
   const tiles = Object.fromEntries([...wall.matchAll(/<li class="lang" data-lang="([a-z-]+)"[^>]*>[\s\S]*?<span class="lang-n[^"]*">([^<]*)<\/span><span class="lang-g" lang="en">([^<]*)<\/span>/g)].map((m) => [m[1], [Number(m[2].replace(/,/g, "")), m[3]]]));
   assert.deepEqual(tiles.es, [16, "games"], "Spanish: the makers' 16, Logicers' own aside");
   assert.deepEqual(tiles.fr, [3, "games"]);
-  assert.deepEqual(tiles.is, [1, "game"], "one game");
+  assert.match(wall, /<ul class="lang-chips" role="list">\n<li class="lang-chip" data-lang="is" lang="is"><a class="lang-chip-a" href="\/is\/" dir="ltr">Íslenska<\/a><\/li>/, "one game: a chip with its name after the tiles (chat Polish, P5)");
+  tiles.is = [1, "game"];
   const race = (await get(e, "/langs/")).text;
   const raceN = Object.fromEntries([...race.matchAll(/<li class="race-e[^"]*" data-lang="([a-z-]+)">[\s\S]*?<span class="race-n[^"]*">([^<]*)<\/span>/g)].map((m) => [m[1], Number(m[2])]));
   const api = Object.fromEntries((await get(e, "/api/langs")).json.langs.map((l) => [l.code, l.games]));
@@ -119,8 +120,8 @@ test("2. one count: the wall's tiles and line count the makers' games as the rac
     assert.equal(api[c], raceN[c], c + ": and /api/langs");
   }
   assert.match(wall, /<b class="brand-n-n" data-games>20<\/b> <span class="brand-n-w" lang="en">games in<\/span> <b class="brand-n-n" data-langs>3<\/b>/, "the line: 20 games in 3 languages");
-  const order = [...wall.matchAll(/<li class="lang" data-lang="([a-z-]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(order.slice(0, 3), ["es", "fr", "is"], "the wall's tiles in the race's order");
+  const order = [...wall.matchAll(/<li class="lang(?:-chip)?" data-lang="([a-z-]+)"/g)].map((m) => m[1]).filter((c) => c !== "en" && c !== "it" && c !== "tr" && c !== "pt");
+  assert.deepEqual(order.slice(0, 3), ["es", "fr", "is"], "the wall's tiles in the race's order (Icelandic, with one game, a chip after them: chat Polish, P5)");
   /* a kind's page counts what the row's More on the language's page counts */
   const lp = (await get(e, "/es/")).text;
   const more = /<section class="row row-kind" id="k-words"[\s\S]*?<span class="row-more-n">([^<]*)<\/span>/.exec(lp);
@@ -162,7 +163,7 @@ test("4. the inside page on a phone: the rail's games as a line of coins under t
   assert.ok(items.some((a) => /^href="\/en\/g\/[a-z0-9-]+\/" title=/.test(a)), "the other opens its page on Play");
   assert.ok(!strip[1].includes(g1.slug + "/"), "never the game on screen");
   assert.ok(t.indexOf('class="in-card"') < t.indexOf('class="in-s"') && t.indexOf('class="in-s"') < t.indexOf('class="in-more"'), "under the card, before the rail");
-  assert.match(strip[1], /<span class="sp-mc in-s-c t\d+" aria-hidden="true"><svg class="ico sp-mi"/, "each with its coin");
+  assert.match(strip[1], /<span class="sp-mc in-s-c t\d+" aria-hidden="true" data-id="[a-z0-9]+"><span class="cl" aria-hidden="true" dir="auto">IE<\/span><svg class="ico ck"/, "each with its coin: its letters (chat Polish, P4)");
   /* no other game: no line */
   const lone = await fresh(seedGames("fr", 1, "words", "Lone"));
   await lone.DB.prepare("UPDATE games SET frame = 1 WHERE source = 'seed'").run();
