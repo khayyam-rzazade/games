@@ -13,7 +13,7 @@ const view = (e, lang, o) => call(e, "POST", "/api/view", { lang, id: device() }
 const addG = (e, b, o) => call(e, "POST", "/api/add", Object.assign({ lang: "es", kind: "words", hp: "" }, b), o);
 const act = (e, key, game, action, more) => admin(e, "act", Object.assign({ key, game, action }, more || {}));
 const idOf = async (e, where, ...a) => (await one(e, "SELECT id FROM games WHERE " + where, ...a)).id;
-const nightly = (e, o) => _test.nightly(e, o);
+const nightly = (e, o) => _test.nightly(e, Object.assign({ icons: 0 }, o));   // the looks alone: since chat Look the night also fetches icons (test_shape.mjs tests those)
 const D = 864e5;
 
 /* ---- 7. the caps per address ---- */
@@ -282,8 +282,10 @@ test("no 0 is ever written: a coin with nobody today shows its kind's icon; the 
   const g = await idOf(e, "slug = 'game-es-1'");
   let p = await get(e, "/es/");
   const tile = (t, id) => new RegExp(`<li class="tile [^"]*" data-game="${id}"[\\s\\S]*?</li>`).exec(t)[0];
-  assert.match(tile(p.text, g), /^<li class="tile t\d+( tile-one)? is-0"/);
-  assert.match(tile(p.text, g), /<svg class="ico tile-kind"[^>]*><use href="[^"]*#k-words"><\/use><\/svg><span class="tile-zero tile-l" aria-hidden="true" dir="auto">GE<\/span><span class="tile-n" data-count="today" aria-hidden="true"><\/span>/);   // chat Polish (P4): its letters, the kind's icon small
+  /* chat Look, 12 Dec 2026: a game is a card, with no number at all (its icon: here its letters) */
+  assert.match(tile(p.text, g), /^<li class="tile t\d+ gc"/);
+  assert.match(tile(p.text, g), /<span class="tile-l" aria-hidden="true" dir="auto">GE<\/span>/);
+  assert.doesNotMatch(tile(p.text, g), /class="tile-n"|data-count/);
   assert.match(p.text, /<p class="today" hidden>/);
   assert.match((await get(e, "/")).text, /<p class="today" hidden>/);
   const gp = await get(e, "/es/g/game-es-1/");
@@ -292,8 +294,7 @@ test("no 0 is ever written: a coin with nobody today shows its kind's icon; the 
   await view(e, "es");
   await hit(e, g);
   p = await get(e, "/es/");
-  assert.doesNotMatch(tile(p.text, g), /is-0/);
-  assert.match(tile(p.text, g), /<span class="tile-n" data-count="today" aria-hidden="true">1<\/span>/);
+  assert.doesNotMatch(tile(p.text, g), /class="tile-n"|data-count|>1</, "a card shows no number, even from the first player (chat Look)");
   assert.match(p.text, /<p class="today"><span class="today-w">/);
   assert.match((await get(e, "/es/g/game-es-1/")).text, /<span class="num num-today"><span class="num-w">/);
 });
@@ -302,10 +303,11 @@ test("the coin and the name under it open the game's page (chat N, 22 Nov 2026; 
   const e = env();
   await importGames(e, seedGames("es", 1));
   const p = (await get(e, "/es/")).text;
-  assert.match(p, /<a class="tile-a" href="\/es\/g\/game-es-1\/">/);
-  assert.match(p, /<a class="tile-name" href="\/es\/g\/game-es-1\/" tabindex="-1" aria-hidden="true" dir="auto">Game es 1<\/a>/);
+  /* chat Look: the card's icon and its name are one link to the game's page; the name is the tab stop now, the icon is out of it */
+  assert.match(p, /<a class="tile-a gc-i" href="\/es\/g\/game-es-1\/" tabindex="-1" aria-hidden="true">/);
+  assert.match(p, /<a class="tile-name" href="\/es\/g\/game-es-1\/" dir="auto">Game es 1<\/a>/);
   const g = (await get(e, "/es/g/game-es-1/")).text;
-  assert.match(g, /<a class="game-tile" href="https:\/\/g1-es.example.org\/" target="_blank" rel="noopener" data-hit tabindex="-1" aria-hidden="true">/);
+  assert.match(g, /<a class="game-icon" href="https:\/\/g1-es.example.org\/" target="_blank" rel="noopener" data-hit tabindex="-1" aria-hidden="true">/);
 });
 
 /* ---- 2. Logicers weighs most ---- */
@@ -318,7 +320,7 @@ test("Logicers: ink coins; where Logicers lacks the language, one line (6), The 
   const lgRow = /<section class="row row-lg row-lg-en"[\s\S]*?<\/section>/.exec(de)[0];
   const order = [...lgRow.matchAll(/data-game="(lg-[a-z0-9]+-en)"/g)].map((m) => m[1]);
   assert.deepEqual(order, ["lg-club-en", "lg-o24-en", "lg-gets-en", "lg-energy-en", "lg-hundred-en", "lg-call-en"]);
-  assert.match(lgRow, /<li class="tile t\d+ tile-lg is-0" data-game="lg-club-en"/);
+  assert.match(lgRow, /<li class="tile t\d+ tile-lg gc" data-game="lg-club-en"/);   // a card since chat Look
   /* where Logicers has the language: all twelve, in the homes' order */
   const es = (await get(e, "/es/")).text;
   const esRow = /<section class="row row-lg"[\s\S]*?<\/section>/.exec(es)[0];

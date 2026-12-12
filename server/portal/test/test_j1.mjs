@@ -161,9 +161,9 @@ test("the crown: on the winner's coins in the rows, the kind page, the game page
     resetBrakes();
     const lang = await get(e, "/es/");
     assert.match(lang.text, new RegExp(`<li class="tile[^"]*tile-crown[^"]*" data-game="${w}"`), "on its coin in the row");
-    assert.match(lang.text, /class="ico tile-crown-i"/);
-    assert.equal((lang.text.replace(/<template[\s\S]*?<\/template>/, "").match(/tile-crown-i/g) || []).length, 1, "one crown, and never on a Logicers coin");
-    assert.match(lang.text, /<span class="tile-gotw">, Juego de la semana<\/span>/, "named for screen readers");
+    assert.match(lang.text, /class="gc-crown" role="img"/);   // a card's crown, small beside its name (chat Look)
+    assert.equal((lang.text.replace(/<template[\s\S]*?<\/template>/, "").match(/class="gc-crown"/g) || []).length, 1, "one crown, and never on a Logicers card");
+    assert.match(lang.text, /<span class="gc-crown" role="img" aria-label="Juego de la semana"/, "named for screen readers");
     const slugW = (await one(e, "SELECT slug FROM games WHERE id = ?", w)).slug;
     const kind = await get(e, "/es/words/");
     assert.match(kind.text, new RegExp(`tile-crown[^"]*" data-game="${w}"`), "on the kind page");

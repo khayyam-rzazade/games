@@ -223,7 +223,7 @@ test("the pages: Your game? and Claim on a game not claimed, the address on a cl
   const e = await fresh();
   const [g, h] = await seeds(e);
   const gp = await get(e, "/es/g/" + g.slug + "/");
-  assert.match(gp.text, new RegExp(`<p class="yours-q yours-q-claim"><span class="yours-q-t">¿Es tu juego\\?</span> <a class="btn btn-claim" href="/claim/\\?g=${g.id}" rel="nofollow">Reclamar</a></p>`));
+  assert.match(gp.text, new RegExp(`<p class="yours-q yours-q-claim"><span class="yours-q-t">¿Es tu juego\\?</span></p>\n<p class="maker-pills"><a class="btn btn-claim" href="/claim/\\?g=${g.id}" rel="nofollow">Reclamar</a>`));   // Claim is the first of the maker's pills (chat Look, L8)
   await claimWithLine(e, h);
   assert.match((await get(e, "/es/g/" + h.slug + "/")).text, /<p class="yours-q">¿Es tu juego\? Escribe a <span class="mail" dir="ltr">khayyam@logicers.com<\/span><\/p>/);
 

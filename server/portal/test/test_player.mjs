@@ -102,36 +102,37 @@ test("1. the nightly look and the add check write frame = 0 for a page whose own
 });
 
 /* ---- 2 ---- */
-test("2. one count: the wall's tiles and line count the makers' games as the race does, in its order; a kind's page as the row's More; 1 game", async () => {
+test("2. one count: the wall's race and numbers count the makers' games as /langs/ and /api/langs do; a kind's page as the row's pill; 1 game (chat Look: the race by today's plays)", async () => {
   const e = await fresh(seedGames("es", 14, "words").concat(seedGames("es", 2, "maps", "Map"), seedGames("fr", 3, "words"), seedGames("is", 1, "words")));
   await get(e, "/es/");                                                    // Logicers' own games are written on the first request
   assert.ok((await one(e, "SELECT COUNT(*) AS n FROM games WHERE source = 'logicers' AND lang = 'es'")).n > 0, "Spanish has Logicers' own rows");
   const wall = (await get(e, "/")).text;
-  const tiles = Object.fromEntries([...wall.matchAll(/<li class="lang" data-lang="([a-z-]+)"[^>]*>[\s\S]*?<span class="lang-n[^"]*">([^<]*)<\/span><span class="lang-g" lang="en">([^<]*)<\/span>/g)].map((m) => [m[1], [Number(m[2].replace(/,/g, "")), m[3]]]));
+  /* the wall: the first three as ring tiles ("16 games"), the next as slim rows (the number alone, its words for a screen reader) */
+  const tiles = Object.fromEntries([...wall.matchAll(/<li class="race-e[^"]*" data-lang="([a-z-]+)">[\s\S]*?<span class="race-g" aria-hidden="true">([\d,]+) (games?)<\/span>/g)].map((m) => [m[1], [Number(m[2].replace(/,/g, "")), m[3]]]));
   assert.deepEqual(tiles.es, [16, "games"], "Spanish: the makers' 16, Logicers' own aside");
   assert.deepEqual(tiles.fr, [3, "games"]);
-  assert.match(wall, /<ul class="lang-chips" role="list">\n<li class="lang-chip" data-lang="is" lang="is"><a class="lang-chip-a" href="\/is\/" dir="ltr">Íslenska<\/a><\/li>/, "one game: a chip with its name after the tiles (chat Polish, P5)");
-  tiles.is = [1, "game"];
+  assert.deepEqual(tiles.is, [1, "game"], "one game: in the race like any other");
   const race = (await get(e, "/langs/")).text;
-  const raceN = Object.fromEntries([...race.matchAll(/<li class="race-e[^"]*" data-lang="([a-z-]+)">[\s\S]*?<span class="race-n[^"]*">([^<]*)<\/span>/g)].map((m) => [m[1], Number(m[2])]));
+  const raceN = Object.fromEntries([...race.matchAll(/<li class="race-e[^"]*" data-lang="([a-z-]+)">[\s\S]*?<span class="race-g" aria-hidden="true">([\d,]+) games?<\/span>/g)].map((m) => [m[1], Number(m[2].replace(/,/g, ""))]));
   const api = Object.fromEntries((await get(e, "/api/langs")).json.langs.map((l) => [l.code, l.games]));
   for (const c of ["es", "fr", "is"]) {
-    assert.equal(tiles[c][0], raceN[c], c + ": the wall's tile and the race agree");
+    assert.equal(tiles[c][0], raceN[c], c + ": the wall and the race agree");
     assert.equal(api[c], raceN[c], c + ": and /api/langs");
   }
-  assert.match(wall, /<b class="brand-n-n" data-games>20<\/b> <span class="brand-n-w" lang="en">games in<\/span> <b class="brand-n-n" data-langs>3<\/b>/, "the line: 20 games in 3 languages");
-  const order = [...wall.matchAll(/<li class="lang(?:-chip)?" data-lang="([a-z-]+)"/g)].map((m) => m[1]).filter((c) => c !== "en" && c !== "it" && c !== "tr" && c !== "pt");
-  assert.deepEqual(order.slice(0, 3), ["es", "fr", "is"], "the wall's tiles in the race's order (Icelandic, with one game, a chip after them: chat Polish, P5)");
-  /* a kind's page counts what the row's More on the language's page counts */
+  assert.match(wall, /<b class="wall-num-n" data-games>20<\/b><span class="wall-num-w">games<\/span><\/p><span class="wall-sep" aria-hidden="true"><\/span><p class="wall-num"><b class="wall-num-n" data-langs>3<\/b>/, "the numbers: 20 games, 3 languages");
+  /* nobody played today: the plays of 7 days, then the games decide (db.js raceRank) */
+  const order = [...wall.split('class="race race-top"')[1].matchAll(/data-lang="([a-z-]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(order.slice(0, 3), ["es", "fr", "is"], "with no plays, the most games first");
+  /* a kind's page counts what the row's pill on the language's page counts */
   const lp = (await get(e, "/es/")).text;
-  const more = /<section class="row row-kind" id="k-words"[\s\S]*?<span class="row-more-n">([^<]*)<\/span>/.exec(lp);
-  assert.ok(more, "the Words row has More with its number");
+  const more = /<section class="row row-kind" id="k-words"[\s\S]*?<span class="row-pill-n">([^<]*)<\/span>/.exec(lp);
+  assert.ok(more, "the Words row's pill has its number");
   const kp = (await get(e, "/es/words/")).text;
   const head = /<b class="kind-n-n">([^<]*)<\/b>/.exec(kp);
-  assert.equal(head[1], more[1], "the kind's page and the row's More say the same");
+  assert.equal(head[1], more[1], "the kind's page and the row's pill say the same");
   assert.equal(head[1], "14");
-  /* the language's place says the same as its tile */
-  assert.match(lp, /<span class="place-g">16 en total<\/span>/);
+  /* the language's place: "#k" alone, never a number of plays (chat Look, L6) */
+  assert.match(lp, /<span class="place-n" dir="ltr">#1<\/span><\/a><\/p>/);
 });
 
 /* ---- 3 ---- */
@@ -143,7 +144,7 @@ test("3. Playdle: our own row says what the wall says today (games and languages
   assert.match(ours, /a page for each of 3 languages, written in that language\./);
   assert.match(ours, /<li>3 languages<\/li>/);
   assert.ok(!/51 languages|1,028/.test(ours), "not the numbers of 29 November");
-  assert.match(t, /<li class="pdl-item" id="alldle">[\s\S]*?<p class="pdl-n"><b>3,393<\/b> <span>games<\/span><\/p>/, "another hub: as checked");
+  assert.match(t, /<li class="pdl-item" id="alldle">[\s\S]*?<p class="pdl-n"><b>3,618<\/b> <span>games<\/span><\/p>/, "another hub: as checked (11 Dec 2026, chat Look)");
 });
 
 /* ---- 4 ---- */

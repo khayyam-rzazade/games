@@ -28,6 +28,7 @@ import { json, bad, clock, utcDay, dayAdd, weekOf, brake, mac, hashReady, device
 import { one, all, run, st, rowsOf, capOk, queueRow, KINDS, rowOrder, openSet, NET, netStmt, changed, crownStmt, crownSet, picUrl, lgLogo, DICE_DAILY, insideOf, isDaily, dailyOf } from "./db.js";
 import { LANG, isLang, pageName, nameParts } from "./langs.js";
 import { linkOk, norm, addCheck } from "./check.js";
+import { iconFor } from "./icons.js";
 import { lookNow } from "./cron.js";
 import { REASONS } from "./pages.js";
 import { lgRowLang } from "./logicers.js";
@@ -150,6 +151,8 @@ export async function add(env, req, b, ctx) {
         st(env, "UPDATE games SET last_check = ?, check_state = ?, block = ?, frame = ?, frame_at = ? WHERE id = ?", c.at, c.flags.includes("noopen") ? "noopen" : c.same_site ? "ok" : "moved",
           (c.block_words || []).join(","), c.frame === 0 || c.frame === 1 ? c.frame : null, c.frame === null || c.frame === undefined ? null : c.frame_at || null, id),
       ]);
+      /* its own icon from the page the look read (chat Look, icons.js): one more request, for the picture only */
+      if (c.icon) { const s = await iconFor(env, { id, source: "sent", pic: null, pic_by: null, icon_off: 0, icon_at: null }, c.icon); if (s.length) await env.DB.batch(s); }
     } catch (e) { if (env.PORTAL_DEBUG) console.error("add check", e && e.stack || e); }
   })();
   /* chat Polish, 9 Dec 2026 (P1): the answer waits up to ADD_WAIT for the look, so the sheet can say which this game is: frame 1,

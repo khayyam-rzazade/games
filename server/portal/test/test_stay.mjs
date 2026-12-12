@@ -55,7 +55,7 @@ test("S9. a maker's game whose slug is lg-<key> keeps its address", async () => 
 test("S9. Logicers' tiles open their inside page in this tab and count; the run keeps their own address", async () => {
   const e = await fresh();
   const t = (await get(e, "/es/")).text;
-  assert.match(t, /<li class="tile [^"]*tile-lg[^"]*" data-game="lg-energy-es" data-kind="knowledge" data-inside="\/es\/g\/lg-energy\/play\/" data-url="https:\/\/logicers\.com\/es\/same-energy\/"><a class="tile-a" href="\/es\/g\/lg-energy\/play\/" data-hit>/);
+  assert.match(t, /<li class="tile [^"]*tile-lg[^"]*" data-game="lg-energy-es" data-kind="knowledge" data-inside="\/es\/g\/lg-energy\/play\/" data-url="https:\/\/logicers\.com\/es\/same-energy\/"><a class="tile-a gc-i" href="\/es\/g\/lg-energy\/play\/" data-hit tabindex="-1" aria-hidden="true">/);   // a card since chat Look
   const js = fs.readFileSync(path.join(A, "portal.js"), "utf8");
   assert.match(js, /function lgPath\(id\)/, "a tile drawn by portal.js does the same");
 });
@@ -83,12 +83,13 @@ test("S4–S6. the language's page: Yours always with its + coins; Play with its
   const t = (await get(e, "/es/")).text;
   const mine = /<section class="row row-mine" id="row-mine" aria-labelledby="h-mine">[\s\S]*?<\/section>/.exec(t);
   assert.ok(mine, "Yours: not hidden");
-  assert.equal((mine[0].match(/<li class="tile sp-plus mine-plus"><button class="sp-plus-b" type="button" data-pick aria-label="Buscar"/g) || []).length, 3, "three + coins");
-  assert.match(mine[0], /<a class="run" id="run"[^>]*>[\s\S]*?<span class="run-w">Jugar<\/span><span class="run-t"><\/span><\/a>/, "Play, with its word");
-  assert.match(mine[0], /<a class="run run-dice dice-fin" data-dice data-hit data-game=""[^>]*hidden>/, "a Random game for All played");
+  assert.equal((mine[0].match(/<li class="tile sp-plus mine-plus"><button class="mine-plus-b" type="button" data-pick aria-label="Buscar"/g) || []).length, 3, "three + coins (the Yours line of chat Look)");
+  /* chat Look: the run's Play left Yours: the Today card's, and a fixed pill while the card is out of view */
+  assert.match(t, /<a class="run run-x" id="run"[^>]*>[\s\S]*?<span class="run-w">Jugar<\/span><span class="run-t"><\/span><\/a>/, "Play, with its word");
+  assert.match(t, /<a class="run run-dice dice-fin run-x" data-dice data-hit data-game=""[^>]*hidden>/, "a Random game for All played");
   assert.match(mine[0], /<button class="mine-share" type="button" data-sp-share aria-label="[^"]+" title="[^"]+" hidden>/, "Share: a list of Yours");
   assert.match(t, /<section class="row row-spaces" aria-labelledby="h-spaces" hidden>/, "Lists: hidden with no list");
-  assert.ok(t.indexOf('class="row row-lg') < t.indexOf("row-spaces"), "after From Logicers");
+  assert.ok(t.indexOf("row-spaces") < t.indexOf('class="row row-lg'), "before From Logicers (chat Look: Today, Yours, Lists, the topics, From Logicers)");
   const js = fs.readFileSync(path.join(A, "portal.js"), "utf8"), sp = fs.readFileSync(path.join(A, "space.js"), "utf8");
   assert.match(js, /function pickOpen\(\)/, "a + opens Search as a picker");
   assert.match(js, /today's picks: the first game that plays here/, "Play for everyone");

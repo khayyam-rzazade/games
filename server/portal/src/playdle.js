@@ -10,7 +10,7 @@ export const PDL_CHECKED_TEXT = "29 November 2026";
 
 /* id: anchor; n: the number its site showed; unit: what n counts; list: how a maker gets a game on it */
 export const HUBS = [
-  { id: "alldle", name: "Alldle", url: "https://www.alldle.net/", n: 3393, unit: "games",
+  { id: "alldle", name: "Alldle", url: "https://www.alldle.net/", n: 3618, unit: "games",   // 3,618 on 11 Dec 2026 (chat Look)
     line: "A large portal of daily games with search, playlists and a daily ritual that ticks games off as you play.",
     tags: ["Playlists", "Daily ritual", "Accounts"],
     list: { how: "Free, no commission. Makers get a dashboard of the players it sends them.", link: "https://www.alldle.net/creator", label: "List your game" } },
@@ -34,7 +34,7 @@ export const HUBS = [
     line: "Daily puzzles by topic, by way of playing and by minutes per game, with a personal daily list.",
     tags: ["Minutes per game", "Daily list"],
     list: { how: "A form on the site, with your own list of what you sent.", link: "https://dlegames.org/submit", label: "Submit a game" } },
-  { id: "dlesgg", name: "DLES.gg", url: "https://dles.gg/", n: 1246, unit: "games",
+  { id: "dlesgg", name: "DLES.gg", url: "https://dles.gg/", n: 1302, unit: "games",   // 1,302 on 11 Dec 2026
     line: "A catalog of daily games with player reviews, top games, a random pick and your own daily ritual.",
     tags: ["Reviews", "Top games", "Random game"],
     list: { how: "Free form, no account. Your email only if you want a note when it is live.", link: "https://dles.gg/submit-game", label: "Submit a game" } },
@@ -54,9 +54,9 @@ export const HUBS = [
     line: "Hand-picked daily games that players like, rate and review.",
     tags: ["Ratings", "Reviews", "Badge"],
     list: { how: "Free. Sign in with a code sent by email; up to 5 games a day; reviewed in about 2 days.", link: "https://www.nestdle.com/submit.html", label: "Share a game" } },
-  { id: "play-logicers", name: "Play Logicers", url: "https://play.logicers.com/", n: 1028, unit: "games in 51 languages", ours: true,
-    line: "Daily games sorted by language: a page for each of 51 languages, written in that language.",
-    tags: ["51 languages", "Kinds", "Random game"],
+  { id: "play-logicers", name: "Play Logicers", url: "https://play.logicers.com/", n: 4482, unit: "games in 103 languages", ours: true,   // 11 Dec 2026
+    line: "Daily games sorted by language: a page for each of 103 languages, written in that language.",
+    tags: ["103 languages", "Play here", "Random game"],
     list: { how: "Free, no account. Add a game's link here or at the top of any page; new games are looked at every week.", link: "https://play.logicers.com/", label: "Add a game" } },
   { id: "playlin", name: "Playlin", url: "https://playlin.io/", n: 1002, unit: "games",
     line: "Hand-picked daily web games with your own list, maker interviews and yearly awards.",
@@ -86,4 +86,28 @@ export const HUBS = [
     line: "A catalog of Wordle-like games, language editions and community links.",
     tags: ["336 language editions", "Favorites", "Creators"],
     list: { how: "A moderated form. Portals of many games go under Compilations.", link: "https://wordleverse.net/submit", label: "Submit a game" } },
+  /* chat Look, 11 and 12 Dec 2026 (claude/play-shape-11dec.md L7): opened once each; added where it is a working list of daily games with
+     nothing adult or gambling. Not added: Rdle.me (a game picker, no list), Like Wordle (it now sends you to dle.games: no count, no form);
+     not found under their names: Daily Games Today, Daily Games List, GuessingGames.io, CasualAtlas, Mydles, Web Games Daily, Cool Guess
+     Game, Games Each Day. */
+  { id: "bestdaily", name: "Daily Games", url: "https://bestdaily.games/", n: 60, unit: "games",
+    line: "A short list with a daily checklist kept without an account, filters by minutes and a browser extension.",
+    tags: ["Daily checklist", "Minutes per game", "Extension"],
+    list: { how: "A form on the site.", link: "https://bestdaily.games/submit/", label: "Submit a game" } },
+  { id: "dlearena", name: "DLE Arena", url: "https://dlearena.com/", n: 59, unit: "games",
+    line: "A directory of daily puzzles with a daily game of its own, Arena Rank.",
+    tags: ["Own daily game"],
+    list: { how: "A form on the site.", link: "https://dlearena.com/submit-a-game/", label: "Submit a game" } },
+  { id: "dlenow", name: "DleNow", url: "https://dlenow.com/", n: 82, unit: "games",
+    line: "A small directory of dle games, most of them playable on the site, with rules and tips for each.",
+    tags: ["Rules and tips", "Favorites"],
+    list: { how: "A form on the site.", link: "https://dlenow.com/submit/", label: "Submit a game" } },
+  { id: "todaysdailies", name: "Today's Dailies", url: "https://todaysdailies.com/", n: 2559, unit: "games",
+    line: "Daily games with their reset times in your own time zone, a lineup with streaks, and lists of games like each one.",
+    tags: ["Reset times", "Streaks", "Games like"],
+    list: { how: "A form on the site; sponsored places are marked as such.", link: "https://todaysdailies.com/submit", label: "Submit a game" } },
+  { id: "wordel", name: "Wordel", url: "https://game.acme.to/", n: 468, unit: "English entries, and more languages",
+    line: "A list of Wordle-like games by language, with two daily games of its own.",
+    tags: ["By language", "Own daily games"],
+    list: { how: "No form on the site.", link: "https://game.acme.to/", label: "Site" } },
 ];

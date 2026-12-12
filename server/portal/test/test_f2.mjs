@@ -10,7 +10,7 @@ import { env, admin, importGames, one, rows, WEB, page, setNow, NOW, _test, vc, 
 import * as cron from "../src/cron.js";
 import { walk, linkCheck } from "../src/check.js";
 
-const nightly = (e, o) => _test.nightly(e, o);
+const nightly = (e, o) => _test.nightly(e, Object.assign({ icons: 0 }, o));   // the looks alone: since chat Look the night also fetches icons (test_shape.mjs tests those)
 const DAY = 864e5;
 
 /* the games of one host: n of them, https://<host>/g1 ... /gn, in the order of their names (last_check sets the night's order) */

@@ -23,6 +23,7 @@
         Logicers' own games are checked by test/test_logicers.mjs, not here; nor are the games made in the Studio (source "studio",
         chat Own, 7 Dec 2026): the Studio's list says whether they live (studio_in.js, the part "studio" below), and their
         game pages may not be framed, so a look at them would read the frame wrong.
+     2b yesterday's last places of the race (by its plays; chat Look, 12 Dec 2026): kept two days, for the arrows of today
      3  numbers jump: a game whose day (yesterday, UTC) passed 100 players and ten times its average of the 7 days before
         gets a "jump" card, made left for Khayyam; nothing changes on the page (plan 2.8)
      4  New closes: new_until cleared once passed (the pages read it anyway)
@@ -47,14 +48,15 @@
    go in one batch at the end (D1: 1,000 queries a run), so the night stops starting looks after NIGHT.budget (12 minutes)
    and leaves the rest, the oldest looks, for the next night. */
 import { clock, utcDay, dayAdd, weekOf } from "./util.js";
-import { all, one, st, queueRow, openLangs } from "./db.js";
+import { all, one, st, queueRow, openLangs, keepPlaces } from "./db.js";
 import { studioNight } from "./studio_in.js";
 import { spacesTidy } from "./spaces.js";
 import { linkCheck } from "./check.js";
+import { wantsIcon, fetchIcon, iconStmts } from "./icons.js";
 import { MISS } from "./search.js";
 import { pingIndexNow, indexNowKey, siteOf } from "./indexnow.js";
 
-export const NIGHT = { checks: 300, parallel: 6, deadAfter: 3, keepDone: 90, top: 50, jumpMin: 100, jumpTimes: 10, keepSender: 90,
+export const NIGHT = { checks: 300, parallel: 6, deadAfter: 3, keepDone: 90, top: 50, jumpMin: 100, jumpTimes: 10, keepSender: 90, icons: 60,
   /* one site at a time (chat F2, 27 Nov 2026): the pause after a host's answer before the next request to it (ms); the
      time after which the night starts no new look (ms; the cron has 15 minutes, the writes come after); how many more games
      than `checks` are read so that games of a stopped host do not use up the night's 300; the nights in a row of 429 or 503
@@ -217,14 +219,15 @@ export async function nightly(env, o) {
        the night's checks are read: the games of a host stopped tonight are passed over and do not use up the 300. */
     const games = limit > 0 ? await all(env, `WITH w AS (SELECT game, SUM(n) AS n FROM counts WHERE day >= ? GROUP BY game),
          top AS (SELECT g.id FROM games g JOIN w ON w.game = g.id WHERE g.status = 'listed' AND g.source NOT IN ('logicers', 'studio') ORDER BY w.n DESC, g.id LIMIT ?)
-       SELECT g.id, g.url, g.host, g.lang, g.fails, g.block, g.status, (g.id IN (SELECT id FROM top)) AS top FROM games g
+       SELECT g.id, g.url, g.host, g.lang, g.fails, g.block, g.status, g.source, g.pic, g.pic_by, g.icon_at, g.icon_off, (g.id IN (SELECT id FROM top)) AS top FROM games g
        WHERE g.status = 'listed' AND g.source NOT IN ('logicers', 'studio')
        ORDER BY (g.host IN (SELECT host FROM throttled)) DESC, top DESC, (g.fails > 0) DESC, COALESCE(g.last_check, 0), g.id LIMIT ?`,
       dayAdd(today, -7), NIGHT.top, limit + NIGHT.spare) : [];
     const open = new Set((await all(env, "SELECT DISTINCT game FROM queue WHERE done = 0 AND kind = 'check'")).map((r) => r.game));
     const results = new Array(games.length).fill(null);
     const gate = new Gate(io, gap), pending = games.map((g, i) => i), deadline = io.now() + budget;
-    let claimed = 0;
+    let claimed = 0, icons = 0;
+    const iconMax = o.icons === undefined ? NIGHT.icons : o.icons;          // a test of the looks alone gives 0
     out.skipped = 0;
     /* the next game, in the list's order, whose host can be asked now: one that is busy or in its pause is passed over (the
        next game of another host goes), one that answered 429 or 503 tonight is dropped for the night (nothing asked) */
@@ -250,7 +253,16 @@ export async function nightly(env, o) {
           continue;
         }
         const r = await look(games[i]);
-        if (r.state === "held") { claimed--; out.skipped++; } else results[i] = r;
+        if (r.state === "held") { claimed--; out.skipped++; continue; }
+        results[i] = r;
+        /* its own icon (chat Look, 12 Dec 2026; icons.js): a game with no maker's logo, once and again after 30 days, NIGHT.icons a night
+           at most (the writes share the night's one batch); the picture's request waits for its host's turn as the page's did */
+        if (r.state === "ok" && r.icon && icons < iconMax && wantsIcon(games[i], now)) {
+          icons++;
+          let ir;
+          try { ir = await fetchIcon(r.icon, { gate }); } catch (e) { ir = { e: "throw" }; }
+          if (ir.e !== "held") { r.iconS = await iconStmts(env, games[i], ir); out.icons = (out.icons || 0) + (ir.bytes ? 1 : 0); }
+        }
       }
     };
     await Promise.all(Array.from({ length: Math.min(NIGHT.parallel, games.length) }, worker));
@@ -259,6 +271,7 @@ export async function nightly(env, o) {
       const r = results[i];
       if (!r) return;
       const a = apply(env, g, r, at, { night: true, open });
+      if (a.kind === "ok" && r.iconS) a.stmts.push(...r.iconS);
       out.checked++;
       if (out[a.kind] !== undefined) out[a.kind]++;
       stmts.push(...a.stmts);
@@ -292,6 +305,9 @@ export async function nightly(env, o) {
     }
     if (stmts.length) await env.DB.batch(stmts);
   });
+
+  /* yesterday's last places of the race (chat Look, 12 Dec 2026; db.js keepPlaces): the ▲ and ▼ of today compare with them */
+  await part("places", async () => { out.places = await keepPlaces(env, today); });
 
   /* a game's day passed 100 and ten times its 7-day average: a card for Khayyam (left for him from the start) */
   await part("jump", async () => {

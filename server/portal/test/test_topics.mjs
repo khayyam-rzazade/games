@@ -34,7 +34,7 @@ const desc = (t) => unesc((/<meta name="description" content="([^"]*)">/.exec(t)
 const graph = (t) => { const s = [...t.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])); assert.equal(s.length, 1); return s[0]["@graph"]; };
 const sitemapUrls = (t) => [...t.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 /* the tiles of a kind or topic page's list, in order (Logicers' own out) */
-const listTiles = (t, lang) => [...t.split('<ul class="tiles tiles-all"')[1].split("</ul>")[0].matchAll(new RegExp(`<li class="tile (?![^"]*tile-lg)[^"]*" data-game="([^"]+)"[^>]*><a class="tile-a" href="/${lang || "en"}/g/([^/]+)/`, "g"))].map((m) => m[1]);
+const listTiles = (t, lang) => [...t.split('<ul class="tiles tiles-all"')[1].split("</ul>")[0].matchAll(new RegExp(`<li class="tile (?![^"]*tile-lg)[^"]*" data-game="([^"]+)"[^>]*><a class="tile-a[^"]*" href="/${lang || "en"}/g/([^/]+)/`, "g"))].map((m) => m[1]);   // a card's icon (chat Look)
 /* the chips of a page: [[href, name], ...], or null where it has none */
 const chips = (t) => { const m = /<nav class="topics[^"]*" aria-label="([^"]*)"><ul class="topics-l" role="list">([\s\S]*?)<\/ul><\/nav>/.exec(t); return m ? [...m[2].matchAll(/<a class="topic-a" href="([^"]+)">([^<]+)<\/a>/g)].map((x) => [x[1], unesc(x[2])]) : null; };
 const tag = async (e, list) => { const r = await admin(e, "tags", { key: A, games: list }); assert.ok(r.json && r.json.ok, r.text); return r.json; };
@@ -127,7 +127,7 @@ test("3. a topic's page from 12 listed games: name, line, count, the games in ro
   assert.doesNotMatch(t, /<meta name="robots"/, "a topic's page is for search");
   assert.match(t, /<body class="pl pl-kind pl-topic[ "]/);
   assert.match(t, /<h1 class="kind-h"><svg class="ico kind-ico"[^>]*><use href="[^"]*#k-screen"><\/use><\/svg><span>Anime<\/span><span class="kind-n"><b class="kind-n-n">12<\/b><span class="kind-n-w">in all<\/span><\/span><\/h1>/);
-  assert.match(t, /<p class="lede lede-kind">Daily anime games in English: a new game every day\. Free, no sign-up\.<\/p>/);
+  assert.match(t, /<p class="lede lede-foot lede-kind">Daily anime games in English: a new game every day\. Free, no sign-up\.<\/p>/);   // at the foot (chat Look)
   const ids = listTiles(t);
   assert.equal(ids.length, 12, "the twelve, and no Logicers tile");
   assert.doesNotMatch(t.split('<ul class="tiles tiles-all"')[1].split("</ul>")[0], /tile-lg/);
@@ -148,7 +148,7 @@ test("3. a topic's page from 12 listed games: name, line, count, the games in ro
   assert.equal(data.page, "kind"); assert.equal(data.topic, "anime"); assert.equal(data.kind, undefined);
   /* a game that is not daily: "and more", as the kinds' lines */
   await e.DB.prepare("UPDATE games SET daily = 0 WHERE name = 'An en 5'").run();
-  assert.match((await get(e, "/en/anime/")).text, /<p class="lede lede-kind">Daily anime games in English: a new game every day\. Free, no sign-up\. Plus games to play any time\.<\/p>/);
+  assert.match((await get(e, "/en/anime/")).text, /<p class="lede lede-foot lede-kind">Daily anime games in English: a new game every day\. Free, no sign-up\. Plus games to play any time\.<\/p>/);
   /* a hidden game does not count: 11 again, no page */
   await e.DB.prepare("UPDATE games SET status = 'hidden' WHERE name = 'An en 1'").run();
   assert.equal((await get(e, "/en/anime/")).status, 404);
@@ -212,7 +212,7 @@ test("5. where they show: chips on the English page and its kind pages, a game's
   assert.deepEqual(chips(en), [["/en/anime/", "Anime"], ["/en/football/", "Football"]], "the topics with a page, most games first; no Flags (6), no Kids (1)");
   assert.match(en, /<nav class="topics" aria-label="Topics">/, "named for a screen reader; no word on the page");
   const at = en.indexOf('<nav class="topics"');
-  assert.ok(at > en.indexOf('<section class="row row-lg') && at < en.indexOf('<section class="row row-kind'), "after From Logicers, before the kinds' rows");
+  assert.ok(at < en.indexOf('<section class="row row-lg') && at > en.indexOf('id="row-mine"'), "after Yours and the lists, before From Logicers (chat Look)");
   assert.deepEqual(chips((await get(e, "/en/words/")).text), [["/en/anime/", "Anime"]], "Words: the topics that have word games");
   assert.deepEqual(chips((await get(e, "/en/screen/")).text), [["/en/anime/", "Anime"]]);
   assert.deepEqual(chips((await get(e, "/en/sport/")).text), [["/en/football/", "Football"]]);

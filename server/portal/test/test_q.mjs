@@ -38,7 +38,7 @@ test("1. Your game? ends at the language's own question mark: Greek ;, Arabic an
   const e = await fresh();
   const g = await one(e, "SELECT slug FROM games WHERE lang = 'el' AND source = 'seed' ORDER BY slug LIMIT 1");
   const t = (await get(e, "/el/g/" + g.slug + "/")).text;
-  assert.match(t, new RegExp(`<span class="yours-q-t">Δικό σου παιχνίδι;</span> <a class="btn btn-claim" href="/claim/\\?g=[^"]+" rel="nofollow">${word("el", "claim")}</a>`));
+  assert.match(t, new RegExp(`<span class="yours-q-t">Δικό σου παιχνίδι;</span></p>\n<p class="maker-pills"><a class="btn btn-claim" href="/claim/\\?g=[^"]+" rel="nofollow">${word("el", "claim")}</a>`));
 });
 
 test("2. a new maker through the emailed link takes its sender's name; through the line, the listing's maker or the host", async () => {

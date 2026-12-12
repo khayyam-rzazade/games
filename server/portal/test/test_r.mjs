@@ -60,7 +60,8 @@ test("1. Arabic and Persian numbers in their own digits, the same from the serve
   assert.equal(data(pa).nt, "ar-u-nu-arab", "the page tells its script the language's digits");
   assert.equal(data((await get(e, "/fa/")).text).nt, "fa-u-nu-arabext");
   assert.equal(data((await get(e, "/he/")).text).nt, "he");
-  assert.match(pa, new RegExp(`data-game="${ar[1].id}"[^>]*>[\\s\\S]*?<span class="tile-n n5" data-count="today" aria-hidden="true">١٬٢٣٤</span>`), "a coin: ١٬٢٣٤");
+  /* a card has no number since chat Look; the kind's count in its row's pill is written in the page's digits */
+  assert.match(pa, /<span class="row-pill-n">[٠-٩٬]+<\/span>/, "a row's count in Arabic digits");
   const ga = (await get(e, "/ar/g/" + ar[0].slug + "/")).text, block = ga.match(/<section class="nums[\s\S]*?<\/section>/)[0];
   assert.match(block, /<span class="nums-total">١٥<\/span>/);
   assert.doesNotMatch(block.replace(/<[^>]*>/g, " "), /[0-9]/, "no 0123 in the numbers, their dates and their tooltips (the text, not the markup)");
@@ -104,7 +105,8 @@ test("2. right to left: the 90 days and the countries from the right, Play's tri
   assert.match(claim, /<code class="claim-line" id="claim-line" dir="ltr"><\/code>/);
   assert.match((await get(e, "/maker/?l=ar")).text, /<input name="key"[^>]* dir="ltr">/);
   const wall = (await get(e, "/")).text;
-  assert.match(wall, /<li class="lang" data-lang="ar" lang="ar"><a class="lang-a" href="\/ar\/"><span class="lang-name" dir="rtl">العربية<\/span><span class="lang-n">6<\/span>/, "the name right to left, \"6 games\" in the wall's order");
+  assert.match(wall, /<li data-lang="ar" data-q="[^"]+"><a class="lang-opt" href="\/ar\/" lang="ar" dir="rtl"><span class="lang-opt-t">العربية<\/span>/, "the name right to left, in the wall's Search (chat Look)");
+  assert.match(wall, /<a class="race-name" href="\/ar\/" tabindex="-1" aria-hidden="true" lang="ar" dir="rtl">العربية<\/a><span class="race-g" aria-hidden="true">6 games<\/span>/, "and in the race, \"6 games\"");
   assert.match(read("portal/a/maker.js"), /code\.id = id; code\.dir = "ltr";/, "the badge's HTML left to right on the form");
 });
 

@@ -380,7 +380,7 @@
     m = m || readMine();
     $$("[data-star]").forEach(function (b) {
       var on = m.star.indexOf(b.getAttribute("data-star")) >= 0;
-      b.setAttribute("aria-pressed", on ? "true" : "false");
+      if (b.tagName === "BUTTON") b.setAttribute("aria-pressed", on ? "true" : "false");
       var li = closest(b, ".tile");
       if (li) li.classList.toggle("is-star", on);
       if (li && closest(li, ".is-pick")) {                    // the picker: a tick on each game kept (chat Stay)
@@ -393,7 +393,7 @@
   function paintTicks(m) {
     m = m || readMine();
     var today = localDay();
-    $$("li.tile[data-game]").forEach(function (li) {
+    $$(".tile[data-game]").forEach(function (li) {                  // a card, a coin, the Today card's game and its run (chat Look)
       var on = m.played[li.getAttribute("data-game")] === today, a = $(".tile-a", li), i = $(".tile-tick-i", li);
       li.classList.toggle("tile-tick", on);
       if (on && !i && a) { var k = $(".tile-kind", a); a.insertBefore(icon("i-check", "tile-tick-i"), k || null); }
@@ -451,7 +451,7 @@
     if (o.blank) { a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener"); } else { a.removeAttribute("target"); a.removeAttribute("rel"); }
   }
   function runList() {
-    var out = [], seen = {};
+    var out = [], seen = {}, cap = typeof D !== "undefined" ? +(D.runN || 0) || 0 : 0;
     function add(li) {                                      // the game's own address: a Yours tile keeps it (data-url); a Logicers coin is it
       var id = li && li.getAttribute("data-game"), a = li && $(".tile-a", li), u = li && (li.getAttribute("data-url") || (a && a.getAttribute("href")));
       var ins = li && li.getAttribute("data-inside") || "";    // a game that plays inside Play (chat Inside): its inside page
@@ -460,16 +460,21 @@
       p.name = t.name; p.kind = t.kind; p.ring = t.ring; p.pic = t.pic; p.logo = t.logo;
       seen[id] = 1; out.push(p);
     }
+    /* today's run (chat Look, 12 Dec 2026; L3): the game of the day, Logicers' own first game, then Yours as before (the games that play
+       inside Play first: chat Playlist); with nothing in Yours, today's picks: the first game that plays here of each next kind's row; D.runN in all */
+    add($(".td-g"));
     add($(".row-lg:not(.row-lg-en) li.tile"));
-    var lg = out.length;
+    var lg = out.length, mine = [];
     $$("#row-mine li.tile[data-game]").forEach(add);
-    /* Play for everyone (chat Stay, 9 Dec 2026, S5): with nothing in Yours yet, today's picks: the first game that plays here of each
-       kind's row, five at most */
-    if (out.length === lg) $$(".row-kind").slice(0, 5).forEach(function (r) { add($("li.tile[data-inside]:not([data-any])", r)); });
-    /* the playlist's order (chat Playlist, 8 Dec 2026; Khayyam: the games that do not let us show them inside go down the list):
-       after Logicers' own first game, the Yours games that play inside Play, then the others, each part in Yours' order */
-    var mine = out.slice(lg);
-    return out.slice(0, lg).concat(mine.filter(function (p) { return p.inside; }), mine.filter(function (p) { return !p.inside; }));
+    mine = out.splice(lg);
+    mine = mine.filter(function (p) { return p.inside; }).concat(mine.filter(function (p) { return !p.inside; }));
+    out = out.concat(mine);
+    if (!mine.length) {
+      var rows = $$(".row-kind");
+      if (rows.length) rows.forEach(function (r) { add($("li.tile[data-inside]:not([data-any])", r)); });
+      else $$(".row-all li.tile[data-inside]:not([data-any])").forEach(add);   // a language with few games: its one list
+    }
+    return cap ? out.slice(0, cap) : out;
   }
   /* a tile's name and coin as the page draws them (its name, kind, ring colour, logo): the inside page shows them in the playlist */
   function tileMeta(li) {
@@ -485,6 +490,7 @@
     m = m || readMine();
     var list = runList(), today = localDay(), r = runNext(list, m.played, today), k = r.k, next = r.next;
     var df = $(".dice-fin");
+    paintToday(list, m, today, k);
     if (list.length < 2) { a.hidden = true; done.hidden = true; if (df) df.hidden = true; return; }
     var text = k ? fmt(k) + "/" + fmt(list.length) : fmt(list.length);   // a 0 is never written
     if (list.length >= 2) put("portal.run", JSON.stringify({ lang: LANG, day: today, list: list }));   // for the inside page's Next game
@@ -502,6 +508,60 @@
       done.setAttribute("aria-label", all); done.setAttribute("title", all);
       $(".run-t", done).textContent = text;
     }
+  }
+  /* the Today card (chat Look, 12 Dec 2026; L3): the other games of today's run as coins, and "n / 5" (the games of the run played
+     today on this device). The coins are drawn again only when the run's games change. */
+  function paintToday(list, m, today, k) {
+    var ol = $("#td-coins"), kk = $("#td-k"), g = $(".td-g");
+    if (!ol || !kk) return;
+    var rest = list.filter(function (p) { return !g || p.id !== g.getAttribute("data-game"); }), ids = rest.map(function (p) { return p.id; }).join(",");
+    if (ol.getAttribute("data-ids") !== ids) {
+      clear(ol);
+      rest.forEach(function (p) {
+        var li = doc.createElement("li"), a = doc.createElement("a"), nm = doc.createElement("span");
+        li.className = "tile td-coin " + (/^t\d{1,2}$/.test(p.ring) ? p.ring : ringOf(p.id)) + (p.logo ? " tile-lg" : "");
+        li.setAttribute("data-game", p.id);
+        a.className = "td-coin-a tile-a"; openAs(a, p); a.setAttribute("data-hit", "");
+        a.setAttribute("aria-label", (W.play || "") + " " + p.name); a.setAttribute("title", p.name);
+        if (p.logo) { a.appendChild(icon("lg-" + p.logo, "tile-logo tile-logo-lg")); }
+        else if (p.pic) { var im = doc.createElement("img"); im.className = "tile-logo"; im.setAttribute("src", p.pic); im.setAttribute("alt", ""); im.width = 40; im.height = 40; a.appendChild(im); }
+        else { var l = doc.createElement("span"); l.className = "tile-l"; l.setAttribute("aria-hidden", "true"); l.setAttribute("dir", "auto"); l.textContent = letters(p.name); a.appendChild(l); }
+        nm.className = "tile-name"; nm.hidden = true; nm.textContent = p.name;
+        li.appendChild(a); li.appendChild(nm); ol.appendChild(li);
+      });
+      ol.setAttribute("data-ids", ids);
+    }
+    $$(".td-coin", ol).forEach(function (li) {
+      var on = m.played[li.getAttribute("data-game")] === today, a = $(".tile-a", li), i = $(".tile-tick-i", li);
+      li.classList.toggle("tile-tick", on);
+      if (on && !i && a) a.appendChild(icon("i-check", "tile-tick-i"));
+      if (!on && i) i.parentNode.removeChild(i);
+    });
+    var kn = $(".td-k-n", kk), ks = $(".td-k-sep", kk);       // a 0 is never written (plan 2.6): "5" until the first game, then "2 / 5"
+    kn.textContent = k ? fmt(k) : ""; kn.hidden = !k; if (ks) ks.hidden = !k;
+    $(".td-k-of", kk).textContent = fmt(list.length || 1);
+    if (ol.parentNode) ol.parentNode.hidden = list.length < 2;      // a run of one game is the card itself: no band under it
+  }
+  /* the Today card's head: "today" and the date in the page's language (Intl, on this device), and the time left to the next UTC day */
+  function paintTodayTime() {
+    var c = $("#td-c");
+    if (!c) return;
+    var tag = c.getAttribute("data-tag") || "en", now = new Date(), day = now.toISOString().slice(0, 10), t = $(".td-left-t", c);
+    if (day !== c.getAttribute("data-day")) {                 // a page from yesterday's cache: its date as the device has it; the game stays
+      try { $(".td-date", c).textContent = new Intl.DateTimeFormat(tag, { day: "numeric", month: "short", timeZone: "UTC" }).format(now); } catch (e) { /* as it came */ }
+    }
+    var left = Math.max(0, Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1) - now.getTime()), h = Math.floor(left / 36e5), mn = Math.floor(left % 36e5 / 6e4);
+    var unit = function (n, u) { try { return new Intl.NumberFormat(tag, { style: "unit", unit: u, unitDisplay: "narrow" }).format(n); } catch (e) { return fmt(n) + (u === "hour" ? "h" : "m"); } };
+    if (t) t.textContent = (h ? unit(h, "hour") + " " : "") + unit(mn, "minute");
+  }
+  /* the fixed Play shows only while the Today card is out of view */
+  function watchToday() {
+    var c = $("#td-c");
+    if (!c) return;
+    paintTodayTime();
+    window.setInterval(paintTodayTime, 30000);
+    if (!window.IntersectionObserver) { doc.body.classList.add("today-off"); return; }
+    new IntersectionObserver(function (es) { es.forEach(function (e) { doc.body.classList.toggle("today-off", !e.isIntersecting); }); }, { threshold: 0 }).observe(c);
   }
   /* the inside page's Next game (chat Inside, 27 Nov 2026): only in a run (the page's address ends in #run, which the run's link and
      this one add); the next game of today's run that this device has not played today, from portal.run (kept by the language's
@@ -735,52 +795,54 @@
   var SAFE = /^https:\/\//i;
   /* Logicers' own game inside Play, on this page's language (chat Stay, D1; the Worker's lgInside) */
   function lgPath(id) { var k = /^lg-([a-z0-9]+)-[a-z]{2,3}(?:-[a-z]{4})?$/.exec(id || ""); return k ? "/" + LANG + "/g/lg-" + k[1] + "/play/" : ""; }
+  /* one card from the template (chat Look, 12 Dec 2026; the Worker's tile): the icon and the name open the game's page in this tab and
+     count nothing; the round button plays (▶, its inside page) or opens its own site (↗, a new tab) and counts. A Logicers game has no
+     page here: its icon and name play too. In Yours (mine) the card is its icon alone, a coin, and the icon is its link. */
   function build(g, mine) {
     var tpl = $("#tpl-tile");
     if (!tpl || !tpl.content || ((g.logicers || !g.slug || g.url) && !SAFE.test(g.url || ""))) return null;   // the search names a maker's game by its page alone (no url)
-    var li = tpl.content.firstElementChild.cloneNode(true), a = $(".tile-a", li), nm = $(".tile-name", li);
+    var li = tpl.content.firstElementChild.cloneNode(true), a = $(".tile-a", li), nm = $(".tile-name", li), go = $(".gc-go", li);
     var cls = ["tile", /^t\d{1,2}$/.test(g.ring) ? g.ring : "t8"];
     if (g.logicers) cls.push("tile-lg");
-    else { if (g.new) cls.push("tile-new"); if (g.slot === 1 && !mine) cls.push("tile-one"); if (g.sold && !mine) cls.push("tile-sold"); }
+    else { if (g.new) cls.push("tile-new"); if (g.sold && !mine) cls.push("tile-sold"); }
     if (mine) cls.push("tile-mine");
+    cls.push("gc");
     li.className = cls.join(" ");
     li.setAttribute("data-game", g.id);
     li.setAttribute("data-kind", g.kind);
     if (g.url) li.setAttribute("data-url", g.url);
-    var lgIn = g.logicers ? lgPath(g.id) : "";
+    var lgIn = g.logicers ? lgPath(g.id) : "", ins = lgIn || (g.inside && INSIDE.test(g.inside) ? g.inside : "");
     if (lgIn) li.setAttribute("data-inside", lgIn);
     else if (g.inside && INSIDE.test(g.inside)) li.setAttribute("data-inside", g.inside);   // for My run (chat Inside)
-    if (g.daily === 0) li.setAttribute("data-any", "");    // a game to play any time: no mark on the coin, but My run leaves it out (chat Beyond)
+    if (g.daily === 0) li.setAttribute("data-any", "");    // a game to play any time: My run leaves it out (chat Beyond)
     var page = "/" + (g.lang || LANG) + "/g/" + encodeURIComponent(g.slug) + "/";
     a.setAttribute("href", g.logicers ? lgIn || g.url : page);
     nm.setAttribute("href", g.logicers ? lgIn || g.url : page);
-    var vp = $(".tile-vp", li);                            // "Play <name>" for a screen reader only where the coin plays
     if (g.logicers) {
       [a, nm].forEach(function (x) { if (!lgIn) { x.setAttribute("target", "_blank"); x.setAttribute("rel", "noopener"); } x.setAttribute("data-hit", ""); });
-      vp.hidden = false;
-    } else vp.parentNode.removeChild(vp);
-    $(".tile-badge", li).hidden = !(g.new && !g.logicers);
-    if (g.crown && !g.logicers) li.classList.add("tile-crown");
-    $(".tile-gotw", li).hidden = !(g.crown && !g.logicers);
-    $(".tile-chip", li).hidden = !g.en;
-    $$(".tile-kind use, .tile-zero use", li).forEach(function (u) { u.setAttribute("href", SPRITE + "#k-" + g.kind); });
-    var tl = $(".tile-l", li); if (tl) tl.textContent = letters(g.name);        // its letters (chat Polish, P4)
-    /* the logo (chat J, plan 2.20): a maker's picture from our own /p/, or the drawing of one of Logicers' games */
+    }
+    if (mine) { a.removeAttribute("tabindex"); a.removeAttribute("aria-hidden"); a.setAttribute("aria-label", g.name); a.setAttribute("title", g.name); }
+    $(".gc-new", li).hidden = !(g.new && !g.logicers);
+    $(".gc-en", li).hidden = !g.en;
+    if (g.crown && !g.logicers) { li.classList.add("tile-crown"); $(".gc-crown", li).hidden = false; }
+    var ln = $(".gc-l", li);
+    if (g.line && typeof g.line === "string") { ln.textContent = g.line; ln.hidden = false; } else ln.parentNode.removeChild(ln);
+    var tl = $(".tile-l", li); if (tl) tl.textContent = letters(g.name);        // its letters (chat Polish, P4), where it has no picture
+    /* the picture: a maker's logo or the game's own icon from our own /p/, or the drawing of one of Logicers' games */
     var img = $("img.tile-logo", li), lgo = $("svg.tile-logo", li);
     var drop = function (e) { if (e && e.parentNode) e.parentNode.removeChild(e); };
-    if (g.logo && /^[a-z0-9]{2,12}$/.test(g.logo)) { $("use", lgo).setAttribute("href", SPRITE + "#lg-" + g.logo); lgo.removeAttribute("hidden"); drop(img); }   // an svg has no .hidden to set (chat S: Logicers' coins in Yours and More showed no drawing)
+    if (g.logo && /^[a-z0-9]{2,12}$/.test(g.logo)) { $("use", lgo).setAttribute("href", SPRITE + "#lg-" + g.logo); lgo.removeAttribute("hidden"); drop(img); }   // an svg has no .hidden to set
     else if (g.pic && /^\/p\/[a-z0-9-]{1,40}\/[0-9a-f]{16}\.(png|jpg|webp)$/.test(g.pic)) { img.setAttribute("src", g.pic); img.hidden = false; drop(lgo); }
     else { drop(img); drop(lgo); }
-    if (img.parentNode || lgo.parentNode) $$(".tile-kind, .tile-zero", li).forEach(drop);     // the logo takes the kind icon's place
+    if (img.parentNode || lgo.parentNode) drop($(".tile-l", li));
     nm.textContent = g.name;
-    var vn = $(".tile-vt", li);
-    if (vn) vn.textContent = g.name;
-    if (g.en) { nm.setAttribute("lang", "en"); if (vn) vn.setAttribute("lang", "en"); }
-    var n = $(".tile-n", li), t = Math.max(g.today || 0, bumped[g.id] || 0, (lastGames[g.id] || {}).t || 0);
-    n.setAttribute("data-today", String(t));
-    setNum(n, t);
-    setLabel($("[data-count-label]", li), t);
-    $(".tile-star", li).setAttribute("data-star", g.id);
+    if (g.en) nm.setAttribute("lang", "en");
+    /* the button: ▶ plays inside, ↗ opens its own site; a game the search knows by its page alone (no address) has none */
+    var pw = go.getAttribute("data-play") || W.play || "", ow = go.getAttribute("data-out") || "";
+    go.removeAttribute("data-play"); go.removeAttribute("data-out");
+    if (ins) { go.setAttribute("href", ins); go.setAttribute("aria-label", pw + " " + g.name); go.setAttribute("title", pw); drop($(".gc-go-o", go)); }
+    else if (SAFE.test(g.url || "")) { go.setAttribute("href", g.url); go.setAttribute("target", "_blank"); go.setAttribute("rel", "noopener"); go.classList.add("gc-out"); go.setAttribute("aria-label", ow + ": " + g.name); go.setAttribute("title", ow); drop($(".gc-go-p", go)); }
+    else drop(go);
     return li;
   }
   var mineAsked = 0;
@@ -960,13 +1022,62 @@
     mineOf(codes).reverse().forEach(function (c) { ul.insertBefore(items[codes.indexOf(c)], ul.firstElementChild); });
   }
   function langsFind(dlg) {
-    var inp = $(".lang-q", dlg), q = fold(inp ? inp.value : "").trim(), n = 0;
+    var inp = $(".lang-q, .wall-q", dlg), q = fold(inp ? inp.value : "").trim(), n = 0;
     $$(".lang-opts > li[data-lang]", dlg).forEach(function (li) {
       if (li.plQ === undefined) li.plQ = fold(li.getAttribute("data-q") || "");
       var on = !q || li.plQ.indexOf(q) >= 0;
       li.hidden = !on; if (on) n++;
     });
-    var nf = $(".lang-nf", dlg); if (nf) nf.hidden = n > 0;
+    var nf = $(".lang-nf", dlg); if (nf) nf.hidden = n > 0 || !q && dlg.classList.contains("race-c");
+    dlg.classList.toggle("is-q", !!q);                       // the wall: while a word is typed, the matches stand in for the race (chat Look)
+  }
+  /* the wall's card (chat Look, 12 Dec 2026; L5): the device's language (else the browser's, else English as the page came), from
+     /api/<lang>/today, drawn in the card's own room; its Random game from /api/<lang>/dice */
+  var SIMPLE = /^[A-Za-z\u00C0-\u024F\u0370-\u03FF\u0400-\u04FF]{1,12}$/;
+  function ringWord(el, w) {
+    clear(el);
+    if (!doc.body.classList.contains("play-rings") || !SIMPLE.test(w)) { el.textContent = w; return; }
+    Array.prototype.forEach.call(w, function (c, i) { var sp = doc.createElement("span"); sp.className = "pc pc" + (i % 6); sp.textContent = c; el.appendChild(sp); });
+  }
+  function lcDice(code) {
+    var a = $("[data-lc-dice]");
+    if (!a || !window.fetch) return;
+    window.fetch("/api/" + encodeURIComponent(code) + "/dice", { credentials: "omit" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      var list = j && j.ok && Array.isArray(j.games) ? j.games.filter(function (p) { return Array.isArray(p) && GAME_ID.test(p[0] || "") && SAFE.test(p[1] || ""); }) : [];
+      if (!list.length) return;
+      var pick = function () {
+        var ins = list.filter(function (p) { return p[2]; }), pool = ins.length ? ins : list, p = pool[Math.floor(Math.random() * pool.length)];
+        openAs(a, { url: p[1], inside: p[2] || "" }, false); a.setAttribute("data-game", p[0]); a.removeAttribute("aria-disabled");
+      };
+      pick();
+      a.addEventListener("click", function () { window.setTimeout(pick, 80); });
+    }).catch(function () { /* it stays as it came */ });
+  }
+  function wallCard() {
+    var c = $("#lc");
+    if (!c) return;
+    var have = c.getAttribute("data-lang"), code = bestOf(D.langs || []) || have;
+    lcDice(code);
+    if (code === have || !window.fetch) return;
+    window.fetch("/api/" + encodeURIComponent(code) + "/today", { credentials: "omit" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j || !j.ok || !j.gotd) return;
+      var a = $(".lc-a", c), pl = $(".lc-place", c), ul = $(".lc-icons", c), go = $(".lc-play", c);
+      a.setAttribute("href", "/" + j.code + "/"); a.setAttribute("lang", j.code); a.setAttribute("dir", j.dir || "auto");
+      ringWord($(".brand-play", a), j.play || ""); $(".lc-rest", a).textContent = j.rest || "";
+      pl.hidden = !j.place; if (j.place) $(".lc-place-n", pl).textContent = "#" + fmt(j.place);
+      clear(ul);
+      (j.icons || []).slice(0, 6).forEach(function (g) {
+        var li = doc.createElement("li"), sp = doc.createElement("span");
+        li.className = "tile td-coin " + (/^t\d{1,2}$/.test(g.ring) ? g.ring : ringOf(g.id)); sp.className = "tile-a"; sp.setAttribute("aria-hidden", "true");
+        if (g.pic && /^\/p\/[a-z0-9-]{1,40}\/[0-9a-f]{16}\.(png|jpg|webp)$/.test(g.pic)) { var im = doc.createElement("img"); im.className = "tile-logo"; im.setAttribute("src", g.pic); im.setAttribute("alt", ""); im.width = 40; im.height = 40; sp.appendChild(im); }
+        else { var l = doc.createElement("span"); l.className = "tile-l"; l.setAttribute("dir", "auto"); l.textContent = letters(g.name || ""); sp.appendChild(l); }
+        li.appendChild(sp); ul.appendChild(li);
+      });
+      openAs(go, { url: j.gotd.url, inside: j.gotd.inside || "" });
+      go.setAttribute("data-game", j.gotd.id);
+      var gi = $("svg.ico", go); if (gi) go.replaceChild(icon(j.gotd.inside ? "i-play" : "i-out"), gi);
+      c.setAttribute("data-lang", j.code);
+    }).catch(function () { /* English stays */ });
   }
   function wall() {
     $$(".langs").forEach(function (ul) {
@@ -1394,7 +1505,7 @@
      in the mark's name); and where even the dots would push Yours onto another line or cut its word, the mark gives way, as the
      dice gives way to search: the row is never fuller than it would be without the mark */
   function fitMark() {
-    var a = $("#me-mark"), t = a && $(".me-mark-n", a), top = closest(a, ".row-top"), h = top && $(".row-h", top);
+    var a = $("#me-mark"), t = a && $(".me-mark-n", a), top = closest(a, ".row-top, .row-mine"), h = top && $(".row-h, .mine-h", top);
     if (!a || !t || !top || !h) return;
     a.classList.remove("me-mark-tight", "me-mark-off");
     if (top.offsetParent === null) return;
@@ -1697,7 +1808,7 @@
     var sh = closest(t, "[data-sp-share]");
     if (sh) { e.preventDefault(); var yg = yoursForList(); spOpen(sh, function (S) { S.make({ games: yg, opener: sh }); }); return; }
     var pt = closest(t, "#sheet-find.is-pick li.tile[data-game]");
-    if (pt) { e.preventDefault(); var sb = $(".tile-star", pt); if (sb) toggleStar(sb); return; }   // the picker keeps, it does not leave
+    if (pt) { e.preventDefault(); if (!pt.hasAttribute("data-star")) pt.setAttribute("data-star", pt.getAttribute("data-game")); toggleStar(pt); return; }   // the picker keeps, it does not leave (a card has no Save of its own: the card is the button, chat Look)
     var spn = closest(t, "[data-sp-new]");
     if (spn) { e.preventDefault(); spOpen(spn, function (S) { S.make({ opener: spn }); }); return; }
     var spa = closest(t, "[data-sp-add]");
@@ -1737,6 +1848,7 @@
     if (t && t.getAttribute && t.getAttribute("aria-invalid")) t.removeAttribute("aria-invalid");
     if (t && t.classList && t.classList.contains("find-q")) findRun();
     if (t && t.classList && t.classList.contains("lang-q")) langsFind(closest(t, "dialog"));
+    if (t && t.classList && t.classList.contains("wall-q")) langsFind(closest(t, ".race-c"));   // the wall's Search over every language (chat Look)
   });
   $$("dialog.sheet").forEach(function (dlg) {
     dlg.addEventListener("close", function () {
@@ -1765,6 +1877,7 @@
     beacon("/api/view", { lang: LANG, id: deviceId() });
   }
   if (PAGE === "wall" || PAGE === "nf" || PAGE === "race") wall();
+  if (PAGE === "wall") wallCard();
   $$(".btn-more[data-more]").forEach(function (b) { b.hidden = false; });
   var mine = readMine();
   paintStars(mine);
@@ -1790,12 +1903,14 @@
   counts();
   diceInit();
   meStart();
+  watchToday();
   if ($("#me-mark")) {                                      // the mark's number fits beside Yours, or keeps to its name (chat M)
     var markAt = 0;
     window.addEventListener("resize", function () { if (!markAt) markAt = window.requestAnimationFrame(function () { markAt = 0; fitMark(); }); });
     if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(fitMark);
     /* and again at once when a word of the row changes (the flame's number, the run's, a longer name): never a moment with Yours cut */
-    if (window.MutationObserver) new MutationObserver(fitMark).observe(closest($("#me-mark"), ".row-top"), { subtree: true, childList: true, characterData: true });
+    var markBox = closest($("#me-mark"), ".row-top, .row-mine");
+    if (window.MutationObserver && markBox) new MutationObserver(fitMark).observe(markBox, { subtree: true, childList: true, characterData: true });
   }
   if ($(".top-sub.has-find .brand")) {                     // a kind page's head with search: the name on one line (chat Q5)
     var subAt = 0;

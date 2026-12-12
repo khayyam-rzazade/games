@@ -29,9 +29,9 @@
    does; a path with a file extension that is not ours is passed to the static files (a favicon, say).
    POST (JSON):  /api/hit /api/view /api/add /api/report /api/vote (api.js)  /api/miss (search.js)  /api/claim/code /api/claim/check /api/claim/token
                  /api/maker /api/maker/edit /api/maker/pic (claim.js, pics.js)    /admin/queue /admin/game /admin/act /admin/import
-                 /admin/frames /admin/tags /admin/pic /admin/space (admin.js)
+                 /admin/frames /admin/tags /admin/pic /admin/space /admin/icons (admin.js; icons.js)
                  /api/sp/make edit add delete join leave kick table member result report (spaces.js, chat Lists)
-   GET (JSON):   /api/sp/<code>  /api/sp/few?c= (spaces.js)  /api/langs  /api/<lang>/games  /api/<lang>/dice  /api/<lang>/names (search.js, chat S)  /api/counts
+   GET (JSON):   /api/sp/<code>  /api/sp/few?c= (spaces.js)  /api/langs  /api/<lang>/games  /api/<lang>/dice  /api/<lang>/today (the wall's card, chat Look)  /api/<lang>/names (search.js, chat S)  /api/counts
    Kept: see api.js and db.js. Never kept: an IP address, a user agent, the device id itself. Workers Logs stay off. */
 import { json, bad, readJson, brake, isLocal, showNums, showVote } from "./util.js";
 import { indexNowKey } from "./indexnow.js";
@@ -41,21 +41,22 @@ import { originOf } from "./check.js";
 import { LANG, isLang, CODES } from "./langs.js";
 import { FULL, bestLang } from "./words.js";
 import { lgRowLang, lgShown, lgOfKind, lgForGame, lgEn, EN_LINE, LG_HOME, LG_GAMES } from "./logicers.js";
+import { todayOf, todayJson } from "./pages.js";
 import { pageWall, pageRace, pageLang, pageKind, pageTopic, pageGame, pageInside, cspInside, setLook, pageAbout, pagePlaydle, pageNotFound, pageAdmin, pageClaim, pageClaimLink, pageMaker, pageMakerPublic, CSP, CSP_PUBLIC, CSP_ADMIN, ASSET, BRIDGE, cspPlay, KIND_MAX } from "./pages.js";
 import { claimCode, claimCheck, claimToken, makerGet, makerEdit, makerPicApi, tokenGame } from "./claim.js";
 import { servePic, PIC_BODY } from "./pics.js";
 import { badgeRoute } from "./badge.js";
 import { hit, view, add, report, vote, langsApi, gamesApi, diceApi, countsApi } from "./api.js";
-import { adminQueue, adminGame, adminAct, adminImport, adminFrames, adminTags, adminPic, adminSpace, adminStudio } from "./admin.js";
+import { adminQueue, adminGame, adminAct, adminImport, adminFrames, adminTags, adminPic, adminSpace, adminStudio, adminIcons } from "./admin.js";
 import { namesApi, miss } from "./search.js";
 import { nightly } from "./cron.js";
 import { isTopic, topicsOn, TOPIC_MIN } from "./topics.js";
 import { SP_POSTS, spGet, spFew, spaceRoute, featuredOf, sitemapSpaces } from "./spaces.js";
 
-const SMALL = 8 * 1024, IMPORT = 1024 * 1024;
+const SMALL = 8 * 1024, IMPORT = 1024 * 1024, ICONS_BODY = 4 * 1024 * 1024;   // /admin/icons: 40 pictures of 60 KB as base64
 const API_POSTS = { "/api/hit": hit, "/api/view": view, "/api/add": add, "/api/report": report, "/api/vote": vote, "/api/miss": miss,
   "/api/claim/code": claimCode, "/api/claim/check": claimCheck, "/api/claim/token": claimToken, "/api/maker": makerGet, "/api/maker/edit": makerEdit, "/api/maker/pic": makerPicApi, ...SP_POSTS };
-const ADMIN_POSTS = { "/admin/queue": adminQueue, "/admin/game": adminGame, "/admin/act": adminAct, "/admin/import": adminImport, "/admin/frames": adminFrames, "/admin/tags": adminTags, "/admin/pic": adminPic, "/admin/space": adminSpace, "/admin/studio": adminStudio };
+const ADMIN_POSTS = { "/admin/queue": adminQueue, "/admin/game": adminGame, "/admin/act": adminAct, "/admin/import": adminImport, "/admin/frames": adminFrames, "/admin/tags": adminTags, "/admin/pic": adminPic, "/admin/space": adminSpace, "/admin/studio": adminStudio, "/admin/icons": adminIcons };
 const siteOf = (env) => String(env.SITE || "https://play.logicers.com").replace(/\/+$/, "");
 
 /* which browser pages may call: the portal itself; ALLOW_ORIGINS adds more ("localhost" lets http://localhost:* in, for
@@ -280,7 +281,8 @@ async function page(req, env, ctx, url) {
       const [w, race] = await Promise.all([wallData(env), raceData(env)]);       // the race's first coins on the wall (chat Tail)
       const at = new Map(race.map((r) => [r.code, r.place]));                // the race's order, ties too (8 Dec 2026: one order on the wall)
       w.langs.sort((a, b) => (at.get(a.code) || 1e9) - (at.get(b.code) || 1e9) || b.games - a.games || CODES.indexOf(a.code) - CODES.indexOf(b.code));
-      return pub(pageWall({ site, nums, race, langs: w.langs.filter((l) => LANG.has(l.code)), today: w.today, lgHome: "https://logicers.com/" }));
+      const en = open.has("en") ? await langPageData(env, "en") : null;          // the visitor's language card starts as English (chat Look, L5)
+      return pub(pageWall({ site, nums, race, langs: w.langs.filter((l) => LANG.has(l.code)), today: w.today, lgHome: "https://logicers.com/", card: en ? todayOf(en) : null }));
     }
     if (segs[0] === "m" && segs.length === 2) {                             // a maker's page (chat J, plan 2.20)
       const d = await makerData(env, segs[1], url.searchParams.get("l"), open);
@@ -384,7 +386,7 @@ async function handle(req, env, ctx) {
     if (!fn) return bad("not_found", 404);
     /* the API counts only from the portal's own pages; the queue also takes calls with no Origin (Terminal: the import) */
     if (API_POSTS[route] ? !originOk(env, origin) : origin && !originOk(env, origin)) return bad("origin", 403);
-    const r = await readJson(req, route === "/admin/import" || route === "/admin/frames" || route === "/admin/tags" ? IMPORT : route === "/api/maker/pic" ? PIC_BODY : SMALL);
+    const r = await readJson(req, route === "/admin/import" || route === "/admin/frames" || route === "/admin/tags" ? IMPORT : route === "/admin/icons" ? ICONS_BODY : route === "/api/maker/pic" ? PIC_BODY : SMALL);
     if (r.e) return cors(bad(r.e, r.e === "big" ? 413 : 400), origin, env);
     await ensure(env);
     return cors(await fn(env, req, r.body, ctx), origin, env);
@@ -406,6 +408,14 @@ async function handle(req, env, ctx) {
     if (path === "/api/counts" || path === "/api/counts/") return cors(await cached(req, env, ctx, () => countsApi(env, req, url)), origin, env);
     if ((m = /^\/api\/([a-z]{2,3}(?:-[a-z]{4})?)\/games\/?$/.exec(path))) return cors(await gamesApi(env, req, url, m[1]), origin, env);
     if ((m = /^\/api\/([a-z]{2,3}(?:-[a-z]{4})?)\/dice\/?$/.exec(path))) return cors(await cached(req, env, ctx, () => diceApi(env, req, url, m[1])), origin, env);
+    /* the wall's card for one language (chat Look, L5): its name, its place, its game of the day and six icons of its first games */
+    if ((m = /^\/api\/([a-z]{2,3}(?:-[a-z]{4})?)\/today\/?$/.exec(path))) {
+      const code = m[1];
+      return cors(await cached(req, env, ctx, async () => {
+        if (!LANG.has(code) || !(await openSet(env)).has(code)) return bad("lang", 404);
+        return json(Object.assign({ ok: true }, todayJson(todayOf(await langPageData(env, code)))), 200, { "Cache-Control": "public, max-age=300" });
+      }), origin, env);
+    }
     if ((m = /^\/api\/([a-z]{2,3}(?:-[a-z]{4})?)\/names\/?$/.exec(path))) return cors(await cached(req, env, ctx, () => namesApi(env, req, url, m[1])), origin, env);   // search (chat S): kept as the dice is
     return bad("not_found", 404);
   }

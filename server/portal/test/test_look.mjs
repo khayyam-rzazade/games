@@ -76,7 +76,7 @@ test("2. a language's page: Lists under Yours and before From Logicers, for ever
   /* chat Stay, 9 Dec 2026 (S6): the row is hidden until there is a list to show, and stands after From Logicers */
   const row = /<section class="row row-spaces" aria-labelledby="h-spaces" hidden>[\s\S]*?<\/section>/.exec(t);
   assert.ok(row, "the row, with no list anywhere yet: hidden");
-  assert.ok(t.indexOf('id="row-mine"') < t.indexOf("row-lg") && t.indexOf("row-lg") < t.indexOf("row-spaces"), "under Yours and From Logicers");
+  assert.ok(t.indexOf('id="row-mine"') < t.indexOf("row-spaces") && t.indexOf("row-spaces") < t.indexOf("row-lg"), "under Yours, before From Logicers (chat Look)");
   const lis = [...row[0].matchAll(/<li class="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(lis, ["tile sp-plus"], "New list alone, as a tile: the row has its height from the first paint");
   assert.match(row[0], /<li class="tile sp-plus"><button class="sp-plus-b" type="button" data-sp-new><span class="tile-a sp-plus-c"><svg class="ico sp-plus-i"[^>]*><use href="[^"]+#i-plus"><\/use><\/svg><\/span><span class="tile-name sp-plus-t">New list<\/span><\/button><\/li>/);

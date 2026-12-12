@@ -48,6 +48,8 @@
           origin of the page the frame ended on, if it is on the game's own site). Only listed games that are not Logicers';
           frame_off is never touched.
      POST /admin/studio { key, dry? }   (admin key; chat Own, 7 Dec 2026) the Studio's list read now: see adminStudio below
+     POST /admin/icons  { key, icons: [{ id, data }] }   (admin key; at most 40 a call; chat Look, 12 Dec 2026; icons.js adminIcons)
+          -> { set, skipped: [{ i, e }] }: each game's own icon, as scripts/icons.mjs --send fetched it from its site
      POST /admin/tags   { key, games: [{ url, tags: [topic, ...], lang? }] }   (admin key; at most 500 a call; chat Topics, 6 Dec 2026)
           -> { set, tags, skipped: [{ i, e }] }: a game's topics (topics.js), by its address in its language (lang, "en" when none);
           what scripts/tags.mjs --send reads from seed/tags-<lang>-*.json. Each entry sets the game's topics to exactly its list (an
@@ -60,8 +62,9 @@
    (hp: the hidden robot field was filled), the last link check, the reports (browsers, reasons), the open rows, its page.
    A game that leaves the list (reject, hide) gets off_at; its senders' names and emails go 90 days later (cron.js). */
 import { json, bad, clock, sha, same, brake, spent, cleanText, slugify, newId, keyHash, DAY, utcDay, dayAdd, showNums } from "./util.js";
-import { one, all, run, st, rowsOf, KINDS, NEW_DAYS, openLangs, crownWeek, picUrl, dailyOf } from "./db.js";
+import { one, all, run, st, rowsOf, KINDS, NEW_DAYS, openLangs, crownWeek, picUrl, dailyOf, insideOf } from "./db.js";
 import { bytesOf, extOf, picFile } from "./pics.js";
+import { iconsSave } from "./icons.js";
 import { isLang, pageName, LANG } from "./langs.js";
 import { word, fill, num } from "./words.js";
 import { tokenFor } from "./claim.js";
@@ -333,9 +336,10 @@ export async function adminAct(env, req, b) {
     if (b.action === "pic_ok") {
       stmts.push(st(env, "DELETE FROM pics WHERE game = ? AND h <> ?", g.id, w.h));
       stmts.push(st(env, "UPDATE pics SET state = 'ok' WHERE game = ? AND h = ?", g.id, w.h));
-      stmts.push(st(env, "UPDATE games SET pic = ? WHERE id = ?", picFile(w.h, extOf(w.type)), g.id));
+      stmts.push(st(env, "UPDATE games SET pic = ?, pic_by = NULL WHERE id = ?", picFile(w.h, extOf(w.type)), g.id));   // a maker's logo replaces our icon (chat Look)
     } else if (b.action === "pic_no") stmts.push(st(env, "DELETE FROM pics WHERE game = ? AND state = 'wait'", g.id));
-    else stmts.push(st(env, "DELETE FROM pics WHERE game = ? AND state = 'ok'", g.id), st(env, "UPDATE games SET pic = NULL WHERE id = ?", g.id));
+    /* "Take the logo off": on the icon we took from its site (chat Look, icons.js) it also stops any new one being fetched */
+    else stmts.push(st(env, "DELETE FROM pics WHERE game = ? AND state = 'ok'", g.id), st(env, "UPDATE games SET pic = NULL, icon_off = CASE WHEN pic_by = 'us' THEN 1 ELSE COALESCE(icon_off, 0) END, pic_by = NULL WHERE id = ?", g.id));
     if (b.action !== "pic_off") stmts.push(st(env, `UPDATE queue SET done = ?, "by" = ? WHERE game = ? AND done = 0 AND kind = 'pic'`, now, who, g.id));
   } else if (b.action === "frame_off" || b.action === "frame_on") {      // playing inside Play Logicers (chat Inside, 27 Nov 2026)
     stmts.push(st(env, "UPDATE games SET frame_off = ? WHERE id = ?", b.action === "frame_off" ? 1 : 0, g.id));
@@ -376,6 +380,8 @@ export async function adminAct(env, req, b) {
    kept now, so the link works from today for 90 days; the same link again until one of the game's links is used) and the
    ready email, with a Gmail address that opens it written from logicers.world@gmail.com. The email is in the game's language
    (chat N, 22 Nov 2026: the words mail.* of words/<lang>.json); the queue page around it stays English. */
+/* About's part on a matter (#frame, #badge), on the site of the game's page, with the game's language beside it */
+const aboutOf = (page, L, part) => { let o = "https://play.logicers.com"; try { o = new URL(page).origin; } catch (e) { /* the site */ } return o + "/about/" + (L === "en" ? "" : "?l=" + L) + "#" + part; };
 export function tellText(g, page, link, name, show) {
   const L = g.lang, play = pageName(L);
   const n = show === false ? 0 : g.hits || 0;                               // while the numbers are not shown, the email names none either
@@ -383,6 +389,9 @@ export function tellText(g, page, link, name, show) {
     fill(L, "mail.on", { game: `${g.name} (${g.host})`, play, page }),
     n >= 1 ? fill(L, "mail.n", { n: num(L, n) }) : null,
     fill(L, "mail.claim", { link }),
+    /* chat Look, 12 Dec 2026 (L8): two kind lines, never a condition. How to play it here only where it does not play here yet */
+    insideOf(g) ? null : fill(L, "mail.inside", { play, link: aboutOf(page, L, "frame") }),
+    fill(L, "mail.badge", { play, link: aboutOf(page, L, "badge") }),
     word(L, "mail.reply"),
   ].filter(Boolean);
   return { subject: fill(L, "mail.subject", { game: g.name, play }), text: `${name ? fill(L, "mail.hi", { name }) : word(L, "mail.hi0")}\n\n${lines.join("\n")}\n\nLogicers` };
@@ -417,6 +426,13 @@ export async function adminPic(env, req, b) {
   let bin = "";
   for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
   return json({ ok: true, data: "data:" + p.type + ";base64," + btoa(bin) });
+}
+
+/* POST /admin/icons (chat Look, 12 Dec 2026): each game's own icon, as scripts/icons.mjs --send fetched it (icons.js iconsSave) */
+export async function adminIcons(env, req, b) {
+  const who = await role(env, req, b);
+  if (who instanceof Response) return who;
+  return iconsSave(env, b, who);
 }
 
 export async function adminFrames(env, req, b) {

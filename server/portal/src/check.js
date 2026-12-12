@@ -12,6 +12,8 @@
    The registrable domain uses a short list of public suffixes (below), not the whole Public Suffix List: two-level country
    suffixes by rule (co.uk, com.br, com.tr, ne.jp ...) and the hosting platforms where each user has a site of their own. */
 
+import { iconHref } from "./icons.js";
+
 export const TIMEOUT = 8000, HOPS = 5, READ = 512 * 1024;
 const READ_ALL = READ;
 
@@ -369,6 +371,7 @@ export async function addCheck(url, lang) {
   /* may it be shown inside Play Logicers? Only a page that opened (2xx) on the game's own site tells (null: not known) */
   out.frame = w.res && w.status >= 200 && w.status < 300 && out.same_site ? framePage(w.res.headers, out.final, html) : null;   // its script too (8 Dec 2026)
   out.frame_at = out.frame === null ? null : originOf(out.final);
+  out.icon = html && out.same_site && w.status >= 200 && w.status < 300 ? iconHref(html, out.final) : null;   // its own icon (chat Look, icons.js)
   return out;
 }
 
@@ -456,7 +459,7 @@ export async function linkCheck(url, lang, opts) {
     } else if (w.res) { try { w.res.body && w.res.body.cancel(); } catch (x) { /* gone */ } }
     if (other) return { state: "moved", status: w.status, final: w.final };       // another site, an IP literal, localhost
     if (w.dns || w.status === 404 || w.status === 410 || w.status === 530) return { state: "gone", status: w.status, final: w.final };
-    if (ok) return { state: "ok", status: w.status, final: w.final, words, frame: framePage(w.res.headers, w.final, text), frame_at: originOf(w.final) };
+    if (ok) return { state: "ok", status: w.status, final: w.final, words, frame: framePage(w.res.headers, w.final, text), frame_at: originOf(w.final), icon: text ? iconHref(text, w.final) : null };
     return { state: "check", status: w.status, final: w.final, error: w.error || null };
   } finally { if (w.release) w.release(); }
 }

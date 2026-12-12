@@ -28,7 +28,7 @@
      embed       body .pl-embed (and tN, the list's ring colour)  a.main.emb (the one link, around everything) .emb-top (.brand: Play Logicers; .emb-go: Play) .emb-name
                  (.kind-h) .emb-coins (.tiles): each coin a Play tile with nobody today (li.tile.tN.is-0 > span.tile-a > img.tile-logo |
                  svg.tile-zero) */
-import { doc, pageData, headerSub, footer, sheetAdd, icon, T, esc, tile, ASSET, getLook, ringLetters, coinFace, coinLetters } from "./pages.js";
+import { doc, pageData, headerSub, footer, sheetAdd, icon, T, esc, coinTile as tile, ASSET, getLook, ringLetters, coinFace, coinLetters } from "./pages.js";
 import { KINDS, lgLogo, picUrl, insideFirst } from "./db.js";
 import { LANG, htmlLang, pageName } from "./langs.js";
 import { num, withN, isEnglish } from "./words.js";

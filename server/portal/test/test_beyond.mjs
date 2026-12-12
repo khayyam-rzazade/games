@@ -29,13 +29,13 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const D = 864e5;
 const id = async (e, name) => (await one(e, "SELECT id FROM games WHERE name = ?", name)).id;
 const metaDesc = (t) => (/<meta name="description" content="([^"]*)">/.exec(t) || [])[1];
-const lede = (t) => (/<p class="lede">([^<]*)<\/p>/.exec(t) || [])[1];
-const ledeKind = (t) => (/<p class="lede lede-kind">([^<]*)<\/p>/.exec(t) || [])[1];
+const lede = (t) => (/<p class="lede(?: lede-foot)?">([^<]*)<\/p>/.exec(t) || [])[1];   // chat Look: the line moved to the foot
+const ledeKind = (t) => (/<p class="lede lede-foot lede-kind">([^<]*)<\/p>/.exec(t) || [])[1];   // chat Look: at the foot
 const unesc = (s) => String(s).replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
 const ld = (t) => JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(t)[1]);
 /* a row's games on a page, in order: the slugs of a kind row's tiles */
 const rowSlugs = (t, kind) => {
-  const sec = new RegExp(`<section class="row row-kind" id="k-${kind}"[\\s\\S]*?</section>`).exec(t);
+  const sec = new RegExp(`<section class="row row-kind" id="k-${kind}"[\\s\\S]*?</section>`).exec(t) || /<section class="row row-all"[\s\S]*?<\/section>/.exec(t);   // fewer than 6 games: one list (chat Look)
   return sec ? [...sec[0].matchAll(/<a class="tile-name" href="\/[a-z-]+\/g\/([^/]+)\/"/g)].map((m) => m[1]) : [];
 };
 
@@ -60,7 +60,7 @@ test("1. the mark: daily 1, 0 or NULL (taken as daily), and an older database ge
   assert.equal((await one(e, "SELECT daily FROM games WHERE id = 'old1'")).daily, null, "an older row keeps NULL");
   const g = (await get(e, "/api/es/games")).json.games.find((x) => x.id === "old1");
   assert.equal(g.daily, 1, "and is daily");
-  assert.match(fs.readFileSync(path.join(ROOT, "schema.sql"), "utf8"), /frame_at TEXT,\s*daily INTEGER\);/, "schema.sql says so");
+  assert.match(fs.readFileSync(path.join(ROOT, "schema.sql"), "utf8"), /frame_at TEXT,\s*daily INTEGER[,)]/, "schema.sql says so");   // chat Look added the icon's columns after it
 });
 
 test("2. the order: from place 3 the daily games first, then players, then the date; places 1 and 2 the newest, daily or not", async () => {
@@ -273,7 +273,7 @@ test("7. a game page that is not daily says Play any time under its line; its co
   const parts = (h) => [...h.matchAll(/<([a-z]+)[^>]*?(?: class="([^"]*)")?[^>]*>/g)].map((m) => m[1] + "." + String(m[2] || "").split(" ").filter((c) => !/^(t\d+|tile-one|tile-new)$/.test(c)).sort().join("."));
   const any = coin(await id(e, "Loose"));
   assert.deepEqual(parts(any), parts(coin(await id(e, "Daily"))));
-  assert.doesNotMatch(any, /any time|anytime|game-any|data-any|daily/i);
+  assert.doesNotMatch(any, /any time|anytime|game-any|daily/i);   // data-any is no mark: it keeps the game out of today's run (chat Look)
 });
 
 test("8. old rows are daily, and the nightly look never changes the mark", async () => {

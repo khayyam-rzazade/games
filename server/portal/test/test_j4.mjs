@@ -74,7 +74,12 @@ test("a card: the email, a claim link that works (the same link until one is use
   /* in the game's language (chat N, 22 Nov 2026: the words mail.* of words/es.json) */
   assert.equal(t.subject, fill("es", "mail.subject", { game: `Juego ${n}`, play: "Play Español" }));
   assert.equal(t.text, [fill("es", "mail.hi", { name: "Ana" }), "", fill("es", "mail.on", { game: `Juego ${n} (sent${n}.example.org)`, play: "Play Español", page: t.page }),
-    fill("es", "mail.claim", { link: t.link }), word("es", "mail.reply"), "", "Logicers"].join("\n"));
+    fill("es", "mail.claim", { link: t.link }),
+    /* chat Look (L8): how to play it here (it does not yet) and the badge, both kind and never a condition */
+    fill("es", "mail.inside", { play: "Play Español", link: "https://play.logicers.com/about/?l=es#frame" }),
+    fill("es", "mail.badge", { play: "Play Español", link: "https://play.logicers.com/about/?l=es#badge" }),
+    word("es", "mail.reply"), "", "Logicers"].join("\n"));
+  assert.ok(!/reply|responde/i.test(word("es", "mail.reply")) || !/take it off|quitarlo/i.test(word("es", "mail.reply")), "never: to take it off, reply (Khayyam, 8 Dec 2026)");
   assert.ok(!t.text.includes(word("es", "mail.n").split("{n}")[0].trim()), "no players line before the first player");
   const u = new URL(t.gmail);
   assert.equal(u.origin + u.pathname, "https://mail.google.com/mail/");

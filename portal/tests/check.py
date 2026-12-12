@@ -311,6 +311,18 @@ ZERO = r"""
   for (const li of document.querySelectorAll('li.tile')) {
     if (li.closest('template, [hidden]')) continue;
     if (li.matches('.sp-plus, .space-tile')) continue;   // Lists (Q6, 7 Dec 2026): New list and a list's tile are no game's coin (section 25 looks at them)
+    if (li.matches('.td-coin')) continue;                // the Today card's small coins are its run's (chat Look, 12 Dec 2026; section 26)
+    if (li.classList.contains('gc')) {                // a card (chat Look, 12 Dec 2026): no number, no Save; the icon and the name one link to its page (Logicers': they play); one button counts
+      const i = li.querySelector('.gc-i'), nm = li.querySelector('.tile-name'), go = li.querySelector('.gc-go'), id = li.dataset.game;
+      if (li.querySelector('.tile-n, .tile-star')) bad.push('a card with a number or a Save: ' + id);
+      if (!i || !nm || i.getAttribute('href') !== nm.getAttribute('href') || (!li.classList.contains('tile-mine') && i.tabIndex !== -1) || nm.tabIndex < 0) bad.push('the card\'s icon and name are not one link, one stop: ' + id);
+      else if (li.classList.contains('tile-lg')) { if (!nm.hasAttribute('data-hit')) bad.push('a Logicers card does not play: ' + id); }
+      else if (!/^\/[a-z-]+\/g\/[^/]+\/$/.test(nm.getAttribute('href') || '') || nm.hasAttribute('target') || nm.hasAttribute('data-hit')) bad.push('the card does not open its page: ' + id);
+      if (go && (!go.hasAttribute('data-hit') || !(go.getAttribute('aria-label') || '').trim()
+        || (go.classList.contains('gc-out') ? go.getAttribute('target') !== '_blank' || !/^https:/.test(go.getAttribute('href') || '') : !/^\/[a-z-]+\//.test(go.getAttribute('href') || '') || go.hasAttribute('target')))) bad.push('the card\'s button is wrong: ' + id);
+      if (go && shown(go)) { const r = go.getBoundingClientRect(); if (r.width < 43.5 || r.height < 43.5) bad.push('the card\'s button under 44 px: ' + id + ' ' + Math.round(r.width) + 'x' + Math.round(r.height)); }
+      continue;
+    }
     const n = li.querySelector('.tile-n'), z = li.querySelector('.tile-zero'), logo = li.querySelector('.tile-logo');   // a logo is the icon (chat J)
     if (li.classList.contains('is-0')) {
       if (!shown(z) && !shown(logo)) bad.push('is-0 without its icon: ' + li.dataset.game);
@@ -333,8 +345,9 @@ ZERO = r"""
 LGLINE = r"""
 () => {
   const t = [...document.querySelectorAll('.row-lg-en:not(.row-lg-game) li.tile')].filter((e) => getComputedStyle(e).display !== 'none');
-  return { n: t.length, tops: [...new Set(t.map((e) => Math.round(e.getBoundingClientRect().top)))].length, first: t[0] && t[0].dataset.game,
-    cols: getComputedStyle(document.querySelector('.row-lg-en .tiles')).gridTemplateColumns.split(' ').length };
+  return { n: t.length, first: t[0] && t[0].dataset.game,
+    cols: getComputedStyle(document.querySelector('.row-lg-en .tiles')).gridTemplateColumns.split(' ').length,
+    tops: [...new Set(t.filter((e) => { const r = e.getBoundingClientRect(); return r.right > 0 && r.left < innerWidth; }).map((e) => Math.round(e.getBoundingClientRect().top)))].length };   // the cards in view (a phone scrolls the columns sideways)
 }
 """
 
@@ -423,7 +436,7 @@ def main():
             pg.goto(url("/ru/"), wait_until="networkidle")
             li = pg.evaluate(LGLINE)
             ok(li["first"] == "lg-club-en", f"ru {w}: From Logicers starts with The Club", li)
-            ok(li["tops"] == 1 and li["n"] == (min(6, li["cols"]) if w >= 700 else 6), f"ru {w}: Logicers' English row is one line", li)
+            ok(li["tops"] <= (2 if w >= 700 else 3), f"ru {w}: Logicers' English row: cards, two rows on a computer, columns of three on a phone (chat Look)", li)
             ok(pg.evaluate("[...document.querySelectorAll('.row-lg li.tile')].every(e => getComputedStyle(e.querySelector('.tile-a')).backgroundColor === getComputedStyle(document.body).color)"),
                f"ru {w}: Logicers' coins are filled with ink")
             pg.goto(url("/es/"), wait_until="networkidle")
@@ -458,19 +471,18 @@ def main():
         lg = pg.query_selector(".row-lg li.tile")
         gid = lg.get_attribute("data-game")
         t0 = after["games"][gid]["t"]
-        with ctx.expect_page() as pop:
-            lg.query_selector(".tile-a").click()
-        pop.value.close()
-        pg.wait_for_timeout(600)
+        def play_lg(sel):                                   # the card's button plays: Logicers' own inside Play (this tab) or on their site (a new tab)
+            n = len(ctx.pages); pg.click(sel); pg.wait_for_timeout(900)
+            if len(ctx.pages) > n: ctx.pages[-1].close()
+            elif re.sub(r"^https?://[^/]+|[?#].*$", "", pg.url) != "/es/": pg.goto(url("/es/") + "&b=" + str(time.time()), wait_until="networkidle")
+        play_lg(f'.row-lg li[data-game="{gid}"] .gc-go')
         t1 = json.loads(PG_API("/api/counts?lang=es&fresh=" + str(time.time())))["games"][gid]["t"]
         ok(t1 == t0 + 1, "a tap on a Logicers tile counts one hit", (t0, t1))
         ok(pg.evaluate(f"document.querySelector('li.tile[data-game=\"{gid}\"]').classList.contains('tile-tick')"), "the tile played today has its tick")
         pg.goto(url("/es/") + "&y=1", wait_until="networkidle"); pg.wait_for_timeout(500)
         ok(pg.is_visible("#row-mine") and pg.query_selector(f'#row-mine li[data-game="{gid}"]') is not None, "Yours shows the game played today")
-        ok(pg.query_selector(f'#row-mine li[data-game="{gid}"] .tile-n[data-mark="i-check"]') is not None, "Yours marks it with the tick")
-        with ctx.expect_page() as pop:
-            pg.query_selector(f'.row-lg li[data-game="{gid}"] .tile-a').click()
-        pop.value.close(); pg.wait_for_timeout(500)
+        ok("tile-tick" in (pg.get_attribute(f'#row-mine li[data-game="{gid}"]', "class") or ""), "Yours marks it with the tick")
+        play_lg(f'.row-lg li[data-game="{gid}"] .gc-go')
         ok(json.loads(PG_API("/api/counts?lang=es&fresh=" + str(time.time())))["games"][gid]["t"] == t1, "a second tap the same day is not counted again")
         # the coin opens its game's page in this tab and counts nothing (Khayyam, 22 Nov 2026; it played from chat H); Play on the
         # page opens the game in a new tab, counts one, and back on the language page the coin shows its new number
@@ -490,32 +502,27 @@ def main():
         pop.value.close(); pg.wait_for_timeout(600)
         ok(json.loads(PG_API("/api/counts?lang=es&fresh=" + str(time.time())))["games"][gid2]["t"] == c0 + 1, "Play counts one")
         pg.goto(url("/es/") + "&z=2", wait_until="networkidle"); pg.wait_for_timeout(500)
-        ok(pg.evaluate(f"document.querySelector('.row-kind li.tile[data-game=\"{gid2}\"] .tile-n').textContent") == str(c0 + 1)
-           and not pg.evaluate(f"document.querySelector('.row-kind li.tile[data-game=\"{gid2}\"]').classList.contains('is-0')")
-           and pg.evaluate(f"document.querySelector('.row-kind li.tile[data-game=\"{gid2}\"]').classList.contains('tile-tick')"), "back on the page the coin shows its new number and its tick")
+        ok("tile-tick" in (pg.get_attribute(f'.row-kind li.tile[data-game="{gid2}"]', "class") or ""), "back on the page the card shows its tick (a card has no number: chat Look)")
         pg.click(f'.row-kind li.tile[data-game="{gid2}"] .tile-name'); pg.wait_for_load_state("networkidle")
         ok("/es/g/" in pg.url, "the name under the coin opens the game's page too", pg.url)
         pg.goto(url("/es/") + "&z=3", wait_until="networkidle")
-        pg.focus(f'.row-kind li.tile[data-game="{gid2}"] .tile-a'); pg.keyboard.press("Tab")
-        ok(not pg.evaluate("document.activeElement.classList.contains('tile-name')"), "one tab stop: from the coin the next stop is not its name", pg.evaluate("document.activeElement.className"))
+        pg.focus(f'.row-kind li.tile[data-game="{gid2}"] .tile-name'); pg.keyboard.press("Tab")
+        ok(pg.evaluate("(id) => document.activeElement.matches('.row-kind li.tile[data-game=\"' + id + '\"] .gc-go')", gid2), "a card's two stops: its name (the icon is the same link, out of the tab order), then its button", pg.evaluate("document.activeElement.className"))
         clean(pg, "counts")
         ctx.close()
 
-        # ---- 4. Save: on a computer from the tile (hover, then keyboard), on a phone from the game page
+        # ---- 4. Save (chat Look, 12 Dec 2026: no Save on a card): on a computer from the Today card (pointer, then keyboard), on a phone from the game page
         ctx, pg = new(b, 1280)
         pg.goto(url("/es/"), wait_until="networkidle")
-        tile = pg.query_selector(".row-kind li.tile:nth-child(3)")
-        gid = tile.get_attribute("data-game")
-        tile.hover(); pg.wait_for_timeout(200)
-        ok(pg.evaluate("(e) => getComputedStyle(e.querySelector('.tile-star')).opacity", tile) == "1", "Save shows on hover")
-        tile.query_selector(".tile-star").click(); pg.wait_for_timeout(700)
-        ok(tile.query_selector(".tile-star").get_attribute("aria-pressed") == "true", "Save pressed")
+        gid = pg.get_attribute(".td-g", "data-game")
+        pg.click(".td-save"); pg.wait_for_timeout(700)
+        ok(pg.get_attribute(".td-save", "aria-pressed") == "true", "Save pressed")
         ok(pg.query_selector(f'#row-mine li[data-game="{gid}"]') is not None, "the saved game is in Yours at once")
         ok(gid in pg.evaluate("JSON.parse(localStorage.getItem('portal.mine')).star"), "portal.mine keeps it")
-        pg.query_selector(f'#row-mine li[data-game="{gid}"] .tile-star').focus()
-        ok(pg.evaluate("document.activeElement.classList.contains('tile-star')"), "the keyboard reaches Save")
+        pg.focus(".td-save")
+        ok(pg.evaluate("document.activeElement.classList.contains('td-save')"), "the keyboard reaches Save")
         pg.keyboard.press("Enter"); pg.wait_for_timeout(700)
-        ok(pg.query_selector(f'#row-mine li[data-game="{gid}"]') is None and pg.evaluate("document.activeElement !== document.body"), "unsaved from Yours with the keyboard; the focus stays on the page")
+        ok(pg.query_selector(f'#row-mine li[data-game="{gid}"]') is None and pg.evaluate("document.activeElement !== document.body"), "unsaved with the keyboard; the focus stays on the page")
         clean(pg, "save")
         ctx.close()
         ctx, pg = new(b, 390)
@@ -525,7 +532,7 @@ def main():
         pg.click(".game-star"); pg.wait_for_timeout(200)
         ok(pg.get_attribute(".game-star", "aria-pressed") == "true", "Save on the game page (phone)")
         pg.goto(url("/es/") + "&y=2", wait_until="networkidle"); pg.wait_for_timeout(500)
-        ok(pg.is_visible("#row-mine") and pg.query_selector('#row-mine .tile-n[data-mark="i-star"]') is not None, "Yours on the phone shows the saved game with the Save mark")
+        ok(pg.is_visible("#row-mine") and pg.query_selector(f'#row-mine li[data-game="{pg.evaluate("JSON.parse(localStorage.getItem(\'portal.mine\')).star[0]")}"]') is not None, "Yours on the phone shows the saved game")
         clean(pg, "save phone")
         ctx.close()
 
@@ -3767,13 +3774,12 @@ def section_tail_pages(b, rows):
                 ctx, pg = new(b, w, scheme)
                 tag = f"22 wall {who} {w} {scheme}"
                 pg.goto(base + "/?r=" + RUN, wait_until="networkidle"); pg.wait_for_timeout(250)
-                m = pg.evaluate("""() => { const t = [...document.querySelectorAll('.langs .lang-n')].map((e) => +e.textContent.replace(/,/g, '')).concat([...document.querySelectorAll('.lang-chip')].map(() => 1));   /* chips: one game each (chat Polish, P5) */
-                  const g = document.querySelector('[data-games]'), l = document.querySelector('[data-langs]'), a = document.querySelector('.brand-n-a');
-                  return { sum: t.reduce((x, y) => x + y, 0), n: t.length, g: g && +g.textContent.replace(/,/g, ''), l: l && +l.textContent, href: a && a.getAttribute('href'),
-                    text: (document.querySelector('.brand-n') || {}).textContent, row: document.querySelectorAll('.row-race .race-e').length }; }""")
-                ok(m["g"] == m["sum"] and m["l"] == m["n"], tag + ": the line is the sum and the count of the tiles", m)
-                ok(re.fullmatch(r"[\d,]+ games in \d+ languages", (m["text"] or "").strip() or "") is not None, tag + ": \"{games} games in {languages} languages\"", m["text"])
-                ok(m["href"] == "/langs/" and m["row"] == 8, tag + ": the line and the race's row lead to the race", m)
+                # chat Look, 12 Dec 2026 (L5): the wall's two big numbers (games, languages) and Most played today (3 tiles, 10 rows, More to the race)
+                m = pg.evaluate("""() => { const g = document.querySelector('[data-games]'), l = document.querySelector('[data-langs]'), a = document.querySelector('.race-c a[href="/langs/"]');
+                  return { g: g && +g.textContent.replace(/,/g, ''), l: l && +l.textContent, href: a && a.getAttribute('href'), top: document.querySelectorAll('.race-top > li').length, row: document.querySelectorAll('.race-rows > li').length }; }""")
+                ls = json.loads(pg.context.request.get(base + "/api/langs").text())["langs"]
+                ok(m["g"] == sum(x["games"] for x in ls) and m["l"] == len(ls), tag + ": the two numbers are the open languages' games and their count", m)
+                ok(m["href"] == "/langs/" and m["top"] == min(3, len(ls)) and m["row"] == min(10, max(0, len(ls) - 3)), tag + ": Most played today: three, ten, and More to the race", m)
                 cuts = pg.evaluate(LINECUT, ["en", ".lang-name"])
                 ok(not cuts["bad"], tag + ": no name cut inside its word on the wall", cuts["bad"][:5])
                 bx = pg.evaluate(BOXES)
@@ -3802,7 +3808,7 @@ def section_tail_pages(b, rows):
                 p = pg.evaluate(PLACE)
                 # its place from the first game (30 Nov 2026: one game opens a language; Guarani has 2)
                 # "3 in all" in English; a language with its own words and its seed (chat Q4) says it its own way, with its own count
-                ok(bool(p["place"]) and re.fullmatch(r"#\S+\s*·\s*\S+ in all" if c not in WAVE4 else r"#\S+\s*·\s*\S.*", p["place"] or "") is not None and p["href"] == "/langs/", tag + ": its place, \"#k · 3 in all\" (Guarani 2), a link to the race", p)
+                ok(bool(p["place"]) and re.fullmatch(r"#\S+", p["place"] or "") is not None and p["href"] == "/langs/", tag + ": its place, \"#k\" alone (chat Look: the games' count left the head), a link to the race", p)
                 ok(p.get("sameLine") and p.get("inside") and not p.get("cut"), tag + ": the place on the line of \"by Logicers\", inside the screen", p)
                 ok(p.get("extra", 99) <= 0, tag + ": the place adds no height to the head", p)
                 ok(p.get("tap", 0) >= 44, tag + ": the place is a 44 px target", p)
@@ -3926,10 +3932,10 @@ def section_q4(b):
     for base, who in ((B, "shown"), (QUIET_B, "quiet")):
         ctx, pg = new(b, 390)
         pg.goto(base + "/?r=" + RUN + "w", wait_until="networkidle")
-        m = pg.evaluate("""() => { const t = [...document.querySelectorAll('.langs .lang-n')].map((e) => +e.textContent.replace(/,/g, ''));
-          const g = document.querySelector('[data-games]'), l = document.querySelector('[data-langs]');
-          return { sum: t.reduce((x, y) => x + y, 0), n: t.length, g: g && +g.textContent.replace(/,/g, ''), l: l && +l.textContent, text: (document.querySelector('.brand-n') || {}).textContent }; }""")
-        ok(m["g"] == m["sum"] and m["l"] == m["n"] == len(open_codes), f"23 wall {who}: the line is the sum and the count of the open languages' tiles", m)
+        m = pg.evaluate("""() => { const g = document.querySelector('[data-games]'), l = document.querySelector('[data-langs]');
+          return { g: g && +g.textContent.replace(/,/g, ''), l: l && +l.textContent, text: (document.querySelector('.wall-nums') || {}).textContent }; }""")
+        ls = json.loads(pg.context.request.get(base + "/api/langs").text())["langs"]
+        ok(m["g"] == sum(x["games"] for x in ls) and m["l"] == len(ls) == len(open_codes), f"23 wall {who}: the two numbers are the open languages' games and their count (chat Look)", m)
         print(f"23: the wall ({who}):", re.sub(r"\s+", " ", (m["text"] or "")).strip())
         clean(pg, f"23 wall {who}")
         ctx.close()
@@ -4588,13 +4594,92 @@ def section_look_pages(b, marked):
         ctx.close()
 
 
+# ---- 26. chat Look, 12 Dec 2026 (claude/play-shape-11dec.md): the cards, the Today card and its run, the fixed Play, the home with
+# its claim and Most played today; 320, 390 and 1280, light and dark, left to right and right to left; no layout shift.
+# Runs alone with --only-shape (a few minutes, against the Worker that shows numbers).
+CLS_INIT = "window.__cls = 0; try { new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true }); } catch (e) {}"
+SHAPE_CARD = r"""
+() => {
+  const bad = [], R = (e) => e.getBoundingClientRect();
+  for (const li of document.querySelectorAll('li.gc')) {
+    if (li.closest('template, [hidden], dialog') || li.matches('.tile-mine') || R(li).width === 0) continue;
+    const id = li.dataset.game, i = li.querySelector('.gc-i'), nm = li.querySelector('.tile-name'), go = li.querySelector('.gc-go'), l = li.querySelector('.gc-l');
+    const ri = R(i), rtl = getComputedStyle(li).direction === 'rtl';
+    if (Math.abs(ri.width - 52) > 0.5 || Math.abs(ri.height - 52) > 0.5) bad.push('icon not 52: ' + id + ' ' + Math.round(ri.width));
+    if (R(nm).height > 1.6 * parseFloat(getComputedStyle(nm).fontSize)) bad.push('name on two lines: ' + id);
+    if (l && R(l).height > 2 * parseFloat(getComputedStyle(l).lineHeight) + 1) bad.push('line over two lines: ' + id);
+    if (go && (R(go).left < R(li).left - 1 || R(go).right > R(li).right + 1)) bad.push('button outside its card: ' + id);
+    if (go && (rtl ? R(go).left > ri.left : R(go).left < ri.left)) bad.push('button not at the inline end: ' + id);
+  }
+  return bad;
+}
+"""
+
+
+def section_shape(b):
+    sql("DELETE FROM nets; DELETE FROM caps; DELETE FROM seen;")
+    langs = json.loads(PG_API("/api/langs"))["langs"]
+    small = next((l["code"] for l in langs if l["games"] < 6), None)
+    slug = json.loads(PG_API("/api/es/games?n=5"))["games"][0]["slug"]
+    pages = ["/", "/langs/", "/en/", "/es/", "/ar/", "/es/words/", f"/es/g/{slug}/"] + ([f"/{small}/"] if small else [])
+    for w, hgt in [(320, 640), (390, 844), (1280, 900)]:
+        for scheme in ["light", "dark"]:
+            ctx, pg = new(b, w, scheme)
+            pg.set_viewport_size({"width": w, "height": hgt}); pg.add_init_script(CLS_INIT)
+            for path in pages:
+                tag = f"26 {path} {w} {scheme}"
+                pg.goto(url(path), wait_until="networkidle"); pg.wait_for_timeout(700)
+                bad = pg.evaluate(BOXES); ok(not bad, tag + ": boxes", bad[:4])
+                z = pg.evaluate(ZERO); ok(not z, tag + ": cards and coins", z[:4])
+                c = pg.evaluate(SHAPE_CARD); ok(not c, tag + ": the card's parts", c[:4])
+                cls = pg.evaluate("window.__cls"); ok(cls < 0.02, tag + ": no layout shift", round(cls, 4))
+                if scheme == "light":
+                    nm = pg.evaluate(ACCNAME); ok(not nm, tag + ": every control has a name", nm[:3])
+                clean(pg, tag)
+                pg.screenshot(path=f"{SHOTS}/shape-{path.strip('/').replace('/', '_') or 'home'}-{w}-{scheme}.png", full_page=w == 390)
+            ctx.close()
+    # the language page's first screen, the Today card, the fixed Play
+    ctx, pg = new(b, 390); pg.set_viewport_size({"width": 390, "height": 844})
+    pg.goto(url("/es/"), wait_until="networkidle"); pg.wait_for_timeout(600)
+    f = pg.evaluate("""(() => { const R = (s) => { const e = document.querySelector(s); return e ? e.getBoundingClientRect() : null; };
+      const row = [...document.querySelectorAll('.row-lg, .row-kind, .row-all')].map((e) => e.getBoundingClientRect()).filter((r) => r.height)[0];
+      return { card: R('.td-c').bottom, row: row ? row.top : 9999, left: document.querySelector('.td-left-t').textContent, rel: document.querySelector('.td-rel').textContent,
+        coins: document.querySelectorAll('.td-coin').length, run: getComputedStyle(document.getElementById('run')).display, k: document.querySelector('.td-k').innerText }; })()""")
+    ok(f["card"] < 844 and f["row"] < 844 - 60, "26 /es/ 390x844: the first screen holds the Today card and the start of the first row", f)
+    ok(re.search(r"\d", f["left"] or "") and f["rel"].strip(), "26 /es/: today and the time left are written", f)
+    ok(re.fullmatch(r"[2-5]", f["k"].strip() or "") and f["coins"] == int(f["k"].strip()) - 1, "26 /es/: the run's other games beside the game of the day, and their number (five at most, no 0)", f)
+    ok(f["run"] == "none", "26 /es/: no fixed Play while the Today card shows", f)
+    pg.mouse.wheel(0, 1600); pg.wait_for_timeout(600)
+    ok(pg.evaluate("getComputedStyle(document.getElementById('run')).display !== 'none' && document.body.classList.contains('today-off')"), "26 /es/: the fixed Play once the card is out of view")
+    pg.mouse.wheel(0, -4000); pg.wait_for_timeout(600)
+    ok(pg.evaluate("getComputedStyle(document.getElementById('run')).display === 'none'"), "26 /es/: and gone again with the card back")
+    gid = pg.get_attribute(".td-g", "data-game")
+    n = len(ctx.pages); pg.click(".td-play"); pg.wait_for_timeout(1200)
+    if len(ctx.pages) > n: ctx.pages[-1].close()
+    pg.goto(url("/es/") + "&t=1", wait_until="networkidle"); pg.wait_for_timeout(600)
+    ok(pg.evaluate("document.querySelector('.td-k').innerText").replace(" ", "") == "1/" + f["k"].strip() and "tile-tick" in (pg.get_attribute(f'li.tile[data-game="{gid}"]', "class") or "tile-tick"), "26 /es/: after the game of the day the card says 1 / n", pg.evaluate("document.querySelector('.td-k').innerText"))
+    clean(pg, "26 today"); ctx.close()
+    # the home: the claim, the visitor's language as a card, Most played today, its Search
+    ctx, pg = new(b, 390, locale="es-ES"); ctx.set_extra_http_headers({"Accept-Language": "es-ES,es;q=0.9"})
+    pg.goto(url("/"), wait_until="networkidle"); pg.wait_for_timeout(900)
+    h = pg.evaluate("""(() => ({ h1: document.querySelector('h1').textContent, og: document.querySelector('meta[property="og:description"]').content, lc: document.getElementById('lc').dataset.lang,
+      icons: document.querySelectorAll('#lc .lc-icons li').length, top: document.querySelectorAll('.race-top > li').length, rows: document.querySelectorAll('.race-rows > li').length,
+      plays: [...document.querySelectorAll('[data-count]:not(.today-n)')].filter((e) => /\\d/.test(e.textContent)).length }))()""")
+    ok(h["h1"] == "The world's biggest list of daily games" and h["og"].startswith(h["h1"]), "26 /: the claim in h1 and og", h)
+    ok(h["lc"] == "es" and h["icons"] == 6, "26 /: the browser's language as the card, six icons", h)
+    ok(h["top"] == 3 and h["rows"] == 10 and h["plays"] == 0, "26 /: Most played today, 3 and 10, no number of plays", h)
+    pg.fill(".wall-q", "portu"); pg.wait_for_timeout(400)
+    ok(pg.evaluate("[...document.querySelectorAll('.wall-opts li')].filter((e) => !e.hidden && e.offsetParent).map((e) => e.dataset.lang).includes('pt')"), "26 /: the Search finds Português")
+    clean(pg, "26 home"); ctx.close()
+
+
 def only_j(k=False):
     global PG_API
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=os.environ.get("CHROME") or None, args=["--no-sandbox"])
         api_ctx = b.new_context(user_agent=UA)
         PG_API = lambda path: api_ctx.request.get(B + path).text()
-        section_look(b) if "--only-look" in sys.argv else section_beyond(b) if "--only-beyond" in sys.argv else section_q4(b) if "--only-q4" in sys.argv else section_tail(b) if "--only-tail" in sys.argv else section_frame(b) if "--only-frame" in sys.argv else section_inside(b) if "--only-inside" in sys.argv else section_q3(b) if "--only-q3" in sys.argv else section_m(b) if "--only-m" in sys.argv else section_s(b) if "--only-s" in sys.argv else section_r(b) if "--only-r" in sys.argv else section_q(b) if "--only-q" in sys.argv else section_x(b) if "--only-x" in sys.argv else section_n(b) if "--only-n" in sys.argv else section_l(b) if "--only-l" in sys.argv else section_k(b) if k else section_j(b)
+        section_shape(b) if "--only-shape" in sys.argv else section_look(b) if "--only-look" in sys.argv else section_beyond(b) if "--only-beyond" in sys.argv else section_q4(b) if "--only-q4" in sys.argv else section_tail(b) if "--only-tail" in sys.argv else section_frame(b) if "--only-frame" in sys.argv else section_inside(b) if "--only-inside" in sys.argv else section_q3(b) if "--only-q3" in sys.argv else section_m(b) if "--only-m" in sys.argv else section_s(b) if "--only-s" in sys.argv else section_r(b) if "--only-r" in sys.argv else section_q(b) if "--only-q" in sys.argv else section_x(b) if "--only-x" in sys.argv else section_n(b) if "--only-n" in sys.argv else section_l(b) if "--only-l" in sys.argv else section_k(b) if k else section_j(b)
         b.close()
     print(f"\n{passes} passed, {len(fails)} failed")
     sys.exit(1 if fails else 0)
@@ -4602,4 +4687,4 @@ def only_j(k=False):
 
 PG_API = None
 if __name__ == "__main__":
-    only_j("--only-k" in sys.argv) if any(a.startswith("--only-j") or a in ("--only-k", "--only-l", "--only-n", "--only-x", "--only-q", "--only-r", "--only-s", "--only-m", "--only-q3", "--only-inside", "--only-frame", "--only-tail", "--only-q4", "--only-beyond", "--only-look") for a in sys.argv) else main()
+    only_j("--only-k" in sys.argv) if any(a.startswith("--only-j") or a in ("--only-k", "--only-l", "--only-n", "--only-x", "--only-q", "--only-r", "--only-s", "--only-m", "--only-q3", "--only-inside", "--only-frame", "--only-tail", "--only-q4", "--only-beyond", "--only-look", "--only-shape") for a in sys.argv) else main()

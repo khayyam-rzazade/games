@@ -32,7 +32,7 @@ function numbersIn(html) {
   for (const m of html.matchAll(/data-count-label="today">([^<]*)</g)) if (m[1].trim()) out.push("label=" + m[1].trim());
   for (const m of html.matchAll(/<p class="today"( hidden)?>/g)) if (!m[1]) out.push("a line of players");
   for (const m of html.matchAll(/<p class="game-nums"( hidden)?>/g)) if (!m[1]) out.push("a game's numbers");
-  for (const m of html.matchAll(/<li class="([^"]*\btile\b[^"]*)" data-game="[a-z0-9]+"/g)) if (!/\bis-0\b/.test(m[1])) out.push("a coin with a number");   // not the empty <template> coin
+  for (const m of html.matchAll(/<li class="([^"]*\btile\b[^"]*)" data-game="[a-z0-9]+"/g)) if (!/\bis-0\b|\bgc\b|\btd-coin\b/.test(m[1])) out.push("a coin with a number");   // not the empty <template> coin; a card has no number (chat Look)
   return out;
 }
 
@@ -46,7 +46,7 @@ test("1. the numbers are counted and not shown: no page, no page's source and no
   /* the same world, shown: the numbers are all there, so they were counted */
   const es = await get(shown, "/es/");
   assert.match(es.text, /"nums":1/);
-  assert.ok(numbersIn(es.text).includes("today=3") && numbersIn(es.text).includes("page=4"), "shown: " + numbersIn(es.text).join(" "));
+  assert.ok(numbersIn(es.text).includes("page=4"), "shown: " + numbersIn(es.text).join(" "));   // the page's line (a card has no number since chat Look)
   assert.ok(numbersIn((await get(shown, "/es/g/game-es-1/")).text).includes("all=3"));
   /* the public API gives nothing either */
   const c = (await get(hidden, "/api/counts?lang=es")).json;

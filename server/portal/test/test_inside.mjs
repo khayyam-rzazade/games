@@ -174,7 +174,7 @@ test("4. a game page: where frame = 1 and not switched off, Play and the big coi
   await set(e, g[2].id, { frame: 0 });
   await set(e, g[3].id, { frame: 1, frame_off: 1 });
   const play = (t) => /<a class="btn btn-play" href="([^"]+)"([^>]*)data-hit>/.exec(t);
-  const coin = (t) => /<a class="game-tile[^"]*" href="([^"]+)"([^>]*)data-hit/.exec(t);
+  const coin = (t) => /<a class="game-(?:tile|icon)[^"]*" href="([^"]+)"([^>]*)data-hit/.exec(t);   // the icon of chat Look
   const arrow = (t) => /<a class="btn-site" href="([^"]+)" target="_blank" rel="noopener" data-hit aria-label="([^"]*)" title="([^"]*)">/.exec(t);
   const one1 = (await get(e, "/es/g/game-es-1/")).text;
   assert.equal(play(one1)[1], "/es/g/game-es-1/play/"); assert.doesNotMatch(play(one1)[2], /target|rel/, "the same tab");
@@ -375,33 +375,28 @@ test("5. My run and the dice: portal.js's run-next block opens a game inside in 
   assert.match(src, /li\.setAttribute\("data-inside", g\.inside\)/, "Yours tiles keep it for My run");
 });
 
-test("5. the number of games on the wall: the sum of its tiles, in English, from 1; not players; live with the list", async () => {
+test("5. the number of games on the wall: the sum of the languages' games, in English, from 1; not players; live with the list (chat Look: the two numbers under the claim)", async () => {
   const e = env();
   resetBrakes(); setNow(THU); WEB.clear();
-  const num = (t) => { const m = /<p class="brand-n" id="brand-n">(?:<a class="brand-n-a" href="\/langs\/">)?<b class="brand-n-n" data-games>([^<]*)<\/b> <span class="brand-n-w" lang="en">games in<\/span> <b class="brand-n-n" data-langs>[^<]*<\/b> <span class="brand-n-w" lang="en">languages?<\/span>(?:<\/a>)?<\/p>/.exec(t); return m ? m[1] : null; };   // and the languages, a link to the race, since chat Tail
-  const sumTiles = (t) => [...t.matchAll(/<span class="lang-n[^"]*">([^<]*)<\/span>/g)].reduce((s, m) => s + Number(m[1].replace(/,/g, "")), 0)
-    + (t.match(/<li class="lang-chip"/g) || []).length;                 // a language with one game is a chip with its name (chat Polish, P5)
+  const num = (t) => { const m = /<div class="wall-nums" id="brand-n"><p class="wall-num"><b class="wall-num-n" data-games>([^<]*)<\/b><span class="wall-num-w">games?<\/span><\/p><span class="wall-sep" aria-hidden="true"><\/span><p class="wall-num"><b class="wall-num-n" data-langs>([^<]*)<\/b><span class="wall-num-w">languages?<\/span><\/p><\/div>/.exec(t); return m ? m[1] : null; };
+  const langs = (t) => (/<b class="wall-num-n" data-langs>([^<]*)<\/b>/.exec(t) || [])[1];
   const w0 = (await get(e, "/")).text;
   /* 8 Dec 2026: the wall counts the makers' games, as the race and each language's place do (Logicers' own rows aside), so a wall
-     with Logicers' own games alone has no line (never a 0) and tiles of 0 */
-  const base = 0;
+     with Logicers' own games alone has no numbers (never a 0) */
   assert.equal(num(w0), null, "from 1, never a 0: Logicers' own games are not counted");
-  assert.equal(sumTiles(w0), base, "the sum of the wall's tiles");
   await importGames(e, seedGames("es", 3).concat(seedGames("fr", 2), seedGames("pl", 1)));
   const w1 = (await get(e, "/")).text;
-  assert.equal(Number(num(w1).replace(/,/g, "")), base + 6, "live: the six new games");
-  assert.equal(sumTiles(w1), base + 6, "the sum of the wall's tiles");
-  assert.ok(w1.indexOf('class="brand-n"') < w1.indexOf('class="brand"'), "in front of the name");
-  assert.match(w1, /<header class="top top-wall">\n<div class="brand-box">\n<p class="brand-n" id="brand-n">/);
+  assert.equal(num(w1), "6", "live: the six new games");
+  assert.equal(langs(w1), "3", "in three languages");
+  assert.ok(w1.indexOf('<h1 class="claim">') < w1.indexOf('class="wall-nums"'), "under the claim");
   const bigGames = seedGames("es", 1400, "words", "Big");                                 // the English grouping of a thousand
   for (let i = 0; i < bigGames.length; i += 400) await importGames(e, bigGames.slice(i, i + 400));
   const w2 = (await get(e, "/")).text;
-  const big = base + 1406;
-  assert.equal(num(w2), big.toLocaleString("en-US")); assert.equal(sumTiles(w2), big);
+  assert.equal(num(w2), (1406).toLocaleString("en-US"));
   /* hidden numbers hide players, not games */
   const quiet = env({ SHOW_NUMBERS: "0" });
   quiet.DB = e.DB;
-  assert.equal(num((await get(quiet, "/")).text), big.toLocaleString("en-US"), "games are not players");
+  assert.equal(num((await get(quiet, "/")).text), (1406).toLocaleString("en-US"), "games are not players");
   assert.equal(num((await get(e, "/es/")).text), null, "only on the wall");
 });
 

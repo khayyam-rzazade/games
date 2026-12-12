@@ -143,15 +143,16 @@ test("P4. every coin with no logo shows its letters and its kind small: tiles, t
   await e.DB.prepare("UPDATE games SET frame = 1 WHERE source = 'seed' AND lang = 'es'").run();
   const lp = (await get(e, "/es/")).text;
   const tile = new RegExp(`<li class="tile [^"]*" data-game="${g.id}"[\\s\\S]*?</li>`).exec(lp)[0];
-  assert.match(tile, /<svg class="ico tile-kind"[^>]*><use href="[^"]*#k-words"><\/use><\/svg><span class="tile-zero tile-l" aria-hidden="true" dir="auto">GE<\/span>/);
-  assert.match(lp, /<template id="tpl-tile">[\s\S]*?<span class="tile-zero tile-l" aria-hidden="true" dir="auto"><\/span>/);
+  /* chat Look: a card's icon with no picture is its letters in the ring colour (no kind icon on a card) */
+  assert.match(tile, /<span class="tile-l" aria-hidden="true" dir="auto">GE<\/span>/);
+  assert.match(lp, /<template id="tpl-tile">[\s\S]*?<span class="tile-l" aria-hidden="true" dir="auto"><\/span>/);
   assert.match(JS, /var tl = \$\("\.tile-l", li\); if \(tl\) tl\.textContent = letters\(g\.name\);/);
   const ins = (await get(e, "/es/g/game-es-1/play/")).text;
   assert.match(ins, /<span class="in-coin t\d+"><span class="cl in-l" aria-hidden="true" dir="auto">GE<\/span><svg class="ico ck"/);
   assert.match(ins, /<span class="in-wait-c t\d+"><span class="cl in-wait-l" aria-hidden="true" dir="auto">GE<\/span><svg class="ico ck"/);
   assert.match(ins, /<span class="sp-mc in-s-c t\d+" aria-hidden="true" data-id="[a-z0-9]+"><span class="cl" aria-hidden="true" dir="auto">GE<\/span><svg class="ico ck"/);
   const gp = (await get(e, "/es/g/game-es-1/")).text;
-  assert.match(gp, /<a class="game-tile"[^>]*><span class="cl game-l" aria-hidden="true" dir="auto">GE<\/span><svg class="ico ck"/);
+  assert.match(gp, /<a class="game-icon"[^>]*><span class="tile-l" dir="auto">GE<\/span><\/a>/);   // the game's icon of chat Look
   /* a logo stays a logo */
   await set(e, g.id, { pic: "0123456789abcdef.png" });
   const withPic = new RegExp(`<li class="tile [^"]*" data-game="${g.id}"[\\s\\S]*?</li>`).exec((await get(e, "/es/")).text)[0];
@@ -186,15 +187,14 @@ test("P5. the languages' sheet: a search field, each language findable by its na
   assert.match(JS, /t\.classList\.contains\("lang-q"\)\) langsFind\(closest\(t, "dialog"\)\)/);
 });
 
-test("P5. the wall: a language with one game is a small chip with its name after the tiles", async () => {
+test("P5. the wall: every language is found, a language with one game too (chat Look: the race and its Search in place of the tiles and chips)", async () => {
   const e = await fresh(seedGames("es", 3).concat(seedGames("ka", 1), seedGames("is", 1)));
   const w = (await get(e, "/")).text;
-  assert.ok(!/<li class="lang" data-lang="ka"/.test(w) && !/<li class="lang" data-lang="is"/.test(w), "no tile");
-  assert.match(w, /<li class="lang" data-lang="es"/);
-  assert.match(w, /<\/ul>\n<ul class="lang-chips" role="list">\n<li class="lang-chip" data-lang="[a-z]+" lang="[a-z]+"><a class="lang-chip-a" href="\/[a-z]+\/" dir="ltr">[^<]+<\/a><\/li>\n<li class="lang-chip"/);
-  assert.match(w, /<li class="lang-chip" data-lang="ka" lang="ka"><a class="lang-chip-a" href="\/ka\/" dir="ltr">ქართული<\/a><\/li>/);
-  assert.ok(w.indexOf('class="lang-chips"') > w.indexOf('class="langs"'), "after the tiles");
-  assert.match(CSS, /\.lang-chip-a \{[^}]*min-block-size: 44px;/);
+  assert.ok(!/<li class="lang" data-lang=/.test(w) && !/class="lang-chips"/.test(w), "no tile, no chip: the home of chat Look");
+  const opts = w.split('<ul class="lang-opts wall-opts" role="list">')[1].split("</ul>")[0];
+  for (const c of ["es", "ka", "is"]) assert.match(opts, new RegExp(`<li data-lang="${c}" data-q="[^"]+"><a class="lang-opt" href="/${c}/"`), c + ": in the Search's list");
+  assert.match(w, /<li class="race-e [^"]*" data-lang="es">/, "es in the race");
+  assert.match(CSS, /\.race-row-a \{[^}]*min-block-size: 52px;/);
 });
 
 /* ==== P6 ==== */

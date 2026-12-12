@@ -24,7 +24,7 @@ const title = (t) => unesc((/<title>([^<]*)<\/title>/.exec(t) || [])[1]);
 const canon = (t) => (/<link rel="canonical" href="([^"]*)">/.exec(t) || [])[1];
 const graph = (t) => { const s = [...t.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])); assert.equal(s.length, 1); return s[0]["@graph"]; };
 /* the tiles of a kind page's list, in order (Logicers' own tiles out) */
-const kindTiles = (t) => [...t.split('<ul class="tiles tiles-all"')[1].split("</ul>")[0].matchAll(/<li class="tile (?![^"]*tile-lg)[^"]*" data-game="([^"]+)"[^>]*><a class="tile-a" href="\/es\/g\/([^/]+)\//g)].map((m) => ({ id: m[1], slug: m[2] }));
+const kindTiles = (t) => [...t.split('<ul class="tiles tiles-all"')[1].split("</ul>")[0].matchAll(/<li class="tile (?![^"]*tile-lg)[^"]*" data-game="([^"]+)"[^>]*><a class="tile-a[^"]*" href="\/es\/g\/([^/]+)\//g)].map((m) => ({ id: m[1], slug: m[2] }));   // a card's icon since chat Look
 const rowSlugs = (html, kind) => [...(html.split(`id="h-${kind}"`)[1] || "").split("</section>")[0].matchAll(/<a class="tile-name" href="\/es\/g\/([^/]+)\/"/g)].map((m) => m[1]);
 const sitemapUrls = (t) => [...t.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 

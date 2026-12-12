@@ -79,9 +79,10 @@ test("list: needs kind, name, line and lang; gets a slug, a New place, the ribbo
   assert.equal(row.listed_at, NOW); assert.equal(row.new_until, NOW + 7 * 864e5);
   assert.equal((await one(e, "SELECT COUNT(*) AS n FROM queue WHERE game = ? AND done = 0", g)).n, 0, "its rows closed");
   const p = await get(e, "/es/");
-  assert.match(p.text, /<li class="tile t\d+ tile-new tile-one is-0" data-game="[a-z0-9]+" data-kind="words"(?: data-inside="[^"]+")?><a class="tile-a" href="\/es\/g\/palabra-nueva\/"><span class="tile-badge">/,
-    "the coin opens the game's page (chat N, 22 Nov 2026; it played from chat H)");
-  assert.match(p.text, /<a class="tile-name" href="\/es\/g\/palabra-nueva\/" tabindex="-1" aria-hidden="true" dir="auto">Palabra Nueva<\/a>/, "the name under it is the same link");
+  /* chat Look: a card; its icon and its name open the game's page; New is a small pill beside the name */
+  assert.match(p.text, /<li class="tile t\d+ tile-new gc" data-game="[a-z0-9]+" data-kind="words"(?: data-inside="[^"]+")?><a class="tile-a gc-i" href="\/es\/g\/palabra-nueva\/" tabindex="-1" aria-hidden="true">/,
+    "the icon opens the game's page (chat N, 22 Nov 2026; it played from chat H)");
+  assert.match(p.text, /<a class="tile-name" href="\/es\/g\/palabra-nueva\/" dir="auto">Palabra Nueva<\/a><span class="gc-pill">[^<]+<\/span>/, "the name is the same link, New beside it");
   const gp = await get(e, "/es/g/palabra-nueva/");
   assert.match(gp.text, /<span class="game-maker" dir="auto">Ana<\/span>/);
   /* a second game with the same name gets another slug; a name in another script falls back to the site's name */

@@ -10,7 +10,7 @@ import { env, get, call, importGames, seedGames, resetBrakes, setNow, one, flat 
 import { WORDS, KEYS, word, withN, num, pluralKey, PAGE_SET, FULL, pluralTag } from "../src/words.js";
 import { LANGS, LANG, WAVE4, htmlLang, numTag, pageName } from "../src/langs.js";
 import { TABLE, ROWS, parseTable } from "../src/langtable.js";
-import { RACE_MIN, RACE_DAYS, raceRank } from "../src/db.js";
+import { RACE_MIN, raceRank } from "../src/db.js";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PLURAL = /\.(zero|one|two|few|many)$/;
@@ -267,44 +267,38 @@ test("3. Geologica holds every Latin and Cyrillic name (the extra file: ʻ ɣ ʋ
 });
 
 /* ==== 4. the wall's two numbers ==== */
-test("4. the wall: \"{games} games in {languages} languages\", both live, the open languages only, English grouping, from 1; a link to the race", async () => {
-  const line = (t) => { const m = /<p class="brand-n" id="brand-n">(?:<a class="brand-n-a" href="\/langs\/">)?<b class="brand-n-n" data-games>([^<]+)<\/b> <span class="brand-n-w" lang="en">(games?) in<\/span> <b class="brand-n-n" data-langs>([^<]+)<\/b> <span class="brand-n-w" lang="en">(languages?)<\/span>/.exec(t); return m ? [m[1], m[2], m[3], m[4]] : null; };
-  const tiles = (t) => [...t.matchAll(/<span class="lang-n[^"]*">([^<]*)<\/span>/g)].map((m) => Number(m[1].replace(/,/g, "")))
-    .concat((t.match(/<li class="lang-chip"/g) || []).map(() => 1));    // a language with one game is a chip with its name (chat Polish, P5)
+test("4. the wall: the claim, then the two numbers (games, languages), both live, the open languages with a maker's game only, English grouping, from 1 (chat Look, L5)", async () => {
+  const nums = (t) => { const m = /<b class="wall-num-n" data-games>([^<]+)<\/b><span class="wall-num-w">(games?)<\/span><\/p><span class="wall-sep" aria-hidden="true"><\/span><p class="wall-num"><b class="wall-num-n" data-langs>([^<]+)<\/b><span class="wall-num-w">(languages?)<\/span>/.exec(t); return m ? [m[1], m[2], m[3], m[4]] : null; };
   const e = await fresh([]);
-  const w0 = (await get(e, "/")).text, t0 = tiles(w0);
-  assert.deepEqual(t0, [0, 0, 0, 0, 0, 0], "Logicers' six open at once; their tiles count the makers' games, as the race (8 Dec 2026)");
-  assert.equal(line(w0), null, "and no line while there is none (from 1, never a 0)");
+  const w0 = (await get(e, "/")).text;
+  assert.equal(nums(w0), null, "no numbers while the makers have no game (from 1, never a 0)");
+  for (const c of ["en", "it", "tr", "es", "pt", "fr"]) assert.match(w0, new RegExp(`<li data-lang="${c}" data-q=`), c + ": Logicers' six open at once, in the wall's Search");
   await importGames(e, seedGames("is", 3).concat(seedGames("gn", 1)));
   const big = seedGames("es", 1400, "words", "Big");
   for (let i = 0; i < big.length; i += 400) await importGames(e, big.slice(i, i + 400));
-  const w1 = (await get(e, "/")).text, t1 = tiles(w1);
-  const [g, , n] = line(w1);
-  assert.equal(g, num("en", t1.reduce((a, b) => a + b, 0)), "the sum of the wall's tiles");
-  assert.match(g, /^\d,\d{3}$/, "English grouping");
-  assert.equal(Number(n), t1.filter((x) => x > 0).length, "the open languages with a game of the makers'");
-  assert.equal(Number(n), 3, "Spanish (1,400), and two that opened (Icelandic with 3, Guarani with 1); Logicers' other five have none of the makers' here");
+  const w1 = (await get(e, "/")).text;
+  assert.deepEqual(nums(w1), ["1,404", "games", "3", "languages"], "Spanish (1,400), Icelandic (3), Guarani (1); English grouping; Logicers' other five have none of the makers' here");
   assert.ok(w1.includes(`href="/langs/"`), "a link to the race");
-  assert.ok(w1.indexOf('id="brand-n"') < w1.indexOf('class="brand"'), "on top, before Play Logicers");
-  assert.match(flat(w1), /<h1 class="brand"><a class="brand-a" href="\/" aria-current="page"><span class="brand-play">Play<\/span> <span class="brand-lang">Logicers<\/span><\/a><\/h1>/, "Play in its look");
-  assert.equal((await get(e, "/es/")).text.includes('id="brand-n"'), false, "only on the wall");
+  assert.match(w1, /<h1 class="claim">The world&#39;s biggest list of daily games<\/h1>\n<div class="wall-nums"/, "the claim, then the numbers");
+  assert.match(flat(w1), /<p class="brand"><a class="brand-a" href="\/" aria-current="page"><span class="brand-play">Play<\/span> <span class="brand-lang">Logicers<\/span><\/a><\/p>/, "Play in its look, small in the head");
+  assert.equal((await get(e, "/es/")).text.includes('class="wall-nums"'), false, "only on the wall");
   /* hidden numbers hide players, never games */
   const quiet = env({ SHOW_NUMBERS: "0" }); quiet.DB = e.DB;
-  assert.deepEqual(line((await get(quiet, "/")).text), line(w1));
+  assert.deepEqual(nums((await get(quiet, "/")).text), nums(w1));
 });
 
 /* ==== 5. the race ==== */
-test("5. the race: ranked by the makers' listed games (Logicers' own aside), from the first game; ties to the newer gain; the gain of 30 days", () => {
-  assert.equal(RACE_MIN, 1, "30 Nov 2026: even 1 game opens a language, and every open language is in the race"); assert.equal(RACE_DAYS, 30);
+test("5. the race: ranked by today's plays (the makers' games), then the last 7 days, then the games, then the name; ▲ and ▼ from yesterday's places (chat Look, L6)", () => {
+  assert.equal(RACE_MIN, 1, "30 Nov 2026: even 1 game opens a language, and every open language is in the race");
   const r = raceRank([
-    { code: "es", n: 9, gain: 2, last: 50 }, { code: "is", n: 5, gain: 5, last: 40 }, { code: "ga", n: 5, gain: 1, last: 70 },
-    { code: "fr", n: 3, gain: 0, last: 10 }, { code: "de", n: 2, gain: 2, last: 99 }, { code: "xx", n: 99, gain: 0, last: 1 }, { code: "it", n: 0, gain: 0, last: 0 }]);
-  assert.deepEqual(r.map((x) => [x.code, x.place]), [["es", 1], ["ga", 2], ["is", 3], ["fr", 4], ["de", 5]], "the tie of ga and is goes to the newer gain; de with 2 is in; a language with none and an unknown code never");
-  assert.deepEqual(r[2], { code: "is", n: 5, gain: 5, place: 3 });
-  assert.deepEqual(raceRank([{ code: "es", n: 4, gain: 0, last: 5 }, { code: "fr", n: 4, gain: 0, last: 5 }]).map((x) => x.code), ["es", "fr"], "then the code");
+    { code: "es", n: 9, t: 2, w: 10, was: 1 }, { code: "is", n: 5, t: 7, w: 7, was: 4 }, { code: "ga", n: 5, t: 2, w: 30, was: null },
+    { code: "fr", n: 3, t: 0, w: 0, was: 2 }, { code: "de", n: 2, t: 0, w: 0, was: null }, { code: "xx", n: 99, t: 99, w: 99 }, { code: "it", n: 0, t: 5, w: 5 }]);
+  assert.deepEqual(r.map((x) => [x.code, x.place]), [["is", 1], ["ga", 2], ["es", 3], ["fr", 4], ["de", 5]], "today's plays first; es and ga tie on today, ga has more in 7 days; a language with no game and an unknown code never");
+  assert.deepEqual(r.map((x) => x.move), [3, 0, -2, -2, 0], "places won (+) and lost (-) since yesterday; none where yesterday is not known");
+  assert.deepEqual(raceRank([{ code: "fr", n: 4, t: 0, w: 0 }, { code: "es", n: 4, t: 0, w: 0 }]).map((x) => x.code), ["es", "fr"], "then the name (Español before Français)");
 });
 
-test("5. /langs/: every language with a game of the makers' as a coin, ranked; its place, its games, the ▲ of 30 days from 1; place 1 filled; the endonyms and \"games\" alone", async () => {
+test("5. /langs/: every language with a game of the makers' as a tile, ranked by today's plays; its place huge, its games; the endonyms and \"games\" alone (chat Look)", async () => {
   const day = (t) => new Date(t).toISOString().slice(0, 10);
   const e = await fresh(dated("es", 6, day(THU - 2 * DAY)).concat(dated("is", 4, day(THU - 40 * DAY)), dated("ga", 4, day(THU - 3 * DAY)),
     dated("ga", 1, day(THU - 45 * DAY), "maps", "Old"), dated("gn", 2, day(THU - DAY)), dated("am", 3, day(THU - 5 * DAY))));
@@ -312,46 +306,47 @@ test("5. /langs/: every language with a game of the makers' as a coin, ranked; i
   assert.equal(r.status, 200);
   assert.match(r.text, /<title>Languages · Play Logicers<\/title>/);
   assert.match(r.text, /<link rel="canonical" href="https:\/\/play\.logicers\.com\/langs\/">/);
-  const coins = [...r.text.matchAll(/<li class="race-e (t\d+)( race-one)?" data-lang="([a-z-]+)"><a class="race-a" href="\/([a-z-]+)\/"><span class="race-p">#(\d+)<\/span>(?:<span class="race-up"><span class="race-up-i" aria-hidden="true"><\/span>(\d+)<\/span>)?<span class="race-n[^"]*">(\d+)<\/span>/g)]
-    .map((m) => ({ code: m[3], one: !!m[2], place: +m[5], up: m[6] ? +m[6] : 0, n: +m[7], href: m[4] }));
-  assert.deepEqual(coins.map((c) => c.code), ["es", "ga", "is", "am", "gn"], "Logicers' own rows aside (en, it, tr, pt, fr have none of the makers' here); Guarani with 2 is in");
-  assert.deepEqual(coins.map((c) => [c.place, c.n, c.up]), [[1, 6, 6], [2, 5, 4], [3, 4, 0], [4, 3, 3], [5, 2, 2]], "the place, the games, the ▲ (games of the last 30 days, not drawn at 0)");
-  assert.deepEqual(coins.map((c) => c.one), [true, false, false, false, false], "place 1 is the filled coin");
+  const coins = [...r.text.matchAll(/<li class="race-e (t\d+)( race-one)?" data-lang="([a-z-]+)"><a class="race-a" href="\/([a-z-]+)\/"><span class="race-p"><span class="vh">#<\/span>(\d+)<\/span>[\s\S]*?<span class="race-g" aria-hidden="true">(\d+) games?<\/span><\/li>/g)]
+    .map((m) => ({ code: m[3], place: +m[5], n: +m[6], href: m[4] }));
+  assert.deepEqual(coins.map((c) => c.code), ["es", "ga", "is", "am", "gn"], "nobody played: the games decide; Logicers' own rows aside; Guarani with 2 is in");
+  assert.deepEqual(coins.map((c) => [c.place, c.n]), [[1, 6], [2, 5], [3, 4], [4, 3], [5, 2]], "the place and the games");
   for (const c of coins) assert.equal(c.href, c.code);
-  assert.match(r.text, /<a class="race-name" href="\/am\/" tabindex="-1" aria-hidden="true" lang="am" dir="ltr">አማርኛ<\/a>/, "its own name under the coin");
-  /* no words beyond "games" (the wall's line) and the endonyms; no flag */
-  const main = shown(/<main class="main main-race">([\s\S]*?)<\/main>/.exec(r.text)[1]).replace(/\s+/g, " ").trim();
-  assert.equal(main.replace(/[\d,#]+/g, "").replace(/\s+/g, " ").trim(), "games in languages Español Español Gaeilge Gaeilge Íslenska Íslenska አማርኛ አማርኛ Avañe'ẽ Avañe'ẽ");
+  assert.match(r.text, /<a class="race-name" href="\/am\/" tabindex="-1" aria-hidden="true" lang="am" dir="ltr">አማርኛ<\/a>/, "its own name under the place");
+  assert.doesNotMatch(r.text, /race-mv/, "no ▲ or ▼ before the nightly job has kept a day");
   assert.doesNotMatch(r.text, /[\u{1F1E6}-\u{1F1FF}]/u, "no flag");
-  /* ties: the newer gain first */
-  const t = await fresh(dated("is", 4, day(THU - 9 * DAY)).concat(dated("fo", 4, day(THU - 2 * DAY))));
-  const order = [...(await get(t, "/langs/")).text.matchAll(/data-lang="([a-z-]+)"><a class="race-a"/g)].map((m) => m[1]);
-  assert.deepEqual(order, ["fo", "is"], "four each: Faroese gained last, so it goes first");
-  /* the wall carries the race's first coins, More to the whole race */
+  /* plays of today move a language up, and the nightly's places give the arrows */
+  const ga = (await one(e, "SELECT id FROM games WHERE lang = 'ga' LIMIT 1")).id;
+  await e.DB.prepare("INSERT INTO counts (game, day, country, n) VALUES (?, ?, 'IE', 3)").bind(ga, day(THU)).run();
+  await e.DB.prepare("INSERT INTO places (day, code, place) VALUES (?, 'ga', 2), (?, 'es', 1)").bind(day(THU - DAY), day(THU - DAY)).run();
+  const r2 = (await get(e, "/langs/?x=1")).text;
+  const order = [...r2.matchAll(/<li class="race-e[^"]*" data-lang="([a-z-]+)"><a class="race-a"/g)].map((m) => m[1]);
+  assert.deepEqual(order.slice(0, 2), ["ga", "es"], "Irish played today: first");
+  assert.match(r2, /data-lang="ga">[\s\S]*?<span class="race-mv is-up">[\s\S]*?1<\/span>/, "▲ 1 for Irish");
+  assert.match(r2, /data-lang="es">[\s\S]*?<span class="race-mv is-down">[\s\S]*?1<\/span>/, "▼ 1 for Spanish");
+  assert.doesNotMatch(r2, /data-count|plays/i, "never a number of plays");
+  /* the wall carries the race's first three, More to the whole race */
   const w = (await get(e, "/")).text;
-  assert.match(w, /<section class="row row-race" aria-labelledby="brand-n">[\s\S]*?<a class="row-more" href="\/langs\/" lang="en">More/);
-  assert.deepEqual([...w.matchAll(/<li class="race-e [^"]*" data-lang="([a-z-]+)"/g)].map((m) => m[1]), ["es", "ga", "is", "am", "gn"]);
+  assert.match(w, /<h2 class="row-h" id="h-race">Most played today<\/h2><a class="row-pill" href="\/langs\/"/);
   /* in the root sitemap; numbers hidden do not hide games */
   assert.match((await get(e, "/sitemap-root.xml")).text, /<loc>https:\/\/play\.logicers\.com\/langs\/<\/loc>/);
-  const quiet = env({ SHOW_NUMBERS: "0" }); quiet.DB = e.DB;
-  assert.match((await get(quiet, "/langs/")).text, /data-lang="es"><a class="race-a" href="\/es\/"><span class="race-p">#1<\/span><span class="race-up"><span class="race-up-i" aria-hidden="true"><\/span>6<\/span><span class="race-n">6<\/span>/);
 });
 
 /* ==== 6. the place on a language page, a kind page's count ==== */
-test("6. a language page shows its place beside \"by Logicers\": \"#2 · 5 in all\" (total_n), a link to the race; from its first game", async () => {
+test("6. a language page shows its place beside \"by Logicers\": \"#2\", a link to the race; from its first game (chat Look: by today's plays, the place alone)", async () => {
   const day = (t) => new Date(t).toISOString().slice(0, 10);
   const e = await fresh(dated("es", 6, day(THU - 2 * DAY)).concat(dated("ky", 5, day(THU - 3 * DAY)), dated("gn", 2, day(THU - DAY)),
     dated("bn", 3, day(THU - 4 * DAY))));
-  const place = (t) => { const m = /<p class="place"><a class="place-a" href="\/langs\/"><span class="place-n" dir="ltr">#([^<]+)<\/span><span class="place-sep" aria-hidden="true">·<\/span><span class="place-g">([^<]+)<\/span><\/a><\/p>/.exec(t); return m ? [m[1], unesc(m[2])] : null; };
+  /* chat Look (L6): the place alone, "#k", by today's plays; never a number of plays */
+  const place = (t) => { const m = /<p class="place"><a class="place-a" href="\/langs\/"><span class="place-n" dir="ltr">#([^<]+)<\/span><\/a><\/p>/.exec(t); return m ? m[1] : null; };
   const es = (await get(e, "/es/")).text;
-  assert.deepEqual(place(es), ["1", "6 en total"], "Spanish: first, its own words for \"in all\"");
-  assert.match(es, /<p class="brand-by">[\s\S]*?<\/p>\n<p class="place">[\s\S]*?<\/p><\/div>\n<p class="lede">/, "beside by Logicers, in the name's box, before the line");
-  assert.deepEqual(place((await get(e, "/ky/")).text), ["2", "5 in all"], "Kyrgyz: second, the English copy's words (chat Q4: not Icelandic, which has its own since W4a)");
-  assert.deepEqual(place((await get(e, "/bn/")).text), [num("bn", 3), withN("bn", "total_n", 3)], "Bengali: third, in its own digits");
+  assert.equal(place(es), "1", "Spanish: first (nobody played: the most games)");
+  assert.match(es, /<p class="brand-by">[\s\S]*?<\/p>\n<p class="place">[\s\S]*?<\/p><\/div>/, "beside by Logicers, in the name's box");
+  assert.equal(place((await get(e, "/ky/")).text), "2");
+  assert.equal(place((await get(e, "/bn/")).text), num("bn", 3), "Bengali: third, in its own digits");
   assert.equal(num("bn", 3), "৩");
-  assert.deepEqual(place((await get(e, "/gn/")).text), ["4", "2 in all"], "Guarani with 2: its place too (30 Nov 2026: one game opens a language)");
+  assert.equal(place((await get(e, "/gn/")).text), "4", "Guarani with 2: its place too (30 Nov 2026: one game opens a language)");
   const one1 = await fresh(seedGames("fo", 1));
-  assert.deepEqual(place((await get(one1, "/fo/")).text), ["1", word("fo", "total_n").replace("{n}", "1")], "one game: #1 of a race of one");
+  assert.equal(place((await get(one1, "/fo/")).text), "1", "one game: #1 of a race of one");
   assert.equal(place((await get(e, "/en/")).text), null, "English: Logicers' own rows are not the race's, and it has no maker's game here");
   /* a kind page: its count in its head, total_n, quiet as the place */
   const k = (await get(e, "/ky/words/")).text;

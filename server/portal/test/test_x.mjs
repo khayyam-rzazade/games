@@ -13,7 +13,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { env, get, importGames, seedGames, one, resetBrakes , flat } from "./lib.mjs";
-import { WORDS, word, pluralKey, withN, aroundN, bestLang } from "../src/words.js";
+import { WORDS, word, pluralKey, withN, aroundN, bestLang, fill } from "../src/words.js";
 import { LANGS, LANG, LAUNCH, htmlLang, pageName } from "../src/langs.js";
 import { ROW_MAX } from "../src/pages.js";
 
@@ -343,7 +343,9 @@ test("2. on the maker's form only: each listed game carries its badge (two pictu
   }
   const { tellText } = await import("../src/admin.js");
   const mail = tellText(other, "https://play.logicers.com/es/g/game-es-3/", "https://play.logicers.com/claim/abc/", "Ana", true);
-  assert.doesNotMatch(mail.text + mail.subject, /\/b\/|badge|insignia/i, "the email does not ask for it");
+  /* chat Look (L8): the email offers it kindly, "if you like", with a link to About's part; never the picture or the HTML, never a condition */
+  assert.doesNotMatch(mail.text + mail.subject, /\/b\//, "no picture of it in the email");
+  assert.ok(mail.text.includes(fill(g.lang || "en", "mail.badge", { play: pageName(g.lang || "en"), link: "https://play.logicers.com/about/" + ((g.lang || "en") === "en" ? "" : "?l=" + g.lang) + "#badge" })), "the kind line about it");
   /* maker.js builds it from the data and has no words of its own */
   const js = fs.readFileSync(path.join(ROOT, "..", "..", "portal", "a", "maker.js"), "utf8");
   const part = js.slice(js.indexOf("function badgePart"), js.indexOf("/* the logo: a picture"));
@@ -361,7 +363,7 @@ test("2. on the maker's form only: each listed game carries its badge (two pictu
   assert.match(WORDS.en["maker.badge_p"], /^Optional\./, "the line says it is optional");
   /* About: one sentence */
   const about = (await get(e, "/about/")).text;
-  assert.match(about, /<p class="about-p">If you like, you can also put a small Play Logicers badge on your page: [^<]*we never ask for it\.<\/p>/);
+  assert.match(about, /<p class="about-p" id="badge">If you like, you can also put a small Play Logicers badge on your page: [^<]*we never ask for it\.<\/p>/);   // its own part, linked from the email and the game pages (chat Look)
 });
 
 /* ==== found on the way (chat X): with the numbers hidden, the Numbers row kept its numbers ==== */
@@ -377,11 +379,10 @@ test("numbers hidden: no coin of the kind Numbers shows its players (hush kept e
     const t = (await get(e, p)).text;
     const coin = (t.match(new RegExp(`<li class="tile[^"]*" data-game="${g.id}"[\\s\\S]*?</li>`)) || [""])[0];
     assert.ok(coin, p + ": the coin is there");
-    assert.match(coin, /<span class="tile-n" data-count="today" aria-hidden="true"><\/span>/, p + ": no number on the coin");
-    assert.match(coin, /<span data-count-label="today"><\/span>/, p + ": no number for a screen reader");
-    assert.match(coin, /class="tile[^"]* is-0"/, p + ": the coin shows its icon");
+    assert.doesNotMatch(coin, /class="tile-n"|data-count/, p + ": no number on the card, nor for a screen reader (chat Look)");
+    assert.match(coin, /class="tile-l"|class="tile-logo/, p + ": the card shows its icon");
   }
-  /* with the numbers shown the same coin shows 7 */
+  /* with the numbers shown, a card still shows none (chat Look: no number on a card) */
   const shown = (await get(env({ SHOW_NUMBERS: "1", DB: e.DB }), "/es/")).text;
-  assert.match((shown.match(new RegExp(`<li class="tile[^"]*" data-game="${g.id}"[\\s\\S]*?</li>`)) || [""])[0], /<span class="tile-n" data-count="today" aria-hidden="true">7<\/span>/);
+  assert.doesNotMatch((shown.match(new RegExp(`<li class="tile[^"]*" data-game="${g.id}"[\\s\\S]*?</li>`)) || [""])[0], /data-count/);
 });

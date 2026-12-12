@@ -74,7 +74,7 @@
                   answer 429 or 503 deletes its row; a row not touched for 30 days goes. */
 import { clock, utcDay, dayAdd, weekOf, DAY } from "./util.js";
 import { LOGICERS, lgEmbed } from "./logicers.js";
-import { CODES } from "./langs.js";
+import { CODES, LANG } from "./langs.js";
 import { norm, refusesHost } from "./check.js";
 import { topicsOn, isTopic, inOrder, TOPICS, TOPIC_MIN } from "./topics.js";
 
@@ -112,7 +112,7 @@ export const SCHEMA = [
      last_check INTEGER, check_state TEXT, fails INTEGER NOT NULL DEFAULT 0, claim_hash TEXT, notes TEXT NOT NULL DEFAULT '',
      hits INTEGER NOT NULL DEFAULT 0, block TEXT, off_at INTEGER, maker_id TEXT, claimed_at INTEGER, line_by TEXT,
      tell_n INTEGER NOT NULL DEFAULT 0, pic TEXT, told_at INTEGER, frame INTEGER, frame_off INTEGER NOT NULL DEFAULT 0, frame_at TEXT,
-     daily INTEGER)`,
+     daily INTEGER, pic_by TEXT, icon_at INTEGER, icon_off INTEGER NOT NULL DEFAULT 0)`,
   `CREATE UNIQUE INDEX IF NOT EXISTS games_url ON games (lang, norm)`,
   `CREATE UNIQUE INDEX IF NOT EXISTS games_slug ON games (lang, slug) WHERE slug IS NOT NULL`,
   `CREATE INDEX IF NOT EXISTS games_rows ON games (status, lang, kind)`,
@@ -155,6 +155,7 @@ export const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS misses (day TEXT NOT NULL, lang TEXT NOT NULL, q TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (day, lang, q))`,
   `CREATE TABLE IF NOT EXISTS throttled (host TEXT PRIMARY KEY, nights INTEGER NOT NULL, day TEXT NOT NULL, status INTEGER NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS marks (k TEXT PRIMARY KEY, at INTEGER NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS places (day TEXT NOT NULL, code TEXT NOT NULL, place INTEGER NOT NULL, PRIMARY KEY (day, code))`,
   `CREATE TABLE IF NOT EXISTS tags (game TEXT NOT NULL, tag TEXT NOT NULL, PRIMARY KEY (game, tag))`,
   `CREATE INDEX IF NOT EXISTS tags_tag ON tags (tag, game)`,
   `CREATE TABLE IF NOT EXISTS spaces (code TEXT PRIMARY KEY, name TEXT NOT NULL, line TEXT NOT NULL DEFAULT '', maker TEXT NOT NULL DEFAULT '',
@@ -188,7 +189,10 @@ const ready = new WeakSet();
 export const MIGRATE = [["games", "block", "TEXT"], ["games", "off_at", "INTEGER"],
   ["games", "maker_id", "TEXT"], ["games", "claimed_at", "INTEGER"], ["games", "line_by", "TEXT"], ["games", "tell_n", "INTEGER NOT NULL DEFAULT 0"], ["games", "pic", "TEXT"], ["games", "told_at", "INTEGER"],
   ["games", "frame", "INTEGER"], ["games", "frame_off", "INTEGER NOT NULL DEFAULT 0"], ["games", "frame_at", "TEXT"],
-  ["games", "daily", "INTEGER"]];
+  ["games", "daily", "INTEGER"],
+  /* each game's own icon (chat Look, 12 Dec 2026; icons.js): pic_by "us" marks a picture we took from its site (a maker's logo has
+     none); icon_at the last try; icon_off 1 after "Take the logo off" on ours: none is fetched again */
+  ["games", "pic_by", "TEXT"], ["games", "icon_at", "INTEGER"], ["games", "icon_off", "INTEGER NOT NULL DEFAULT 0"]];
 async function migrate(env) {
   let have = null;
   try { have = new Set((await all(env, "SELECT name FROM pragma_table_info('games')")).map((r) => r.name)); } catch (e) { have = null; }
@@ -387,24 +391,40 @@ function lgStmt(env, lgLang, day, from) {
 }
 const lgMap = (rows) => Object.fromEntries(rows.map((r) => [r.id, { today: r.t || 0, week: r.w || 0, all: r.hits || 0, status: r.status }]));
 
-/* ---- the language race (chat Tail, 30 Nov 2026; claude/play-big-29nov.md, Decided 2): every open language ranked by its listed
-   games, Logicers' own rows not counted (the race is the makers'). A language enters at RACE_MIN games: its first (Khayyam, 30 Nov
-   2026, the plan's Decided 1: even 1 game opens a language, so every open language with a maker's game is in the race). Ties go to the newer gain (the language whose
-   newest game was listed later), then to the code. gain: the games listed in the last RACE_DAYS days (the ▲, from 1). One
-   statement for every language (raceStmt), so a page's place costs one read and the edge keeps the page as it keeps the wall. ---- */
+/* ---- the language race (chat Tail, 30 Nov 2026; chat Look, 12 Dec 2026: claude/play-shape-11dec.md L6) ----
+   Every open language with a game of the makers' (RACE_MIN: even 1 opens a language, 30 Nov 2026) ranked by its plays of today (the
+   table counts, the UTC day), the makers' games only (Logicers' own rows aside). Ties: the plays of the last 7 days, then its listed
+   games, then its name. Khayyam, 11 Dec 2026: ranked by games, "it is obviously english always first". ▲ and ▼ compare with
+   yesterday's last places, which the nightly job keeps (cron.js "places": the table places, two days). Only the place and the arrows
+   show, never a number of plays (21 Nov 2026); a language's games stay a plain number. One statement for every language (raceStmt),
+   cached with the page it is on. day: the UTC day ranked (the nightly ranks yesterday). ---- */
 export const RACE_MIN = 1;
-export const RACE_DAYS = 30;
-export const raceStmt = (env) => st(env, `SELECT l.code, COUNT(g.id) AS n, COALESCE(SUM(CASE WHEN g.listed_at >= ? THEN 1 ELSE 0 END), 0) AS gain,
-     COALESCE(MAX(g.listed_at), 0) AS last FROM langs l LEFT JOIN games g ON g.lang = l.code AND g.status = 'listed' AND g.source <> 'logicers'
-     WHERE l.open = 1 GROUP BY l.code`, clock() - RACE_DAYS * DAY);
-/* rows of raceStmt -> the entries in race order, each with its place (1, 2, 3...) */
+export const raceStmt = (env, day) => {
+  day = day || utcDay();
+  return st(env, `WITH n AS (SELECT lang, COUNT(*) AS n FROM games WHERE status = 'listed' AND source <> 'logicers' GROUP BY lang),
+     t AS (SELECT g.lang, SUM(c.n) AS n FROM counts c JOIN games g ON g.id = c.game WHERE c.day = ? AND g.source <> 'logicers' GROUP BY g.lang),
+     w AS (SELECT g.lang, SUM(c.n) AS n FROM counts c JOIN games g ON g.id = c.game WHERE c.day >= ? AND c.day <= ? AND g.source <> 'logicers' GROUP BY g.lang)
+     SELECT l.code, COALESCE(n.n, 0) AS n, COALESCE(t.n, 0) AS t, COALESCE(w.n, 0) AS w, p.place AS was FROM langs l
+     LEFT JOIN n ON n.lang = l.code LEFT JOIN t ON t.lang = l.code LEFT JOIN w ON w.lang = l.code LEFT JOIN places p ON p.day = ? AND p.code = l.code
+     WHERE l.open = 1`, day, dayAdd(day, -6), day, dayAdd(day, -1));
+};
+const nameOf = (code) => (LANG.get(code) || {}).endonym || code;
+/* rows of raceStmt -> the entries in race order: { code, n (its listed games), place, was (yesterday's place, or null), move (places won,
+   from yesterday: + up, - down, 0 none or not known) } */
 export function raceRank(rows) {
   return rows.filter((r) => CODES.includes(r.code) && r.n >= RACE_MIN)
-    .sort((a, b) => b.n - a.n || b.last - a.last || (a.code < b.code ? -1 : a.code > b.code ? 1 : 0))
-    .map((r, i) => ({ code: r.code, n: r.n, gain: r.gain || 0, place: i + 1 }));
+    .sort((a, b) => (b.t || 0) - (a.t || 0) || (b.w || 0) - (a.w || 0) || b.n - a.n || nameOf(a.code).localeCompare(nameOf(b.code), "en") || (a.code < b.code ? -1 : 1))
+    .map((r, i) => ({ code: r.code, n: r.n, place: i + 1, was: r.was || null, move: r.was ? r.was - (i + 1) : 0 }));
 }
 export async function raceData(env) {
   return raceRank(rowsOf(await raceStmt(env).all()));
+}
+/* the nightly job (cron.js): yesterday's last places, kept for the arrows; two days are kept */
+export async function keepPlaces(env, today) {
+  const y = dayAdd(today, -1), r = raceRank(rowsOf(await raceStmt(env, y).all()));
+  await env.DB.batch([st(env, "DELETE FROM places WHERE day < ? OR day = ?", dayAdd(today, -2), y),
+    st(env, "INSERT INTO places (day, code, place) SELECT ?, json_extract(value, '$[0]'), json_extract(value, '$[1]') FROM json_each(?)", y, JSON.stringify(r.map((x) => [x.code, x.place])))]);
+  return r.length;
 }
 
 /* the wall: every open language with its number of listed games and its players today, and the day's total. The games are counted

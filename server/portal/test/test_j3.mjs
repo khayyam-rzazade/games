@@ -116,12 +116,12 @@ test("the maker sends a logo; it waits for a look, is served from our origin wit
   assert.equal((await get(e, `/p/${h.id}/${file}`)).status, 404);
 
   const es = (await get(e, "/es/")).text;
-  assert.match(es, new RegExp(`<li class="tile [^"]*" data-game="${g.id}"[^>]*><a class="tile-a"[^>]*>(?:(?!</a>).)*<img class="tile-logo" src="/p/${g.id}/${file}" alt="" width="64" height="64" loading="lazy" decoding="async">`));
+  assert.match(es, new RegExp(`<li class="tile [^"]*" data-game="${g.id}"[^>]*><a class="tile-a[^"]*"[^>]*>(?:(?!</a>).)*<img class="tile-logo" src="/p/${g.id}/${file}" alt="" width="52" height="52" loading="lazy" decoding="async">`));   // the card's icon (chat Look)
   assert.doesNotMatch(es.match(new RegExp(`<li class="tile [^"]*" data-game="${g.id}"[\\s\\S]*?</li>`))[0], /tile-zero|tile-kind/, "the logo takes the kind icon's place");
   const api = (await get(e, "/api/es/games?ids=" + g.id)).json.games[0];
   assert.equal(api.pic, `/p/${g.id}/${file}`);
   const page = (await get(e, "/es/g/" + g.slug + "/")).text;
-  assert.match(page, new RegExp(`<a class="game-tile has-pic"[^>]*><img class="game-logo" src="/p/${g.id}/${file}"`));
+  assert.match(page, new RegExp(`<a class="game-icon has-pic"[^>]*><img class="game-logo" src="/p/${g.id}/${file}"`));
   assert.match(page, new RegExp(`<meta property="og:image" content="https://play.logicers.com/p/${g.id}/${file}">`));
 
   /* a new one waits while the old one stays; refused, it is gone; taken off, nothing is shown */
@@ -222,8 +222,8 @@ test("a maker's page: the name and the games as coins in their own languages, Ed
   assert.match(m.text, /<h1 class="mk-name" dir="auto">Ana Plays<\/h1>/);
   assert.match(m.text, /<a class="btn btn-edit" href="\/maker\/\?l=es" data-maker-slug="ana-plays" hidden>/);
   assert.equal((m.text.match(/<li class="tile /g) || []).length, 3);
-  assert.match(m.text, new RegExp(`<a class="tile-a" href="/fr/g/${f.slug}/">`), "a French game links to its French page");
-  assert.match(m.text, new RegExp(`<a class="tile-name" href="/fr/g/${f.slug}/" tabindex="-1" aria-hidden="true" dir="auto">`), "its name too");
+  assert.match(m.text, new RegExp(`<a class="tile-a gc-i" href="/fr/g/${f.slug}/"`), "a French game links to its French page");
+  assert.match(m.text, new RegExp(`<a class="tile-name" href="/fr/g/${f.slug}/" dir="auto">`), "its name too (the tab stop since chat Look)");
   assert.match((await get(e, "/m/ana-plays/?l=fr")).text, /<html lang="fr"/);
   assert.match((await get(e, "/m/ana-plays/?l=de")).text, /<html lang="es"/, "a language with none of its games: its main one");
   assert.equal((await get(e, "/m/nobody/")).status, 404);
@@ -241,7 +241,7 @@ test("Logicers' own coins carry their games' drawings, at 0 and after", async ()
   const e = await fresh();
   const es = (await get(e, "/es/")).text;
   for (const k of ["energy", "hundred", "call", "cousin", "club", "apart", "gets", "every", "o24"]) {
-    assert.match(es, new RegExp(`data-game="lg-${k}-es"[^>]*><a class="tile-a"[^>]*><svg class="tile-logo tile-logo-lg" aria-hidden="true" focusable="false"><use href="/a/icons\\.svg\\?v=[0-9a-f]{10}#lg-${k}"></use></svg>`), k);
+    assert.match(es, new RegExp(`data-game="lg-${k}-es"[^>]*><a class="tile-a[^"]*"[^>]*><svg class="tile-logo tile-logo-lg" aria-hidden="true" focusable="false"><use href="/a/icons\\.svg\\?v=[0-9a-f]{10}#lg-${k}"></use></svg>`), k);
   }
   const api = (await get(e, "/api/es/games?ids=lg-club-es")).json.games[0];
   assert.deepEqual([api.logo, api.pic], ["club", null]);

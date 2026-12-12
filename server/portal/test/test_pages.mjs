@@ -22,7 +22,7 @@ test("the six Logicers languages open at once; the wall lists them with their ga
   assert.equal(title(r.text), "Play Logicers");
   assert.equal(canon(r.text), SITE + "/");
   assert.match(htmlTag(r.text), /lang="en"/);
-  for (const c of ["en", "it", "tr", "es", "pt", "fr"]) assert.match(r.text, new RegExp(`<li class="lang" data-lang="${c}"[^>]*><a class="lang-a" href="/${c}/"><span class="lang-name" dir="ltr">[^<]+</span><span class="lang-n">0</span>`));   // the makers' games, as the race counts them: Logicers' own 12 aside (8 Dec 2026)
+  for (const c of ["en", "it", "tr", "es", "pt", "fr"]) assert.match(r.text, new RegExp(`<li data-lang="${c}" data-q="[^"]+"><a class="lang-opt" href="/${c}/"`));   // chat Look: the wall's Search lists every open language   // the makers' games, as the race counts them: Logicers' own 12 aside (8 Dec 2026)
   assert.doesNotMatch(r.text, /data-lang="de"/);
   assert.doesNotMatch(r.text, /hreflang/i, "no hreflang (2.15)");
   assert.equal(ld(r.text)["@graph"][0]["@type"], "ItemList");
@@ -44,9 +44,10 @@ test("a language page: name, lang, title, canonical, rows, JSON-LD, words from i
   assert.match(flat(r.text), /<h1 class="brand"><a class="brand-a" href="\/"><span class="brand-play">Play<\/span> <span class="brand-lang">Español<\/span><\/a><\/h1>/);
   assert.match(r.text, new RegExp(`<p class="brand-by"><a class="brand-by-a" href="https://logicers.com/es/">${re(W("es", "by"))}</a></p>`));
   assert.match(r.text, /<section class="row row-mine" id="row-mine" aria-labelledby="h-mine">/, "Yours, always there (chat Stay)");
-  const iLg = r.text.indexOf('class="row row-lg"'), iW = r.text.indexOf('id="k-words"'), iM = r.text.indexOf('id="k-maps"'), iWanted = r.text.indexOf('class="row row-wanted"');
-  assert.ok(iLg > 0 && iLg < iW && iW < iM && iM < iWanted, "Yours, From Logicers, the kinds by their size, Wanted");
-  assert.match(r.text, /data-inside="\/es\/g\/lg-energy\/play\/" data-url="https:\/\/logicers.com\/es\/same-energy\/"><a class="tile-a" href="\/es\/g\/lg-energy\/play\/" data-hit>/, "Logicers' own play inside Play (chat Stay)");
+  /* chat Look: five games (fewer than 6): the Today card, then one list of cards in place of the kinds' rows */
+  const iT = r.text.indexOf('class="td-c"'), iLg = r.text.indexOf('class="row row-lg"'), iAll = r.text.indexOf('class="row row-all"'), iWanted = r.text.indexOf('class="row row-wanted"');
+  assert.ok(iT > 0 && iT < iLg && iLg < iAll && iAll < iWanted, "Today, Yours, From Logicers, the one list, Wanted");
+  assert.match(r.text, /data-inside="\/es\/g\/lg-energy\/play\/" data-url="https:\/\/logicers.com\/es\/same-energy\/"><a class="tile-a gc-i" href="\/es\/g\/lg-energy\/play\/" data-hit tabindex="-1" aria-hidden="true">/, "Logicers' own play inside Play (chat Stay)");
   assert.doesNotMatch(r.text.replace(/<template[\s\S]*?<\/template>/, ""), /tile-chip/, "no EN chip where Logicers has the language");
   assert.match(r.text, /data-open="sheet-add" data-kind="music"/, "Wanted: a kind with no game");
   assert.doesNotMatch(r.text, /data-kind="words"><svg[^>]*><use href="\/a\/icons.svg#k-words"><\/use><\/svg><span class="wanted-t">/);
@@ -68,8 +69,8 @@ test("a language without Logicers shows the English games with the EN chip", asy
   await importGames(e, seedGames("de", 5));
   const r = await get(e, "/de/");
   assert.equal(r.status, 200);
-  assert.match(r.text, /href="\/de\/g\/lg-energy\/play\/" data-hit><span class="tile-chip" lang="en">EN<\/span>/);
-  assert.match(r.text, /<a class="tile-name" href="\/de\/g\/lg-energy\/play\/" data-hit tabindex="-1" aria-hidden="true" dir="auto" lang="en">Same Energy<\/a>/);
+  assert.match(r.text, /href="\/de\/g\/lg-energy\/play\/" data-hit dir="auto" lang="en">Same Energy<\/a><span class="gc-pill gc-en" lang="en">EN<\/span>/);   // the card's EN pill (chat Look)
+  assert.match(r.text, /<a class="tile-name" href="\/de\/g\/lg-energy\/play\/" data-hit dir="auto" lang="en">Same Energy<\/a>/);   // the card's name, the tab stop (chat Look)
 });
 
 test("Graj po polsku on the Polish page (chat C's choice; the wall and the chip keep the endonym Polski)", async () => {
@@ -87,7 +88,7 @@ test("Graj po polsku on the Polish page (chat C's choice; the wall and the chip 
   const l = await get(e, "/api/langs");
   assert.equal(l.json.langs.find((x) => x.code === "pl").name, "Graj po polsku");
   const w = await get(e, "/");
-  assert.match(w.text, /<li class="lang" data-lang="pl"[^>]*><a class="lang-a" href="\/pl\/"><span class="lang-name" dir="ltr">Polski<\/span>/);
+  assert.match(w.text, /<li data-lang="pl" data-q="[^"]+"><a class="lang-opt" href="\/pl\/" lang="pl" dir="ltr"><span class="lang-opt-t">Polski<\/span>/);   // the endonym in the wall's Search (chat Look)
 });
 
 test("Play 日本語 and a right-to-left language carry their lang and dir", async () => {
@@ -104,7 +105,7 @@ test("a kind page, a game page (VideoGame), More, and a kind with no game", asyn
   const e = env();
   await importGames(e, seedGames("es", 14, "words"));
   const lp = await get(e, "/es/");
-  assert.match(lp.text, /<a class="row-more" href="\/es\/words\/">/, "a row past 12 has More");
+  assert.match(lp.text, /<a class="row-pill" href="\/es\/words\/" aria-label="[^"]+, 14"/, "a row's pill: its count and an arrow to the kind's page (chat Look)");
   assert.equal((lp.text.match(/id="k-words"[\s\S]*?<\/section>/)[0].match(/<li class="tile /g) || []).length, 12);
   const k = await get(e, "/es/words/");
   assert.equal(k.status, 200);
@@ -126,7 +127,7 @@ test("a kind page, a game page (VideoGame), More, and a kind with no game", asyn
   assert.match(g.text, /<a class="btn btn-play" href="https:\/\/g1-es.example.org\/" target="_blank" rel="noopener" data-hit>/);
   assert.doesNotMatch(g.text.replace(/<a class="btn btn-claim[^>]*rel="nofollow"[^>]*>/g, ""), /nofollow/, "only the two claim links say nofollow (chat Links, 6 Dec 2026)");
   /* not claimed: "Your game?" and Claim (chat J, plan 2.20; the address is on the claim page, and on a claimed game's page) */
-  assert.match(g.text, /<span class="yours-q-t">¿Es tu juego\?<\/span> <a class="btn btn-claim" href="\/claim\/\?g=[a-z0-9-]+" rel="nofollow">Reclamar<\/a>/);
+  assert.match(g.text, /<span class="yours-q-t">¿Es tu juego\?<\/span><\/p>\n<p class="maker-pills"><a class="btn btn-claim" href="\/claim\/\?g=[a-z0-9-]+" rel="nofollow">Reclamar<\/a>/);   // the maker's pills (chat Look)
   assert.equal((g.text.match(/id="h-same"[\s\S]*?<\/section>/)[0].match(/<li class="tile /g) || []).length, 4, "same kind: four tiles");
   assert.match(g.text, /<dialog class="sheet sheet-report"/);
   assert.match(g.text, /<meta name="description" content="Guess the word in six tries">/);
@@ -229,7 +230,8 @@ test("the head: Add a game at the top of every page, the dice and the Yours row'
   assert.match(lang, /<div class="top-acts">\n<button class="add-top"[^]*?<a class="dice" id="dice"[^>]*data-hit data-game=""[^>]* hidden>[^]*?<button class="chip-lang" type="button" data-open="sheet-langs"/, "Add, the dice (hidden until the script gives it a game), then the language button");
   assert.ok(!/<a class="dice"[^>]* href=/.test(lang), "the dice has no address until the script picks one");
   assert.match(lang, new RegExp(`id="dice"[^>]*aria-label="${re(word("es", "dice"))}"`), "the dice has a name");
-  assert.match(lang, /id="h-mine"><span class="row-t">[^<]*<\/span><\/h2><span class="streak" id="streak" role="img" hidden>[^]*?<a class="run" id="run"[^>]*data-hit data-game=""[^>]* hidden>[^]*?<span class="run-done" id="run-done" role="img" hidden>/, "Yours: the streak and the run, hidden until the script has something to say");
+  assert.match(lang, /id="h-mine"><span class="row-t">[^<]*<\/span><\/h2><span class="streak" id="streak" role="img" hidden>/, "Yours: the streak, hidden until the script has something to say");
+  assert.match(lang, /<a class="run run-x" id="run"[^>]*data-hit data-game=""[^>]* hidden>[^]*?<span class="run-done run-x" id="run-done" role="img" hidden>/, "the run's fixed Play, hidden until the script has something to say (chat Look)");
   const kind = (await get(e, "/es/maps/")).text;
   assert.match(kind, add("es"));
   assert.match(kind, /class="streak" id="streak"/, "a kind page's Yours row has the streak");
@@ -237,7 +239,7 @@ test("the head: Add a game at the top of every page, the dice and the Yours row'
   const wall = (await get(e, "/")).text;
   assert.match(wall, add("en"));
   for (const p of ["/about/", "/es/g/game-es-1/", "/nothing-here/", "/es/nothing-here/"]) assert.match((await get(e, p)).text, /class="add-top"/, p + " has Add a game in its head");
-  assert.match(wall, /<h1 class="brand"><a class="brand-a" href="\/" aria-current="page">/, "the wall's name stays on the wall (it went to logicers.com until 20 Nov 2026, evening)");
+  assert.match(wall, /<p class="brand"><a class="brand-a" href="\/" aria-current="page">/, "the wall's name stays on the wall (it went to logicers.com until 20 Nov 2026, evening); the wall's h1 is the claim since chat Look");
   assert.match(kind, /<p class="brand"><a class="brand-a" href="\/">/, "a page below goes to Play's home page too (the back button goes up one level)");
   assert.match(kind, /<p class="brand-by"><a class="brand-by-a" href="https:\/\/logicers\.com\/es\/">/, "and its 'by Logicers' to Logicers' Spanish home");
   assert.match((await get(e, "/about/")).text, /<p class="brand"><a class="brand-a" href="\/">/, "About's name goes to the wall");

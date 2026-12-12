@@ -60,10 +60,11 @@ test("a maker's coin opens the game's page in the same tab and counts nothing; t
   const want = (html, id, lang, slug, where) => {
     const c = coin(html, id);
     assert.ok(c, where + ": the coin is there");
-    const a = c.match(/<a class="tile-a"([^>]*)>/)[1], n = c.match(/<a class="tile-name"([^>]*)>/)[1];
-    assert.match(a, new RegExp(` href="/${lang}/g/${slug}/"`), where + ": the coin goes to the game's page");
+    const a = c.match(/<a class="tile-a gc-i"([^>]*)>/)[1], n = c.match(/<a class="tile-name"([^>]*)>/)[1];
+    assert.match(a, new RegExp(` href="/${lang}/g/${slug}/"`), where + ": the icon goes to the game's page");
     assert.doesNotMatch(a, /target=|data-hit|rel=/, where + ": in the same tab, counting nothing");
-    assert.match(n, new RegExp(`^ href="/${lang}/g/${slug}/" tabindex="-1" aria-hidden="true"`), where + ": the name is the same link, one tab stop");
+    assert.match(a, / tabindex="-1" aria-hidden="true"$/, where + ": out of the tab order");
+    assert.match(n, new RegExp(`^ href="/${lang}/g/${slug}/" dir="auto"`), where + ": the name is the same link, the one tab stop (chat Look)");
     assert.doesNotMatch(c, /class="tile-vn">[^<]*Jugar/, where + ": its name for a screen reader is the game's, not Play");
   };
   const es = await get(e, "/es/");
@@ -75,17 +76,17 @@ test("a maker's coin opens the game's page in the same tab and counts nothing; t
   const ord = (await get(e, "/api/es/games?kind=words&n=100")).json.games, nb = ord[(ord.findIndex((x) => x.id === h.id) + 1) % ord.length];
   want(gp, nb.id, "es", nb.slug, "the same-kind tiles of a game page");
   /* the game's own page still plays: Play and the big coin, counted */
-  assert.match(gp, /<a class="game-tile" href="https:\/\/g2-es\.example\.org\/" target="_blank" rel="noopener" data-hit tabindex="-1" aria-hidden="true">/);
+  assert.match(gp, /<a class="game-icon" href="https:\/\/g2-es\.example\.org\/" target="_blank" rel="noopener" data-hit tabindex="-1" aria-hidden="true">/);   // the game's icon (chat Look)
   assert.match(gp, /<a class="btn btn-play" href="https:\/\/g2-es\.example\.org\/" target="_blank" rel="noopener" data-hit>/);
   /* Logicers' own coins have no page here: they keep opening the game, counted */
   /* chat Stay, 9 Dec 2026 (D1): Logicers' own play inside Play, in this tab, and count */
-  assert.match(es.text, /<li class="tile [^"]*tile-lg[^"]*" data-game="lg-[a-z0-9]+-es"[^>]*><a class="tile-a" href="\/es\/g\/lg-[a-z0-9]+\/play\/" data-hit>/);
-  assert.match(gp, /<li class="tile [^"]*tile-lg[^"]*" data-game="lg-[a-z0-9]+-es"[^>]*><a class="tile-a" href="\/es\/g\/lg-[a-z0-9]+\/play\/" data-hit>/);
-  /* the Save mark stays */
-  assert.match(coin(es.text, g.id), new RegExp(`<button class="tile-star" type="button" aria-pressed="false" aria-label="Guardar" data-star="${g.id}">`));
-  /* the template (Yours, More): a coin with no target and no count; portal.js fills it */
+  assert.match(es.text, /<li class="tile [^"]*tile-lg[^"]*" data-game="lg-[a-z0-9]+-es"[^>]*><a class="tile-a gc-i" href="\/es\/g\/lg-[a-z0-9]+\/play\/" data-hit tabindex="-1" aria-hidden="true">/);   // a card (chat Look)
+  assert.match(gp, /<li class="tile [^"]*tile-lg[^"]*" data-game="lg-[a-z0-9]+-es"[^>]*><a class="tile-a gc-i" href="\/es\/g\/lg-[a-z0-9]+\/play\/" data-hit tabindex="-1" aria-hidden="true">/);   // a card (chat Look)
+  /* chat Look: no Save on a card (Save is on the game's page, in the inside bar and in the picker) */
+  assert.doesNotMatch(coin(es.text, g.id), /class="tile-star"/);
+  /* the template (Yours, More, search): a card with no target and no count; portal.js fills it */
   const tpl = es.text.match(/<template id="tpl-tile">([\s\S]*?)<\/template>/)[1];
-  assert.match(tpl, /<a class="tile-a" href="">/);
+  assert.match(tpl, /<a class="tile-a gc-i" href="" tabindex="-1" aria-hidden="true">/);
   /* a maker's page: each coin to the game's page in its own language */
   await e.DB.prepare("INSERT INTO makers (id, slug, name, key_hash, made) VALUES ('m1', 'ana', 'Ana', 'x', 1)").run();
   const f = await game(e, "fr", 0);
@@ -247,7 +248,8 @@ test("the To tell email is written in the game's language; the queue around it s
   const e = await fresh();
   const g = await game(e, FAKE, 0);
   const t = tellText(Object.assign({}, g, { hits: 1234 }), "https://play.logicers.com/ko/g/x/", "https://play.logicers.com/claim/abc/", "Ana", true);
-  const names = [g.name, g.host, "https://play.logicers.com/ko/g/x/", "https://play.logicers.com/claim/abc/", "Ana", "Play 한국어"];
+  const names = [g.name, g.host, "https://play.logicers.com/ko/g/x/", "https://play.logicers.com/claim/abc/", "Ana", "Play 한국어",
+    "https://play.logicers.com/about/?l=ko#frame", "https://play.logicers.com/about/?l=ko#badge"];   // About's parts on playing here and the badge (chat Look)
   assert.deepEqual(english(t.subject, names), [], "the subject");
   assert.deepEqual(english(t.text, names), [], "the text");
   assert.match(t.subject, new RegExp(`^⟦mail\\.subject⟧ ${g.name} Play 한국어$`));
@@ -264,7 +266,10 @@ test("the To tell email is written in the game's language; the queue around it s
   assert.equal(en.subject, WORDS.en["mail.subject"].replace("{game}", s.name).replace("{play}", "Play English"));
   assert.equal(en.text, [WORDS.en["mail.hi"].replace("{name}", "Ana"), "",
     WORDS.en["mail.on"].replace("{game}", `${s.name} (${s.host})`).replace("{play}", "Play English").replace("{page}", "P"),
-    WORDS.en["mail.claim"].replace("{link}", "L"), WORDS.en["mail.reply"], "", "Logicers"].join("\n"));
+    WORDS.en["mail.claim"].replace("{link}", "L"),
+    WORDS.en["mail.inside"].replace("{play}", "Play English").replace("{link}", "https://play.logicers.com/about/#frame"),   // chat Look (L8)
+    WORDS.en["mail.badge"].replace("{play}", "Play English").replace("{link}", "https://play.logicers.com/about/#badge"),
+    WORDS.en["mail.reply"], "", "Logicers"].join("\n"));
   /* the queue card carries it; the queue's own words stay English */
   WEB.set("https://told.example.org/", { body: "<!doctype html><html lang=ja><head><title>T</title></head><body>x</body></html>" });
   const r = await post(e, "/api/add", { url: "https://told.example.org/", lang: "ja", kind: "words", email: "a@example.com", name: "Aki" });

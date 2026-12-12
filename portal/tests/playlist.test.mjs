@@ -9,7 +9,7 @@
      - Next game pulses after a minute; Yours' run has the same playlist, headed Yours;
      - a list whose games all open on their own sites stays on its page, its Play ready;
      - only a game that plays inside Play goes into a list: add to a list in the inside page's bar (a device with no list too), on a
-       tile and a game's page only where the game plays inside, and the New list sheet finds only those;
+       game's page only where the game plays inside (a card has none: chat Look), and the New list sheet finds only those;
      - 320, 390, 1280 wide, light and dark, right to left (Arabic), long words (German): nothing off screen, every tap 44 px, no error. */
 import { createRequire } from "node:module";
 import http from "node:http";
@@ -212,22 +212,22 @@ try {
   const mine = { v: 1, star: [ids["Six Letters"].id, ids["Flag Hunt"].id, ids["City Guess"].id, ids["Number Ladder"].id], played: {}, streak: { n: 0, last: "" }, week: { w: "", ids: [] }, t: {},
     g: Object.fromEntries(["Six Letters", "Flag Hunt", "City Guess", "Number Ladder"].map((n) => [ids[n].id, ["en", ids[n].slug, n, ""]])) };
   const Y = await device({ ctx: COMPUTER, mine });
+  /* chat Look, 12 Dec 2026 (L3): the run starts from the Today card's Play, with the game of the day; the fixed Play shows only once
+     the card is out of view */
   await Y.page.goto(PLAY + "/en/");
-  await Y.page.waitForSelector("#run:not([hidden])", { timeout: 8000 }).catch(() => null);
-  await Y.page.locator("#run").click();                     // Logicers' own first, inside Play since chat Stay (9 Dec 2026, D1)
-  await Y.page.waitForURL(/\/en\/g\/lg-[a-z0-9]+\/play\/#run$/, { timeout: 8000 }).catch(() => null);
-  check("Yours' run: Logicers' first game plays inside Play, in this tab", /\/en\/g\/lg-[a-z0-9]+\/play\/#run$/.test(Y.page.url()), Y.page.url());
-  await Y.page.goto(PLAY + "/en/");
-  await Y.page.waitForSelector("#run:not([hidden])", { timeout: 8000 }).catch(() => null);
-  await Y.page.waitForTimeout(300);
-  await Y.page.locator("#run").click();
+  await Y.page.waitForTimeout(400);
+  const gotd = await Y.page.$eval(".td-g .tile-name", (e) => e.textContent);
+  await Y.page.locator("#td-play").click();
+  await Y.page.waitForURL(/\/en\/g\/[a-z0-9-]+\/play\/#run$/, { timeout: 8000 }).catch(() => null);
+  check("Yours' run: the Today card's Play opens the game of the day inside Play, in this tab", /\/en\/g\/[a-z0-9-]+\/play\/#run$/.test(Y.page.url()), Y.page.url());
   await Y.page.waitForURL(/\/play\/#run$/, { timeout: 8000 }).catch(() => null);
   await Y.page.waitForSelector("#in-q:not([hidden])", { timeout: 5000 }).catch(() => null);
   await Y.page.waitForTimeout(400);
   const y = await queue(Y.page);
   const yNames = y.items.map((x) => x.name);
   check("Yours' run: headed Yours, back to the language's page", y.head === "Yours" && y.headHref === "/en/", [y.head, y.headHref]);
-  check("Yours' run: Logicers' first game first (Same Energy), then Yours inside, then the others", yNames[0] === "Same Energy" && yNames.slice(1).join(" | ") === "Flag Hunt | Number Ladder | Six Letters | City Guess", yNames);
+  const want = [gotd, "Same Energy"].concat(["Flag Hunt", "Number Ladder", "Six Letters", "City Guess"].filter((n) => n !== gotd)).slice(0, 5);
+  check("Yours' run: the game of the day, Logicers' first game (Same Energy), then Yours inside, then the others; five", yNames.join(" | ") === want.join(" | "), [yNames, want]);
   void today;
   await Y.page.screenshot({ path: path.join(SHOTS, "computer-1280-yours.png") });
   check("Yours: no error", Y.errors.length === 0, Y.errors);
@@ -287,7 +287,9 @@ try {
   await T.page.goto(PLAY + "/en/");
   await T.page.waitForTimeout(800);
   const tiles = await T.page.evaluate(() => [...document.querySelectorAll("li.tile[data-game]:not(.space-tile)")].filter((li) => li.querySelector(".tile-sp")).map((li) => [li.querySelector(".tile-name").textContent, !!li.getAttribute("data-inside")]));
-  check("tiles: add to a list only on games that play inside Play", tiles.length > 0 && tiles.every((x) => x[1]) && !tiles.some((x) => /Six Letters|Morning Words|City Guess/.test(x[0])), tiles);
+  check("cards: no add to a list on a card (chat Look, 12 Dec 2026: a card has one button; add to a list is on the game's page and in the inside bar)", tiles.length === 0, tiles);
+  await T.page.goto(PLAY + "/en/g/" + slugOf("Flag Hunt") + "/");
+  check("a game's page that plays inside Play: add to a list", await T.page.locator("article.game [data-sp-add]:not([hidden])").count() === 1);
   await T.page.goto(PLAY + "/en/g/" + slugOf("Six Letters") + "/");
   check("a game's page that plays elsewhere: no add to a list", (await T.page.locator("article.game [data-sp-add]").count()) === 0);
   await T.page.goto(PLAY + "/en/");

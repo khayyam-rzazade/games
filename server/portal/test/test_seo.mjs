@@ -13,7 +13,7 @@ import { INDEXNOW, pingIndexNow, indexNowUrls } from "../src/indexnow.js";
 
 const KEY = "0123456789abcdef0123456789abcdef";
 const unesc = (s) => String(s).replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
-const ledeOf = (html) => { const m = /<p class="lede">([\s\S]*?)<\/p>/.exec(html); return m ? unesc(m[1]) : null; };
+const ledeOf = (html) => { const m = /<p class="lede lede-foot">([\s\S]*?)<\/p>/.exec(html); return m ? unesc(m[1]) : null; };   // at the foot since chat Look
 
 /* ==== 1. the line under the name ==== */
 test("1. every language has its own line (seo.lede): words of its own, no mark, no Wordle, short enough to read", () => {
@@ -38,9 +38,9 @@ test("1. a language page shows its line in the head, under the name; kind pages,
     const r = await get(e, "/" + l + "/");
     assert.equal(r.status, 200, l);
     assert.equal(ledeOf(r.text), word(l, "seo.lede"), l + ": its own line");
-    const head = /<header class="top top-lang[^"]*">([\s\S]*?)<\/header>/.exec(r.text)[1];
-    assert.match(head, /<\/div>\n<p class="lede">[^<]+<\/p>\n/, l + ": right after the name's box, inside the head");
-    assert.equal((r.text.match(/class="lede"/g) || []).length, 1, l + ": once");
+    /* chat Look (L3): the line for Google moved to the foot of the page, its text unchanged */
+    assert.ok(r.text.indexOf('<p class="lede lede-foot">') > r.text.indexOf('class="row row-wanted"') && r.text.indexOf('<p class="lede lede-foot">') < r.text.indexOf("</main>"), l + ": at the foot, before the page's foot");
+    assert.equal((r.text.match(/class="lede[ "]/g) || []).length, 1, l + ": once");
   }
   assert.equal(ledeOf((await get(e, "/es/words/")).text), null, "not on a kind page");
   assert.equal(ledeOf((await get(e, "/es/g/game-es-1/")).text), null, "not on a game page");
@@ -50,7 +50,7 @@ test("1. a language page shows its line in the head, under the name; kind pages,
 
 /* ==== 1b. the kind pages' lines (29 Nov 2026, the same day) ==== */
 const KINDS8 = ["words", "numbers", "maps", "knowledge", "music", "screen", "sport", "other"];
-const kindLineOf = (html) => { const m = /<\/h1>\n<p class="lede lede-kind">([\s\S]*?)<\/p>/.exec(html); return m ? unesc(m[1]) : null; };
+const kindLineOf = (html) => { const m = /<p class="lede lede-foot lede-kind">([\s\S]*?)<\/p>\n<\/main>/.exec(html); return m ? unesc(m[1]) : null; };   // at the foot since chat Look
 
 test("1b. every language has a line for each of the 8 kinds: its own words, no mark, no Wordle, each different", () => {
   for (const l of LANGS) {
