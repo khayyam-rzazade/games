@@ -38,7 +38,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Logicers">
 <link rel="stylesheet" href="../assets/css/logicers.css?v=2e91ec699c">
-<script src="../assets/lang/tr.js?v=9794ec6a18"></script>
+<script src="../assets/lang/tr.js?v=1b82ad54fc"></script>
 <script src="../assets/js/lang.js?v=4e906bded0"></script>
 <style>
 /* Find out about yourself (B2, 22 Oct 2026): the box and the row. Kept here, not in logicers.css, so no shared file needs re-stamping. */
@@ -352,6 +352,7 @@ html.bo-flat #dlg-build .close { display: none; }
 .foot-note .foot-phone { display: none; }
 .foot-phone a { color: var(--ink); font-weight: 800; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .foot-phone .foot-dot { color: var(--soft); }
+.foot-phone .foot-about { padding: 0; color: var(--ink); font-weight: 800; text-decoration-thickness: 2px; text-underline-offset: 4px; }   /* 12 Dec 2026: the "?" opens the intro now, so About has its own way on a phone too */
 @media (min-width: 701px) {
   body.home .foot-note { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 26px; }
   body.home .foot-note > p { margin: 0; }
@@ -437,7 +438,7 @@ html[lang="en"] .xp-t .bo-en { display: none; }
   <div class="tools">
     <button class="chip streak" type="button" data-open="dlg-streak" aria-label="Serin" data-s-aria-label="site.streak_aria"><svg class="flame" viewBox="0 0 20 20" aria-hidden="true"><path d="M10.4 1.6c.5 3-1.2 4.3-2.6 5.9C6.3 9.2 5 10.8 5 13a5 5 0 0 0 10 0c0-1.7-.7-3.2-1.5-4.3-.3 1-.9 1.7-1.7 2.1.5-3.4-.2-6.8-1.4-9.2z"/></svg><span data-s="site.streak_0b">Seri <b id="streak-n">0</b></span></button>
     <button class="chip lg-chip" type="button" id="lg-chip" hidden>EN</button>
-    <button class="chip round" type="button" data-open="dlg-about" aria-label="Hakkında ve kaynaklar" data-s-aria-label="site.about_aria">?</button>
+    <button class="chip round" type="button" id="intro-q" aria-haspopup="dialog" aria-label="Bana Logicers'ı göster" data-s-aria-label="intro.show_me">?</button>
   </div>
 </header>
 
@@ -767,7 +768,7 @@ html[lang="en"] .xp-t .bo-en { display: none; }
   <p class="mail" data-s="home.mail">Soru, hata ya da fikir mi var? Bana yaz: <b>khayyam@logicers.com</b></p>
   <button type="button" data-open="dlg-about" data-s="home.about_privacy">Hakkında, kaynaklar ve gizlilik</button>
   <p class="foot-phone"><a href="https://thekhayyam.com" target="_blank" rel="noopener noreferrer" data-s="home.foot_made">Khayyam yaptı</a><span class="foot-dot" aria-hidden="true">·</span><button class="msg-link" type="button" data-msg="home" data-s="home.foot_msg">Mesajını oku →</button></p>
-  <p class="foot-phone"><a href="https://play.logicers.com/tr/" data-s="home.play_more_short">Günlük oyunlar →</a></p>
+  <p class="foot-phone"><a href="https://play.logicers.com/tr/" data-s="home.play_more_short">Günlük oyunlar →</a><span class="foot-dot" aria-hidden="true">·</span><button class="foot-about" type="button" data-open="dlg-about" data-s="home.about_privacy">Hakkında, kaynaklar ve gizlilik</button></p>
 </footer>
 </div>
 
@@ -1186,6 +1187,59 @@ html[lang="en"] .xp-t .bo-en { display: none; }
       if (row && window.TurnsOut) window.TurnsOut.count("home/build/" + row.getAttribute("data-row"));
     });
   })();
+})();
+</script>
+<!-- The intro (12 Dec 2026, claude/intro-12dec.md): the "?" above opens a short animated introduction to Logicers, and on a
+     first visit a small card offers it once, after the language sheet closes (or at once where no sheet shows). Its two files
+     are named here, stamped like every other file, and loaded only when the intro is wanted: a returning player's home page
+     loads nothing new. A device that has played before is not on its first visit: it gets the mark and no card. -->
+<template id="intro-files"><link rel="stylesheet" href="../assets/css/intro.css?v=9299372463"><script src="../assets/js/intro.js?v=94131eae79"></script></template>
+<script>
+(function () {
+  "use strict";
+  var KEY = "lg.intro.v1", TO = window.TurnsOut, LG = window.LG;
+  var q = document.getElementById("intro-q"), files = document.getElementById("intro-files");
+  if (!q || !files || !TO) return;
+  var loading = null;
+  function load() {
+    if (window.LogicersIntro) return Promise.resolve(window.LogicersIntro);
+    if (loading) return loading;
+    loading = new Promise(function (done, fail) {
+      var c = files.content || files, css = c.querySelector("link"), js = c.querySelector("script"), left = 2;
+      function one() { if (--left === 0) { if (window.LogicersIntro) done(window.LogicersIntro); else fail(); } }
+      var l = document.createElement("link"); l.rel = "stylesheet"; l.href = css.getAttribute("href"); l.onload = one; l.onerror = fail;
+      var s = document.createElement("script"); s.src = js.getAttribute("src"); s.async = true; s.onload = one; s.onerror = fail;
+      document.head.appendChild(l); document.head.appendChild(s);
+    });
+    loading.catch(function () { loading = null; });
+    return loading;
+  }
+  function seen() { try { return !!window.localStorage.getItem(KEY); } catch (e) { return true; } }   /* no storage: never offered, or it would come every time */
+  function mark() { try { window.localStorage.setItem(KEY, "1"); } catch (e) { /* the card simply comes once per visit */ } }
+  /* has this device played before: a daily game, a word game, a find-out, a check-in or a code kept */
+  function before() {
+    try {
+      var ls = window.localStorage;
+      if (ls.getItem("lg.findout.v1") || ls.getItem("lg.checkin.v1") || ls.getItem("lg.me.v1")) return true;
+      if ((TO.WORDS || []).some(function (w) { return !!ls.getItem(w.store); })) return true;
+      return (TO.GAMES || []).some(function (G) { var r = TO.game(G.id); return Object.keys(r.results).length > 0 || Object.keys(r.practice).length > 0; });
+    } catch (e) { return false; }
+  }
+  q.addEventListener("click", function () {
+    mark();
+    load().then(function (I) { I.open("q"); }, function () { TO.openDialog(document.getElementById("dlg-about")); });
+  });
+  if (seen() || (LG && LG.embed)) return;
+  if (before()) { mark(); return; }
+  function offer() {
+    if (seen()) return;
+    var busy = document.querySelector("dialog[open]");                 /* the language sheet, or any other window: after it */
+    if (busy) { busy.addEventListener("close", function () { window.setTimeout(offer, 450); }, { once: true }); return; }
+    mark();
+    load().then(function (I) { I.offer(); }, function () { /* no card then */ });
+  }
+  function start() { window.setTimeout(offer, 600); }                  /* a breath after the page is there (the language sheet rises at that moment too) */
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
 </script>
 </body>
