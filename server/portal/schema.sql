@@ -18,7 +18,8 @@ CREATE TABLE IF NOT EXISTS games (
   last_check INTEGER, check_state TEXT, fails INTEGER NOT NULL DEFAULT 0, claim_hash TEXT, notes TEXT NOT NULL DEFAULT '',
   hits INTEGER NOT NULL DEFAULT 0, block TEXT, off_at INTEGER, maker_id TEXT, claimed_at INTEGER, line_by TEXT,
   tell_n INTEGER NOT NULL DEFAULT 0, pic TEXT, told_at INTEGER, frame INTEGER, frame_off INTEGER NOT NULL DEFAULT 0, frame_at TEXT,
-  daily INTEGER, pic_by TEXT, icon_at INTEGER, icon_off INTEGER NOT NULL DEFAULT 0);
+  daily INTEGER, pic_by TEXT, icon_at INTEGER, icon_off INTEGER NOT NULL DEFAULT 0, rate_n INTEGER NOT NULL DEFAULT 0,
+  rate_sum INTEGER NOT NULL DEFAULT 0);
 
 CREATE UNIQUE INDEX IF NOT EXISTS games_url ON games (lang, norm);
 
@@ -121,5 +122,17 @@ CREATE TABLE IF NOT EXISTS spaces_marks (space TEXT NOT NULL, member TEXT NOT NU
 CREATE INDEX IF NOT EXISTS spaces_marks_day ON spaces_marks (space, day);
 
 CREATE INDEX IF NOT EXISTS spaces_marks_old ON spaces_marks (day);
+
+-- Stars and comments (chat Hooks, 12 Dec 2026; src/stars.js); games.rate_n and games.rate_sum come with them
+CREATE TABLE IF NOT EXISTS stars (game TEXT NOT NULL, d TEXT NOT NULL, n INTEGER NOT NULL, made INTEGER NOT NULL, PRIMARY KEY (game, d));
+
+CREATE TABLE IF NOT EXISTS comments (id INTEGER PRIMARY KEY AUTOINCREMENT, game TEXT NOT NULL, d TEXT NOT NULL, day TEXT NOT NULL,
+  name TEXT NOT NULL DEFAULT '', text TEXT NOT NULL, made INTEGER NOT NULL, state TEXT NOT NULL DEFAULT 'live', kept INTEGER NOT NULL DEFAULT 0);
+
+CREATE UNIQUE INDEX IF NOT EXISTS comments_day ON comments (game, d, day);
+
+CREATE INDEX IF NOT EXISTS comments_game ON comments (game, state, id);
+
+CREATE TABLE IF NOT EXISTS creports (comment INTEGER NOT NULL, d TEXT NOT NULL, PRIMARY KEY (comment, d));
 
 CREATE INDEX IF NOT EXISTS games_maker ON games (maker_id);

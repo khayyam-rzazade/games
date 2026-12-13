@@ -126,13 +126,13 @@ const queue = (page) => page.evaluate(() => {
 const playedToday = (page) => page.evaluate(() => { const m = JSON.parse(localStorage.getItem("portal.mine") || "{}"); const d = new Date(); const t = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); return Object.keys(m.played || {}).filter((k) => m.played[k] === t); });
 
 try {
-  /* ---------------------------------------------------------------- a phone: the list beside Yours opens to play */
+  /* ---------------------------------------------------------------- a phone: the list in Yours' line opens to play (chat Hooks) */
   console.log("A phone, light (390 × 800)");
   const A = await device({ ctx: PHONE, lists: own(en) });
   await A.page.goto(PLAY + "/en/");
   await A.page.waitForSelector(`li.space-own a.space-a[href="/s/${en.code}/#play"]`, { timeout: 8000 }).catch(() => null);
   const tileHref = await A.page.locator("li.space-own a.space-a").first().getAttribute("href").catch(() => "");
-  check("the row beside Yours: an own list opens to play", tileHref === `/s/${en.code}/#play`, tileHref);
+  check("Yours' line: an own list opens to play", tileHref === `/s/${en.code}/#play`, tileHref);
   await A.page.locator("li.space-own a.space-a").first().click();
   await A.page.waitForURL(/\/play\/#run$/, { timeout: 8000 }).catch(() => null);
   check("straight into the first game that plays inside Play (Flag Hunt)", A.page.url() === `${PLAY}/en/g/${slugOf("Flag Hunt")}/play/#run`, A.page.url());
@@ -150,20 +150,29 @@ try {
   check("nothing off screen, no sideways scroll", q.overflow <= 0 && q.off === 0, q);
   check("the game keeps most of the screen", q.card >= 560, q.card);
   await A.page.screenshot({ path: path.join(SHOTS, "phone-390-light.png") });
-  /* Next game, through the run */
+  /* Next game, through the run. Chat Hooks (H3): the first two games of a day not rated on this device ask for stars first, in a sheet
+     over the game; its Next game goes on without a rating */
   await A.page.locator("#run-q").click();
+  await A.page.waitForSelector("#sheet-rate[open]", { timeout: 4000 }).catch(() => null);
+  const rs = await A.page.evaluate(() => { const d = document.querySelector("#sheet-rate"); return d && d.open ? { stars: d.querySelectorAll(".rs-b").length, next: d.querySelector(".rs-next").getAttribute("href") } : null; });
+  check("stars after a game: the sheet rises on Next game (five stars, Next game to where the button went)", rs && rs.stars === 5 && rs.next === `/en/g/${slugOf("Number Ladder")}/play/#run`, rs);
+  await A.page.screenshot({ path: path.join(SHOTS, "phone-390-stars.png") });
+  await A.page.locator("#sheet-rate .rs-next").click();
   await A.page.waitForURL(new RegExp(`/en/g/${slugOf("Number Ladder")}/play/#run$`), { timeout: 8000 }).catch(() => null);
   await A.page.waitForTimeout(400);
   q = await queue(A.page);
   check("Next game: Number Ladder, here", A.page.url().endsWith(`/en/g/${slugOf("Number Ladder")}/play/#run`), A.page.url());
   check("now the second is marked; two ticks", q.items[1].now && q.items.filter((x) => x.done).length === 2, q.items.map((x) => [x.name, x.now, x.done]));
   await A.page.locator("#run-q").click();
+  await A.page.waitForSelector("#sheet-rate[open]", { timeout: 4000 }).catch(() => null);
+  check("the second game of the day asks too", await A.page.evaluate(() => !!document.querySelector("#sheet-rate[open]")));
+  await A.page.locator("#sheet-rate .sheet-x").click();                  // Close goes on as well
   await A.page.waitForURL(new RegExp(`/en/g/${slugOf("Daily Crossword")}/play/#run$`), { timeout: 8000 }).catch(() => null);
   await A.page.waitForTimeout(400);
   q = await queue(A.page);
   check("the third inside; Next game now opens Morning Words on its own site, in a new tab", q.goHref === "https://p1-en.example.org/" && q.goBlank, [q.goHref, q.goBlank]);
   await A.page.screenshot({ path: path.join(SHOTS, "phone-390-third.png") });
-  const [tab] = await Promise.all([A.ctx.waitForEvent("page"), A.page.locator("#run-q").click()]);
+  const [tab] = await Promise.all([A.ctx.waitForEvent("page"), A.page.locator("#run-q").click()]);   // two asked today: no third sheet
   await tab.waitForLoadState().catch(() => null); await tab.close();
   await A.page.waitForTimeout(500);
   q = await queue(A.page);
@@ -293,7 +302,9 @@ try {
   await T.page.goto(PLAY + "/en/g/" + slugOf("Six Letters") + "/");
   check("a game's page that plays elsewhere: no add to a list", (await T.page.locator("article.game [data-sp-add]").count()) === 0);
   await T.page.goto(PLAY + "/en/");
-  await T.page.locator("[data-sp-new]").click();
+  /* chat Hooks (Look's "Left 1"): the device's lists are in Yours' line and the Lists row shows only with a featured list, so New list's
+     sheet is opened here as section 25 of check.py opens it (Share in Yours' head and add to a list open the same sheet) */
+  await T.page.evaluate(() => document.querySelector("[data-sp-new]").click());
   await T.page.waitForSelector("dialog.sheet-spm[open] input.sp-q", { timeout: 8000 }).catch(() => null);
   const q1 = T.page.locator("dialog.sheet-spm[open] input.sp-q");
   const find = async (t) => { await q1.fill(t); await T.page.waitForTimeout(700); return T.page.evaluate(() => [...document.querySelectorAll("dialog.sheet-spm[open] .sp-r .sp-r-n")].map((x) => x.textContent)); };

@@ -25,7 +25,7 @@
    with its count, until the night, and the counts by game, day and country (from Cloudflare's request data; "XX" when it
    has none). Never the id itself, never an address. */
 import { json, bad, clock, utcDay, dayAdd, weekOf, brake, mac, hashReady, deviceOk, isRobot, cleanText, emailOk, newId, ring, where, showNums, showVote, netHash } from "./util.js";
-import { one, all, run, st, rowsOf, capOk, queueRow, KINDS, rowOrder, openSet, NET, netStmt, changed, crownStmt, crownSet, picUrl, lgLogo, DICE_DAILY, insideOf, isDaily, dailyOf } from "./db.js";
+import { one, all, run, st, rowsOf, capOk, queueRow, KINDS, rowOrder, openSet, NET, netStmt, changed, crownStmt, crownSet, picUrl, lgLogo, DICE_DAILY, insideOf, isDaily, dailyOf, rateOf } from "./db.js";
 import { LANG, isLang, pageName, nameParts } from "./langs.js";
 import { linkOk, norm, addCheck } from "./check.js";
 import { iconFor } from "./icons.js";
@@ -217,6 +217,7 @@ const shape = (env, lang, g, t, crown) => ({
   pic: g.source === "logicers" ? null : picUrl(g), logo: g.source === "logicers" ? lgLogo(g) : null,     // the logo (chat J)
   inside: insideOf(g),                                                  // where it plays inside Play Logicers (chat Inside), else null
   daily: isDaily(g) ? 1 : 0,                                            // a new puzzle every day; 0: any time (chat Beyond: My run skips it)
+  rate: g.source === "logicers" ? null : rateOf(g),                     // the average once it shows (chat Hooks), never the number of ratings
 });
 export async function gamesApi(env, req, url, lang) {
   if (!isLang(lang) || !(await openSet(env)).has(lang)) return bad("nolang", 404);

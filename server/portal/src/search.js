@@ -23,7 +23,7 @@
    portal/a/portal.js (test/test_s.mjs reads both files and compares them), so a term is kept exactly as the device
    compared it. */
 import { json, bad, utcDay, dayAdd, brake, hashReady, isRobot, netHash } from "./util.js";
-import { all, run, netStmt, changed, NET, langData, openSet, picUrl, lgLogo, insideOf } from "./db.js";
+import { all, run, netStmt, changed, NET, langData, openSet, picUrl, lgLogo, insideOf, rateOf } from "./db.js";
 import { isLang, LANG } from "./langs.js";
 import { lgRowLang, lgShown } from "./logicers.js";
 import { kindOrder } from "./pages.js";
@@ -95,8 +95,13 @@ export async function namesApi(env, req, url, lang) {
   if (!isLang(lang) || !(await openSet(env)).has(lang)) return bad("nolang", 404);
   const lgLang = lgRowLang(lang), d = await langData(env, lang, lgLang);
   const out = lgShown(lang, d.lg).map((g) => [g.id, g.url, g.name, "Logicers", g.kind, lgLogo(g)]);
-  /* a seventh place, 1, where the game plays inside Play (chat Playlist, 8 Dec 2026: only those may go into a list); none elsewhere */
-  for (const k of kindOrder(d.byKind)) for (const g of d.byKind[k]) if (g.slug) out.push([g.id, g.slug, g.name, g.maker || "", g.kind, picUrl(g)].concat(insideOf(g) ? [1] : []));
+  /* a seventh place, 1, where the game plays inside Play (chat Playlist, 8 Dec 2026: only those may go into a list); none elsewhere.
+     An eighth, the average, where it shows (chat Hooks, 12 Dec 2026; the seventh is then 1 or 0); never the number of ratings */
+  for (const k of kindOrder(d.byKind)) for (const g of d.byKind[k]) {
+    if (!g.slug) continue;
+    const r = rateOf(g), x = [g.id, g.slug, g.name, g.maker || "", g.kind, picUrl(g)];
+    out.push(r !== null ? x.concat([insideOf(g) ? 1 : 0, r]) : x.concat(insideOf(g) ? [1] : []));
+  }
   return json({ ok: true, lang, games: out }, 200, { "Cache-Control": "public, max-age=300, s-maxage=300" });
 }
 

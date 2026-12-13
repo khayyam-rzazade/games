@@ -26,6 +26,7 @@ import { one, all, run, st, rowsOf, KINDS, queueRow, picUrl } from "./db.js";
 import { makerPic } from "./pics.js";
 import { badgeOut } from "./badge.js";
 import { claimLook, blockText } from "./check.js";
+import { makerStars } from "./stars.js";
 
 export const TOKEN_DAYS = 90;
 const DAY = 864e5;
@@ -164,7 +165,10 @@ export async function makerGet(env, req, b) {
   if (m instanceof Response) return m;
   const games = await all(env, `SELECT g.*, EXISTS (SELECT 1 FROM pics p WHERE p.game = g.id AND p.state = 'wait') AS pic_wait
      FROM games g WHERE g.maker_id = ? AND g.source <> 'logicers' ORDER BY g.claimed_at, g.id`, m.id);
-  return json({ ok: true, maker: { name: m.name, slug: m.slug, page: SITE(env) + "/m/" + m.slug + "/" }, games: games.map((g) => gameOut(env, g)) });
+  /* each game's stars to its maker only (chat Hooks, H7): the average, the number of ratings and the newest comments */
+  const stars = await makerStars(env, games.map((g) => g.id));
+  return json({ ok: true, maker: { name: m.name, slug: m.slug, page: SITE(env) + "/m/" + m.slug + "/" },
+    games: games.map((g) => Object.assign(gameOut(env, g), { stars: stars[g.id] || { n: 0, avg: null, comments: [] } })) });
 }
 
 export async function makerEdit(env, req, b) {

@@ -179,7 +179,9 @@ test("L3. the Today card: today and the date from Intl, the time left (the scrip
   assert.match(c, /<h2 class="td-n" id="td-h"><a class="tile-name" href="\/es\/g\/[a-z0-9-]+\/" dir="auto">[^<]+<\/a><\/h2><p class="td-l" dir="auto">Guess/);
   assert.match(c, /<a class="td-play" id="td-play" href="\/es\/g\/[a-z0-9-]+\/play\/#run" data-hit data-game="[a-z0-9]+"><svg[^>]*><use href="[^"]*#i-play"><\/use><\/svg><span>Jugar<\/span><\/a><button class="td-save" type="button" aria-pressed="false" aria-label="Guardar"/);
   assert.equal((c.match(/<li class="tile td-coin/g) || []).length, 4, "the run's other four games");
-  assert.match(c, /<p class="td-k" id="td-k" dir="ltr"><b class="td-k-n" hidden><\/b><span class="td-k-sep" hidden> \/ <\/span><span class="td-k-of">5<\/span><\/p>/, "never a 0: 5 until the first game is played");
+  /* chat Hooks (H5): the ring of today's five in place of "n / 5", drawn empty; at five All played today and the dice (hidden until then) */
+  assert.match(c, /<p class="td-done" id="td-done" hidden><span class="td-done-t">[^<]+<\/span><a class="td-dice dice-fin" data-dice data-hit data-game="" aria-label="[^"]+" title="[^"]+" hidden>[\s\S]*?<\/a><\/p><span class="gr td-k" role="img" aria-label="0 \/ 5" data-of="5">/, "the ring, empty, and its done line hidden");
+  assert.equal((c.match(/<circle class="gr-s"/g) || []).length, 5, "five steps");
   assert.ok(t.indexOf('class="td-c"') < t.indexOf('id="row-mine"') && t.indexOf('id="row-mine"') < t.indexOf("row-spaces") && t.indexOf("row-spaces") < t.indexOf('class="row row-lg"') && t.indexOf('class="row row-lg"') < t.indexOf('class="row row-kind"'), "Today, Yours, Lists, From Logicers, the kinds");
   assert.ok(t.indexOf('class="lede lede-foot"') > t.indexOf('class="row row-wanted"'), "the line for Google at the foot");
   assert.match(t, /<a class="run run-x" id="run"/, "the fixed Play, shown by the script only while the card is out of view");

@@ -9,11 +9,13 @@
    (the line and description's second half where the page has a game that is not daily) join it: 59 keys, English in every file
    until the words chats write them (notes/words-beyond.md).
    Chat Polish, 9 Dec 2026 (claude/play-stay-9dec.md, D2): f.first, the add sheet's line under the link ("Games you can play here
-   come first. The others go lower."), joins it after f.link: 60 keys, English in a file until its words are written. */
+   come first. The others go lower."), joins it after f.link: 60 keys, English in a file until its words are written.
+   Chat Hooks, 12 Dec 2026 (claude/play-shape-11dec.md): top (the head of the Top row, after new) and c.comment (the comment field of a
+   game's page, after report) join it: 62 keys, English in a file until its words are written. */
 export const PAGE_SET = ["play_word", "by", "seo.lede", "add", "search", "dice", "f.lang", "close",
-  "from_logicers", "more", "new", "mine", "star", "streak_n", "run", "run_done", "today_n", "total_n",
+  "from_logicers", "more", "new", "top", "mine", "star", "streak_n", "run", "run_done", "today_n", "total_n",
   "cat.words", "cat.numbers", "cat.maps", "cat.knowledge", "cat.music", "cat.screen", "cat.sport", "cat.other", "wanted",
   "f.link", "f.first", "f.kind", "f.daily", "f.name", "f.email", "f.optional", "f.send", "f.thanks", "f.e_link", "f.e_here", "f.e_busy",
-  "play", "open_site", "anytime", "report", "yours_q", "claim", "nf", "about",
+  "play", "open_site", "anytime", "report", "c.comment", "yours_q", "claim", "nf", "about",
   "seo.daily", "seo.desc", "seo.more", "seo.words_t", "seo.words_d",
   "seo.kind.words", "seo.kind.numbers", "seo.kind.maps", "seo.kind.knowledge", "seo.kind.music", "seo.kind.screen", "seo.kind.sport", "seo.kind.other"];

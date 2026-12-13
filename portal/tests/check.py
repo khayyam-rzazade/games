@@ -160,8 +160,8 @@ he fa ur (right to left) and de fi ta (long words), at 320, 390 and 1280, light 
 device (the row under Yours, New list first and a button); New list's sheet (it opens on the name; no game: marked, nothing sent; the
 search in another language and the page's own; three games; an arrow moves one); Save makes the list and shows its edit link once, the
 key out of the address; the list's page as its maker sees it (which buttons, today's ring); Join, a play marked in the table, a line of
-the table open; Share, Embed, Edit and Delete's question, the focus back each time; the language's page again with the list beside New
-list, drawn at once while /api/sp/few waits (nothing below moves, no layout shift); a game's page with add to a list, the game put in;
+the table open; Share, Embed, Edit and Delete's question, the focus back each time; the language's page again with the list first in
+Yours' line (chat Hooks), drawn at once while /api/sp/few waits (nothing below moves, no layout shift); a game's page with add to a list, the game put in;
 the embed at 360 x 280 (one link, it fits, nothing cut). Each place: nothing cut, wider than its box or the screen, every action 44 px
 at least, no plain text link, a name for every control, no CSP or script error, and where it says so with words half as long again.
 Then a list's run of three games that play inside, in two languages: Next game on each inside page, back to the list, all played
@@ -4331,7 +4331,7 @@ LOOK_TARGETS = r"""
 () => {
   const vis = (e) => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && !e.closest('[hidden], dialog:not([open]), template') && s.position !== 'absolute' || (r.width > 2 && e.matches('.tile-star, .tile-sp, .sheet-x') && !e.closest('[hidden], dialog:not([open])')); };
   const out = [];
-  for (const e of document.querySelectorAll('.row-spaces .sp-plus-b, .space-acts .btn, .space-acts .game-star, .sp-acts .btn, .sp-foot .btn, .sp-m-b, .sp-kick, .game-sp, dialog.sheet-sp[open] :is(button, select, a.btn, input:not([type=checkbox]))')) {
+  for (const e of document.querySelectorAll('.row-spaces .sp-plus-b, #row-mine .space-a, .space-acts .btn, .space-acts .game-star, .sp-acts .btn, .sp-foot .btn, .sp-m-b, .sp-kick, .game-sp, dialog.sheet-sp[open] :is(button, select, a.btn, input:not([type=checkbox]))')) {
     if (!vis(e) || e.closest('.vh')) continue;
     const r = e.getBoundingClientRect();
     if (r.width < 43.5 || r.height < 43.5) out.push((e.className.baseVal !== undefined ? e.className.baseVal : e.className) + ' ' + Math.round(r.width) + 'x' + Math.round(r.height));
@@ -4532,16 +4532,18 @@ def section_look_pages(b, marked):
                     if w == 390: pg.screenshot(path=f"{SHOTS}/{tag}-{k}.png")
                     pg.keyboard.press("Escape"); pg.wait_for_timeout(200)
                     ok(pg.evaluate(f"document.activeElement && document.activeElement.getAttribute('data-sp')") == k, f"25 {tag}: {k}: the focus goes back")
-                # -- the language's page with the device's list: beside New list, drawn at once (nothing moves when the answer comes)
+                # -- the language's page with the device's list: in Yours' line, first, drawn at once (nothing moves when the answer comes).
+                #    Chat Hooks, 12 Dec 2026 (Look's "Left 1"): the device's lists left the Lists row, which showed only after the page had drawn.
                 pg.route("**/api/sp/few*", lambda r: (time.sleep(1.2), r.continue_()))
                 pg.goto(url(f"/{lang}/"), wait_until="domcontentloaded"); pg.wait_for_timeout(300)
-                early = pg.evaluate("[document.querySelectorAll('.row-spaces .space-own').length, Math.round(document.querySelector('.row-lg, .row-kind').getBoundingClientRect().top)]")
+                early = pg.evaluate("[document.querySelectorAll('#row-mine .space-own').length, Math.round(document.querySelector('.row-lg, .row-kind').getBoundingClientRect().top), document.querySelector('.row-spaces').hidden]")
                 pg.wait_for_timeout(2000)
-                late = pg.evaluate("[document.querySelectorAll('.row-spaces .space-own').length, Math.round(document.querySelector('.row-lg, .row-kind').getBoundingClientRect().top)]")
+                late = pg.evaluate("[document.querySelectorAll('#row-mine .space-own').length, Math.round(document.querySelector('.row-lg, .row-kind').getBoundingClientRect().top), document.querySelector('.row-spaces').hidden]")
                 shifts = [s for s in pg.evaluate(SHIFTS) if any(re.search(r"row|tile|space", x) for x in s["src"])]
-                ok(early[0] >= 1 and early == late, f"25 {tag}: the device's list beside New list at once; the rows below do not move", [early, late])
+                ok(early[0] >= 1 and early == late, f"25 {tag}: the device's list in Yours' line at once; the rows below do not move", [early, late])
                 ok(not shifts, f"25 {tag}: no layout shift from the lists", shifts)
-                ok(pg.evaluate("(c) => [...document.querySelectorAll('.row-spaces li')].map(l => l.className.includes('space-own') ? 'own' : l.className.includes('sp-plus') ? 'plus' : 'f').slice(0, 2).join()", code) == "plus,own", f"25 {tag}: New list, then the device's own")
+                ok(pg.evaluate("(c) => { const li = document.querySelector('#row-mine .mine-l > li:not([hidden])'); return !!li && li.dataset.space === c && li.querySelector('a.space-a').getAttribute('href') === '/s/' + c + '/#play' && !!li.querySelector('a.space-a').getAttribute('aria-label'); }", code), f"25 {tag}: Yours' line starts with the device's list, a named link that plays it")
+                ok(not pg.query_selector(".row-spaces .space-own"), f"25 {tag}: the Lists row holds no list of the device's")
                 look_check(pg, f"25 {tag} row with a list", stretch=True)
                 pg.unroute("**/api/sp/few*")
                 if w in (390, 1280): pg.screenshot(path=f"{SHOTS}/{tag}-row.png")
@@ -4644,10 +4646,12 @@ def section_shape(b):
     f = pg.evaluate("""(() => { const R = (s) => { const e = document.querySelector(s); return e ? e.getBoundingClientRect() : null; };
       const row = [...document.querySelectorAll('.row-lg, .row-kind, .row-all')].map((e) => e.getBoundingClientRect()).filter((r) => r.height)[0];
       return { card: R('.td-c').bottom, row: row ? row.top : 9999, left: document.querySelector('.td-left-t').textContent, rel: document.querySelector('.td-rel').textContent,
-        coins: document.querySelectorAll('.td-coin').length, run: getComputedStyle(document.getElementById('run')).display, k: document.querySelector('.td-k').innerText }; })()""")
+        coins: document.querySelectorAll('.td-coin').length, run: getComputedStyle(document.getElementById('run')).display, k: document.querySelector('.td-k').getAttribute('aria-label'),
+        on: document.querySelectorAll('.td-k .gr-s.is-on').length, of: document.querySelector('.td-k').dataset.of }; })()""")
     ok(f["card"] < 844 and f["row"] < 844 - 60, "26 /es/ 390x844: the first screen holds the Today card and the start of the first row", f)
     ok(re.search(r"\d", f["left"] or "") and f["rel"].strip(), "26 /es/: today and the time left are written", f)
-    ok(re.fullmatch(r"[2-5]", f["k"].strip() or "") and f["coins"] == int(f["k"].strip()) - 1, "26 /es/: the run's other games beside the game of the day, and their number (five at most, no 0)", f)
+    # chat Hooks (H5): the ring of today's five in place of "n / 5": five steps, none filled before a game
+    ok(1 <= f["coins"] <= 4 and f["of"] == "5" and f["on"] == 0 and f["k"].replace(" ", "") == "0/5", "26 /es/: the run's other games beside the game of the day, and the ring of today's five, empty", f)
     ok(f["run"] == "none", "26 /es/: no fixed Play while the Today card shows", f)
     pg.mouse.wheel(0, 1600); pg.wait_for_timeout(600)
     ok(pg.evaluate("getComputedStyle(document.getElementById('run')).display !== 'none' && document.body.classList.contains('today-off')"), "26 /es/: the fixed Play once the card is out of view")
@@ -4657,7 +4661,8 @@ def section_shape(b):
     n = len(ctx.pages); pg.click(".td-play"); pg.wait_for_timeout(1200)
     if len(ctx.pages) > n: ctx.pages[-1].close()
     pg.goto(url("/es/") + "&t=1", wait_until="networkidle"); pg.wait_for_timeout(600)
-    ok(pg.evaluate("document.querySelector('.td-k').innerText").replace(" ", "") == "1/" + f["k"].strip() and "tile-tick" in (pg.get_attribute(f'li.tile[data-game="{gid}"]', "class") or "tile-tick"), "26 /es/: after the game of the day the card says 1 / n", pg.evaluate("document.querySelector('.td-k').innerText"))
+    ring = pg.evaluate("[document.querySelector('.td-k').getAttribute('aria-label'), document.querySelectorAll('.td-k .gr-s.is-on').length]")
+    ok(ring[0].replace(" ", "") == "1/5" and ring[1] == 1 and "tile-tick" in (pg.get_attribute(f'li.tile[data-game="{gid}"]', "class") or "tile-tick"), "26 /es/: after the game of the day the ring has one step (chat Hooks)", ring)
     clean(pg, "26 today"); ctx.close()
     # the home: the claim, the visitor's language as a card, Most played today, its Search
     ctx, pg = new(b, 390, locale="es-ES"); ctx.set_extra_http_headers({"Accept-Language": "es-ES,es;q=0.9"})

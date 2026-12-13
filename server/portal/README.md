@@ -530,6 +530,30 @@ Polish (chat Polish, 9 Dec 2026; `test/test_polish.mjs`, 11): `f.first` under th
   a topic's and a game's page draw `#run-f` from today's `portal.run`; all of them go while a sheet is open.
 - **Play that leaves Play** (S8) shows the arrow `i-out` on a game's page.
 
+## Hooks (chat Hooks, 12 Dec 2026; claude/play-shape-11dec.md)
+
+Khayyam, 11 Dec: "a more proper evaluation", stars and comments; rows that change by themselves; a daily goal. Tests: `test/test_hooks.mjs`
+(17). Words: `c.comment` and `top` (both in the page set; English until Words A and B). Rules and limits: `src/stars.js`.
+- **Look's "Left 1"**: the device's own and joined lists are 44 px coins at the start of Yours' line (`portal.js paintLists`), so nothing
+  moves when they come; the Lists row is the Worker's alone (New list and the featured lists), never shown or hidden by the script.
+- **Stars** (H1): `POST /api/rate { game, id, n }`, one rating a device and game (a keyed hash; a new tap replaces it), only after a counted
+  play this UTC week (`wseen`, as the vote); `games.rate_n` and `rate_sum` follow. The average shows from `RATE_SHOW` (5) ratings, one
+  decimal in the language's digits (`pages.js rateText`): on a card beside the name, on the game's page, in search (an eighth place in
+  `/api/<lang>/names`), in `/api/<lang>/games` (`rate`). The number of ratings never shows on a page.
+- **Comments** (H2): the game's page has a soft card under the buttons: five stars of 52 px, then (after a star) the comment
+  (`c.comment`, 1 to 200), a name (optional, 20) and Send; the comments newest first, five and More (`GET /api/comments?g=`). Each has
+  Report (`/api/comment/report`: two devices hide it until the admin's Show again) and, on the device that wrote it, Delete
+  (`/api/comment/delete`, the keyed hash matches). The blocklist, the lists' name rule, no link, no @, no 7 digits; one a UTC day a device
+  and game. Each new one writes a queue card (filter Comments; `POST /admin/comment` done, hide, show, delete). About `#stars`.
+- **Stars after a game** (H3): on the inside page's Next game, a sheet (`#sheet-rate`): the icon and name, five stars of 60 px, Close,
+  Next game; asked once a game and two a day at most, never where this device rated, never on Logicers' own (`portal.js rsWants`).
+- **New and Top** (H4): after From Logicers (`db.js newRow`, `topRow`): listed in the last 14 days (hidden under 3); the week's plays x
+  average / 3 where the average shows, the games that play here first (hidden under 6). `.row-auto`, not `.row-kind`.
+- **The ring of today's five** (H5): `pages.js goalRing`, filled by `portal.js paintGoal` for the games played today on this device (any
+  game): in the Today card (in place of "n / 5"; at five All played today and the dice), on the fixed pill, in the inside bar.
+- **On Google** (H6): `aggregateRating` in a game page's VideoGame where the average shows (its count stays in the data).
+- **The maker's form** (H7): `/api/maker` gives each game `stars: { avg, n, comments }`; `maker.js starsPart` shows them, to the maker only.
+
 ## Is every listed game alive? (chat Alive, 30 Nov 2026; claude/play-big-29nov.md)
 
 `node scripts/alive.mjs` (from the Mac; `--hide`, `--yes`, `--langs es,fr`, `--all`, `--to <address>`) opens every listed game as
@@ -835,7 +859,8 @@ that answered 429 or 503 to the nightly look (`throttled`: the host, the nights 
 days after the last. A sender's name and email
 stay while the game may be listed and go 90 days after it is rejected, hidden or dead (at once with a delete). Lists (chat Lists): see
 Lists above (a list's words and games, its members' names and the keyed hashes of their tokens and its key, the days they played, this
-month and the last).
+month and the last). Stars and comments (chat Hooks): each rating with the keyed hash of (device, game); each comment's words, name, UTC
+day and that keyed hash, its reports' keyed hashes; kept while the comment and the game are (`src/stars.js`).
 
 ## A new language
 

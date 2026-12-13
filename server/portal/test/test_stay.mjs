@@ -85,7 +85,8 @@ test("S4–S6. the language's page: Yours always with its + coins; Play with its
   assert.ok(mine, "Yours: not hidden");
   assert.equal((mine[0].match(/<li class="tile sp-plus mine-plus"><button class="mine-plus-b" type="button" data-pick aria-label="Buscar"/g) || []).length, 3, "three + coins (the Yours line of chat Look)");
   /* chat Look: the run's Play left Yours: the Today card's, and a fixed pill while the card is out of view */
-  assert.match(t, /<a class="run run-x" id="run"[^>]*>[\s\S]*?<span class="run-w">Jugar<\/span><span class="run-t"><\/span><\/a>/, "Play, with its word");
+  /* chat Hooks (H5): the count is the ring of today's five (its numbers stay for screen readers) */
+  assert.match(t, /<a class="run run-x" id="run"[^>]*>[\s\S]*?<span class="run-w">Jugar<\/span><span class="run-t vh"><\/span><span class="gr run-gr" role="img"[\s\S]*?<\/span><\/a>/, "Play, with its word");
   assert.match(t, /<a class="run run-dice dice-fin run-x" data-dice data-hit data-game=""[^>]*hidden>/, "a Random game for All played");
   assert.match(mine[0], /<button class="mine-share" type="button" data-sp-share aria-label="[^"]+" title="[^"]+" hidden>/, "Share: a list of Yours");
   assert.match(t, /<section class="row row-spaces" aria-labelledby="h-spaces" hidden>/, "Lists: hidden with no list");

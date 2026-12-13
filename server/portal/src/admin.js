@@ -15,6 +15,9 @@
                   the claim links' keyed hashes are kept when the list is shown; chat J, stage 4) | all (every game but
                   Logicers', newest first); 20 cards
                   a page, before: the "next" of the last answer
+          comments (chat Hooks, 12 Dec 2026): the comments with an open card (each new one; one hidden by two reports), oldest card
+                  first; each card { comment: true, id, game, gameName, lang, name, text, made, state, kept, reports, page, rows };
+                  POST /admin/comment acts on one (src/stars.js)
           lists (chat Lists, 7 Dec 2026): the lists with an open card (made, edited, report), then the featured, then the hidden;
                   each card { space: true, code, name, line, maker, lang, games, members, join, state, featured, made, edited,
                   opened, page, rows }; POST /admin/space acts on one (src/spaces.js)
@@ -73,6 +76,7 @@ import { linkOk, norm, site, originOf } from "./check.js";
 import { searchesData } from "./search.js";
 import { isTopic, TOPIC_MAX } from "./topics.js";
 import { spaceCards, spaceOpen, spaceAct } from "./spaces.js";
+import { commentCards, commentOpen, commentAct, gameGoneStmts } from "./stars.js";
 import { studioAct } from "./studio_in.js";
 
 export const ACTIONS = ["list", "reject", "leave", "show", "edit", "done", "hide", "delete", "nocrown", "pic_ok", "pic_no", "pic_off", "told", "frame_off", "frame_on"];
@@ -170,7 +174,7 @@ async function pick(env, filter, from) {
      FROM games g JOIN queue q ON q.game = g.id AND q.done = 0 AND q.kind = 'add'
      AND (q."by" IS NULL OR q."by" <> 'left') WHERE g.status = 'waiting' GROUP BY g.id ORDER BY flagged, first LIMIT ? OFFSET ?`, lim, from);
 }
-export const FILTERS = ["todo", "left", "reports", "dead", "edits", "tell", "all", "numbers", "searches", "lists"];
+export const FILTERS = ["todo", "left", "reports", "dead", "edits", "tell", "all", "numbers", "searches", "lists", "comments"];
 
 export async function adminQueue(env, req, b) {
   const who = await role(env, req, b);
@@ -180,7 +184,7 @@ export async function adminQueue(env, req, b) {
   if (filter === "tell" && who !== "admin") return bad("admin_only", 403);          // emails: Khayyam only
   if (filter === "searches" && who !== "admin") return bad("admin_only", 403);      // what people searched for: Khayyam only (chat S)
   const from = Number.isInteger(b.before) && b.before > 0 ? b.before : 0;
-  const games = filter === "numbers" || filter === "searches" || filter === "lists" ? [] : await pick(env, filter, from);
+  const games = filter === "numbers" || filter === "searches" || filter === "lists" || filter === "comments" ? [] : await pick(env, filter, from);
   const [todo, left, reports, dead, edits] = (await env.DB.batch([
     st(env, "SELECT COUNT(DISTINCT q.game) AS n FROM queue q JOIN games g ON g.id = q.game WHERE q.done = 0 AND q.kind = 'add' AND (q.\"by\" IS NULL OR q.\"by\" <> 'left') AND g.status = 'waiting'"),
     st(env, "SELECT COUNT(*) AS n FROM games g WHERE g.status = 'left' OR EXISTS (SELECT 1 FROM queue q WHERE q.game = g.id AND q.done = 0 AND q.\"by\" = 'left')"),
@@ -188,8 +192,9 @@ export async function adminQueue(env, req, b) {
     st(env, "SELECT COUNT(DISTINCT game) AS n FROM queue WHERE done = 0 AND kind IN ('dead', 'moved', 'blocked', 'check') AND (\"by\" IS NULL OR \"by\" <> 'left')"),
     st(env, "SELECT COUNT(DISTINCT game) AS n FROM queue WHERE done = 0 AND kind IN ('edit', 'pic') AND (\"by\" IS NULL OR \"by\" <> 'left')"),
   ])).map((r) => (rowsOf(r)[0] || { n: 0 }).n);
-  const open = { todo, left, reports, dead, edits, lists: await spaceOpen(env) };
+  const open = { todo, left, reports, dead, edits, lists: await spaceOpen(env), comments: await commentOpen(env) };
   if (filter === "lists") return json(Object.assign({ ok: true, role: who, filter, open }, await spaceCards(env, from)));   // chat Lists: a list's cards
+  if (filter === "comments") return json(Object.assign({ ok: true, role: who, filter, open }, await commentCards(env, from)));   // chat Hooks: a comment's cards
   if (who === "admin") open.tell = (await one(env, `SELECT COUNT(*) AS n FROM games g WHERE g.status = 'listed' AND g.source <> 'logicers' AND g.maker_id IS NULL
      AND g.told_at IS NULL AND g.listed_at >= ? AND EXISTS (SELECT 1 FROM adds a WHERE a.game = g.id AND a.email <> '')`, clock() - TELL_DAYS * DAY)).n;
   const shown = games.slice(0, PAGE), list = await cards(env, shown, who);
@@ -206,6 +211,14 @@ export async function adminSpace(env, req, b) {
   const who = await role(env, req, b);
   if (who instanceof Response) return who;
   return spaceAct(env, who, b);
+}
+
+/* POST /admin/comment { key, comment, action } (chat Hooks, 12 Dec 2026; src/stars.js commentAct): done (both keys); hide, show (the
+   admin clears it: reports no longer hide it), delete (the admin key) */
+export async function adminComment(env, req, b) {
+  const who = await role(env, req, b);
+  if (who instanceof Response) return who;
+  return commentAct(env, who, b);
 }
 
 /* POST /admin/studio { key, dry? } (chat Own, 7 Dec 2026; src/studio_in.js studioAct): the admin key only. dry shows what tonight's
@@ -351,7 +364,7 @@ export async function adminAct(env, req, b) {
     close(who);
   } else if (b.action === "delete") {
     await env.DB.batch(["adds", "reports", "queue", "counts", "pics", "tokens", "tags"].map((t) => st(env, `DELETE FROM ${t} WHERE game = ?`, g.id))
-      .concat([st(env, "DELETE FROM games WHERE id = ?", g.id),
+      .concat(gameGoneStmts(env, g.id), [st(env, "DELETE FROM games WHERE id = ?", g.id),
         /* a maker left with no game goes too, so its key opens nothing (chat Q, 23 Nov 2026: the claim test's third note) */
         st(env, "DELETE FROM makers WHERE id = ? AND NOT EXISTS (SELECT 1 FROM games WHERE maker_id = ?)", g.maker_id || "", g.maker_id || ""),
         st(env, `INSERT INTO queue (kind, game, text, made, done, "by") VALUES ('act', NULL, ?, ?, ?, ?)`, "delete " + g.id + " " + g.lang + " " + g.norm, now, now, who)]));

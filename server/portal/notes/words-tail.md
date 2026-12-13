@@ -28,7 +28,8 @@ middle level where a language has three); very simple.
 | close | the × of every sheet, for screen readers | 12 | "Close" |
 | from_logicers | the head of the first row (Logicers' own games) | 22 | "From Logicers" |
 | more | at the end of a full row, a link to the whole kind | 14 | "More" |
-| new | the ribbon on a game's coin for its first week | 10 | "New" |
+| new | the ribbon on a game's coin for its first week; also the head of the New row on a language page (games listed in the last 14 days) | 10 | "New" |
+| top | the head of a row on the language page: the games played most these 7 days, the best rated first among equals (chat Hooks, 12 Dec 2026; `claude/play-shape-11dec.md` H4) | 14 | "Top": a short heading, as a chart or a shop says it ("Top", "Most played"), one or two words |
 | mine | the head of the device's own row (saved and played games) | 18 | "Your games" / "Yours" |
 | star | the bookmark that keeps a game in that row, for screen readers | 14 | "Save" |
 | streak_n | beside the flame in that row: days played in a row (from 1) | 28 | "{n} days in a row", each form below |
@@ -53,7 +54,8 @@ middle level where a language has three); very simple.
 | play | the big button on a game's page | 12 | "Play" as a verb, an order to the player (the game's own button word, Android "Play") |
 | open_site | the small arrow beside Play: opens the game on its own site | 30 | "Open its own site" |
 | anytime | a game's page, under its line, only for a game that is not daily (chat Beyond, 3 Dec 2026; `notes/words-beyond.md`) | 24 | "Play any time": this game has no puzzle of the day; you can play it whenever you like. Not "Not daily" (that is a complaint) |
-| report | a game's page: the button that opens the report sheet (its reasons stay English) | 14 | "Report" |
+| report | a game's page: the button that opens the report sheet (its reasons stay English); also the flag on a comment | 14 | "Report" |
+| c.comment | a game's page, under its stars: the label of the field where a player writes a short comment on the game (chat Hooks, 12 Dec 2026; H2) | 18 | "Comment": a noun, the label of a text field (what you write there), not an order |
 | yours_q | a game's page, under the game: "Your game?" then Claim, or "Write to" and our email | 40 | "Your game? Write to". Must start with the question and its own question mark (? ？ ؟ ;), the part after it ends where the email follows |
 | claim | the pill after "Your game?" (and in the add sheet for a listed game) | 14 | "Claim" (Google Business Profile's word in the language, or "It's mine") |
 | nf | the 404 page, and search with no result | 30 | "Nothing here." |
@@ -65,7 +67,7 @@ middle level where a language has three); very simple.
 | seo.words_d | the Words page's description for Google | 160 | "Daily word games in Icelandic, like Wordle. Free, no sign-up, a new puzzle every day." (names the language itself) |
 | seo.kind.words … seo.kind.other | each kind page's line under its name, and its description for Google | 160 | "Daily word games in Icelandic: a new game every day. Free, no sign-up." One per kind, each different, no mark, no "Wordle" |
 
-That is 60 keys (`src/pageset.js`, `PAGE_SET`; 56 until chat Beyond added `f.daily`, `anytime` and `seo.more` on 3 Dec 2026, 59 until chat Polish added `f.first` on 9 Dec 2026): the doc's `play_word by from_logicers play new mine more today_n total_n cat.* wanted
+That is 62 keys (chat Hooks added `top` and `c.comment` on 12 Dec 2026; before that 60) (`src/pageset.js`, `PAGE_SET`; 56 until chat Beyond added `f.daily`, `anytime` and `seo.more` on 3 Dec 2026, 59 until chat Polish added `f.first` on 9 Dec 2026): the doc's `play_word by from_logicers play new mine more today_n total_n cat.* wanted
 add f.* search nf seo.* line` (the line is `seo.lede`), plus what else these pages show: `dice close star streak_n run run_done`
 (the head and the Yours row), `open_site report yours_q claim` (a game's page) and `about` (the foot). Left out on purpose:
 `players_today` (not shown while the numbers are hidden), `en_chip` ("EN" in every language), `vote` and `gotw` (the vote is out),

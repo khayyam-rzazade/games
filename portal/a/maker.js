@@ -237,11 +237,39 @@
     inp.addEventListener("input", function () { inp.removeAttribute("aria-invalid"); });
     a.appendChild(f);
     if (g.status === "listed") a.appendChild(framePart(g));
+    if (g.stars && (g.stars.n || (g.stars.comments || []).length)) a.appendChild(starsPart(g));
     a.appendChild(logoForm(g));
     if (g.badge) a.appendChild(badgePart(g));
     return a;
   }
 
+  /* the game's stars, to its maker only (chat Hooks, 12 Dec 2026; H7): the average (one decimal), how many rated it, and its newest
+     comments as text. The pages never show the number of ratings; this form does. Numbers only, and c.comment over the comments. */
+  function starsPart(g) {
+    var s = g.stars, box = el("section", "maker-stars"), top = el("p", "maker-stars-n");
+    var rf = null; try { rf = new Intl.NumberFormat(D.nt || D.tag || "en", { minimumFractionDigits: 1, maximumFractionDigits: 1 }); } catch (e) { rf = null; }
+    top.setAttribute("dir", "ltr");
+    if (s.n) {
+      top.appendChild(icon("i-rate"));
+      top.appendChild(el("b", "maker-stars-v", typeof s.avg === "number" ? (rf ? rf.format(s.avg) : s.avg.toFixed(1)) : ""));
+      top.appendChild(el("span", "maker-stars-c", "· " + fmt(s.n)));
+      box.appendChild(top);
+    }
+    if ((s.comments || []).length) {
+      box.appendChild(el("h3", "maker-stars-h", w("c.comment")));
+      var ol = el("ol", "cms maker-cms");
+      s.comments.forEach(function (c) {
+        var li = el("li", "cm"), h = el("p", "cm-h"), t = el("p", "cm-t", c.text), d = new Date(c.made), tm = el("time", "cm-d");
+        if (c.name) { var nm = el("b", "cm-n", c.name); nm.setAttribute("dir", "auto"); h.appendChild(nm); }
+        tm.setAttribute("datetime", d.toISOString().slice(0, 10));
+        try { tm.textContent = new Intl.DateTimeFormat(D.nt || D.tag || "en", { day: "numeric", month: "short", timeZone: "UTC" }).format(d); } catch (e) { tm.textContent = d.toISOString().slice(0, 10); }
+        h.appendChild(tm); t.setAttribute("dir", "auto");
+        li.appendChild(h); li.appendChild(t); ol.appendChild(li);
+      });
+      box.appendChild(ol);
+    }
+    return box;
+  }
   /* the switch under a listed game (chat Inside, 27 Nov 2026): on by default; on, players play the game inside Play Logicers where its
      site allows it, off, on its own site. It saves at once (POST /api/maker/edit { frame }); the line under it says what on means. */
   function framePart(g) {

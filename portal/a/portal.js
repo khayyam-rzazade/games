@@ -489,7 +489,7 @@
     if (!a || !done || !sec || held) return;
     m = m || readMine();
     var list = runList(), today = localDay(), r = runNext(list, m.played, today), k = r.k, next = r.next;
-    var df = $(".dice-fin");
+    var df = $(".run-x.dice-fin");                         // the pill's (the Today card's dice is its own: paintGoal)
     paintToday(list, m, today, k);
     if (list.length < 2) { a.hidden = true; done.hidden = true; if (df) df.hidden = true; return; }
     var text = k ? fmt(k) + "/" + fmt(list.length) : fmt(list.length);   // a 0 is never written
@@ -512,8 +512,8 @@
   /* the Today card (chat Look, 12 Dec 2026; L3): the other games of today's run as coins, and "n / 5" (the games of the run played
      today on this device). The coins are drawn again only when the run's games change. */
   function paintToday(list, m, today, k) {
-    var ol = $("#td-coins"), kk = $("#td-k"), g = $(".td-g");
-    if (!ol || !kk) return;
+    var ol = $("#td-coins"), g = $(".td-g");
+    if (!ol) return;
     var rest = list.filter(function (p) { return !g || p.id !== g.getAttribute("data-game"); }), ids = rest.map(function (p) { return p.id; }).join(",");
     if (ol.getAttribute("data-ids") !== ids) {
       clear(ol);
@@ -537,10 +537,8 @@
       if (on && !i && a) a.appendChild(icon("i-check", "tile-tick-i"));
       if (!on && i) i.parentNode.removeChild(i);
     });
-    var kn = $(".td-k-n", kk), ks = $(".td-k-sep", kk);       // a 0 is never written (plan 2.6): "5" until the first game, then "2 / 5"
-    kn.textContent = k ? fmt(k) : ""; kn.hidden = !k; if (ks) ks.hidden = !k;
-    $(".td-k-of", kk).textContent = fmt(list.length || 1);
     if (ol.parentNode) ol.parentNode.hidden = list.length < 2;      // a run of one game is the card itself: no band under it
+    paintGoal(m);                                             // the ring of today's five in place of "n / 5" (chat Hooks, H5)
   }
   /* the Today card's head: "today" and the date in the page's language (Intl, on this device), and the time left to the next UTC day */
   function paintTodayTime() {
@@ -595,6 +593,7 @@
   }
   function paintInside() {
     paintFix();
+    paintGoal();
     var a = $("#run");
     if (PAGE !== "inside" || !a || held) return;
     var r = null;
@@ -823,6 +822,8 @@
     }
     if (mine) { a.removeAttribute("tabindex"); a.removeAttribute("aria-hidden"); a.setAttribute("aria-label", g.name); a.setAttribute("title", g.name); }
     $(".gc-new", li).hidden = !(g.new && !g.logicers);
+    var gr = $(".gc-rate", li);                               // the average where it shows (chat Hooks), never the number of ratings
+    if (gr) { if (typeof g.rate === "number" && g.rate >= 1 && g.rate <= 5 && !g.logicers) { $(".gc-rate-v", gr).textContent = rateFmt(g.rate); gr.hidden = false; } else gr.parentNode.removeChild(gr); }
     $(".gc-en", li).hidden = !g.en;
     if (g.crown && !g.logicers) { li.classList.add("tile-crown"); $(".gc-crown", li).hidden = false; }
     var ln = $(".gc-l", li);
@@ -846,18 +847,25 @@
     return li;
   }
   var mineAsked = 0;
+  /* Yours' line shows its coins once its games and the device's lists are both in place (chat Hooks, Look's "Left 1"): a page that
+     paints before this script runs would otherwise see the "+" coins slide aside as they come. Its height is kept the whole time. */
+  var mineGot = false, listsGot = false;
+  function mineShow() {
+    var ul = $("#row-mine ul.mine-l");
+    if (ul && mineGot && listsGot) ul.classList.add("is-ready");
+  }
   function renderMine(focusAt) {
     var sec = $("#row-mine");
     if (!sec || !window.fetch) return;
     var ul = $("ul", sec), m = readMine(), ids = yoursIds(m), ask = ++mineAsked;
     function refocus() {                                    // a game taken out of Yours: the focus goes to its neighbour, or to the top
       if (typeof focusAt !== "number" || focusAt < 0) return;
-      var links = $$(".tile-a", ul), t = links[Math.min(focusAt, links.length - 1)] || $(".chip-lang, .back, .brand-a");
+      var links = $$("li:not(.space-own) > .tile-a", ul), t = links[Math.min(focusAt, links.length - 1)] || $(".chip-lang, .back, .brand-a");
       if (t) { try { t.focus({ preventScroll: true }); } catch (e) { t.focus(); } }
     }
     /* chat Stay, 9 Dec 2026 (S4): the row stays; its "+" coins stay after the games (three with none, one with any) */
-    var plus = $$("li.mine-plus", ul), keep = function (n) { $$("li:not(.mine-plus)", ul).forEach(function (li) { ul.removeChild(li); }); plus.forEach(function (p, i) { p.hidden = n ? i > 0 : false; }); sec.hidden = false; };
-    if (!ids.length) { keep(0); paintShare(); refocus(); return; }
+    var plus = $$("li.mine-plus", ul), keep = function (n) { $$("li:not(.mine-plus):not(.space-own)", ul).forEach(function (li) { ul.removeChild(li); }); plus.forEach(function (p, i) { p.hidden = n ? i > 0 : false; }); sec.hidden = false; };
+    if (!ids.length) { keep(0); paintShare(); refocus(); mineGot = true; mineShow(); return; }
     window.fetch("/api/" + encodeURIComponent(LANG) + "/games?ids=" + ids.join(","), { credentials: "omit" })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) {
@@ -871,8 +879,9 @@
         paintTicks(m);
         fitMark();
         refocus();
+        mineGot = true; mineShow();
       })
-      .catch(function () { /* the row stays as it was */ });
+      .catch(function () { mineGot = true; mineShow(); /* the row stays as it was */ });
   }
   /* Share in Yours' head (chat Stay, S6): a list of Yours' games that play here, made in one step */
   function paintShare() { var b = $("[data-sp-share]"); if (b) b.hidden = !$("#row-mine li.tile[data-inside]:not(.tile-lg)"); }
@@ -1262,7 +1271,8 @@
           var lg = SAFE.test(x[1] || ""), kind = KIND_OK.test(x[4] || "") ? x[4] : "other";
           if (!lg && !/^[a-z0-9-]{1,64}$/.test(x[1] || "")) return;
           list.push({ i: i, f: foldGame(x[2], x[3], W["cat." + kind], LANG), g: { id: x[0], slug: lg ? "" : x[1], url: lg ? x[1] : "", name: x[2], kind: kind,
-            ring: ringOf(x[0]), logicers: lg, en: lg && en, pic: lg ? null : x[5], logo: lg ? x[5] : null, inside: !lg && x[6] === 1 ? "/" + LANG + "/g/" + x[1] + "/play/" : "" } });
+            ring: ringOf(x[0]), logicers: lg, en: lg && en, pic: lg ? null : x[5], logo: lg ? x[5] : null, inside: !lg && x[6] === 1 ? "/" + LANG + "/g/" + x[1] + "/play/" : "",
+            rate: !lg && typeof x[7] === "number" ? x[7] : null } });   // the average where it shows (chat Hooks)
         });
         findList = list;
         findRun();
@@ -1694,35 +1704,36 @@
     cells.forEach(function (c) { box.appendChild(c); });
     return box;
   }
-  /* one tile of the row (a Play tile: the coin and the name under it, one link to the list). A list of this device's own or one it
-     joined opens to play (chat Playlist, 8 Dec 2026: "everyday i open the list and just play it"): /s/<code>/#play goes straight into
-     the first game of today not played yet (space.js); the list's page is one tap back from there */
+  /* a list of this device's own or one it joined, as a 44 px coin in Yours' line (chat Hooks, 12 Dec 2026, Look's "Left 1": in the Lists
+     row it showed only after the page had drawn, and the rows under it moved). Its coin is the list's coins in one, in the list's ring
+     colour; one link, named by the list. It opens to play (chat Playlist, 8 Dec 2026: "everyday i open the list and just play it"):
+     /s/<code>/#play goes straight into the first game of today not played yet (space.js); the list's page is one tap back from there */
   function spTile(code, v) {
-    var li = doc.createElement("li"), a = doc.createElement("a"), nm = doc.createElement("a"), vh = doc.createElement("span");
+    var li = doc.createElement("li"), a = doc.createElement("a");
     var name = v && typeof v.name === "string" ? v.name : "";
-    li.className = "tile " + ringOf(code) + " is-0 space-tile space-own" + (name ? "" : " is-wait");
+    li.className = "tile " + ringOf(code) + " is-0 space-tile space-own mine-sp" + (name ? "" : " is-wait");
     li.setAttribute("data-space", code);
     a.className = "tile-a space-a"; a.href = "/s/" + code + "/#play";
+    a.setAttribute("aria-label", name || W["sp.lists"] || ""); a.setAttribute("title", name || W["sp.lists"] || "");
+    a.setAttribute("dir", "auto");
     a.appendChild(spMosaic(v ? v.c : [], v ? v.n : 0));
-    vh.className = "vh"; vh.setAttribute("dir", "auto"); vh.textContent = name; a.appendChild(vh);
-    nm.className = "tile-name space-t"; nm.href = "/s/" + code + "/#play"; nm.tabIndex = -1; nm.setAttribute("aria-hidden", "true"); nm.setAttribute("dir", "auto"); nm.textContent = name || " ";
-    li.appendChild(a); li.appendChild(nm);
+    li.appendChild(a);
     return li;
   }
   var spAsked = 0;
   function paintLists(fresh) {
-    var sec = $(".row-spaces"), ul = sec && $("ul.spaces", sec);
-    if (!ul) return;
-    var codes = listCodes(readLists()), cache = readCache(), plus = $("li.sp-plus", ul);
+    /* the device's lists sit at the start of Yours' line on a language's page (chat Hooks: Look's "Left 1"), so nothing moves when
+       they come; the Lists row keeps what the Worker drew (New list and the language's featured lists) and is never shown or hidden here */
+    var ul = PAGE === "lang" ? $("#row-mine ul.mine-l") : null;
+    if (!ul) { listsGot = true; mineShow(); return; }
+    var codes = listCodes(readLists()), cache = readCache();
     $$("li.space-own", ul).forEach(function (li) { ul.removeChild(li); });
-    codes.slice().reverse().forEach(function (c) {             // after New list, in the row's order
-      var at = plus ? plus.nextSibling : ul.firstChild;
-      var feat = $('li.space-tile:not(.space-own) a.space-a[href="/s/' + c + '/"]', ul), fli = feat && closest(feat, "li");
-      if (fli) { ul.insertBefore(fli, at); return; }        // a featured list of this device's own: once, first
+    var at = ul.firstChild;
+    codes.forEach(function (c) {                              // first, in the device's order
       if (cache[c] && cache[c].gone) return;
       ul.insertBefore(spTile(c, cache[c]), at);
     });
-    sec.hidden = !$("li:not(.sp-plus)", ul);                 // chat Stay (S6): only where there is a list to show
+    listsGot = true; mineShow();
     if (!fresh || !codes.length || !window.fetch) return;
     var ask = ++spAsked;
     window.fetch("/api/sp/few?c=" + codes.join(","), { credentials: "omit" })
@@ -1794,9 +1805,211 @@
     runNext: runNext, yoursIds: yoursIds, readLists: readLists, saveLists: lsSave, readCache: readCache, keepCache: keepCache, spMosaic: spMosaic,
     spCoin: spCoin, letters: letters, paintLists: paintLists, paintSpAdd: paintSpAdd, hold: function (on) { held = !!on; }, mePush: mePush, played: played };
 
+  /* ---- stars, comments and the ring of today's five (chat Hooks, 12 Dec 2026; claude/play-shape-11dec.md H1-H3, H5) ---- */
+  var RF = null;
+  try { RF = new Intl.NumberFormat(D.nt || TAG, { minimumFractionDigits: 1, maximumFractionDigits: 1 }); } catch (e) { RF = null; }
+  function rateFmt(v) { return RF ? RF.format(v) : Number(v).toFixed(1); }
+  /* what this device rated (game -> 1..5), the games it was asked about after a game, its own comments: kept here only */
+  function readObj(k) { var o = null; try { o = JSON.parse(get(k) || "null"); } catch (e) { o = null; } return o && typeof o === "object" && !Array.isArray(o) ? o : {}; }
+  function keepObj(k, o, max) { var ks = Object.keys(o); if (ks.length > max) ks.slice(0, ks.length - max).forEach(function (x) { delete o[x]; }); put(k, JSON.stringify(o)); }
+  function rated(id) { var n = readObj("portal.rated")[id]; return n >= 1 && n <= 5 ? n : 0; }
+  function keepRated(id, n) { var o = readObj("portal.rated"); delete o[id]; o[id] = n; keepObj("portal.rated", o, 600); }
+  function playedWeek(id) { var m = readMine(); return m.week.w === utcWeek() && m.week.ids.indexOf(id) >= 0; }
+  function postKeep(path, body) {                         // a POST that outlives a page left at once (the sheet's stars go on)
+    return window.fetch(path, { method: "POST", credentials: "omit", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return null; }); });
+  }
+  /* the ring: five steps for the games played today on this device, any game; at five full, with a tick. The Today card shows
+     All played today and the dice beside it then (the time to the next day is in its head). The step just made is drawn in. */
+  var goalWas = -1;
+  function goalK(m) { var t = localDay(), k = 0; Object.keys(m.played).forEach(function (x) { if (m.played[x] === t) k++; }); return k; }
+  function paintGoal(m) {
+    var rings = $$(".gr");
+    if (!rings.length) return;
+    m = m || readMine();
+    var of = +(rings[0].getAttribute("data-of") || 5) || 5, k = Math.min(goalK(m), of), full = k >= of;
+    rings.forEach(function (r) {
+      $$(".gr-s", r).forEach(function (c, i) {
+        c.classList.toggle("is-on", i < k);
+        if (i >= k) c.classList.remove("is-new");
+        else if (i === k - 1 && goalWas !== k && (goalWas >= 0 || PAGE === "inside")) c.classList.add("is-new");   // the step just made is drawn in
+      });
+      r.classList.toggle("is-full", full);
+      r.setAttribute("aria-label", full ? W.run_done + ", " + fmt(k) + " / " + fmt(of) : fmt(k) + " / " + fmt(of));
+    });
+    goalWas = k;
+    var dn = $("#td-done");
+    if (dn) { dn.hidden = !full; var dz = $(".td-dice", dn); if (dz) dz.hidden = !full; }
+  }
+  /* ---- the game's page: its stars and comments ---- */
+  var rateCard = null;
+  function paintRate() {
+    var c = rateCard; if (!c) return;
+    var n = rated(c.getAttribute("data-game"));
+    $$(".rate-b", c).forEach(function (b) { var v = +b.getAttribute("data-rate"); b.classList.toggle("is-on", v <= n); b.setAttribute("aria-checked", v === n ? "true" : "false"); });
+    var mine = readObj("portal.cms");
+    $$(".cm-del", c).forEach(function (b) { b.hidden = !mine[b.getAttribute("data-cm-del")]; });
+  }
+  function nudgePlay() {                                    // a star before a play this week: Play asks to be tapped (no word)
+    var p = $(".game-acts .btn-play");
+    if (!p) return;
+    p.classList.remove("is-ready"); void p.offsetWidth; p.classList.add("is-ready");
+    try { p.focus({ preventScroll: true }); } catch (e) { p.focus(); }
+  }
+  function sendRate(b) {
+    var c = rateCard, id = c && c.getAttribute("data-game"), n = +b.getAttribute("data-rate");
+    if (!id || !(n >= 1 && n <= 5) || !window.fetch) return;
+    if (!playedWeek(id)) { nudgePlay(); return; }
+    var was = rated(id);
+    keepRated(id, n); paintRate();
+    post("/api/rate", { game: id, id: deviceId(), n: n }).then(function (j) {
+      if (!j || !j.ok) { if (was) keepRated(id, was); else { var o = readObj("portal.rated"); delete o[id]; put("portal.rated", JSON.stringify(o)); } paintRate(); if (j && j.e === "notplayed") nudgePlay(); return; }
+      var av = $(".rate-avg", c);
+      if (av && typeof j.rate === "number") { $(".rate-v", av).textContent = rateFmt(j.rate); av.hidden = false; }
+      var f = $("#rate-f"), day = readObj("portal.cmday")[id];
+      if (f && day !== localDay()) { f.hidden = false; var ta = $(".rate-t", f); if (ta && !was) { try { ta.focus({ preventScroll: true }); } catch (e) { ta.focus(); } } }
+    }).catch(function () { /* the stars stay as the device drew them */ });
+  }
+  function cmLi(x) {                                        // one comment, as the Worker draws it (pages.js commentLi): text only
+    var li = doc.createElement("li"), h = doc.createElement("p"), t = doc.createElement("p"), acts = doc.createElement("p"), d = doc.createElement("time");
+    li.className = "cm"; li.setAttribute("data-cm", String(x.id));
+    h.className = "cm-h";
+    if (x.name) { var nm = doc.createElement("b"); nm.className = "cm-n"; nm.setAttribute("dir", "auto"); nm.textContent = x.name; h.appendChild(nm); }
+    var when = new Date(x.made);
+    d.className = "cm-d"; d.setAttribute("datetime", when.toISOString().slice(0, 10));
+    try { d.textContent = new Intl.DateTimeFormat(D.nt || TAG, { day: "numeric", month: "short", timeZone: "UTC" }).format(when); } catch (e) { d.textContent = when.toISOString().slice(0, 10); }
+    h.appendChild(d);
+    t.className = "cm-t"; t.setAttribute("dir", "auto"); t.textContent = x.text;
+    acts.className = "cm-acts";
+    var flag = doc.createElement("button"), del = doc.createElement("button"), th = doc.createElement("span");
+    flag.className = "cm-b cm-flag"; flag.type = "button"; flag.setAttribute("data-cm-flag", String(x.id)); flag.setAttribute("aria-label", W.report || ""); flag.setAttribute("title", W.report || ""); flag.appendChild(icon("i-flag"));
+    del.className = "cm-b cm-del"; del.type = "button"; del.setAttribute("data-cm-del", String(x.id)); del.setAttribute("aria-label", W["sp.delete"] || ""); del.setAttribute("title", W["sp.delete"] || ""); del.appendChild(icon("i-trash")); del.hidden = true;
+    th.className = "cm-thanks"; th.setAttribute("role", "status"); th.hidden = true; th.textContent = W["r.thanks"] || "";
+    acts.appendChild(flag); acts.appendChild(del); acts.appendChild(th);
+    li.appendChild(h); li.appendChild(t); li.appendChild(acts);
+    return li;
+  }
+  function rateErr(f, text) { var p = $(".rate-err", f); if (!p) return; p.textContent = text || ""; p.hidden = !text; }
+  function sendComment(f) {
+    var c = rateCard, id = c && c.getAttribute("data-game"), ta = $(".rate-t", f), nm = $(".rate-n", f);
+    if (!id || !ta || !window.fetch || f.getAttribute("aria-busy") === "true") return;
+    rateErr(f, "");
+    if (!ta.value.trim()) { ta.setAttribute("aria-invalid", "true"); ta.focus(); return; }
+    f.setAttribute("aria-busy", "true"); busy(f, true);
+    post("/api/comment", { game: id, id: deviceId(), text: ta.value, name: nm ? nm.value : "" }).then(function (j) {
+      f.removeAttribute("aria-busy"); busy(f, false);
+      if (j && j.ok && j.comment) {
+        var ol = $("#cms"), li = cmLi(j.comment);
+        if (ol) { ol.insertBefore(li, ol.firstChild); ol.hidden = false; }
+        var mine = readObj("portal.cms"); mine[j.comment.id] = 1; keepObj("portal.cms", mine, 300);
+        var dd = readObj("portal.cmday"); dd[id] = localDay(); keepObj("portal.cmday", dd, 300);
+        ta.value = ""; f.hidden = true; paintRate();
+        return;
+      }
+      var e = j && j.e;
+      if (e === "today") { f.hidden = true; return; }
+      if (e === "field") { var bad = j.field === "name" ? nm : ta; if (bad) { bad.setAttribute("aria-invalid", "true"); bad.focus(); } return; }
+      if (e === "norate") { var s1 = $(".rate-b", c); if (s1) s1.focus(); return; }
+      rateErr(f, e === "link" || e === "words" ? (D.sp && D.sp.e) || "" : W["f.e_busy"] || "");
+    }).catch(function () { f.removeAttribute("aria-busy"); busy(f, false); rateErr(f, W["f.e_busy"] || ""); });
+  }
+  function flagComment(b) {
+    if (b.getAttribute("aria-disabled") === "true") return;
+    b.setAttribute("aria-disabled", "true");
+    post("/api/comment/report", { comment: +b.getAttribute("data-cm-flag"), id: deviceId() }).then(function (j) {
+      if (!j || !j.ok) { b.removeAttribute("aria-disabled"); return; }
+      b.classList.add("is-sent");
+      var th = $(".cm-thanks", closest(b, ".cm"));
+      if (th) { th.hidden = false; window.setTimeout(function () { th.hidden = true; }, 4000); }
+    }).catch(function () { b.removeAttribute("aria-disabled"); });
+  }
+  function deleteComment(b) {
+    var cid = +b.getAttribute("data-cm-del"), li = closest(b, ".cm");
+    if (!cid || b.getAttribute("aria-busy") === "true") return;
+    b.setAttribute("aria-busy", "true");
+    post("/api/comment/delete", { comment: cid, id: deviceId() }).then(function (j) {
+      b.removeAttribute("aria-busy");
+      if (!j || !(j.ok || j.e === "gone")) return;
+      var mine = readObj("portal.cms"); delete mine[cid]; put("portal.cms", JSON.stringify(mine));
+      var ol = li && li.parentNode;
+      if (li && ol) { var nx = li.nextElementSibling || li.previousElementSibling; ol.removeChild(li); ol.hidden = !ol.children.length; var to = nx ? $(".cm-flag", nx) : $(".rate-b", rateCard); if (to) to.focus(); }
+    }).catch(function () { b.removeAttribute("aria-busy"); });
+  }
+  function moreComments(b) {
+    var c = rateCard, id = c && c.getAttribute("data-game"), from = +b.getAttribute("data-cms-more") || 0;
+    if (!id || !window.fetch || b.getAttribute("aria-busy") === "true") return;
+    b.setAttribute("aria-busy", "true");
+    window.fetch("/api/comments?g=" + encodeURIComponent(id) + "&from=" + from, { credentials: "omit" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        b.removeAttribute("aria-busy");
+        if (!j || !j.ok) return;
+        var ol = $("#cms"), have = {};
+        $$(".cm", ol).forEach(function (li) { have[li.getAttribute("data-cm")] = 1; });
+        (j.comments || []).forEach(function (x) { if (x && x.id && !have[x.id]) ol.appendChild(cmLi(x)); });
+        paintRate();
+        if (j.next === null || j.next === undefined) b.hidden = true; else b.setAttribute("data-cms-more", String(j.next));
+      })
+      .catch(function () { b.removeAttribute("aria-busy"); });
+  }
+  /* ---- stars after a game (H3): on Next game of the inside page, once a game, two a day at most ---- */
+  var RS_DAY = 2, rsGo = null, rsPass = false;
+  function rsWants(go) {
+    var o = readObj("portal.rs"), seen = o.day === localDay() ? +o.n || 0 : 0, asked = o.ids && typeof o.ids === "object" ? o.ids : {};
+    return PAGE === "inside" && !!$("#sheet-rate") && GAME_ID.test(D.game || "") && !/^lg-/.test(D.game) && !!go.getAttribute("href")
+      && !rated(D.game) && !asked[D.game] && seen < RS_DAY;
+  }
+  function rsMark() {
+    var o = readObj("portal.rs"), ids = o.ids && typeof o.ids === "object" ? o.ids : {};
+    ids[D.game] = 1;
+    var ks = Object.keys(ids); if (ks.length > 300) ks.slice(0, ks.length - 300).forEach(function (x) { delete ids[x]; });
+    put("portal.rs", JSON.stringify({ day: localDay(), n: (o.day === localDay() ? +o.n || 0 : 0) + 1, ids: ids }));
+  }
+  function rsOpen(go) {
+    var dlg = $("#sheet-rate"), nx = dlg && $(".rs-next", dlg);
+    if (!dlg || !nx) return false;
+    rsGo = go; rsMark();
+    nx.setAttribute("href", go.getAttribute("href"));
+    if (go.getAttribute("target")) { nx.setAttribute("target", go.getAttribute("target")); nx.setAttribute("rel", "noopener"); } else { nx.removeAttribute("target"); nx.removeAttribute("rel"); }
+    $$(".rs-b", dlg).forEach(function (b) { b.classList.remove("is-on"); b.setAttribute("aria-checked", "false"); b.removeAttribute("aria-disabled"); });
+    $(".rs-thanks", dlg).hidden = true;
+    openSheet("sheet-rate");
+    return true;
+  }
+  function rsOn() {                                         // go on to the next game, as its own Next game would
+    var go = rsGo, dlg = $("#sheet-rate");
+    rsGo = null;
+    closeSheet(dlg);
+    if (go && doc.contains(go)) { rsPass = true; try { go.click(); } finally { rsPass = false; } }
+  }
+  function rsStar(b) {
+    var dlg = $("#sheet-rate"), n = +b.getAttribute("data-rs");
+    if (!dlg || !(n >= 1 && n <= 5) || b.getAttribute("aria-disabled") === "true") return;
+    $$(".rs-b", dlg).forEach(function (x) { var v = +x.getAttribute("data-rs"); x.classList.toggle("is-on", v <= n); x.setAttribute("aria-checked", v === n ? "true" : "false"); x.setAttribute("aria-disabled", "true"); });
+    keepRated(D.game, n);
+    if (window.fetch) postKeep("/api/rate", { game: D.game, id: deviceId(), n: n }).catch(function () { /* kept on the device */ });
+    $(".rs-thanks", dlg).hidden = false;
+    var go = rsGo;
+    if (go && go.getAttribute("target") === "_blank") { rsOn(); return; }   // a new tab opens only from the tap itself
+    window.setTimeout(rsOn, 700);
+  }
   /* ---- one listener for every tap ---- */
   doc.addEventListener("click", function (e) {
     var t = e.target;
+    var rb = closest(t, "#rate-c .rate-b");                 // chat Hooks: a star of the game's page
+    if (rb) { e.preventDefault(); sendRate(rb); return; }
+    var rs = closest(t, "[data-rs]");                       // a star of the sheet after a game
+    if (rs) { e.preventDefault(); rsStar(rs); return; }
+    var rg = closest(t, "[data-rs-go]");                    // its Close and its Next game: on, without a rating
+    if (rg) { e.preventDefault(); rsOn(); return; }
+    var cf = closest(t, "[data-cm-flag]");
+    if (cf) { e.preventDefault(); flagComment(cf); return; }
+    var cd = closest(t, "[data-cm-del]");
+    if (cd) { e.preventDefault(); deleteComment(cd); return; }
+    var cmo = closest(t, "[data-cms-more]");
+    if (cmo) { e.preventDefault(); moreComments(cmo); return; }
+    var ng = !rsPass && closest(t, "#run, #run-q, #run-s");
+    if (ng && PAGE === "inside" && rsWants(ng) && rsOpen(ng)) { e.preventDefault(); return; }
     var star = closest(t, "[data-star]");
     if (star) { e.preventDefault(); toggleStar(star); return; }
     var brk = closest(t, "[data-broken]");
@@ -1830,6 +2043,7 @@
   doc.addEventListener("auxclick", function (e) { if (e.button === 1) { var hit = closest(e.target, "[data-hit]"); if (hit) played(hit); } });
   doc.addEventListener("submit", function (e) {
     var f = e.target;
+    if (f && f.id === "rate-f") { e.preventDefault(); sendComment(f); return; }   // a comment (chat Hooks)
     if (!f || !f.classList || !f.classList.contains("sheet-form")) return;
     e.preventDefault();
     if (!window.fetch) return;
@@ -1887,6 +2101,7 @@
   paintMark();
   renderMine();
   paintLists(true);
+  window.setTimeout(function () { mineGot = listsGot = true; mineShow(); }, 2500);   // a slow answer: the coins show all the same
   paintSpAdd();
   if (window.MutationObserver && HOVER && hasKey() && PAGE !== "space") {   // tiles drawn later (Yours, More, search) get theirs too
     new MutationObserver(function (rec) { rec.forEach(function (r) { Array.prototype.forEach.call(r.addedNodes, function (n) { if (n.nodeType === 1) paintSpAdd(n.parentNode || n); }); }); })
@@ -1894,6 +2109,9 @@
   }
   paintInside();
   waitInside();
+  rateCard = $("#rate-c");
+  paintRate();
+  paintGoal();
   /* the inside page's address ends in #run, the id of its Next game: a browser takes that as the place to focus on arrival, and a
      ring stays around the button until the first tap (chat Playlist). The ring is for a keyboard's own steps: on arrival, none. */
   if (PAGE === "inside") {
@@ -1933,6 +2151,8 @@
     paintTicks(m);
     paintVote(m);
     paintInside();
+    paintGoal(m);
+    paintRate();
     paintLists(false);
     paintSpAdd();
     if (diceList && Date.now() - diceAt > 600000) { diceAt = Date.now(); diceList = null; diceInit(); } else pickDice();

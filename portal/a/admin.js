@@ -10,7 +10,9 @@
    changes; "any time" among its tags when off), a "Not daily" report gets "Mark not daily" (the mark off, the report closed: a mark
    change, not a removal), and Reject no longer offers "Not daily" (the rule above the cards: pages.js RULE).
    Chat Lists, 7 Dec 2026: the filter Lists shows a list's card (its words, its open rows, its page) with Done, and for the admin key
-   Hide or Show again, Feature or Unfeature, Delete (POST /admin/space). */
+   Hide or Show again, Feature or Unfeature, Delete (POST /admin/space).
+   Chat Hooks, 12 Dec 2026: the filter Comments shows a comment's card (its words, its game, its reports, its open rows) with Done, and
+   for the admin key Hide or Show again (Show clears it: reports no longer hide it) and Delete (POST /admin/comment). */
 (function () {
   "use strict";
   var doc = document;
@@ -305,7 +307,57 @@
       refreshCounts();
     });
   }
+  /* a comment (chat Hooks; the filter Comments): what was written, by which name, on which game, its reports; Done with both keys;
+     Hide or Show again and Delete with the admin key. Every word a person wrote is text. */
+  var CM_DONE = { done: "Closed.", hide: "Hidden.", show: "Shown again. Reports no longer hide it.", delete: "Deleted." };
+  function commentCard(c) {
+    var a = el("article", "card card-comment");
+    a.setAttribute("data-id", "cm" + c.id);
+    var flags = el("div", "card-flags");
+    if (c.state === "hidden") flags.appendChild(el("span", "card-flag", "Hidden"));
+    if (c.reports) flags.appendChild(el("span", "card-flag" + (c.state === "hidden" ? "" : " is-soft"), c.reports + (c.reports === 1 ? " report" : " reports")));
+    if (c.kept) flags.appendChild(el("span", "card-flag is-soft", "Cleared"));
+    if (flags.children.length) a.appendChild(flags);
+    var head = el("div", "card-head");
+    var t = el("h2", "card-name", c.text); t.setAttribute("dir", "auto");
+    head.appendChild(t);
+    if (c.page) head.appendChild(link(c.page, c.gameName || c.page, "card-url"));
+    a.appendChild(head);
+    var tags = el("div", "card-tags");
+    ["Comment", (ENDONYM[c.lang] || c.lang) + " (" + c.lang + ")", c.name ? "by " + c.name : "no name", when(c.made)]
+      .filter(Boolean).forEach(function (x) { var s = el("span", null, x); s.setAttribute("dir", "auto"); tags.appendChild(s); });
+    a.appendChild(tags);
+    var dl = el("dl", "card-facts");
+    (c.rows || []).forEach(function (r) { fact(dl, "Queue", r.text + " · " + when(r.made)); });
+    a.appendChild(dl);
+    var acts = el("div", "card-acts"), msgEl = el("p", "card-msg");
+    msgEl.setAttribute("role", "status"); msgEl.hidden = true;
+    var btn = function (text, cls, action) { var b = el("button", "btn" + (cls ? " " + cls : ""), text); b.type = "button"; b.addEventListener("click", function () { commentAct(a, c, action, b); }); acts.appendChild(b); return b; };
+    if ((c.rows || []).length) btn("Done", "btn-send", "done");
+    if (role === "admin") {
+      btn(c.state === "hidden" ? "Show again" : "Hide", "", c.state === "hidden" ? "show" : "hide");
+      btn("Delete", "is-danger", "delete");
+    }
+    a.appendChild(acts);
+    a.appendChild(msgEl);
+    return a;
+  }
+  function commentAct(cardEl, c, action, b) {
+    if (!key) return;
+    if (action === "delete" && b.getAttribute("data-sure") !== "1") { b.setAttribute("data-sure", "1"); b.textContent = "Delete for good? Click again"; return; }
+    cardEl.classList.add("is-busy");
+    post("/admin/comment", { key: key, comment: c.id, action: action }).then(function (j) {
+      cardEl.classList.remove("is-busy");
+      if (!j || !j.ok) { if (j && j.e === "key") { showForm(WORDS.key); return; } note($(".card-msg", cardEl), say(j), false); return; }
+      if (j.deleted) { cardEl.parentNode.removeChild(cardEl); refreshCounts(); return; }
+      var fresh = commentCard(j.card);
+      cardEl.parentNode.replaceChild(fresh, cardEl);
+      note($(".card-msg", fresh), CM_DONE[action] || "Done.", true);
+      refreshCounts();
+    });
+  }
   function card(c) {
+    if (c.comment) return commentCard(c);
     if (c.space) return spaceCard(c);
     if (c.tell) return tellCard(c);
     var a = el("article", "card");

@@ -22,8 +22,9 @@
      a coin      .sp-mo (.mo1 … .mo4: how many places it fills) .sp-mc (one game's small coin, tN) .sp-ml (its logo) .sp-mi (its kind's
                  icon) .sp-mn (the fourth place: "+n", the games beyond) .sp-mz (an empty list)
      row         .row-spaces (a language's page, under Yours, for everyone: its head "Lists"; ul.tiles.spaces, one line: first New list,
-                 li.tile.sp-plus > button.sp-plus-b[data-sp-new] (.sp-plus-c the "+" coin, .sp-plus-t its word), then this device's own
-                 and joined lists (li.space-own, drawn by portal.js), then the language's featured lists; each list a Play tile
+                 li.tile.sp-plus > button.sp-plus-b[data-sp-new] (.sp-plus-c the "+" coin, .sp-plus-t its word), then the language's
+                 featured lists; this device's own and joined lists are 44 px coins at the start of Yours' line (li.space-own, drawn by
+                 portal.js: chat Hooks, 12 Dec 2026); each list a Play tile
                  (li.tile.tN.is-0.space-tile, its ring from the list's code): a.tile-a.space-a (its coin) and a.tile-name.space-t (its name)
      embed       body .pl-embed (and tN, the list's ring colour)  a.main.emb (the one link, around everything) .emb-top (.brand: Play Logicers; .emb-go: Play) .emb-name
                  (.kind-h) .emb-coins (.tiles): each coin a Play tile with nobody today (li.tile.tN.is-0 > span.tile-a > img.tile-logo |
@@ -125,9 +126,9 @@ ${sheetAdd(d)}`;
 export const spaceTile = (lang, s) => `<li class="tile ${ring(s.code)} is-0 space-tile"><a class="tile-a space-a" href="/s/${esc(s.code)}/">${mosaic(lang, s.games || [], (s.n != null ? s.n : (s.games || []).length))}<span class="vh" dir="auto">${esc(s.name)}</span></a><a class="tile-name space-t" href="/s/${esc(s.code)}/" tabindex="-1" aria-hidden="true" dir="auto">${esc(s.name)}</a></li>`;
 export function rowSpaces(d) {
   const list = d.spaces || [], L = d.lang;
-  /* chat Stay, 9 Dec 2026 (S6): the row shows only where there is a list to show (a featured one here; portal.js shows it for the device's
-     own or joined lists); a new list starts from Share in Yours' head. It stands after the first kind's row, below the first screen, so its
-     showing (portal.js, from the device's cache) moves nothing on screen. */
+  /* chat Stay, 9 Dec 2026 (S6): the row shows only where there is a list to show; a new list starts from Share in Yours' head.
+     Chat Hooks, 12 Dec 2026 (Look's "Left 1"): only the featured lists decide it, here; the device's own and joined lists are drawn in
+     Yours' line (portal.js paintLists), so nothing on the page moves when they come. */
   return `<section class="row row-spaces" aria-labelledby="h-spaces"${list.length ? "" : " hidden"}>
 <div class="row-top"><h2 class="row-h" id="h-spaces"><span class="row-t"${enOf(L, "sp.lists")}>${T(L, "sp.lists")}</span></h2></div>
 <ul class="tiles spaces" role="list">

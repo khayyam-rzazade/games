@@ -96,6 +96,12 @@
                   .sheet-here-t its words, .sheet-claim Claim for a listed game no maker has claimed; chat N)  .sheet-ok (thanks; hidden)
                   .sheet-find (search, chat S: .find-form .find-top .find-fld .find-i .find-q (the field) .find-tiles (the results,
                   built by portal.js from #tpl-tile) .find-nf .find-nf-t (nothing found, with Add a game))
+     hooks        (chat Hooks, 12 Dec 2026) .gc-rate .gc-rate-v (a card's average)  .rate-c (a game page's stars and comments: .rate-top
+                  .rate-s .rate-b (a star, role radio) .rate-avg .rate-v  form#rate-f.rate-f .fld-cm .rate-t .fld-cmn .rate-n .rate-row
+                  .rate-send .rate-err  ol#cms.cms > li.cm (.cm-h .cm-n .cm-d .cm-t .cm-acts .cm-b .cm-flag .cm-del .cm-thanks)
+                  .cms-more)  dialog#sheet-rate.sheet-rate (.rs-g .rs-c .rs-logo .rs-l .rs-h .rs-s .rs-b .rs-thanks .rs-next)
+                  .gr (the ring of today's five: .gr-svg .gr-s .gr-t; .td-k, .run-gr, .in-gr) .td-done .td-done-t .td-dice  .row-auto
+                  (New and Top)  .mine-sp (a device's list in Yours' line)
      templates    template#tpl-tile (one tile, for the Yours row and the kind page's More)
      helpers      .vh (visually hidden, read by screen readers)
      admin        .admin .admin-top .admin-h .admin-rule (the rule, one sentence; chat Beyond) .admin-key .admin-bar .admin-role .admin-remember .admin-lock .admin-filters
@@ -105,10 +111,11 @@
    i-check i-down i-back i-dice (the random game) i-flame (the streak) i-crown (the game of the week) i-search (search).
    data- attributes portal.js reads: data-game, data-kind, data-topic (a topic page's More, chat Topics), data-count, data-count-label, data-hit (a link whose click sends
    /api/hit), data-open="sheet-add" | "sheet-report" | "sheet-langs" | "sheet-find" (opens that dialog; with data-kind it sets the kind), data-close,
-   data-star, data-lang, data-e, data-more, data-from, data-filter, data-vote. */
+   data-star, data-lang, data-e, data-more, data-from, data-filter, data-vote; chat Hooks: data-rate, data-rs, data-rs-go, data-cm-flag,
+   data-cm-del, data-cms-more, data-of. Icon i-rate (a star) since chat Hooks. */
 import { LANGS, LANG, htmlLang, numTag, nameParts, pageName, byEndonym } from "./langs.js";
 import { WORDS, wordsOf, word, num, aroundN, withN, fill, OWN_WORDS, isEnglish, pluralTag } from "./words.js";
-import { KINDS, picUrl, lgLogo, NUM_DAYS, indexable, SEARCH_MIN, insideOf, RACE_MIN, isDaily, isStudio, frameSrc, studioMaker } from "./db.js";
+import { KINDS, picUrl, lgLogo, NUM_DAYS, indexable, SEARCH_MIN, insideOf, RACE_MIN, isDaily, isStudio, frameSrc, studioMaker, rateOf, RATE_SHOW } from "./db.js";
 import { ring, dayAdd, utcDay, LOOKS, LOOK_DEFAULT, setLook, getLook } from "./util.js";
 import { lgEn, lgInside } from "./logicers.js";
 import { HUBS, PDL_CHECKED, PDL_CHECKED_TEXT } from "./playdle.js";
@@ -117,7 +124,7 @@ import { rowSpaces } from "./space_pages.js";
 import { badgeSvg } from "./badge.js";
 
 /* the static files under /a/, with the start of their SHA-256 as a stamp (npm run stamp writes this line; a test checks it) */
-export const ASSET = { css: "/a/portal.css?v=62580dceb8", js: "/a/portal.js?v=3b9869365d", admin: "/a/admin.js?v=7edd1a01ce", icons: "/a/icons.svg?v=3b09d58cef", icon: "/a/icon.svg?v=adb3f8129b", maker: "/a/maker.js?v=7691685761", space: "/a/space.js?v=f712eb6dc1", spaceCss: "/a/space.css?v=303febdbe5" };
+export const ASSET = { css: "/a/portal.css?v=cb0e3cda82", js: "/a/portal.js?v=858d56a279", admin: "/a/admin.js?v=f1af0f7ed8", icons: "/a/icons.svg?v=db0c23e332", icon: "/a/icon.svg?v=adb3f8129b", maker: "/a/maker.js?v=d4a82c78a6", space: "/a/space.js?v=f712eb6dc1", spaceCss: "/a/space.css?v=303febdbe5" };
 /* how many tiles a row shows before More (the rest is on the kind page) */
 export const ROW_MAX = 12;
 /* how many tiles a kind page shows before its More button (portal.js asks /api/<lang>/games for the rest): full lines at
@@ -479,10 +486,18 @@ export function tile(d, g, o) {
     + (o.en ? `<span class="gc-pill gc-en" lang="en">${T(L, "en_chip")}</span>` : "")
     + (!o.lg && g.isNew ? `<span class="gc-pill">${T(L, "new")}</span>` : "")
     + (!o.lg && g.crown ? `<span class="gc-crown" role="img" aria-label="${T(L, "gotw")}" title="${T(L, "gotw")}">${icon("i-crown")}</span>` : "")
+    + (!o.lg ? rateTag(L, rateOf(g)) : "")
     + `</p>${g.line ? `<p class="gc-l" dir="auto">${esc(g.line)}</p>` : ""}</div>`
     + cardGo(L, g, ins, o.lg ? lgIn : null)
     + `</li>`;
 }
+/* ---- stars (chat Hooks, 12 Dec 2026; claude/play-shape-11dec.md H1): a game's average once RATE_SHOW players rated it, one decimal in
+   the language's own form, with a star; on its card beside the name, on its page, in search. The number of ratings never shows. ---- */
+export function rateText(L, v) {
+  if (v === null || v === undefined) return "";
+  try { return new Intl.NumberFormat(numTag(L), { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(v); } catch (e) { return Number(v).toFixed(1); }
+}
+const rateTag = (L, v, cls) => (v === null || v === undefined ? "" : `<span class="gc-rate${cls ? " " + cls : ""}" dir="ltr">${icon("i-rate")}<span class="gc-rate-v">${esc(rateText(L, v))}</span></span>`);
 /* the card's button: ▶ where it plays inside Play, ↗ where it opens on its own site; both count a play */
 function cardGo(L, g, ins, lgIn) {
   if (ins) return `<a class="gc-go" href="${esc(ins)}" data-hit aria-label="${T(L, "play")} ${esc(g.name)}" title="${T(L, "play")}">${icon("i-play")}</a>`;
@@ -546,7 +561,7 @@ function runFix(L) {
    In Yours' line the card shows as its icon alone, a 44 px coin (portal.css .row-mine); portal.js makes the icon its link there. */
 function tplTile(d) {
   const L = d.lang;
-  return `<template id="tpl-tile"><li class="tile" data-game="" data-kind=""><a class="tile-a gc-i" href="" tabindex="-1" aria-hidden="true"><img class="tile-logo" alt="" width="52" height="52" decoding="async" hidden><svg class="tile-logo tile-logo-lg" aria-hidden="true" focusable="false" hidden><use href=""></use></svg><span class="tile-l" aria-hidden="true" dir="auto"></span></a><div class="gc-b"><p class="gc-h"><a class="tile-name" href="" dir="auto"></a><span class="gc-pill gc-en" lang="en" hidden>${T(L, "en_chip")}</span><span class="gc-pill gc-new" hidden>${T(L, "new")}</span><span class="gc-crown" role="img" aria-label="${T(L, "gotw")}" title="${T(L, "gotw")}" hidden>${icon("i-crown")}</span></p><p class="gc-l" dir="auto" hidden></p></div><a class="gc-go" href="" data-hit data-play="${T(L, "play")}" data-out="${T(L, "open_site")}">${icon("i-play", "card-go-p")}${icon("i-out", "card-go-o")}</a></li></template>`;
+  return `<template id="tpl-tile"><li class="tile" data-game="" data-kind=""><a class="tile-a gc-i" href="" tabindex="-1" aria-hidden="true"><img class="tile-logo" alt="" width="52" height="52" decoding="async" hidden><svg class="tile-logo tile-logo-lg" aria-hidden="true" focusable="false" hidden><use href=""></use></svg><span class="tile-l" aria-hidden="true" dir="auto"></span></a><div class="gc-b"><p class="gc-h"><a class="tile-name" href="" dir="auto"></a><span class="gc-pill gc-en" lang="en" hidden>${T(L, "en_chip")}</span><span class="gc-pill gc-new" hidden>${T(L, "new")}</span><span class="gc-crown" role="img" aria-label="${T(L, "gotw")}" title="${T(L, "gotw")}" hidden>${icon("i-crown")}</span><span class="gc-rate" dir="ltr" hidden>${icon("i-rate")}<span class="gc-rate-v"></span></span></p><p class="gc-l" dir="auto" hidden></p></div><a class="gc-go" href="" data-hit data-play="${T(L, "play")}" data-out="${T(L, "open_site")}">${icon("i-play", "card-go-p")}${icon("i-out", "card-go-o")}</a></li></template>`;
 }
 /* a row's head: its name, and More at the end. href: the name is a link to that page (a kind's row: its kind page, chat X,
    23 Nov 2026), so every kind page is reached from its language's page even when the row is short and has no More, and a
@@ -571,7 +586,7 @@ function mineTop(d) {
 /* the run's fixed Play (chat Stay, S5 and S7; chat Look: only while the Today card is out of view, portal.js today-off): the word Play
    and today's count ("Play 2/5"), its tick when all are played, then a Random game beside it */
 function runPill(L) {
-  return `<a class="run run-x" id="run" target="_blank" rel="noopener" data-hit data-game="" hidden>${icon("i-play")}<span class="run-w">${T(L, "play")}</span><span class="run-t"></span></a><span class="run-done run-x" id="run-done" role="img" hidden>${icon("i-check")}<span class="run-t"></span></span>`
+  return `<a class="run run-x" id="run" target="_blank" rel="noopener" data-hit data-game="" hidden>${icon("i-play")}<span class="run-w">${T(L, "play")}</span><span class="run-t vh"></span>${goalRing(L, "run-gr")}</a><span class="run-done run-x" id="run-done" role="img" hidden>${goalRing(L, "run-gr")}<span class="run-t vh"></span></span>`
     + `<a class="run run-dice dice-fin run-x" data-dice data-hit data-game="" aria-label="${T(L, "dice")}" title="${T(L, "dice")}" hidden>${icon("i-dice")}<span class="run-w">${T(L, "dice")}</span></a>`;
 }
 /* Yours, one line of 44 px (chat Look, 12 Dec 2026; L3): the word, the Logicer number and the streak, the device's games as coins
@@ -604,6 +619,18 @@ function rowLg(d, games, id, cls) {
 ${cards ? rowHead(d, id, T(d.lang, "from_logicers"), d.lgHome || "https://logicers.com/") : rowTop(id, T(d.lang, "from_logicers"), moreLink(d, d.lgHome || "https://logicers.com/"))}
 <ul class="tiles" role="list">
 ${games.map((g) => tile(d, g, { lg: true, en })).join("\n")}
+</ul>
+</section>`;
+}
+/* the rows that change by themselves (chat Hooks, 12 Dec 2026; H4), after From Logicers, in the card look: New (new) and Top (top).
+   db.js newRow and topRow choose and hide them; they have no page of their own, so the head is the name alone. Not .row-kind: the run,
+   the picker and the checks read the kinds' rows only (portal.css draws .row-auto as a kind's row). */
+function rowAuto(d, id, title, games) {
+  if (!games || !games.length) return "";
+  return `<section class="row row-auto" id="r-${id}" aria-labelledby="h-${id}">
+<div class="row-top"><h2 class="row-h" id="h-${id}"><span class="row-t">${title}</span></h2></div>
+<ul class="tiles" role="list">
+${games.map((g) => tile(d, g)).join("\n")}
 </ul>
 </section>`;
 }
@@ -653,6 +680,17 @@ export function todayWords(L, day) {
   try { date = new Intl.DateTimeFormat(tag, { day: "numeric", month: "short", timeZone: "UTC" }).format(t); } catch (e) { /* the day */ }
   return { rel, date };
 }
+/* ---- the ring of today's five (chat Hooks, 12 Dec 2026; claude/play-shape-11dec.md H5; Claude's call: the daily goal is today's five,
+   RUN_N, the Today card's number) ----
+   Five steps for the games played today on this device, any game: in the Today card in place of "n / 5", on the fixed pill and in the
+   inside bar beside Next game. portal.js paintGoal fills a step for each game (and draws the last one in, still where motion is off);
+   at five: full, a tick. Drawn empty here, so nothing moves when the device fills it. Named by its numbers ("2 / 5"); no new word. */
+export function goalRing(L, cls) {
+  const seg = (i) => `<circle class="gr-s" cx="18" cy="18" r="15" pathLength="100" stroke-dasharray="13 87" stroke-dashoffset="${-(i * 20 + 3.5)}"></circle>`;
+  return `<span class="gr${cls ? " " + cls : ""}" role="img" aria-label="${esc(num(L, 0))} / ${esc(num(L, RUN_N))}" data-of="${RUN_N}">`
+    + `<svg class="gr-svg" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><g transform="rotate(-90 18 18)">${[0, 1, 2, 3, 4].map(seg).join("")}</g>`
+    + `<path class="gr-t" d="M12.5 18.5l3.8 3.8 7.2-7.6"></path></svg></span>`;
+}
 /* a run's coin (40 px): the game's icon, a link that plays it as the run's own link does */
 function runCoin(d, g) {
   const L = d.lang, lgIn = g.lg ? lgInside(L, g) : null, ins = g.lg ? lgIn : insideOf(g);
@@ -670,9 +708,9 @@ function todayCard(d, gotd, run) {
 <div class="td-b"><h2 class="td-n" id="td-h"><a class="tile-name" href="/${esc(L)}/g/${esc(gotd.slug)}/" dir="auto">${esc(gotd.name)}</a></h2>${gotd.line ? `<p class="td-l" dir="auto">${esc(gotd.line)}</p>` : ""}</div>
 </div>
 <div class="td-acts"><a class="td-play" id="td-play" href="${esc(href)}"${out} data-hit data-game="${esc(gotd.id)}">${icon(ins ? "i-play" : "i-out")}<span>${T(L, "play")}</span></a><button class="td-save" type="button" aria-pressed="false" aria-label="${T(L, "star")}" title="${T(L, "star")}" data-star="${esc(gotd.id)}">${icon("i-star")}</button></div>
-<div class="td-run"${run.length > 1 ? "" : " hidden"}><ol class="td-coins" id="td-coins" role="list">
+<div class="td-run"${run.length > 1 ? "" : " hidden"}><ol class="td-coins" id="td-coins" role="list" data-ids="${esc(run.slice(1).map((g) => g.id).join(","))}">
 ${run.slice(1).map((g) => runCoin(d, g)).join("\n")}
-</ol><p class="td-k" id="td-k" dir="ltr"><b class="td-k-n" hidden></b><span class="td-k-sep" hidden> / </span><span class="td-k-of">${esc(num(L, run.length))}</span></p></div>
+</ol><p class="td-done" id="td-done" hidden><span class="td-done-t">${T(L, "run_done")}</span><a class="td-dice dice-fin" data-dice data-hit data-game="" aria-label="${T(L, "dice")}" title="${T(L, "dice")}" hidden>${icon("i-dice")}</a></p>${goalRing(L, "td-k")}</div>
 </section>`;
 }
 function rowWanted(d, kinds) {
@@ -904,7 +942,8 @@ ${sheetAdd(d)}`;
 }
 
 /* a language's page "/<lang>/" (chat Look, 12 Dec 2026; claude/play-shape-11dec.md L3). From the top: the header, the Today card, the
-   Yours line, the Lists line (only where its rule shows it), the topics' chips, From Logicers, the kinds, Wanted, the line for Google
+   Yours line (the device's lists first in it: chat Hooks), the Lists line (only with a featured list), the topics' chips, From Logicers,
+   New and Top (chat Hooks, H4: only where they have enough games), the kinds, Wanted, the line for Google
    (seo.lede, moved from the header to the foot; its text does not change), the foot. A language with fewer than SMALL_LANG games of the
    makers': the Today card and one plain list of cards in place of the kinds' rows. */
 export function pageLang(d) {
@@ -927,6 +966,7 @@ ${rowMine(d)}
 ${rowSpaces(d)}
 ${topicChips(d, d.topics)}
 ${rowLg(d)}
+${small ? "" : rowAuto(d, "new", T(d.lang, "new"), d.newRow) + rowAuto(d, "top", T(d.lang, "top"), d.topRow)}
 ${rows}
 ${rowWanted(d, wanted)}
 ${googleLine(withMore(d.lang, "seo.lede", word(d.lang, "seo.lede"), d.anyNotDaily))}
@@ -1092,6 +1132,7 @@ ${inside ? `<button class="game-star game-sp" type="button" data-sp-add="${esc(g
 </div>
 </div>
 </article>
+${rateCard(d)}
 <aside class="game-foot">
 ${g.maker_id || g.source === "logicers" || isStudio(g) ? `<p class="yours-q">${T(L, "yours_q")} <span class="mail" dir="ltr">${esc(CONTACT)}</span></p>`
     : `<p class="yours-q yours-q-claim"><span class="yours-q-t">${esc(yoursQ(L))}</span></p>`}
@@ -1119,6 +1160,10 @@ ${tplTile(d)}`;
   if (mk) vg.author = { "@type": "Organization", name: mk.name, url: `${d.site}/m/${mk.slug}/` };
   else if (sk) vg.author = { "@type": "Organization", name: sk.name, url: sk.url };
   if (pic) vg.image = d.site + pic;
+  /* stars on Google (chat Hooks, H6): where the average shows on the page, the VideoGame carries it (Google asks for the count with it;
+     it stays in the data for search engines and never shows on the page) */
+  const avg = rateOf(g);
+  if (avg !== null) vg.aggregateRating = { "@type": "AggregateRating", ratingValue: avg, bestRating: 5, worstRating: 1, ratingCount: g.rate_n };
   return doc({ lang: L, cls: "pl-game", title: g.name + " · " + pageName(L), canonical: gameUrl(d, g), noindex: indexable(g) ? null : "noindex, follow",
     image: pic ? d.site + pic : null,
     desc: g.line || word(L, "seo.desc").replace("{lang}", LANG.get(L).endonym), body,
@@ -1127,6 +1172,40 @@ ${tplTile(d)}`;
       { name: word(L, "cat." + g.kind), url: `${d.site}/${L}/${g.kind}/` }, { name: g.name }])]),
     data: pageData(d, { game: g.id, url: g.url, lgLang: d.lgLang, me: meOf(d), sp: spLoad(d.lang) }) });
 }
+
+/* ---- the stars and comments on a game's page (chat Hooks, 12 Dec 2026; claude/play-shape-11dec.md H2), a soft card under the game ----
+   The average (where it shows) and five stars of 52 px, one radio group (each star named "n / 5"); a tap saves this device's rating
+   (portal.js; it needs a play of the game this week on this device: before one, a tap points at Play). After a tap: the comment's field
+   (c.comment), the name (f.name, optional) and Send (f.send). Then the comments, newest first, COMMENT_PAGE of them and More; each its
+   name, its day, its text (text only, dir="auto"), a Report flag (one tap, then r.thanks) and, on the device that wrote it, Delete
+   (sp.delete). Logicers' own games have no page here, so none. Words that exist, and c.comment. */
+const cmDay = (L, t) => { try { return new Intl.DateTimeFormat(numTag(L), { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(t)); } catch (e) { return new Date(t).toISOString().slice(0, 10); } };
+export function commentLi(L, c) {
+  const day = new Date(c.made).toISOString().slice(0, 10);
+  return `<li class="cm" data-cm="${esc(String(c.id))}"><p class="cm-h">${c.name ? `<b class="cm-n" dir="auto">${esc(c.name)}</b>` : ""}<time class="cm-d" datetime="${day}">${esc(cmDay(L, c.made))}</time></p>`
+    + `<p class="cm-t" dir="auto">${esc(c.text)}</p>`
+    + `<p class="cm-acts"><button class="cm-b cm-flag" type="button" data-cm-flag="${esc(String(c.id))}" aria-label="${T(L, "report")}" title="${T(L, "report")}">${icon("i-flag")}</button>`
+    + `<button class="cm-b cm-del" type="button" data-cm-del="${esc(String(c.id))}" aria-label="${T(L, "sp.delete")}" title="${T(L, "sp.delete")}" hidden>${icon("i-trash")}</button>`
+    + `<span class="cm-thanks" role="status" hidden>${T(L, "r.thanks")}</span></p></li>`;
+}
+function rateCard(d) {
+  const g = d.game, L = d.lang, avg = rateOf(g), cms = d.comments || [];
+  const stars = [1, 2, 3, 4, 5].map((n) => `<button class="rate-b" type="button" role="radio" aria-checked="false" data-rate="${n}" aria-label="${esc(num(L, n))} / ${esc(num(L, 5))}">${icon("i-rate")}</button>`).join("");
+  return `<section class="rate-c" id="rate-c" data-game="${esc(g.id)}" aria-label="${esc(g.name)}">
+<div class="rate-top"><div class="rate-s" role="radiogroup" aria-label="${esc(g.name)}">${stars}</div><p class="rate-avg"${avg === null ? " hidden" : ""}>${icon("i-rate")}<b class="rate-v">${esc(rateText(L, avg))}</b></p></div>
+<form class="rate-f" id="rate-f" novalidate hidden>
+<label class="fld fld-cm"><span class="fld-l">${T(L, "c.comment")}</span><textarea class="rate-t" name="text" maxlength="${COMMENT_MAX}" rows="3" dir="auto" required></textarea></label>
+<div class="rate-row"><label class="fld fld-cmn"><span class="fld-l">${T(L, "f.name")} <span class="fld-opt">· ${T(L, "f.optional")}</span></span><input class="rate-n" name="name" maxlength="20" dir="auto" autocomplete="nickname"></label>
+<button class="btn btn-send rate-send" type="submit"><span>${T(L, "f.send")}</span></button></div>
+<p class="rate-err" role="alert" hidden></p>
+</form>
+<ol class="cms" id="cms" role="list"${cms.length ? "" : " hidden"}>
+${cms.map((c) => commentLi(L, c)).join("\n")}
+</ol>
+<button class="btn btn-more cms-more" type="button" data-cms-more="${cms.length}"${d.commentsMore ? "" : " hidden"}>${T(L, "more")}</button>
+</section>`;
+}
+export const COMMENT_MAX = 200;
 
 /* The inside page (chat Inside, 27 Nov 2026; claude/play-here-27nov.md): one game under one slim bar. The bar holds, in this
    order: back to the game's page (round, named by the game), the small coin and the game's name, the arrow that opens the game's own
@@ -1194,6 +1273,7 @@ ${name}<span class="in-sep" aria-hidden="true"></span>
 ${g.source === "logicers" ? "" : `<button class="in-sp" type="button" data-sp-add="${esc(g.id)}" data-kind="${esc(kind)}" aria-label="${T(L, "sp.lists")}" title="${T(L, "sp.lists")}" hidden>${icon("i-list")}</button>`}
 ${g.source === "logicers" ? "" : `<button class="in-sp in-flag" type="button" data-broken="${esc(g.id)}" aria-label="${T(L, "r.broken")}" title="${T(L, "r.broken")}">${icon("i-flag")}</button>`}
 <a class="in-open" href="${esc(g.url)}" target="_blank" rel="noopener" aria-label="${T(L, "open_site")}" title="${T(L, "open_site")}">${icon("i-out")}</a>
+${goalRing(L, "in-gr")}
 <a class="run in-run" id="run" data-hit data-game="" hidden>${icon("i-play")}<span class="run-w">${T(L, "run")}</span><span class="run-t"></span></a>
 <span class="run-done in-run in-fin" role="img" hidden>${icon("i-check")}<span class="run-w">${T(L, "run_done")}</span></span>
 </header>
@@ -1212,11 +1292,29 @@ ${dice("in-q-go")}
 </nav>${strip}${rail}
 </div>
 ${g.source === "logicers" ? "" : `<p class="in-thanks" role="status" hidden${enOf(L, "r.thanks")}>${T(L, "r.thanks")}</p>`}
-</div>`;
+</div>
+${g.source === "logicers" ? "" : sheetRate(d, g, kind, pic)}`;
   return doc({ lang: L, cls: "pl-inside", title: g.name + " · " + pageName(L), noindex: true, body,
     data: pageData(d, { game: g.id, sp: spLoad(L) }) });
 }
 
+/* stars after a game (chat Hooks, 12 Dec 2026; claude/play-shape-11dec.md H3): on Next game, where this device has not rated the game,
+   was not asked for it before and has seen fewer than two of these today (portal.js rsWants), this sheet rises over the page (a dialog:
+   nothing under it moves): the game's icon and name, five stars of 60 px, Close and Next game. A star saves (/api/rate), thanks for a
+   moment and goes on; Close and Next game go on without a rating. Never on Logicers' own (not drawn there). Words Play has. */
+function sheetRate(d, g, kind, pic) {
+  const L = d.lang;
+  const face = pic ? `<img class="rs-logo" src="${esc(pic)}" alt="" width="56" height="56" decoding="async">` : coinFace(g.name, kind, "rs-l");
+  const stars = [1, 2, 3, 4, 5].map((n) => `<button class="rate-b rs-b" type="button" role="radio" aria-checked="false" data-rs="${n}" aria-label="${esc(num(L, n))} / ${esc(num(L, 5))}">${icon("i-rate")}</button>`).join("");
+  return `<dialog class="sheet sheet-rate" id="sheet-rate" aria-labelledby="rs-h">
+<span class="sheet-grab" aria-hidden="true"></span>
+<button class="sheet-x" type="button" data-rs-go aria-label="${T(L, "close")}">${icon("i-close")}</button>
+<div class="rs-g"><span class="rs-c ${ring(g.id)}${pic ? " has-pic" : ""}" aria-hidden="true">${face}</span><h2 class="rs-h" id="rs-h" dir="auto">${esc(g.name)}</h2></div>
+<div class="rs-s" role="radiogroup" aria-labelledby="rs-h">${stars}</div>
+<p class="rs-thanks" role="status" hidden${enOf(L, "r.thanks")}>${T(L, "r.thanks")}</p>
+<a class="btn btn-send rs-next" href="" data-rs-go>${icon("i-play")}<span>${T(L, "run")}</span></a>
+</dialog>`;
+}
 /* one coin of the inside page's line on a phone (pageInside's strip): the run's line's look (portal.js paintQueue), drawn here */
 function stripItem(d, x) {
   const pic = picUrl(x), kind = KINDS.includes(x.kind) ? x.kind : "other";
@@ -1313,6 +1411,7 @@ ${h("What we keep")}
 ${p("Nothing about you. No cookies, no accounts. Your device makes one random number and keeps it; it is sent with a count only so the same device is counted once a day. We keep a scrambled form of it for that day only, and delete it every night. We never keep your IP address: for one day we keep a scrambled form of it, only to stop fake counts, and delete it every night. We keep the counts by game, day and country. When a search here finds nothing, we keep only its words, for 90 days, to see which games are missing. Cloudflare, which serves these pages, also counts visits for us, without cookies.")}
 ${p("The games you save and your streak stay on your device. If you keep a My Logicers code on logicers.com, they also go with it to your other devices, locked so that only your code opens them.")}
 ${p("A game shown inside Play Logicers keeps its own saved progress apart from the same game on its own site.")}
+${p("When you rate a game, we keep your stars with a scrambled form of your device's number and the game, never the number itself, so a new tap replaces the old one; a game shows its average once five people have rated it. A comment keeps its words, the name you give (if any) and the day; your device can delete it, and we look at every comment. Neither keeps your IP address or any email.", "stars")}
 ${p("Anyone can make a list of games at its own link, with no sign-up. We keep its name, its line, the maker's name if given and its games; the device that made it keeps its key, and we keep only a scrambled form of it. If you join a list, we keep the name you choose and which of its games you played on which day (and a result you paste), for this month and the last. Leave deletes you and your days at once; the key deletes the whole list; a list nobody opens for a year is deleted.")}
 ${p("When you add a game, we keep its link, and your name and email if you give them; only Khayyam sees your email. We keep them while the game is on the list, so we can tell its maker the numbers, and delete them 90 days after a game is turned down or taken off. A report keeps its reason and the day.")}
 ${p(`Other sites collect daily games too. <a class="about-a" href="/playdle/">Playdle</a> lists them all, with how makers can list a game on each.`)}
@@ -1567,7 +1666,7 @@ export function pageAdmin(d) {
 <button class="btn admin-lock" type="button">Lock</button>
 </div>
 <nav class="admin-filters" aria-label="Filters" hidden>
-${[["todo", "To do"], ["left", "Left for Khayyam"], ["reports", "Reports"], ["dead", "Dead links"], ["edits", "Edits"], ["lists", "Lists"], ["tell", "To tell"], ["all", "All"], ["numbers", "Numbers"], ["searches", "Searches"]].map(([f, t]) => `<button class="admin-filter" type="button" data-filter="${f}" aria-pressed="false"${f === "tell" || f === "searches" ? " hidden" : ""}>${t}<span class="admin-filter-n"></span></button>`).join("\n")}
+${[["todo", "To do"], ["left", "Left for Khayyam"], ["reports", "Reports"], ["dead", "Dead links"], ["edits", "Edits"], ["lists", "Lists"], ["comments", "Comments"], ["tell", "To tell"], ["all", "All"], ["numbers", "Numbers"], ["searches", "Searches"]].map(([f, t]) => `<button class="admin-filter" type="button" data-filter="${f}" aria-pressed="false"${f === "tell" || f === "searches" ? " hidden" : ""}>${t}<span class="admin-filter-n"></span></button>`).join("\n")}
 </nav>
 <section class="admin-cards" id="admin-cards" aria-live="polite"></section>
 <button class="btn admin-more" type="button" hidden>More</button>

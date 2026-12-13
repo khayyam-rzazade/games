@@ -28,14 +28,16 @@
    Static files under /a/ (chat B) never reach this Worker (wrangler.jsonc run_worker_first: "!/a/*"). Every other path
    does; a path with a file extension that is not ours is passed to the static files (a favicon, say).
    POST (JSON):  /api/hit /api/view /api/add /api/report /api/vote (api.js)  /api/miss (search.js)  /api/claim/code /api/claim/check /api/claim/token
+                 /api/rate /api/comment /api/comment/report /api/comment/delete (stars.js, chat Hooks)  /admin/comment (admin.js)
                  /api/maker /api/maker/edit /api/maker/pic (claim.js, pics.js)    /admin/queue /admin/game /admin/act /admin/import
                  /admin/frames /admin/tags /admin/pic /admin/space /admin/icons (admin.js; icons.js)
                  /api/sp/make edit add delete join leave kick table member result report (spaces.js, chat Lists)
-   GET (JSON):   /api/sp/<code>  /api/sp/few?c= (spaces.js)  /api/langs  /api/<lang>/games  /api/<lang>/dice  /api/<lang>/today (the wall's card, chat Look)  /api/<lang>/names (search.js, chat S)  /api/counts
+   GET (JSON):   /api/comments?g= (stars.js)  /api/sp/<code>  /api/sp/few?c= (spaces.js)  /api/langs  /api/<lang>/games  /api/<lang>/dice  /api/<lang>/today (the wall's card, chat Look)  /api/<lang>/names (search.js, chat S)  /api/counts
    Kept: see api.js and db.js. Never kept: an IP address, a user agent, the device id itself. Workers Logs stay off. */
 import { json, bad, readJson, brake, isLocal, showNums, showVote } from "./util.js";
 import { indexNowKey } from "./indexnow.js";
 import { PDL_CHECKED } from "./playdle.js";
+import { rate, comment, commentReport, commentDelete, commentsApi } from "./stars.js";
 import { ensure, one, all, openSet, langData, wallData, raceData, gameBySlug, gameById, gameData, gameNumbers, makerData, indexable, insideOf, railData, KINDS } from "./db.js";
 import { originOf } from "./check.js";
 import { LANG, isLang, CODES } from "./langs.js";
@@ -47,7 +49,7 @@ import { claimCode, claimCheck, claimToken, makerGet, makerEdit, makerPicApi, to
 import { servePic, PIC_BODY } from "./pics.js";
 import { badgeRoute } from "./badge.js";
 import { hit, view, add, report, vote, langsApi, gamesApi, diceApi, countsApi } from "./api.js";
-import { adminQueue, adminGame, adminAct, adminImport, adminFrames, adminTags, adminPic, adminSpace, adminStudio, adminIcons } from "./admin.js";
+import { adminQueue, adminGame, adminAct, adminImport, adminFrames, adminTags, adminPic, adminSpace, adminStudio, adminIcons, adminComment } from "./admin.js";
 import { namesApi, miss } from "./search.js";
 import { nightly } from "./cron.js";
 import { isTopic, topicsOn, TOPIC_MIN } from "./topics.js";
@@ -55,8 +57,9 @@ import { SP_POSTS, spGet, spFew, spaceRoute, featuredOf, sitemapSpaces } from ".
 
 const SMALL = 8 * 1024, IMPORT = 1024 * 1024, ICONS_BODY = 4 * 1024 * 1024;   // /admin/icons: 40 pictures of 60 KB as base64
 const API_POSTS = { "/api/hit": hit, "/api/view": view, "/api/add": add, "/api/report": report, "/api/vote": vote, "/api/miss": miss,
+  "/api/rate": rate, "/api/comment": comment, "/api/comment/report": commentReport, "/api/comment/delete": commentDelete,   // chat Hooks (stars.js)
   "/api/claim/code": claimCode, "/api/claim/check": claimCheck, "/api/claim/token": claimToken, "/api/maker": makerGet, "/api/maker/edit": makerEdit, "/api/maker/pic": makerPicApi, ...SP_POSTS };
-const ADMIN_POSTS = { "/admin/queue": adminQueue, "/admin/game": adminGame, "/admin/act": adminAct, "/admin/import": adminImport, "/admin/frames": adminFrames, "/admin/tags": adminTags, "/admin/pic": adminPic, "/admin/space": adminSpace, "/admin/studio": adminStudio, "/admin/icons": adminIcons };
+const ADMIN_POSTS = { "/admin/queue": adminQueue, "/admin/game": adminGame, "/admin/act": adminAct, "/admin/import": adminImport, "/admin/frames": adminFrames, "/admin/tags": adminTags, "/admin/pic": adminPic, "/admin/space": adminSpace, "/admin/studio": adminStudio, "/admin/icons": adminIcons, "/admin/comment": adminComment };
 const siteOf = (env) => String(env.SITE || "https://play.logicers.com").replace(/\/+$/, "");
 
 /* which browser pages may call: the portal itself; ALLOW_ORIGINS adds more ("localhost" lets http://localhost:* in, for
@@ -171,7 +174,7 @@ async function langPageData(env, lang, topic) {
   const d = await langData(env, lang, lgLang, topic);
   const all = lgShown(lang, d.lg);
   return { lang, lgLang, lgRow: lgEn(lang) ? all.slice(0, EN_LINE) : all, lgInfo: d.lg, byKind: d.byKind, page_today: d.page, lgHome: LG_HOME(lang), dice: d.dice, place: d.place,
-    topics: d.topics || [], topicGames: d.topicGames || [] };
+    topics: d.topics || [], topicGames: d.topicGames || [], newRow: d.newRow || [], topRow: d.topRow || [] };
 }
 
 async function notFound(env, site, lang, open) {
@@ -404,6 +407,7 @@ async function handle(req, env, ctx) {
     await ensure(env);
     if (path === "/api/langs" || path === "/api/langs/") return cors(await langsApi(env), origin, env);
     if (path === "/api/sp/few" || path === "/api/sp/few/") return cors(await spFew(env, req, url), origin, env);   // Lists (chat Lists)
+    if (path === "/api/comments" || path === "/api/comments/") return cors(await commentsApi(env, req, url), origin, env);   // a game's comments (chat Hooks)
     if ((m = /^\/api\/sp\/([a-z0-9]{10})\/?$/.exec(path))) return cors(await spGet(env, req, m[1]), origin, env);
     if (path === "/api/counts" || path === "/api/counts/") return cors(await cached(req, env, ctx, () => countsApi(env, req, url)), origin, env);
     if ((m = /^\/api\/([a-z]{2,3}(?:-[a-z]{4})?)\/games\/?$/.exec(path))) return cors(await gamesApi(env, req, url, m[1]), origin, env);

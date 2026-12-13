@@ -141,10 +141,10 @@ test("4. portal.js as it stands: My run carries each game's name and coin; Logic
 
 test("5. own lists open to play; the playlist's taps count and are held; Next game pulses after a minute; the look keeps the rules", () => {
   const js = read("portal.js"), sj = read("space.js"), css = read("portal.css");
-  /* the row beside Yours: this device's own and joined lists open to play */
+  /* this device's own and joined lists open to play; since chat Hooks (Look's "Left 1") a 44 px coin in Yours' line: one link, named by the list */
   const tile = js.slice(js.indexOf("  function spTile(code, v) {"), js.indexOf("  var spAsked = 0;"));
   assert.match(tile, /a\.href = "\/s\/" \+ code \+ "\/#play";/);
-  assert.match(tile, /nm\.href = "\/s\/" \+ code \+ "\/#play";/);
+  assert.match(tile, /a\.setAttribute\("aria-label", name \|\| W\["sp\.lists"\]/);
   /* the list's page: #play goes straight in, counted, where the first game of today plays inside; else Play waits, ready */
   assert.match(sj, /goPlay = window\.location\.hash === "#play"/);
   assert.match(sj, /if \(hk \|\| isNew \|\| goPlay\) \{ try \{ window\.history\.replaceState/, "the #play is taken out of the address");
