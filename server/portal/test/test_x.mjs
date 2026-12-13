@@ -60,8 +60,8 @@ test("1. the Words page's title, description and list name come from seo.words_t
   assert.equal(unesc(title(m.text)), "Juegos diarios de mapas y geografía en español");
   assert.equal(unesc(meta(m.text, "description")), word("es", "seo.kind.maps"), "a kind page's description is its own line (29 Nov 2026)");
   assert.equal(ld(m.text)["@graph"][0].name, word("es", "cat.maps"));
-  /* "Wordle" only describes: our name is never Wordle */
-  for (const w of Object.values(WORDS)) for (const k of Object.keys(w)) if (!/^seo\.words_[td]$/.test(k)) assert.doesNotMatch(w[k], /Wordle/i, k);
+  /* "Wordle" only describes: our name is never Wordle (seo.desc may say "like Wordle" since Words A and B, 13 Dec 2026) */
+  for (const w of Object.values(WORDS)) for (const k of Object.keys(w)) if (!/^seo\.(words_[td]|desc)$/.test(k)) assert.doesNotMatch(w[k], /Wordle/i, k);
 });
 
 test("1. every kind row's name links to its kind page, also a short row with no More; the other rows' names are not links", async () => {

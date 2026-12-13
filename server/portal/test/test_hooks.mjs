@@ -169,7 +169,7 @@ test("H2. shown at once, newest first, five and then More; text only, dir auto; 
   assert.equal((await get(e, "/api/comments?g=nope")).status, 404);
   /* the form: c.comment, the name (optional) and Send */
   const p = (await get(e, `/es/g/${g.slug}/`)).text;
-  assert.match(p, /<form class="rate-f" id="rate-f" novalidate hidden>\n<label class="fld fld-cm"><span class="fld-l">Comment<\/span><textarea class="rate-t" name="text" maxlength="200" rows="3" dir="auto" required><\/textarea><\/label>/, "c.comment (English until Words A and B)");
+  assert.match(p, /<form class="rate-f" id="rate-f" novalidate hidden>\n<label class="fld fld-cm"><span class="fld-l">Comentario<\/span><textarea class="rate-t" name="text" maxlength="200" rows="3" dir="auto" required><\/textarea><\/label>/, "c.comment (Spanish since Words A, 13 Dec 2026)");
   assert.match(p, /<button class="btn btn-send rate-send" type="submit"><span>Enviar<\/span><\/button>/);
   assert.equal((p.match(/<button class="rate-b" type="button" role="radio" aria-checked="false" data-rate="\d" aria-label="\d \/ 5">/g) || []).length, 5, "five stars, each named");
   assert.match(CSS, /\.rate-b \{ display: grid; place-items: center; inline-size: 52px; block-size: 52px;/, "of 52 px");
@@ -311,7 +311,7 @@ test("H4. the rows on a language's page, after From Logicers, in the card look, 
   assert.doesNotMatch(t, /id="r-top"/, "nobody played: no Top");
   for (let i = 1; i <= 6; i++) { const x = await gameOf(e, "Game es " + i); await hit(e, x.id, device()); }
   t = (await get(e, "/es/")).text;
-  assert.match(t, /<section class="row row-auto" id="r-top" aria-labelledby="h-top">\n<div class="row-top"><h2 class="row-h" id="h-top"><span class="row-t">Top<\/span><\/h2><\/div>/, "six played this week: Top (English until Words A and B)");
+  assert.match(t, /<section class="row row-auto" id="r-top" aria-labelledby="h-top">\n<div class="row-top"><h2 class="row-h" id="h-top"><span class="row-t">Más jugados<\/span><\/h2><\/div>/, "six played this week: Top (Spanish since Words A, 13 Dec 2026)");
   assert.equal(((/<section class="row row-auto" id="r-top"[\s\S]*?<\/section>/.exec(t) || [""])[0].match(/<li class="tile [^"]*\bgc"/g) || []).length, 6);
   setNow(NOW + 15 * DAY);
   try { assert.doesNotMatch((await get(e, "/es/")).text, /id="r-new"/, "15 days later: nothing new"); } finally { setNow(NOW); }
