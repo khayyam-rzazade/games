@@ -444,8 +444,9 @@ def main():
             more_a = pg.query_selector("#k-words .row-more") or pg.query_selector(".row-kind .row-more")
             kind_href = more_a.get_attribute("href") if more_a else "/es/words/"
             pg.goto(url(kind_href), wait_until="networkidle")
-            ok(pg.evaluate("(() => { const t = [...document.querySelectorAll('.tiles-all > li.tile')]; const k = t.findIndex(e => !e.classList.contains('tile-lg')); return k > 0 && t.slice(k).every(e => !e.classList.contains('tile-lg')); })()"),
-               f"{kind_href} {w}: Logicers' games of the kind come first")
+            # chat Look, 12 Dec 2026 (L4): Logicers' games of the kind are cards of their own on top (.gcs-lg), before the kind's list, none inside it (Q7)
+            ok(pg.evaluate("(() => { const lg = document.querySelector('.gcs-lg'), all = document.querySelector('.tiles-all'); return !!lg && !!all && lg.querySelectorAll('li.tile-lg').length > 0 && !!(lg.compareDocumentPosition(all) & Node.DOCUMENT_POSITION_FOLLOWING) && !all.querySelector('.tile-lg'); })()"),
+               f"{kind_href} {w}: Logicers' games of the kind come first, as cards of their own")
             pg.goto(url(pg.get_attribute(".tiles-all li.tile:not(.tile-lg) .tile-name", "href")), wait_until="networkidle")
             ok(len(pg.query_selector_all(".row-lg-game li.tile")) == 2, f"game page {w}: two Logicers tiles")
             pg.goto(url("/es/")); pg.click(".foot .btn-add"); pg.click(".sheet-add .btn-send")
@@ -579,7 +580,7 @@ def main():
         ctx, pg = new(b, 1280, locale="tr-TR")
         ctx.set_extra_http_headers({"Accept-Language": "tr-TR,tr;q=0.9"})
         pg.goto(url("/"), wait_until="networkidle")
-        ok(pg.get_attribute(".langs li.lang:first-child", "data-lang") == "tr" and "lang-best" in pg.get_attribute(".langs li.lang:first-child", "class"), "the wall puts the browser's language first, outlined")
+        ok(pg.get_attribute("#lc", "data-lang") == "tr", "the wall's card is the browser's language (chat Look; Q7)")
         pg.click(".foot .btn-add")
         ok(pg.input_value('#sheet-add select[name="lang"]') == "tr", "the wall's sheet guesses the language")
         pg.select_option('#sheet-add select[name="lang"]', "")
@@ -588,8 +589,8 @@ def main():
         ok(pg.get_attribute('#sheet-add select[name="lang"]', "aria-invalid") == "true", "the wall's sheet needs a language")
         pg.select_option('#sheet-add select[name="lang"]', "az"); pg.click("#sheet-add .btn-send"); pg.wait_for_timeout(500)
         ok(pg.is_visible("#sheet-add .sheet-ok"), "a game for a language with no page yet is thanked")
-        pg.goto(url("/es/"), wait_until="networkidle"); pg.goto(url("/"), wait_until="networkidle")
-        ok(pg.get_attribute(".langs li.lang:first-child", "data-lang") == "es", "a language page opened last time comes first on the wall (portal.lang)")
+        pg.goto(url("/es/"), wait_until="networkidle"); pg.goto(url("/"), wait_until="networkidle"); pg.wait_for_timeout(600)
+        ok(pg.get_attribute("#lc .lc-a", "href") == "/es/", "the wall's card turns to the language page opened last time (portal.lang; chat Look)")
         clean(pg, "wall")
         ctx.close()
 
@@ -963,12 +964,13 @@ def section_j1(b):
         for scheme in ("light", "dark"):
             ctx, pg = new(b, w, scheme)
             pg.goto(url("/es/"), wait_until="networkidle")
-            c = pg.evaluate("(id) => { const li = document.querySelector('.row-kind li.tile-crown[data-game=\"' + id + '\"]'); if (!li) return null; const i = li.querySelector('.tile-crown-i').getBoundingClientRect(), a = li.querySelector('.tile-a').getBoundingClientRect(); return { iw: i.width, inside: i.left >= a.left && i.right <= a.right && i.top >= a.top && i.bottom <= a.bottom, n: document.querySelectorAll('li.tile-crown').length, lg: document.querySelectorAll('.tile-lg.tile-crown').length }; }", win["id"])
-            ok(c and c["iw"] >= 11 and c["inside"] and c["lg"] == 0, f"es {w} {scheme}: the winner's coin wears the crown, inside the coin", c)
+            # chat Look, 12 Dec 2026 (Q7): the crown sits in the card's head beside the name (.gc-crown), inside the card
+            c = pg.evaluate("(id) => { const li = document.querySelector('.row-kind li.tile-crown[data-game=\"' + id + '\"]'); if (!li) return null; const cr = li.querySelector('.gc-crown'); if (!cr || cr.hidden) return { iw: 0 }; const i = cr.getBoundingClientRect(), a = li.getBoundingClientRect(); return { iw: i.width, inside: i.left >= a.left - 1 && i.right <= a.right + 1 && i.top >= a.top - 1 && i.bottom <= a.bottom + 1, n: document.querySelectorAll('li.tile-crown').length, lg: document.querySelectorAll('.tile-lg.tile-crown').length }; }", win["id"])
+            ok(c and c["iw"] >= 11 and c["inside"] and c["lg"] == 0, f"es {w} {scheme}: the winner's card wears the crown, inside the card", c)
             bad = pg.evaluate(BOXES); ok(not bad, f"es {w} {scheme} with a crown: boxes", bad[:3])
             z = pg.evaluate(ZERO); ok(not z, f"es {w} {scheme} with a crown: no 0", z[:3])
             pg.goto(url(f"/es/g/{win['slug']}/"), wait_until="networkidle")
-            g = pg.evaluate("() => { const e = document.querySelector('.game-gotw'), c = document.querySelector('.game-crown'), t = document.querySelector('.game-tile'); const r = (x) => x.getBoundingClientRect(); return { words: e && e.textContent.trim(), shown: !!e && r(e).height > 0, crown: !!c && r(c).width > 10 && r(c).top >= r(t).top && r(c).bottom <= r(t).bottom, coin: r(t).height, head: r(document.querySelector('.game-head')).height }; }")
+            g = pg.evaluate("() => { const e = document.querySelector('.game-gotw'), c = document.querySelector('.game-crown'), t = document.querySelector('.game-icon'); const r = (x) => x.getBoundingClientRect(); return { words: e && e.textContent.trim(), shown: !!e && r(e).height > 0, crown: !!c && r(c).width > 10 && r(c).top >= r(t).top && r(c).bottom <= r(t).bottom, coin: r(t).height, head: r(document.querySelector('.game-head')).height }; }")
             ok(g["words"] == "Juego de la semana" and g["shown"] and g["crown"], f"its game page {w} {scheme}: the crown on the big coin and the words", g)
             ok(w >= 700 or g["head"] <= g["coin"] + 1, f"its game page {w}: the words sit beside the coin, no extra height", g)
             if w in (320, 1280): pg.screenshot(path=f"{SHOTS}/j1-gotw-{w}-{scheme}.png")
@@ -1504,10 +1506,10 @@ def section_k(b):
         pg.keyboard.press("Enter"); pg.wait_for_timeout(300)
         ok(pg.is_visible("#sheet-langs") and pg.evaluate("document.activeElement.getAttribute('href')") == "/es/", f"Enter opens the languages, focus on Español ({w})")
         seen = []
-        for _ in range(len(endo) + 3):
+        for _ in range(len(endo) + 5):     # chat Look (Q7): the sheet's Search field and the dialog itself take a turn each
             pg.keyboard.press("Tab")       # after the last one the browser's own bar may take a turn (the page's body then has the focus)
             seen.append(pg.evaluate("document.activeElement.closest('#sheet-langs') ? (document.activeElement.getAttribute('href') || 'x') : document.activeElement === document.body ? 'browser' : 'outside'"))
-        ok("outside" not in seen and "x" in seen and len(set(seen) - {"browser"}) >= len(endo) + 1, f"Tab never reaches the page under the sheet, and reaches every language and the x ({w})", seen)
+        ok("outside" not in seen and "x" in seen and len(set(seen) - {"browser"}) >= len(endo) + 1, f"Tab never reaches the page under the sheet, and reaches every language and the x ({w})", seen[-6:])
         pg.keyboard.press("Escape"); pg.wait_for_timeout(250)
         pg.keyboard.press("Enter"); pg.wait_for_timeout(300)
         nxt = pg.evaluate("(() => { const a = [...document.querySelectorAll('#sheet-langs a.lang-opt')]; const i = a.findIndex((x) => x.getAttribute('aria-current')); const t = a[(i + 1) % a.length]; t.focus(); return t.getAttribute('href'); })()")
@@ -2229,10 +2231,10 @@ def section_q(b):
     # head is the system font by design: plan 2.3 and the canvas, Play in Geologica 500, the name in the system font 600)
     for w in (390, 1280):
         ctx, pg = new(b, w)
-        pg.goto(url("/"), wait_until="networkidle"); pg.wait_for_timeout(300)
+        pg.goto(url("/langs/"), wait_until="networkidle"); pg.wait_for_timeout(300)   # chat Look (Q7): the wall's tiles are gone; the race page names every language
         for lang in WAVE1 + ["pl", "ru", "pt"]:
-            f = fonts_of(pg, f'.langs li.lang[data-lang="{lang}"] .lang-name, .lang-chips li[data-lang="{lang}"] .lang-chip-a')   # a language with one game is a chip (chat Polish, P5)
-            ok(f and all(x and all(fam.startswith("Geologica") for fam, n in x) for x in f), f"15 the wall {w}: {lang}'s name all in Geologica, no letter from another font", f)
+            f = fonts_of(pg, f'.race-name[lang="{"nb" if lang == "no" else lang}"]')   # the page writes Norwegian as nb
+            ok(f and all(x and all(fam.startswith("Geologica") for fam, n in x) for x in f), f"15 the race {w}: {lang}'s name all in Geologica, no letter from another font", f)
         for lang in WAVE1:
             pg.goto(url(f"/{lang}/"), wait_until="networkidle")
             f = fonts_of(pg, ".top .brand-play")
@@ -2312,7 +2314,7 @@ RTLGAME = r"""
 () => {
   const R = (e) => e.getBoundingClientRect(), q = (s) => document.querySelector(s), vw = document.documentElement.clientWidth;
   const flipped = """ + FLIPPED + r""";
-  const back = q('.back'), playI = q('.btn-play .ico'), coin = q('.game-tile'), head = q('.game-head');
+  const back = q('.back'), playI = q('.btn-play .ico'), coin = q('.game-icon'), head = q('.game-head');
   const bars = [...document.querySelectorAll('.nums-bar')].map((r) => +r.getAttribute('x'));
   const ax = [...document.querySelectorAll('.nums-axis span')];
   const cb = [...document.querySelectorAll('.nums-cb')].map((s) => { const r = s.querySelector('rect'); return [Math.round(R(r).right), Math.round(R(s).right), Math.round(R(r).left), Math.round(R(s).left)]; });
@@ -2499,8 +2501,8 @@ def section_r_pages(b, games, slug, pick, key):
         ctx.set_extra_http_headers({"Accept-Language": loc + "," + loc.split("-")[0] + ";q=0.9"})
         pg.evaluate("localStorage.clear()") if False else None
         pg.goto(url("/"), wait_until="networkidle"); pg.wait_for_timeout(300)
-        first = pg.evaluate("() => { const e = document.querySelector('.langs li.lang-best'); return e && e.dataset.lang; }")
-        ok(first == want, f"16 the wall in {loc}: {want} first and outlined", first)
+        first = pg.evaluate("() => { const e = document.querySelector('#lc'); return e && e.dataset.lang; }")   # chat Look (Q7): the card
+        ok(first == want, f"16 the wall in {loc}: {want} is the card", first)
         pg.goto(url("/maker/"), wait_until="networkidle")
         ok(pg.evaluate("document.documentElement.lang") == ("zh-Hant" if want == "zh-hant" else "zh-Hans"), f"16 the maker's form in {loc}: in {want}", pg.evaluate("document.documentElement.lang"))
         ctx.close()
@@ -3114,11 +3116,11 @@ def section_q3_pages(b, games, slug, pick, key):
     # scripts in one font); the language's name in the head in one font, no letter from a second one
     for w in (390, 1280):
         ctx, pg = new(b, w)
-        pg.goto(url("/"), wait_until="networkidle"); pg.wait_for_timeout(300)
+        pg.goto(url("/langs/"), wait_until="networkidle"); pg.wait_for_timeout(300)   # chat Look (Q7): the race page names every language
         for lang in WAVE3:
-            f = fonts_of(pg, f'.langs li.lang[data-lang="{lang}"] .lang-name, .lang-chips li[data-lang="{lang}"] .lang-chip-a')   # a language with one game is a chip (chat Polish, P5)
-            if lang in TALL: ok(f and f[0] and len(f[0]) == 1 and not f[0][0][0].startswith("Geologica"), f"19 the wall {w}: {lang}'s name in one font (the system's)", f)
-            else: ok(f and all(x and all(fam.startswith("Geologica") for fam, n in x) for x in f), f"19 the wall {w}: {lang}'s name all in Geologica, no letter from another font", f)
+            f = fonts_of(pg, f'.race-name[lang="{lang}"]')
+            if lang in TALL: ok(f and f[0] and len(f[0]) == 1 and not f[0][0][0].startswith("Geologica"), f"19 the race {w}: {lang}'s name in one font (the system's)", f)
+            else: ok(f and all(x and all(fam.startswith("Geologica") for fam, n in x) for x in f), f"19 the race {w}: {lang}'s name all in Geologica, no letter from another font", f)
         for lang in WAVE3:
             pg.goto(url(f"/{lang}/"), wait_until="networkidle")
             f = fonts_of(pg, ".top .brand-play")
@@ -3166,12 +3168,12 @@ def section_q3_pages(b, games, slug, pick, key):
                     ok(r2["dice"] or (lang in WAVE4 and pg.evaluate(PLACE_NEEDS)), f"19 {lang} {w}: the dice stays where the name fits (it gave way to the place only)", r2)
                 else: ok(r["dice"], f"19 {lang} {w}: the dice stays where the name fits", r)
             if lang in ("az", "ka", "uk", "pt") and w == 320: pg.screenshot(path=f"{SHOTS}/q3-head-{lang}-{w}.png", clip={"x": 0, "y": 0, "width": w, "height": 170})
-        # and the wall: each language's name on its tile, never cut inside its word (fitLangs: a step smaller, three at most)
-        pg.goto(url("/"), wait_until="networkidle"); pg.wait_for_timeout(300)
-        t = pg.evaluate(LINECUT, ["en", ".langs .lang-name"])
-        ok(t["words"] >= len(LANGS) and not t["bad"], f"19 the wall {w}: no language's name cut inside its word", t["bad"][:4])
-        sz = pg.evaluate("() => Math.min(...[...document.querySelectorAll('.langs .lang-name')].map((e) => parseFloat(getComputedStyle(e).fontSize)))")
-        ok(sz >= 13, f"19 the wall {w}: the names at most three steps smaller", sz)   # the third step is 13 px since chat Tail (14 before), for wave 4's Davvisámegiella
+        # and the race page (chat Look, Q7: the wall's tiles are gone): each language's name, never cut inside its word (fitLangs: a step smaller, three at most)
+        pg.goto(url("/langs/"), wait_until="networkidle"); pg.wait_for_timeout(300)
+        t = pg.evaluate(LINECUT, ["en", ".race-name"])
+        ok(t["words"] >= len(LANGS) and not t["bad"], f"19 the race {w}: no language's name cut inside its word", t["bad"][:4])
+        sz = pg.evaluate("() => Math.min(...[...document.querySelectorAll('.race-name')].map((e) => parseFloat(getComputedStyle(e).fontSize)))")
+        ok(sz >= 10, f"19 the race {w}: the names at most three steps smaller", sz)   # the steps are 12, 11 and 10 px on the race's coins (portal.css .race-name-fit)
         if w == 320: pg.screenshot(path=f"{SHOTS}/q3-wall-{w}.png", full_page=True)
         clean(pg, f"19 names {w}"); ctx.close()
     # -- the plural lines: the streak (on the device) and the players line, against the server's own forms
@@ -3363,12 +3365,12 @@ def section_inside(b):
             for scheme in ("light", "dark"):
                 ctx, pg = new(b, w, scheme)
                 pg.goto(url("/"), wait_until="networkidle")
-                n = pg.evaluate("""() => { const e = document.querySelector('.brand-n'), b = document.querySelector('.brand'), R = (x) => x.getBoundingClientRect(), r = e.getBoundingClientRect();
-                  return { text: e.textContent, num: document.querySelector('.brand-n-n').textContent, tiles: [...document.querySelectorAll('.lang-n')].reduce((s, x) => s + Number(x.textContent.replace(/,/g, '')), 0) + document.querySelectorAll('.lang-chip').length,   /* a language with one game: a chip (chat Polish, P5) */
-                    above: r.bottom <= R(b).top + 1, lang: document.querySelector('.brand-n-w').lang, w: Math.round(r.width), over: r.right > document.documentElement.clientWidth }; }""")
+                # chat Look, 12 Dec 2026 (L5; Q7): the two numbers (games, languages) sit under the claim, in English; the tiles are gone
+                n = pg.evaluate("""() => { const e = document.querySelector('[data-games]'), h = document.querySelector('h1.claim'), R = (x) => x.getBoundingClientRect(), r = e.getBoundingClientRect();
+                  return { num: e.textContent, langs: document.querySelector('[data-langs]').textContent, below: r.top >= R(h).bottom - 1, lang: document.documentElement.lang, over: r.right > document.documentElement.clientWidth }; }""")
                 tag = f"20 wall {w} {scheme}"
-                ok(n["num"] == f"{total:,}" and n["tiles"] == total, tag + ": the number is the sum of the wall's tiles and what the Worker counts", [n["num"], n["tiles"], total])
-                ok(n["above"] and not n["over"] and n["lang"] == "en", tag + ": above Play Logicers, inside the screen, 'games' in English", n)
+                ok(n["num"] == f"{total:,}" and n["langs"] == str(len([l for l in langs_api if l["games"] > 0])), tag + ": the numbers are what the Worker counts (games, languages)", [n["num"], n["langs"], total])
+                ok(n["below"] and not n["over"] and n["lang"] == "en", tag + ": under the claim, inside the screen, in English", n)
                 bad = pg.evaluate(BOXES); ok(not bad, tag + ": boxes", bad[:3])
                 clean(pg, tag)
                 ctx.close()
@@ -3436,7 +3438,7 @@ def section_inside(b):
                 ok(r["play"]["href"] == g["inside"] and not r["play"]["target"] and r["play"]["h"] >= 44, tag + ": Play opens the inside page in this tab, 44 px", r["play"])
                 ok(s.get("href") == g["url"] and s.get("target") == "_blank" and "noopener" in (s.get("rel") or "") and s.get("hit") and s.get("label") == WORDS[lang]["open_site"] and s.get("title") == s.get("label") and s["h"] >= 44 and s["w"] >= 44,
                    tag + ": the arrow opens its own site in a new tab, named, 44 px, counts like Play", s)
-                ok(pg.evaluate("() => document.querySelector('.game-tile').getAttribute('href')") == g["inside"], tag + ": the big coin opens the inside page")
+                ok(pg.evaluate("() => document.querySelector('.game-icon').getAttribute('href')") == g["inside"], tag + ": the big coin opens the inside page")
                 ok(r["lines"] <= r["before"]["lines"] and r["h"] <= r["before"]["h"] + 1 and not r["over"], tag + ": the arrow adds no line and no height to Play and Save", r)
                 if lang in ("es", "ja", "ar", "pl") and w in (320, 1280) and scheme == "light": pg.screenshot(path=f"{SHOTS}/inside-game-{lang}-{w}.png")
                 if scheme == "light" and w in (320, 390):
@@ -3719,7 +3721,7 @@ RACE = r"""
   const R = (e) => e.getBoundingClientRect(), vw = document.documentElement.clientWidth, bad = [];
   const coins = [...document.querySelectorAll('.race:not(.race-row) .race-e')];
   for (const li of coins) {
-    const a = li.querySelector('.race-a'), n = li.querySelector('.race-n'), r = R(a);
+    const a = li.querySelector('.race-a'), n = li.querySelector('.race-n') || li.querySelector('.race-p'), r = R(a);   // chat Look (Q7): the coin's big number is its place
     if (r.left < -1 || r.right > vw + 1) bad.push('off the screen: ' + li.dataset.lang);
     if (r.width < 44 || r.height < 44) bad.push('smaller than 44 px: ' + li.dataset.lang);
     if (n.scrollWidth > n.clientWidth + 1) bad.push('its number cut: ' + li.dataset.lang);
@@ -3780,15 +3782,16 @@ def section_tail_pages(b, rows):
                 ls = json.loads(pg.context.request.get(base + "/api/langs").text())["langs"]
                 ok(m["g"] == sum(x["games"] for x in ls) and m["l"] == len(ls), tag + ": the two numbers are the open languages' games and their count", m)
                 ok(m["href"] == "/langs/" and m["top"] == min(3, len(ls)) and m["row"] == min(10, max(0, len(ls) - 3)), tag + ": Most played today: three, ten, and More to the race", m)
-                cuts = pg.evaluate(LINECUT, ["en", ".lang-name"])
+                cuts = pg.evaluate(LINECUT, ["en", ".race-name"])   # chat Look (Q7): the race's coins carry the names on the wall
                 ok(not cuts["bad"], tag + ": no name cut inside its word on the wall", cuts["bad"][:5])
                 bx = pg.evaluate(BOXES)
                 ok(not bx, tag + ": nothing outside its box", bx[:4])
                 if w in (320, 1280) and scheme == "light":
                     pg.screenshot(path=os.path.join(SHOTS, f"tail-wall-{w}.png")) if who == "quiet" else None
                 if who == "shown" and w == 1280 and scheme == "light":
-                    fonts = fonts_of(pg, ".langs .lang-name")
-                    names = pg.evaluate("[...document.querySelectorAll('.langs .lang-name')].map((e) => e.closest('li').dataset.lang)")
+                    pg.goto(base + "/langs/?r=" + RUN, wait_until="networkidle"); pg.wait_for_timeout(250)   # chat Look (Q7): every name is on the race page
+                    fonts = fonts_of(pg, ".race-name")
+                    names = pg.evaluate("[...document.querySelectorAll('.race-name')].map((e) => e.getAttribute('lang'))")
                     bad = [c for c, f in zip(names, fonts) if script_of.get(c) in GEO and any(not x[0].startswith("Geologica") for x in f)]
                     ok(not bad, "22 wall: every Latin and Cyrillic name of wave 4 in Geologica, letter by letter", bad[:8])
                 clean(pg, tag)
@@ -4612,6 +4615,9 @@ SHAPE_CARD = r"""
     if (l && R(l).height > 2 * parseFloat(getComputedStyle(l).lineHeight) + 1) bad.push('line over two lines: ' + id);
     if (go && (R(go).left < R(li).left - 1 || R(go).right > R(li).right + 1)) bad.push('button outside its card: ' + id);
     if (go && (rtl ? R(go).left > ri.left : R(go).left < ri.left)) bad.push('button not at the inline end: ' + id);
+    /* Q7: a card whose column starts at the row's edge keeps its button on the screen (320: the 306 px column was cut by 6 px) */
+    const rl = R(li), vw = document.documentElement.clientWidth, first = rtl ? rl.right <= vw + 1 && rl.right >= vw - 40 : rl.left >= -1 && rl.left <= 40;
+    if (go && first && (R(go).right > vw + 1 || R(go).left < -1)) bad.push('button past the screen: ' + id);
   }
   return bad;
 }
@@ -4675,6 +4681,12 @@ def section_shape(b):
     ok(h["top"] == 3 and h["rows"] == 10 and h["plays"] == 0, "26 /: Most played today, 3 and 10, no number of plays", h)
     pg.fill(".wall-q", "portu"); pg.wait_for_timeout(400)
     ok(pg.evaluate("[...document.querySelectorAll('.wall-opts li')].filter((e) => !e.hidden && e.offsetParent).map((e) => e.dataset.lang).includes('pt')"), "26 /: the Search finds Português")
+    # Q7: the Search field is dressed (no browser border), and the slim rows' names are never cut at 320 (one column under 400 px)
+    ok(pg.evaluate("getComputedStyle(document.querySelector('.wall-q')).borderStyle === 'none'"), "26 /: the Search field has no border of the browser's")
+    for w in (320, 390):
+        pg.set_viewport_size({"width": w, "height": 844}); pg.fill(".wall-q", ""); pg.wait_for_timeout(300)
+        cut = pg.evaluate("[...document.querySelectorAll('.race-rows .race-row-t')].filter((n) => n.scrollWidth > n.clientWidth + 1).map((n) => n.textContent.trim())")
+        ok(not cut, f"26 / {w}: no language's name cut in Most played today", cut)
     clean(pg, "26 home"); ctx.close()
 
 

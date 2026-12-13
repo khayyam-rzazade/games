@@ -124,7 +124,7 @@ CREATE INDEX IF NOT EXISTS spaces_marks_day ON spaces_marks (space, day);
 CREATE INDEX IF NOT EXISTS spaces_marks_old ON spaces_marks (day);
 
 -- Stars and comments (chat Hooks, 12 Dec 2026; src/stars.js); games.rate_n and games.rate_sum come with them
-CREATE TABLE IF NOT EXISTS stars (game TEXT NOT NULL, d TEXT NOT NULL, n INTEGER NOT NULL, made INTEGER NOT NULL, PRIMARY KEY (game, d));
+CREATE TABLE IF NOT EXISTS stars (game TEXT NOT NULL, d TEXT NOT NULL, n INTEGER NOT NULL, made INTEGER NOT NULL, net TEXT, PRIMARY KEY (game, d));
 
 CREATE TABLE IF NOT EXISTS comments (id INTEGER PRIMARY KEY AUTOINCREMENT, game TEXT NOT NULL, d TEXT NOT NULL, day TEXT NOT NULL,
   name TEXT NOT NULL DEFAULT '', text TEXT NOT NULL, made INTEGER NOT NULL, state TEXT NOT NULL DEFAULT 'live', kept INTEGER NOT NULL DEFAULT 0);

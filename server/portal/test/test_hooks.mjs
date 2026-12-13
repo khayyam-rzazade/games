@@ -9,7 +9,7 @@ import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import { env, get, call, admin, A, R, importGames, seedGames, one, rows, setNow, NOW, resetBrakes, device, freshIp } from "./lib.mjs";
 import { newRow, topRow, topScore, rateOf, RATE_SHOW, NEW_ROW, TOP_ROW } from "../src/db.js";
-import { commentText, commentName, COMMENTS } from "../src/stars.js";
+import { commentText, commentName, COMMENTS, RATE } from "../src/stars.js";
 import { WORDS, PAGE_SET } from "../src/words.js";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -107,11 +107,13 @@ test("H1. the average shows from 5 ratings, one decimal in the language's own fo
   assert.equal(rateOf({ rate_n: RATE_SHOW - 1, rate_sum: 20 }), null);
 });
 
-test("H1. brakes wide enough for a school on one address: 40 devices behind one address all rate", async () => {
+test("H1. one address: 40 devices behind it all answer ok, but a game takes RATE.perNet of them a week (Khayyam, 13 Dec 2026, after Q7); other games as many", async () => {
   const e = await setup();
-  const g = await gameOf(e, "Game es 1"), ip = freshIp();
-  for (let i = 0; i < 40; i++) { const d = device(); await hit(e, g.id, d, { ip }); assert.equal((await rate(e, g.id, d, 3, { ip })).json.ok, true, "device " + i); }
-  assert.equal((await one(e, "SELECT rate_n FROM games WHERE id = ?", g.id)).rate_n, 40);
+  const g = await gameOf(e, "Game es 1"), g2 = await gameOf(e, "Game es 2"), ip = freshIp();
+  for (let i = 0; i < 40; i++) { const d = device(); await hit(e, g.id, d, { ip }); const r = (await rate(e, g.id, d, 3, { ip })).json; assert.equal(r.ok, true, "device " + i); assert.equal(r.counted, i < RATE.perNet ? undefined : false, "device " + i); }
+  assert.equal((await one(e, "SELECT rate_n FROM games WHERE id = ?", g.id)).rate_n, RATE.perNet);
+  for (let i = 0; i < 5; i++) { const d = device(); await hit(e, g2.id, d, { ip }); await rate(e, g2.id, d, 4, { ip }); }
+  assert.equal((await one(e, "SELECT rate_n FROM games WHERE id = ?", g2.id)).rate_n, RATE.perNet, "each game its own count");
 });
 
 /* ==== H2: comments ==== */

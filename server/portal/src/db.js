@@ -180,7 +180,7 @@ export const SCHEMA = [
      result TEXT, PRIMARY KEY (space, member, game, day))`,
   `CREATE INDEX IF NOT EXISTS spaces_marks_day ON spaces_marks (space, day)`,
   `CREATE INDEX IF NOT EXISTS spaces_marks_old ON spaces_marks (day)`,
-  `CREATE TABLE IF NOT EXISTS stars (game TEXT NOT NULL, d TEXT NOT NULL, n INTEGER NOT NULL, made INTEGER NOT NULL, PRIMARY KEY (game, d))`,
+  `CREATE TABLE IF NOT EXISTS stars (game TEXT NOT NULL, d TEXT NOT NULL, n INTEGER NOT NULL, made INTEGER NOT NULL, net TEXT, PRIMARY KEY (game, d))`,
   `CREATE TABLE IF NOT EXISTS comments (id INTEGER PRIMARY KEY AUTOINCREMENT, game TEXT NOT NULL, d TEXT NOT NULL, day TEXT NOT NULL,
      name TEXT NOT NULL DEFAULT '', text TEXT NOT NULL, made INTEGER NOT NULL, state TEXT NOT NULL DEFAULT 'live', kept INTEGER NOT NULL DEFAULT 0)`,
   `CREATE UNIQUE INDEX IF NOT EXISTS comments_day ON comments (game, d, day)`,
@@ -210,12 +210,15 @@ export const MIGRATE = [["games", "block", "TEXT"], ["games", "off_at", "INTEGER
   ["games", "pic_by", "TEXT"], ["games", "icon_at", "INTEGER"], ["games", "icon_off", "INTEGER NOT NULL DEFAULT 0"],
   /* the stars (chat Hooks, 12 Dec 2026; stars.js): how many ratings a game has and their sum, kept with each rating, so a page never
      adds up the table */
-  ["games", "rate_n", "INTEGER NOT NULL DEFAULT 0"], ["games", "rate_sum", "INTEGER NOT NULL DEFAULT 0"]];
+  ["games", "rate_n", "INTEGER NOT NULL DEFAULT 0"], ["games", "rate_sum", "INTEGER NOT NULL DEFAULT 0"],
+  /* a rating's address (Q7, 13 Dec 2026; stars.js RATE.perNet): the keyed hash of (UTC week, address) a new rating came from, so a game
+     takes at most RATE.perNet new ratings a week from one address; NULL on the ratings made before */
+  ["stars", "net", "TEXT"]];
 async function migrate(env) {
-  let have = null;
-  try { have = new Set((await all(env, "SELECT name FROM pragma_table_info('games')")).map((r) => r.name)); } catch (e) { have = null; }
+  const have = {};
   for (const [t, c, type] of MIGRATE) {
-    if (have && have.has(c)) continue;
+    if (!(t in have)) { try { have[t] = new Set((await all(env, `SELECT name FROM pragma_table_info('${t}')`)).map((r) => r.name)); } catch (e) { have[t] = null; } }
+    if (have[t] && have[t].has(c)) continue;
     try { await run(env, `ALTER TABLE ${t} ADD COLUMN ${c} ${type}`); } catch (e) { /* there already */ }
   }
 }

@@ -124,7 +124,7 @@ import { rowSpaces } from "./space_pages.js";
 import { badgeSvg } from "./badge.js";
 
 /* the static files under /a/, with the start of their SHA-256 as a stamp (npm run stamp writes this line; a test checks it) */
-export const ASSET = { css: "/a/portal.css?v=cb0e3cda82", js: "/a/portal.js?v=858d56a279", admin: "/a/admin.js?v=f1af0f7ed8", icons: "/a/icons.svg?v=db0c23e332", icon: "/a/icon.svg?v=adb3f8129b", maker: "/a/maker.js?v=d4a82c78a6", space: "/a/space.js?v=f712eb6dc1", spaceCss: "/a/space.css?v=303febdbe5" };
+export const ASSET = { css: "/a/portal.css?v=0839b8bc41", js: "/a/portal.js?v=2338dc5319", admin: "/a/admin.js?v=f1af0f7ed8", icons: "/a/icons.svg?v=db0c23e332", icon: "/a/icon.svg?v=adb3f8129b", maker: "/a/maker.js?v=d4a82c78a6", space: "/a/space.js?v=f712eb6dc1", spaceCss: "/a/space.css?v=303febdbe5" };
 /* how many tiles a row shows before More (the rest is on the kind page) */
 export const ROW_MAX = 12;
 /* how many tiles a kind page shows before its More button (portal.js asks /api/<lang>/games for the rest): full lines at

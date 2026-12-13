@@ -24,13 +24,19 @@
                    Show again, after which reports no longer hide it. The device that wrote it deletes it by sending its id (the
                    keyed hash matches). No email, no address kept.
      Brakes        per address, wide enough for a school on one address (util.js BRAKE rate, comment, cflag, cdel) and a day's cap per
-                   address (db.js NET rate, comment: keyed hashes in nets, emptied nightly); COMMENTS.perDay over everyone (caps). */
+                   address (db.js NET rate, comment: keyed hashes in nets, emptied nightly); COMMENTS.perDay over everyone (caps).
+     One address   (Khayyam, 13 Dec 2026, after Q7: one address could make a game's average with 50 fresh device ids a day) a game takes at
+                   most RATE.perNet new ratings a UTC week from one address (IPv4 whole, IPv6 /64): each rating row keeps the keyed hash of
+                   (week, address) it came from (stars.net), the week's count is read before a new row is written, and a rating past the
+                   cap answers ok with counted: false (the device keeps its stars, nothing is written, as a play past its cap). A changed
+                   rating is the same row and spends nothing. */
 import { json, bad, clock, utcDay, weekOf, brake, mac, hashReady, deviceOk, isRobot, cleanText, netHash } from "./util.js";
 import { one, all, run, st, rowsOf, capOk, queueRow, netStmt, changed, NET, rateOf, COMMENT_PAGE } from "./db.js";
 import { blockText } from "./check.js";
 import { hasLink, memberName } from "./spaces.js";
 
 export const COMMENTS = { text: 200, perDay: 5000, more: 20, admin: 20, hideAt: 2 };
+export const RATE = { perNet: 3 };                         // new ratings of one game from one address in a UTC week
 const GAME = /^[a-z0-9-]{1,40}$/;
 const h32 = async (env, s) => (await mac(env, s)).slice(0, 32);
 const rateHash = (env, id, game) => h32(env, "s|" + id + "|" + game);
@@ -52,10 +58,16 @@ export async function rate(env, req, b) {
   if (isRobot(req) || !hashReady(env)) return bad("notplayed");
   const week = weekOf();
   if (!(await one(env, "SELECT 1 AS k FROM wseen WHERE week = ? AND h = ?", week, await playHash(env, week, b.id, g.id)))) return bad("notplayed");
-  if (!changed(await netStmt(env, await netHash(env, req, utcDay(), "rate"), NET.rate).run())) return bad("busy", 429);
   const d = await rateHash(env, b.id, g.id);
+  let net = null;
+  if (!(await one(env, "SELECT 1 AS k FROM stars WHERE game = ? AND d = ?", g.id, d))) {      // a new rating: the address's caps; a changed one is its own row
+    if (!changed(await netStmt(env, await netHash(env, req, utcDay(), "rate"), NET.rate).run())) return bad("busy", 429);
+    net = await netHash(env, req, week, "rate");
+    const had = await one(env, "SELECT COUNT(*) AS n FROM stars WHERE game = ? AND net = ?", g.id, net);
+    if (had && had.n >= RATE.perNet) return json({ ok: true, rate: rateOf(g), counted: false });
+  }
   await env.DB.batch([
-    st(env, "INSERT INTO stars (game, d, n, made) VALUES (?, ?, ?, ?) ON CONFLICT(game, d) DO UPDATE SET n = excluded.n, made = excluded.made", g.id, d, n, clock()),
+    st(env, "INSERT INTO stars (game, d, n, net, made) VALUES (?, ?, ?, ?, ?) ON CONFLICT(game, d) DO UPDATE SET n = excluded.n, made = excluded.made", g.id, d, n, net, clock()),
     st(env, "UPDATE games SET rate_n = (SELECT COUNT(*) FROM stars WHERE game = ?), rate_sum = (SELECT COALESCE(SUM(n), 0) FROM stars WHERE game = ?) WHERE id = ?", g.id, g.id, g.id),
   ]);
   return json({ ok: true, rate: rateOf(await one(env, "SELECT rate_n, rate_sum FROM games WHERE id = ?", g.id)) });
@@ -185,15 +197,16 @@ export async function commentAct(env, who, b) {
 
 /* ---- the maker's form (claim.js, H7): each game's average and number of ratings, and its newest comments, to the maker only ---- */
 export async function makerStars(env, ids) {
-  if (!ids.length) return {};
-  const q = ids.map(() => "?").join(",");
-  const [games, cms] = (await env.DB.batch([
-    st(env, `SELECT id, rate_n, rate_sum FROM games WHERE id IN (${q})`, ...ids),
-    st(env, `SELECT game, id, name, text, made FROM (SELECT c.*, ROW_NUMBER() OVER (PARTITION BY game ORDER BY id DESC) AS k FROM comments c
-       WHERE game IN (${q}) AND state = 'live') WHERE k <= ? ORDER BY game, id DESC`, ...ids, COMMENT_PAGE * 2),
-  ])).map(rowsOf);
   const out = {};
-  for (const g of games) out[g.id] = { n: g.rate_n || 0, avg: g.rate_n ? Math.round(g.rate_sum * 10 / g.rate_n) / 10 : null, comments: [] };
-  for (const c of cms) if (out[c.game]) out[c.game].comments.push({ id: c.id, name: c.name, text: c.text, made: c.made });
+  for (let i = 0; i < ids.length; i += 90) {          // 90 games a query: D1 binds at most 100 parameters (Q7: a maker with 100 games got a 500)
+    const part = ids.slice(i, i + 90), q = part.map(() => "?").join(",");
+    const [games, cms] = (await env.DB.batch([
+      st(env, `SELECT id, rate_n, rate_sum FROM games WHERE id IN (${q})`, ...part),
+      st(env, `SELECT game, id, name, text, made FROM (SELECT c.*, ROW_NUMBER() OVER (PARTITION BY game ORDER BY id DESC) AS k FROM comments c
+         WHERE game IN (${q}) AND state = 'live') WHERE k <= ? ORDER BY game, id DESC`, ...part, COMMENT_PAGE * 2),
+    ])).map(rowsOf);
+    for (const g of games) out[g.id] = { n: g.rate_n || 0, avg: g.rate_n ? Math.round(g.rate_sum * 10 / g.rate_n) / 10 : null, comments: [] };
+    for (const c of cms) if (out[c.game]) out[c.game].comments.push({ id: c.id, name: c.name, text: c.text, made: c.made });
+  }
   return out;
 }

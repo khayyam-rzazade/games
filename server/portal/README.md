@@ -539,7 +539,8 @@ Khayyam, 11 Dec: "a more proper evaluation", stars and comments; rows that chang
 - **Stars** (H1): `POST /api/rate { game, id, n }`, one rating a device and game (a keyed hash; a new tap replaces it), only after a counted
   play this UTC week (`wseen`, as the vote); `games.rate_n` and `rate_sum` follow. The average shows from `RATE_SHOW` (5) ratings, one
   decimal in the language's digits (`pages.js rateText`): on a card beside the name, on the game's page, in search (an eighth place in
-  `/api/<lang>/names`), in `/api/<lang>/games` (`rate`). The number of ratings never shows on a page.
+  `/api/<lang>/names`), in `/api/<lang>/games` (`rate`). The number of ratings never shows on a page. A game takes at most
+  `RATE.perNet` (3) new ratings a UTC week from one address (`stars.net`, Q7: past it, ok with `counted: false`, nothing written).
 - **Comments** (H2): the game's page has a soft card under the buttons: five stars of 52 px, then (after a star) the comment
   (`c.comment`, 1 to 200), a name (optional, 20) and Send; the comments newest first, five and More (`GET /api/comments?g=`). Each has
   Report (`/api/comment/report`: two devices hide it until the admin's Show again) and, on the device that wrote it, Delete

@@ -1144,10 +1144,10 @@
     if (form && kind) { var r = $('input[name="kind"][value="' + kind + '"]', form); if (r) r.checked = true; }
     dlg.plOpener = doc.activeElement;                     // each sheet its own: Add a game can open over the search's
     if (typeof dlg.showModal === "function") { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute("open", "");
+    if (id === "sheet-langs") { langsOrder(dlg); var lq = $(".lang-q", dlg); if (lq && lq.value) { lq.value = ""; langsFind(dlg); } fitNames($$(".lang-opt-t", dlg), LANGOPT_FIT); }   // a long name (Davvisámegiella) a step smaller, never cut (chat Tail); before the focus: moving the focused language lost it (Q7)
     var first = form ? ($('input[name="url"]', form) || $('input[name="reason"]', form) || $(".find-q", form)) : $('[aria-current="page"]', dlg) || $("a[href]", dlg);   // the languages: the page's own
     if (first) { try { first.focus({ preventScroll: true }); } catch (e) { first.focus(); } }
     if (id === "sheet-find") { if (first && first.select) first.select(); findOpen(); }
-    if (id === "sheet-langs") { langsOrder(dlg); var lq = $(".lang-q", dlg); if (lq && lq.value) { lq.value = ""; langsFind(dlg); } fitNames($$(".lang-opt-t", dlg), LANGOPT_FIT); }   // a long name (Davvisámegiella) a step smaller, never cut (chat Tail)
   }
   var LANGOPT_FIT = ["lang-opt-fit", "lang-opt-fit2", "lang-opt-fit3"];
   function closeSheet(dlg) {
