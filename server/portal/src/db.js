@@ -87,6 +87,9 @@
                   games.res_kind is how the game's results are read (NULL until the first five settle it; a card may change it)
      gotd         the game of the day: one a language and UTC day, drawn once, at midnight UTC, for the next day, so it never moves with
                   the day's plays and tomorrow's is known today. No person in it. 40 days
+   Chat Passport, 17 Dec 2026 (claude/play-best-14dec.md P3; src/shots.js says the rules):
+     shots        a picture of a game's page as it opens, one a game: a JPEG of 600 x 375, 70 KB at most, taken by scripts/shots.mjs, served
+                  at /s/<game>/<h>.jpg. games.shot is the h of the one shown; games.shot_off 1 once it was taken off: none is kept again
    Chat F2, 27 Nov 2026 (one site at a time in the nightly look, cron.js):
      throttled    the hosts (games.host) that answered 429 or 503 to the nightly look: how many nights in a row (`nights`,
                   counted by calendar day), the UTC `day` of the last and the `status`. Their games go first the next night; at
@@ -133,7 +136,7 @@ export const SCHEMA = [
      hits INTEGER NOT NULL DEFAULT 0, block TEXT, off_at INTEGER, maker_id TEXT, claimed_at INTEGER, line_by TEXT,
      tell_n INTEGER NOT NULL DEFAULT 0, pic TEXT, told_at INTEGER, frame INTEGER, frame_off INTEGER NOT NULL DEFAULT 0, frame_at TEXT,
      daily INTEGER, pic_by TEXT, icon_at INTEGER, icon_off INTEGER NOT NULL DEFAULT 0, rate_n INTEGER NOT NULL DEFAULT 0,
-     rate_sum INTEGER NOT NULL DEFAULT 0, back INTEGER, mins INTEGER, res_kind TEXT)`,
+     rate_sum INTEGER NOT NULL DEFAULT 0, back INTEGER, mins INTEGER, res_kind TEXT, shot TEXT, shot_off INTEGER NOT NULL DEFAULT 0)`,
   `CREATE UNIQUE INDEX IF NOT EXISTS games_url ON games (lang, norm)`,
   `CREATE UNIQUE INDEX IF NOT EXISTS games_slug ON games (lang, slug) WHERE slug IS NOT NULL`,
   `CREATE INDEX IF NOT EXISTS games_rows ON games (status, lang, kind)`,
@@ -203,6 +206,8 @@ export const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS times (game TEXT NOT NULL, b INTEGER NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (game, b))`,
   `CREATE TABLE IF NOT EXISTS results (game TEXT NOT NULL, day TEXT NOT NULL, d TEXT NOT NULL, k TEXT NOT NULL, v REAL NOT NULL, PRIMARY KEY (game, day, d))`,
   `CREATE TABLE IF NOT EXISTS gotd (lang TEXT NOT NULL, day TEXT NOT NULL, game TEXT NOT NULL, PRIMARY KEY (lang, day))`,
+  `CREATE TABLE IF NOT EXISTS shots (game TEXT PRIMARY KEY, h TEXT NOT NULL, type TEXT NOT NULL, w INTEGER NOT NULL, ht INTEGER NOT NULL,
+     body BLOB NOT NULL, made INTEGER NOT NULL)`,
 ];
 /* indexes on columns an older database gets from MIGRATE: made after it */
 export const AFTER = [
@@ -235,7 +240,9 @@ export const MIGRATE = [["games", "block", "TEXT"], ["games", "off_at", "INTEGER
      too few have played */
   ["games", "back", "INTEGER"], ["games", "mins", "INTEGER"],
   /* how a game's pasted results are read: tries, time or points (chat Score, 16 Dec 2026; results.js); NULL until its first five say */
-  ["games", "res_kind", "TEXT"]];
+  ["games", "res_kind", "TEXT"],
+  /* the game's picture (chat Passport, 17 Dec 2026; shots.js): the h of the one shown, and 1 once it was taken off */
+  ["games", "shot", "TEXT"], ["games", "shot_off", "INTEGER NOT NULL DEFAULT 0"]];
 async function migrate(env) {
   const have = {};
   for (const [t, c, type] of MIGRATE) {
@@ -395,7 +402,7 @@ const topicIdsStmt = (env, lang, topic) => st(env, `SELECT t.game FROM tags t JO
 export async function langData(env, lang, lgLang, topic) {
   const day = utcDay(), from = dayAdd(day, -6), tl = topicsOn(lang), tp = tl && isTopic(topic);
   const res = (await env.DB.batch([
-    st(env, `SELECT id, slug, lang, name, kind, line, maker, url, listed_at, new_until, slot, hits, pic, maker_id, daily, status, source, frame, frame_off, rate_n, rate_sum, back, mins FROM games
+    st(env, `SELECT id, slug, lang, name, kind, line, maker, url, listed_at, new_until, slot, hits, pic, maker_id, daily, status, source, frame, frame_off, rate_n, rate_sum, back, mins, shot FROM games
        WHERE lang = ? AND status = 'listed' AND source <> 'logicers'`, lang),
     st(env, `SELECT c.game, SUM(c.n) AS n FROM counts c JOIN games g ON g.id = c.game
        WHERE c.day = ? AND ((g.lang = ? AND g.status = 'listed') OR (g.source = 'logicers' AND g.lang = ?)) GROUP BY c.game`, day, lang, lgLang),

@@ -82,7 +82,7 @@ export function resetBrakes() { _test.brakes.clear(); }
 /* keys of en.json that the other files get later (chat Fix, 14 Dec 2026: claude/play-best-14dec.md, "Rules": a new key goes into en.json
    alone, the others show English until its chats Words A and Words B). Take a key out of here once its words are written. td.today stays:
    only the languages whose "today" Intl does not know get it. */
-export const SOON = new Set(["td.today", "back", "tomorrow", "res.better", "res.today", "res.not"]);   // the last four: chat Score, 16 Dec 2026
+export const SOON = new Set(["td.today", "back", "tomorrow", "res.better", "res.today", "res.not", "passport", "learn"]);   // four of chat Score, 16 Dec 2026; the last two: chat Passport, 17 Dec 2026
 
 export const A = "khayyam-admin-key-0123456789abcdef", R = "weekly-review-key-0123456789abcdef";
 export const admin = (e, route, body, o) => call(e, "POST", "/admin/" + route, body, Object.assign({ origin: null }, o || {}));

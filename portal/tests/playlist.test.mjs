@@ -13,6 +13,8 @@
      - Score (chat Score, 16 Dec 2026; claude/play-best-14dec.md): the sheet on Next game takes a pasted result (from the clipboard, or in
        its field), says the place and draws the day in 7 bars; All played today opens the end's sheet; at five the Today card shows Share
        (the picture on a phone's share sheet, saved on a computer, with the text) and Tomorrow, in the same room;
+     - Passport (chat Passport, 17 Dec 2026): a learner's day: the first page is the home language, "I'm learning this" on another one, its
+       game of the day last in the home page's run, the run on that game's inside page, the stamp, the coin and the sheet;
      - 320, 390, 1280 wide, light and dark, right to left (Arabic), long words (German): nothing off screen, every tap 44 px, no error. */
 import { createRequire } from "node:module";
 import http from "node:http";
@@ -397,6 +399,43 @@ try {
   check("tiles and sheets: no error", T.errors.length === 0, T.errors);
   await T.ctx.close();
 
+  /* ---------------------------------------------------------------- a learner's day (chat Passport, 17 Dec 2026; P1, P2) */
+  for (const [w, ctx] of [["phone", PHONE], ["computer, dark", Object.assign({ colorScheme: "dark" }, COMPUTER)], ["320", SMALL]]) {
+    console.log("Passport, " + w);
+    const P = await device({ ctx }), pg = P.page, seen = (s) => pg.locator(s).isVisible();
+    await pg.goto(PLAY + "/de/"); await pg.waitForTimeout(700);
+    check(w + ": the first page is the home language: no button there, the passport with no number", !(await seen("#td-learn")) && (await seen("#pass-b")) && !(await seen(".pass-n")));
+    await pg.goto(PLAY + "/en/"); await pg.waitForTimeout(700);
+    const before = await pg.evaluate(() => document.querySelector("#td-c").getBoundingClientRect().height);
+    const l = await pg.evaluate(() => { const r = document.querySelector("#td-learn").getBoundingClientRect(), g = document.querySelector(".td-g").getBoundingClientRect(), d = document.querySelector(".td-d").getBoundingClientRect(); return [r.width, r.height, r.bottom <= g.top, r.left >= d.right, r.right <= innerWidth]; });
+    check(w + ": I'm learning this, on another language's Today card: 44 px or more, over nothing", l[0] >= 44 && l[1] >= 44 && l[2] && l[3] && l[4], l);
+    await pg.locator("#td-learn").click();
+    const on = await pg.evaluate(() => [document.querySelector("#td-learn").getAttribute("aria-pressed"), document.querySelector("#td-c").getBoundingClientRect().height, document.querySelector(".td-g").dataset.game]);
+    check(w + ": one tap turns it on, and the card keeps its height", on[0] === "true" && on[1] === before, [on, before]);
+    await pg.goto(PLAY + "/de/"); await pg.waitForTimeout(700);
+    const run = await pg.evaluate(() => [...document.querySelectorAll("#td-coins li")].map((li) => [li.dataset.game, (li.querySelector(".lang-chip") || {}).textContent || ""]));
+    check(w + ": the home page's run ends with that language's game of the day, its code on the coin", run.length >= 1 && run.length <= 4 && run.at(-1)[0] === on[2] && run.at(-1)[1] === "EN" && run.slice(0, -1).every((x) => !x[1]), run);
+    await pg.locator("#td-coins li:last-child a").click();
+    await pg.waitForURL(/\/en\/g\/[^/]+\/play\/#run$/, { timeout: 8000 }).catch(() => null);
+    await pg.waitForSelector("#in-q:not([hidden])", { timeout: 5000 }).catch(() => null); await pg.waitForTimeout(400);
+    const ins = await pg.evaluate(() => [document.querySelector(".in-bar .back").getAttribute("href"), document.querySelector(".in-q-to").getAttribute("href"), document.querySelector(".in-q-name").textContent, document.querySelectorAll(".in-q-i .lang-chip").length, (document.querySelector("#run-q") || {}).hidden, document.documentElement.scrollWidth - innerWidth]);
+    check(w + ": its inside page goes on with the home page's run, and leads back there", ins[0] === "/de/" && ins[1] === "/de/" && ins[2] === "Play Deutsch" && ins[3] === 1 && ins[4] === false && ins[5] <= 0, ins);
+    await pg.screenshot({ path: path.join(SHOTS, "passport-inside-" + w.replace(/[^a-z0-9]+/g, "-") + ".png") });
+    await pg.locator(".in-bar .back").click(); await pg.waitForURL(/\/de\/$/); await pg.waitForTimeout(900);
+    const coin = await pg.evaluate(() => [document.querySelector(".pass-n").textContent, document.querySelectorAll(".pass-mark").length, Object.keys(JSON.parse(localStorage.getItem("portal.pass")).l)]);
+    check(w + ": the play stamped English, not the page's language; the number and its mark are on the coin", coin[0] === "1" && coin[1] === 1 && coin[2].join() === "en", coin);
+    await pg.locator("#pass-b").click(); await pg.waitForTimeout(400);
+    const sh = await pg.evaluate(() => { const r = (e) => e.getBoundingClientRect(), li = [...document.querySelectorAll("#sheet-pass .pass-i")], a = li.map((x) => x.querySelector(".pass-a"));
+      return { n: li.length, open: document.querySelectorAll("#sheet-langs li[data-lang]").length, inked: li.map((x) => x.classList.contains("is-in")), first: a[0].getAttribute("href"), k: document.querySelector(".pass-k").textContent,
+        tap: a.every((x) => r(x).width >= 44 && r(x).height >= 44), cut: a.filter((x) => { const t = x.querySelector(".pass-t"); return t.scrollWidth > t.clientWidth + 1; }).map((x) => x.textContent), off: document.documentElement.scrollWidth - innerWidth }; });
+    check(w + ": the sheet has every open language, English first in ink, the others faint, each a link", sh.n === sh.open && sh.inked[0] && sh.inked.slice(1).every((x) => !x) && sh.first === "/en/" && sh.k === "1 / " + sh.open && sh.tap && !sh.cut.length && sh.off <= 0, sh);
+    await pg.screenshot({ path: path.join(SHOTS, "passport-sheet-" + w.replace(/[^a-z0-9]+/g, "-") + ".png") });
+    await pg.locator("#sheet-pass .pass-a").first().click(); await pg.waitForURL(/\/en\/$/); await pg.waitForTimeout(700);
+    await pg.locator("#td-learn").click(); await pg.goto(PLAY + "/de/"); await pg.waitForTimeout(700);
+    check(w + ": a stamp opens its language; a second tap on the button turns it off, and the home page's run is its own again", (await pg.locator("#td-coins .lang-chip").count()) === 0);
+    check(w + ": no error", P.errors.length === 0, P.errors);
+    await P.ctx.close();
+  }
   /* ---------------------------------------------------------------- right to left, long words, a small phone */
   for (const [name, list, ctx] of [["Arabic, 390", ar, PHONE], ["Arabic, 1280, dark", ar, Object.assign({ colorScheme: "dark" }, COMPUTER)], ["German, 320", de, SMALL], ["German, 1280", de, COMPUTER]]) {
     console.log(name);

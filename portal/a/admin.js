@@ -421,6 +421,9 @@
       }
       fact(dl, "Logo", lw);
     }
+    /* the game's picture, as its page and a link in a chat show it (chat Passport, 17 Dec 2026; src/shots.js) */
+    if (c.shot) { var sh = el("img", "card-shot"); sh.src = c.shot; sh.alt = "The game's picture"; sh.width = 240; sh.height = 150; sh.loading = "lazy"; fact(dl, "Picture", sh); }
+    else if (c.shot_off) fact(dl, "Picture", "off (taken off; none is taken again)");
     if (c.page) fact(dl, "Page", link(c.page, c.page));
     if (c.notes) fact(dl, "Notes", c.notes);
     if (dl.children.length) a.appendChild(dl);
@@ -484,7 +487,8 @@
       btn("Save changes", "", function () { var f = fields(); if (!Object.keys(f).length) { note(msgEl, "Nothing changed.", true); return; } act(a, c, "edit", f); });
     }
     if (!lg && c.pic_wait) { btn("Show this logo", "btn-send", function () { act(a, c, "pic_ok"); }); btn("Refuse the logo", "", function () { act(a, c, "pic_no"); }); }
-    if (!lg && c.pic) btn("Take the logo off", "", function () { act(a, c, "pic_off"); });
+    if (!lg && c.pic) btn("Take the logo off", "", function () { act(a, c, "pic_off"); });      // the picture goes with it
+    if (!lg && (c.shot || c.shot_off)) btn(c.shot ? "Take the picture off" : "Allow a picture again", "", function () { act(a, c, c.shot ? "shot_off" : "shot_on"); });
     /* a "Not daily" report is a mark change, never a removal (chat Beyond, 3 Dec 2026): the mark goes off and the report closes */
     if (!lg && c.daily !== 0 && c.reports && c.reports.reasons && c.reports.reasons.notdaily) btn("Mark not daily", "btn-send", function () { act(a, c, "done", { daily: 0 }); });
     if ((c.rows || []).length) btn("Done", "", function () { act(a, c, "done"); });
@@ -503,7 +507,7 @@
   }
   function note(p, text, ok) { p.textContent = text; p.classList.toggle("is-ok", !!ok); p.hidden = !text; }
   var DONE = { list: "Listed.", show: "Back on the list.", reject: "Rejected.", leave: "Left for Khayyam.", edit: "Saved.", done: "Closed.", hide: "Hidden.", notdaily: "Marked not daily; the report is closed.",
-    nocrown: "The crown is off.", pic_ok: "The logo is shown.", pic_no: "The logo is refused.", pic_off: "The logo is off.",
+    nocrown: "The crown is off.", pic_ok: "The logo is shown.", pic_no: "The logo is refused.", pic_off: "The logo is off, and the picture.", shot_off: "The picture is off.", shot_on: "A picture may be taken again.",
     frame_off: "Playing here is off.", frame_on: "Playing here is on." };
   function act(cardEl, c, action, fields, reason) {
     if (!key) return;

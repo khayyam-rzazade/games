@@ -43,6 +43,8 @@
                   (frame_off is kept even if the site later allows a frame)
           pic_off the logo shown taken off and deleted (both keys). "done" and the others leave a waiting logo's card open:
                   a logo is decided with pic_ok or pic_no.
+          shot_off the game's picture taken off, none is kept again (both keys; chat Passport, 17 Dec 2026; shots.js; pic_off does it
+                  too)    shot_on one may be taken again
           Logicers' own games: only "done" (they change in src/logicers.js).
           Studio games (source "studio", chat Own): listed without a line; "hide" is how one is taken off for good (the night would add a deleted
                   one again while the Studio lists it; a hidden one is left as it is); a kind, a logo or a line set here stays.
@@ -54,6 +56,8 @@
      POST /admin/studio { key, dry? }   (admin key; chat Own, 7 Dec 2026) the Studio's list read now: see adminStudio below
      POST /admin/icons  { key, icons: [{ id, data }] }   (admin key; at most 40 a call; chat Look, 12 Dec 2026; icons.js adminIcons)
           -> { set, skipped: [{ i, e }] }: each game's own icon, as scripts/icons.mjs --send fetched it from its site
+     POST /admin/shots  { key, shots: [{ id, data }] }   (admin key; at most 40 a call; chat Passport, 17 Dec 2026; shots.js shotsSave)
+          -> { set, skipped: [{ i, e }] }: each game's picture, as scripts/shots.mjs --send took it
      POST /admin/tags   { key, games: [{ url, tags: [topic, ...], lang? }] }   (admin key; at most 500 a call; chat Topics, 6 Dec 2026)
           -> { set, tags, skipped: [{ i, e }] }: a game's topics (topics.js), by its address in its language (lang, "en" when none);
           what scripts/tags.mjs --send reads from seed/tags-<lang>-*.json. Each entry sets the game's topics to exactly its list (an
@@ -69,6 +73,7 @@ import { json, bad, clock, sha, same, brake, spent, cleanText, slugify, newId, k
 import { one, all, run, st, rowsOf, KINDS, NEW_DAYS, openLangs, crownWeek, picUrl, dailyOf, insideOf } from "./db.js";
 import { bytesOf, extOf, picFile } from "./pics.js";
 import { iconsSave } from "./icons.js";
+import { shotsSave, shotUrl, shotOffStmts, shotOnStmt } from "./shots.js";
 import { isLang, pageName, LANG } from "./langs.js";
 import { word, fill, num } from "./words.js";
 import { tokenFor } from "./claim.js";
@@ -82,7 +87,7 @@ import { RES_KINDS, resKindStmts } from "./results.js";
 import { backGoneStmts } from "./back.js";
 import { studioAct } from "./studio_in.js";
 
-export const ACTIONS = ["list", "reject", "leave", "show", "edit", "done", "hide", "delete", "nocrown", "pic_ok", "pic_no", "pic_off", "told", "frame_off", "frame_on"];
+export const ACTIONS = ["list", "reject", "leave", "show", "edit", "done", "hide", "delete", "nocrown", "pic_ok", "pic_no", "pic_off", "shot_off", "shot_on", "told", "frame_off", "frame_on"];
 export const ADMIN_ONLY = ["hide", "delete", "nocrown", "told", "frame_off", "frame_on"];
 export const TELL_DAYS = 7;
 export const MAILER = "logicers.world@gmail.com";          // the only address Logicers writes from (never Khayyam's own)
@@ -151,6 +156,7 @@ async function cards(env, games, who) {
       daily: g.daily === 0 ? 0 : 1, daily_known: g.daily === 0 || g.daily === 1,          // a new puzzle every day (chat Beyond); NULL: not known, daily
       res: g.res_kind || "",                                                           // how its pasted results are read (chat Score)
       pic: picUrl(g),                                                                   // the logo shown (chat J)
+      shot: shotUrl(g), shot_off: !!g.shot_off,                                        // the game's picture, and was it taken off (chat Passport)
       pic_wait: (({ w, ht, type, size, made } = {}) => (type ? { w, h: ht, type, size, made } : null))(waits.find((x) => x.game === g.id)),
     };
   });
@@ -357,8 +363,10 @@ export async function adminAct(env, req, b) {
       stmts.push(st(env, "UPDATE games SET pic = ?, pic_by = NULL WHERE id = ?", picFile(w.h, extOf(w.type)), g.id));   // a maker's logo replaces our icon (chat Look)
     } else if (b.action === "pic_no") stmts.push(st(env, "DELETE FROM pics WHERE game = ? AND state = 'wait'", g.id));
     /* "Take the logo off": on the icon we took from its site (chat Look, icons.js) it also stops any new one being fetched */
-    else stmts.push(st(env, "DELETE FROM pics WHERE game = ? AND state = 'ok'", g.id), st(env, "UPDATE games SET pic = NULL, icon_off = CASE WHEN pic_by = 'us' THEN 1 ELSE COALESCE(icon_off, 0) END, pic_by = NULL WHERE id = ?", g.id));
+    else stmts.push(st(env, "DELETE FROM pics WHERE game = ? AND state = 'ok'", g.id), st(env, "UPDATE games SET pic = NULL, icon_off = CASE WHEN pic_by = 'us' THEN 1 ELSE COALESCE(icon_off, 0) END, pic_by = NULL WHERE id = ?", g.id), ...shotOffStmts(env, g.id));   // and the game's picture with it (chat Passport)
     if (b.action !== "pic_off") stmts.push(st(env, `UPDATE queue SET done = ?, "by" = ? WHERE game = ? AND done = 0 AND kind = 'pic'`, now, who, g.id));
+  } else if (b.action === "shot_off" || b.action === "shot_on") {        // the game's picture (chat Passport, 17 Dec 2026)
+    if (b.action === "shot_off") stmts.push(...shotOffStmts(env, g.id)); else stmts.push(shotOnStmt(env, g.id));
   } else if (b.action === "frame_off" || b.action === "frame_on") {      // playing inside Play Logicers (chat Inside, 27 Nov 2026)
     stmts.push(st(env, "UPDATE games SET frame_off = ? WHERE id = ?", b.action === "frame_off" ? 1 : 0, g.id));
   } else if (b.action === "told") {                                      // the weekly email is sent (To tell)
@@ -368,7 +376,7 @@ export async function adminAct(env, req, b) {
     next.off_at = now;
     close(who);
   } else if (b.action === "delete") {
-    await env.DB.batch(["adds", "reports", "queue", "counts", "pics", "tokens", "tags", "results", "gotd"].map((t) => st(env, `DELETE FROM ${t} WHERE game = ?`, g.id))
+    await env.DB.batch(["adds", "reports", "queue", "counts", "pics", "tokens", "tags", "results", "gotd", "shots"].map((t) => st(env, `DELETE FROM ${t} WHERE game = ?`, g.id))
       .concat(gameGoneStmts(env, g.id), backGoneStmts(env, g.id), [st(env, "DELETE FROM games WHERE id = ?", g.id),
         /* a maker left with no game goes too, so its key opens nothing (chat Q, 23 Nov 2026: the claim test's third note) */
         st(env, "DELETE FROM makers WHERE id = ? AND NOT EXISTS (SELECT 1 FROM games WHERE maker_id = ?)", g.maker_id || "", g.maker_id || ""),
@@ -445,6 +453,13 @@ export async function adminPic(env, req, b) {
   let bin = "";
   for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
   return json({ ok: true, data: "data:" + p.type + ";base64," + btoa(bin) });
+}
+
+/* POST /admin/shots (chat Passport, 17 Dec 2026): each game's picture, as scripts/shots.mjs --send took it (shots.js shotsSave) */
+export async function adminShots(env, req, b) {
+  const who = await role(env, req, b);
+  if (who instanceof Response) return who;
+  return shotsSave(env, b, who);
 }
 
 /* POST /admin/icons (chat Look, 12 Dec 2026): each game's own icon, as scripts/icons.mjs --send fetched it (icons.js iconsSave) */

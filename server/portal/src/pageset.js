@@ -14,9 +14,11 @@
    game's page, after report) join it: 62 keys, English in a file until its words are written.
    Chat Fix, 14 Dec 2026 (claude/play-best-14dec.md): td.today (the Today card's "Today" where Intl has none, after run_done) and back
    (a game's comeback, "{p} come back", after anytime) join it: 64 keys. They are in en.json alone until chats Words A and Words B of that
-   doc write them, so a file without them shows English. */
+   doc write them, so a file without them shows English.
+   Chat Passport, 17 Dec 2026 (the same doc): passport (the coin in Yours' line and its sheet's title, after streak_n) and learn (the
+   Today card's button "I'm learning this", after tomorrow) join it, the same way: 70 keys. */
 export const PAGE_SET = ["play_word", "by", "seo.lede", "add", "search", "dice", "f.lang", "close",
-  "from_logicers", "more", "new", "top", "mine", "star", "streak_n", "run", "run_done", "td.today", "tomorrow", "today_n", "total_n",
+  "from_logicers", "more", "new", "top", "mine", "star", "streak_n", "passport", "run", "run_done", "td.today", "tomorrow", "learn", "today_n", "total_n",
   "cat.words", "cat.numbers", "cat.maps", "cat.knowledge", "cat.music", "cat.screen", "cat.sport", "cat.other", "wanted",
   "f.link", "f.first", "f.kind", "f.daily", "f.name", "f.email", "f.optional", "f.send", "f.thanks", "f.e_link", "f.e_here", "f.e_busy",
   "play", "open_site", "anytime", "back", "report", "c.comment", "res.better", "res.today", "res.not", "yours_q", "claim", "nf", "about",

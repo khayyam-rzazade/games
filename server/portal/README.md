@@ -613,6 +613,40 @@ and B, `test/lib.mjs SOON`); the button is the Lists' `sp.paste`. How a result i
   day before one comes back. Tomorrow's is drawn a day ahead; one that left the list is drawn again; a language's first page view draws
   what is missing, so a missed cron changes nothing.
 
+## Passport (chat Passport, 17 Dec 2026; claude/play-best-14dec.md)
+
+Tests: `test/test_passport.mjs`; in Chrome: `portal/tests/playlist.test.mjs`, its last part. Words: `passport`, `learn` (in the page set; in
+`en.json` alone until chats Words A and B, `test/lib.mjs SOON`).
+- **Stamps** (P1), on the device only: `portal.pass = { v: 1, l: { <lang>: { d: the first day, g: [games tried] } }, s }` (400 games a language
+  at most; `s`: how many stamps the coin has shown). Every counted play stamps its language (`portal.js playLang`): the page's, but Logicers'
+  English games shown on another language's page stamp English, and a learned language's game its own. The first coin of Yours' line on a
+  language's page (`pages.js passCoin`) has the number of stamps in its corner, no 0; it opens `#sheet-pass` (`portal.js passOpen`, drawn on
+  the tap from the languages' sheet): the inked ones first, as they came, then every other open language, faint; each is a link. A new
+  stamp's mark falls on the coin once, when the player is back on the page (none where motion is off).
+- **Learning a language** (P2): `portal.home` is the first language page the device opened (a device from before: the last one it was on;
+  with no storage the browser's language, and no button). On any other language's Today card `#td-learn`, on and off, two languages at most
+  (a third takes the place of the first). On the home page the run ends with each learned language's game of the day (`learnRun`): five games
+  in all as ever, so it takes the place of the run's last; its coin has the language's code. `portal.learn` keeps that game for its UTC day;
+  the home page asks `/api/<lang>/today` once a day for it (the same answer for everyone; `day` in it since now). The inside page of a
+  learned game goes on with the home page's run (`learnedIn`): Next game, the line of games, Tomorrow, Share and the way back are its.
+- **The pictures** (P3; `src/shots.js`): each listed game's page as it opens, Logicers' own too (in the mode Play frames), 600 x 375, a JPEG of 70 KB
+  at most, in `shots`, served at `/s/<game>/<h>.jpg` (a browser keeps it a year; the edge 5 minutes, so one taken off is gone soon).
+  `scripts/shots.mjs` takes them on the Mac; nothing here can:
+
+```
+cd ~/games/server/portal
+npm i && npx playwright install chromium          (once)
+caffeinate -i node scripts/shots.mjs --send       (the first time: about an hour and a half; asks for the admin key first)
+node scripts/shots.mjs --new --send               (each week: only the games without one)
+```
+
+  It clicks nothing, so a consent banner is in the picture. Not kept: a page that does not open or ends on another site, and a near-blank
+  one (one colour over 95%); `notes/shots-<day>.json` says which, and `--new` leaves those alone for 28 days. A run that stops loses
+  nothing: start it again with `--new --send`. On the queue's card: **Take the picture off** (`shot_off`, both keys: none is taken again until
+  Allow a picture again, `shot_on`); **Take the logo off** takes the picture too.
+- **Shown** (P4): on the game's page under its line (a tap is Play); in the Today card from 900 px, on its empty side; as `og:image` and
+  `twitter:image` (a large card) and the JSON-LD `image` of the game's page and of the inside page. A game without one looks as before.
+
 ## Is every listed game alive? (chat Alive, 30 Nov 2026; claude/play-big-29nov.md)
 
 `node scripts/alive.mjs` (from the Mac; `--hide`, `--yes`, `--langs es,fr`, `--all`, `--to <address>`) opens every listed game as
@@ -761,6 +795,7 @@ Pages (HTML, rendered by the Worker, cached at the edge 5 minutes; the numbers c
 | `/maker/` (`?l=<code>`) | the maker's form: the maker's name, each game's line, kind and logo (the key stays on the device); in `?l=` (a language with a words file), else the first of the browser's languages (`Accept-Language`) that has one, else English; never indexed, never cached |
 | `/m/<slug>/` (`?l=<code>`) | a maker's page: its name and its listed games as coins (`noindex, follow` for now; chat J, stage 3) |
 | `/p/<id>/<h>.<ext>` | a game's logo once a key said yes: its fixed type (PNG, JPEG, WebP), `nosniff`, `default-src 'none'; sandbox`, kept a year |
+| `/s/<id>/<h>.jpg` | a listed game's picture, its page as it opens (chat Passport): a JPEG of 600 x 375, kept a year |
 | `/b/<id>.svg` (`?d=1`) | a listed game's optional badge (chat X): our own SVG, "Play <Language>" and "by Logicers" small with the game's coin, for a light page or a dark one (`d=1`); no script, no cookie, nothing counted, no number while `SHOW_NUMBERS` is `"0"`; kept a day; 404 for a game that is not listed and for Logicers' own |
 | `/sitemap.xml`, `/sitemap-root.xml`, `/<lang>/sitemap.xml`, `/robots.txt`, `/health` | |
 | `/<INDEXNOW_KEY>.txt` | IndexNow's key, public by design (`src/indexnow.js`) |
@@ -797,9 +832,10 @@ pages (the Origin `https://play.logicers.com`); the queue's POSTs may also come 
 | `POST /admin/act` | `{ key, game, action, fields?, reason? }` | `{ role, card, opened }` |
 | `POST /admin/import` | `{ key, games: [{ name, url, lang, kind, line, maker?, checked?, daily? }] }` (≤500) | `{ added, updated, skipped: [{ i, e }], opened }` (`daily` 1 or 0, none: 1; a seed already there gets it only when the seed says it) |
 | `POST /admin/frames` | `{ key, games: [{ id, result: "yes"\|"no", final? }] }` (<=500; the admin key only) | `{ ok, set, skipped: [{ i, e }] }` |
+| `POST /admin/shots` | `{ key, shots: [{ id, data }] }` (<=40, base64; the admin key only; chat Passport) | `{ ok, set, skipped: [{ i, e }] }` (e `id data big type size nogame off`); none at all: e `shots` |
 | `POST /admin/tags` | `{ key, games: [{ url, tags: [topic, ...], lang? }] }` (<=500; the admin key only; `lang` none: `en`) | `{ ok, set, tags, skipped: [{ i, e }] }` (e `url lang tags tag twice nogame`); each game's topics become the list |
 
-Actions (chat J adds `nocrown`, admin key: the game of the week's crown taken off, its card closed; `pic_ok`, `pic_no`, `pic_off`, both keys: the waiting logo shown or refused, the shown one taken off — Done leaves a waiting logo open; `told`, admin key: the To tell email is sent): `list` and `show` (need kind, name, line ≤ 60 characters and lang), `reject` (with `reason`: `notdaily notgame
+Actions (chat J adds `nocrown`, admin key: the game of the week's crown taken off, its card closed; `pic_ok`, `pic_no`, `pic_off`, both keys: the waiting logo shown or refused, the shown one taken off; chat Passport adds `shot_off`, `shot_on`, both keys: the game's picture taken off, or one allowed again; `pic_off` takes the picture too — Done leaves a waiting logo open; `told`, admin key: the To tell email is sent): `list` and `show` (need kind, name, line ≤ 60 characters and lang), `reject` (with `reason`: `notdaily notgame
 broken unsafe copy other`), `leave`, `edit`, `done` — both keys; `hide`, `delete`, the `url` of a game that has been on the
 list, and closing a "numbers jump" card — the admin key only. `fields`: `kind
 name maker line lang url daily res` (`daily` 1 or 0, both keys, with any action: a "Not daily" report is closed with `done` and
@@ -926,7 +962,9 @@ day and that keyed hash, its reports' keyed hashes; kept while the comment and t
 game fell in each bucket of minutes, with no device and no day, while the game is here; `games.back` and `games.mins`, the two numbers
 the pages show (`src/back.js`). Results (chat Score): `results`, the value read from a pasted result with the game, the UTC day and a keyed hash
 of (day, device, game), 30 days, never the text (`src/results.js`); `games.res_kind`, how a game's results are read; `gotd`, each language's
-game of the day, 40 days.
+game of the day, 40 days. Pictures (chat Passport): `shots`, the newest picture of each game's page, with `games.shot` and `games.shot_off`, until
+the game is deleted or the picture taken off. On the device only, never sent: `portal.pass` (the languages played in, the first day and the games
+tried), `portal.home` and `portal.learn` (the languages being learned and their game of today).
 
 ## A new language
 

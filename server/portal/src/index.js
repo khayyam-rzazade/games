@@ -19,6 +19,7 @@
                             stays on the device)
      /m/<slug>/             a maker's page: the name and the games as coins (?l=<code>: its words; noindex for now; chat J)
      /p/<id>/<h>.<ext>      a game's logo, once a key said yes (pics.js)
+     /s/<id>/<h>.jpg        a listed game's picture, its page as it opens (shots.js; chat Passport, 17 Dec 2026)
      /b/<id>.svg            a listed game's optional badge (?d=1: for dark pages), kept a day, nothing counted (badge.js;
                             chat X, 23 Nov 2026)
      /s/<code>/             a list (chat Lists, 7 Dec 2026; src/spaces.js, space_pages.js): /s/<code>/embed/ its frame for other
@@ -31,7 +32,7 @@
                  /api/rate /api/comment /api/comment/report /api/comment/delete (stars.js, chat Hooks)  /admin/comment (admin.js)
                  /api/time (back.js, chat Fix)    /api/result (results.js, chat Score)
                  /api/maker /api/maker/edit /api/maker/pic (claim.js, pics.js)    /admin/queue /admin/game /admin/act /admin/import
-                 /admin/frames /admin/tags /admin/pic /admin/space /admin/icons (admin.js; icons.js)
+                 /admin/frames /admin/tags /admin/pic /admin/space /admin/icons /admin/shots (admin.js; icons.js; shots.js)
                  /api/sp/make edit add delete join leave kick table member result report (spaces.js, chat Lists)
    GET (JSON):   /api/comments?g= (stars.js)  /api/sp/<code>  /api/sp/few?c= (spaces.js)  /api/langs  /api/<lang>/games  /api/<lang>/dice  /api/<lang>/today (the wall's card, chat Look)  /api/<lang>/names (search.js, chat S)  /api/counts
    Kept: see api.js and db.js. Never kept: an IP address, a user agent, the device id itself. Workers Logs stay off. */
@@ -50,22 +51,23 @@ import { todayOf, todayJson, RACE_TOP } from "./pages.js";
 import { pageWall, pageRace, pageLang, pageKind, pageTopic, pageGame, pageInside, cspInside, setLook, pageAbout, pagePlaydle, pageNotFound, pageAdmin, pageClaim, pageClaimLink, pageMaker, pageMakerPublic, CSP, CSP_PUBLIC, CSP_ADMIN, ASSET, BRIDGE, cspPlay, KIND_MAX } from "./pages.js";
 import { claimCode, claimCheck, claimToken, makerGet, makerEdit, makerPicApi, tokenGame } from "./claim.js";
 import { servePic, PIC_BODY } from "./pics.js";
+import { serveShot, SHOT_FILE } from "./shots.js";
 import { badgeRoute } from "./badge.js";
 import { hit, view, add, report, vote, langsApi, gamesApi, diceApi, countsApi } from "./api.js";
-import { adminQueue, adminGame, adminAct, adminImport, adminFrames, adminTags, adminPic, adminSpace, adminStudio, adminIcons, adminComment } from "./admin.js";
+import { adminQueue, adminGame, adminAct, adminImport, adminFrames, adminTags, adminPic, adminSpace, adminStudio, adminIcons, adminShots, adminComment } from "./admin.js";
 import { namesApi, miss } from "./search.js";
 import { nightly } from "./cron.js";
 import { gotdKeep, gotdNight, MIDNIGHT } from "./gotd.js";
 import { isTopic, topicsOn, TOPIC_MIN } from "./topics.js";
 import { SP_POSTS, spGet, spFew, spaceRoute, featuredOf, sitemapSpaces } from "./spaces.js";
 
-const SMALL = 8 * 1024, IMPORT = 1024 * 1024, ICONS_BODY = 4 * 1024 * 1024;   // /admin/icons: 40 pictures of 60 KB as base64
+const SMALL = 8 * 1024, IMPORT = 1024 * 1024, ICONS_BODY = 4 * 1024 * 1024;   // /admin/icons: 40 pictures of 60 KB as base64; /admin/shots: 40 of 70 KB
 const API_POSTS = { "/api/hit": hit, "/api/view": view, "/api/add": add, "/api/report": report, "/api/vote": vote, "/api/miss": miss,
   "/api/rate": rate, "/api/comment": comment, "/api/comment/report": commentReport, "/api/comment/delete": commentDelete,   // chat Hooks (stars.js)
   "/api/time": time,                                                    // chat Fix (back.js)
   "/api/result": result,                                                // chat Score (results.js)
   "/api/claim/code": claimCode, "/api/claim/check": claimCheck, "/api/claim/token": claimToken, "/api/maker": makerGet, "/api/maker/edit": makerEdit, "/api/maker/pic": makerPicApi, ...SP_POSTS };
-const ADMIN_POSTS = { "/admin/queue": adminQueue, "/admin/game": adminGame, "/admin/act": adminAct, "/admin/import": adminImport, "/admin/frames": adminFrames, "/admin/tags": adminTags, "/admin/pic": adminPic, "/admin/space": adminSpace, "/admin/studio": adminStudio, "/admin/icons": adminIcons, "/admin/comment": adminComment };
+const ADMIN_POSTS = { "/admin/queue": adminQueue, "/admin/game": adminGame, "/admin/act": adminAct, "/admin/import": adminImport, "/admin/frames": adminFrames, "/admin/tags": adminTags, "/admin/pic": adminPic, "/admin/space": adminSpace, "/admin/studio": adminStudio, "/admin/icons": adminIcons, "/admin/shots": adminShots, "/admin/comment": adminComment };
 const siteOf = (env) => String(env.SITE || "https://play.logicers.com").replace(/\/+$/, "");
 
 /* which browser pages may call: the portal itself; ALLOW_ORIGINS adds more ("localhost" lets http://localhost:* in, for
@@ -274,6 +276,9 @@ async function page(req, env, ctx, url) {
     const r = await cached(req, env, ctx, async () => (await servePic(env, segs[1], segs[2])) || new Response("Not found", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8", "X-Robots-Tag": "noindex", "Cache-Control": "public, max-age=60" } }));
     return r;
   }
+  if (segs[0] === "s" && segs.length === 3 && SHOT_FILE.test(segs[2])) {    // a game's picture (chat Passport); a list's addresses never end so
+    return cached(req, env, ctx, async () => (await serveShot(env, segs[1], segs[2])) || new Response("Not found", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8", "X-Robots-Tag": "noindex", "Cache-Control": "public, max-age=60" } }));
+  }
   if (segs[0] === "b" && segs.length === 2 && segs[1].endsWith(".svg")) {   // a listed game's badge (chat X)
     return cached(req, env, ctx, () => badgeRoute(env, segs[1].slice(0, -4), url.searchParams.get("d") === "1"));
   }
@@ -403,7 +408,7 @@ async function handle(req, env, ctx) {
     if (!fn) return bad("not_found", 404);
     /* the API counts only from the portal's own pages; the queue also takes calls with no Origin (Terminal: the import) */
     if (API_POSTS[route] ? !originOk(env, origin) : origin && !originOk(env, origin)) return bad("origin", 403);
-    const r = await readJson(req, route === "/admin/import" || route === "/admin/frames" || route === "/admin/tags" ? IMPORT : route === "/admin/icons" ? ICONS_BODY : route === "/api/maker/pic" ? PIC_BODY : SMALL);
+    const r = await readJson(req, route === "/admin/import" || route === "/admin/frames" || route === "/admin/tags" ? IMPORT : route === "/admin/icons" || route === "/admin/shots" ? ICONS_BODY : route === "/api/maker/pic" ? PIC_BODY : SMALL);
     if (r.e) return cors(bad(r.e, r.e === "big" ? 413 : 400), origin, env);
     await ensure(env);
     return cors(await fn(env, req, r.body, ctx), origin, env);

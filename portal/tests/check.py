@@ -4545,7 +4545,7 @@ def section_look_pages(b, marked):
                 shifts = [s for s in pg.evaluate(SHIFTS) if any(re.search(r"row|tile|space", x) for x in s["src"])]
                 ok(early[0] >= 1 and early == late, f"25 {tag}: the device's list in Yours' line at once; the rows below do not move", [early, late])
                 ok(not shifts, f"25 {tag}: no layout shift from the lists", shifts)
-                ok(pg.evaluate("(c) => { const li = document.querySelector('#row-mine .mine-l > li:not([hidden])'); return !!li && li.dataset.space === c && li.querySelector('a.space-a').getAttribute('href') === '/s/' + c + '/#play' && !!li.querySelector('a.space-a').getAttribute('aria-label'); }", code), f"25 {tag}: Yours' line starts with the device's list, a named link that plays it")
+                ok(pg.evaluate("(c) => { const li = document.querySelector('#row-mine .mine-l > li.mine-pass:first-child + li:not([hidden])'); return !!li && li.dataset.space === c && li.querySelector('a.space-a').getAttribute('href') === '/s/' + c + '/#play' && !!li.querySelector('a.space-a').getAttribute('aria-label'); }", code), f"25 {tag}: Yours' line: the passport (chat Passport), then the device's list, a named link that plays it")
                 ok(not pg.query_selector(".row-spaces .space-own"), f"25 {tag}: the Lists row holds no list of the device's")
                 look_check(pg, f"25 {tag} row with a list", stretch=True)
                 pg.unroute("**/api/sp/few*")

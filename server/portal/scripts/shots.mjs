@@ -1,0 +1,213 @@
+#!/usr/bin/env node
+/* A picture of each game (chat Passport, 17 Dec 2026; claude/play-best-14dec.md P3; src/shots.js).
+
+   It reads the live list (play.logicers.com/api/langs, then /api/<lang>/games in pages of 100: every listed game, Logicers' own too) and
+   opens each game's address once, in a Chromium of its own, at 1200 x 750 and in the game's language: it waits for the page's load and
+   3 seconds, clicks nothing (no consent banner either), and takes one picture, at half size (600 x 375), a JPEG of 70 KB at most. The
+   browser says what it is; a site that turns it away stays without a picture. Not kept: a page that did not open, one that ended on
+   another site, and a near-blank one (one colour over 95% of it). Four games at a time, one site at a time, 1 s between two of a site.
+   It keeps what was refused, and why, in notes/shots-<day>.json (no pictures in it).
+
+   Once, on the Mac:  cd ~/games/server/portal && npm i && npx playwright install chromium
+   The first fill, about an hour and a half (caffeinate keeps the Mac awake; it asks for the admin key first, unless ADMIN_KEY is set):
+                      caffeinate -i node scripts/shots.mjs --send
+   Each week:         node scripts/shots.mjs --new --send
+   --send  the pictures go to the site as they are taken (POST /admin/shots, 40 a call), so a run that stops loses nothing: start it again
+           with --new. Without --send nothing is sent: it only says how many it would keep and how much they weigh
+   --new   only the games without a picture, and not those refused in the last 28 days (notes/shots-*.json)
+   --max <n>  the first n games only, for a try        --to <address>  another address (a local run)
+   --out <folder>  the pictures are written there too, to look at */
+import fs from "node:fs";
+import readline from "node:readline";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { SHOT, SHOTS_MAX } from "../src/shots.js";
+import { LOGICERS, LG_LANGS, lgEmbed } from "../src/logicers.js";
+import { htmlLang } from "../src/langs.js";
+import { site } from "../src/check.js";
+
+export const VIEW = { width: SHOT.w * 2, height: SHOT.h * 2 };
+export const AGAIN_DAYS = 28, BLANK = 0.95;
+const PARALLEL = 4, GAP_MS = 1000, SETTLE_MS = 3000, OPEN_MS = 20000, LOAD_MS = 15000, GAME_MS = 60000;
+const NOTES = fileURLToPath(new URL("../notes/", import.meta.url));
+
+const host = (u) => { try { return new URL(u).hostname.toLowerCase(); } catch { return ""; } };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/* every listed game, once, the makers' and Logicers' own -> [{ id, lang, name, url, shot }]; Logicers' own at the address Play frames (the
+   embed mode): their full pages ask a first visitor for the language, over the game */
+export async function listedGames(get) {
+  const langs = (await get("/api/langs")).langs.map((l) => l.code), out = [], seen = new Set();
+  const take = (lang, games, at) => { for (const g of games || []) if (g.url && /^https?:\/\//.test(g.url) && !seen.has(g.id)) { seen.add(g.id); out.push({ id: g.id, lang, name: g.name, url: at ? at(g.url) : g.url, shot: g.shot || null }); } };
+  for (const lang of langs) {
+    if (LG_LANGS.includes(lang)) take(lang, (await get(`/api/${lang}/games?ids=${LOGICERS.filter((g) => g.lang === lang).map((g) => g.id).join(",")}`)).games, lgEmbed);
+    for (let from = 0, page = 0; from !== null && page < 300; page++) {
+      const d = await get(`/api/${lang}/games?from=${from}&n=100`);
+      if (!d || d.ok === false) throw new Error("the list of " + lang + " did not come");
+      take(lang, d.games);
+      from = d.next === undefined ? null : d.next;
+    }
+  }
+  return { langs, games: out };
+}
+/* the ids refused in the last AGAIN_DAYS days: files [{ name, text }] of notes/ */
+export function refusedLately(files, now) {
+  const out = new Set(), since = new Date(now - AGAIN_DAYS * 864e5).toISOString().slice(0, 10);
+  for (const f of files) {
+    const m = /^shots-(\d{4}-\d{2}-\d{2})\.json$/.exec(f.name);
+    if (!m || m[1] <= since) continue;
+    try { for (const r of JSON.parse(f.text).refused || []) out.add(r.id); } catch { /* not ours */ }
+  }
+  return out;
+}
+export const pick = (games, o) => games.filter((g) => !o.onlyNew || (!g.shot && !o.refused.has(g.id))).slice(0, o.max || Infinity);
+
+/* in a page of the browser: the picture at half size as a JPEG, or { blank: true }. One colour: the pixels within 10 of the most common one */
+export async function shrink({ b64, w, h, max, blank }) {
+  const bin = atob(b64), bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const img = await createImageBitmap(new Blob([bytes], { type: "image/png" }));
+  const draw = (W, H) => { const c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d", { willReadFrequently: true }); x.imageSmoothingQuality = "high"; x.drawImage(img, 0, 0, W, H); return { c, x }; };
+  const px = draw(img.width, img.height).x.getImageData(0, 0, img.width, img.height).data, n = px.length / 4;
+  const bins = new Uint32Array(32768), sum = [0, 0, 0];
+  for (let i = 0; i < px.length; i += 4) bins[(px[i] >> 3) << 10 | (px[i + 1] >> 3) << 5 | px[i + 2] >> 3]++;
+  let top = 0;
+  for (let i = 1; i < bins.length; i++) if (bins[i] > bins[top]) top = i;
+  for (let i = 0; i < px.length; i += 4) if (((px[i] >> 3) << 10 | (px[i + 1] >> 3) << 5 | px[i + 2] >> 3) === top) { sum[0] += px[i]; sum[1] += px[i + 1]; sum[2] += px[i + 2]; }
+  const [r, g, b] = sum.map((s) => s / bins[top]);
+  let same = 0;
+  for (let i = 0; i < px.length; i += 4) if (Math.abs(px[i] - r) <= 10 && Math.abs(px[i + 1] - g) <= 10 && Math.abs(px[i + 2] - b) <= 10) same++;
+  if (same / n > blank) return { blank: true };
+  const { c } = draw(w, h);
+  for (const q of [0.82, 0.74, 0.66, 0.58, 0.5, 0.42, 0.34, 0.26]) {
+    const out = new Uint8Array(await (await new Promise((ok) => c.toBlob(ok, "image/jpeg", q))).arrayBuffer());
+    if (out.length > max) continue;
+    let s = "";
+    for (let i = 0; i < out.length; i += 0x8000) s += String.fromCharCode.apply(null, out.subarray(i, i + 0x8000));
+    return { data: btoa(s), bytes: out.length };
+  }
+  return { big: true };
+}
+
+/* one game -> { id, ok: true, data, bytes } | { id, ok: false, url, e } */
+export async function takeShot(browser, helper, g) {
+  const no = (e) => ({ id: g.id, ok: false, url: g.url, e });
+  let ctx = null;
+  try {
+    ctx = await browser.newContext({ viewport: VIEW, deviceScaleFactor: 1, colorScheme: "light", locale: htmlLang(g.lang), acceptDownloads: false, serviceWorkers: "block" });
+    const page = await ctx.newPage();
+    ctx.on("page", (p) => { if (p !== page) p.close().catch(() => {}); });      // a window it opens by itself
+    page.on("dialog", (d) => d.dismiss().catch(() => {}));
+    const work = (async () => {
+      const res = await page.goto(g.url, { waitUntil: "domcontentloaded", timeout: OPEN_MS });
+      if (!res || res.status() >= 400) return no("page " + (res ? res.status() : "none"));
+      await page.waitForLoadState("load", { timeout: LOAD_MS }).catch(() => {});     // a page that never ends loading is taken as it stands
+      await page.waitForTimeout(SETTLE_MS);
+      if (site(host(page.url())) !== site(host(g.url))) return no("moved");
+      const png = await page.screenshot({ type: "png", timeout: 15000 });
+      const r = await helper.evaluate(shrink, { b64: png.toString("base64"), w: SHOT.w, h: SHOT.h, max: SHOT.max, blank: BLANK });
+      return r.data ? { id: g.id, ok: true, data: r.data, bytes: r.bytes } : no(r.blank ? "blank" : "big");
+    })();
+    work.catch(() => {});
+    return await Promise.race([work, sleep(GAME_MS).then(() => no("timeout"))]);
+  } catch (e) {
+    const m = String(e && e.message || e);
+    return no(/Timeout/i.test(m) ? "timeout" : (/net::(ERR_[A-Z_]+)/.exec(m) || [])[1] || "no answer");
+  } finally { if (ctx) await Promise.race([ctx.close().catch(() => {}), sleep(5000)]); }
+}
+
+/* some pictures -> the site: { set, skipped: [{ id, e }] }; a call that gets no answer is tried three times */
+export async function send(rows, to, key, f, pause) {
+  f = f || fetch;
+  const body = JSON.stringify({ key, shots: rows.map((r) => ({ id: r.id, data: r.data })) });
+  for (let n = 1; ; n++) {
+    let r = null;
+    try {
+      const res = await f(to.replace(/\/+$/, "") + "/admin/shots", { method: "POST", headers: { "Content-Type": "application/json" }, body });
+      r = await res.json().catch(() => ({ ok: false, e: "answer " + res.status }));
+    } catch (e) { r = { ok: false, e: "no answer" }; }
+    if (r.ok) return { set: r.set, skipped: (r.skipped || []).map((s) => ({ id: rows[s.i].id, e: s.e })) };
+    if (n >= 3 || !/^(answer|no answer|server)/.test(String(r.e))) throw new Error("the site said: " + r.e);
+    await sleep(pause === undefined ? 5000 : pause);
+  }
+}
+
+const args = process.argv.slice(2);
+const argOf = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
+function ask(q) {
+  return new Promise((resolve) => {
+    const rl = readline.createInterface({ input: process.stdin, output: process.stdout, terminal: true });
+    rl._writeToOutput = (s) => { if (s.includes(q)) rl.output.write(s); };
+    rl.question(q, (a) => { rl.close(); process.stdout.write("\n"); resolve(a.trim()); });
+  });
+}
+
+async function main() {
+  const BASE = argOf("--to") || process.env.PLAY_BASE || "https://play.logicers.com", sending = args.includes("--send"), out = argOf("--out");
+  let chromium;
+  try { ({ chromium } = await import("playwright")); } catch { throw new Error("Playwright is not here yet. Once: npm i && npx playwright install chromium"); }
+  const key = sending ? process.env.ADMIN_KEY || (await ask("Admin key: ")) : "";
+  if (sending) {                                                          // the key is right before an hour and a half of work: an empty list answers "shots"
+    const r = await (await fetch(BASE.replace(/\/+$/, "") + "/admin/shots", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key, shots: [] }) })).json().catch(() => ({ e: "no answer" }));
+    if (r.e !== "shots") throw new Error("the site said: " + r.e);
+  }
+  const getJson = async (path) => (await fetch(BASE.replace(/\/+$/, "") + path)).json();
+  const files = fs.readdirSync(NOTES).filter((n) => /^shots-.*\.json$/.test(n)).map((name) => ({ name, text: fs.readFileSync(NOTES + name, "utf8") }));
+  const all = await listedGames(getJson);
+  const games = pick(all.games, { onlyNew: args.includes("--new"), refused: refusedLately(files, Date.now()), max: +argOf("--max") || 0 });
+  console.log(`${all.games.length} listed games in ${all.langs.length} languages; pictures to take: ${games.length}.`);
+  if (!games.length) return;
+  if (out) fs.mkdirSync(out, { recursive: true });
+
+  const byHost = new Map();
+  for (const g of games) { const h = site(host(g.url)); if (!byHost.has(h)) byHost.set(h, []); byHost.get(h).push(g); }
+  const queue = [...byHost.values()].sort((a, b) => b.length - a.length);    // the biggest sites start first
+  let up = null;
+  const browser = async () => {                                           // one browser for all; a new one if it fell
+    const was = up, b = was && await was.catch(() => null);
+    if ((!b || !b.isConnected()) && up === was) up = chromium.launch({ args: ["--mute-audio"], executablePath: process.env.SHOTS_CHROME || undefined });
+    return up;
+  };
+  const refused = [], ready = [];
+  let done = 0, kept = 0, bytes = 0, set = 0, sends = Promise.resolve(), failed = null;
+  const t0 = Date.now();
+  const flush = (last) => {
+    while (sending && ready.length >= (last ? 1 : SHOTS_MAX)) {
+      const part = ready.splice(0, SHOTS_MAX);
+      sends = sends.then(() => (failed ? null : send(part, BASE, key))).then((r) => { if (r) { set += r.set; for (const s of r.skipped) refused.push({ id: s.id, e: s.e }); } }).catch((e) => { failed = failed || e; });
+    }
+  };
+  const worker = async () => {
+    let b = null, helper = null;
+    while (queue.length && !failed) {
+      const list = queue.shift();
+      for (const g of list) {
+        if (failed) break;
+        const now = await browser();
+        if (now !== b || !helper || helper.isClosed()) { b = now; helper = await (await b.newContext()).newPage(); }
+        const r = await takeShot(b, helper, g);
+        if (r.ok) {
+          kept++; bytes += r.bytes;
+          if (out) fs.writeFileSync(out + "/" + r.id + ".jpg", Buffer.from(r.data, "base64"));
+          if (sending) { ready.push(r); flush(false); }
+        } else refused.push({ id: r.id, url: r.url, e: r.e });
+        if (++done % 100 === 0) console.log(`  ${done} of ${games.length}, kept ${kept}, ${Math.round((Date.now() - t0) / 60000)} min`);
+        if (list.length > 1) await sleep(GAP_MS);                         // one site, one page at a time
+      }
+    }
+  };
+  try { await Promise.all(Array.from({ length: PARALLEL }, worker)); } finally { flush(true); await sends; if (up) await (await up).close().catch(() => {}); }
+
+  const day = new Date().toISOString().slice(0, 10), file = NOTES + "shots-" + day + ".json";
+  let before = [];
+  try { before = JSON.parse(fs.readFileSync(file, "utf8")).refused || []; } catch { /* the day's first run */ }
+  const now = new Set(games.map((g) => g.id));
+  fs.writeFileSync(file, JSON.stringify({ when: new Date().toISOString(), base: BASE, of: done, kept, bytes, refused: before.filter((r) => !now.has(r.id)).concat(refused) }, null, 1));
+  console.log(`Kept ${kept} of ${done}: ${(bytes / 1048576).toFixed(1)} MB, ${Math.round(bytes / Math.max(1, kept) / 1024)} KB each on average, in ${Math.round((Date.now() - t0) / 60000)} min.`);
+  const why = new Map();
+  for (const r of refused) { const k = String(r.e); why.set(k, (why.get(k) || 0) + 1); }
+  console.log("Not kept: " + ([...why.entries()].sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join(", ") || "none") + `. Details: ${file}`);
+  if (sending) console.log(`Written on the site: ${set}.`);
+  if (failed) throw new Error(`stopped: ${failed.message}. What was sent is kept; go on with --new --send`);
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main().catch((e) => { console.error(e.message || e); process.exit(1); });

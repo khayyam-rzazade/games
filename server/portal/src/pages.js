@@ -127,9 +127,10 @@ import { HUBS, PDL_CHECKED, PDL_CHECKED_TEXT } from "./playdle.js";
 import { TOPICS, TOPIC_ICON, topicsOn, topicName, topicLine, topicsLabel } from "./topics.js";
 import { rowSpaces } from "./space_pages.js";
 import { badgeSvg } from "./badge.js";
+import { SHOT, shotUrl } from "./shots.js";
 
 /* the static files under /a/, with the start of their SHA-256 as a stamp (npm run stamp writes this line; a test checks it) */
-export const ASSET = { css: "/a/portal.css?v=2f9c8418d7", js: "/a/portal.js?v=f504d9fb3e", admin: "/a/admin.js?v=1dd4725576", icons: "/a/icons.svg?v=ebdcc8a7cb", icon: "/a/icon.svg?v=adb3f8129b", maker: "/a/maker.js?v=ff49824607", space: "/a/space.js?v=f712eb6dc1", spaceCss: "/a/space.css?v=303febdbe5", day: "/a/day.js?v=9ef5412101" };
+export const ASSET = { css: "/a/portal.css?v=97eb701846", js: "/a/portal.js?v=55dcb97265", admin: "/a/admin.js?v=82d554b49f", icons: "/a/icons.svg?v=ebdcc8a7cb", icon: "/a/icon.svg?v=adb3f8129b", maker: "/a/maker.js?v=ff49824607", space: "/a/space.js?v=f712eb6dc1", spaceCss: "/a/space.css?v=303febdbe5", day: "/a/day.js?v=9ef5412101" };
 /* how many tiles a row shows before More (the rest is on the kind page) */
 export const ROW_MAX = 12;
 /* how many tiles a kind page shows before its More button (portal.js asks /api/<lang>/games for the rest): full lines at
@@ -259,7 +260,9 @@ function doc(o) {
     o.desc ? `<meta property="og:description" content="${esc(o.desc)}">` : "",
     o.canonical ? `<meta property="og:url" content="${esc(o.canonical)}">` : "",
     o.image ? `<meta property="og:image" content="${esc(o.image)}">` : "",
-    '<meta name="twitter:card" content="summary">',
+    /* a game's picture (chat Passport, 17 Dec 2026, P4; o.shot, its address): a link shared in a chat shows the game, large */
+    o.shot ? `<meta property="og:image" content="${esc(o.shot)}">\n<meta property="og:image:type" content="image/jpeg">\n<meta property="og:image:width" content="${SHOT.w}">\n<meta property="og:image:height" content="${SHOT.h}">\n<meta property="og:image:alt" content="${esc(o.title)}">\n<meta name="twitter:image" content="${esc(o.shot)}">` : "",
+    `<meta name="twitter:card" content="${o.shot ? "summary_large_image" : "summary"}">`,
     `<link rel="icon" href="${ASSET.icon}" type="image/svg+xml">`,
     `<link rel="preload" href="/a/fonts/geologica-latin.v1.woff2" as="font" type="font/woff2" crossorigin>`,
     `<link rel="stylesheet" href="${ASSET.css}">`,
@@ -636,13 +639,33 @@ function runPill(L) {
 /* Yours, one line of 44 px (chat Look, 12 Dec 2026; L3): the word, the Logicer number and the streak, the device's games as coins
    that slide sideways (portal.js: a card from the template, shown as its icon alone), then one dashed "+" (three with none yet: chat
    Stay, S4). A "+" opens Search as a picker (portal.js); where the page has no Search, it goes to the first kind's row. Named by Search. */
+/* the passport and the cap (chat Passport, 17 Dec 2026): drawn here, not in the sprite, as PASTE_I is */
+const PASS_I = '<svg class="ico pass-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect class="pass-cv" x="4.2" y="2.2" width="15.6" height="19.6" rx="3"></rect><g class="pass-g1"><circle cx="12" cy="10.2" r="4.6"></circle><ellipse cx="12" cy="10.2" rx="1.9" ry="4.6"></ellipse><path d="M7.4 10.2h9.2M9.2 18.2h5.6"></path></g></svg>';
+const LEARN_I = '<svg class="ico td-learn-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5.2 2.3 9.7 12 14.2l9.7-4.5z"></path><path d="M6.3 11.8v4.3c0 1.4 2.5 2.7 5.7 2.7s5.7-1.3 5.7-2.7v-4.3M21.7 9.7v5.2"></path></svg>';
+/* the passport in Yours' line (chat Passport, 17 Dec 2026; claude/play-best-14dec.md P1), on a language's page: the line's first coin, the
+   passport with its number of stamps in the corner (portal.js paintPass, from portal.pass on the device; a 0 is never written). It opens
+   the sheet Passport. It comes with the line's other coins, so nothing moves */
+const passCoin = (L) => `<li class="mine-pass"><button class="pass-b" id="pass-b" type="button" data-pass aria-haspopup="dialog" aria-label="${T(L, "passport")}" title="${T(L, "passport")}"${enOf(L, "passport")}>${PASS_I}<span class="pass-n" aria-hidden="true" hidden></span></button></li>`;
+/* its sheet: a stamp for every open language, each a link to its page. portal.js passOpen draws them when it opens, from the languages'
+   sheet this page has already (their own names, in the device's order), so 140 names are not written twice */
+function sheetPass(d) {
+  const L = d.lang;
+  return `<dialog class="sheet sheet-pass" id="sheet-pass" aria-labelledby="sheet-pass-h">
+<div class="sheet-form sheet-box">
+<span class="sheet-grab" aria-hidden="true"></span>
+<h2 class="sheet-h" id="sheet-pass-h"><span${enOf(L, "passport")}>${T(L, "passport")}</span> <span class="pass-k" dir="ltr"></span></h2>
+<button class="sheet-x" type="button" data-close aria-label="${T(L, "close")}">${icon("i-close")}</button>
+<ul class="pass-l" role="list"></ul>
+</div>
+</dialog>`;
+}
 const PLUS_N = 3;
 function rowMine(d) {
   const L = d.lang, t = mineTop(d), plus = `<li class="tile sp-plus mine-plus"><button class="mine-plus-b" type="button" data-pick aria-label="${T(L, "search")}" title="${T(L, "search")}">${icon("i-plus")}</button></li>`;
   return `<section class="row row-mine" id="row-mine" aria-labelledby="h-mine">
 <h2 class="mine-h" id="h-mine"><span class="row-t">${T(L, "mine")}</span></h2>${t.lead}
 <ul class="mine-l" role="list">
-${Array(PLUS_N).fill(plus).join("\n")}
+${d.page === "lang" ? passCoin(L) + "\n" : ""}${Array(PLUS_N).fill(plus).join("\n")}
 </ul>${t.share}
 </section>`;
 }
@@ -799,18 +822,23 @@ function runCoin(d, g) {
    Share (the day as a picture: portal.js shareDay, day.js) takes Play's place once the day's game is played, a Random game takes Save's,
    and the line of coins says All played today, and under it Tomorrow with the time left, beside tomorrow's game of the day, its coin
    blurred (next: nextOf). Drawn hidden here; portal.js paintFive shows it on a device that played five. */
+/* Chat Passport, 17 Dec 2026 (claude/play-best-14dec.md P2, P4): "I'm learning this", in the card's head: drawn hidden, portal.js paintLearn
+   shows it on any page but the device's home language's (on a phone in the clock's place); the game's picture on a computer, in the card's
+   empty right side (a phone does not load it: lazy, and not drawn there) */
 function todayCard(d, gotd, run, next) {
   if (!gotd) return "";
+  const shot = shotUrl(gotd);
   const L = d.lang, day = d.day || utcDay(), w = todayWords(L, day), ins = insideOf(gotd);
   const roll = (d.dice || 0) - KINDS.reduce((n, k) => n + d.byKind[k].filter((g) => !isDaily(g)).length, 0) > 1;      // a Random game: from two daily games (db.js DICE_DAILY, portal.js diceInit)
   const href = ins ? ins + "#run" : gotd.url, out = ins ? "" : ' target="_blank" rel="noopener"';
-  return `<section class="td-c" id="td-c" aria-labelledby="td-h" data-day="${esc(day)}" data-tag="${esc(ownTag(L))}">
-<div class="td-top"><p class="td-d"><span class="td-rel"${w.en ? ' lang="en"' : ""}>${esc(w.rel)}</span><span class="td-sep" aria-hidden="true">·</span><time class="td-date" datetime="${esc(day)}">${esc(w.date)}</time></p><p class="td-left" id="td-left">${icon("i-clock")}<span class="td-left-t" dir="auto"></span></p></div>
+  return `<section class="td-c${shot ? " has-shot" : ""}" id="td-c" aria-labelledby="td-h" data-day="${esc(day)}" data-tag="${esc(ownTag(L))}">
+<div class="td-top"><p class="td-d"><span class="td-rel"${w.en ? ' lang="en"' : ""}>${esc(w.rel)}</span><span class="td-sep" aria-hidden="true">·</span><time class="td-date" datetime="${esc(day)}">${esc(w.date)}</time></p><button class="td-learn" id="td-learn" type="button" data-learn aria-pressed="false" hidden>${LEARN_I}${icon("i-check", "td-learn-on")}<span class="td-learn-t"${enOf(L, "learn")}>${T(L, "learn")}</span></button><p class="td-left" id="td-left">${icon("i-clock")}<span class="td-left-t" dir="auto"></span></p></div>
 <div class="tile td-g ${ring(gotd.id)}" data-game="${esc(gotd.id)}" data-kind="${esc(gotd.kind)}"${ins ? ` data-inside="${esc(ins)}"` : ""} data-url="${esc(gotd.url)}">
 <a class="tile-a td-i" href="/${esc(L)}/g/${esc(gotd.slug)}/" tabindex="-1" aria-hidden="true">${cardIcon(gotd, { now: true, high: true })}</a>
 <div class="td-b"><h2 class="td-n" id="td-h"><a class="tile-name" href="/${esc(L)}/g/${esc(gotd.slug)}/" dir="auto">${esc(gotd.name)}</a></h2>${gotd.line ? `<p class="td-l" dir="auto">${esc(gotd.line)}</p>` : ""}</div>
 </div>
-<div class="td-acts"><a class="td-play" id="td-play" href="${esc(href)}"${out} data-hit data-game="${esc(gotd.id)}">${icon(ins ? "i-play" : "i-out")}<span>${T(L, "play")}</span></a><button class="td-save" type="button" aria-pressed="false" aria-label="${T(L, "star")}" title="${T(L, "star")}" data-star="${esc(gotd.id)}">${icon("i-star")}</button><button class="td-share" type="button" data-day-share aria-label="${T(L, "sp.share")}"${enOf(L, "sp.share")} hidden>${icon("i-share")}<span class="td-share-t">${T(L, "sp.share")}</span></button>${roll ? `<a class="td-dice dice-fin" data-dice data-hit data-game="" aria-label="${T(L, "dice")}" title="${T(L, "dice")}" hidden>${icon("i-dice")}</a>` : ""}</div>
+${shot ? `<a class="td-shot" href="${esc(href)}"${out} data-hit data-game="${esc(gotd.id)}" tabindex="-1" aria-hidden="true"><img src="${esc(shot)}" alt="" width="${SHOT.w}" height="${SHOT.h}" loading="lazy" decoding="async"></a>
+` : ""}<div class="td-acts"><a class="td-play" id="td-play" href="${esc(href)}"${out} data-hit data-game="${esc(gotd.id)}">${icon(ins ? "i-play" : "i-out")}<span>${T(L, "play")}</span></a><button class="td-save" type="button" aria-pressed="false" aria-label="${T(L, "star")}" title="${T(L, "star")}" data-star="${esc(gotd.id)}">${icon("i-star")}</button><button class="td-share" type="button" data-day-share aria-label="${T(L, "sp.share")}"${enOf(L, "sp.share")} hidden>${icon("i-share")}<span class="td-share-t">${T(L, "sp.share")}</span></button>${roll ? `<a class="td-dice dice-fin" data-dice data-hit data-game="" aria-label="${T(L, "dice")}" title="${T(L, "dice")}" hidden>${icon("i-dice")}</a>` : ""}</div>
 <div class="td-run"${run.length > 1 ? "" : " hidden"}><ol class="td-coins" id="td-coins" role="list" data-ids="${esc(run.slice(1).map((g) => g.id).join(","))}">
 ${run.slice(1).map((g) => runCoin(d, g)).join("\n")}
 </ol><div class="td-five" id="td-five" hidden>${next ? `<span class="td-tm ${ring(next.id)}" aria-hidden="true" data-tm="${esc(next.id)}" data-kind="${esc(next.kind)}" data-n="${esc(next.name)}">${cardIcon(next)}</span>` : ""}<p class="td-done" id="td-done"><span class="td-done-t">${T(L, "run_done")}</span><span class="td-next"><span${enOf(L, "tomorrow")}>${T(L, "tomorrow")}</span> <b class="td-next-t" dir="auto"></b></span></p></div>${goalRing(L, "td-k")}</div>
@@ -1008,8 +1036,9 @@ export function todayOf(d) {
   const icons = (gotd ? [gotd] : []).concat(first.filter((g) => !gotd || g.id !== gotd.id)).slice(0, 6);
   return { code: d.lang, gotd, icons, place: d.place ? d.place.place : 0 };
 }
-const cardGame = (g) => ({ id: g.id, name: g.name, ring: ring(g.id), pic: picUrl(g), inside: insideOf(g), url: g.url, slug: g.slug });
-export const todayJson = (t) => ({ code: t.code, name: pageName(t.code), play: nameParts(t.code)[0], rest: nameParts(t.code)[1], dir: LANG.get(t.code).dir, place: t.place,
+const cardGame = (g) => ({ id: g.id, name: g.name, kind: g.kind, ring: ring(g.id), pic: picUrl(g), inside: insideOf(g), url: g.url, slug: g.slug });
+/* day: the UTC day of its game of the day: a learner's home page keeps that game for the day (chat Passport, portal.js learnAsk) */
+export const todayJson = (t) => ({ code: t.code, day: t.day || utcDay(), name: pageName(t.code), play: nameParts(t.code)[0], rest: nameParts(t.code)[1], dir: LANG.get(t.code).dir, place: t.place,
   rel: todayWords("en", t.day || utcDay()).rel, gotd: t.gotd ? cardGame(t.gotd) : null, icons: t.icons.map(cardGame) });
 function langCard(t) {
   if (!t || !t.gotd) return "";
@@ -1083,6 +1112,7 @@ ${runPill(d.lang)}
 ${footer(d)}
 ${sheetAdd(d)}
 ${sheetLangs(d)}
+${sheetPass(d)}
 ${sheetFind(d)}
 ${tplTile(d)}`;
   const lists = [itemList(word(d.lang, "from_logicers"), d.lgRow.map((g) => ({ url: g.url, name: g.name })))]
@@ -1222,7 +1252,7 @@ export const siteText = (u) => { try { const x = new URL(u); return x.hostname.r
 export function pageGame(d) {
   d = quiet(d);
   d = firstCards(Object.assign({}, d, { page: "game" }));
-  const g = d.game, L = d.lang, pic = picUrl(g), mk = g.maker_id && d.maker ? d.maker : null, sk = studioMaker(g);
+  const g = d.game, L = d.lang, pic = picUrl(g), shot = shotUrl(g), mk = g.maker_id && d.maker ? d.maker : null, sk = studioMaker(g);
   /* where its site allows a frame and nobody turned it off, Play and the big coin open the game inside this page (same tab); the
      small arrow beside Play always opens the game's own site in a new tab (chat Inside, 27 Nov 2026) */
   const inside = insideOf(g), out = inside ? "" : ' target="_blank" rel="noopener"';
@@ -1241,7 +1271,7 @@ ${d.crown ? `<p class="game-gotw">${icon("i-crown")}<span>${T(L, "gotw")}</span>
 </div>
 </div>
 ${g.line ? `<p class="game-line">${esc(g.line)}</p>` : ""}
-${"" /* the game's picture goes here, 16:10, under the one-liner (claude/play-best-14dec.md, P4) */}${isDaily(g) ? "" : `<p class="game-any"${enOf(L, "anytime")}>${T(L, "anytime")}</p>\n`}<p class="game-nums"${d.today || d.all ? "" : " hidden"}>${numBlock(L, "today_n", d.today, "today")} ${numBlock(L, "total_n", d.all, "all")}</p>
+${shot ? `<a class="game-shot" href="${esc(inside || g.url)}"${out} data-hit tabindex="-1" aria-hidden="true"><img src="${esc(shot)}" alt="" width="${SHOT.w}" height="${SHOT.h}" decoding="async"><span class="game-shot-go">${icon(inside ? "i-play" : "i-out")}</span></a>\n` : "" /* the game's picture, 16:10, a tap is Play (chat Passport, P4) */}${isDaily(g) ? "" : `<p class="game-any"${enOf(L, "anytime")}>${T(L, "anytime")}</p>\n`}<p class="game-nums"${d.today || d.all ? "" : " hidden"}>${numBlock(L, "today_n", d.today, "today")} ${numBlock(L, "total_n", d.all, "all")}</p>
 <div class="game-acts">
 <a class="btn btn-play" href="${esc(inside || g.url)}"${out} data-hit>${icon(inside ? "i-play" : "i-out")}<span>${T(L, "play")}</span></a>
 ${inside ? `<a class="btn-site" href="${esc(g.url)}" target="_blank" rel="noopener" data-hit aria-label="${T(L, "open_site")}" title="${T(L, "open_site")}">${icon("i-out")}</a>` : ""}
@@ -1281,13 +1311,13 @@ ${tplTile(d)}`;
   if (g.maker) vg.author = { "@type": "Organization", name: g.maker };
   if (mk) vg.author = { "@type": "Organization", name: mk.name, url: `${d.site}/m/${mk.slug}/` };
   else if (sk) vg.author = { "@type": "Organization", name: sk.name, url: sk.url };
-  if (pic) vg.image = d.site + pic;
+  if (shot || pic) vg.image = d.site + (shot || pic);                     // its picture, else its logo (chat Passport)
   /* stars on Google (chat Hooks, H6): where the average shows on the page, the VideoGame carries it (Google asks for the count with it;
      it stays in the data for search engines and never shows on the page) */
   const avg = rateOf(g);
   if (avg !== null) vg.aggregateRating = { "@type": "AggregateRating", ratingValue: avg, bestRating: 5, worstRating: 1, ratingCount: g.rate_n };
   return doc({ lang: L, cls: "pl-game", title: g.name + " · " + pageName(L), canonical: gameUrl(d, g), noindex: indexable(g) ? null : "noindex, follow",
-    image: pic ? d.site + pic : null,
+    image: pic && !shot ? d.site + pic : null, shot: shot ? d.site + shot : null,
     desc: g.line || word(L, "seo.desc").replace("{lang}", LANG.get(L).endonym), body,
     /* the VideoGame and the trail go together in one @graph (chat Trail, 6 Dec 2026); the last item is the game, its name as the heading shows it */
     jsonld: graph([vg, breadcrumb([{ name: "Play Logicers", url: d.site + "/" }, { name: pageName(L), url: `${d.site}/${L}/` },
@@ -1443,7 +1473,11 @@ ${dice("in-q-go")}
 ${g.source === "logicers" ? "" : `<p class="in-thanks" role="status" hidden${enOf(L, "r.thanks")}>${T(L, "r.thanks")}</p>`}
 </div>
 ${sheetRate(d, g, kind, pic, lgk)}`;
+  /* its link in a chat shows the game (chat Passport, P4): its picture, else its logo */
+  const shot = shotUrl(g), shown = shot || pic;
   return doc({ lang: L, cls: "pl-inside", title: g.name + " · " + pageName(L), noindex: true, body,
+    image: pic && !shot ? d.site + pic : null, shot: shot ? d.site + shot : null,
+    jsonld: shown ? graph([{ "@type": "VideoGame", name: g.name, url: g.url, inLanguage: htmlLang(g.source === "logicers" && lgEn(L) ? "en" : L), gamePlatform: "Web browser", image: d.site + shown }]) : null,
     data: pageData(d, { game: g.id, url: g.url, sp: spLoad(L), day: Object.assign(dayLoad(d), { g: { name: g.name, kind, ring: ring(g.id), pic: pic || "", logo: lgk || "" } }) }) });
 }
 
@@ -1572,6 +1606,7 @@ ${h("What the numbers count")}
 ${p((d.nums === false ? "We count how many people go to play each game from Play Logicers and how many people open each page. The numbers are not shown yet; the maker of a game can see its own." : "Each game shows how many people went to play it from Play Logicers today and in all, and each page shows how many people opened it today.") + " A day is the world's day, from midnight to midnight UTC. Each device counts once a day for each game and each page.")}
 ${h("What we keep")}
 ${p("Nothing about you. No cookies, no accounts. Your device makes one random number and keeps it; it is sent with a count, so the same device is counted once a day. To count, we keep a scrambled form of it for that day only, and delete it every night. We never keep your IP address: for one day we keep a scrambled form of it, only to stop fake counts, and delete it every night. We keep the counts by game, day and country. When a search here finds nothing, we keep only its words, for 90 days, to see which games are missing. Cloudflare, which serves these pages, also counts visits for us, without cookies.")}
+${p("Your passport (the languages you have played in, the first day and the games you tried in each) and the languages you are learning stay on your device; we keep nothing of them.", "passport")}
 ${p("The games you save and your streak stay on your device. If you keep a My Logicers code on logicers.com, they also go with it to your other devices, locked so that only your code opens them.")}
 ${p("A game shown inside Play Logicers keeps its own saved progress apart from the same game on its own site.")}
 ${p("To see which games people come back to, we keep a scrambled form of that number with each game it played, the first and last day, and on how many days; it is deleted 42 days after the last play. A page says only a share, \u201c64% come back\u201d, and only once 20 people have played. When a game was played here, your device also sends how long it was on the screen, once a day; we keep only how many plays were short or long, nothing about the device.", "back")}
@@ -1583,7 +1618,7 @@ ${p(`Other sites collect daily games too. <a class="about-a" href="/playdle/">Pl
 ${h("Your game")}
 ${p(`To have a game changed or taken off, write to <span class="mail" dir="ltr">${esc(CONTACT)}</span>. It goes within days. Makers never need to do anything to be listed, and nothing is asked of them.`)}
 ${p("If you like, you can claim your game: open its page here and choose Claim, then put one line in your page's code for a moment, or use the link in our email. You get a maker key: it stays on your device, and we keep only a scrambled form of it. With it you can write your game's line, choose its kind and send its logo, and you see its players by day and by country. Your words show at once and we look at every change; a logo shows once we have looked at it. There is no account and no password. Your games get a page of their own here.")}
-${p("A game's icon comes from its own site. To change it or take it off, its maker claims the game.")}
+${p("A game's icon comes from its own site. To change it or take it off, its maker claims the game. The picture of a game is its own page as it opens, taken by us; we keep only the newest one and show it while the game is on the list. To have it taken off, write to us: it goes within days and none is taken again.", "picture")}
 ${p("A game plays here when its site allows it. Games that play here come first; the others go lower.", "frame")}
 ${p(`To allow it, the game's page sends this header: <code class="about-code" dir="ltr">Content-Security-Policy: frame-ancestors https://play.logicers.com</code>`)}
 ${p(`And it sends no <code class="about-code" dir="ltr">X-Frame-Options</code> header. Our next look at the game sees it.`)}

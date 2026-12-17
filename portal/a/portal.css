@@ -845,6 +845,7 @@ dialog.sheet-find { block-size: calc(100dvh - 24px); }
 .card-mail { margin: 4px 0 12px; padding: 14px 16px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: 14px; line-height: 1.55; }
 .card-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .card-logo { inline-size: 72px; block-size: 72px; border-radius: 999px; object-fit: cover; box-shadow: 0 0 0 1px var(--line); background: var(--card); }
+.card-shot { display: block; inline-size: 240px; max-inline-size: 100%; block-size: auto; aspect-ratio: 16 / 10; border-radius: 12px; box-shadow: 0 0 0 1px var(--line); background: var(--card); }
 .card-logo-new { inline-size: 120px; block-size: 120px; }
 .card-logo-see { min-block-size: 44px; padding-inline: 14px; font-size: 13px; border-color: var(--line); }
 
@@ -1850,3 +1851,91 @@ button.in-fin:hover { opacity: .9; }
 button.in-fin:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .in-fin.is-ready { animation: pl-ready 1.6s var(--ease) 3; }   /* after a minute it asks to be tapped, as Next game does */
 @media (prefers-reduced-motion: reduce) { .in-fin.is-ready { animation: none; box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--ink); } }
+
+/* ==== chat Passport, 17 Dec 2026 (claude/play-best-14dec.md P1, P2, P4) ==== */
+/* P1. the passport: the first coin of Yours' line, 44 px as the others, its number of stamps in the corner (no place of its own, so nothing moves) */
+.mine-l { padding-block-end: 8px; margin-block-end: -8px; }
+.mine-l > .mine-pass { position: relative; }
+.pass-b { position: relative; display: grid; place-items: center; inline-size: 44px; block-size: 44px; padding: 0; border: 1.5px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink); cursor: pointer; transition: border-color .15s var(--ease); }
+.pass-b:hover { border-color: var(--ink); }
+.pass-b:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.pass-b .pass-ico { inline-size: 26px; block-size: 26px; stroke-width: 1.7; }
+.pass-ico .pass-cv { fill: currentColor; stroke: none; }
+.pass-ico .pass-g1 { stroke: var(--card); stroke-width: 1.05; }
+.pass-n { position: absolute; inset-block-end: -5px; inset-inline-end: -5px; display: grid; place-items: center; min-inline-size: 18px; block-size: 18px; padding-inline: 4px; border-radius: 999px; background: var(--ink); color: var(--bg); box-shadow: 0 0 0 2px var(--bg); font-size: 11px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+.pass-n[hidden] { display: none; }
+/* a new stamp: its ring in the language's colour comes down on the coin once, presses, and goes */
+.pass-mark { position: absolute; inset: 3px; border: 2.5px solid var(--r); border-radius: 999px; pointer-events: none; opacity: 0; animation: pl-stamp 1.1s var(--ease) .15s 1 both; }
+.pass-mark::after { content: ""; position: absolute; inset: 3px; border: 1px solid var(--r); border-radius: inherit; }
+@keyframes pl-stamp { 0% { opacity: 0; transform: scale(2.1) rotate(-24deg); } 26% { opacity: 1; transform: scale(.92) rotate(-12deg); } 36% { transform: scale(1) rotate(-12deg); } 72% { opacity: 1; transform: scale(1) rotate(-12deg); } 100% { opacity: 0; transform: scale(1) rotate(-12deg); } }
+@media (prefers-reduced-motion: reduce) { .pass-mark { display: none; } }
+/* its sheet: the stamps. An inked one: a double line in its ring colour, a little turned, as a hand stamps; the others faint, dashed */
+.pass-k { margin-inline-start: 6px; font-size: 15px; font-weight: 400; letter-spacing: 0; color: var(--soft); white-space: nowrap; font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+.pass-l { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.pass-i { min-inline-size: 0; }
+.pass-a { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; block-size: 92px; padding: 8px 9px; border: 1.5px dashed var(--line); border-radius: 20px; color: var(--soft); text-align: center; transition: border-color .15s var(--ease), color .15s var(--ease); }
+.pass-a:hover { border-color: var(--soft); color: var(--ink); }
+.pass-c { font-family: var(--f); font-size: 10px; font-weight: 600; letter-spacing: .12em; line-height: 1; }
+.pass-t { max-inline-size: 100%; font-family: var(--f-sys); font-size: 14px; font-weight: 500; line-height: 1.15; overflow-wrap: anywhere; }
+.pass-t.pass-fit { font-size: 13px; } .pass-t.pass-fit2 { font-size: 12px; } .pass-t.pass-fit3 { font-size: 11px; letter-spacing: -0.01em; }   /* whole words (portal.js fitNames) */
+.pass-i.is-in .pass-a { border: 2.5px solid var(--r); color: var(--rt); background: radial-gradient(120% 120% at 50% 0%, color-mix(in srgb, var(--r) 9%, transparent), transparent 70%); }
+.pass-i.is-in .pass-a::before { content: ""; position: absolute; inset: 3px; border: 1px solid var(--r); border-radius: 14px; opacity: .55; pointer-events: none; }
+.pass-i.is-in .pass-t { font-weight: 650; }
+.pass-i.is-in .pass-a:hover { border-color: var(--rt); }
+.pass-d { display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 11px; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+.pass-g { display: inline-flex; align-items: center; gap: 3px; font-weight: 600; }
+.pass-g .ico { inline-size: 8px; block-size: 8px; }
+.pass-r0 .pass-a { transform: rotate(-2.5deg); } .pass-r1 .pass-a { transform: rotate(1.6deg); } .pass-r2 .pass-a { transform: rotate(-1deg); } .pass-r3 .pass-a { transform: rotate(2.6deg); } .pass-r4 .pass-a { transform: rotate(-1.8deg); }
+@media (max-width: 359px) { .pass-l { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 700px) { dialog.sheet-pass { max-inline-size: 760px; } .pass-l { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; } }
+/* the tick on the day's game hung under its icon, onto the button: at its lower corner now, as on the coins (chat Score did the coins') */
+.td-g .tile-tick-i { grid-area: auto; inset-block: auto -5px; }
+/* P2. "I'm learning this": in the Today card's head, 44 px to the finger and 34 to the eye, in a row that keeps its height; on a phone it
+   stands where the clock is */
+.td-learn { position: relative; flex: 0 1 auto; display: inline-flex; align-items: center; gap: 7px; min-inline-size: 44px; min-block-size: 44px; margin-block: -13px; margin-inline: auto 0; padding: 0 13px; border: 0; background: none; color: #FFFFFF; font-family: var(--f); font-size: 13px; font-weight: 500; line-height: 1.15; text-align: start; cursor: pointer; z-index: 0; }
+.td-learn[hidden] { display: none; }
+.td-learn::before { content: ""; position: absolute; z-index: -1; inset-block: 5px; inset-inline: 0; border: 1.5px solid #3A404C; border-radius: 999px; transition: border-color .15s var(--ease); }
+.td-learn:hover::before { border-color: #FFFFFF; }
+.td-learn:focus-visible { outline: none; }
+.td-learn:focus-visible::before { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+.td-learn .ico { flex: none; inline-size: 17px; block-size: 17px; stroke-width: 1.9; }
+.td-learn[aria-pressed="true"] { color: #0B0C10; }
+.td-learn[aria-pressed="true"]::before { border-color: #FFFFFF; background: #FFFFFF; }
+.td-learn[aria-pressed="true"] .td-learn-off, .td-learn:not([aria-pressed="true"]) .td-learn-on { display: none; }
+.td-learn-t { min-inline-size: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+.td-d { flex: none; }
+@media (max-width: 699px) { .td-c.has-learn .td-left { display: none; } }
+@media (max-width: 359px) { .td-c.has-learn .td-sep, .td-c.has-learn .td-date { display: none; } }
+@media (prefers-color-scheme: dark) {
+  .td-learn { color: var(--ink); }
+  .td-learn::before { border-color: var(--line); }
+  .td-learn:hover::before { border-color: var(--ink); }
+  .td-learn:focus-visible::before { outline-color: var(--ink); }
+  .td-learn[aria-pressed="true"] { color: var(--bg); }
+  .td-learn[aria-pressed="true"]::before { border-color: var(--ink); background: var(--ink); }
+}
+/* a learned language's game in the home page's run: its language's code on its coin */
+.lang-chip { position: absolute; inset-block-end: -5px; inset-inline-start: -4px; display: grid; place-items: center; min-inline-size: 20px; block-size: 15px; padding-inline: 4px; border-radius: 5px; background: #FFFFFF; color: #0B0C10; box-shadow: 0 0 0 1.5px #0B0C10; font-family: var(--f); font-size: 9px; font-weight: 700; letter-spacing: .03em; line-height: 1; }
+.in-q-a > .lang-chip { inset-block-end: 2px; inset-inline-start: 2px; background: var(--ink); color: var(--bg); box-shadow: 0 0 0 2px var(--card); }
+@media (min-width: 1100px) { .in-q-a > .lang-chip { position: static; flex: none; min-inline-size: 24px; block-size: 18px; font-size: 10px; box-shadow: none; } }
+/* P4. the game's picture, 16:10. On its page under its line, a tap is Play */
+.game-shot { position: relative; display: block; inline-size: 100%; max-inline-size: 460px; border-radius: 20px; background: var(--card); box-shadow: 0 0 0 1px var(--line); overflow: hidden; }
+.game-shot img, .td-shot img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.game-shot-go { position: absolute; inset-block-end: 12px; inset-inline-end: 12px; display: grid; place-items: center; inline-size: 44px; block-size: 44px; border-radius: 999px; background: #0B0C10; color: #FFFFFF; box-shadow: 0 0 0 1px rgba(255, 255, 255, .22), 0 8px 20px -8px rgba(0, 0, 0, .6); transition: transform .15s var(--ease); }
+.game-shot-go .ico { inline-size: 16px; block-size: 16px; }
+@media (hover: hover) { .game-shot:hover .game-shot-go { transform: scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .game-shot-go { transition: none; } }
+/* and in the Today card on a computer, on its empty side: the card's parts at the start, the picture beside the game and its buttons */
+.td-shot { display: none; }
+@media (min-width: 900px) {
+  .td-c.has-shot { display: grid; grid-template-columns: minmax(0, 1fr) 336px; grid-template-rows: auto minmax(0, 1fr) auto auto; column-gap: 40px; }
+  .td-c.has-shot .td-top, .td-c.has-shot .td-run { grid-column: 1 / -1; }
+  .td-c.has-shot .td-g { grid-column: 1; grid-row: 2; align-self: center; }
+  .td-c.has-shot .td-acts { grid-column: 1; grid-row: 3; align-self: end; }
+  .td-c.has-shot .td-run { grid-row: 4; }
+  .td-shot { display: block; grid-column: 2; grid-row: 2 / 4; align-self: center; border-radius: 18px; overflow: hidden; background: #1A1D24; box-shadow: 0 0 0 1px rgba(255, 255, 255, .14); }
+  .td-shot img { transition: opacity .15s var(--ease); }
+  .td-shot:hover img { opacity: .9; }
+  .td-c.has-shot .td-g .tile-a { inline-size: 88px; block-size: 88px; border-radius: 24px; }
+  .td-c.has-shot .td-n { font-size: 30px; }
+}

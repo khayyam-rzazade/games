@@ -19,7 +19,7 @@ CREATE TABLE IF NOT EXISTS games (
   hits INTEGER NOT NULL DEFAULT 0, block TEXT, off_at INTEGER, maker_id TEXT, claimed_at INTEGER, line_by TEXT,
   tell_n INTEGER NOT NULL DEFAULT 0, pic TEXT, told_at INTEGER, frame INTEGER, frame_off INTEGER NOT NULL DEFAULT 0, frame_at TEXT,
   daily INTEGER, pic_by TEXT, icon_at INTEGER, icon_off INTEGER NOT NULL DEFAULT 0, rate_n INTEGER NOT NULL DEFAULT 0,
-  rate_sum INTEGER NOT NULL DEFAULT 0, back INTEGER, mins INTEGER, res_kind TEXT);
+  rate_sum INTEGER NOT NULL DEFAULT 0, back INTEGER, mins INTEGER, res_kind TEXT, shot TEXT, shot_off INTEGER NOT NULL DEFAULT 0);
 
 CREATE UNIQUE INDEX IF NOT EXISTS games_url ON games (lang, norm);
 
@@ -146,5 +146,9 @@ CREATE TABLE IF NOT EXISTS times (game TEXT NOT NULL, b INTEGER NOT NULL, n INTE
 CREATE TABLE IF NOT EXISTS results (game TEXT NOT NULL, day TEXT NOT NULL, d TEXT NOT NULL, k TEXT NOT NULL, v REAL NOT NULL, PRIMARY KEY (game, day, d));
 
 CREATE TABLE IF NOT EXISTS gotd (lang TEXT NOT NULL, day TEXT NOT NULL, game TEXT NOT NULL, PRIMARY KEY (lang, day));
+
+-- A picture of each game's page as it opens (chat Passport, 17 Dec 2026; src/shots.js); games.shot and games.shot_off come with it
+CREATE TABLE IF NOT EXISTS shots (game TEXT PRIMARY KEY, h TEXT NOT NULL, type TEXT NOT NULL, w INTEGER NOT NULL, ht INTEGER NOT NULL,
+  body BLOB NOT NULL, made INTEGER NOT NULL);
 
 CREATE INDEX IF NOT EXISTS games_maker ON games (maker_id);

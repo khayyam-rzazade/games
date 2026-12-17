@@ -33,10 +33,12 @@ middle level where a language has three); very simple.
 | mine | the head of the device's own row (saved and played games) | 18 | "Your games" / "Yours" |
 | star | the bookmark that keeps a game in that row, for screen readers | 14 | "Save" |
 | streak_n | beside the flame in that row: days played in a row (from 1) | 28 | "{n} days in a row", each form below |
+| passport | the first coin of that row, and the title of the sheet it opens: a stamp for each language the player has played in (chat Passport, 17 Dec 2026; `claude/play-best-14dec.md` P1) | 16 | "Passport": the document people travel with, the word on its cover. Not a password |
 | run | the button that plays the next game of the row ("Next game 2/5") | 20 | "Next game" |
 | run_done | when every game of the row was played today | 40 | "All played today" |
 | td.today | the Today card's first word, before the date, only where the server's Intl has no word for today in the language (chat Fix, 14 Dec 2026; the list of those languages is under this table). Where Intl has one, this is never shown | 12 | "Today", as a calendar or a phone says it |
 | tomorrow | the Today card once a device has played five games, and the sheet at the end of a run: before the time left, "Tomorrow 4h 22m", beside the blurred coin of tomorrow's game of the day (chat Score, 16 Dec 2026; S6) | 16 | "Tomorrow", the day after today, as a calendar says it; a word alone, not "the next day" |
+| learn | a small button at the top of the Today card, on the page of a language that is not the player's own; on and off (chat Passport, 17 Dec 2026; P2) | 26 | "I'm learning this": the player says it of this language ("I am learning this language"). It may take two lines; as short as a person would say it, no full stop |
 | today_n | a game's players today (when the numbers are shown) | 18 | "{n} today" |
 | total_n | **the place line** beside "by Logicers" ("#3 · 12 in all": the language's games) and **a kind page's count** ("133 in all"); a game's players in all (when shown) | 16 | "{n} in all": a count of everything there is. Read it in both places |
 | cat.words … cat.other | the kinds: each row's head, a kind page's name, the add sheet's eight buttons, Wanted | 16 | Words, Numbers (math and logic), Maps (geography, places, flags), Knowledge (quizzes, trivia), Music, Screen (film and TV), Sport, Other. The subject word, one word where the language has one |
@@ -73,7 +75,7 @@ middle level where a language has three); very simple.
 | seo.words_d | the Words page's description for Google | 160 | "Daily word games in Icelandic, like Wordle. Free, no sign-up, a new puzzle every day." (names the language itself) |
 | seo.kind.words … seo.kind.other | each kind page's line under its name, and its description for Google | 160 | "Daily word games in Icelandic: a new game every day. Free, no sign-up." One per kind, each different, no mark, no "Wordle" |
 
-That is 68 keys (chat Score added `tomorrow`, `res.better`, `res.today` and `res.not` on 16 Dec 2026 and chat Fix `td.today` and `back` on
+That is 70 keys (chat Passport added `passport` and `learn` on 17 Dec 2026, and chat Score `tomorrow`, `res.better`, `res.today` and `res.not` on 16 Dec 2026 and chat Fix `td.today` and `back` on
 14 Dec 2026, in `en.json` alone until chats Words A and Words B of `claude/play-best-14dec.md`; chat Hooks added `top` and `c.comment` on 12 Dec 2026; before that 60) (`src/pageset.js`, `PAGE_SET`; 56 until chat Beyond added `f.daily`, `anytime` and `seo.more` on 3 Dec 2026, 59 until chat Polish added `f.first` on 9 Dec 2026): the doc's `play_word by from_logicers play new mine more today_n total_n cat.* wanted
 add f.* search nf seo.* line` (the line is `seo.lede`), plus what else these pages show: `dice close star streak_n run run_done`
 (the head and the Yours row), `open_site report yours_q claim` (a game's page) and `about` (the foot). Left out on purpose:

@@ -35,6 +35,10 @@
        the clipboard on a tap, or pasted into its field; /api/result, only a text that names the game), says the place and draws the day in 7
        bars; this device keeps its last results (portal.res: the value, not the text) and the day's games (portal.day); at five played the
        Today card shows Share (the day as a picture, day.js, loaded only then) and Tomorrow, the next game of the day's coin, blurred
+     - Passport (chat Passport, 17 Dec 2026; claude/play-best-14dec.md P1, P2): every counted play stamps its language (portal.pass: the first
+       day and the games tried); the first coin of Yours' line shows how many and opens the sheet of stamps; "I'm learning this" on another
+       language's Today card adds its game of the day to the run of the device's home language (portal.home, portal.learn). All of it stays
+       on the device: the only thing asked of the Worker is that language's /api/<lang>/today, the same for everyone
      - Lists (chat Look, 7 Dec 2026; server/portal/README.md, "Lists"): the device's own and joined lists (portal.lists) on a language's
        page under Yours, drawn at once from the device and then from /api/sp/few; New list; add a game to a list from a game's page
        (and a tile's, on a computer) where the device holds a list's key; a play also marks the lists this device has joined (/api/hit
@@ -466,6 +470,7 @@
     var o = openOf(p, run);
     a.setAttribute("href", o.href);
     if (o.blank) { a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener"); } else { a.removeAttribute("target"); a.removeAttribute("rel"); }
+    if (p.l) a.setAttribute("data-l", p.l); else a.removeAttribute("data-l");   // a game of a language the player learns (chat Passport): its play stamps that one
   }
   function runList() {
     var out = [], seen = {}, cap = typeof D !== "undefined" ? +(D.runN || 0) || 0 : 0;
@@ -505,7 +510,7 @@
     var a = $("#run"), done = $("#run-done"), sec = $("#row-mine");
     if (!a || !done || !sec || held) return;
     m = m || readMine();
-    var list = runList(), today = localDay(), r = runNext(list, m.played, today), k = r.k, next = r.next;
+    var list = learnRun(runList()), today = localDay(), r = runNext(list, m.played, today), k = r.k, next = r.next;
     var df = $(".run-x.dice-fin");                         // the pill's (the Today card's dice is its own: paintGoal)
     paintToday(list, m, today, k);
     if (list.length < 2) { a.hidden = true; done.hidden = true; if (df) df.hidden = true; return; }
@@ -551,6 +556,7 @@
         else if (p.pic) { a.appendChild(letterUnder(p.name, "tile-l")); var im = doc.createElement("img"); im.className = "tile-logo ov"; im.setAttribute("src", p.pic); im.setAttribute("alt", ""); im.width = 40; im.height = 40; a.appendChild(im); }
         else a.appendChild(letterUnder(p.name, "tile-l"));
         nm.className = "tile-name"; nm.hidden = true; nm.textContent = p.name;
+        if (p.l) { a.appendChild(langChip(p.l)); a.setAttribute("aria-label", (W.play || "") + " " + p.name + ", " + (p.ln || p.l)); }
         li.appendChild(a); li.appendChild(nm); ol.appendChild(li);
       });
       ol.setAttribute("data-ids", ids);
@@ -561,7 +567,7 @@
       if (on && !i && a) a.appendChild(icon("i-check", "tile-tick-i"));
       if (!on && i) i.parentNode.removeChild(i);
     });
-    if (ol.parentNode) ol.parentNode.hidden = list.length < 2;      // a run of one game is the card itself: no band under it
+    if (ol.parentNode) ol.parentNode.hidden = list.length < 2 && !(LANG === homeLang() && readLearn().l.length);      // a run of one game is the card itself: no band under it (a learner's waits for its game, so nothing moves when it comes: chat Passport)
     paintGoal(m);                                             // the ring of today's five in place of "n / 5" (chat Hooks, H5)
   }
   /* a day and the time left in the page's language (chat Fix, 14 Dec 2026, F3; the Worker's intlKnows is the same test): where the device's
@@ -667,8 +673,10 @@
     var r = null;
     try { r = JSON.parse(get("portal.run") || "null"); } catch (e) { r = null; }
     var lst = r && typeof r.sp === "string" && SP_CODE.test(r.sp);   // a list's run (chat Look): any language, its back button to the list
-    var show = /^#run$/.test(window.location.hash) && r && (r.lang === LANG || lst) && r.day === localDay() && Array.isArray(r.list);
+    var lrn = r && !lst ? learnedIn(r) : null;                  // the home page's run, this game of a language the player learns (chat Passport): the way back is the home page
+    var show = /^#run$/.test(window.location.hash) && r && ((r.lang === LANG || lst) || lrn) && r.day === localDay() && Array.isArray(r.list);
     var back = $(".in-bar .back"), run = r;
+    if (show && lrn && back) { back.setAttribute("href", "/" + r.lang + "/"); back.setAttribute("aria-label", lrn.h.nm.join(" ").trim()); }
     if (show && lst && back) { back.setAttribute("href", "/s/" + r.sp + "/"); if (typeof r.name === "string" && r.name.trim()) back.setAttribute("aria-label", r.name.slice(0, 40)); }
     var list = show ? r.list.filter(okP) : [];
     var go = [a, $("#run-q"), $("#run-s")].filter(Boolean), fin = $$(".in-fin");   // Next game: in the bar, and at the end of the playlist's (or More's) line on a phone
@@ -695,6 +703,7 @@
     var m = readMine(), today = localDay(), r = runNext(list, m.played, today, D.game), k = r.k, next = r.next;
     var text = k ? fmt(k) + "/" + fmt(list.length) : fmt(list.length), label = W.run + ", " + text, all = W.run_done + ", " + text;
     paintQueue(lst ? run : null, list, m, today, text);
+    if (lrn && $("#in-q .in-q-to")) { $("#in-q .in-q-to").setAttribute("href", "/" + run.lang + "/"); $("#in-q .in-q-name").textContent = lrn.h.nm.join(" ").trim(); }
     fin.forEach(function (x) { x.hidden = !!next || list.length < 2; x.setAttribute("aria-label", all); x.setAttribute("title", all); });
     if (!next || list.length < 2) { go.forEach(function (x) { x.hidden = true; x.removeAttribute("href"); x.setAttribute("data-game", ""); runCoin(x, null); }); if (list.length >= 2) readySoon(); return; }   // at the end All played today asks to be tapped (chat Score)
     go.forEach(function (x) {
@@ -740,11 +749,18 @@
       c.classList.add("in-q-c"); c.setAttribute("aria-hidden", "true");
       t.className = "in-q-t"; t.setAttribute("dir", "auto"); t.textContent = name;
       a.appendChild(c); a.appendChild(t);
+      if (p.l) a.appendChild(langChip(p.l));                // of a language the player learns (chat Passport)
       if (done || (out && !cur)) a.appendChild(icon(done ? "i-check" : "i-out", "in-q-s"));
       li.appendChild(a); ol.appendChild(li);
       if (cur) now = li;
     });
     if (now && now.scrollIntoView) { try { now.scrollIntoView({ block: "nearest", inline: "nearest" }); } catch (e) { /* an old browser: it stays at the start */ } }
+  }
+  /* the run kept is another language's (the home page's) and holds this inside page's game as one of a language the player learns (chat
+     Passport, P2) -> that entry, with what the home page wrote in it (h: homeOf), else null */
+  function learnedIn(r) {
+    var p = r && r.lang !== LANG && LANG_OK.test(r.lang || "") && Array.isArray(r.list) ? r.list.filter(function (x) { return x && x.id === D.game && x.l === LANG && x.h && Array.isArray(x.h.nm); })[0] : null;
+    return p || null;
   }
   function hostOf(u) { var h = /^https:\/\/([^\/?#:]+)/i.exec(u || ""); return h ? h[1].replace(/^www\./, "") : ""; }
   /* Next game asks to be tapped (chat Playlist): Play cannot see inside another site's game, so it cannot know the moment one ends;
@@ -924,7 +940,7 @@
   var mineGot = false, listsGot = false;
   function mineShow() {
     var ul = $("#row-mine ul.mine-l");
-    if (ul && mineGot && listsGot) ul.classList.add("is-ready");
+    if (ul && mineGot && listsGot) { ul.classList.add("is-ready"); passMark(); }
   }
   function renderMine(focusAt) {
     var sec = $("#row-mine");
@@ -936,7 +952,7 @@
       if (t) { try { t.focus({ preventScroll: true }); } catch (e) { t.focus(); } }
     }
     /* chat Stay, 9 Dec 2026 (S4): the row stays; its "+" coins stay after the games (three with none, one with any) */
-    var plus = $$("li.mine-plus", ul), keep = function (n) { $$("li:not(.mine-plus):not(.space-own)", ul).forEach(function (li) { ul.removeChild(li); }); plus.forEach(function (p, i) { p.hidden = n ? i > 0 : false; }); sec.hidden = false; };
+    var plus = $$("li.mine-plus", ul), keep = function (n) { $$("li:not(.mine-plus):not(.space-own)", ul).forEach(function (li) { if (!li.classList.contains("mine-pass")) ul.removeChild(li); }); plus.forEach(function (p, i) { p.hidden = n ? i > 0 : false; }); sec.hidden = false; };
     if (!ids.length) { keep(0); paintShare(); refocus(); mineGot = true; mineShow(); return; }
     window.fetch("/api/" + encodeURIComponent(LANG) + "/games?ids=" + ids.join(","), { credentials: "omit" })
       .then(function (r) { return r.ok ? r.json() : null; })
@@ -1000,6 +1016,8 @@
     saveMine(m);
     mePush();
     dayNote(id, coinOf(id));                                // for the day's picture (chat Score, S5)
+    stamp(playLang(el, host, id), id);                      // the passport (chat Passport, P1)
+    if (closest(el, '[target="_blank"]')) window.setTimeout(function () { paintPass(); passMark(); }, 600);   // a game in another tab; one in this tab leaves the page, which paints its coin on the way back
     var dz = host.hasAttribute("data-dice");
     if (dz || /^run(-[qsf])?$/.test(host.id) || closest(host, "#in-q")) {   // the tap's own link opens first; the next address comes a moment later
       held = true;
@@ -1018,6 +1036,154 @@
     paintTicks(m);
     paintVote(m);
     spEvent("pl:played", id);
+  }
+
+  /* ---- the passport (chat Passport, 17 Dec 2026; claude/play-best-14dec.md P1) ----
+     A stamp for each language the player has played in, on this device only: portal.pass = { v: 1, l: { <lang>: { d: the first day (the
+     device's own), g: [the games tried] } }, s: how many stamps the coin has shown }, the languages in the order they came. */
+  var LANG_OK = /^[a-z]{2,3}(?:-[a-z]{4})?$/, PASS_G = 400;
+  function readPass() {
+    var o = readObj("portal.pass"), l = pmObj(o.l) || {}, out = { v: 1, l: {}, s: Math.max(0, Math.floor(+o.s || 0)) };
+    Object.keys(l).forEach(function (c) {
+      var x = l[c];
+      if (LANG_OK.test(c) && x && /^\d{4}-\d{2}-\d{2}$/.test(x.d || "")) out.l[c] = { d: x.d, g: (Array.isArray(x.g) ? x.g : []).filter(function (i) { return typeof i === "string" && GAME_ID.test(i); }).slice(0, PASS_G) };
+    });
+    return out;
+  }
+  /* the language a play is in: Logicers' own say theirs (the English ones shown on a page of another language are English), a learned
+     language's game carries it (data-l), the wall's card is one language's, a game's address here names it; else the page's */
+  function playLang(el, host, id) {
+    var lg = /^lg-[a-z0-9]+-([a-z]{2,3}(?:-[a-z]{4})?)$/.exec(id), dl = closest(el, "[data-l]"), lc = closest(el, "#lc"), nm = $(".tile-name[href], .tile-a[href]", host), at = null;
+    if (lg) return lg[1];
+    if (dl) return dl.getAttribute("data-l");
+    if (lc) return lc.getAttribute("data-lang");
+    [closest(el, "a[href]"), nm].forEach(function (a) { if (!at && a) at = /^\/([a-z]{2,3}(?:-[a-z]{4})?)\/g\//.exec(a.getAttribute("href") || ""); });
+    return at ? at[1] : LANG;
+  }
+  function stamp(lang, id) {
+    if (!LANG_OK.test(lang || "")) return;
+    var p = readPass(), x = p.l[lang] || (p.l[lang] = { d: localDay(), g: [] });
+    if (x.g.indexOf(id) < 0 && x.g.length < PASS_G) x.g.push(id);
+    put("portal.pass", JSON.stringify(p));
+  }
+  function paintPass() {                                    // the coin: the passport and its number of stamps (a 0 is never written)
+    var b = $("#pass-b"), t = b && $(".pass-n", b), n = b ? Object.keys(readPass().l).length : 0, label = W.passport + (n ? ", " + fmt(n) : "");
+    if (!b) return;
+    t.textContent = n ? fmt(n) : ""; t.hidden = !n;
+    b.setAttribute("aria-label", label); b.setAttribute("title", label);
+  }
+  function passMark() {                                     // a new stamp: its mark falls on the coin once, when the coin is on the screen
+    var b = $("#pass-b"), p = readPass(), ls = Object.keys(p.l), k = b && $(".pass-mark", b);
+    if (!b || ls.length <= p.s || !$("#row-mine ul.mine-l.is-ready") || doc.visibilityState !== "visible") return;
+    if (k) b.removeChild(k);
+    k = doc.createElement("span");
+    k.className = "pass-mark " + ringOf(ls[ls.length - 1]); k.setAttribute("aria-hidden", "true");
+    b.appendChild(k);
+    p.s = ls.length;
+    put("portal.pass", JSON.stringify(p));
+  }
+  /* the sheet: a stamp for every open language, by its own name, the inked ones first as they came (the first day, the games tried), then
+     the others, faint, in the order of the languages' sheet (the device's and the browser's languages, the biggest, the rest) */
+  var PASS_FIT = ["pass-fit", "pass-fit2", "pass-fit3"];
+  function passOpen() {
+    var dlg = $("#sheet-pass"), src = $("#sheet-langs"), ul = dlg && $(".pass-l", dlg);
+    if (!dlg || !src) return;
+    langsOrder(src);
+    var p = readPass(), by = {}, rest = [], inked;
+    $$("li[data-lang]", src).forEach(function (li) { var c = li.getAttribute("data-lang"); by[c] = $(".lang-opt", li); if (!p.l[c]) rest.push(c); });
+    inked = Object.keys(p.l).filter(function (c) { return by[c]; });
+    clear(ul);
+    inked.concat(rest).forEach(function (c, i) {
+      var from = by[c], x = p.l[c], li = doc.createElement("li"), a = doc.createElement("a"), name = String($(".lang-opt-t", from).textContent || "");
+      var part = function (cls, text) { var s = doc.createElement("span"); s.className = cls; s.textContent = text; a.appendChild(s); return s; };
+      li.className = "pass-i " + ringOf(c) + (x ? " is-in pass-r" + i % 5 : "");
+      a.className = "pass-a"; a.setAttribute("href", from.getAttribute("href"));
+      part("pass-c", c.split("-")[0].toUpperCase()).setAttribute("aria-hidden", "true");
+      var t = part("pass-t", name); t.setAttribute("lang", from.getAttribute("lang")); t.setAttribute("dir", from.getAttribute("dir") || "auto");
+      if (x) {
+        var day = dayText(new Date(x.d + "T12:00:00Z"), D.ot || TAG), g = part("pass-d", "");
+        var d = doc.createElement("span"), n = doc.createElement("span");
+        d.setAttribute("dir", "auto"); d.textContent = day; g.appendChild(d);
+        if (x.g.length) { n.className = "pass-g"; n.appendChild(icon("i-play")); n.appendChild(doc.createTextNode(fmt(x.g.length))); g.appendChild(n); }
+      }
+      if (c === LANG) a.setAttribute("aria-current", "page");
+      li.appendChild(a); ul.appendChild(li);
+    });
+    $(".pass-k", dlg).textContent = (inked.length ? fmt(inked.length) + " / " : "") + fmt(inked.length + rest.length);
+    openSheet("sheet-pass");
+    fitNames($$(".pass-t", ul), PASS_FIT);
+  }
+
+  /* ---- "I'm learning this" (chat Passport, P2) ----
+     The device's home is the first language page it opened (portal.home; a device from before this: the last one it was on; with nothing
+     kept: the browser's language). On any other language's Today card a button says "I'm learning this", two languages at most (a third
+     takes the place of the first): that language's game of the day is then the last game of the home page's run, five in all as ever, its
+     coin with the language's code on it. portal.learn = { v: 1, l: [langs], g: { <lang>: { d: the UTC day, n: the language's own name,
+     p: that day's game } } }; the game is asked for once a day, on the home page. */
+  var LEARN_MAX = 2;
+  function homeLang() {
+    var h = get("portal.home") || "";
+    return LANG_OK.test(h) ? h : bestOf($$("#sheet-langs li[data-lang]").map(function (li) { return li.getAttribute("data-lang"); })) || LANG;
+  }
+  function readLearn() {
+    var o = readObj("portal.learn"), g = pmObj(o.g) || {}, h = homeLang(), out = { v: 1, l: [], g: {} };
+    (Array.isArray(o.l) ? o.l : []).forEach(function (c) { if (typeof c === "string" && LANG_OK.test(c) && c !== h && out.l.indexOf(c) < 0 && out.l.length < LEARN_MAX) out.l.push(c); });
+    out.l.forEach(function (c) { var x = pmObj(g[c]); if (x && okP(x.p)) out.g[c] = { d: String(x.d || ""), n: String(x.n || "").slice(0, 60), p: x.p }; });
+    return out;
+  }
+  function keepLearn(o) { put("portal.learn", JSON.stringify(o)); }
+  function langChip(c) { var s = doc.createElement("span"); s.className = "lang-chip"; s.setAttribute("aria-hidden", "true"); s.textContent = c.split("-")[0].toUpperCase(); return s; }
+  /* the page's run with the learned languages' games of the day at its end, on the home page only */
+  function learnRun(list) {
+    if (PAGE !== "lang" || LANG !== homeLang()) return list;
+    var o = readLearn(), day = utcDay(), add = [];
+    o.l.forEach(function (c) {
+      var x = o.g[c], p = {};
+      if (!x || x.d !== day) return;
+      ["id", "url", "inside", "name", "kind", "ring", "pic"].forEach(function (k) { p[k] = x.p[k] || ""; });
+      p.logo = ""; p.l = c; p.ln = x.n; p.h = homeOf();
+      add.push(p);
+    });
+    return add.length ? list.slice(0, Math.max(1, (+(D.runN || 0) || 5) - add.length)).concat(add) : list;
+  }
+  /* what a learned game's page needs of the home page: its name (the way back, the line's head, the day's picture), today as it writes it
+     and its side */
+  function homeOf() { return { nm: (D.day && D.day.name) || ["Play", ""], date: dayText(new Date(localDay() + "T12:00:00Z"), D.ot || TAG), rtl: doc.documentElement.dir === "rtl" }; }
+  function learnAsk() {                                     // the home page: today's game of each learned language, where it is not kept yet
+    if (PAGE !== "lang" || LANG !== homeLang() || !window.fetch) return;
+    var o = readLearn(), day = utcDay();
+    o.l.forEach(function (c) {
+      if (o.g[c] && o.g[c].d === day) return;
+      window.fetch("/api/" + c + "/today", { credentials: "omit" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+        if (!j || !j.ok || !j.gotd || !okP(j.gotd)) return;
+        var now = readLearn();
+        if (now.l.indexOf(c) < 0) return;
+        now.g[c] = { d: /^\d{4}-\d{2}-\d{2}$/.test(j.day || "") ? j.day : day, n: j.rest || "", p: j.gotd };
+        keepLearn(now);
+        paintRun();
+      }).catch(function () { /* the next visit asks again */ });
+    });
+  }
+  function paintLearn() {
+    var b = $("#td-learn"), c = $("#td-c"), on;
+    if (!b || !c) return;
+    if (LANG === homeLang() || !get("portal.home")) return;        // a browser that keeps nothing cannot keep this
+    on = readLearn().l.indexOf(LANG) >= 0;
+    b.hidden = false; b.setAttribute("aria-pressed", on ? "true" : "false");
+    c.classList.add("has-learn");
+  }
+  function toggleLearn() {
+    var o = readLearn(), i = o.l.indexOf(LANG), g = $(".td-g"), t, u;
+    if (i >= 0) { o.l.splice(i, 1); delete o.g[LANG]; } else {
+      o.l = o.l.concat(LANG).slice(-LEARN_MAX);
+      Object.keys(o.g).forEach(function (c) { if (o.l.indexOf(c) < 0) delete o.g[c]; });
+      if (g) {                                              // today's game is on this page: the home page need not ask for it
+        t = tileMeta(g); u = g.getAttribute("data-url") || "";
+        o.g[LANG] = { d: $("#td-c").getAttribute("data-day") || "", n: String((D.day && D.day.name && D.day.name[1]) || ""), p: { id: g.getAttribute("data-game"), url: SAFE.test(u) ? u : "", inside: g.getAttribute("data-inside") || "", name: t.name, kind: t.kind, ring: t.ring, pic: t.pic } };
+      }
+    }
+    keepLearn(o);
+    paintLearn();
   }
 
   /* ---- the game of the week: the vote on a game's page ---- */
@@ -1803,8 +1969,8 @@
     if (!ul) { listsGot = true; mineShow(); return; }
     var codes = listCodes(readLists()), cache = readCache();
     $$("li.space-own", ul).forEach(function (li) { ul.removeChild(li); });
-    var at = ul.firstChild;
-    codes.forEach(function (c) {                              // first, in the device's order
+    var ps = $("li.mine-pass", ul), at = ps ? ps.nextSibling : ul.firstChild;   // the passport stays the first coin (chat Passport)
+    codes.forEach(function (c) {                              // then these, in the device's order
       if (cache[c] && cache[c].gone) return;
       ul.insertBefore(spTile(c, cache[c]), at);
     });
@@ -2228,7 +2394,7 @@
     var tm = $(".rs-tm", dlg), c = $(".rs-tm-c", tm), sh = $(".rs-share", dlg), r = readObj("portal.run"), t = r.tm, full = end && goalFull(readMine());
     $(".rs-end", dlg).hidden = !end;
     sh.hidden = !full;
-    tm.hidden = !(end && r.lang === LANG && r.day === localDay() && !r.sp);
+    tm.hidden = !(end && (r.lang === LANG || learnedIn(r)) && r.day === localDay() && !r.sp);
     clear(c);
     if (t && t.d === utcDay() && GAME_ID.test(t.id || "") && t.id !== D.game) c.appendChild(spCoin(t));
     c.hidden = !c.firstChild;
@@ -2297,10 +2463,12 @@
     return out.filter(function (x) { return five.indexOf(x) >= 0; });
   }
   function dayData() {
-    var m = readMine(), day = localDay(), n = +(get("portal.me") || 0), d = D.day || {}, nm = Array.isArray(d.name) ? d.name : ["Play", ""];
-    return { name: nm, date: dayText(new Date(day + "T12:00:00Z"), D.ot || TAG), games: dayGames(m).map(function (g) { g.fail = /^X/.test(g.say); g.say = said(g.say); return g; }),
+    var m = readMine(), day = localDay(), n = +(get("portal.me") || 0), d = D.day || {}, nm = Array.isArray(d.name) ? d.name : ["Play", ""], lang = LANG, rtl = doc.documentElement.dir === "rtl";
+    var r = PAGE === "inside" ? readObj("portal.run") : null, lr = r && r.day === day ? learnedIn(r) : null;   // a learned language's game ends the home page's run: the day is the home page's
+    if (lr) { nm = lr.h.nm; lang = r.lang; rtl = !!lr.h.rtl; }
+    return { name: nm, date: lr && lr.h.date ? String(lr.h.date) : dayText(new Date(day + "T12:00:00Z"), D.ot || TAG), games: dayGames(m).map(function (g) { g.fail = /^X/.test(g.say); g.say = said(g.say); return g; }),
       streak: m.streak.last === day && m.streak.n >= 1 ? fmt(m.streak.n) : "", no: n >= 1 ? String(d.nf || "№{n}").replace("{n}", fmt(n)) : "",
-      url: String(D.site || "") + "/" + LANG + "/", rtl: doc.documentElement.dir === "rtl", lang: TAG, icons: SPRITE };
+      url: String(D.site || "") + "/" + lang + "/", rtl: rtl, lang: TAG, icons: SPRITE };
   }
   function dayWords(o) {                                    // the text, like Wordle's
     return [(o.name[0] + " " + o.name[1]).trim() + " · " + o.date].concat(o.games.map(function (g) { return (g.fail ? "❌ " : "✅ ") + g.name + (g.say ? " " + g.say : ""); }), o.streak ? ["🔥" + o.streak] : [], [o.url + "?s=1"]).join("\n");
@@ -2393,6 +2561,10 @@
     if (vt) { e.preventDefault(); sendVote(vt); return; }
     var pk = closest(t, "[data-pick]");
     if (pk) { e.preventDefault(); pickOpen(); return; }
+    var ps = closest(t, "[data-pass]");                     // chat Passport: the passport, and "I'm learning this"
+    if (ps) { e.preventDefault(); passOpen(); return; }
+    var lr = closest(t, "[data-learn]");
+    if (lr) { e.preventDefault(); toggleLearn(); return; }
     var sh = closest(t, "[data-sp-share]");
     if (sh) { e.preventDefault(); var yg = yoursForList(); spOpen(sh, function (S) { S.make({ games: yg, opener: sh }); }); return; }
     var pt = closest(t, "#sheet-find.is-pick li.tile[data-game]");
@@ -2466,6 +2638,7 @@
 
   /* ---- start ---- */
   if (IN_LANG) {
+    if (!LANG_OK.test(get("portal.home") || "")) put("portal.home", LANG_OK.test(get("portal.lang") || "") ? get("portal.lang") : LANG);   // the device's home language: its first page (chat Passport)
     put("portal.lang", LANG);
     beacon("/api/view", { lang: LANG, id: deviceId() });
   }
@@ -2473,6 +2646,8 @@
   if (PAGE === "wall") wallCard();
   $$(".btn-more[data-more]").forEach(function (b) { b.hidden = false; });
   var mine = readMine();
+  paintLearn();
+  paintPass();
   paintStars(mine);
   paintTicks(mine);
   paintVote(mine);
@@ -2501,6 +2676,7 @@
     unring(); window.addEventListener("load", function () { unring(); window.setTimeout(unring, 0); });
   }
   counts();
+  learnAsk();
   diceInit();
   meStart();
   watchToday();
@@ -2539,6 +2715,8 @@
     paintChart();
     paintLists(false);
     paintSpAdd();
+    paintPass(); passMark();
+    paintLearn(); learnAsk();
     if (diceList && Date.now() - diceAt > 600000) { diceAt = Date.now(); diceList = null; diceInit(); } else pickDice();
     if (Date.now() - lastCounts > 30000 || hitAt > lastCounts) { counts(); renderMine(); }
   });

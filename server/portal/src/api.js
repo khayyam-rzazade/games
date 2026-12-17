@@ -30,6 +30,7 @@ import { one, all, run, st, rowsOf, capOk, queueRow, KINDS, rowOrder, openSet, N
 import { LANG, isLang, pageName, nameParts } from "./langs.js";
 import { linkOk, norm, addCheck } from "./check.js";
 import { iconFor } from "./icons.js";
+import { shotUrl } from "./shots.js";
 import { lookNow } from "./cron.js";
 import { REASONS } from "./pages.js";
 import { lgRowLang } from "./logicers.js";
@@ -218,6 +219,7 @@ const shape = (env, lang, g, t, crown) => ({
   en: g.source === "logicers" && g.lang !== lang, today: showNums(env) ? t[g.id] || 0 : 0, all: showNums(env) ? g.hits || 0 : 0,
   crown: !!(crown && crown.has(g.id)),
   pic: g.source === "logicers" ? null : picUrl(g), logo: g.source === "logicers" ? lgLogo(g) : null,     // the logo (chat J)
+  shot: shotUrl(g),                                                     // its picture (chat Passport), else null: scripts/shots.mjs --new reads it
   inside: insideOf(g),                                                  // where it plays inside Play Logicers (chat Inside), else null
   daily: isDaily(g) ? 1 : 0,                                            // a new puzzle every day; 0: any time (chat Beyond: My run skips it)
   rate: g.source === "logicers" ? null : rateOf(g),                     // the average once it shows (chat Hooks), never the number of ratings
