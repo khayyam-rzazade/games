@@ -29,7 +29,7 @@
      embed       body .pl-embed (and tN, the list's ring colour)  a.main.emb (the one link, around everything) .emb-top (.brand: Play Logicers; .emb-go: Play) .emb-name
                  (.kind-h) .emb-coins (.tiles): each coin a Play tile with nobody today (li.tile.tN.is-0 > span.tile-a > img.tile-logo |
                  svg.tile-zero) */
-import { doc, pageData, headerSub, footer, sheetAdd, icon, T, esc, coinTile as tile, ASSET, getLook, ringLetters, coinFace, coinLetters } from "./pages.js";
+import { doc, pageData, headerSub, footer, sheetAdd, icon, T, esc, coinTile as tile, ASSET, getLook, ringLetters, coinFace, coinCl, coinLetters } from "./pages.js";
 import { KINDS, lgLogo, picUrl, insideFirst } from "./db.js";
 import { LANG, htmlLang, pageName } from "./langs.js";
 import { num, withN, isEnglish } from "./words.js";
@@ -45,7 +45,7 @@ function miniInner(g) {
   const lg = g.source === "logicers" || g.logicers, kind = KINDS.includes(g.kind) ? g.kind : "other";
   const k = lg ? (g.logo || lgLogo(g)) : null, pic = lg ? null : (g.pic !== undefined ? g.pic : picUrl(g));
   if (k) return `<svg class="sp-ml sp-ml-lg" aria-hidden="true" focusable="false"><use href="${ASSET.icons}#lg-${esc(k)}"></use></svg>`;
-  if (pic) return `<img class="sp-ml" src="${esc(pic)}" alt="" width="64" height="64" loading="lazy" decoding="async">`;
+  if (pic) return `${g.name ? coinCl(g.name) : ""}<img class="sp-ml ov" src="${esc(pic)}" alt="" width="64" height="64" loading="lazy" decoding="async">`;
   return g.name ? coinFace(g.name, kind) : icon("k-" + kind, "sp-mi");          // its letters (chat Polish, P4)
 }
 export function mosaic(lang, games, n) {

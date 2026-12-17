@@ -106,7 +106,7 @@ test("2. right to left: the 90 days and the countries from the right, Play's tri
   assert.match((await get(e, "/maker/?l=ar")).text, /<input name="key"[^>]* dir="ltr">/);
   const wall = (await get(e, "/")).text;
   assert.match(wall, /<li data-lang="ar" data-q="[^"]+"><a class="lang-opt" href="\/ar\/" lang="ar" dir="rtl"><span class="lang-opt-t">العربية<\/span>/, "the name right to left, in the wall's Search (chat Look)");
-  assert.match(wall, /<a class="race-name" href="\/ar\/" tabindex="-1" aria-hidden="true" lang="ar" dir="rtl">العربية<\/a><span class="race-g" aria-hidden="true">6 games<\/span>/, "and in the race, \"6 games\"");
+  assert.match(wall, /<span class="race-name" lang="ar" dir="rtl">العربية<\/span><span class="race-g">6 games<\/span><\/a>/, "and in the race, \"6 games\"");
   assert.match(read("portal/a/maker.js"), /code\.id = id; code\.dir = "ltr";/, "the badge's HTML left to right on the form");
 });
 

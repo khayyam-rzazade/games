@@ -94,7 +94,7 @@ test("L2. the nightly look fetches it once, keeps it on our own address, shows i
     assert.equal((await one(e, "SELECT state FROM pics WHERE game = ?", g.id)).state, "ok", "shown without the admin's yes");
     const served = await get(e, `/p/${g.id}/${r.pic}`);
     assert.equal(served.status, 200, "served from our own address");
-    assert.match((await get(e, "/en/")).text, new RegExp(`<img class="tile-logo" src="/p/${g.id}/${r.pic}"`), "on the card");
+    assert.match((await get(e, "/en/")).text, new RegExp(`<img class="tile-logo ov" src="/p/${g.id}/${r.pic}"`), "on the card");
     /* within 30 days: not again; after: again */
     assert.equal(wantsIcon(Object.assign({ source: "sent" }, r)), false);
     assert.equal(wantsIcon(Object.assign({ source: "sent" }, r), r.icon_at + 31 * DAY), true);
@@ -175,12 +175,13 @@ test("L3. the Today card: today and the date from Intl, the time left (the scrip
   const day = new Date(NOW).toISOString().slice(0, 10);
   assert.match(c, new RegExp(`data-day="${day}" data-tag="es"`));
   assert.match(c, new RegExp(`<span class="td-rel">${new Intl.RelativeTimeFormat("es", { numeric: "auto" }).format(0, "day")}</span>`), "\"hoy\", from Intl: no word of ours");
-  assert.match(c, /<p class="td-left" id="td-left"><svg class="ico"[^>]*><use href="[^"]*#i-clock"><\/use><\/svg><span class="td-left-t" dir="ltr"><\/span><\/p>/);
+  assert.match(c, /<p class="td-left" id="td-left"><svg class="ico"[^>]*><use href="[^"]*#i-clock"><\/use><\/svg><span class="td-left-t" dir="auto"><\/span><\/p>/);
   assert.match(c, /<h2 class="td-n" id="td-h"><a class="tile-name" href="\/es\/g\/[a-z0-9-]+\/" dir="auto">[^<]+<\/a><\/h2><p class="td-l" dir="auto">Guess/);
   assert.match(c, /<a class="td-play" id="td-play" href="\/es\/g\/[a-z0-9-]+\/play\/#run" data-hit data-game="[a-z0-9]+"><svg[^>]*><use href="[^"]*#i-play"><\/use><\/svg><span>Jugar<\/span><\/a><button class="td-save" type="button" aria-pressed="false" aria-label="Guardar"/);
   assert.equal((c.match(/<li class="tile td-coin/g) || []).length, 4, "the run's other four games");
-  /* chat Hooks (H5): the ring of today's five in place of "n / 5", drawn empty; at five All played today and the dice (hidden until then) */
-  assert.match(c, /<p class="td-done" id="td-done" hidden><span class="td-done-t">[^<]+<\/span><a class="td-dice dice-fin" data-dice data-hit data-game="" aria-label="[^"]+" title="[^"]+" hidden>[\s\S]*?<\/a><\/p><span class="gr td-k" role="img" aria-label="0 \/ 5" data-of="5">/, "the ring, empty, and its done line hidden");
+  /* chat Hooks (H5): the ring of today's five in place of "n / 5", drawn empty; at five Share, the dice, All played today and Tomorrow (chat Score, S5, S6; hidden until then) */
+  assert.match(c, /<button class="td-share" type="button" data-day-share aria-label="[^"]+" hidden>[\s\S]*?<\/button><a class="td-dice dice-fin" data-dice data-hit data-game="" aria-label="[^"]+" title="[^"]+" hidden>/);
+  assert.match(c, /<div class="td-five" id="td-five" hidden>[\s\S]*?<p class="td-done" id="td-done"><span class="td-done-t">[^<]+<\/span><span class="td-next">[\s\S]*?<\/span><\/p><\/div><span class="gr td-k" role="img" aria-label="0 \/ 5" data-of="5">/, "the ring, empty, and the day's end hidden");
   assert.equal((c.match(/<circle class="gr-s"/g) || []).length, 5, "five steps");
   assert.ok(t.indexOf('class="td-c"') < t.indexOf('id="row-mine"') && t.indexOf('id="row-mine"') < t.indexOf("row-spaces") && t.indexOf("row-spaces") < t.indexOf('class="row row-lg"') && t.indexOf('class="row row-lg"') < t.indexOf('class="row row-kind"'), "Today, Yours, Lists, From Logicers, the kinds");
   assert.ok(t.indexOf('class="lede lede-foot"') > t.indexOf('class="row row-wanted"'), "the line for Google at the foot");

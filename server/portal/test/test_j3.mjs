@@ -116,12 +116,12 @@ test("the maker sends a logo; it waits for a look, is served from our origin wit
   assert.equal((await get(e, `/p/${h.id}/${file}`)).status, 404);
 
   const es = (await get(e, "/es/")).text;
-  assert.match(es, new RegExp(`<li class="tile [^"]*" data-game="${g.id}"[^>]*><a class="tile-a[^"]*"[^>]*>(?:(?!</a>).)*<img class="tile-logo" src="/p/${g.id}/${file}" alt="" width="52" height="52" loading="lazy" decoding="async">`));   // the card's icon (chat Look)
+  assert.match(es, new RegExp(`<li class="tile [^"]*" data-game="${g.id}"[^>]*><a class="tile-a[^"]*"[^>]*>(?:(?!</a>).)*<img class="tile-logo ov" src="/p/${g.id}/${file}" alt="" width="52" height="52" loading="(?:eager|lazy)" decoding="async">`));   // the card's icon (chat Look), its letters under it (chat Fix)
   assert.doesNotMatch(es.match(new RegExp(`<li class="tile [^"]*" data-game="${g.id}"[\\s\\S]*?</li>`))[0], /tile-zero|tile-kind/, "the logo takes the kind icon's place");
   const api = (await get(e, "/api/es/games?ids=" + g.id)).json.games[0];
   assert.equal(api.pic, `/p/${g.id}/${file}`);
   const page = (await get(e, "/es/g/" + g.slug + "/")).text;
-  assert.match(page, new RegExp(`<a class="game-icon has-pic"[^>]*><img class="game-logo" src="/p/${g.id}/${file}"`));
+  assert.match(page, new RegExp(`<a class="game-icon has-pic"[^>]*><span class="tile-l" dir="auto">GE</span><img class="game-logo ov" src="/p/${g.id}/${file}"`));
   assert.match(page, new RegExp(`<meta property="og:image" content="https://play.logicers.com/p/${g.id}/${file}">`));
 
   /* a new one waits while the old one stays; refused, it is gone; taken off, nothing is shown */

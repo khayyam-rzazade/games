@@ -10,6 +10,9 @@
      - a list whose games all open on their own sites stays on its page, its Play ready;
      - only a game that plays inside Play goes into a list: add to a list in the inside page's bar (a device with no list too), on a
        game's page only where the game plays inside (a card has none: chat Look), and the New list sheet finds only those;
+     - Score (chat Score, 16 Dec 2026; claude/play-best-14dec.md): the sheet on Next game takes a pasted result (from the clipboard, or in
+       its field), says the place and draws the day in 7 bars; All played today opens the end's sheet; at five the Today card shows Share
+       (the picture on a phone's share sheet, saved on a computer, with the text) and Tomorrow, in the same room;
      - 320, 390, 1280 wide, light and dark, right to left (Arabic), long words (German): nothing off screen, every tap 44 px, no error. */
 import { createRequire } from "node:module";
 import http from "node:http";
@@ -42,7 +45,8 @@ const E = lib.env({ ALLOW_ORIGINS: "localhost", ASSETS: new Files(), SITE: PLAY 
 const named = (lang, names, kind) => names.map((n, i) => ({ name: n, url: `https://p${i + 1}-${lang}.example.org/`, lang, kind: kind || "words", line: "A new puzzle every day", maker: "", checked: "2026-12-08" }));
 await lib.importGames(E, named("en", ["Morning Words", "Flag Hunt", "Six Letters", "Number Ladder", "City Guess", "Daily Crossword", "Word Chain"])
   .concat(named("ar", ["كلمة اليوم", "أعلام", "أرقام", "مدن"], "knowledge"))
-  .concat(named("de", ["Wortschatzsuchmaschine", "Flaggenrätselspielplatz", "Zahlenleiterherausforderung"], "words")));
+  .concat(named("de", ["Wortschatzsuchmaschine", "Flaggenrätselspielplatz", "Zahlenleiterherausforderung"], "words"))
+  .concat(named("fo", ["Orðla"])));
 const idOf = async (name) => (await lib.one(E, "SELECT id, slug FROM games WHERE name = ?", name));
 const ids = {};
 for (const n of ["Morning Words", "Flag Hunt", "Six Letters", "Number Ladder", "City Guess", "Daily Crossword", "Word Chain", "كلمة اليوم", "أعلام", "أرقام", "مدن", "Wortschatzsuchmaschine", "Flaggenrätselspielplatz", "Zahlenleiterherausforderung"]) ids[n] = await idOf(n);
@@ -64,6 +68,7 @@ const ar = await makeList("ar", "ألعاب الصباح", ["كلمة اليوم
 const de = await makeList("de", "Meine Morgenspiele, lange Wörter", ["Flaggenrätselspielplatz", "Wortschatzsuchmaschine", "Zahlenleiterherausforderung"].map((n) => ids[n].id));
 const outOnly = await makeList("en", "Only elsewhere", ["Morning Words", "Six Letters"].map((n) => ids[n].id));
 for (const n of OFF) await E.DB.prepare("UPDATE games SET frame = 0 WHERE id = ?").bind(ids[n].id).run();
+await E.DB.prepare("DELETE FROM gotd").run();                  // the day's game is drawn once (chat Score): the first request above drew it while every game played inside
 const refused = await lib.call(E, "POST", "/api/sp/make", { key: key(), lang: "en", name: "Refused", games: [ids["Six Letters"].id] }, { origin: PLAY });
 
 const web = http.createServer(async (req, res) => {
@@ -150,19 +155,41 @@ try {
   check("nothing off screen, no sideways scroll", q.overflow <= 0 && q.off === 0, q);
   check("the game keeps most of the screen", q.card >= 560, q.card);
   await A.page.screenshot({ path: path.join(SHOTS, "phone-390-light.png") });
-  /* Next game, through the run. Chat Hooks (H3): the first two games of a day not rated on this device ask for stars first, in a sheet
-     over the game; its Next game goes on without a rating */
+  /* Next game, through the run. Chat Hooks (H3): the first two games of a day not rated on this device ask for stars, in a sheet over the
+     game; its Next game goes on without a rating. Chat Fix (14 Dec 2026, F4): after a real play only, a minute of it on the screen; the
+     page's clock is moved on here. Chat Score (16 Dec 2026, S1): the sheet is the result's, on every Next game */
+  const played = (pg) => pg.evaluate(() => { const now = Date.now.bind(Date); Date.now = () => now() + 61000; });
+  await played(A.page);
   await A.page.locator("#run-q").click();
   await A.page.waitForSelector("#sheet-rate[open]", { timeout: 4000 }).catch(() => null);
   const rs = await A.page.evaluate(() => { const d = document.querySelector("#sheet-rate"); return d && d.open ? { stars: d.querySelectorAll(".rs-b").length, next: d.querySelector(".rs-next").getAttribute("href") } : null; });
   check("stars after a game: the sheet rises on Next game (five stars, Next game to where the button went)", rs && rs.stars === 5 && rs.next === `/en/g/${slugOf("Number Ladder")}/play/#run`, rs);
   await A.page.screenshot({ path: path.join(SHOTS, "phone-390-stars.png") });
+  /* S2, S4: a text that does not name the game stays here; the game's own is read, with the place and the day's bars */
+  await A.ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: PLAY });
+  for (const v of ["1/6", "3/6", "4/6", "4/6", "4/6", "5/6", "5/6", "6/6", "X/6", "X/6"]) await lib.call(E, "POST", "/api/result", { game: ids["Flag Hunt"].id, id: lib.device(), text: "Flag Hunt #9 " + v }, { origin: PLAY });
+  const asked = []; A.page.on("request", (r) => { if (r.url().endsWith("/api/result")) asked.push(r.postData()); });
+  const paste = async (pg, text) => { await pg.evaluate((t) => navigator.clipboard.writeText(t), text); await pg.locator("#sheet-rate [data-rs-paste]").click(); await pg.waitForTimeout(500); };
+  const sheet = (pg) => pg.evaluate(() => { const d = document.querySelector("#sheet-rate"), vis = (x) => !!x && x.getClientRects().length > 0, q = (s) => d.querySelector(s), r = d.getBoundingClientRect();
+    return { open: d.open, read: d.classList.contains("is-read"), say: vis(q(".rs-v")) ? q(".rs-v").textContent : "", better: vis(q(".rs-better")) ? q(".rs-better").textContent : "", not: vis(q('.rs-err[data-e="not"]')),
+      bars: vis(q(".rs-rb")) ? [...d.querySelectorAll(".rb-i")].map((x) => x.querySelector(".rb-n").textContent + (x.classList.contains("is-me") ? "*" : "")) : [], stars: vis(q(".rs-s")), next: vis(q(".rs-next")), share: vis(q(".rs-share")), dice: vis(q(".rs-dice")), tm: vis(q(".rs-tm")),
+      small: [...d.querySelectorAll("button, a, textarea")].filter(vis).map((x) => x.getBoundingClientRect()).filter((b) => b.width < 43.5 || b.height < 43.5).length, side: d.scrollWidth - d.clientWidth, off: r.left < -1 || r.right > innerWidth + 1 || r.top < -1 }; });
+  await paste(A.page, "my password is hunter22");
+  let sc = await sheet(A.page);
+  check("Score: a text that does not name the game is not sent; the sheet says so", sc.not && !sc.read && asked.length === 0, [sc, asked]);
+  await paste(A.page, "Flag Hunt #9 3/6\n🟨⬛🟩\n🟩🟩🟨\n🟩🟩🟩");
+  sc = await sheet(A.page);
+  check("Score: the game's result: what was read, the place, 7 bars with its own marked", sc.read && sc.say === "3/6" && sc.better === "Better than 72% of players today" && sc.bars.join(" ") === "1 2 3* 4 5 6 X" && !sc.not, sc);
+  check("Score: every tap 44 px, nothing off the sheet", sc.small === 0 && sc.side <= 0 && !sc.off, sc);
+  check("Score: the device keeps the value, not the text", await A.page.evaluate(() => { const r = JSON.parse(localStorage.getItem("portal.res")), k = Object.keys(r); return k.length === 1 && r[k[0]].s === "3/6" && !/🟩|#9/.test(JSON.stringify(r)); }));
+  await A.page.screenshot({ path: path.join(SHOTS, "phone-390-result.png") });
   await A.page.locator("#sheet-rate .rs-next").click();
   await A.page.waitForURL(new RegExp(`/en/g/${slugOf("Number Ladder")}/play/#run$`), { timeout: 8000 }).catch(() => null);
   await A.page.waitForTimeout(400);
   q = await queue(A.page);
   check("Next game: Number Ladder, here", A.page.url().endsWith(`/en/g/${slugOf("Number Ladder")}/play/#run`), A.page.url());
   check("now the second is marked; two ticks", q.items[1].now && q.items.filter((x) => x.done).length === 2, q.items.map((x) => [x.name, x.now, x.done]));
+  await played(A.page);
   await A.page.locator("#run-q").click();
   await A.page.waitForSelector("#sheet-rate[open]", { timeout: 4000 }).catch(() => null);
   check("the second game of the day asks too", await A.page.evaluate(() => !!document.querySelector("#sheet-rate[open]")));
@@ -172,7 +199,7 @@ try {
   q = await queue(A.page);
   check("the third inside; Next game now opens Morning Words on its own site, in a new tab", q.goHref === "https://p1-en.example.org/" && q.goBlank, [q.goHref, q.goBlank]);
   await A.page.screenshot({ path: path.join(SHOTS, "phone-390-third.png") });
-  const [tab] = await Promise.all([A.ctx.waitForEvent("page"), A.page.locator("#run-q").click()]);   // two asked today: no third sheet
+  const [tab] = await Promise.all([A.ctx.waitForEvent("page"), A.page.locator("#run-q").click()]);   // not a minute on the screen yet: no sheet
   await tab.waitForLoadState().catch(() => null); await tab.close();
   await A.page.waitForTimeout(500);
   q = await queue(A.page);
@@ -181,6 +208,11 @@ try {
   q = await queue(A.page);
   check("all played: All played today at the line's end, no Next game", !q.go && q.fin === 1 && q.items.every((x) => x.done), { go: q.go, fin: q.fin });
   await A.page.screenshot({ path: path.join(SHOTS, "phone-390-all-played.png") });
+  await A.page.locator(".in-fin:visible").click(); await A.page.waitForTimeout(400);
+  sc = await sheet(A.page);
+  check("Score: All played today opens the end's sheet: Share and a Random game, no Next game, no Tomorrow on a list's run", sc.open && sc.share && sc.dice && !sc.next && !sc.tm && sc.small === 0, sc);
+  await A.page.locator("#sheet-rate .sheet-x").click(); await A.page.waitForTimeout(300);
+  check("Score: there Close only closes", !(await sheet(A.page)).open && A.page.url().endsWith(`/en/g/${slugOf("Daily Crossword")}/play/#run`), A.page.url());
   check("no error on the phone", A.errors.length === 0, A.errors);
   await A.ctx.close();
 
@@ -241,6 +273,58 @@ try {
   await Y.page.screenshot({ path: path.join(SHOTS, "computer-1280-yours.png") });
   check("Yours: no error", Y.errors.length === 0, Y.errors);
   await Y.ctx.close();
+
+  /* ---------------------------------------------------------------- Score: the day's end on the Today card (chat Score, S5, S6) */
+  console.log("Score: five played");
+  for (const [name, lang, ctx] of [["phone, 390", "en", PHONE], ["phone, 320, Arabic, dark", "ar", Object.assign({ colorScheme: "dark" }, SMALL)], ["computer, 1280", "en", COMPUTER]]) {
+    const S = await device({ ctx: Object.assign({ acceptDownloads: true }, ctx) }), pg = S.page;
+    await S.ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: PLAY });
+    await S.ctx.addInitScript(() => { window.__shared = []; navigator.canShare = (x) => !!(x && x.files && x.files.length); navigator.share = (x) => { window.__shared.push({ text: x.text, type: x.files && x.files[0] && x.files[0].type, size: x.files && x.files[0] && x.files[0].size }); return Promise.resolve(); }; });
+    await pg.goto(PLAY + "/" + lang + "/"); await pg.waitForTimeout(700);
+    const look = () => pg.evaluate(() => { const c = document.querySelector("#td-c"), vis = (s) => { const x = c.querySelector(s); return !!x && x.getClientRects().length > 0; }, r = [...c.querySelectorAll("a:not(.tile-name), button")].filter((x) => x.getClientRects().length && x.tabIndex >= 0).map((x) => x.getBoundingClientRect());
+      return { h: Math.round(c.getBoundingClientRect().height * 10) / 10, play: vis("#td-play"), share: vis(".td-share"), dice: vis(".td-dice"), save: vis(".td-save"), coins: vis("#td-coins"), left: vis("#td-left"), tm: vis(".td-tm"), next: vis(".td-next") ? c.querySelector(".td-next").textContent : "", over: document.documentElement.scrollWidth - innerWidth, small: r.filter((b) => b.height < 39.5).length }; });
+    const before = await look();
+    await pg.evaluate(() => { const run = JSON.parse(localStorage.getItem("portal.run")), d = new Date(), day = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"), m = { v: 1, star: [], t: {}, g: {}, played: {}, week: { w: "", ids: [] }, streak: { n: 4, last: day } };
+      run.list.forEach((p) => { m.played[p.id] = day; }); for (let i = run.list.length; i < 5; i++) m.played["x" + i] = day;
+      localStorage.setItem("portal.mine", JSON.stringify(m)); localStorage.setItem("portal.me", "3915"); localStorage.setItem("portal.day", JSON.stringify({ day, g: run.list }));
+      localStorage.setItem("portal.res", JSON.stringify({ [run.list[0].id]: { d: new Date().toISOString().slice(0, 10), t: day, k: "tries", v: 3, s: "3/6" } })); });
+    await pg.goto(PLAY + "/" + lang + "/"); await pg.waitForTimeout(1600);
+    const at5 = await look();
+    check(name + ": before five, Play, Save and the line of coins", before.play && before.save && before.coins && before.left && !before.share && !before.dice && !before.tm, before);
+    check(name + ": at five, Share, the dice, Tomorrow and the time left beside a blurred coin", !at5.play && at5.share && at5.dice && !at5.save && !at5.coins && !at5.left && at5.tm && /[0-9٠-٩]/.test(at5.next), at5);
+    check(name + ": the card keeps its height; nothing off screen", Math.abs(at5.h - before.h) < 1 && at5.over <= 0 && at5.small === 0, [before.h, at5]);
+    await pg.screenshot({ path: path.join(SHOTS, "five-" + name.replace(/[^a-z0-9]+/gi, "-").toLowerCase() + ".png") });
+    if (ctx === COMPUTER) {
+      const [dl] = await Promise.all([pg.waitForEvent("download", { timeout: 8000 }).catch(() => null), pg.locator(".td-share").click()]);
+      const file = path.join(SHOTS, "day-en.png");
+      if (dl) await dl.saveAs(file);
+      const b = dl ? fs.readFileSync(file) : Buffer.alloc(30);
+      check(name + ": Share saves the picture, 1080 by 1350", !!dl && /^play-logicers-\d{4}-\d\d-\d\d\.png$/.test(dl.suggestedFilename()) && b.readUInt32BE(16) === 1080 && b.readUInt32BE(20) === 1350, dl && dl.suggestedFilename());
+      const t = await pg.evaluate(() => navigator.clipboard.readText());
+      check(name + ": and copies the text", /^Play English · Dec \d+\n✅ .+ 3\/6\n(✅ .+\n){1,4}🔥4\nhttp:\/\/127\.0\.0\.1:\d+\/en\/\?s=1$/.test(t), t);
+    } else {
+      await pg.locator(".td-share").click(); await pg.waitForTimeout(400);
+      const sh = await pg.evaluate(() => window.__shared);
+      check(name + ": Share hands the picture and the text to the phone's own sheet", sh.length === 1 && sh[0].type === "image/png" && sh[0].size > 10000 && sh[0].text.endsWith("/" + lang + "/?s=1"), sh);
+    }
+    check(name + ": no error", S.errors.length === 0, S.errors);
+    await S.ctx.close();
+  }
+  /* a language with one game: no Random game, so no dice at five, also after the page is shown again (17 Dec 2026: it came back there
+     and opened nothing) */
+  {
+    const S = await device({ ctx: PHONE }), pg = S.page;
+    await pg.goto(PLAY + "/fo/"); await pg.waitForTimeout(500);
+    await pg.evaluate(() => { const d = new Date(), day = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"), played = { [document.querySelector(".td-g").dataset.game]: day }; for (let i = 0; i < 4; i++) played["x" + i] = day;
+      localStorage.setItem("portal.mine", JSON.stringify({ v: 1, star: [], t: {}, g: {}, played, week: { w: "", ids: [] }, streak: { n: 1, last: day } })); });
+    await pg.goto(PLAY + "/fo/"); await pg.waitForTimeout(900);
+    const see = () => pg.evaluate(() => { const vis = (x) => x.getClientRects().length > 0; return { share: vis(document.querySelector("#td-c .td-share")), dead: [...document.querySelectorAll("[data-dice]")].filter((x) => vis(x) && !x.getAttribute("href")).length, dice: [...document.querySelectorAll("#td-c [data-dice]")].filter(vis).length }; });
+    const one = await see();
+    await pg.evaluate(() => { window.dispatchEvent(new Event("pageshow")); document.dispatchEvent(new Event("visibilitychange")); window.dispatchEvent(new Event("focus")); }); await pg.waitForTimeout(200);
+    const again = await see();
+    check("one game: at five Share alone, no dice that opens nothing, also when the page comes back", one.share && again.share && !one.dice && !again.dice && !one.dead && !again.dead && S.errors.length === 0, [one, again, S.errors]);
+    await S.ctx.close();
+  }
 
   /* ---------------------------------------------------------------- a list whose games all open on their own sites */
   console.log("A list with no game that plays inside");

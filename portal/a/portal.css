@@ -16,9 +16,13 @@
 @font-face { font-family: "Geologica"; font-style: normal; font-weight: 200 700; font-display: swap; src: url("fonts/geologica-cyrillic-ext.v1.woff2") format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
 @font-face { font-family: "Geologica"; font-style: normal; font-weight: 200 700; font-display: swap; src: url("fonts/geologica-greek.v1.woff2") format("woff2"); unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF; }
 @font-face { font-family: "Geologica"; font-style: normal; font-weight: 200 700; font-display: swap; src: url("fonts/geologica-vietnamese.v1.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
-/* the letters the six files lack and the names of wave 4 need (chat Tail, 30 Nov 2026; scripts/fontextra.py builds it from Geologica's
-   own outlines): ʻ ɣ ʋ ṭ ṣ ԥ. Last, so a browser asks it first for these letters and for nothing else */
-@font-face { font-family: "Geologica"; font-style: normal; font-weight: 200 700; font-display: swap; src: url("fonts/geologica-extra.v1.woff2") format("woff2"); unicode-range: U+02BB, U+0263, U+028B, U+0525, U+1E63, U+1E6D; }
+/* the letters the six files lack and the names of wave 4 need (chat Tail, 30 Nov 2026, and chat R, 16 Dec 2026; scripts/fontextra.py
+   builds it from Geologica's own outlines): ʻ ɣ ʋ ṭ ṣ ԥ ʉ Ἀ ἑ and the line under a letter (U+0331). Last, so a browser asks it first for
+   these letters and for nothing else */
+@font-face { font-family: "Geologica"; font-style: normal; font-weight: 200 700; font-display: swap; src: url("fonts/geologica-extra.v2.woff2") format("woff2"); unicode-range: U+02BB, U+0263, U+0289, U+028B, U+0331, U+0525, U+1E63, U+1E6D, U+1F08, U+1F11; }
+/* a letter and its mark are drawn from one file or from the visitor's font: Gitsenimx̱'s x̱ asks this family first, the same file with its
+   own x (the rule is by .race-name) */
+@font-face { font-family: "Geologica line"; font-style: normal; font-weight: 200 700; font-display: swap; src: url("fonts/geologica-extra.v2.woff2") format("woff2"); unicode-range: U+0078, U+0331; }
 
 /* ---------------------------------------------------------------- the two palettes (the canvas's Theme tweak) ---- */
 :root {
@@ -68,8 +72,9 @@ body.pl {
 }
 /* Hokkien and Hakka write tones with marks Geologica does not have (a̍ ô͘ ṳ̂: U+030D U+0358 U+0302): the letter came from Geologica,
    the mark from another font, beside it rather than on it. Their pages' text takes the visitor's own font, letter and mark
-   together; the name block and the numbers keep Geologica (chat Q4, 3 Dec 2026; test/test_q4.mjs 7) */
-html:lang(nan) body.pl, html:lang(hak) body.pl { font-family: var(--f-sys); }
+   together; the name block and the numbers keep Geologica (chat Q4, 3 Dec 2026; test/test_q4.mjs 7). So do the languages chat R found
+   whose own letters it lacks (16 Dec 2026): Guarani g̃, Iñupiaq ḷ ł̣, Comanche a̱ ʉ̱, Gitxsan g̱ x̱, SENĆOŦEN Ȼ Ƚ Ṯ W̱, Ancient Greek ἀ ῆ ῳ */
+html:lang(nan) body.pl, html:lang(hak) body.pl, html:lang(gn) body.pl, html:lang(ik) body.pl, html:lang(com) body.pl, html:lang(git) body.pl, html:lang(str) body.pl, html:lang(grc) body.pl { font-family: var(--f-sys); }
 html:lang(yue) .lede, html:lang(zh) .lede { word-break: keep-all; }   /* Chinese and Cantonese break at their 、，。 only, never inside 問答 or 知識 (chat Q4: Play 粵語 at 320 px, 繁體中文 at 340, 375 and 414) */
 :where(.pl) a { color: inherit; text-decoration: none; }
 :where(.pl) :where(button, input, select) { font: inherit; color: inherit; }
@@ -1181,6 +1186,8 @@ a.in-q-a:hover .in-q-c, a.in-s-a:hover .in-s-c { transform: translateY(-1px); }
 }
 .race-name.race-name-fit { font-size: 12px; } .race-name.race-name-fit2 { font-size: 11px; } .race-name.race-name-fit3 { font-size: 10px; }   /* never cut inside its word (portal.js fitLangs) */
 @media (min-width: 700px) { .race-p, .race-up { font-size: 12px; } .race-name { font-size: 14px; padding-block-start: 10px; } }
+/* Gitsenimx̱: its x̱ is x and a line under it, so the letter comes from the line's own file (chat R, 16 Dec 2026; the faces above) */
+.race-name:lang(git), .race-row-t:lang(git), .lang-name:lang(git), .lang-chip-a:lang(git), .lc-rest:lang(git) { font-family: "Geologica line", var(--f); }
 .race-one .race-a { background: var(--rf); border-color: var(--rf); color: var(--ro); }
 .race-one .race-p, .race-one .race-up { color: var(--ro); }
 /* the race on the wall: its first coins, one line that slides sideways on a phone (as a row of games), one row of eight on a computer */
@@ -1681,12 +1688,6 @@ dialog.sheet-rate[open] { display: flex; flex-direction: column; align-items: ce
 @media (prefers-reduced-motion: reduce) { .gr-s.is-on.is-new { animation: none; } }   /* the step is still made: it shows at once */
 .td-run .gr { margin-inline-start: auto; inline-size: 36px; block-size: 36px; color: #FFFFFF; }
 @media (prefers-color-scheme: dark) { .td-run .gr { color: var(--ink); } }
-.td-done { display: flex; align-items: center; gap: 8px; min-inline-size: 0; margin-inline-start: auto; font-size: 13px; font-weight: 500; color: var(--td-soft); }
-.td-done-t { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.td-done:not([hidden]) + .gr { margin-inline-start: 0; }   /* the ring keeps the card's end, however many coins come */
-.td-dice { flex: none; display: grid; place-items: center; inline-size: 44px; block-size: 44px; border-radius: 999px; background: #FFFFFF; color: #0B0C10; }
-@media (prefers-color-scheme: dark) { .td-dice { background: var(--ink); color: var(--bg); } }
-.td-dice .ico { inline-size: 18px; block-size: 18px; }
 .run .run-gr { inline-size: 24px; block-size: 24px; color: var(--bg); margin-inline-start: 2px; }
 .run-done .run-gr { inline-size: 24px; block-size: 24px; color: var(--ink); }
 .in-gr { inline-size: 30px; block-size: 30px; }
@@ -1702,3 +1703,150 @@ dialog.sheet-rate[open] { display: flex; flex-direction: column; align-items: ce
 .maker-stars-c { font-weight: 400; color: var(--soft); }
 .maker-stars-h { font-size: 13px; font-weight: 600; color: var(--soft); }
 .maker-cms .cm { grid-template-areas: "h" "t"; grid-template-columns: minmax(0, 1fr); }
+
+/* ================================================================ chat Fix, 14 Dec 2026 (claude/play-best-14dec.md, F1-F10) ====
+   A coin's picture (.ov) lies over its letters: until it is in (.ov-in, portal.js) it has no ground of its own, so a slow or broken
+   picture shows the letters, never an empty square; once it is in, the letters go (a picture may be see-through). */
+.gc .tile-a > .tile-l, .gc .tile-a > .tile-logo.ov, .td-g .tile-a > .tile-l, .td-g .tile-a > .tile-logo.ov, .td-coin .tile-a > .tile-l, .td-coin .tile-a > .tile-logo.ov,
+.game-icon > .tile-l, .game-icon > .game-logo.ov, .in-coin > .cl, .in-coin > .ov, .in-wait-c > .cl, .in-wait-c > .ov, .rs-c > .cl, .rs-c > .ov, .sp-mc > .cl, .sp-mc > .sp-ml.ov { grid-area: 1 / 1; }
+img.ov.ov:not(.ov-in) { background: none; box-shadow: none; }
+img.ov.ov.ov-out { display: none; }
+@media (scripting: none) { img.ov.ov:not(.ov-in) { background: var(--bg); } }
+.tile-l:has(+ .ov-in), .cl:has(+ .ov-in) { visibility: hidden; }
+
+/* what is known of a game, beside its name or, where the name needs the room, under it: its stars, who comes back, its minutes */
+.gc-nums { flex: none; display: inline-flex; align-items: center; gap: 8px; min-block-size: 19px; }
+.gc-h:has(> .gc-nums) { flex-wrap: wrap; row-gap: 2px; }
+.gc .gc-h:has(> .gc-nums) > .tile-name { max-inline-size: 100%; }
+.gc-back { flex: none; display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px 2px 5px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 7%, transparent);
+  font-size: 12px; font-weight: 600; line-height: 1.2; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+.gc-back .ico { inline-size: 12px; block-size: 12px; stroke-width: 2.6; }
+.gc-mins { flex: none; font-size: 12px; line-height: 1.2; color: var(--soft); white-space: nowrap; font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+.gc-back[hidden], .gc-mins[hidden] { display: none; }
+
+/* the home's first three (F6): everything in the box: the place and its arrow, the game of the day's coin, the name, its games */
+.race-top .race-a { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; block-size: 100%; padding: 14px 12px 14px; }
+.race-top .race-e { block-size: 100%; }
+.race-t { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-block-size: 22px; }
+.race-top .race-p { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+.race-top .race-c-g { margin-block-start: 14px; container-type: normal; }
+.race-top .race-c-g .tile-a { inline-size: 48px; block-size: 48px; border-radius: 14px; }
+.race-top .race-e:hover .race-c-g .tile-a { transform: none; }
+.race-top .race-name { margin-block-start: 12px; padding: 0; font-size: 15px; font-weight: 600; line-height: 1.2; }
+.race-top .race-name.race-name-fit { font-size: 13.5px; } .race-top .race-name.race-name-fit2 { font-size: 12px; } .race-top .race-name.race-name-fit3 { font-size: 10px; letter-spacing: -0.02em; }
+.race-top .race-g { margin-block-start: 4px; padding: 0; }
+@media (max-width: 429px) { .race.race-top { gap: 6px; } .race-top .race-a { padding-inline: 8px; } }   /* Azərbaycanca whole at 320 */
+@media (min-width: 700px) { .race-top .race-a { padding: 18px 18px 18px; } .race-top .race-p { font-size: 26px; } .race-top .race-c-g .tile-a { inline-size: 56px; block-size: 56px; border-radius: 16px; } .race-top .race-name { font-size: 18px; } .race-top .race-g { font-size: 13px; } }
+
+/* Logicers' own in the inside bar and on the waiting card (F7): their drawing on ink, as their cards */
+.in-coin.is-lg, .in-wait-c.is-lg { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.in-lg, .in-wait-lg { display: block; inline-size: 72%; block-size: 72%; }
+
+/* a game's page under its buttons (F10): one line of what is known of it, then its address */
+.game-facts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; font-size: 15px; line-height: 1.3; }
+.game-facts[hidden], .game-fact[hidden] { display: none; }
+.game-fact { display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+.game-fact .ico { inline-size: 16px; block-size: 16px; color: var(--soft); stroke-width: 2.2; }
+.game-fact-rate .ico { fill: var(--c3); stroke: var(--c3); stroke-width: 1.5; }
+.game-fact-v { font-weight: 600; }
+.game-fact .gc-mins { font-size: inherit; line-height: inherit; color: inherit; }
+.game-at { margin-block: -12px -10px; min-inline-size: 0; }
+.game-site { display: inline-flex; align-items: center; gap: 8px; min-block-size: 44px; max-inline-size: 100%; border-radius: 8px; font-size: 14px; color: var(--soft); transition: color .15s var(--ease); }
+.game-site .ico { flex: none; inline-size: 16px; block-size: 16px; stroke-width: 1.8; }
+.game-site-t { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (hover: hover) { .game-site:hover { color: var(--ink); } }
+
+/* ================================================================ chat Score, 16 Dec 2026 (claude/play-best-14dec.md, S1-S7) ====
+   The sheet after a game. Paste your result is its ink button, Next game the outline under it; once a result is in (.is-read) its value
+   stands large, with a small round Paste beside it, then the place and the day in 7 bars, and Next game is the ink one. */
+.rs-c.is-lg { background: var(--ink); color: var(--bg); }
+.rs-lg { display: block; inline-size: 72%; block-size: 72%; }
+.rs-p { position: relative; display: flex; flex-direction: column; align-items: center; inline-size: 100%; min-inline-size: 0; }
+.rs-ok { max-inline-size: 100%; padding-inline: 52px; text-align: center; }
+.rs-say { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-block-size: 44px; font-size: 34px; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+.rs-say .ico { flex: none; inline-size: 26px; block-size: 26px; stroke-width: 2.6; }
+.rs-v { font-weight: 600; overflow-wrap: anywhere; }
+.rs-better { margin-block-start: 6px; margin-inline: -52px; font-size: 17px; font-weight: 500; line-height: 1.3; }
+.rs-paste { inline-size: 100%; min-block-size: 56px; background: var(--ink); color: var(--bg); font-size: 17px; cursor: pointer; }
+.rs-paste .ico { flex: none; inline-size: 22px; block-size: 22px; stroke-width: 1.9; }
+.rs-paste[aria-busy], .rs-t[aria-busy] { opacity: .55; }
+.is-read .rs-paste { position: absolute; inset-block-start: 0; inset-inline-end: 0; inline-size: 44px; min-block-size: 44px; padding: 0; border-color: var(--line); background: transparent; color: var(--ink); }
+.is-read .rs-paste > span { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (hover: hover) { .is-read .rs-paste:hover { border-color: var(--ink); } .sheet-rate:not(.is-read) .rs-paste:hover { opacity: .9; } }
+.rs-f { display: flex; flex-direction: column; gap: 8px; inline-size: 100%; }
+.rs-f-l { font-size: 14px; font-weight: 500; color: var(--soft); }
+.rs-t { inline-size: 100%; block-size: 96px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 16px; background: var(--bg); color: inherit; font: inherit; font-size: 16px; line-height: 1.35; resize: none; }
+.rs-t:focus { outline: 2px solid var(--ink); outline-offset: 1px; border-color: var(--ink); }
+.rs-err { margin-block-start: 12px; font-size: 14px; font-weight: 500; line-height: 1.35; color: var(--err); text-align: center; }
+.sheet-rate:not(.is-read) .rs-next, .sheet-rate:not(.is-read) .rs-end .btn, .rs-share:not([hidden]) ~ .rs-dice { background: transparent; color: var(--ink); }
+@media (hover: hover) { .sheet-rate:not(.is-read) .rs-next:hover, .sheet-rate:not(.is-read) .rs-end .btn:hover, .rs-share:not([hidden]) ~ .rs-dice:hover { background: var(--ink); color: var(--bg); } }
+.rs-end { display: flex; flex-direction: column; gap: 10px; inline-size: 100%; }
+.rs-end .ico { inline-size: 18px; block-size: 18px; }
+.rs-share[aria-busy], .td-share[aria-busy] { opacity: .6; }
+.rs-thanks { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }   /* said to a screen reader: the stars themselves stay filled in the sheet */
+/* Tomorrow (S6): the next game of the day's coin, blurred, and the time left */
+.rs-tm { display: inline-flex; align-items: center; justify-content: center; gap: 10px; max-inline-size: 100%; font-size: 15px; font-weight: 500; line-height: 1.25; }
+.rs-tm-c { flex: none; display: grid; inline-size: 40px; block-size: 40px; border-radius: 12px; overflow: hidden; background: var(--card); }
+.rs-tm-c > .sp-mc { inline-size: 100%; border-radius: 0; filter: blur(5px); transform: scale(1.12); }
+.rs-tm-t, .td-next-t { font-weight: 400; color: var(--soft); white-space: nowrap; font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+
+/* a day in 7 bars (S4): the % over each, what it stands for under it, left to right in every script; the player's own in ink. In the sheet,
+   on a game's page (a soft card, as the stars' under it) and on the maker's form */
+.rb { --rb: color-mix(in srgb, var(--ink) 24%, var(--bg)); inline-size: 100%; min-inline-size: 0; }
+.rb-h { font-size: 13px; font-weight: 600; line-height: 1.3; color: var(--soft); }
+.rs-rb .rb-h { text-align: center; }
+.rb-l { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: end; margin: 10px 0 0; padding: 0; list-style: none; font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+.rb-i { display: flex; flex-direction: column-reverse; align-items: center; min-inline-size: 0; }
+.rb-n { order: 1; inline-size: 100%; padding-block-start: 7px; border-block-start: 1px solid var(--line); font-size: 13px; line-height: 1.2; color: var(--soft); text-align: center; white-space: nowrap; }
+.rb-v { order: 2; display: block; inline-size: 24px; fill: var(--rb); }
+.rb-p { order: 3; margin-block-end: 5px; font-size: 12px; font-weight: 500; line-height: 1.2; color: var(--soft); white-space: nowrap; }
+.rb-i.is-me .rb-v { fill: var(--ink); }
+.rb-i.is-me .rb-n, .rb-i.is-me .rb-p { font-weight: 600; color: var(--ink); }
+.rb-i.is-0 .rb-p { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+.rb-game { max-inline-size: 680px; margin-block-start: 26px; padding: 18px 18px 16px; border-radius: 24px; background: color-mix(in srgb, var(--ink) 4%, var(--bg)); box-shadow: inset 0 0 0 1px var(--line); }
+.pl-game .game:has(+ .rb-game) { padding-block-end: 0; }
+.rb-game + .rate-c { margin-block-start: 14px; }
+@media (prefers-color-scheme: dark) { .rb-game { background: var(--card); } }
+@media (max-width: 359px) { .rb-game { padding-inline: 10px; } .rb-n { font-size: 11.5px; } .rb-p { font-size: 11px; } }
+.maker-res { margin-block-start: 18px; padding-block-start: 16px; border-block-start: 1px solid var(--line); }
+
+/* the Today card at five (S5, S6): Share where Play was (round beside Play while the day's game waits), a Random game where Save was, and
+   over the line of coins All played today, with Tomorrow and the time left under it: the same heights, so nothing moves */
+.td-share { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-inline-size: 0; min-block-size: 56px; padding-inline: 20px; border: 0; border-radius: 999px; background: #FFFFFF; color: #0B0C10; font-size: 17px; font-weight: 600; cursor: pointer; transition: opacity .15s var(--ease); }
+.td-share .ico { flex: none; inline-size: 18px; block-size: 18px; }
+.td-share:hover { opacity: .9; }
+.td-play:not([hidden]) ~ .td-share { flex: none; inline-size: 56px; padding: 0; border: 1.5px solid #3A404C; background: transparent; color: #FFFFFF; }
+.td-play:not([hidden]) ~ .td-share .td-share-t { display: none; }
+.td-dice { flex: none; display: grid; place-items: center; inline-size: 56px; block-size: 56px; border: 1.5px solid #3A404C; border-radius: 999px; color: #FFFFFF; transition: border-color .15s var(--ease); }
+.td-dice .ico { inline-size: 20px; block-size: 20px; }
+.td-dice:hover, .td-play:not([hidden]) ~ .td-share:hover { border-color: #FFFFFF; }
+.td-share:focus-visible, .td-dice:focus-visible { outline-color: #FFFFFF; }
+.td-five { flex: 1 1 auto; display: flex; align-items: center; gap: 12px; min-inline-size: 0; min-block-size: 40px; }
+.td-tm { flex: none; display: grid; place-items: center; inline-size: 40px; block-size: 40px; border-radius: 12px; overflow: hidden; background: var(--rf); }
+.td-tm > * { grid-area: 1 / 1; filter: blur(5px); }
+.td-tm .tile-l { font-size: 17px; font-weight: 600; color: var(--ro, #FFFFFF); filter: blur(4px); }
+.td-tm .tile-logo { place-self: stretch; inline-size: 100%; block-size: 100%; border-radius: 0; object-fit: cover; visibility: visible; transform: scale(1.12); }
+.td-done { min-inline-size: 0; font-size: 14px; font-weight: 600; line-height: 1.3; color: #FFFFFF; }
+.td-done-t, .td-next { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.td-next { font-size: 13px; font-weight: 400; color: var(--td-soft); }
+.td-next-t { color: inherit; }
+.td-done-t.td-fit { font-size: 13px; } .td-done-t.td-fit2 { font-size: 12px; } .td-next.td-fit { font-size: 12px; } .td-next.td-fit2 { font-size: 11.5px; } .td-next.td-fit3 { font-size: 11px; }   /* whole in every language (portal.js fitFive) */
+.td-done-t.td-fit3 { font-size: 11px; line-height: 1.15; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+.td-done-t.td-fit3 + .td-next { font-size: 11px; line-height: 1.2; }
+@media (prefers-color-scheme: dark) {
+  .td-share { background: var(--ink); color: var(--bg); }
+  .td-play:not([hidden]) ~ .td-share, .td-dice { border-color: var(--line); background: transparent; color: var(--ink); }
+  .td-dice:hover, .td-play:not([hidden]) ~ .td-share:hover { border-color: var(--ink); }
+  .td-share:focus-visible, .td-dice:focus-visible { outline-color: var(--ink); }
+  .td-done { color: var(--ink); }
+}
+/* today's ticks in the card's line of coins and in Yours' line hung under their coins and were cut by the line's edge: whole now, at the
+   coin's lower corner, as on a card */
+.td-coin .tile-tick-i, .mine-l .gc .tile-tick-i { grid-area: auto; inset-block: auto -4px; }
+.td-coins { padding-block-end: 6px; margin-block-end: -6px; padding-inline-end: 6px; margin-inline-end: -6px; }
+/* All played today, on the inside page: the run's last button, where Next game was and as it looks */
+button.in-fin { cursor: pointer; border-color: var(--ink); background: var(--ink); color: var(--bg); }
+button.in-fin:hover { opacity: .9; }
+button.in-fin:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.in-fin.is-ready { animation: pl-ready 1.6s var(--ease) 3; }   /* after a minute it asks to be tapped, as Next game does */
+@media (prefers-reduced-motion: reduce) { .in-fin.is-ready { animation: none; box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--ink); } }

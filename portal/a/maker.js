@@ -11,6 +11,7 @@
                        PNG, JPEG or WebP, at most 150 KB, 256 px at least; it shows once the queue said yes); under a
                        listed game, the switch "play it here" (chat Inside, 27 Nov 2026) and the optional badge: its two pictures and the HTML to copy (chat X, 23 Nov 2026)
    It also keeps which maker the key opens and its games ("portal.makerof"), so portal.js shows Edit on their pages.
+   Under a game's stars (chat Hooks), how its players did: the day in 7 bars, only a % (chat Score, 16 Dec 2026).
    A claim that gives a key shows it once and keeps it on the device. Everything is built with the DOM (createElement,
    textContent): nothing a maker types becomes markup, and the CSP forbids inline script and style. */
 (function () {
@@ -238,6 +239,7 @@
     a.appendChild(f);
     if (g.status === "listed") a.appendChild(framePart(g));
     if (g.stars && (g.stars.n || (g.stars.comments || []).length)) a.appendChild(starsPart(g));
+    if (g.chart && window.PL && window.PL.drawBars) a.appendChild(resPart(g.chart));
     a.appendChild(logoForm(g));
     if (g.badge) a.appendChild(badgePart(g));
     return a;
@@ -268,6 +270,15 @@
       });
       box.appendChild(ol);
     }
+    return box;
+  }
+  /* how the game's players did (chat Score, 16 Dec 2026; claude/play-best-14dec.md S4): the same 7 bars as on its page, today's, or
+     yesterday's under the date; only a %, never how many. portal.js draws them (window.PL.drawBars), as in the sheet after a game */
+  function resPart(c) {
+    var box = el("section", "rb maker-res"), h = el("h3", "rb-h", c.today ? w("res.today") : window.PL.dayText(new Date(c.day + "T12:00:00Z"), D.ot || D.tag || "en")), ol = el("ol", "rb-l");
+    ol.setAttribute("role", "list"); ol.setAttribute("dir", "ltr");
+    window.PL.drawBars(ol, c.bars);
+    box.appendChild(h); box.appendChild(ol);
     return box;
   }
   /* the switch under a listed game (chat Inside, 27 Nov 2026): on by default; on, players play the game inside Play Logicers where its

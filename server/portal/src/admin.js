@@ -30,7 +30,8 @@
           show    back on the list (hidden, dead, rejected, left)
           edit    fields only: kind, name, maker, line (at most 60 characters), lang, url, daily (1 a new puzzle every day, 0 not;
                   both keys; chat Beyond, 3 Dec 2026: any action may carry it, so a "Not daily" report is closed with done and
-                  { daily: 0 }: a mark change, never a removal)
+                  { daily: 0 }: a mark change, never a removal), res (how its pasted results are read: tries, time or points, or ""
+                  for "let the next ones say"; both keys; chat Score, 16 Dec 2026, results.js: what was read another way goes)
           done    the game's open rows closed (a report seen, nothing to change)
           hide    off the list (admin key)          delete   the game and everything of it (admin key)
           nocrown the game of the week's crown taken off (admin key; chat J, 20 Nov 2026, plan 2.20): this week's crown of the
@@ -77,6 +78,8 @@ import { searchesData } from "./search.js";
 import { isTopic, TOPIC_MAX } from "./topics.js";
 import { spaceCards, spaceOpen, spaceAct } from "./spaces.js";
 import { commentCards, commentOpen, commentAct, gameGoneStmts } from "./stars.js";
+import { RES_KINDS, resKindStmts } from "./results.js";
+import { backGoneStmts } from "./back.js";
 import { studioAct } from "./studio_in.js";
 
 export const ACTIONS = ["list", "reject", "leave", "show", "edit", "done", "hide", "delete", "nocrown", "pic_ok", "pic_no", "pic_off", "told", "frame_off", "frame_on"];
@@ -146,6 +149,7 @@ async function cards(env, games, who) {
       frame: g.frame === 1 || g.frame === 0 ? g.frame : null, frame_off: !!g.frame_off,     // may it play inside the page, and was that turned off (chat Inside)
       frame_reports: g.frame_off === 2,                                  // turned off by three "Doesn't work" in 7 days (chat Polish)
       daily: g.daily === 0 ? 0 : 1, daily_known: g.daily === 0 || g.daily === 1,          // a new puzzle every day (chat Beyond); NULL: not known, daily
+      res: g.res_kind || "",                                                           // how its pasted results are read (chat Score)
       pic: picUrl(g),                                                                   // the logo shown (chat J)
       pic_wait: (({ w, ht, type, size, made } = {}) => (type ? { w, h: ht, type, size, made } : null))(waits.find((x) => x.game === g.id)),
     };
@@ -280,6 +284,7 @@ function fieldsOf(f) {
   if (f.lang !== undefined) { if (!isLang(f.lang)) return { e: "field", field: "lang" }; set.lang = f.lang; }
   if (f.url !== undefined) { const u = linkOk(f.url); if (!u) return { e: "field", field: "url" }; set.url = u.href; set.norm = norm(u); set.host = u.hostname.replace(/^www\./, ""); }
   if (f.daily !== undefined) { const d = dailyOf(f.daily); if (d !== 0 && d !== 1) return { e: "field", field: "daily" }; set.daily = d; }   // chat Beyond
+  if (f.res !== undefined) { if (f.res !== "" && !RES_KINDS.includes(f.res)) return { e: "field", field: "res" }; set.res_kind = f.res || null; }   // chat Score
   return { set };
 }
 /* a slug free in the language: from the name, else from the site's name, else from the id */
@@ -363,8 +368,8 @@ export async function adminAct(env, req, b) {
     next.off_at = now;
     close(who);
   } else if (b.action === "delete") {
-    await env.DB.batch(["adds", "reports", "queue", "counts", "pics", "tokens", "tags"].map((t) => st(env, `DELETE FROM ${t} WHERE game = ?`, g.id))
-      .concat(gameGoneStmts(env, g.id), [st(env, "DELETE FROM games WHERE id = ?", g.id),
+    await env.DB.batch(["adds", "reports", "queue", "counts", "pics", "tokens", "tags", "results", "gotd"].map((t) => st(env, `DELETE FROM ${t} WHERE game = ?`, g.id))
+      .concat(gameGoneStmts(env, g.id), backGoneStmts(env, g.id), [st(env, "DELETE FROM games WHERE id = ?", g.id),
         /* a maker left with no game goes too, so its key opens nothing (chat Q, 23 Nov 2026: the claim test's third note) */
         st(env, "DELETE FROM makers WHERE id = ? AND NOT EXISTS (SELECT 1 FROM games WHERE maker_id = ?)", g.maker_id || "", g.maker_id || ""),
         st(env, `INSERT INTO queue (kind, game, text, made, done, "by") VALUES ('act', NULL, ?, ?, ?, ?)`, "delete " + g.id + " " + g.lang + " " + g.norm, now, now, who)]));
@@ -377,9 +382,10 @@ export async function adminAct(env, req, b) {
     stmts.push(st(env, "UPDATE games SET maker = ? WHERE maker_id = ? AND id <> ?", f.set.maker, g.maker_id, g.id));
   }
   stmts.unshift(st(env, `UPDATE games SET status = ?, lang = ?, kind = ?, name = ?, maker = ?, line = ?, url = ?, norm = ?, host = ?, slug = ?,
-      listed_at = ?, new_until = ?, fails = ?, check_state = ?, notes = ?, off_at = ?, daily = ? WHERE id = ?`,
+      listed_at = ?, new_until = ?, fails = ?, check_state = ?, notes = ?, off_at = ?, daily = ?, res_kind = ? WHERE id = ?`,
     status, next.lang, next.kind, next.name, next.maker, next.line, next.url, next.norm, next.host, next.slug,
-    next.listed_at ?? null, next.new_until ?? null, next.fails ?? 0, next.check_state ?? null, next.notes || "", next.off_at ?? null, next.daily ?? null, g.id));
+    next.listed_at ?? null, next.new_until ?? null, next.fails ?? 0, next.check_state ?? null, next.notes || "", next.off_at ?? null, next.daily ?? null, next.res_kind ?? null, g.id));
+  if (f.set.res_kind !== undefined && f.set.res_kind !== (g.res_kind || null)) stmts.push(...resKindStmts(env, g.id, f.set.res_kind));
   stmts.push(st(env, `INSERT INTO queue (kind, game, text, made, done, "by") VALUES ('act', ?, ?, ?, ?, ?)`, g.id,
     b.action + (b.reason ? ": " + b.reason : "") + (Object.keys(f.set).length ? " " + JSON.stringify(f.set) : ""), now, now, who));
   try { await env.DB.batch(stmts); }

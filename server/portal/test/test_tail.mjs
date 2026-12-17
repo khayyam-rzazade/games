@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { env, get, call, importGames, seedGames, resetBrakes, setNow, one, flat } from "./lib.mjs";
+import { env, get, call, importGames, seedGames, resetBrakes, setNow, one, flat, SOON } from "./lib.mjs";
 import { WORDS, KEYS, word, withN, num, pluralKey, PAGE_SET, FULL, pluralTag } from "../src/words.js";
 import { LANGS, LANG, WAVE4, htmlLang, numTag, pageName } from "../src/langs.js";
 import { TABLE, ROWS, parseTable } from "../src/langtable.js";
@@ -74,9 +74,9 @@ test("1. a words file with only the page set renders every page of Play: its wor
 
 test("1. plural forms follow the language's own rules for its own words, and English's for an English word (\"1 day in a row\")", async () => {
   /* the English copy of a new language: its streak words are English, so are their forms and their rules (chat Q4, 30 Nov 2026:
-     languages no words chat has written, as is, ga, oc and kw were until W4a and W4e: one, one two few many, none, zero one,
-     one two few many) */
-  for (const c of ["ky", "br", "yo", "tg", "cv", "gv"]) {
+     languages no words chat has written, as is, ga, oc and kw were until W4a and W4e; since chat R, 16 Dec 2026, six that have no
+     game yet, so the W5 words chats leave them: one, one two few, other alone, none, zero one, one two) */
+  for (const c of ["xh", "hsb", "su", "co", "cv", "se"]) {
     assert.equal(withN(c, "streak_n", 1), "1 day in a row", c);
     assert.equal(withN(c, "streak_n", 2), "2 days in a row", c);
     assert.equal(withN(c, "streak_n", 21), "21 days in a row", c + ": English's rule, not the language's");
@@ -94,13 +94,13 @@ test("1. plural forms follow the language's own rules for its own words, and Eng
     assert.equal(pluralKey("ga", "streak_n", 2), "streak_n", "a missing form: the plain key, never English's");
   } finally { for (const k of Object.keys(WORDS.ga)) delete WORDS.ga[k]; Object.assign(WORDS.ga, ga); }
   /* a language CLDR has no plural rules for: no Intl.PluralRules is asked (it would answer in the runtime's own language) */
-  assert.equal(pluralTag("oc"), null); assert.equal(pluralTag("is"), "is"); assert.equal(pluralTag("ky"), "ky"); assert.equal(pluralTag("es"), "es");
+  assert.equal(pluralTag("oc"), null); assert.equal(pluralTag("is"), "is"); assert.equal(pluralTag("xh"), "xh"); assert.equal(pluralTag("es"), "es");
   /* the page tells portal.js the same: pr (its rules) and enk (the keys that are English here, with English's forms) */
-  const e = await fresh(seedGames("ky", 3).concat(seedGames("oc", 3), seedGames("es", 3)));
+  const e = await fresh(seedGames("xh", 3).concat(seedGames("oc", 3), seedGames("es", 3)));
   const d = async (l) => data((await get(e, "/" + l + "/")).text);
-  const ky = await d("ky");
-  assert.equal(ky.pr, "ky"); assert.deepEqual(ky.enk.sort(), ["players_today", "streak_n"]);
-  assert.equal(ky.words["streak_n.one"], "{n} day in a row", "English's own form rides with an English word");
+  const xh = await d("xh");
+  assert.equal(xh.pr, "xh"); assert.deepEqual(xh.enk.sort(), ["players_today", "streak_n"]);
+  assert.equal(xh.words["streak_n.one"], "{n} day in a row", "English's own form rides with an English word");
   assert.equal((await d("oc")).pr, "", "Occitan: no plural rules");
   const es = await d("es");
   assert.equal(es.pr, "es"); assert.deepEqual(es.enk, []); assert.equal(es.words["streak_n.one"], WORDS.es["streak_n.one"]);
@@ -123,7 +123,7 @@ const tableKeys = () => {
 test("2. the page set: the list in notes/words-tail.md, each key's place and length; every key in en.json", () => {
   const t = tableKeys();
   assert.deepEqual(t.map((x) => x[0]), PAGE_SET, "words-tail.md lists the page set in its order");
-  assert.equal(PAGE_SET.length, 62);                         // 56, chat Beyond's f.daily, anytime and seo.more (3 Dec 2026), chat Polish's f.first (9 Dec 2026), chat Hooks's top and c.comment (12 Dec 2026)
+  assert.equal(PAGE_SET.length, 68);                         // 56, chat Beyond's f.daily, anytime and seo.more (3 Dec 2026), chat Polish's f.first (9 Dec 2026), chat Hooks's top and c.comment (12 Dec 2026)
   for (const k of PAGE_SET) assert.ok(k in WORDS.en, k);
   for (const k of ["play_word", "by", "add", "search", "seo.lede", "seo.daily", "seo.desc", "seo.words_t", "seo.words_d", "total_n", "f.send", "play", "report", "yours_q", "claim", "nf", "cat.words", "cat.other", "seo.kind.sport"]) assert.ok(PAGE_SET.includes(k), k);
   for (const k of ["players_today", "en_chip", "vote", "gotw", "r.broken", "claim.h", "maker.h", "mail.on", "days90", "about_en"]) assert.ok(!PAGE_SET.includes(k), k + " is not in the page set");
@@ -135,10 +135,10 @@ test("2. the page set: the list in notes/words-tail.md, each key's place and len
    grammar has), every mark of en.json, nothing empty, within the lengths. -> the problems found, [] when none */
 function pageSetProblems(code, w) {
   const bad = [], en = WORDS.en, lim = Object.fromEntries(tableKeys());
-  const plain = Object.keys(w).filter((k) => !PLURAL.test(k));
-  if (JSON.stringify(plain) !== JSON.stringify(PAGE_SET)) bad.push("not the page set in its order");
+  const plain = Object.keys(w).filter((k) => !PLURAL.test(k)), set = PAGE_SET.filter((k) => !(SOON.has(k) && !(k in w)));   // SOON: not written yet, English shows (chat Fix)
+  if (JSON.stringify(plain) !== JSON.stringify(set)) bad.push("not the page set in its order");
   const marks = (s) => (String(s).match(/\{[a-z_]+\}/g) || []).sort().join(" ");
-  for (const k of PAGE_SET) {
+  for (const k of set) {
     if (typeof w[k] !== "string" || !w[k].trim()) { bad.push(k + " missing or empty"); continue; }
     if (marks(w[k]) !== marks(en[k])) bad.push(k + ": marks");
     if ([...w[k]].length > lim[k]) bad.push(k + ": longer than " + lim[k]);
@@ -165,23 +165,23 @@ test("2. every file of wave 4 holds the page set (its English copy until its wor
   }
   for (const c of LANGS.filter((l) => l.group !== "wave4").map((l) => l.code)) assert.ok(FULL.has(c), c + ": the 51 keep whole files");
   /* the test refuses: a missing key, a key out of order, a key beyond the page set, a lost mark, a form the grammar lacks */
-  const ok = { ...WORDS.ky };                                // an English copy (chat Q4: Icelandic has its own words since W4a)
+  const ok = { ...WORDS.xh };                                // an English copy (chat Q4: Icelandic has its own words since W4a; chat R: Kyrgyz from W5)
   const drop = { ...ok }; delete drop.add;
-  assert.match(pageSetProblems("ky", drop).join(), /add missing|not the page set/);
+  assert.match(pageSetProblems("xh", drop).join(), /add missing|not the page set/);
   const extra = { ...ok, "r.broken": "x" };
-  assert.match(pageSetProblems("ky", extra).join(), /not the page set/);
-  assert.match(pageSetProblems("ky", { ...ok, "seo.desc": "no mark" }).join(), /seo\.desc: marks/);
+  assert.match(pageSetProblems("xh", extra).join(), /not the page set/);
+  assert.match(pageSetProblems("xh", { ...ok, "seo.desc": "no mark" }).join(), /seo\.desc: marks/);
   const swapped = Object.fromEntries(Object.entries(ok).reverse());
-  assert.match(pageSetProblems("ky", swapped).join(), /not the page set in its order/);
+  assert.match(pageSetProblems("xh", swapped).join(), /not the page set in its order/);
   const forms = {}; for (const k of Object.keys(ok)) { forms[k] = ok[k]; if (k === "streak_n") { forms["streak_n.one"] = "{n} dagur"; forms["streak_n.two"] = "{n} x"; } }
-  assert.match(pageSetProblems("ky", forms).join(), /forms of streak_n are not streak_n\.one/, "Kyrgyz has one, not two");
+  assert.match(pageSetProblems("xh", forms).join(), /forms of streak_n are not streak_n\.one/, "Xhosa has one, not two");
   const right = {}; for (const k of Object.keys(ok)) { right[k] = ok[k]; if (k === "streak_n") right["streak_n.one"] = "{n} dagur í röð"; }
-  assert.deepEqual(pageSetProblems("ky", right), [], "the form its grammar has, right after its key");
+  assert.deepEqual(pageSetProblems("xh", right), [], "the form its grammar has, right after its key");
   /* and a whole file stays required for the 51: a page-set-only Spanish file fails the whole-file test */
   const es = Object.fromEntries(PAGE_SET.map((k) => [k, WORDS.es[k]]));
   assert.ok(KEYS.some((k) => !PLURAL.test(k) && es[k] === undefined), "a page set is not a whole file");
   /* the English copy names the language in English, never "in English" */
-  assert.equal(WORDS.ky["seo.lede"], "Daily games in Kyrgyz: a new game every day. Word games, quizzes, maps and more. Free, no sign-up.");
+  assert.equal(WORDS.xh["seo.lede"], "Daily games in Xhosa: a new game every day. Word games, quizzes, maps and more. Free, no sign-up.");
   for (const c of WAVE4.filter((x) => x !== FO)) for (const k of PAGE_SET.filter((x) => /^seo\.(lede|kind\.|words_d)/.test(x))) assert.doesNotMatch(WORDS[c][k], /in English/, c + " " + k);
 });
 
@@ -212,17 +212,20 @@ test("3. the table: every row parses, one per language, as CLDR and the language
     assert.equal(new Intl.NumberFormat(numTag(r.code)).resolvedOptions().numberingSystem, r.digits, r.code + ": " + numTag(r.code));
     assert.ok(f.some((p) => p.type === "integer"));
     if (r.digits === "latn") assert.match(num(r.code, 1234), /^1\D?234$/, r.code);
-    /* plural categories: as CLDR has them (Intl), or "-" exactly where CLDR has none */
+    /* plural categories: as CLDR has them (Intl), or "-" exactly where CLDR has none; Interlingue's are in CLDR since 48, so a Node
+       from before it does not know them (Cloudflare's runtime does: read there on 16 Dec 2026, chat R) */
     const has = Intl.PluralRules.supportedLocalesOf([r.code]).length > 0;
     if (r.plural === "-") assert.ok(!has, r.code + ": CLDR has plural rules for it");
+    else if (r.code === "ie" && !has) assert.equal(r.plural, "one", "ie");
     else {
       assert.ok(has, r.code + ": CLDR has no plural rules for it");
       const cats = new Intl.PluralRules(r.code).resolvedOptions().pluralCategories.filter((x) => x !== "other").sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
       assert.equal(r.plural, cats.length ? cats.join(" ") : "other", r.code + ": CLDR's categories");
     }
     /* numbers: in its own locale where CLDR has them, else in the one the row names; and (chat Q4) where the digits are not 0123
-       and the Worker's runtime lacks the language, in a locale that writes them exactly as its own (test_q4.mjs) */
-    if (Intl.NumberFormat.supportedLocalesOf([r.code]).length > 0) assert.ok(r.numbers === "-" || r.digits !== "latn", r.code + ": a locale for numbers only where CLDR has none, or for its own digits");
+       and the Worker's runtime lacks the language, in a locale that writes them exactly as its own (test_q4.mjs). Toki Pona writes its
+       numbers as English does: CLDR's pattern for it groups by two (1234 is "12 34"; chat R) */
+    if (Intl.NumberFormat.supportedLocalesOf([r.code]).length > 0) assert.ok(r.numbers === "-" || r.digits !== "latn" || (r.code === "tok" && r.numbers === "en"), r.code + ": a locale for numbers only where CLDR has none, or for its own digits");
     else assert.notEqual(r.numbers, "-", r.code + ": a locale for numbers where CLDR has none");
     assert.equal(pageName(r.code), "Play " + r.endonym);
     assert.equal(htmlLang(r.code), r.code);
@@ -240,12 +243,12 @@ test("3. the table: every row parses, one per language, as CLDR and the language
 });
 
 /* ==== 3b. every endonym drawn ==== */
-test("3. Geologica holds every Latin and Cyrillic name (the extra file: ʻ ɣ ʋ ṭ ṣ ԥ); the badge draws them, the visitor's fonts draw the rest", async () => {
+test("3. Geologica holds every Latin, Cyrillic and Greek name (the extra file: ʻ ɣ ʋ ṭ ṣ ԥ ʉ Ἀ ἑ and the line under a letter); the badge draws them, the visitor's fonts draw the rest", async () => {
   const css = fs.readFileSync(path.join(ROOT, "..", "..", "portal", "a", "portal.css"), "utf8");
   const ranges = [...css.matchAll(/@font-face \{ font-family: "Geologica";[^}]*unicode-range: ([^;]+);/g)].flatMap((m) => m[1].split(",").map((x) => x.trim().slice(2).split("-").map((h) => parseInt(h, 16))));
   const covered = (cp) => ranges.some(([a, b]) => cp >= a && cp <= (b === undefined ? a : b));
-  assert.match(css, /src: url\("fonts\/geologica-extra\.v1\.woff2"\) format\("woff2"\); unicode-range: U\+02BB, U\+0263, U\+028B, U\+0525, U\+1E63, U\+1E6D;/);
-  assert.ok(fs.existsSync(path.join(ROOT, "..", "..", "portal", "a", "fonts", "geologica-extra.v1.woff2")));
+  assert.match(css, /src: url\("fonts\/geologica-extra\.v2\.woff2"\) format\("woff2"\); unicode-range: U\+02BB, U\+0263, U\+0289, U\+028B, U\+0331, U\+0525, U\+1E63, U\+1E6D, U\+1F08, U\+1F11;/);
+  assert.ok(fs.existsSync(path.join(ROOT, "..", "..", "portal", "a", "fonts", "geologica-extra.v2.woff2")));
   const { NAMES, SRC } = await import("../src/glyphs.js");
   assert.deepEqual(SRC, LANGS.map((l) => [l.code, l.play_word, l.name_lang || l.endonym]), "glyphs.js made from these names: python3 scripts/glyphs.py");
   for (const r of ROWS) {
@@ -254,7 +257,7 @@ test("3. Geologica holds every Latin and Cyrillic name (the extra file: ʻ ɣ ʋ
       assert.ok(NAMES[r.code], r.code + ": the badge draws its name in Geologica");
     } else assert.equal(NAMES[r.code], undefined, r.code + ": its script is the visitor's fonts'");
   }
-  for (const c of ["uz", "haw", "ab", "ee", "tzm"]) assert.ok(NAMES[c], c + ": a letter of the extra file");
+  for (const c of ["uz", "haw", "ab", "ee", "tzm", "com", "git", "grc"]) assert.ok(NAMES[c], c + ": a letter of the extra file");
   /* the badge: Play and its name, its width as the others', its words escaped, the coin at the right in a right-to-left one */
   const { badgeSvg, badgeLayout } = await import("../src/badge.js");
   const esc = (s) => s.replace(/&/g, "&amp;").replace(/'/g, "&#39;").replace(/</g, "&lt;");
@@ -334,14 +337,14 @@ test("5. /langs/: every language with a game of the makers' as a tile, ranked by
 /* ==== 6. the place on a language page, a kind page's count ==== */
 test("6. a language page shows its place beside \"by Logicers\": \"#2\", a link to the race; from its first game (chat Look: by today's plays, the place alone)", async () => {
   const day = (t) => new Date(t).toISOString().slice(0, 10);
-  const e = await fresh(dated("es", 6, day(THU - 2 * DAY)).concat(dated("ky", 5, day(THU - 3 * DAY)), dated("gn", 2, day(THU - DAY)),
+  const e = await fresh(dated("es", 6, day(THU - 2 * DAY)).concat(dated("xh", 5, day(THU - 3 * DAY)), dated("gn", 2, day(THU - DAY)),
     dated("bn", 3, day(THU - 4 * DAY))));
   /* chat Look (L6): the place alone, "#k", by today's plays; never a number of plays */
   const place = (t) => { const m = /<p class="place"><a class="place-a" href="\/langs\/"><span class="place-n" dir="ltr">#([^<]+)<\/span><\/a><\/p>/.exec(t); return m ? m[1] : null; };
   const es = (await get(e, "/es/")).text;
   assert.equal(place(es), "1", "Spanish: first (nobody played: the most games)");
   assert.match(es, /<p class="brand-by">[\s\S]*?<\/p>\n<p class="place">[\s\S]*?<\/p><\/div>/, "beside by Logicers, in the name's box");
-  assert.equal(place((await get(e, "/ky/")).text), "2");
+  assert.equal(place((await get(e, "/xh/")).text), "2");
   assert.equal(place((await get(e, "/bn/")).text), num("bn", 3), "Bengali: third, in its own digits");
   assert.equal(num("bn", 3), "৩");
   assert.equal(place((await get(e, "/gn/")).text), "4", "Guarani with 2: its place too (30 Nov 2026: one game opens a language)");
@@ -349,7 +352,7 @@ test("6. a language page shows its place beside \"by Logicers\": \"#2\", a link 
   assert.equal(place((await get(one1, "/fo/")).text), "1", "one game: #1 of a race of one");
   assert.equal(place((await get(e, "/en/")).text), null, "English: Logicers' own rows are not the race's, and it has no maker's game here");
   /* a kind page: its count in its head, total_n, quiet as the place */
-  const k = (await get(e, "/ky/words/")).text;
+  const k = (await get(e, "/xh/words/")).text;                // Xhosa: an English copy until it has a game (Kyrgyz until W5)
   assert.match(k, /<span class="kind-n"><b class="kind-n-n">5<\/b><span class="kind-n-w">in all<\/span><\/span>/);
   assert.match((await get(e, "/es/words/")).text, /<span class="kind-n"><b class="kind-n-n">6<\/b><span class="kind-n-w">en total<\/span><\/span>/, "Spanish: the makers' 6, as its place counts them (Logicers' three word games aside, 8 Dec 2026)");
   /* one query for every language's place, kept as the page is */

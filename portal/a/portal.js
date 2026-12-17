@@ -29,6 +29,12 @@
        merged with the copy kept there (pmMerge below) and every change goes there too, so it follows the code to every device.
        Beside the flame, Logicers' mark (#me-mark) leads to My Logicers, with the Logicer number when the device has one
        (portal.me keeps it, so it shows at once on the next page). Without an answer from logicers.com the page is as before.
+     - a picture's letters (chat Fix, 14 Dec 2026): every coin has its letters under its picture (class ov), which gets ov-in once it is in
+     - the time a game was on the screen inside Play (chat Fix): /api/time, once, as the page is left; the sheet after a game comes after a minute of it
+     - Score (chat Score, 16 Dec 2026; claude/play-best-14dec.md): the sheet on Next game takes the result the player's game copied (read from
+       the clipboard on a tap, or pasted into its field; /api/result, only a text that names the game), says the place and draws the day in 7
+       bars; this device keeps its last results (portal.res: the value, not the text) and the day's games (portal.day); at five played the
+       Today card shows Share (the day as a picture, day.js, loaded only then) and Tomorrow, the next game of the day's coin, blurred
      - Lists (chat Look, 7 Dec 2026; server/portal/README.md, "Lists"): the device's own and joined lists (portal.lists) on a language's
        page under Yours, drawn at once from the device and then from /api/sp/few; New list; add a game to a list from a game's page
        (and a tile's, on a computer) where the device holds a list's key; a play also marks the lists this device has joined (/api/hit
@@ -333,6 +339,17 @@
     return s;
   }
   function clear(el) { while (el && el.firstChild) el.removeChild(el.firstChild); }
+  /* a coin's picture over its letters (chat Fix, 14 Dec 2026, F1; portal.css .ov): until it is in, and where it never comes, the letters
+     show; once in, it takes its ground and the letters go. Loads do not bubble: the page hears them on the way down. */
+  function picIn(i) { if (i && i.classList && i.classList.contains("ov")) i.classList.add("ov-in"); }
+  function picOut(i) { if (i && i.classList && i.classList.contains("ov")) i.classList.add("ov-out"); }   // it will not come: no broken mark over the letters
+  function letterUnder(name, cls) {
+    var l = doc.createElement("span"); l.className = cls; l.setAttribute("aria-hidden", "true"); l.setAttribute("dir", "auto"); l.textContent = letters(name);
+    return l;
+  }
+  doc.addEventListener("load", function (e) { picIn(e.target); }, true);
+  doc.addEventListener("error", function (e) { picOut(e.target); }, true);
+  $$("img.ov").forEach(function (i) { if (i.complete && i.getAttribute("src")) { if (i.naturalWidth) picIn(i); else picOut(i); } });
 
   /* ---- the counts ---- */
   function beacon(path, body) {
@@ -493,7 +510,7 @@
     paintToday(list, m, today, k);
     if (list.length < 2) { a.hidden = true; done.hidden = true; if (df) df.hidden = true; return; }
     var text = k ? fmt(k) + "/" + fmt(list.length) : fmt(list.length);   // a 0 is never written
-    if (list.length >= 2) put("portal.run", JSON.stringify({ lang: LANG, day: today, list: list }));   // for the inside page's Next game
+    if (list.length >= 2) put("portal.run", JSON.stringify({ lang: LANG, day: today, list: list, tm: tmOf() }));   // for the inside page's Next game
     if (next) {
       var label = (W.play || W.run) + " " + text;            // what it says: Play 2/5 (chat Stay)
       done.hidden = true; a.hidden = false; if (df) df.hidden = true;
@@ -504,11 +521,18 @@
     } else {
       var all = W.run_done + ", " + text;
       a.hidden = true; a.removeAttribute("href"); a.setAttribute("data-game", "");
-      done.hidden = false; if (df) df.hidden = false;
+      done.hidden = false; if (df) df.hidden = diceNone;
       done.setAttribute("aria-label", all); done.setAttribute("title", all);
       $(".run-t", done).textContent = text;
     }
   }
+  /* tomorrow's game of the day, as the page drew it for five (chat Score, S6): the sheet of the run's last game shows it too. d: the UTC
+     day the page was drawn on; once that day is over, its tomorrow is today and the coin shows nowhere */
+  function tmOf() {
+    var c = $("#td-c"), t = c && $(".td-tm", c), img = t && $("img", t), ring = t && /\bt(\d{1,2})\b/.exec(String(t.className));
+    return t ? { d: c.getAttribute("data-day"), id: t.getAttribute("data-tm"), kind: t.getAttribute("data-kind"), name: t.getAttribute("data-n"), ring: ring ? "t" + ring[1] : "", pic: img ? img.getAttribute("src") : "" } : null;
+  }
+  function utcDay() { return new Date().toISOString().slice(0, 10); }
   /* the Today card (chat Look, 12 Dec 2026; L3): the other games of today's run as coins, and "n / 5" (the games of the run played
      today on this device). The coins are drawn again only when the run's games change. */
   function paintToday(list, m, today, k) {
@@ -524,8 +548,8 @@
         a.className = "td-coin-a tile-a"; openAs(a, p); a.setAttribute("data-hit", "");
         a.setAttribute("aria-label", (W.play || "") + " " + p.name); a.setAttribute("title", p.name);
         if (p.logo) { a.appendChild(icon("lg-" + p.logo, "tile-logo tile-logo-lg")); }
-        else if (p.pic) { var im = doc.createElement("img"); im.className = "tile-logo"; im.setAttribute("src", p.pic); im.setAttribute("alt", ""); im.width = 40; im.height = 40; a.appendChild(im); }
-        else { var l = doc.createElement("span"); l.className = "tile-l"; l.setAttribute("aria-hidden", "true"); l.setAttribute("dir", "auto"); l.textContent = letters(p.name); a.appendChild(l); }
+        else if (p.pic) { a.appendChild(letterUnder(p.name, "tile-l")); var im = doc.createElement("img"); im.className = "tile-logo ov"; im.setAttribute("src", p.pic); im.setAttribute("alt", ""); im.width = 40; im.height = 40; a.appendChild(im); }
+        else a.appendChild(letterUnder(p.name, "tile-l"));
         nm.className = "tile-name"; nm.hidden = true; nm.textContent = p.name;
         li.appendChild(a); li.appendChild(nm); ol.appendChild(li);
       });
@@ -540,17 +564,61 @@
     if (ol.parentNode) ol.parentNode.hidden = list.length < 2;      // a run of one game is the card itself: no band under it
     paintGoal(m);                                             // the ring of today's five in place of "n / 5" (chat Hooks, H5)
   }
-  /* the Today card's head: "today" and the date in the page's language (Intl, on this device), and the time left to the next UTC day */
+  /* a day and the time left in the page's language (chat Fix, 14 Dec 2026, F3; the Worker's intlKnows is the same test): where the device's
+     Intl does not know the language it answers in English, in the device's own language or with a raw pattern ("M12 14"), so it is asked
+     once: a day is then written in digits, in the language's order (D.dp), and the time left as a clock, 4:22 */
+  var DAY_O = { day: "numeric", month: "short", timeZone: "UTC" }, daysOk = null, unitsOk = null;
+  function daysKnown(tag) {
+    if (daysOk !== null) return daysOk;
+    if (LANG === "en") return (daysOk = true);
+    try {
+      var f = new Intl.DateTimeFormat(tag, DAY_O), en = new Intl.DateTimeFormat("en", DAY_O), raw = false, own = false;
+      for (var i = 0; i < 12; i++) { var t = Date.UTC(2026, i, 14), s = f.format(t); if (/M\d/.test(s)) raw = true; if (s !== en.format(t)) own = true; }
+      daysOk = Intl.DateTimeFormat.supportedLocalesOf([tag]).length > 0 && own && !raw;
+    } catch (e) { daysOk = false; }
+    return daysOk;
+  }
+  function dayText(when, tag) {
+    if (daysKnown(tag)) { try { return new Intl.DateTimeFormat(tag, DAY_O).format(when); } catch (e) { /* digits */ } }
+    return String(D.dp || "d/m").replace(/[dm]/g, function (c) { return fmt(c === "d" ? when.getUTCDate() : when.getUTCMonth() + 1); });
+  }
+  function unitsKnown(tag) {
+    if (unitsOk !== null) return unitsOk;
+    try {
+      var say = function (l, n, u) { return new Intl.NumberFormat(l, { style: "unit", unit: u, unitDisplay: "narrow", numberingSystem: "latn" }).format(n); };
+      unitsOk = LANG === "en" ? !!say("en", 4, "hour")
+        : Intl.NumberFormat.supportedLocalesOf([tag]).length > 0 && !(say(tag, 4, "hour") === say("en", 4, "hour") && say(tag, 22, "minute") === say("en", 22, "minute"));
+    } catch (e) { unitsOk = false; }
+    return unitsOk;
+  }
+  function two(n) { try { return new Intl.NumberFormat(D.nt || TAG, { minimumIntegerDigits: 2 }).format(n); } catch (e) { return (n < 10 ? "0" : "") + n; } }
+  /* the time left to the next UTC day, when the next game of the day comes */
+  function leftText(tag) {
+    var now = new Date(), left = Math.max(0, Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1) - now.getTime()), h = Math.floor(left / 36e5), mn = Math.floor(left % 36e5 / 6e4);
+    var unit = function (n, u) { return new Intl.NumberFormat(tag, { style: "unit", unit: u, unitDisplay: "narrow" }).format(n); };
+    return unitsKnown(tag) ? (h ? unit(h, "hour") + " " : "") + unit(mn, "minute") : fmt(h) + ":" + two(mn);
+  }
+  /* at five, All played today and Tomorrow are whole in every language: a step smaller where they would be cut, the first on two lines at
+     most (Finnish and Tamil on a 320 px phone); the card keeps its height */
+  function fitFive() {
+    var c = $(".td-c.is-five"), steps = ["td-fit", "td-fit2", "td-fit3"];
+    if (!c) return;
+    [$(".td-done-t", c), $(".td-next", c)].forEach(function (e) {
+      if (!e) return;
+      steps.forEach(function (x) { e.classList.remove(x); });
+      for (var i = 0; i < steps.length && e.scrollWidth > e.clientWidth; i++) { if (i) e.classList.remove(steps[i - 1]); e.classList.add(steps[i]); }
+    });
+  }
+  /* the Today card's head: "today" and the date in the page's language (Intl, on this device), and the time left; at five the time
+     stands beside Tomorrow instead (chat Score, S6) */
   function paintTodayTime() {
     var c = $("#td-c");
     if (!c) return;
-    var tag = c.getAttribute("data-tag") || "en", now = new Date(), day = now.toISOString().slice(0, 10), t = $(".td-left-t", c);
-    if (day !== c.getAttribute("data-day")) {                 // a page from yesterday's cache: its date as the device has it; the game stays
-      try { $(".td-date", c).textContent = new Intl.DateTimeFormat(tag, { day: "numeric", month: "short", timeZone: "UTC" }).format(now); } catch (e) { /* as it came */ }
-    }
-    var left = Math.max(0, Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1) - now.getTime()), h = Math.floor(left / 36e5), mn = Math.floor(left % 36e5 / 6e4);
-    var unit = function (n, u) { try { return new Intl.NumberFormat(tag, { style: "unit", unit: u, unitDisplay: "narrow" }).format(n); } catch (e) { return fmt(n) + (u === "hour" ? "h" : "m"); } };
-    if (t) t.textContent = (h ? unit(h, "hour") + " " : "") + unit(mn, "minute");
+    var tag = c.getAttribute("data-tag") || "en", now = new Date(), day = now.toISOString().slice(0, 10), t = $(".td-left-t", c), n = $(".td-next-t", c), tm = $(".td-tm", c);
+    if (day !== c.getAttribute("data-day")) { $(".td-date", c).textContent = dayText(now, tag); if (tm) tm.hidden = true; }   // a page from yesterday's cache: its date as the device has it; the game stays
+    var left = leftText(tag);
+    if (t) t.textContent = left;
+    if (n) { n.textContent = left; fitFive(); }
   }
   /* the fixed Play shows only while the Today card is out of view */
   function watchToday() {
@@ -628,7 +696,7 @@
     var text = k ? fmt(k) + "/" + fmt(list.length) : fmt(list.length), label = W.run + ", " + text, all = W.run_done + ", " + text;
     paintQueue(lst ? run : null, list, m, today, text);
     fin.forEach(function (x) { x.hidden = !!next || list.length < 2; x.setAttribute("aria-label", all); x.setAttribute("title", all); });
-    if (!next || list.length < 2) { go.forEach(function (x) { x.hidden = true; x.removeAttribute("href"); x.setAttribute("data-game", ""); runCoin(x, null); }); return; }
+    if (!next || list.length < 2) { go.forEach(function (x) { x.hidden = true; x.removeAttribute("href"); x.setAttribute("data-game", ""); runCoin(x, null); }); if (list.length >= 2) readySoon(); return; }   // at the end All played today asks to be tapped (chat Score)
     go.forEach(function (x) {
       openAs(x, next); runCoin(x, next);
       x.setAttribute("data-game", next.id); x.setAttribute("aria-label", label); x.setAttribute("title", label);
@@ -685,7 +753,7 @@
   function readySoon() {
     if (readyT) return;
     readyT = window.setTimeout(function pulse() {
-      [$("#run"), $("#run-q"), $("#run-s")].forEach(function (x) { if (!x) return; x.classList.remove("is-ready"); void x.offsetWidth; x.classList.add("is-ready"); });
+      [$("#run"), $("#run-q"), $("#run-s")].concat($$(".in-fin")).forEach(function (x) { if (!x) return; x.classList.remove("is-ready"); void x.offsetWidth; x.classList.add("is-ready"); });
       readyT = window.setTimeout(pulse, 60000);
     }, 60000);
   }
@@ -736,7 +804,7 @@
   /* the dice: the language's games (id and address) are fetched once, and the link is given a random one it can open at once
      (a tap is a real link in a new tab: no script between the tap and the page). Games played today are left out unless
      they are all played, and so is the last one picked. */
-  var diceList = null, diceAt = 0, diceLast = "";
+  var diceList = null, diceAt = 0, diceLast = "", diceNone = false;   // diceNone: fewer than two daily games here, so no Random game anywhere on the page
   function diceInit() {
     var els = $$("[data-dice]"), a = { set hidden(v) { els.forEach(function (x) { x.hidden = v; }); } };   // chat Stay: every Random game of the page
     if (!els.length || (PAGE !== "lang" && PAGE !== "inside") || !window.fetch) return;
@@ -748,11 +816,11 @@
       .then(function (j) {
         if (!j || !j.ok || !Array.isArray(j.games)) return;
         diceList = j.games.filter(function (p) { return Array.isArray(p) && GAME_ID.test(p[0] || "") && SAFE.test(p[1] || ""); });
-        if (diceList.length < 2) { a.hidden = true; diceList = null; return; }
+        if (diceList.length < 2) { a.hidden = true; diceNone = true; diceList = null; return; }
         fitDice();
         pickDice();
       })
-      .catch(function () { a.hidden = true; });
+      .catch(function () { a.hidden = true; diceNone = true; });
   }
   function pickDice() {
     var els = $$("[data-dice]");
@@ -824,6 +892,10 @@
     $(".gc-new", li).hidden = !(g.new && !g.logicers);
     var gr = $(".gc-rate", li);                               // the average where it shows (chat Hooks), never the number of ratings
     if (gr) { if (typeof g.rate === "number" && g.rate >= 1 && g.rate <= 5 && !g.logicers) { $(".gc-rate-v", gr).textContent = rateFmt(g.rate); gr.hidden = false; } else gr.parentNode.removeChild(gr); }
+    var bk = $(".gc-back", li), mi = $(".gc-mins", li), nums = $(".gc-nums", li);   // who comes back (%) and its minutes, once known (chat Fix)
+    if (bk) { if (typeof g.back === "number" && g.back >= 0 && g.back <= 100) { var bt = (W.back || "{p}").replace("{p}", pct(g.back)); $(".gc-back-v", bk).textContent = pct(g.back); bk.setAttribute("aria-label", bt); bk.setAttribute("title", bt); bk.hidden = false; } else bk.parentNode.removeChild(bk); }
+    if (mi) { if (g.mins >= 1) { mi.textContent = minsText(g.mins); mi.hidden = false; } else mi.parentNode.removeChild(mi); }
+    if (nums && !nums.firstElementChild) nums.parentNode.removeChild(nums);
     $(".gc-en", li).hidden = !g.en;
     if (g.crown && !g.logicers) { li.classList.add("tile-crown"); $(".gc-crown", li).hidden = false; }
     var ln = $(".gc-l", li);
@@ -835,7 +907,7 @@
     if (g.logo && /^[a-z0-9]{2,12}$/.test(g.logo)) { $("use", lgo).setAttribute("href", SPRITE + "#lg-" + g.logo); lgo.removeAttribute("hidden"); drop(img); }   // an svg has no .hidden to set
     else if (g.pic && /^\/p\/[a-z0-9-]{1,40}\/[0-9a-f]{16}\.(png|jpg|webp)$/.test(g.pic)) { img.setAttribute("src", g.pic); img.hidden = false; drop(lgo); }
     else { drop(img); drop(lgo); }
-    if (img.parentNode || lgo.parentNode) drop($(".tile-l", li));
+    if (lgo.parentNode) drop($(".tile-l", li));                 // a picture keeps its letters under it (chat Fix, F1)
     nm.textContent = g.name;
     if (g.en) nm.setAttribute("lang", "en");
     /* the button: ▶ plays inside, ↗ opens its own site; a game the search knows by its page alone (no address) has none */
@@ -927,6 +999,7 @@
     if (s.last !== today) { s.n = s.last === dayBack(1) ? s.n + 1 : 1; s.last = today; }
     saveMine(m);
     mePush();
+    dayNote(id, coinOf(id));                                // for the day's picture (chat Score, S5)
     var dz = host.hasAttribute("data-dice");
     if (dz || /^run(-[qsf])?$/.test(host.id) || closest(host, "#in-q")) {   // the tap's own link opens first; the next address comes a moment later
       held = true;
@@ -1078,8 +1151,8 @@
       (j.icons || []).slice(0, 6).forEach(function (g) {
         var li = doc.createElement("li"), sp = doc.createElement("span");
         li.className = "tile td-coin " + (/^t\d{1,2}$/.test(g.ring) ? g.ring : ringOf(g.id)); sp.className = "tile-a"; sp.setAttribute("aria-hidden", "true");
-        if (g.pic && /^\/p\/[a-z0-9-]{1,40}\/[0-9a-f]{16}\.(png|jpg|webp)$/.test(g.pic)) { var im = doc.createElement("img"); im.className = "tile-logo"; im.setAttribute("src", g.pic); im.setAttribute("alt", ""); im.width = 40; im.height = 40; sp.appendChild(im); }
-        else { var l = doc.createElement("span"); l.className = "tile-l"; l.setAttribute("dir", "auto"); l.textContent = letters(g.name || ""); sp.appendChild(l); }
+        if (g.pic && /^\/p\/[a-z0-9-]{1,40}\/[0-9a-f]{16}\.(png|jpg|webp)$/.test(g.pic)) { sp.appendChild(letterUnder(g.name || "", "tile-l")); var im = doc.createElement("img"); im.className = "tile-logo ov"; im.setAttribute("src", g.pic); im.setAttribute("alt", ""); im.width = 40; im.height = 40; sp.appendChild(im); }
+        else sp.appendChild(letterUnder(g.name || "", "tile-l"));
         li.appendChild(sp); ul.appendChild(li);
       });
       openAs(go, { url: j.gotd.url, inside: j.gotd.inside || "" });
@@ -1272,7 +1345,8 @@
           if (!lg && !/^[a-z0-9-]{1,64}$/.test(x[1] || "")) return;
           list.push({ i: i, f: foldGame(x[2], x[3], W["cat." + kind], LANG), g: { id: x[0], slug: lg ? "" : x[1], url: lg ? x[1] : "", name: x[2], kind: kind,
             ring: ringOf(x[0]), logicers: lg, en: lg && en, pic: lg ? null : x[5], logo: lg ? x[5] : null, inside: !lg && x[6] === 1 ? "/" + LANG + "/g/" + x[1] + "/play/" : "",
-            rate: !lg && typeof x[7] === "number" ? x[7] : null } });   // the average where it shows (chat Hooks)
+            rate: !lg && typeof x[7] === "number" ? x[7] : null,       // the average where it shows (chat Hooks)
+            back: !lg && typeof x[8] === "number" ? x[8] : null, mins: !lg && x[9] >= 1 ? x[9] : null } });   // who comes back, its minutes (chat Fix)
         });
         findList = list;
         findRun();
@@ -1685,7 +1759,8 @@
     el.className = "sp-mc " + (/^t\d{1,2}$/.test(c.ring || "") ? c.ring : ringOf(c.id || "")) + (lg ? " sp-mc-lg" : "");
     if (lg) { var s = icon("lg-" + c.logo, "sp-ml sp-ml-lg"); s.setAttribute("class", "sp-ml sp-ml-lg"); el.appendChild(s); }
     else if (c.pic && /^\/p\/[a-z0-9-]{1,40}\/[0-9a-f]{16}\.(png|jpg|webp)$/.test(c.pic)) {
-      var i = doc.createElement("img"); i.className = "sp-ml"; i.src = c.pic; i.alt = ""; i.width = 64; i.height = 64; i.decoding = "async"; el.appendChild(i);
+      if (typeof c.name === "string" && letters(c.name)) el.appendChild(letterUnder(c.name, "cl"));
+      var i = doc.createElement("img"); i.className = "sp-ml ov"; i.src = c.pic; i.alt = ""; i.width = 64; i.height = 64; i.decoding = "async"; el.appendChild(i);
     } else if (typeof c.name === "string" && letters(c.name)) face(el, c.name, kind);
     else el.appendChild(icon("k-" + kind, "sp-mi"));
     return el;
@@ -1803,12 +1878,21 @@
     fmt: fmt, wordN: wordN, withN: withN, fold: fold, foldGame: foldGame, rankOf: rankOf, ringOf: ringOf, readMine: readMine, saveMine: saveMine,
     paintStars: paintStars, paintTicks: paintTicks, post: post, SAFE: SAFE, GAME_ID: GAME_ID, INSIDE: INSIDE, KIND_OK: KIND_OK, openOf: openOf,
     runNext: runNext, yoursIds: yoursIds, readLists: readLists, saveLists: lsSave, readCache: readCache, keepCache: keepCache, spMosaic: spMosaic,
-    spCoin: spCoin, letters: letters, paintLists: paintLists, paintSpAdd: paintSpAdd, hold: function (on) { held = !!on; }, mePush: mePush, played: played };
+    spCoin: spCoin, letters: letters, paintLists: paintLists, paintSpAdd: paintSpAdd, hold: function (on) { held = !!on; }, drawBars: drawBars, dayText: dayText, mePush: mePush, played: played };
 
   /* ---- stars, comments and the ring of today's five (chat Hooks, 12 Dec 2026; claude/play-shape-11dec.md H1-H3, H5) ---- */
   var RF = null;
   try { RF = new Intl.NumberFormat(D.nt || TAG, { minimumFractionDigits: 1, maximumFractionDigits: 1 }); } catch (e) { RF = null; }
   function rateFmt(v) { return RF ? RF.format(v) : Number(v).toFixed(1); }
+  /* who comes back, as a %, and a game's minutes (chat Fix, 14 Dec 2026; the Worker's pctText and minsText) */
+  function pct(n) { try { return new Intl.NumberFormat(D.nt || TAG, { style: "percent", maximumFractionDigits: 0 }).format(n / 100); } catch (e) { return n + "%"; } }
+  function minsText(n) {
+    try { if (Intl.NumberFormat.supportedLocalesOf([D.ot || TAG]).length) return "~" + new Intl.NumberFormat(D.ot || TAG, { style: "unit", unit: "minute", unitDisplay: "short" }).format(n); } catch (e) { /* min */ }
+    return "~" + fmt(n) + " min";
+  }
+  function paintMins() {                                    // the device's Intl may know the language's minutes where the Worker's does not
+    $$(".gc-mins[data-mins]").forEach(function (x) { var n = +x.getAttribute("data-mins"), t = n >= 1 ? minsText(n) : ""; if (t && x.textContent !== t) x.textContent = t; });
+  }
   /* what this device rated (game -> 1..5), the games it was asked about after a game, its own comments: kept here only */
   function readObj(k) { var o = null; try { o = JSON.parse(get(k) || "null"); } catch (e) { o = null; } return o && typeof o === "object" && !Array.isArray(o) ? o : {}; }
   function keepObj(k, o, max) { var ks = Object.keys(o); if (ks.length > max) ks.slice(0, ks.length - max).forEach(function (x) { delete o[x]; }); put(k, JSON.stringify(o)); }
@@ -1823,6 +1907,7 @@
      All played today and the dice beside it then (the time to the next day is in its head). The step just made is drawn in. */
   var goalWas = -1;
   function goalK(m) { var t = localDay(), k = 0; Object.keys(m.played).forEach(function (x) { if (m.played[x] === t) k++; }); return k; }
+  function goalFull(m) { var r = $(".gr"); return goalK(m) >= (r && +r.getAttribute("data-of") || 5); }
   function paintGoal(m) {
     var rings = $$(".gr");
     if (!rings.length) return;
@@ -1838,8 +1923,20 @@
       r.setAttribute("aria-label", full ? W.run_done + ", " + fmt(k) + " / " + fmt(of) : fmt(k) + " / " + fmt(of));
     });
     goalWas = k;
-    var dn = $("#td-done");
-    if (dn) { dn.hidden = !full; var dz = $(".td-dice", dn); if (dz) dz.hidden = !full; }
+    paintFive(full, m);
+  }
+  /* the Today card at five (chat Score, 16 Dec 2026, S5, S6): the day's end in the same room, so nothing moves. Share takes Play's place
+     once the day's game is played (before, it stands beside Play, round), a Random game takes Save's; the line of coins says All played
+     today, with Tomorrow and the time left under it beside tomorrow's coin, blurred, and the head's clock goes */
+  function paintFive(full, m) {
+    var c = $("#td-c"), five = $("#td-five"), g = $(".td-g"), done = !!g && m.played[g.getAttribute("data-game")] === localDay();
+    if (!c || !five) return;
+    var show = function (s, on) { var x = $(s, c); if (x) x.hidden = !on; };
+    c.classList.toggle("is-five", full);
+    five.hidden = !full;
+    show("#td-coins", !full); show("#td-left", !full);
+    show("#td-play", !full || !done); show(".td-save", !full); show(".td-share", full); show(".td-dice", full && done && !diceNone);
+    if (full) { fitFive(); daySoon(); }
   }
   /* ---- the game's page: its stars and comments ---- */
   var rateCard = null;
@@ -1866,6 +1963,8 @@
       if (!j || !j.ok) { if (was) keepRated(id, was); else { var o = readObj("portal.rated"); delete o[id]; put("portal.rated", JSON.stringify(o)); } paintRate(); if (j && j.e === "notplayed") nudgePlay(); return; }
       var av = $(".rate-avg", c);
       if (av && typeof j.rate === "number") { $(".rate-v", av).textContent = rateFmt(j.rate); av.hidden = false; }
+      var fr = $(".game-fact-rate");                        // and in the line under the buttons (chat Fix, F10)
+      if (fr && typeof j.rate === "number") { $(".game-fact-v", fr).textContent = rateFmt(j.rate); fr.hidden = false; fr.parentNode.hidden = false; }
       var f = $("#rate-f"), day = readObj("portal.cmday")[id];
       if (f && day !== localDay()) { f.hidden = false; var ta = $(".rate-t", f); if (ta && !was) { try { ta.focus({ preventScroll: true }); } catch (e) { ta.focus(); } } }
     }).catch(function () { /* the stars stay as the device drew them */ });
@@ -1877,7 +1976,7 @@
     if (x.name) { var nm = doc.createElement("b"); nm.className = "cm-n"; nm.setAttribute("dir", "auto"); nm.textContent = x.name; h.appendChild(nm); }
     var when = new Date(x.made);
     d.className = "cm-d"; d.setAttribute("datetime", when.toISOString().slice(0, 10));
-    try { d.textContent = new Intl.DateTimeFormat(D.nt || TAG, { day: "numeric", month: "short", timeZone: "UTC" }).format(when); } catch (e) { d.textContent = when.toISOString().slice(0, 10); }
+    d.textContent = dayText(when, D.ot || TAG);
     h.appendChild(d);
     t.className = "cm-t"; t.setAttribute("dir", "auto"); t.textContent = x.text;
     acts.className = "cm-acts";
@@ -1952,12 +2051,33 @@
       })
       .catch(function () { b.removeAttribute("aria-busy"); });
   }
-  /* ---- stars after a game (H3): on Next game of the inside page, once a game, two a day at most ---- */
-  var RS_DAY = 2, rsGo = null, rsPass = false;
+  /* ---- the time a game is on the screen (chat Fix, 14 Dec 2026; claude/play-best-14dec.md F4, F9): counted while the inside page is
+     visible, and no more. Sent once, as the page is left (pagehide: the back button, Next game in this tab; or a tap on Next game that
+     opens a new one): whole seconds, 20 to an hour; the server keeps one a device, game and day, in a bucket of minutes ---- */
+  var seenMs = 0, seenAt = PAGE === "inside" && doc.visibilityState !== "hidden" ? Date.now() : 0, timeSent = false;
+  function seenSec() { return Math.floor((seenMs + (seenAt ? Math.max(0, Date.now() - seenAt) : 0)) / 1000); }
+  function sendTime() {
+    var s = seenSec();
+    if (timeSent || PAGE !== "inside" || !GAME_ID.test(D.game || "") || s < 20 || s > 3600) return;
+    timeSent = true;
+    beacon("/api/time", { game: D.game, id: deviceId(), s: s });
+  }
+  if (PAGE === "inside") {
+    doc.addEventListener("visibilitychange", function () {
+      if (doc.visibilityState === "hidden") { if (seenAt) seenMs += Math.max(0, Date.now() - seenAt); seenAt = 0; } else if (!seenAt) seenAt = Date.now();
+    });
+    window.addEventListener("pagehide", sendTime);
+  }
+  /* ---- the sheet after a game (chat Hooks, H3: its stars; since chat Score, 16 Dec 2026, claude/play-best-14dec.md S1, the result's): on
+     Next game of the inside page, every time and for any game, Logicers' own too; after a real play only: a minute of it on the screen (chat
+     Fix, F4). The stars in it keep their rules: once a game, two a day at most, never on Logicers' own ---- */
+  var RS_DAY = 2, RS_MIN = 60, rsGo = null, rsPass = false;
   function rsWants(go) {
+    return PAGE === "inside" && !!$("#sheet-rate") && GAME_ID.test(D.game || "") && !!go.getAttribute("href") && seenSec() >= RS_MIN;
+  }
+  function rsStars() {
     var o = readObj("portal.rs"), seen = o.day === localDay() ? +o.n || 0 : 0, asked = o.ids && typeof o.ids === "object" ? o.ids : {};
-    return PAGE === "inside" && !!$("#sheet-rate") && GAME_ID.test(D.game || "") && !/^lg-/.test(D.game) && !!go.getAttribute("href")
-      && !rated(D.game) && !asked[D.game] && seen < RS_DAY;
+    return !/^lg-/.test(D.game || "") && !rated(D.game) && !asked[D.game] && seen < RS_DAY;
   }
   function rsMark() {
     var o = readObj("portal.rs"), ids = o.ids && typeof o.ids === "object" ? o.ids : {};
@@ -1965,33 +2085,279 @@
     var ks = Object.keys(ids); if (ks.length > 300) ks.slice(0, ks.length - 300).forEach(function (x) { delete ids[x]; });
     put("portal.rs", JSON.stringify({ day: localDay(), n: (o.day === localDay() ? +o.n || 0 : 0) + 1, ids: ids }));
   }
-  function rsOpen(go) {
-    var dlg = $("#sheet-rate"), nx = dlg && $(".rs-next", dlg);
+  /* go: the link that was tapped, where Close and the sheet's own button lead on to. end: the run is over, so there is no next game (All
+     played today was tapped, or the Random game beside it): Tomorrow, Share and a Random game stand in its place */
+  function rsOpen(go, end) {
+    var dlg = $("#sheet-rate"), nx = dlg && $(".rs-next", dlg), st = dlg && $(".rs-s", dlg);
     if (!dlg || !nx) return false;
-    rsGo = go; rsMark();
-    nx.setAttribute("href", go.getAttribute("href"));
-    if (go.getAttribute("target")) { nx.setAttribute("target", go.getAttribute("target")); nx.setAttribute("rel", "noopener"); } else { nx.removeAttribute("target"); nx.removeAttribute("rel"); }
-    $$(".rs-b", dlg).forEach(function (b) { b.classList.remove("is-on"); b.setAttribute("aria-checked", "false"); b.removeAttribute("aria-disabled"); });
-    $(".rs-thanks", dlg).hidden = true;
+    rsGo = go;
+    nx.hidden = !!end;
+    if (go && !end) {
+      nx.setAttribute("href", go.getAttribute("href"));
+      if (go.getAttribute("target")) { nx.setAttribute("target", go.getAttribute("target")); nx.setAttribute("rel", "noopener"); } else { nx.removeAttribute("target"); nx.removeAttribute("rel"); }
+    }
+    if (st) {
+      st.hidden = !rsStars();
+      if (!st.hidden) rsMark();
+      $$(".rs-b", st).forEach(function (b) { b.classList.remove("is-on"); b.setAttribute("aria-checked", "false"); b.removeAttribute("aria-disabled"); });
+      $(".rs-thanks", dlg).hidden = true;
+    }
+    rsFresh(dlg);
+    rsEnd(dlg, !!end);
     openSheet("sheet-rate");
+    rsFocus(dlg);
     return true;
   }
-  function rsOn() {                                         // go on to the next game, as its own Next game would
+  function rsFocus(dlg) {                                   // where the next tap is: Paste, and once a result is in, the way on
+    var f = dlg.classList.contains("is-read") ? $$(".rs-next, .rs-share, .rs-dice", dlg).filter(function (x) { return x.getClientRects().length; })[0] : $(".rs-paste", dlg);
+    if (f) { try { f.focus({ preventScroll: true }); } catch (e) { f.focus(); } }
+  }
+  function rsOn() {                                         // go on to the next game, as its own Next game would; at the run's end only close
     var go = rsGo, dlg = $("#sheet-rate");
     rsGo = null;
     closeSheet(dlg);
     if (go && doc.contains(go)) { rsPass = true; try { go.click(); } finally { rsPass = false; } }
   }
-  function rsStar(b) {
+  function rsStar(b) {                                      // a star saves at once; the sheet stays for the result (it went on by itself before)
     var dlg = $("#sheet-rate"), n = +b.getAttribute("data-rs");
     if (!dlg || !(n >= 1 && n <= 5) || b.getAttribute("aria-disabled") === "true") return;
     $$(".rs-b", dlg).forEach(function (x) { var v = +x.getAttribute("data-rs"); x.classList.toggle("is-on", v <= n); x.setAttribute("aria-checked", v === n ? "true" : "false"); x.setAttribute("aria-disabled", "true"); });
     keepRated(D.game, n);
     if (window.fetch) postKeep("/api/rate", { game: D.game, id: deviceId(), n: n }).catch(function () { /* kept on the device */ });
     $(".rs-thanks", dlg).hidden = false;
-    var go = rsGo;
-    if (go && go.getAttribute("target") === "_blank") { rsOn(); return; }   // a new tab opens only from the tap itself
-    window.setTimeout(rsOn, 700);
+  }
+
+  /* ---- Score: the result a game copied (chat Score, S2, S4; server/portal/src/results.js) ----
+     Paste reads the clipboard on the tap; where that is refused, missing or empty, the field opens to paste into. The text goes to the
+     Worker only when it names this game, so whatever else the clipboard holds never leaves the device. Back come what was read, the place
+     as a % and the day in 7 bars. The device keeps the value it read (not the text), for its own bar and the day's picture: portal.res =
+     { <game>: { d: the UTC day, t: the device's day, k, v, s: as it is written } }. */
+  /* names: from here (src/results.js holds the same lines) */
+  function namesGame(text, name, url, own) {
+    var split = function (s) { return String(s == null ? "" : s).split(/[\p{Z}\p{P}\p{S}\p{C}]+/u).map(function (w) { return fold(w); }).filter(Boolean); };
+    var n = split(String(name || "").replace(/\s*[(（][^()（）]*[)）]\s*$/, "") || name), t = split(text), all = n.join("");
+    if (all && (/^[a-z0-9]{1,4}$/.test(all) ? (" " + t.join(" ") + " ").indexOf(" " + n.join(" ") + " ") >= 0 : t.join("").indexOf(all) >= 0)) return true;
+    var u = /^https?:\/\/(?:www\.)?([^\/?#:]+)[^\/?#]*([^?#]*)/i.exec(url || ""), low = String(text || "").toLowerCase();
+    if (!u) return false;
+    var need = u[1].toLowerCase() + (own ? (u[2] || "").toLowerCase().replace(/\/+$/, "") : ""), i = low.indexOf(need);
+    for (; i >= 0; i = low.indexOf(need, i + 1)) if (!/[\p{L}\p{N}-]/u.test(low.charAt(i - 1)) && !/[\p{L}\p{N}-]/u.test(low.charAt(i + need.length))) return true;
+    return false;
+  }
+  /* names: to here */
+  function digits(t) { return String(t).replace(/\d/g, function (c) { return fmt(+c); }); }
+  function said(t) {                                        // a result as the page writes it: its digits, a % the language's own way
+    var m = /^(\d+(?:\.\d+)?)%$/.exec(t);
+    if (m) { try { return new Intl.NumberFormat(D.nt || TAG, { style: "percent", maximumFractionDigits: 1 }).format(m[1] / 100); } catch (e) { /* as it came */ } }
+    return digits(t);
+  }
+  function resOf(id, day) { var r = readObj("portal.res")[id]; return r && r.s && (!day || r.d === day) ? r : null; }
+  function rsErr(key) { $$("#sheet-rate .rs-err").forEach(function (p) { p.hidden = p.getAttribute("data-e") !== key; }); }
+  function rsBusy(on) {
+    [$("#sheet-rate .rs-paste"), $("#sheet-rate .rs-t")].forEach(function (x) { if (!x) return; if (on) x.setAttribute("aria-busy", "true"); else x.removeAttribute("aria-busy"); });
+  }
+  /* the sheet as it opens: the button, or the result this device pasted for this game today (a new one replaces it) */
+  function rsFresh(dlg) {
+    var r = resOf(D.game, utcDay());
+    dlg.classList.remove("is-read");
+    $(".rs-f", dlg).hidden = true; $(".rs-t", dlg).value = ""; $(".rs-paste", dlg).hidden = false;
+    $(".rs-say", dlg).hidden = true; $(".rs-better", dlg).hidden = true; $(".rs-rb", dlg).hidden = true;
+    rsErr(""); rsBusy(false);
+    if (r) rsShow(dlg, { say: r.s });
+  }
+  function rsShow(dlg, j) {                                 // say null: it is this game's, and holds nothing Play can read: a tick
+    var v = $(".rs-v", dlg), bt = $(".rs-better", dlg), rb = $(".rs-rb", dlg), bars = Array.isArray(j.bars) && j.bars.length ? j.bars : null;
+    dlg.classList.add("is-read");
+    $(".rs-f", dlg).hidden = true; $(".rs-paste", dlg).hidden = false;
+    v.textContent = j.say ? said(j.say) : ""; v.hidden = !j.say;
+    $(".rs-say", dlg).hidden = false;
+    bt.textContent = typeof j.better === "number" ? (W["res.better"] || "").replace("{p}", pct(j.better)) : ""; bt.hidden = !bt.textContent;
+    if (bars) drawBars($(".rb-l", rb), bars, j.me);
+    rb.hidden = !bars;
+  }
+  function rsField() {                                      // the field in the button's place
+    var dlg = $("#sheet-rate"), t = $(".rs-t", dlg);
+    $(".rs-paste", dlg).hidden = true; $(".rs-f", dlg).hidden = false;
+    t.value = ""; rsLen = 0;
+    try { t.focus({ preventScroll: true }); } catch (e) { t.focus(); }
+  }
+  function rsPaste() {
+    var c = navigator.clipboard, p = null, b = $("#sheet-rate .rs-paste");
+    if (b.hasAttribute("aria-busy")) return;
+    rsErr("");
+    try { p = c && c.readText ? c.readText() : null; } catch (e) { p = null; }
+    if (!p) { rsField(); return; }
+    rsBusy(true);
+    p.then(function (t) { rsBusy(false); if (String(t || "").trim()) rsSend(t); else rsField(); }, function () { rsBusy(false); rsField(); });
+  }
+  /* what is pasted into the field goes at once (a phone's keyboard may put it in as typed text); what is typed, on Enter or as the field is left */
+  var rsLen = 0, rsLast = "";
+  function rsTyped(t, e) {
+    var by = t.value.length - rsLen;
+    rsLen = t.value.length; rsErr("");
+    if (/^insertFrom(Paste|Drop)/.test(e.inputType || "") || (by >= 6 && /\d/.test(t.value))) rsSend(t.value);
+  }
+  function rsSend(text) {
+    var dlg = $("#sheet-rate"), me = D.day && D.day.g || {}, busy = $(".rs-paste", dlg).hasAttribute("aria-busy");
+    text = String(text || "").trim();
+    if (!text || busy || !window.fetch) return;
+    rsLast = text;
+    if (text.length > 4000 || !namesGame(text, me.name, D.url, /^lg-/.test(D.game))) { rsNot(); return; }
+    rsErr(""); rsBusy(true);
+    postKeep("/api/result", { game: D.game, id: deviceId(), text: text }).then(function (j) {
+      rsBusy(false);
+      if (!j || !j.ok) { if (j && (j.e === "not" || j.e === "big")) rsNot(); else rsErr("busy"); return; }
+      if (j.k) {
+        var o = readObj("portal.res"), old = dayBack(2);
+        Object.keys(o).forEach(function (x) { if (!o[x] || !(o[x].t > old)) delete o[x]; });
+        o[D.game] = { d: j.day, t: localDay(), k: j.k, v: j.v, s: j.say };
+        put("portal.res", JSON.stringify(o));
+      }
+      rsShow(dlg, j);
+      if (!$(".rs-end", dlg).hidden) rsEnd(dlg, true);       // the day's picture has it too
+      rsFocus(dlg);
+    }).catch(function () { rsBusy(false); rsErr("busy"); });
+  }
+  function rsNot() {                                        // not this game's: the field keeps it, marked, so the next paste replaces it
+    var t = $("#sheet-rate .rs-t");
+    rsErr("not");
+    if (!closest(t, ".rs-f").hidden) { t.select(); rsLen = 0; }
+  }
+  /* the end of a run (S6): Tomorrow, the next game of the day's coin, blurred, and the time left (a language's run: a list has none);
+     Share once five are played today */
+  function rsEnd(dlg, end) {
+    var tm = $(".rs-tm", dlg), c = $(".rs-tm-c", tm), sh = $(".rs-share", dlg), r = readObj("portal.run"), t = r.tm, full = end && goalFull(readMine());
+    $(".rs-end", dlg).hidden = !end;
+    sh.hidden = !full;
+    tm.hidden = !(end && r.lang === LANG && r.day === localDay() && !r.sp);
+    clear(c);
+    if (t && t.d === utcDay() && GAME_ID.test(t.id || "") && t.id !== D.game) c.appendChild(spCoin(t));
+    c.hidden = !c.firstChild;
+    $(".rs-tm-t", tm).textContent = leftText(D.ot || TAG);
+    if (full) dayReady();
+  }
+  /* a day in 7 bars, as the Worker draws it on a game's page (pages.js barsHtml): the %, the bar, what it stands for; me: the player's own.
+     The maker's form draws it too (window.PL) */
+  var BAR_H = 76;
+  function drawBars(ol, bars, me) {
+    var top = Math.max.apply(null, [1].concat(bars.map(function (b) { return b.p; })));
+    clear(ol);
+    bars.forEach(function (b, i) {
+      var li = doc.createElement("li"), n = doc.createElement("span"), p = doc.createElement("b"), v = doc.createElementNS(SVG, "svg"), r = doc.createElementNS(SVG, "rect");
+      var h = b.p ? Math.max(4, Math.round(BAR_H * b.p / top)) : 2;
+      li.className = "rb-i" + (b.p ? "" : " is-0") + (i === me ? " is-me" : "");
+      if (i === me) li.setAttribute("aria-current", "true");
+      n.className = "rb-n"; n.textContent = digits(b.l);
+      p.className = "rb-p"; p.textContent = pct(b.p);
+      v.setAttribute("class", "rb-v"); v.setAttribute("height", String(h)); v.setAttribute("aria-hidden", "true"); v.setAttribute("focusable", "false");
+      r.setAttribute("width", "100%"); r.setAttribute("height", String(h + 6)); r.setAttribute("rx", b.p ? "4" : "0");
+      v.appendChild(r); li.appendChild(n); li.appendChild(doc.createTextNode(" ")); li.appendChild(p); li.appendChild(v); ol.appendChild(li);
+    });
+  }
+  function paintChart() {                                   // on a game's page: the bar of this device's own result of that day
+    var c = $("#res-c"), r = c && resOf(c.getAttribute("data-game"), c.getAttribute("data-day"));
+    if (!c) return;
+    $$(".rb-i", c).forEach(function (li) {
+      var me = !!r && r.k === c.getAttribute("data-k") && r.v >= +li.getAttribute("data-a") && r.v < +li.getAttribute("data-b");
+      li.classList.toggle("is-me", me);
+      if (me) li.setAttribute("aria-current", "true"); else li.removeAttribute("aria-current");
+    });
+  }
+
+  /* ---- the day as a picture (chat Score, S5; portal/a/day.js draws it, loaded only at five) ----
+     The day's games in the order they were played, each with its name and coin: portal.day = { day, g: [{ id, name, kind, ring, pic, logo }] },
+     on this device only. The picture is made ahead, once Share shows, as a browser hands a file over only right after a tap. On a phone the
+     browser's own share sheet takes the picture and the text; on a computer the text is copied and the picture saved. */
+  function coinOf(id) {                                     // what this page knows of a game: its tile, the run's list, the game's own page
+    var li = $('li.tile[data-game="' + id + '"], .td-g[data-game="' + id + '"]'), t = li && tileMeta(li), r = readObj("portal.run"), art = PAGE === "game" && id === D.game ? $("article.game") : null;
+    if (t && t.name) return t;
+    if (PAGE === "inside" && id === D.game && D.day && D.day.g) return D.day.g;
+    if (art && $(".game-name", art)) {
+      var img = $("img.game-logo", art), ring = /\bt(\d{1,2})\b/.exec(art.className);
+      return { name: String($(".game-name", art).textContent || "").trim().slice(0, 80), kind: art.getAttribute("data-kind") || "other", ring: ring ? "t" + ring[1] : "", pic: img ? img.getAttribute("src") || "" : "", logo: "" };
+    }
+    return (Array.isArray(r.list) ? r.list : []).filter(function (p) { return p && p.id === id && p.name; })[0] || null;
+  }
+  function dayNote(id, t) {
+    var o = readObj("portal.day"), day = localDay(), g = o.day === day && Array.isArray(o.g) ? o.g.filter(function (x) { return x && x.id; }) : [];
+    var x = g.filter(function (y) { return y.id === id; })[0];
+    if (!x) { x = { id: id }; g.push(x); }
+    if (t && t.name) { x.name = t.name; x.kind = t.kind; x.ring = t.ring; x.pic = t.pic; x.logo = t.logo; }
+    put("portal.day", JSON.stringify({ day: day, g: g.slice(0, 40) }));
+  }
+  function dayGames(m) {
+    var day = localDay(), o = readObj("portal.day"), seen = {}, out = [];
+    (o.day === day && Array.isArray(o.g) ? o.g : []).concat(Object.keys(m.played).map(function (id) { return { id: id }; })).forEach(function (x) {
+      if (!x || !GAME_ID.test(x.id || "") || seen[x.id] || m.played[x.id] !== day) return;
+      var t = x.name ? x : coinOf(x.id) || (m.g[x.id] ? { name: m.g[x.id][2] } : null), r = resOf(x.id);
+      if (!t || !t.name) return;                            // a Random game on its own site: its name never reached this device
+      seen[x.id] = 1;
+      out.push({ id: x.id, name: t.name, ring: t.ring || ringOf(x.id), pic: t.pic || "", logo: t.logo || "", l: letters(t.name), say: r && r.t === day ? r.s : "" });
+    });
+    var five = out.filter(function (x) { return x.say; }).concat(out.filter(function (x) { return !x.say; })).slice(0, 5);   // more than five: those with a result first
+    return out.filter(function (x) { return five.indexOf(x) >= 0; });
+  }
+  function dayData() {
+    var m = readMine(), day = localDay(), n = +(get("portal.me") || 0), d = D.day || {}, nm = Array.isArray(d.name) ? d.name : ["Play", ""];
+    return { name: nm, date: dayText(new Date(day + "T12:00:00Z"), D.ot || TAG), games: dayGames(m).map(function (g) { g.fail = /^X/.test(g.say); g.say = said(g.say); return g; }),
+      streak: m.streak.last === day && m.streak.n >= 1 ? fmt(m.streak.n) : "", no: n >= 1 ? String(d.nf || "№{n}").replace("{n}", fmt(n)) : "",
+      url: String(D.site || "") + "/" + LANG + "/", rtl: doc.documentElement.dir === "rtl", lang: TAG, icons: SPRITE };
+  }
+  function dayWords(o) {                                    // the text, like Wordle's
+    return [(o.name[0] + " " + o.name[1]).trim() + " · " + o.date].concat(o.games.map(function (g) { return (g.fail ? "❌ " : "✅ ") + g.name + (g.say ? " " + g.say : ""); }), o.streak ? ["🔥" + o.streak] : [], [o.url + "?s=1"]).join("\n");
+  }
+  var dayWait = null, dayKey = "", dayPic = null;
+  function loadDay() {
+    if (window.PLDay) return Promise.resolve(window.PLDay);
+    var u = D.day && D.day.js;
+    return new Promise(function (resolve, reject) {
+      if (!/^\/a\/day\.js\?v=[0-9a-f]{10}$/.test(u || "")) { reject(new Error("no picture here")); return; }
+      var js = doc.createElement("script");
+      js.src = u; js.async = true;
+      js.onload = function () { if (window.PLDay) resolve(window.PLDay); else reject(new Error("day.js")); };
+      js.onerror = function () { js.parentNode.removeChild(js); reject(new Error("day.js")); };
+      doc.head.appendChild(js);
+    });
+  }
+  function dayReady() {
+    var o = dayData(), key = JSON.stringify(o);
+    if (dayWait && key === dayKey) return dayWait;
+    dayKey = key; dayPic = null;
+    dayWait = loadDay().then(function (P) { return P.draw(o); }).then(function (b) { if (key === dayKey) dayPic = b; return b; })
+      .catch(function () { if (key === dayKey) dayWait = null; return null; });   // no picture: the text alone
+    return dayWait;
+  }
+  var daySoonT = 0;
+  function daySoon() {                                      // in the browser's next quiet time
+    if (daySoonT) return;
+    daySoonT = window.setTimeout(function () { daySoonT = 0; if (window.requestIdleCallback) window.requestIdleCallback(dayReady, { timeout: 2000 }); else dayReady(); }, 400);
+  }
+  function saveFile(b, name) {
+    var a = doc.createElement("a"), u = URL.createObjectURL(b);
+    a.href = u; a.download = name; a.hidden = true;
+    doc.body.appendChild(a); a.click(); doc.body.removeChild(a);
+    window.setTimeout(function () { URL.revokeObjectURL(u); }, 20000);
+  }
+  function copyText(t) {
+    var old = function () {                                 // an old browser
+      var x = doc.createElement("textarea"); x.value = t; x.className = "vh"; (doc.querySelector("dialog[open]") || doc.body).appendChild(x); x.select();
+      try { doc.execCommand("copy"); } catch (e) { /* the picture is saved all the same */ } x.parentNode.removeChild(x);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).catch(old); else old();
+  }
+  function shareDay(b) {
+    if (b.hasAttribute("aria-busy")) return;
+    var text = dayWords(dayData()), file = "play-logicers-" + localDay() + ".png", wait = dayReady(), use = $("use", b);
+    var phone = !!navigator.share && !!window.matchMedia && window.matchMedia("(hover: none), (pointer: coarse)").matches;
+    var keep = function (p) { if (p) saveFile(p, file); if (use) { use.setAttribute("href", SPRITE + "#i-check"); window.setTimeout(function () { use.setAttribute("href", SPRITE + "#i-share"); }, 2000); } };
+    var go = function (p) {
+      if (!phone) { keep(p); return null; }
+      var f = p && window.File ? new File([p], file, { type: "image/png" }) : null, x = f && navigator.canShare && navigator.canShare({ files: [f] }) ? { files: [f], text: text } : { text: text };
+      return navigator.share(x).catch(function (e) { if (!e || e.name !== "AbortError") { copyText(text); keep(p); } });   // closed without sharing: nothing
+    };
+    if (!phone) copyText(text);
+    b.setAttribute("aria-busy", "true");
+    var done = function () { b.removeAttribute("aria-busy"); };
+    if (dayPic) Promise.resolve(go(dayPic)).then(done, done); else wait.then(go).then(done, done);
   }
   /* ---- one listener for every tap ---- */
   doc.addEventListener("click", function (e) {
@@ -2002,6 +2368,12 @@
     if (rs) { e.preventDefault(); rsStar(rs); return; }
     var rg = closest(t, "[data-rs-go]");                    // its Close and its Next game: on, without a rating
     if (rg) { e.preventDefault(); rsOn(); return; }
+    var rp = closest(t, "[data-rs-paste]");                 // chat Score: Paste your result; All played today, the run's end; Share, the day
+    if (rp) { e.preventDefault(); rsPaste(); return; }
+    var rend = closest(t, "[data-rs-end]");
+    if (rend) { e.preventDefault(); rsOpen(null, true); return; }
+    var dy = closest(t, "[data-day-share]");
+    if (dy) { e.preventDefault(); shareDay(dy); return; }
     var cf = closest(t, "[data-cm-flag]");
     if (cf) { e.preventDefault(); flagComment(cf); return; }
     var cd = closest(t, "[data-cm-del]");
@@ -2009,7 +2381,10 @@
     var cmo = closest(t, "[data-cms-more]");
     if (cmo) { e.preventDefault(); moreComments(cmo); return; }
     var ng = !rsPass && closest(t, "#run, #run-q, #run-s");
+    if (ng) sendTime();
     if (ng && PAGE === "inside" && rsWants(ng) && rsOpen(ng)) { e.preventDefault(); return; }
+    var de = !rsPass && PAGE === "inside" && $(".in-fin:not([hidden])") && closest(t, ".in-dice");   // at the run's end the Random game is the next one
+    if (de && rsWants(de) && rsOpen(de, true)) { e.preventDefault(); return; }
     var star = closest(t, "[data-star]");
     if (star) { e.preventDefault(); toggleStar(star); return; }
     var brk = closest(t, "[data-broken]");
@@ -2028,7 +2403,7 @@
     if (spa) { e.preventDefault(); var sg = gameOf(spa); spOpen(spa, function (S) { S.addTo(sg, spa); }); return; }
     var hit = closest(t, "[data-hit]");
     if (hit && !hit.getAttribute("href")) { e.preventDefault(); return; }   // the dice before its list has come
-    if (hit) { played(hit); return; }                       // the link opens the game as it is
+    if (hit) { played(hit); var hd = closest(hit, "#sheet-rate"); if (hd) closeSheet(hd); return; }   // the link opens the game as it is (the sheet's Random game: and the sheet goes)
     var open = closest(t, "[data-open]");
     if (open) { e.preventDefault(); openSheet(open.getAttribute("data-open"), open.getAttribute("data-kind")); return; }
     var x = closest(t, "[data-close]");
@@ -2052,6 +2427,7 @@
   });
   doc.addEventListener("change", function (e) {             // a choice made clears its own mark
     var t = e.target, f = closest(t, ".sheet-form");
+    if (t && t.classList && t.classList.contains("rs-t") && t.value.trim() !== rsLast) rsSend(t.value);
     if (!f) return;
     if (t.name === "kind") { var k = $(".kinds", f); if (k) k.removeAttribute("data-invalid"); }
     if (t.name === "reason") { var r = $(".reasons", f); if (r) r.removeAttribute("data-invalid"); }
@@ -2060,6 +2436,7 @@
   doc.addEventListener("input", function (e) {
     var t = e.target;
     if (t && t.getAttribute && t.getAttribute("aria-invalid")) t.removeAttribute("aria-invalid");
+    if (t && t.classList && t.classList.contains("rs-t")) rsTyped(t, e);
     if (t && t.classList && t.classList.contains("find-q")) findRun();
     if (t && t.classList && t.classList.contains("lang-q")) langsFind(closest(t, "dialog"));
     if (t && t.classList && t.classList.contains("wall-q")) langsFind(closest(t, ".race-c"));   // the wall's Search over every language (chat Look)
@@ -2072,8 +2449,10 @@
       dlg.plOpener = null;
     });
   });
+  if ($("#sheet-rate")) $("#sheet-rate").addEventListener("cancel", function (e) { e.preventDefault(); rsOn(); });   // Esc goes on, as Close does (S1)
   /* "/" opens the search on a computer, except while typing in a field or with a sheet open */
   doc.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing && e.target && e.target.classList && e.target.classList.contains("rs-t")) { e.preventDefault(); rsSend(e.target.value); return; }
     if (e.key === "Escape" && e.target && e.target.classList && e.target.classList.contains("find-q")) {   // a search field would only clear itself first
       e.preventDefault(); closeSheet(closest(e.target, "dialog")); return;
     }
@@ -2111,7 +2490,10 @@
   waitInside();
   rateCard = $("#rate-c");
   paintRate();
+  paintChart();
+  if (PAGE === "inside" && mine.played[D.game] === localDay()) dayNote(D.game, coinOf(D.game));   // its name and coin, for a game a Random game opened
   paintGoal();
+  paintMins();
   /* the inside page's address ends in #run, the id of its Next game: a browser takes that as the place to focus on arrival, and a
      ring stays around the button until the first tap (chat Playlist). The ring is for a keyboard's own steps: on arrival, none. */
   if (PAGE === "inside") {
@@ -2122,6 +2504,7 @@
   diceInit();
   meStart();
   watchToday();
+  if ($("#td-five") && doc.fonts && doc.fonts.ready) doc.fonts.ready.then(fitFive);
   if ($("#me-mark")) {                                      // the mark's number fits beside Yours, or keeps to its name (chat M)
     var markAt = 0;
     window.addEventListener("resize", function () { if (!markAt) markAt = window.requestAnimationFrame(function () { markAt = 0; fitMark(); }); });
@@ -2153,6 +2536,7 @@
     paintInside();
     paintGoal(m);
     paintRate();
+    paintChart();
     paintLists(false);
     paintSpAdd();
     if (diceList && Date.now() - diceAt > 600000) { diceAt = Date.now(); diceList = null; diceInit(); } else pickDice();

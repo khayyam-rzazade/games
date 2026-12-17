@@ -4676,7 +4676,9 @@ def section_shape(b):
     h = pg.evaluate("""(() => ({ h1: document.querySelector('h1').textContent, og: document.querySelector('meta[property="og:description"]').content, lc: document.getElementById('lc').dataset.lang,
       icons: document.querySelectorAll('#lc .lc-icons li').length, top: document.querySelectorAll('.race-top > li').length, rows: document.querySelectorAll('.race-rows > li').length,
       plays: [...document.querySelectorAll('[data-count]:not(.today-n)')].filter((e) => /\\d/.test(e.textContent)).length }))()""")
-    ok(h["h1"] == "The world's biggest list of daily games" and h["og"].startswith(h["h1"]), "26 /: the claim in h1 and og", h)
+    most = ", in the most languages" if int(pg.text_content("[data-langs]").replace(",", "")) >= 159 else ""      # chat R, 16 Dec 2026 (pages.js MOST_LANGS_FROM)
+    h["h1"] = h["h1"].replace("\u00a0", " ")
+    ok(h["h1"] == "The world's biggest list of daily games" + most and h["og"].startswith(h["h1"]), "26 /: the claim in h1 and og", h)
     ok(h["lc"] == "es" and h["icons"] == 6, "26 /: the browser's language as the card, six icons", h)
     ok(h["top"] == 3 and h["rows"] == 10 and h["plays"] == 0, "26 /: Most played today, 3 and 10, no number of plays", h)
     pg.fill(".wall-q", "portu"); pg.wait_for_timeout(400)

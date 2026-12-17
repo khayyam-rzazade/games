@@ -27,6 +27,7 @@ import { makerPic } from "./pics.js";
 import { badgeOut } from "./badge.js";
 import { claimLook, blockText } from "./check.js";
 import { makerStars } from "./stars.js";
+import { chartsOf } from "./results.js";
 
 export const TOKEN_DAYS = 90;
 const DAY = 864e5;
@@ -167,8 +168,9 @@ export async function makerGet(env, req, b) {
      FROM games g WHERE g.maker_id = ? AND g.source <> 'logicers' ORDER BY g.claimed_at, g.id`, m.id);
   /* each game's stars to its maker only (chat Hooks, H7): the average, the number of ratings and the newest comments */
   const stars = await makerStars(env, games.map((g) => g.id));
+  const charts = await chartsOf(env, games.map((g) => g.id));              // the day's pasted results in 7 bars, as on the game's page (chat Score, S4): a %, never how many
   return json({ ok: true, maker: { name: m.name, slug: m.slug, page: SITE(env) + "/m/" + m.slug + "/" },
-    games: games.map((g) => Object.assign(gameOut(env, g), { stars: stars[g.id] || { n: 0, avg: null, comments: [] } })) });
+    games: games.map((g) => Object.assign(gameOut(env, g), { stars: stars[g.id] || { n: 0, avg: null, comments: [] }, chart: charts[g.id] || null })) });
 }
 
 export async function makerEdit(env, req, b) {

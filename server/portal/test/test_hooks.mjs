@@ -232,7 +232,7 @@ test("H2. About says what a rating and a comment keep", async () => {
 });
 
 /* ==== H3: the sheet after a game ==== */
-test("H3. the sheet after a game: drawn on a maker's game inside (icon, name, five stars of 60 px, Close, Next game), never on Logicers' own", async () => {
+test("H3. the sheet after a game: drawn on a maker's game inside (icon, name, five stars of 60 px, Close, Next game); no stars on Logicers' own", async () => {
   const e = await setup();
   const g = await gameOf(e, "Game es 1");
   await e.DB.prepare("UPDATE games SET frame = 1 WHERE id = ?").bind(g.id).run();
@@ -245,44 +245,53 @@ test("H3. the sheet after a game: drawn on a maker's game inside (icon, name, fi
   assert.match(s[0], /<a class="btn btn-send rs-next" href="" data-rs-go>[\s\S]*?<span>Siguiente juego<\/span><\/a>/, "Next game");
   assert.match(CSS, /\.rs-b \{ inline-size: 60px; block-size: 60px; \}/);
   const lg = (await get(e, "/es/g/lg-hundred/play/")).text;
-  if (/class="in-bar"/.test(lg)) assert.doesNotMatch(lg, /sheet-rate/, "never on Logicers' own");
+  if (/class="in-bar"/.test(lg)) {                            // the sheet is the result's too since chat Score (16 Dec 2026, S1): drawn there, without the stars
+    const own = /<dialog class="sheet sheet-rate" id="sheet-rate"[\s\S]*?<\/dialog>/.exec(lg);
+    assert.ok(own); assert.doesNotMatch(own[0], /rate-b|rs-thanks|data-rs="/, "never the stars on Logicers' own");
+  }
 });
 
 /* the hooks block of portal.js, run with stand-ins: the sheet's rules and the ring */
 function hooks(o) {
   const store = new Map(Object.entries(o.store || {}));
   const box = vm.createContext({
+    diceNone: false,
     get: (k) => (store.has(k) ? store.get(k) : null), put: (k, v) => { store.set(k, v); return true; },
     D: { nt: "es", game: o.game || "g1" }, TAG: "es", PAGE: o.page || "inside", GAME_ID: /^[a-z0-9-]{1,40}$/, W: { run_done: "Todo jugado hoy" },
     localDay: () => o.day || "2026-12-12", utcWeek: () => "2026-12-07", fmt: (n) => String(n), readMine: () => o.mine || { played: {}, week: { w: "", ids: [] } },
     $: (s, r) => (o.$ ? o.$(s, r) : s === "#sheet-rate" ? {} : null), $$: (s, r) => (o.$$ ? o.$$(s, r) : []), Intl, JSON, Object, Math, Number, String, Array,
-    window: { setTimeout: () => 0, fetch: null }, doc: {}, closest: () => null,
+    window: { setTimeout: () => 0, fetch: null, addEventListener: () => {} }, doc: { visibilityState: "visible", addEventListener: () => {} }, closest: () => null,
+    beacon: () => {}, deviceId: () => "x", fitFive: () => {}, Date: { now: () => at },
   });
+  let at = 1000;                                                // the page opens; then the game was o.sec seconds on the screen: a real play (chat Fix, F4)
   const a = JS.indexOf("  /* ---- stars, comments and the ring of today's five"), b = JS.indexOf("  /* ---- one listener for every tap ---- */");
-  vm.runInContext(JS.slice(a, b) + "\n;this.rsWants = rsWants; this.rsMark = rsMark; this.paintGoal = paintGoal; this.goalK = goalK; this.keepRated = keepRated;", box);
+  vm.runInContext(JS.slice(a, b) + "\n;this.rsWants = rsWants; this.rsStars = rsStars; this.rsMark = rsMark; this.paintGoal = paintGoal; this.goalK = goalK; this.keepRated = keepRated;", box);
+  at += (o.sec === undefined ? 90 : o.sec) * 1000;
   box.store = store;
   return box;
 }
 test("H3. asked once a game, two a day at most, only where this device has not rated it, never on Logicers' own", () => {
   const go = { getAttribute: (k) => (k === "href" ? "/es/g/next/play/#run" : null) };
+  /* chat Score (16 Dec 2026, S1): the sheet comes on every Next game, for the result; the stars in it keep these limits (rsStars) */
   let h = hooks({ game: "g1" });
-  assert.equal(h.rsWants(go), true, "a first game today");
+  assert.equal(h.rsStars(), true, "a first game today");
   h.rsMark();
-  assert.equal(h.rsWants(go), false, "asked once for this game");
+  assert.equal(h.rsStars(), false, "asked once for this game");
   const s1 = h.store.get("portal.rs");
   h = hooks({ game: "g2", store: { "portal.rs": s1 } });
-  assert.equal(h.rsWants(go), true, "a second game");
+  assert.equal(h.rsStars(), true, "a second game");
   h.rsMark();
   const s2 = h.store.get("portal.rs");
-  assert.equal(hooks({ game: "g3", store: { "portal.rs": s2 } }).rsWants(go), false, "two a day at most");
-  assert.equal(hooks({ game: "g3", store: { "portal.rs": s2 }, day: "2026-12-13" }).rsWants(go), true, "the next day: again");
-  assert.equal(hooks({ game: "g4", store: { "portal.rated": JSON.stringify({ g4: 3 }) } }).rsWants(go), false, "rated already: never");
-  assert.equal(hooks({ game: "lg-hundred-es" }).rsWants(go), false, "Logicers' own: never");
+  assert.equal(hooks({ game: "g3", store: { "portal.rs": s2 } }).rsStars(), false, "two a day at most");
+  assert.equal(hooks({ game: "g3", store: { "portal.rs": s2 }, day: "2026-12-13" }).rsStars(), true, "the next day: again");
+  assert.equal(hooks({ game: "g4", store: { "portal.rated": JSON.stringify({ g4: 3 }) } }).rsStars(), false, "rated already: never");
+  assert.equal(hooks({ game: "lg-hundred-es" }).rsStars(), false, "Logicers' own: never");
   assert.equal(hooks({ game: "g5", page: "game" }).rsWants(go), false, "only on the inside page");
   assert.equal(hooks({ game: "g6", $: () => null }).rsWants(go), false, "no sheet drawn: never");
-  /* it shows only on Next game, and goes on after a star, Close or Next game */
-  assert.match(JS, /var ng = !rsPass && closest\(t, "#run, #run-q, #run-s"\);\n    if \(ng && PAGE === "inside" && rsWants\(ng\) && rsOpen\(ng\)\) \{ e\.preventDefault\(\); return; \}/);
-  assert.match(JS, /function rsStar\(b\) \{[\s\S]*?postKeep\("\/api\/rate"[\s\S]*?window\.setTimeout\(rsOn, 700\);/, "a star saves, thanks for a moment and goes on");
+  assert.equal(hooks({ game: "g7", sec: 59 }).rsWants(go), false, "under a minute on the screen: not asked (chat Fix, F4)");
+  /* it shows only on Next game, and goes on after Close or Next game; a star saves and the sheet stays, for the result (chat Score) */
+  assert.match(JS, /var ng = !rsPass && closest\(t, "#run, #run-q, #run-s"\);\n    if \(ng\) sendTime\(\);\n    if \(ng && PAGE === "inside" && rsWants\(ng\) && rsOpen\(ng\)\) \{ e\.preventDefault\(\); return; \}/);
+  assert.match(JS, /function rsStar\(b\) \{[\s\S]*?postKeep\("\/api\/rate"/, "a star saves at once");
 });
 
 /* ==== H4: New and Top ==== */
@@ -312,6 +321,7 @@ test("H4. the rows on a language's page, after From Logicers, in the card look, 
   assert.ok(t.indexOf('class="row row-lg"') < t.indexOf('id="r-new"') && t.indexOf('id="r-new"') < t.indexOf('class="row row-kind"'), "after From Logicers, before the kinds");
   assert.doesNotMatch(t, /id="r-top"/, "nobody played: no Top");
   for (let i = 1; i <= 6; i++) { const x = await gameOf(e, "Game es " + i); await hit(e, x.id, device()); }
+  await e.DB.prepare("UPDATE games SET listed_at = listed_at - ? WHERE lang = 'es' AND name IN ('Game es 1','Game es 2','Game es 3','Game es 4','Game es 5','Game es 6')").bind(20 * DAY).run();   // not new any more: Top leaves out what New shows (chat Fix, F5)
   t = (await get(e, "/es/")).text;
   assert.match(t, /<section class="row row-auto" id="r-top" aria-labelledby="h-top">\n<div class="row-top"><h2 class="row-h" id="h-top"><span class="row-t">Más jugados<\/span><\/h2><\/div>/, "six played this week: Top (Spanish since Words A, 13 Dec 2026)");
   assert.equal(((/<section class="row row-auto" id="r-top"[\s\S]*?<\/section>/.exec(t) || [""])[0].match(/<li class="tile [^"]*\bgc"/g) || []).length, 6);
@@ -333,12 +343,12 @@ test("H5. the ring of today's five: drawn empty, filled for each game played tod
   assert.match((await get(e, `/es/g/${g.slug}/play/`)).text, /<span class="gr in-gr" role="img"[\s\S]*?<\/span>\n<a class="run in-run" id="run"/, "the inside bar, beside Next game");
   const ring = (k, other) => {
     const segs = Array.from({ length: 5 }, () => { const c = new Set(); return { c, classList: { toggle: (x, on) => (on ? c.add(x) : c.delete(x)), add: (x) => c.add(x), remove: (x) => c.delete(x) } }; });
-    const rc = new Set(), at = { "data-of": "5" }, done = { hidden: true }, dice = { hidden: true };
+    const rc = new Set(), at = { "data-of": "5" }, done = { hidden: true }, dice = { hidden: true }, day = { getAttribute: () => "g0" }, card = { classList: { toggle: () => {} } };   // the day's game: played first
     const r = { getAttribute: (x) => at[x], setAttribute: (x, v) => { at[x] = v; }, classList: { toggle: (x, on) => (on ? rc.add(x) : rc.delete(x)) } };
     const played = {};
     for (let i = 0; i < k; i++) played["g" + i] = "2026-12-12";
     for (let i = 0; i < (other || 0); i++) played["old" + i] = "2026-12-11";
-    const h = hooks({ page: "lang", mine: { played, week: { w: "", ids: [] } }, $$: (s) => (s === ".gr" ? [r] : s === ".gr-s" ? segs : []), $: (s) => (s === "#td-done" ? done : s === ".td-dice" ? dice : null) });
+    const h = hooks({ page: "lang", mine: { played, week: { w: "", ids: [] } }, $$: (s) => (s === ".gr" ? [r] : s === ".gr-s" ? segs : []), $: (s) => ({ "#td-c": card, "#td-five": done, ".td-g": day, ".td-dice": dice })[s] || null });
     h.paintGoal();
     return { on: segs.filter((s) => s.c.has("is-on")).length, full: rc.has("is-full"), label: at["aria-label"], done: !done.hidden, dice: !dice.hidden };
   };

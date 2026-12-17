@@ -75,6 +75,18 @@
                   (two reports from different devices hide it), kept 1 once the admin cleared it (reports no longer hide it)
      creports     a comment's reports: the keyed hash of the reporting device, one each
      queue kind   "comment" (game "cm:<id>"): each new comment, and a comment hidden by reports (filter Comments)
+   Chat Fix, 14 Dec 2026 (claude/play-best-14dec.md F8, F9; src/back.js says the rules):
+     back         who comes back to a game: h is a keyed hash of (device id, game) with no day in it, never the id; the UTC day of its
+                  first and last counted play there and on how many days; a row not touched for 42 days goes. games.back is the % of the
+                  games' players who played it on a second day (NULL under 20 players): the nightly job writes it
+     times        how long a game is played inside Play: (game, the bucket in minutes, how many), no device, no day. games.mins is the
+                  middle bucket (NULL under 10): the nightly job writes it
+   Chat Score, 16 Dec 2026 (claude/play-best-14dec.md S3, S6; src/results.js and src/gotd.js say the rules):
+     results      what a player's pasted result says, its value alone: (game, UTC day, d, k, v). d is a keyed hash of (day, device id,
+                  game), so a device's days cannot be put together; k tries, time or points; v the number read; never the text. 30 days.
+                  games.res_kind is how the game's results are read (NULL until the first five settle it; a card may change it)
+     gotd         the game of the day: one a language and UTC day, drawn once, at midnight UTC, for the next day, so it never moves with
+                  the day's plays and tomorrow's is known today. No person in it. 40 days
    Chat F2, 27 Nov 2026 (one site at a time in the nightly look, cron.js):
      throttled    the hosts (games.host) that answered 429 or 503 to the nightly look: how many nights in a row (`nights`,
                   counted by calendar day), the UTC `day` of the last and the `status`. Their games go first the next night; at
@@ -121,7 +133,7 @@ export const SCHEMA = [
      hits INTEGER NOT NULL DEFAULT 0, block TEXT, off_at INTEGER, maker_id TEXT, claimed_at INTEGER, line_by TEXT,
      tell_n INTEGER NOT NULL DEFAULT 0, pic TEXT, told_at INTEGER, frame INTEGER, frame_off INTEGER NOT NULL DEFAULT 0, frame_at TEXT,
      daily INTEGER, pic_by TEXT, icon_at INTEGER, icon_off INTEGER NOT NULL DEFAULT 0, rate_n INTEGER NOT NULL DEFAULT 0,
-     rate_sum INTEGER NOT NULL DEFAULT 0)`,
+     rate_sum INTEGER NOT NULL DEFAULT 0, back INTEGER, mins INTEGER, res_kind TEXT)`,
   `CREATE UNIQUE INDEX IF NOT EXISTS games_url ON games (lang, norm)`,
   `CREATE UNIQUE INDEX IF NOT EXISTS games_slug ON games (lang, slug) WHERE slug IS NOT NULL`,
   `CREATE INDEX IF NOT EXISTS games_rows ON games (status, lang, kind)`,
@@ -186,6 +198,11 @@ export const SCHEMA = [
   `CREATE UNIQUE INDEX IF NOT EXISTS comments_day ON comments (game, d, day)`,
   `CREATE INDEX IF NOT EXISTS comments_game ON comments (game, state, id)`,
   `CREATE TABLE IF NOT EXISTS creports (comment INTEGER NOT NULL, d TEXT NOT NULL, PRIMARY KEY (comment, d))`,
+  `CREATE TABLE IF NOT EXISTS back (h TEXT PRIMARY KEY, game TEXT NOT NULL, first TEXT NOT NULL, last TEXT NOT NULL, days INTEGER NOT NULL)`,
+  `CREATE INDEX IF NOT EXISTS back_game ON back (game)`,
+  `CREATE TABLE IF NOT EXISTS times (game TEXT NOT NULL, b INTEGER NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (game, b))`,
+  `CREATE TABLE IF NOT EXISTS results (game TEXT NOT NULL, day TEXT NOT NULL, d TEXT NOT NULL, k TEXT NOT NULL, v REAL NOT NULL, PRIMARY KEY (game, day, d))`,
+  `CREATE TABLE IF NOT EXISTS gotd (lang TEXT NOT NULL, day TEXT NOT NULL, game TEXT NOT NULL, PRIMARY KEY (lang, day))`,
 ];
 /* indexes on columns an older database gets from MIGRATE: made after it */
 export const AFTER = [
@@ -213,7 +230,12 @@ export const MIGRATE = [["games", "block", "TEXT"], ["games", "off_at", "INTEGER
   ["games", "rate_n", "INTEGER NOT NULL DEFAULT 0"], ["games", "rate_sum", "INTEGER NOT NULL DEFAULT 0"],
   /* a rating's address (Q7, 13 Dec 2026; stars.js RATE.perNet): the keyed hash of (UTC week, address) a new rating came from, so a game
      takes at most RATE.perNet new ratings a week from one address; NULL on the ratings made before */
-  ["stars", "net", "TEXT"]];
+  ["stars", "net", "TEXT"],
+  /* who comes back, in %, and how long it takes, in minutes (chat Fix, 14 Dec 2026; back.js): the nightly job writes both, NULL while
+     too few have played */
+  ["games", "back", "INTEGER"], ["games", "mins", "INTEGER"],
+  /* how a game's pasted results are read: tries, time or points (chat Score, 16 Dec 2026; results.js); NULL until its first five say */
+  ["games", "res_kind", "TEXT"]];
 async function migrate(env) {
   const have = {};
   for (const [t, c, type] of MIGRATE) {
@@ -235,13 +257,13 @@ export async function ensure(env) {
 /* logicers.js -> games (source "logicers"): new or changed rows written, rows no longer in the file hidden. One read when
    nothing changed. A sent game holding the same address in the same language gives way (it is marked, never deleted). */
 export async function syncLogicers(env) {
-  const have = new Map((await all(env, "SELECT id, name, url, kind, lang, family, status FROM games WHERE source = 'logicers'")).map((r) => [r.id, r]));
+  const have = new Map((await all(env, "SELECT id, name, url, kind, lang, family, line, status FROM games WHERE source = 'logicers'")).map((r) => [r.id, r]));
   const now = clock(), stmts = [], wanted = new Set();
   const changed = [];
   for (const g of LOGICERS) {
     wanted.add(g.id);
     const h = have.get(g.id);
-    if (h && h.name === g.name && h.url === g.url && h.kind === g.kind && h.lang === g.lang && h.family === g.family && h.status === "listed") continue;
+    if (h && h.name === g.name && h.url === g.url && h.kind === g.kind && h.lang === g.lang && h.family === g.family && h.line === g.line && h.status === "listed") continue;
     changed.push(g);
   }
   if (changed.length) {
@@ -259,10 +281,10 @@ export async function syncLogicers(env) {
     }
     for (const g of changed) {
       stmts.push(st(env, `INSERT INTO games (id, slug, lang, family, name, url, norm, host, kind, line, maker, status, source, made, listed_at)
-          VALUES (?, NULL, ?, ?, ?, ?, ?, 'logicers.com', ?, '', 'Logicers', 'listed', 'logicers', ?, ?)
+          VALUES (?, NULL, ?, ?, ?, ?, ?, 'logicers.com', ?, ?, 'Logicers', 'listed', 'logicers', ?, ?)
           ON CONFLICT(id) DO UPDATE SET lang = excluded.lang, family = excluded.family, name = excluded.name, url = excluded.url,
-            norm = excluded.norm, kind = excluded.kind, status = 'listed'`,
-        g.id, g.lang, g.family, g.name, g.url, norm(g.url), g.kind, now, now));
+            norm = excluded.norm, kind = excluded.kind, line = excluded.line, status = 'listed'`,
+        g.id, g.lang, g.family, g.name, g.url, norm(g.url), g.kind, g.line, now, now));
     }
   }
   for (const [id, h] of have) if (!wanted.has(id) && h.status !== "hidden") stmts.push(st(env, "UPDATE games SET status = 'hidden' WHERE id = ?", id));
@@ -295,7 +317,7 @@ export function queueRow(env, kind, game, text) {
    true while within max. Kept as a keyed hash of (day, address, what) with its count, in `nets`, until the night; never
    the address. `what`: a game's id (50), "all" (300 counts), "view:<lang>" (50), "add" (10), "miss" (30 searches that found
    nothing, chat S). */
-export const NET = { game: 50, all: 300, view: 50, add: 10, miss: 30, rate: 600, comment: 60 };   // rate, comment: chat Hooks (a school on one address)
+export const NET = { game: 50, all: 300, view: 50, add: 10, miss: 30, rate: 600, comment: 60, time: 300, result: 600 };   // rate, comment: chat Hooks (a school on one address); time: chat Fix, as "all"; result: chat Score, as "rate"
 export function netStmt(env, h, max) {
   return st(env, "INSERT INTO nets (day, h, n) VALUES (?, ?, 1) ON CONFLICT(day, h) DO UPDATE SET n = n + 1 WHERE n < ?", utcDay(), h, max);
 }
@@ -373,7 +395,7 @@ const topicIdsStmt = (env, lang, topic) => st(env, `SELECT t.game FROM tags t JO
 export async function langData(env, lang, lgLang, topic) {
   const day = utcDay(), from = dayAdd(day, -6), tl = topicsOn(lang), tp = tl && isTopic(topic);
   const res = (await env.DB.batch([
-    st(env, `SELECT id, slug, lang, name, kind, line, maker, url, listed_at, new_until, slot, hits, pic, maker_id, daily, status, source, frame, frame_off, rate_n, rate_sum FROM games
+    st(env, `SELECT id, slug, lang, name, kind, line, maker, url, listed_at, new_until, slot, hits, pic, maker_id, daily, status, source, frame, frame_off, rate_n, rate_sum, back, mins FROM games
        WHERE lang = ? AND status = 'listed' AND source <> 'logicers'`, lang),
     st(env, `SELECT c.game, SUM(c.n) AS n FROM counts c JOIN games g ON g.id = c.game
        WHERE c.day = ? AND ((g.lang = ? AND g.status = 'listed') OR (g.source = 'logicers' AND g.lang = ?)) GROUP BY c.game`, day, lang, lgLang),
@@ -398,8 +420,9 @@ export async function langData(env, lang, lgLang, topic) {
     (byKind[g.kind] || byKind.other).push(g);
   }
   for (const k of KINDS) byKind[k] = rowOrder(byKind[k], w);
+  const news = newRow(games, now);
   const out = { byKind, lg: lgMap(lg), page: views[0] ? views[0].n : 0, count: games.length, dice: dice[0] ? dice[0].n : 0, place,
-    newRow: newRow(games, now), topRow: topRow(games, w) };
+    newRow: news, topRow: topRow(games, w, news) };
   if (tl) out.topics = topicList(res[7]);
   if (tp) { const ids = new Set(res[8].map((r) => r.game)); out.topicGames = rowOrder(games.filter((g) => ids.has(g.id)), w); }
   return out;
@@ -408,18 +431,31 @@ export async function langData(env, lang, lgLang, topic) {
 /* ---- the rows that change by themselves (chat Hooks, 12 Dec 2026; claude/play-shape-11dec.md H4), after From Logicers ----
    New: the games listed in the last NEW_ROW.days days, newest first; hidden with fewer than NEW_ROW.min. Top: the last 7 days' plays
    weighed with the stars (a game whose average shows: plays x average / 3, so 5 stars count 5/3 and 1 star 1/3 of its plays), the
-   games that play here first; only games played in those 7 days; hidden with fewer than TOP_ROW.min. Each at most ROW_N cards. */
-export const NEW_ROW = { days: 14, min: 3 }, TOP_ROW = { min: 6 }, ROW_N = 12;
+   games that play here first; only games played in those 7 days; hidden with fewer than TOP_ROW.min. Each at most ROW_N cards.
+   Chat Fix, 14 Dec 2026 (claude/play-best-14dec.md F5, F8): Top leaves out the games New shows (no game twice on one screen). Once
+   TOP_ROW.back of the language's games have their comeback (games.back, %), Top is ranked by it: the most come back to first, then
+   (as many, or not known yet) the games that play here, then the week's plays as above. */
+export const NEW_ROW = { days: 14, min: 3 }, TOP_ROW = { min: 6, back: 6 }, ROW_N = 12;
 export function newRow(games, now) {
   const from = (now === undefined ? clock() : now) - NEW_ROW.days * DAY;
   const list = games.filter((g) => (g.listed_at || 0) >= from).sort((a, b) => (b.listed_at || 0) - (a.listed_at || 0) || (a.id < b.id ? -1 : 1));
   return list.length >= NEW_ROW.min ? list.slice(0, ROW_N) : [];
 }
 export const topScore = (g, week) => { const p = (week && week[g.id]) || 0, r = rateOf(g); return r === null ? p : p * r / 3; };
-export function topRow(games, week) {
-  const list = games.filter((g) => ((week && week[g.id]) || 0) > 0)
-    .sort((a, b) => (insideOf(a) ? 0 : 1) - (insideOf(b) ? 0 : 1) || topScore(b, week) - topScore(a, week) || String(a.name).localeCompare(String(b.name)) || (a.id < b.id ? -1 : 1));
+export function topRow(games, week, news) {
+  const out = new Set((news || []).map((g) => g.id)), known = (g) => (typeof g.back === "number" ? g.back : -1);
+  const byBack = games.filter((g) => known(g) >= 0).length >= TOP_ROW.back;
+  const list = games.filter((g) => ((week && week[g.id]) || 0) > 0 && !out.has(g.id))
+    .sort((a, b) => (byBack ? known(b) - known(a) : 0) || (insideOf(a) ? 0 : 1) - (insideOf(b) ? 0 : 1) || topScore(b, week) - topScore(a, week) || String(a.name).localeCompare(String(b.name)) || (a.id < b.id ? -1 : 1));
   return list.length >= TOP_ROW.min ? list.slice(0, ROW_N) : [];
+}
+/* a kind's row on a language's page (chat Fix, F5): its first FREE_FIRST cards leave out the games New or Top shows above it (they come
+   right after, in their order); a sold place stays where it was sold. shown: a Set of ids. The kind's own page keeps rowOrder's order. */
+export const FREE_FIRST = 4;
+export function rowApart(games, shown) {
+  if (!shown || !shown.size) return games;
+  const first = games.filter((g) => g.sold || !shown.has(g.id)).slice(0, FREE_FIRST), at = new Set(first.map((g) => g.id));
+  return first.concat(games.filter((g) => !at.has(g.id)));
 }
 /* a game's average once it shows (RATE_SHOW ratings: chat Hooks), one decimal; else null. The number of ratings never shows on a page. */
 export const RATE_SHOW = 5;
@@ -428,10 +464,10 @@ export const rateOf = (g) => (g && (g.rate_n || 0) >= RATE_SHOW ? Math.round((g.
 /* Logicers' own games of a language with today's players, the last 7 days' and the total, in one statement (chat H: the
    row's order where Logicers lacks the language, and the Logicers tiles of kind and game pages) */
 function lgStmt(env, lgLang, day, from) {
-  return st(env, `SELECT g.id, g.status, g.hits, COALESCE(SUM(CASE WHEN c.day = ? THEN c.n END), 0) AS t, COALESCE(SUM(c.n), 0) AS w
+  return st(env, `SELECT g.id, g.status, g.hits, g.back, g.mins, COALESCE(SUM(CASE WHEN c.day = ? THEN c.n END), 0) AS t, COALESCE(SUM(c.n), 0) AS w
      FROM games g LEFT JOIN counts c ON c.game = g.id AND c.day >= ? WHERE g.source = 'logicers' AND g.lang = ? GROUP BY g.id`, day, from, lgLang);
 }
-const lgMap = (rows) => Object.fromEntries(rows.map((r) => [r.id, { today: r.t || 0, week: r.w || 0, all: r.hits || 0, status: r.status }]));
+const lgMap = (rows) => Object.fromEntries(rows.map((r) => [r.id, { today: r.t || 0, week: r.w || 0, all: r.hits || 0, status: r.status, back: r.back, mins: r.mins }]));
 
 /* ---- the language race (chat Tail, 30 Nov 2026; chat Look, 12 Dec 2026: claude/play-shape-11dec.md L6) ----
    Every open language with a game of the makers' (RACE_MIN: even 1 opens a language, 30 Nov 2026) ranked by its plays of today (the
@@ -534,7 +570,7 @@ export async function gameData(env, g, lgLang) {
   const day = utcDay(), from = dayAdd(day, -6), tl = topicsOn(g.lang);
   const [today, kind, week, lg, crown, cms, tags] = (await env.DB.batch([
     st(env, "SELECT COALESCE(SUM(n), 0) AS n FROM counts WHERE game = ? AND day = ?", g.id, day),
-    st(env, `SELECT id, slug, lang, name, kind, line, maker, url, listed_at, new_until, slot, hits, pic, maker_id, daily, status, source, frame, frame_off, rate_n, rate_sum FROM games
+    st(env, `SELECT id, slug, lang, name, kind, line, maker, url, listed_at, new_until, slot, hits, pic, maker_id, daily, status, source, frame, frame_off, rate_n, rate_sum, back, mins FROM games
        WHERE lang = ? AND kind = ? AND status = 'listed' AND source <> 'logicers'`, g.lang, g.kind),
     st(env, `SELECT c.game, SUM(c.n) AS n FROM counts c JOIN games g ON g.id = c.game
        WHERE c.day >= ? AND g.lang = ? AND g.kind = ? AND g.status = 'listed' GROUP BY c.game`, from, g.lang, g.kind),
@@ -547,21 +583,23 @@ export async function gameData(env, g, lgLang) {
        AND x.status = 'listed' AND x.source <> 'logicers') AS n FROM tags t WHERE t.game = ?`, g.lang, g.id)] : []))).map(rowsOf);
   const crowned = crownSet(crown);
   const w = Object.fromEntries(week.map((r) => [r.game, r.n]));
-  /* Chat Links, 6 Dec 2026 (every game reachable by links): the four games that follow this one in the kind's order, round at
-     the end (not the first four of the kind, which every page linked): each game points on, so a crawl walks the whole kind */
+  /* Chat Links, 6 Dec 2026 (every game reachable by links): the games that follow this one in the kind's order, round at the end
+     (not the first of the kind, which every page linked): each game points on, so a crawl walks the whole kind. Chat Fix, 14 Dec 2026
+     (F10): SAME_N of them, the ones that play here first */
   const order = rowOrder(kind, w), at = order.findIndex((x) => x.id === g.id);
-  const same = (at < 0 ? order : order.slice(at + 1).concat(order.slice(0, at))).slice(0, 4);
+  const same = insideFirst(at < 0 ? order : order.slice(at + 1).concat(order.slice(0, at))).slice(0, SAME_N);
   const t = same.length ? Object.fromEntries((await all(env, `SELECT game, SUM(n) AS n FROM counts WHERE day = ? AND game IN (${same.map(() => "?").join(",")}) GROUP BY game`,
     day, ...same.map((x) => x.id))).map((r) => [r.game, r.n])) : {};
   const now = clock();
   for (const x of same) { x.today = t[x.id] || 0; x.all = x.hits || 0; x.isNew = !!(x.new_until && x.new_until > now); x.crown = crowned.has(x.id); }
   const topics = inOrder((tags || []).filter((r) => isTopic(r.tag) && r.n >= TOPIC_MIN).map((r) => r.tag));
-  return { today: today[0] ? today[0].n : 0, all: g.hits || 0, same, more: kind.length > 5, lg: lgMap(lg), crown: crowned.has(g.id), topics,
+  return { today: today[0] ? today[0].n : 0, all: g.hits || 0, same, more: kind.length > SAME_N + 1, lg: lgMap(lg), crown: crowned.has(g.id), topics,
     comments: cms.slice(0, COMMENT_PAGE), commentsMore: cms.length > COMMENT_PAGE };
 }
 
 /* a claimed game's numbers (chat J, plan 2.20): players sent by UTC day for the last 90 days and the countries they came from
    (counts keeps both from day one, plan 2.8) */
+export const SAME_N = 6;              // a game's page shows six more of its kind (chat Fix; four until then)
 export const COMMENT_PAGE = 5;        // a game's page shows its five newest comments, then More (chat Hooks)
 export const NUM_DAYS = 90;
 export async function gameNumbers(env, g) {

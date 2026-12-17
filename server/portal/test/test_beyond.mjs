@@ -207,7 +207,7 @@ test("6. search engines: \"and more\" only where the page has a game that is not
     { name: "Word daily", url: "https://wd.example.com/", lang: "en", kind: "words", line: "x" },
     { name: "Map daily", url: "https://md.example.com/", lang: "en", kind: "maps", line: "x" },
     { name: "Palabra", url: "https://pa.example.com/", lang: "es", kind: "words", line: "x" },
-    { name: "Bir", url: "https://bir.example.com/", lang: "ky", kind: "words", line: "x" },
+    { name: "Inye", url: "https://inye.example.com/", lang: "xh", kind: "words", line: "x" },
   ]);
   const en = word("en", "seo.desc").replace("{lang}", "English"), more = word("en", "seo.more");
   let p = (await get(e, "/en/")).text;
@@ -248,8 +248,8 @@ test("6. search engines: \"and more\" only where the page has a game that is not
     assert.equal(withMore("pt", "seo.lede", "L", false), "L");
   } finally { WORDS.pt["seo.more"] = was; }
   /* a wave-4 language whose line is still the English copy: English after English */
-  await importGames(e, [{ name: "Any ky", url: "https://anyky.example.com/", lang: "ky", kind: "maps", line: "x", daily: 0 }]);
-  assert.equal(unesc(lede((await get(e, "/ky/")).text)), word("ky", "seo.lede") + " " + more);
+  await importGames(e, [{ name: "Any xh", url: "https://anyxh.example.com/", lang: "xh", kind: "maps", line: "x", daily: 0 }]);
+  assert.equal(unesc(lede((await get(e, "/xh/")).text)), word("xh", "seo.lede") + " " + more);
   /* a game's JSON-LD is the same, daily or not */
   const a = ld((await get(e, "/en/g/word-any/")).text)["@graph"][0], d = ld((await get(e, "/en/g/word-daily/")).text)["@graph"][0];   // the VideoGame is first in the @graph (chat Trail)
   assert.deepEqual(Object.keys(a).sort(), Object.keys(d).sort());

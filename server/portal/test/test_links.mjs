@@ -230,7 +230,7 @@ test("2. the language's sitemap lists the pages of a kind", async () => {
 });
 
 /* ---- 3. a game's neighbours ---- */
-test("3. a game page's row of the same kind: the four games that follow it, round at the end", async () => {
+test("3. a game page's row of the same kind: the six games that follow it, round at the end (four until chat Fix, 14 Dec 2026)", async () => {
   const e = env();
   resetBrakes();
   await importGames(e, seedGames("es", 9, "words").concat(seedGames("es", 2, "maps", "Map")));
@@ -241,8 +241,8 @@ test("3. a game page's row of the same kind: the four games that follow it, roun
     return [...t.match(/id="h-same"[\s\S]*?<\/section>/)[0].matchAll(/<a class="tile-name" href="\/es\/g\/([^/]+)\/"/g)].map((m) => m[1]);
   };
   for (const i of [0, 3, 4, 5, 8]) {
-    const want = [1, 2, 3, 4].map((k) => order[(i + k) % 9].slug);
-    assert.deepEqual(await same(order[i].slug), want, "game " + (i + 1) + " of 9: the four after it" + (i > 4 ? " (round at the end)" : ""));
+    const want = [1, 2, 3, 4, 5, 6].map((k) => order[(i + k) % 9].slug);
+    assert.deepEqual(await same(order[i].slug), want, "game " + (i + 1) + " of 9: the six after it" + (i > 2 ? " (round at the end)" : ""));
   }
   /* a kind of five: the four others, from the one after it; of three: the two others */
   const e2 = env();

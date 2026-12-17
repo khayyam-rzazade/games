@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Wate",
+    "url": "https://wate.maciej.ie/",
+    "lang": "tok",
+    "kind": "words",
+    "line": "o alasa e nimi len.",
+    "daily": 1,
+    "maker": "jan Masije",
+    "checked": "2026-12-16"
+  },
+  {
+    "name": "Wawa Nimi",
+    "url": "https://antetokipona.infinityfreeapp.com/utala-nimi/nimile.html",
+    "lang": "tok",
+    "kind": "words",
+    "line": "o alasa e nimi len lon pana mute.",
+    "daily": 0,
+    "checked": "2026-12-16"
+  },
+  {
+    "name": "musi nimi",
+    "url": "https://tilde.town/~dustin/wordle-toki/",
+    "lang": "tok",
+    "kind": "words",
+    "line": "o alasa e nimi len. nimi sin li kama lon suno ale.",
+    "daily": 1,
+    "checked": "2026-12-16"
+  }
+]

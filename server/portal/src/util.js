@@ -77,6 +77,8 @@ export const BRAKE = {
   spmake: [50, 36e5], spedit: [120, 6e5], spkey: [20, 6e5], spjoin: [300, 6e5], sp: [1200, 6e5], spreport: [20, 6e5], spmiss: [600, 36e5] /* wide: a school is one address (Q6) */,
   /* stars and comments (chat Hooks, 12 Dec 2026; src/stars.js): ratings, comments, their reports and their deletes, wide for a school */
   rate: [600, 6e5], comment: [60, 6e5], cflag: [120, 6e5], cdel: [60, 6e5],
+  time: [600, 6e5] /* how long a game took (chat Fix, 14 Dec 2026; src/back.js) */,
+  result: [600, 6e5] /* pasted results (chat Score, 16 Dec 2026; src/results.js), as the ratings */,
 };
 /* one more of `kind` from this address: true while within its limit */
 export function brake(kind, req) {

@@ -92,9 +92,9 @@ test("2. the inside page: the page's name in the bar, a thin line, the game in i
   assert.match(card[1], /^\s*<span class="in-wait" aria-hidden="true"><span class="in-wait-c t\d+"><span class="cl in-wait-l" aria-hidden="true" dir="auto">GE<\/span><svg class="ico ck"[^>]*><use href="[^"]*#k-words"><\/use><\/svg><\/span><\/span>\s*<a class="in-stuck" href="https:\/\/g1-es\.example\.org\/" target="_blank" rel="noopener" hidden>[\s\S]*?<\/a>\s*<iframe class="in-frame" src="https:\/\/g1-es\.example\.org\/" title="[^"]+" sandbox="[^"]+" allow="fullscreen; autoplay; clipboard-write" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"><\/iframe>\s*$/);
   assert.equal((t.match(/<iframe/g) || []).length, 1, "one frame");
   assert.doesNotMatch(t, /<script(?![^>]*\bsrc=)(?![^>]*type="application\/json")/, "no inline script");
-  /* a game with a logo waits as its logo */
+  /* a game with a logo waits as its logo, its letters under it (chat Fix, F1) */
   await set(e, g1.id, { pic: "0123456789abcdef.png" });
-  assert.match((await get(e, "/es/g/game-es-1/play/")).text, /<span class="in-wait-c t\d+ has-pic"><img class="in-wait-logo" src="\/p\/[^/]+\/0123456789abcdef\.png" alt="" width="96" height="96" decoding="async"><\/span>/);
+  assert.match((await get(e, "/es/g/game-es-1/play/")).text, /<span class="in-wait-c t\d+ has-pic"><span class="cl in-wait-l" aria-hidden="true" dir="auto">GE<\/span><img class="in-wait-logo ov" src="\/p\/[^/]+\/0123456789abcdef\.png" alt="" width="96" height="96" decoding="async"><\/span>/);
 });
 
 test("2. the rail: More, six coins; a game that plays inside opens it here and counts, any other opens its page; none without another game", async () => {

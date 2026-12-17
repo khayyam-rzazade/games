@@ -6,6 +6,7 @@
      GET  /api/counts?lang=                  { games: { id: { t, a } }, page: t }  t today (UTC day), a in all; cached 60 s
      POST /api/hit   { game, id }            a tap on Play (or a Logicers tile): one count per device, game and UTC day
                      sp?, day?: the device's lists (chat Lists, 7 Dec 2026): each that holds the game gets the day's mark
+     POST /api/time  { game, id, s }         the seconds a game was played inside Play (back.js, chat Fix)
      POST /api/view  { lang, id }            a language's page opened: one count per device, language and UTC day
      POST /api/add   { url, lang, kind, daily?, name?, email?, hp }   -> {} (frame: 1 or 0 when the look answered within 4 s:
                                              it plays here, or opens its own site; chat Polish) or e: link | here (with game: { id, name } for a listed game
@@ -34,6 +35,7 @@ import { REASONS } from "./pages.js";
 import { lgRowLang } from "./logicers.js";
 import { isTopic, topicsOn } from "./topics.js";
 import { markPlays } from "./spaces.js";
+import { backStmt } from "./back.js";
 
 export const CAP = { add: 500, report: 2000 };
 
@@ -63,6 +65,7 @@ export async function hit(env, req, b) {
     st(env, "INSERT INTO counts (game, day, country, n) VALUES (?, ?, ?, 1) ON CONFLICT(game, day, country) DO UPDATE SET n = n + 1", game, day, country(req)),
     st(env, "UPDATE games SET hits = hits + 1 WHERE id = ?", game),
     st(env, "INSERT INTO wseen (week, h) VALUES (?, ?) ON CONFLICT(week, h) DO NOTHING", weekOf(), await playHash(env, weekOf(), b.id, game)),
+    await backStmt(env, b.id, game, day),                                // who comes back (chat Fix, 14 Dec 2026; back.js)
   ]);
   return json({ ok: true, counted: true });
 }
@@ -218,6 +221,8 @@ const shape = (env, lang, g, t, crown) => ({
   inside: insideOf(g),                                                  // where it plays inside Play Logicers (chat Inside), else null
   daily: isDaily(g) ? 1 : 0,                                            // a new puzzle every day; 0: any time (chat Beyond: My run skips it)
   rate: g.source === "logicers" ? null : rateOf(g),                     // the average once it shows (chat Hooks), never the number of ratings
+  back: typeof g.back === "number" ? g.back : null,                     // how many in 100 come back to it, once known (chat Fix), never how many players
+  mins: g.mins || null,                                                 // the minutes it takes, once known (chat Fix)
 });
 export async function gamesApi(env, req, url, lang) {
   if (!isLang(lang) || !(await openSet(env)).has(lang)) return bad("nolang", 404);

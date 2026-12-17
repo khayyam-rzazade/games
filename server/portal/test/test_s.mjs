@@ -19,7 +19,7 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
-import { env, get, call, admin, importGames, seedGames, one, rows, resetBrakes, setNow, A, R, _test , flat } from "./lib.mjs";
+import { env, get, call, admin, importGames, seedGames, one, rows, resetBrakes, setNow, A, R, _test , flat, SOON } from "./lib.mjs";
 import { WORDS, word, pluralKey, withN, num } from "../src/words.js";
 import { LANGS, LANG, htmlLang, numTag, pageName } from "../src/langs.js";
 import { SEARCH_MIN, OPEN_AT } from "../src/db.js";
@@ -244,7 +244,7 @@ test("1. the device: the miss rules, the wait, the Escape, the '/' key, and Logi
 /* ==== 2. the 20 languages of wave 3 ==== */
 const PLURAL = /\.(zero|one|two|few|many)$/;
 test("2. the 20 languages: a words file each (in its own language since the words chats, 26-27 Nov 2026), imported, with exactly the plural forms each grammar has", () => {
-  const en = WORDS.en, plain = (o) => Object.keys(o).filter((k) => !PLURAL.test(k) && !k.startsWith("sp."));   // sp.*: chat Lists's words (test_sp_pages.mjs)
+  const en = WORDS.en, plain = (o) => Object.keys(o).filter((k) => !PLURAL.test(k) && !k.startsWith("sp.") && !SOON.has(k));   // sp.*: chat Lists's words (test_sp_pages.mjs)
   const src = fs.readFileSync(path.join(ROOT, "src", "words.js"), "utf8");
   assert.deepEqual(LANGS.filter((l) => l.group === "later").map((l) => l.code).sort(), WAVE3.slice().sort());
   const forms = {};

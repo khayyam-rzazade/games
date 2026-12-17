@@ -91,13 +91,19 @@ export function memberName(x, lang) {
   return { v: s };
 }
 /* a pasted result: its lines kept (a grid of squares is a result), the links taken out (a game's share text often ends with its
-   address), then at most SP.result characters and SP.resultLines lines, no @, no 7 digits in a row, the blocklist */
-export function resultOf(x, lang) {
-  if (typeof x !== "string" || x.length > SP.result * 8) return { e: "field", field: "text" };
+   address), then at most SP.result characters and SP.resultLines lines, no @, no 7 digits in a row, the blocklist.
+   o (chat Score, 16 Dec 2026; results.js): { chars, lines, quiet }: other limits, and with quiet nothing is refused for its words, as
+   nothing of the text is kept or shown: marks that steer a line are taken out instead */
+const STEER = /[\u0000-\u0009\u000B-\u001F\u007F-\u009F\u202A-\u202E\u2066-\u2069]/;
+export function resultOf(x, lang, o) {
+  const chars = (o && o.chars) || SP.result, most = (o && o.lines) || SP.resultLines, quiet = !!(o && o.quiet);
+  if (typeof x !== "string" || x.length > chars * 8) return { e: "field", field: "text" };
   let s = x.normalize("NFC").replace(/\r\n?/g, "\n").replace(/[\u200B\uFEFF]/g, "").replace(/\t/g, " ");
-  if (/[\u0000-\u0009\u000B-\u001F\u007F-\u009F\u202A-\u202E\u2066-\u2069]/.test(s)) return { e: "field", field: "text" };
+  if (quiet) s = s.replace(new RegExp(STEER.source, "g"), "");
+  else if (STEER.test(s)) return { e: "field", field: "text" };
   s = s.replace(LINK_ALL, "").split("\n").map((l) => l.replace(/[^\S\n]+/g, " ").trim()).join("\n").replace(/\n{3,}/g, "\n\n").trim();
-  if (!s || [...s].length > SP.result || s.split("\n").length > SP.resultLines) return { e: "field", field: "text" };
+  if (!s || [...s].length > chars || s.split("\n").length > most) return { e: "field", field: "text" };
+  if (quiet) return { v: s };
   if (/[@\uFF20]/.test(s) || /\p{Nd}{7}/u.test(s)) return { e: "words", field: "text" };
   if (hasLink(s)) return { e: "link", field: "text" };
   if (blockText(s, lang)) return { e: "words", field: "text" };

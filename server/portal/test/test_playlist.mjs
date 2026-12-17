@@ -99,7 +99,7 @@ test("3. the inside page: the playlist's place, Next game's word, and the end of
     const W = (k) => word(L, k).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     const bar = t.split('<header class="in-bar">')[1].split("</header>")[0];
     assert.match(bar, new RegExp(`<a class="run in-run" id="run" data-hit data-game="" hidden><svg[^>]*><use href="[^"]+#i-play"></use></svg><span class="run-w">${W("run")}</span><span class="run-t"></span></a>`), L + ": Next game says its word (the CSS shows it from 768 px)");
-    assert.ok(bar.includes(`<span class="run-done in-run in-fin" role="img" hidden>`) && bar.includes(`<span class="run-w">${W("run_done")}</span>`), L + ": All played today, for the end of a run");
+    assert.ok(bar.includes(`<button class="run-done in-run in-fin" type="button" data-rs-end hidden>`) && bar.includes(`<span class="run-w">${W("run_done")}</span>`), L + ": All played today, for the end of a run");
     const main = t.split('<div class="in-main">')[1];
     const nav = /<nav class="in-q" id="in-q" aria-labelledby="in-q-h" hidden>([\s\S]*?)<\/nav>/.exec(main);
     assert.ok(nav, L + ": the playlist's place, hidden until a run draws it");
@@ -107,7 +107,7 @@ test("3. the inside page: the playlist's place, Next game's word, and the end of
     assert.ok(nav[1].includes(`<h2 class="in-q-h" id="in-q-h"><a class="in-q-to" href="/${L}/"><span class="in-q-name" dir="auto">${W("mine")}</span></a><span class="in-q-n"></span></h2>`), L + ": headed Yours, back to the language (a list's run: its name, back to it)");
     assert.ok(nav[1].includes('<ol class="in-q-l" role="list"></ol>'), "the games: drawn by portal.js");
     assert.ok(nav[1].includes(`<a class="run in-q-go" id="run-q" data-hit data-game="" hidden>`) && nav[1].includes(`<span class="run-w">${W("run")}</span>`), L + ": Next game at the line's end, for the thumb");
-    assert.ok(nav[1].includes(`<span class="run-done in-q-go in-fin" role="img" hidden>`), "and All played today there");
+    assert.ok(nav[1].includes(`<button class="run-done in-q-go in-fin" type="button" data-rs-end hidden>`), "and All played today there (a button since chat Score: the end's sheet)");
     assert.equal((t.match(/class="[^"]*\bin-fin\b/g) || []).length, t.includes('<nav class="in-s"') ? 3 : 2);   // and at the end of the phone's line of more games (chat Stay)
     assert.ok(!/[A-Z][a-z]+ [a-z]+/.test(nav[1].replace(/>[^<]*</g, "><").replace(/ (?:aria-label|title)="[^"]*"/g, "")), "no word in the markup beyond the page's words");
   }

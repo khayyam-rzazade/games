@@ -1,0 +1,11 @@
+[
+  {
+    "name": "Wordle Global",
+    "url": "https://wordle.global/pau",
+    "lang": "pau",
+    "kind": "words",
+    "line": "Guess the hidden word in a few tries.",
+    "daily": 1,
+    "checked": "2026-12-16"
+  }
+]

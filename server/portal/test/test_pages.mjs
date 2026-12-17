@@ -128,7 +128,7 @@ test("a kind page, a game page (VideoGame), More, and a kind with no game", asyn
   assert.doesNotMatch(g.text.replace(/<a class="btn btn-claim[^>]*rel="nofollow"[^>]*>/g, ""), /nofollow/, "only the two claim links say nofollow (chat Links, 6 Dec 2026)");
   /* not claimed: "Your game?" and Claim (chat J, plan 2.20; the address is on the claim page, and on a claimed game's page) */
   assert.match(g.text, /<span class="yours-q-t">¿Es tu juego\?<\/span><\/p>\n<p class="maker-pills"><a class="btn btn-claim" href="\/claim\/\?g=[a-z0-9-]+" rel="nofollow">Reclamar<\/a>/);   // the maker's pills (chat Look)
-  assert.equal((g.text.match(/id="h-same"[\s\S]*?<\/section>/)[0].match(/<li class="tile /g) || []).length, 4, "same kind: four tiles");
+  assert.equal((g.text.match(/id="h-same"[\s\S]*?<\/section>/)[0].match(/<li class="tile /g) || []).length, 6, "same kind: six tiles (chat Fix, F10)");
   assert.match(g.text, /<dialog class="sheet sheet-report"/);
   assert.match(g.text, /<meta name="description" content="Guess the word in six tries">/);
 });

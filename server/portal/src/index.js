@@ -29,6 +29,7 @@
    does; a path with a file extension that is not ours is passed to the static files (a favicon, say).
    POST (JSON):  /api/hit /api/view /api/add /api/report /api/vote (api.js)  /api/miss (search.js)  /api/claim/code /api/claim/check /api/claim/token
                  /api/rate /api/comment /api/comment/report /api/comment/delete (stars.js, chat Hooks)  /admin/comment (admin.js)
+                 /api/time (back.js, chat Fix)    /api/result (results.js, chat Score)
                  /api/maker /api/maker/edit /api/maker/pic (claim.js, pics.js)    /admin/queue /admin/game /admin/act /admin/import
                  /admin/frames /admin/tags /admin/pic /admin/space /admin/icons (admin.js; icons.js)
                  /api/sp/make edit add delete join leave kick table member result report (spaces.js, chat Lists)
@@ -38,12 +39,14 @@ import { json, bad, readJson, brake, isLocal, showNums, showVote } from "./util.
 import { indexNowKey } from "./indexnow.js";
 import { PDL_CHECKED } from "./playdle.js";
 import { rate, comment, commentReport, commentDelete, commentsApi } from "./stars.js";
+import { time } from "./back.js";
+import { result, chartOf } from "./results.js";
 import { ensure, one, all, openSet, langData, wallData, raceData, gameBySlug, gameById, gameData, gameNumbers, makerData, indexable, insideOf, railData, KINDS } from "./db.js";
 import { originOf } from "./check.js";
 import { LANG, isLang, CODES } from "./langs.js";
 import { FULL, bestLang } from "./words.js";
 import { lgRowLang, lgShown, lgOfKind, lgForGame, lgEn, EN_LINE, LG_HOME, LG_GAMES } from "./logicers.js";
-import { todayOf, todayJson } from "./pages.js";
+import { todayOf, todayJson, RACE_TOP } from "./pages.js";
 import { pageWall, pageRace, pageLang, pageKind, pageTopic, pageGame, pageInside, cspInside, setLook, pageAbout, pagePlaydle, pageNotFound, pageAdmin, pageClaim, pageClaimLink, pageMaker, pageMakerPublic, CSP, CSP_PUBLIC, CSP_ADMIN, ASSET, BRIDGE, cspPlay, KIND_MAX } from "./pages.js";
 import { claimCode, claimCheck, claimToken, makerGet, makerEdit, makerPicApi, tokenGame } from "./claim.js";
 import { servePic, PIC_BODY } from "./pics.js";
@@ -52,12 +55,15 @@ import { hit, view, add, report, vote, langsApi, gamesApi, diceApi, countsApi } 
 import { adminQueue, adminGame, adminAct, adminImport, adminFrames, adminTags, adminPic, adminSpace, adminStudio, adminIcons, adminComment } from "./admin.js";
 import { namesApi, miss } from "./search.js";
 import { nightly } from "./cron.js";
+import { gotdKeep, gotdNight, MIDNIGHT } from "./gotd.js";
 import { isTopic, topicsOn, TOPIC_MIN } from "./topics.js";
 import { SP_POSTS, spGet, spFew, spaceRoute, featuredOf, sitemapSpaces } from "./spaces.js";
 
 const SMALL = 8 * 1024, IMPORT = 1024 * 1024, ICONS_BODY = 4 * 1024 * 1024;   // /admin/icons: 40 pictures of 60 KB as base64
 const API_POSTS = { "/api/hit": hit, "/api/view": view, "/api/add": add, "/api/report": report, "/api/vote": vote, "/api/miss": miss,
   "/api/rate": rate, "/api/comment": comment, "/api/comment/report": commentReport, "/api/comment/delete": commentDelete,   // chat Hooks (stars.js)
+  "/api/time": time,                                                    // chat Fix (back.js)
+  "/api/result": result,                                                // chat Score (results.js)
   "/api/claim/code": claimCode, "/api/claim/check": claimCheck, "/api/claim/token": claimToken, "/api/maker": makerGet, "/api/maker/edit": makerEdit, "/api/maker/pic": makerPicApi, ...SP_POSTS };
 const ADMIN_POSTS = { "/admin/queue": adminQueue, "/admin/game": adminGame, "/admin/act": adminAct, "/admin/import": adminImport, "/admin/frames": adminFrames, "/admin/tags": adminTags, "/admin/pic": adminPic, "/admin/space": adminSpace, "/admin/studio": adminStudio, "/admin/icons": adminIcons, "/admin/comment": adminComment };
 const siteOf = (env) => String(env.SITE || "https://play.logicers.com").replace(/\/+$/, "");
@@ -177,6 +183,9 @@ async function langPageData(env, lang, topic) {
     topics: d.topics || [], topicGames: d.topicGames || [], newRow: d.newRow || [], topRow: d.topRow || [] };
 }
 
+/* a language's page and its card on the wall also show the day's game, drawn once, and tomorrow's (chat Score, 16 Dec 2026; gotd.js): d.gotds */
+const dayPageData = async (env, lang) => gotdKeep(env, lang, await langPageData(env, lang));
+
 async function notFound(env, site, lang, open) {
   if (lang && open.has(lang)) {
     const d = await langPageData(env, lang);
@@ -284,8 +293,12 @@ async function page(req, env, ctx, url) {
       const [w, race] = await Promise.all([wallData(env), raceData(env)]);       // the race's first coins on the wall (chat Tail)
       const at = new Map(race.map((r) => [r.code, r.place]));                // the race's order, ties too (8 Dec 2026: one order on the wall)
       w.langs.sort((a, b) => (at.get(a.code) || 1e9) - (at.get(b.code) || 1e9) || b.games - a.games || CODES.indexOf(a.code) - CODES.indexOf(b.code));
-      const en = open.has("en") ? await langPageData(env, "en") : null;          // the visitor's language card starts as English (chat Look, L5)
-      return pub(pageWall({ site, nums, race, langs: w.langs.filter((l) => LANG.has(l.code)), today: w.today, lgHome: "https://logicers.com/", card: en ? todayOf(en) : null }));
+      /* the visitor's language card starts as English (chat Look, L5); the race's first three show their game of the day's coin (chat
+         Fix, F6), as their own pages and /api/<lang>/today say it */
+      const top = race.slice(0, RACE_TOP).map((r) => r.code), codes = [...new Set((open.has("en") ? ["en"] : []).concat(top))];
+      const at3 = Object.fromEntries(await Promise.all(codes.map(async (c) => [c, todayOf(await dayPageData(env, c))])));
+      const tops = Object.fromEntries(top.map((c) => [c, at3[c].gotd]));
+      return pub(pageWall({ site, nums, race, tops, langs: w.langs.filter((l) => LANG.has(l.code)), today: w.today, lgHome: "https://logicers.com/", card: at3.en || null }));
     }
     if (segs[0] === "m" && segs.length === 2) {                             // a maker's page (chat J, plan 2.20)
       const d = await makerData(env, segs[1], url.searchParams.get("l"), open);
@@ -310,7 +323,7 @@ async function page(req, env, ctx, url) {
     if (!open.has(lang)) return redirect(site + "/", 302);
     if (segs.length === 2 && segs[1] === "sitemap.xml") return text(await sitemapLang(env, site, lang), "application/xml; charset=utf-8", "public, max-age=3600");
     const bridge = bridgeOf(env);
-    if (segs.length === 1) return play(env, pageLang(Object.assign({ site, nums, bridge, open: [...open], spaces: await featuredOf(env, lang) }, await langPageData(env, lang))));   // open: for the language button's list; spaces: its featured lists (chat Lists)
+    if (segs.length === 1) return play(env, pageLang(Object.assign({ site, nums, bridge, open: [...open], spaces: await featuredOf(env, lang) }, await dayPageData(env, lang))));   // open: for the language button's list; spaces: its featured lists (chat Lists)
     /* a kind's page, and from the second its numbered pages (chat Links, 6 Dec 2026): /<lang>/<kind>/2/ ... as many as the kind has
        KIND_MAX games for; "/1/" goes to the kind's own address, anything past the last page (or not a number) is a 404 */
     if ((segs.length === 2 || segs.length === 3) && KINDS.includes(segs[1])) {
@@ -343,6 +356,7 @@ async function page(req, env, ctx, url) {
         const lgLang = lgRowLang(lang);
         const gd = await gameData(env, g, lgLang);
         if (g.maker_id) Object.assign(gd, await gameNumbers(env, g));         // a claimed game: its players by day and country
+        gd.chart = await chartOf(env, g.id);                                  // today's results in 7 bars, or yesterday's (chat Score, S4)
         return play(env, pageGame(Object.assign({ site, nums, vote: showVote(env), bridge, lang, lgLang, game: g, lgHome: LG_HOME(lang), lgGame: lgForGame(lang, gd.lg, g.kind) }, gd)),
           200, { noindex: indexable(g) ? null : "noindex, follow" });
       }
@@ -417,7 +431,7 @@ async function handle(req, env, ctx) {
       const code = m[1];
       return cors(await cached(req, env, ctx, async () => {
         if (!LANG.has(code) || !(await openSet(env)).has(code)) return bad("lang", 404);
-        return json(Object.assign({ ok: true }, todayJson(todayOf(await langPageData(env, code)))), 200, { "Cache-Control": "public, max-age=300" });
+        return json(Object.assign({ ok: true }, todayJson(todayOf(await dayPageData(env, code)))), 200, { "Cache-Control": "public, max-age=300" });
       }), origin, env);
     }
     if ((m = /^\/api\/([a-z]{2,3}(?:-[a-z]{4})?)\/names\/?$/.exec(path))) return cors(await cached(req, env, ctx, () => namesApi(env, req, url, m[1])), origin, env);   // search (chat S): kept as the dice is
@@ -444,7 +458,8 @@ export default {
      handler returns; work left in waitUntil alone may be cut soon after the handler ends, and the link check writes
      everything in one batch at its end, so a cut night would keep nothing (general check, 19 Nov 2026). */
   async scheduled(event, env, ctx) {
-    const run = (async () => { try { await ensure(env); await nightly(env); } catch (e) { /* the next night tries again */ } })();
+    const midnight = !!event && event.cron === MIDNIGHT;                    // 00:00 UTC: the game of the day (gotd.js); 02:10: the nightly job
+    const run = (async () => { try { await ensure(env); await (midnight ? gotdNight(env) : nightly(env)); } catch (e) { /* the next night tries again; a page draws a game of the day that is missing */ } })();
     if (ctx && ctx.waitUntil) ctx.waitUntil(run);
     await run;
   },

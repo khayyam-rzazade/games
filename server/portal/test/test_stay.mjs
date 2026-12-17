@@ -69,7 +69,7 @@ test("S1–S3. the inside page: + is Save; the line's Next game, All played and 
   assert.match(t, /<button class="in-sp" type="button" data-sp-add="[^"]+"[^>]*hidden>/, "add to a list: only where the device holds a list");
   const strip = /<nav class="in-s"[\s\S]*?<\/nav>/.exec(t)[0];
   assert.match(strip, /<a class="run in-q-go" id="run-s" data-hit data-game="" hidden>/, "Next game at the line's end");
-  assert.match(strip, /<span class="run-done in-q-go in-fin" role="img" hidden>/);
+  assert.match(strip, /<button class="run-done in-q-go in-fin" type="button" data-rs-end hidden>/);
   assert.match(strip, /<a class="run in-q-go in-dice" data-dice data-hit data-game="" aria-label="[^"]+" title="[^"]+" hidden>/, "and a Random game: never a dead end");
   assert.match(t, /<\/ul>\n<a class="run in-more-dice in-dice" data-dice data-hit/, "the rail's last: a Random game");
   assert.match(/<nav class="in-q" id="in-q"[\s\S]*?<\/nav>/.exec(t)[0], /in-dice/, "and the run's line");

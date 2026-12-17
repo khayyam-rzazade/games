@@ -108,7 +108,7 @@ test("2. one count: the wall's race and numbers count the makers' games as /lang
   assert.ok((await one(e, "SELECT COUNT(*) AS n FROM games WHERE source = 'logicers' AND lang = 'es'")).n > 0, "Spanish has Logicers' own rows");
   const wall = (await get(e, "/")).text;
   /* the wall: the first three as ring tiles ("16 games"), the next as slim rows (the number alone, its words for a screen reader) */
-  const tiles = Object.fromEntries([...wall.matchAll(/<li class="race-e[^"]*" data-lang="([a-z-]+)">[\s\S]*?<span class="race-g" aria-hidden="true">([\d,]+) (games?)<\/span>/g)].map((m) => [m[1], [Number(m[2].replace(/,/g, "")), m[3]]]));
+  const tiles = Object.fromEntries([...wall.matchAll(/<li class="race-e[^"]*" data-lang="([a-z-]+)">[\s\S]*?<span class="race-g">([\d,]+) (games?)<\/span>/g)].map((m) => [m[1], [Number(m[2].replace(/,/g, "")), m[3]]]));
   assert.deepEqual(tiles.es, [16, "games"], "Spanish: the makers' 16, Logicers' own aside");
   assert.deepEqual(tiles.fr, [3, "games"]);
   assert.deepEqual(tiles.is, [1, "game"], "one game: in the race like any other");

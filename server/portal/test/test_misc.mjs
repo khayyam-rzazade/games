@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { DatabaseSync } from "node:sqlite";
-import { _test } from "./lib.mjs";
+import { _test, SOON } from "./lib.mjs";
 import { LANGS, LAUNCH, nameParts, pageName, htmlLang } from "../src/langs.js";
 import { WORDS, KEYS, withN, FULL, PAGE_SET } from "../src/words.js";
 import { linkOk, norm, site, readHead, langOfTag, hostOk } from "../src/check.js";
@@ -28,7 +28,7 @@ test("wrangler.jsonc: every dynamic path reaches the Worker; only /a/* is static
   for (const p of ["/a/portal.css", "/a/portal.3f2a9c1b.js", "/a/icons.svg", "/a/fonts/geologica.woff2"]) assert.ok(!toWorker(p), p + " is a static file");
   assert.deepEqual(pats.filter((x) => x.startsWith("!")), ["!/a/*"]);
   assert.equal(cfg.assets.directory, "../../portal");
-  assert.deepEqual(cfg.triggers.crons, ["10 2 * * *"]);
+  assert.deepEqual(cfg.triggers.crons, ["0 0 * * *", "10 2 * * *"]);   // midnight UTC: the next game of the day (chat Score, 16 Dec 2026); then the nightly job
   assert.ok(cfg.limits.cpu_ms >= 30000 && cfg.limits.cpu_ms <= 300000);
   assert.equal(cfg.observability.enabled, false);
   assert.equal(cfg.d1_databases[0].database_name, "logicers-portal");
@@ -81,7 +81,7 @@ test("the words: every launch file has every English key with its {n} and {lang}
   for (const [code, w] of Object.entries(WORDS)) {
     for (const k of Object.keys(w)) assert.ok(KEYS.includes(k) || /\.(zero|one|two|few|many)$/.test(k), code + ": unknown key " + k);
     /* the 51 keep whole files; a language of wave 4 holds the page set (chat Tail, 30 Nov 2026; its keys: test_tail.mjs) */
-    for (const k of (FULL.has(code) ? KEYS : KEYS.filter((x) => PAGE_SET.includes(x))).filter((x) => !x.startsWith("sp."))) {   // sp.*: chat Lists's words, English until Wl1-Wl3 (test_sp_pages.mjs)
+    for (const k of (FULL.has(code) ? KEYS : KEYS.filter((x) => PAGE_SET.includes(x))).filter((x) => !x.startsWith("sp.") && !(SOON.has(x) && !(x in w)))) {   // sp.*: chat Lists's words, English until Wl1-Wl3 (test_sp_pages.mjs)
       if (/\.(zero|one|two|few|many)$/.test(k)) continue;
       assert.equal(typeof w[k], "string", code + " " + k);
       assert.ok(w[k].trim().length > 0, code + " " + k + " is empty");

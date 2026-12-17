@@ -40,16 +40,58 @@ export const LG_NAMES = {
 };
 const WORD_NAMES = { altitude: "Altitude", lookalike: "Lookalike", passport: "Passport" };
 
+/* each game's one line on its card (chat Fix, 14 Dec 2026, F7), in the row's language: the short line of its card on that language's
+   home, in Logicers' own words (its page's description runs to 110-200 characters, and a word game's is in English only). test_fix.mjs
+   reads them from the homes. */
+export const LG_LINES = {
+  en: {
+    energy: "A real food or drink. How many of another hold the same energy?", hundred: "Of 100 people in the world, how many…?", call: "A real moment from history. What did they do?",
+    cousin: "Which one is the closest relative?", club: "Work out the secret rule. Who gets in?", apart: "Two real events, one in between. Where does it fall?",
+    gets: "A real price. Who gets what out of it?", every: "One real animal. How fast does its heart beat?", o24: "A real animal or country. How many hours a day?",
+    altitude: "A word a letter longer each time. How high can you get?", lookalike: "Same look, different meaning. Spot the trap.", passport: "Where did today's word come from?" },
+  it: {
+    energy: "Un cibo o una bevanda veri. Quanti di un altro hanno la stessa energia?", hundred: "Su 100 persone nel mondo, quante…?",
+    call: "Un momento vero della storia. Cosa hanno fatto?", cousin: "Chi è il parente più stretto?", club: "Scopri la regola segreta. Chi entra?",
+    apart: "Due fatti veri e uno nel mezzo. Dove cade?", gets: "Un prezzo vero. Chi prende cosa?", every: "Un animale vero. Quanto veloce batte il suo cuore?",
+    o24: "Un animale vero o un Paese vero. Quante ore al giorno?", altitude: "Una parola con una lettera in più ogni volta. Fin dove arrivi?",
+    lookalike: "Si somigliano, ma vogliono dire altro. Evita la trappola.", passport: "Da dove viene la parola di oggi?" },
+  tr: {
+    energy: "Gerçek bir yiyecek ya da içecek. Başka birinden kaç tanesi aynı enerjiyi taşır?", hundred: "Dünyadaki 100 kişiden kaçı…?",
+    call: "Tarihten gerçek bir an. Gerçekte ne yaptılar?", cousin: "Hangisi en yakın akraba?", club: "Gizli kuralı bul. Kim içeri girer?",
+    apart: "İki gerçek olay, arada bir üçüncüsü. Nereye düşer?", gets: "Gerçek bir fiyat. Kim ne alıyor?", every: "Gerçek bir hayvan. Kalbi ne kadar hızlı atar?",
+    o24: "Gerçek bir hayvan ya da ülke. Günde kaç saat?", altitude: "Her seferinde bir harf daha uzun bir kelime. Ne kadar yükselebilirsin?",
+    lookalike: "Birbirine benziyor ama anlamı başka. Tuzağa düşme.", passport: "Bugünün kelimesi nereden gelmiş?" },
+  es: {
+    energy: "Un alimento o una bebida reales. ¿Cuánto de otro tiene la misma energía?", hundred: "De 100 personas en el mundo, ¿cuántas…?",
+    call: "Un momento real de la historia. ¿Qué decidió hacer?", cousin: "¿Cuál es el pariente más cercano?", club: "Descubre la regla secreta. ¿Quién entra?",
+    apart: "Dos hechos reales y uno en medio. ¿En qué punto cae?", gets: "Un precio real. ¿Quién recibe qué parte?", every: "Un animal real. ¿Con qué rapidez late su corazón?",
+    o24: "Un animal o un país. ¿Cuántas horas al día?", altitude: "Una palabra con una letra más cada vez. ¿Hasta dónde llegas?",
+    lookalike: "Se parecen, pero significan otra cosa. Evita la trampa.", passport: "¿De dónde viene la palabra de hoy?" },
+  pt: {
+    energy: "Uma comida ou bebida do dia a dia. Que quantidade de outra coisa tem a mesma energia?", hundred: "De cada 100 pessoas no mundo, quantas…?",
+    call: "Um momento real da história. O que a pessoa decidiu fazer?", cousin: "Qual deles é o parente mais próximo?", club: "Descubra a regra secreta. Quem entra?",
+    apart: "Dois acontecimentos reais e um no meio. Em que ponto ele cai?", gets: "Um preço de verdade. Quem fica com cada parte?",
+    every: "Um animal de verdade. Com que rapidez o coração dele bate?", o24: "Um animal ou um país. Quantas horas por dia?",
+    altitude: "Uma palavra com uma letra a mais a cada vez. Até onde você chega?", lookalike: "Parecidas, mas com outro sentido. Fuja da pegadinha.",
+    passport: "De onde vem a palavra de hoje?" },
+  fr: {
+    energy: "Un vrai aliment ou une vraie boisson. Combien d’un autre donnent la même énergie ?", hundred: "Sur 100 personnes dans le monde, combien… ?",
+    call: "Un vrai moment de l’histoire. Qu’a-t-on décidé alors ?", cousin: "Lequel est le parent le plus proche ?", club: "Trouve la règle secrète. Qui entre ?",
+    apart: "Deux vrais événements, et un entre les deux. Où tombe-t-il ?", gets: "Un vrai prix. Qui touche quelle part ?", every: "Un vrai animal. À quelle vitesse bat son cœur ?",
+    o24: "Un vrai animal ou un vrai pays. Combien d’heures par jour ?", altitude: "Un mot d’une lettre de plus à chaque fois. Jusqu’où peux-tu monter ?",
+    lookalike: "Même allure, autre sens. Évite le piège.", passport: "D’où vient le mot du jour ?" },
+};
+
 export function lgUrl(g, lang) {
   if (g.type === "word") return SITE + "/" + g.path + (lang === "en" ? "" : "?lang=" + lang);
   return SITE + "/" + (lang === "en" ? "" : lang + "/") + g.path;
 }
 
-/* every row: { id, family, key, lang, name, url, kind, order } — 12 games × 6 languages */
+/* every row: { id, family, key, lang, name, line, url, kind, order } — 12 games × 6 languages */
 export const LOGICERS = LG_LANGS.flatMap((lang) => LG_GAMES.map((g, i) => ({
   id: "lg-" + g.key + "-" + lang, family: "lg-" + g.key, key: g.key, lang, order: i,
   name: g.type === "word" ? WORD_NAMES[g.key] : LG_NAMES[lang][g.key],
-  url: lgUrl(g, lang), kind: g.kind,
+  line: LG_LINES[lang][g.key], url: lgUrl(g, lang), kind: g.kind,
 })));
 
 /* the row a language page shows: its own language where Logicers has it, else English (with the EN chip) */
@@ -66,7 +108,8 @@ export const lgEn = (lang) => lgRowLang(lang) !== lang;
 export function lgShown(lang, info) {
   info = info || {};
   const rows = lgRow(lang).filter((g) => !info[g.id] || info[g.id].status === "listed")
-    .map((g) => Object.assign({}, g, { today: info[g.id] ? info[g.id].today : 0, week: info[g.id] ? info[g.id].week : 0 }));
+    .map((g) => Object.assign({}, g, { today: info[g.id] ? info[g.id].today : 0, week: info[g.id] ? info[g.id].week : 0,
+      back: info[g.id] ? info[g.id].back : null, mins: info[g.id] ? info[g.id].mins : null }));       // its comeback and minutes (chat Fix)
   if (!lgEn(lang)) return rows;
   return rows.sort((a, b) => (b.key === "club") - (a.key === "club") || b.week - a.week || a.order - b.order);
 }

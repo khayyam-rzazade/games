@@ -96,11 +96,12 @@ export async function namesApi(env, req, url, lang) {
   const lgLang = lgRowLang(lang), d = await langData(env, lang, lgLang);
   const out = lgShown(lang, d.lg).map((g) => [g.id, g.url, g.name, "Logicers", g.kind, lgLogo(g)]);
   /* a seventh place, 1, where the game plays inside Play (chat Playlist, 8 Dec 2026: only those may go into a list); none elsewhere.
-     An eighth, the average, where it shows (chat Hooks, 12 Dec 2026; the seventh is then 1 or 0); never the number of ratings */
+     An eighth, the average, where it shows (chat Hooks, 12 Dec 2026; the seventh is then 1 or 0); never the number of ratings. A ninth
+     and a tenth, its comeback in % and its minutes, where either is known (chat Fix, 14 Dec 2026; what is not known is then null) */
   for (const k of kindOrder(d.byKind)) for (const g of d.byKind[k]) {
     if (!g.slug) continue;
-    const r = rateOf(g), x = [g.id, g.slug, g.name, g.maker || "", g.kind, picUrl(g)];
-    out.push(r !== null ? x.concat([insideOf(g) ? 1 : 0, r]) : x.concat(insideOf(g) ? [1] : []));
+    const r = rateOf(g), x = [g.id, g.slug, g.name, g.maker || "", g.kind, picUrl(g)], back = typeof g.back === "number" ? g.back : null;
+    out.push(back !== null || g.mins ? x.concat([insideOf(g) ? 1 : 0, r, back, g.mins || null]) : r !== null ? x.concat([insideOf(g) ? 1 : 0, r]) : x.concat(insideOf(g) ? [1] : []));
   }
   return json({ ok: true, lang, games: out }, 200, { "Cache-Control": "public, max-age=300, s-maxage=300" });
 }

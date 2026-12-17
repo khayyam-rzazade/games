@@ -370,7 +370,7 @@ test("5. My run and the dice: portal.js's run-next block opens a game inside in 
   /* the same text is what the page runs: the dice and the run use openAs, and the bar uses paintInside */
   assert.match(src, /openAs\(a, \{ url: p\[1\], inside: p\[2\] \|\| "" \}, false\)/, "the dice");
   assert.match(src, /openAs\(a, next\);/, "My run, and Next game on the inside page");
-  assert.match(src, /put\("portal\.run", JSON\.stringify\(\{ lang: LANG, day: today, list: list \}\)\)/, "the language page keeps the run for the inside page");
+  assert.match(src, /put\("portal\.run", JSON\.stringify\(\{ lang: LANG, day: today, list: list, tm: tmOf\(\) \}\)\)/, "the language page keeps the run for the inside page (and tomorrow's game: chat Score)");
   assert.match(src, /\/\^#run\$\/\.test\(window\.location\.hash\)/, "Next game only in a run");
   assert.match(src, /li\.setAttribute\("data-inside", g\.inside\)/, "Yours tiles keep it for My run");
 });

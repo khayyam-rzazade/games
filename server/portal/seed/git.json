@@ -1,0 +1,12 @@
+[
+  {
+    "name": "Not Wordle Gitksan",
+    "url": "https://gitksan-wordle.mothertongues.org/",
+    "lang": "git",
+    "kind": "words",
+    "line": "Guess the hidden word in a few tries.",
+    "daily": 1,
+    "maker": "Aidan Pine",
+    "checked": "2026-12-16"
+  }
+]

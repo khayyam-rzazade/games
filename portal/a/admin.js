@@ -449,6 +449,10 @@
       lineBox.appendChild(count);
       fs.appendChild(lineBox);
       fs.appendChild(dBox);                                  // under the line, the whole width
+      /* how the results players paste are read (chat Score, 16 Dec 2026): most of a game's first five say it; a change here drops what was
+         read another way */
+      var fRes = select("res", ["", "tries", "time", "points"], function (v) { return { "": "Not known yet (the first five say it)", tries: "Tries: fewer is better", time: "Time: less is better", points: "Points or %: more is better" }[v]; }, c.res || "");
+      fs.appendChild(field("Results pasted here", fRes, true));
       /* a game that has been on the list keeps its address unless the admin key changes it (a page the weekly run opens
          could ask it to point the game elsewhere) */
       if (role !== "admin" && c.listed_at) { fUrl.readOnly = true; fUrl.setAttribute("aria-readonly", "true"); fUrl.title = "Only the admin key changes the address of a listed game."; }
@@ -459,7 +463,7 @@
     var acts = el("div", "card-acts");
     var fields = function () {
       if (lg) return undefined;
-      var out = {}, f = { kind: fKind.value, lang: fLang.value, name: fName.value.trim(), maker: fMaker.value.trim(), line: fLine.value.trim(), url: fUrl.value.trim() };
+      var out = {}, f = { kind: fKind.value, lang: fLang.value, name: fName.value.trim(), maker: fMaker.value.trim(), line: fLine.value.trim(), url: fUrl.value.trim(), res: fRes.value };
       Object.keys(f).forEach(function (x) { if (f[x] !== (c[x] || "")) out[x] = f[x]; });
       var dv = fDaily.checked ? 1 : 0;
       if (dv !== (c.daily === 0 ? 0 : 1)) out.daily = dv;

@@ -164,7 +164,7 @@ test("6. the place keeps the line of \"by Logicers\": \"#9\" alone, then a small
   assert.match(css, /\.top-lang \.place\.place-tight \{ margin-inline-start: 4px; \} \.top-lang \.brand-by\.brand-by-sm, \.top-lang \.place\.place-sm \{ font-size: 11px; \}/);
 });
 
-test("7. no tone or accent mark drawn by another font than its letter: a Latin, Cyrillic or Greek page whose words need a mark Geologica lacks takes the system font (Hokkien, Hakka)", () => {
+test("7. no tone or accent mark drawn by another font than its letter: a Latin, Cyrillic or Greek page whose words need a mark Geologica lacks takes the system font (Hokkien, Hakka; since chat R, 16 Dec 2026, six more)", () => {
   const css = fs.readFileSync(path.join(ROOT, "..", "..", "portal", "a", "portal.css"), "utf8");
   const ranges = [...css.matchAll(/font-family: "Geologica";[^}]*unicode-range: ([^;]+);/g)].flatMap(([, r]) => r.split(",").map((x) => x.trim().slice(2).split("-").map((h) => parseInt(h, 16))));
   assert.ok(ranges.length > 10, "Geologica's ranges read");
@@ -172,12 +172,14 @@ test("7. no tone or accent mark drawn by another font than its letter: a Latin, 
   const rule = /\n(html:lang\([a-z-]+\) body\.pl(?:, html:lang\([a-z-]+\) body\.pl)*) \{ font-family: var\(--f-sys\); \}/.exec(css);
   assert.ok(rule, "the rule");
   const sys = new Set([...rule[1].matchAll(/lang\(([a-z-]+)\)/g)].map((m) => m[1]));
-  assert.deepEqual([...sys].sort(), ["hak", "nan"]);
+  assert.deepEqual([...sys].sort(), ["com", "git", "gn", "grc", "hak", "ik", "nan", "str"]);
+  /* the line under a letter (U+0331) is in the extra file, with ʉ alone: under any other letter it is another font's */
+  const other = (l, m) => !inGeo(m) || (m === 0x331 && l !== 0x289);
   const need = [];
   for (const l of LANGS) {
     const w = JSON.parse(fs.readFileSync(path.join(ROOT, "words", l.code + ".json"), "utf8"));
     for (const v of Object.values(w)) for (const m of String(v).normalize("NFC").matchAll(/(\p{L})(\p{Mn}+)/gu))
-      if (inGeo(m[1].codePointAt(0)) && [...m[2]].some((c) => !inGeo(c.codePointAt(0)))) need.push(l.code);
+      if (inGeo(m[1].codePointAt(0)) && [...m[2]].some((c) => other(m[1].codePointAt(0), c.codePointAt(0)))) need.push(l.code);
   }
   assert.deepEqual([...new Set(need)].filter((c) => !sys.has(c)), [], "a page whose marks Geologica lacks, and its text is still in Geologica");
   assert.ok(need.includes("nan") && need.includes("hak"), "Hokkien and Hakka need it (their words have a̍ ô͘ ṳ̂)");

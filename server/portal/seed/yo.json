@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Wordle Yorùbá",
+    "url": "https://wordle.global/yo",
+    "lang": "yo",
+    "kind": "words",
+    "line": "Wá ọ̀rọ̀ òní ní ìgbìyànjú mẹ́fà.",
+    "maker": "Wordle Global",
+    "daily": 1,
+    "checked": "2026-12-16"
+  },
+  {
+    "name": "Save the Balloon",
+    "url": "https://africancherry.com/games-save-the-balloon/",
+    "lang": "yo",
+    "kind": "words",
+    "line": "Yan lẹ́tà láti rí ọ̀rọ̀ tó farasin.",
+    "maker": "African Cherry",
+    "daily": 0,
+    "checked": "2026-12-16"
+  },
+  {
+    "name": "Word Scrambler",
+    "url": "https://africancherry.com/games-word-scrambler/",
+    "lang": "yo",
+    "kind": "words",
+    "line": "To àwọn lẹ́tà láti ṣe ọ̀rọ̀ tó tọ́.",
+    "maker": "African Cherry",
+    "daily": 0,
+    "checked": "2026-12-16"
+  }
+]

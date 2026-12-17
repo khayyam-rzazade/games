@@ -23,6 +23,10 @@
         Logicers' own games are checked by test/test_logicers.mjs, not here; nor are the games made in the Studio (source "studio",
         chat Own, 7 Dec 2026): the Studio's list says whether they live (studio_in.js, the part "studio" below), and their
         game pages may not be framed, so a look at them would read the frame wrong.
+     2a who comes back and how long a game takes (chat Fix, 14 Dec 2026; back.js backNight): rows not touched for 42 days go, then
+        games.back and games.mins from what is left
+     2a' the pasted results of more than 30 days ago go (chat Score, 16 Dec 2026; results.js resultsNight). The game of the day has a
+        cron of its own, at midnight UTC (gotd.js)
      2b yesterday's last places of the race (by its plays; chat Look, 12 Dec 2026): kept two days, for the arrows of today
      3  numbers jump: a game whose day (yesterday, UTC) passed 100 players and ten times its average of the 7 days before
         gets a "jump" card, made left for Khayyam; nothing changes on the page (plan 2.8)
@@ -54,6 +58,8 @@ import { spacesTidy } from "./spaces.js";
 import { linkCheck } from "./check.js";
 import { wantsIcon, fetchIcon, iconStmts } from "./icons.js";
 import { MISS } from "./search.js";
+import { backNight } from "./back.js";
+import { resultsNight } from "./results.js";
 import { pingIndexNow, indexNowKey, siteOf } from "./indexnow.js";
 
 export const NIGHT = { checks: 300, parallel: 6, deadAfter: 3, keepDone: 90, top: 50, jumpMin: 100, jumpTimes: 10, keepSender: 90, icons: 60,
@@ -305,6 +311,10 @@ export async function nightly(env, o) {
     }
     if (stmts.length) await env.DB.batch(stmts);
   });
+
+  /* who comes back to each game, and its minutes (chat Fix, 14 Dec 2026; back.js): games.back and games.mins */
+  await part("back", async () => { out.back = await backNight(env, today); });
+  await part("results", async () => { out.results = await resultsNight(env, today); });   // chat Score (results.js): 30 days
 
   /* yesterday's last places of the race (chat Look, 12 Dec 2026; db.js keepPlaces): the ▲ and ▼ of today compare with them */
   await part("places", async () => { out.places = await keepPlaces(env, today); });

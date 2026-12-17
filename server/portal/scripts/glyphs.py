@@ -23,12 +23,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PORTAL = os.path.dirname(HERE)
 FONTS = os.path.join(PORTAL, "..", "..", "portal", "a", "fonts")
 OUT = os.path.join(PORTAL, "src", "glyphs.js")
-FILES = ["latin", "latin-ext", "cyrillic", "cyrillic-ext", "greek", "vietnamese", "extra"]   # extra: ʻ ɣ ʋ ṭ ṣ ԥ (scripts/fontextra.py, chat Tail)
+FILES = ["latin", "latin-ext", "cyrillic", "cyrillic-ext", "greek", "vietnamese", "extra"]   # extra: ʻ ɣ ʋ ṭ ṣ ԥ ʉ ̱ Ἀ ἑ (scripts/fontextra.py, chats Tail and R)
+VERSION = {"extra": "v2"}     # the others are v1 (chat R, 16 Dec 2026)
 SCALE = 1000 / 2000          # Geologica has 2000 units to the em; the table keeps 1000
 
 faces = []
 for f in FILES:
-    t = TTFont(os.path.join(FONTS, f"geologica-{f}.v1.woff2"))
+    t = TTFont(os.path.join(FONTS, f"geologica-{f}.{VERSION.get(f, 'v1')}.woff2"))
     assert t["head"].unitsPerEm == 2000, f
     cmap = set(t.getBestCmap())
     t.flavor = None
@@ -39,6 +40,8 @@ def face_of(ch):
     for f, cmap, face in faces:
         if ord(ch) in cmap: return face
     return None
+
+def holds(face, ch): return any(face is x and ord(ch) in cmap for _f, cmap, x in faces)
 
 class Pen:
     """one glyph's outline as a short SVG path: relative moves, integer thousandths of an em, y down"""
@@ -98,7 +101,7 @@ def shape(text, weight, track=0.0, tnum=False):
     """[advance, [[glyph, x], ...]] for text, or None when a letter is not in Geologica"""
     runs, cur = [], None
     for ch in text:
-        fc = face_of(ch) if not ch.isspace() else (cur[0] if cur else faces[0][2])
+        fc = face_of(ch) if not ch.isspace() or not cur or not holds(cur[0], ch) else cur[0]   # a space stays in the run's file where that has one (the extra file has none: Nʉmʉ Tekwapʉ̱)
         if fc is None: return None
         if cur and cur[0] is fc: cur[1].append(ch)
         else: cur = (fc, [ch]); runs.append(cur)

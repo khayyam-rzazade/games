@@ -100,6 +100,11 @@
                   .rate-s .rate-b (a star, role radio) .rate-avg .rate-v  form#rate-f.rate-f .fld-cm .rate-t .fld-cmn .rate-n .rate-row
                   .rate-send .rate-err  ol#cms.cms > li.cm (.cm-h .cm-n .cm-d .cm-t .cm-acts .cm-b .cm-flag .cm-del .cm-thanks)
                   .cms-more)  dialog#sheet-rate.sheet-rate (.rs-g .rs-c .rs-logo .rs-l .rs-h .rs-s .rs-b .rs-thanks .rs-next)
+     score        (chat Score, 16 Dec 2026) in that sheet (.is-read: a result is in): .rs-p (.rs-ok .rs-say .rs-v .rs-better; .rs-paste,
+                  data-rs-paste; .rs-f .rs-f-l .rs-t, the field; .rs-err, data-e) .rs-rb (the chart) .rs-tm (.rs-tm-c .rs-tm-w .rs-tm-t)
+                  .rs-end (.rs-share .rs-dice)   the chart: .rb .rb-h .rb-l (ol) .rb-i (li; data-a, data-b; .is-me, .is-0) .rb-n .rb-p .rb-v
+                  on a game's page #res-c.rb-game   the Today card at five: .is-five .td-share (data-day-share) .td-share-t .td-five
+                  .td-tm (tomorrow's coin, blurred; data-tm, data-kind, data-n) .td-next .td-next-t
                   .gr (the ring of today's five: .gr-svg .gr-s .gr-t; .td-k, .run-gr, .in-gr) .td-done .td-done-t .td-dice  .row-auto
                   (New and Top)  .mine-sp (a device's list in Yours' line)
      templates    template#tpl-tile (one tile, for the Yours row and the kind page's More)
@@ -115,7 +120,7 @@
    data-cm-del, data-cms-more, data-of. Icon i-rate (a star) since chat Hooks. */
 import { LANGS, LANG, htmlLang, numTag, nameParts, pageName, byEndonym } from "./langs.js";
 import { WORDS, wordsOf, word, num, aroundN, withN, fill, OWN_WORDS, isEnglish, pluralTag } from "./words.js";
-import { KINDS, picUrl, lgLogo, NUM_DAYS, indexable, SEARCH_MIN, insideOf, RACE_MIN, isDaily, isStudio, frameSrc, studioMaker, rateOf, RATE_SHOW } from "./db.js";
+import { KINDS, picUrl, lgLogo, NUM_DAYS, indexable, SEARCH_MIN, insideOf, RACE_MIN, isDaily, isStudio, frameSrc, studioMaker, rateOf, RATE_SHOW, rowApart } from "./db.js";
 import { ring, dayAdd, utcDay, LOOKS, LOOK_DEFAULT, setLook, getLook } from "./util.js";
 import { lgEn, lgInside } from "./logicers.js";
 import { HUBS, PDL_CHECKED, PDL_CHECKED_TEXT } from "./playdle.js";
@@ -124,7 +129,7 @@ import { rowSpaces } from "./space_pages.js";
 import { badgeSvg } from "./badge.js";
 
 /* the static files under /a/, with the start of their SHA-256 as a stamp (npm run stamp writes this line; a test checks it) */
-export const ASSET = { css: "/a/portal.css?v=0839b8bc41", js: "/a/portal.js?v=2338dc5319", admin: "/a/admin.js?v=f1af0f7ed8", icons: "/a/icons.svg?v=db0c23e332", icon: "/a/icon.svg?v=adb3f8129b", maker: "/a/maker.js?v=d4a82c78a6", space: "/a/space.js?v=f712eb6dc1", spaceCss: "/a/space.css?v=303febdbe5" };
+export const ASSET = { css: "/a/portal.css?v=2f9c8418d7", js: "/a/portal.js?v=f504d9fb3e", admin: "/a/admin.js?v=1dd4725576", icons: "/a/icons.svg?v=ebdcc8a7cb", icon: "/a/icon.svg?v=adb3f8129b", maker: "/a/maker.js?v=ff49824607", space: "/a/space.js?v=f712eb6dc1", spaceCss: "/a/space.css?v=303febdbe5", day: "/a/day.js?v=9ef5412101" };
 /* how many tiles a row shows before More (the rest is on the kind page) */
 export const ROW_MAX = 12;
 /* how many tiles a kind page shows before its More button (portal.js asks /api/<lang>/games for the rest): full lines at
@@ -176,7 +181,8 @@ export function coinLetters(name) {
   return (a + b).toUpperCase();
 }
 /* the face: the letters (.cl) and the kind's small icon (.ck); cls marks where it is drawn */
-export const coinFace = (name, kind, cls) => `<span class="cl${cls ? " " + cls : ""}" aria-hidden="true" dir="auto">${esc(coinLetters(name))}</span>${icon("k-" + (KINDS.includes(kind) ? kind : "other"), "ck")}`;
+export const coinCl = (name, cls) => `<span class="cl${cls ? " " + cls : ""}" aria-hidden="true" dir="auto">${esc(coinLetters(name))}</span>`;
+export const coinFace = (name, kind, cls) => `${coinCl(name, cls)}${icon("k-" + (KINDS.includes(kind) ? kind : "other"), "ck")}`;
 
 /* The inside page (chat Inside, 27 Nov 2026; /<lang>/g/<slug>/play/) shows one game in a frame: its CSP lets in that game's origin
    and nothing else (a game that moved on its own site: the origin the look ended on too, db.js games.frame_at). The page loads
@@ -294,13 +300,16 @@ const enKeys = (lang) => (lang === "en" ? [] : [...new Set(Object.keys(WORDS.en)
 /* what portal.js gets on every page (and maker.js on the claim pages and the form: own names their words). pr: the locale whose
    plural rules pick the language's forms ("" where CLDR has none); enk: the plural keys that are English here (chat Tail) */
 function pageData(d, more, own) {
-  return Object.assign({ lang: d.lang, site: d.site, page: d.page, words: pageWords(d.lang, own), contact: CONTACT, tag: htmlLang(d.lang), nt: numTag(d.lang),
+  return Object.assign({ lang: d.lang, site: d.site, page: d.page, words: pageWords(d.lang, own), contact: CONTACT, tag: htmlLang(d.lang), nt: numTag(d.lang), ot: ownTag(d.lang), dp: dayPattern(d.lang),
     pr: pluralTag(d.lang) || "", enk: enKeys(d.lang), nums: d.nums === false ? 0 : 1 }, more || {});
 }
 /* Lists (chat Look, 7 Dec 2026): what portal.js needs to load space.js and space.css when a list's sheet is asked for on a page
    with Play's tiles (New list, add to a list), and the one sentence of Play's own words those sheets may show there
    ("Some of these words can't be used here."; the claim and maker words stay off the public pages' words, test_n) */
 const spLoad = (L) => ({ js: ASSET.space, css: ASSET.spaceCss, e: word(L, "maker.e_blocked") });
+/* the day as a picture (chat Score, S5): what portal.js needs to load day.js when a device has played five, the page's name in its two
+   parts, and how Logicers writes a Logicer number in the page's language */
+const dayLoad = (d) => ({ js: ASSET.day, name: nameParts(d.lang), nf: meOf(d).nf });
 /* The numbers are counted and, for now, not shown (Khayyam, 21 Nov 2026; util.js showNums; plan 2.8). A page whose data says
    nums: false is drawn as on a day with nobody: every "today", "in all" and "players today" it was given is 0, so each coin
    shows its picture, no line of players is written, and nothing on the page or in its source says how few came. A claimed
@@ -364,15 +373,30 @@ export function wallLine(langs, tag, href) {
 }
 /* the claim (Khayyam, 11 Dec 2026: if it is the biggest, the home page must say so; claude/play-shape-11dec.md, Decided 3). Checked on
    11 Dec 2026: Play 4,482 games, Alldle 3,618, Today's Dailies 2,559, DLES.gg 1,302. The numbers routine checks it each week against
-   Alldle; if a list passes Play, it becomes "One of the world's biggest lists of daily games". Never "most languages": Wordles of the
-   World has more (158). English, on the wall, in its description and in its og description. */
+   Alldle; if a list passes Play, it becomes "One of the world's biggest lists of daily games". English, on the wall, in its description
+   and in its og description. */
 export const CLAIM = "The world's biggest list of daily games";
+/* "in the most languages" (Khayyam, 16 Dec 2026; claude/play-langs-16dec.md, R2): only from this many open languages, the number under
+   the claim. Wordles of the World, the list with the most, had 158 on 16 Dec 2026 (its page: rwmpelstilzchen.gitlab.io/wordles); the
+   weekly check reads its number too, and if it grows this becomes its number + 1. */
+export const MOST_LANGS_FROM = 159;
+export const claimOf = (langs) => CLAIM + (langs >= MOST_LANGS_FROM ? ", in the most languages" : "");      // in the h1 "in the" stays together: a phone's line starts with it
 /* "Most played today" on the wall (chat Look, L5; the ranking: db.js raceRank): the first RACE_TOP as ring tiles, then RACE_ROWS slim
    rows in two columns, a Search field over every language (the language sheet's matcher, portal.js langsFind), and More (/langs/) */
 export const RACE_TOP = 3, RACE_ROWS = 10;
-/* a place won or lost since yesterday: ▲ or ▼ and the places, nothing where it did not move or yesterday is not known */
-const raceMove = (r) => (r.move ? `<span class="race-mv ${r.move > 0 ? "is-up" : "is-down"}">${icon(r.move > 0 ? "i-gain" : "i-loss")}<span class="vh">${r.move > 0 ? "up" : "down"} </span>${esc(num("en", Math.abs(r.move)))}</span>` : "");
+/* a place won or lost since yesterday: ▲ or ▼ and the places, nothing where it did not move, yesterday is not known or it moved more
+   than MOVE_MAX places */
+const MOVE_MAX = 10;                  // a longer way is a thin day, not news: no arrow (chat Fix, 14 Dec 2026, F6)
+const raceMove = (r) => (r.move && Math.abs(r.move) <= MOVE_MAX ? `<span class="race-mv ${r.move > 0 ? "is-up" : "is-down"}">${icon(r.move > 0 ? "i-gain" : "i-loss")}<span class="vh">${r.move > 0 ? "up" : "down"} </span>${esc(num("en", Math.abs(r.move)))}</span>` : "");
 const gamesN = (n) => `${esc(num("en", n))} ${n === 1 ? "game" : "games"}`;
+/* one of the first three (chat Fix, F6): a box with everything in it: its place and arrow, its game of the day's coin, its name, its games */
+function raceTop(r, g) {
+  const l = LANG.get(r.code);
+  return `<li class="race-e ${ring(r.code)}${r.place === 1 ? " race-one" : ""}" data-lang="${r.code}"><a class="race-a" href="/${r.code}/">`
+    + `<span class="race-t"><span class="race-p"><span class="vh">#</span>${esc(num("en", r.place))}</span>${raceMove(r)}</span>`
+    + (g ? `<span class="tile td-coin race-c-g ${ring(g.id)}" aria-hidden="true"><span class="tile-a">${cardIcon(g, { now: true })}</span></span>` : "")
+    + `<span class="race-name" lang="${esc(htmlLang(r.code))}" dir="${l.dir}">${esc(l.endonym)}</span><span class="race-g">${gamesN(r.n)}</span></a></li>`;
+}
 function raceSlim(r) {
   const l = LANG.get(r.code);
   return `<li class="race-row" data-lang="${r.code}"><a class="race-row-a" href="/${r.code}/"><span class="race-row-p">${esc(num("en", r.place))}</span><span class="race-row-t" lang="${esc(htmlLang(r.code))}" dir="${l.dir}">${esc(l.endonym)}</span>${raceMove(r)}<span class="race-row-n" aria-label="${gamesN(r.n)}">${esc(num("en", r.n))}</span></a></li>`;
@@ -385,7 +409,7 @@ function rowRace(d) {
 <div class="row-top row-top-c"><h2 class="row-h" id="h-race">Most played today</h2><a class="row-pill" href="/langs/" aria-label="More languages">More${icon("i-more", "ico-flip")}</a></div>
 <label class="find-fld lang-find wall-find">${icon("i-search", "find-i")}<span class="vh">Search</span><input class="wall-q" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="Search" dir="auto"></label>
 ${race.length ? `<ol class="race race-top" role="list">
-${race.slice(0, RACE_TOP).map(raceCoin).join("\n")}
+${race.slice(0, RACE_TOP).map((r) => raceTop(r, (d.tops || {})[r.code])).join("\n")}
 </ol>` : ""}
 ${race.length > RACE_TOP ? `<ol class="race-rows" role="list" start="${RACE_TOP + 1}">
 ${race.slice(RACE_TOP, RACE_TOP + RACE_ROWS).map(raceSlim).join("\n")}
@@ -480,14 +504,15 @@ export function tile(d, g, o) {
   const ins = o.lg ? lgIn : g.inside || insideOf(g);
   const open = o.lg ? (lgIn ? `href="${esc(lgIn)}" data-hit` : `href="${esc(g.url)}" target="_blank" rel="noopener" data-hit`)
     : `href="/${esc(g.lang || L)}/g/${esc(g.slug)}/"`;
+  const now = !o.lg && !!d.load && d.load.n-- > 0;                       // one of the page's first cards: its icon loads at once (F1)
   return `<li class="${cls.join(" ")} gc" data-game="${esc(g.id)}" data-kind="${esc(g.kind)}"${ins ? ` data-inside="${esc(ins)}"` : ""}${o.lg ? ` data-url="${esc(g.url)}"` : ""}${isDaily(g) ? "" : " data-any"}>`
-    + `<a class="tile-a gc-i" ${open} tabindex="-1" aria-hidden="true">${cardIcon(g, o)}</a>`
+    + `<a class="tile-a gc-i" ${open} tabindex="-1" aria-hidden="true">${cardIcon(g, now ? { now } : o)}</a>`
     + `<div class="gc-b"><p class="gc-h"><a class="tile-name" ${open} dir="auto"${en}>${esc(g.name)}</a>`
     + (o.en ? `<span class="gc-pill gc-en" lang="en">${T(L, "en_chip")}</span>` : "")
     + (!o.lg && g.isNew ? `<span class="gc-pill">${T(L, "new")}</span>` : "")
     + (!o.lg && g.crown ? `<span class="gc-crown" role="img" aria-label="${T(L, "gotw")}" title="${T(L, "gotw")}">${icon("i-crown")}</span>` : "")
-    + (!o.lg ? rateTag(L, rateOf(g)) : "")
-    + `</p>${g.line ? `<p class="gc-l" dir="auto">${esc(g.line)}</p>` : ""}</div>`
+    + numTags(L, o.lg ? null : rateOf(g), g)
+    + `</p>${g.line ? `<p class="gc-l" dir="auto"${en}>${esc(g.line)}</p>` : ""}</div>`
     + cardGo(L, g, ins, o.lg ? lgIn : null)
     + `</li>`;
 }
@@ -498,18 +523,37 @@ export function rateText(L, v) {
   try { return new Intl.NumberFormat(numTag(L), { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(v); } catch (e) { return Number(v).toFixed(1); }
 }
 const rateTag = (L, v, cls) => (v === null || v === undefined ? "" : `<span class="gc-rate${cls ? " " + cls : ""}" dir="ltr">${icon("i-rate")}<span class="gc-rate-v">${esc(rateText(L, v))}</span></span>`);
+/* ---- who comes back and how long it takes (chat Fix, 14 Dec 2026; claude/play-best-14dec.md F8, F9; back.js), beside the stars: ↺ and
+   the % of a game's players who played it on a second day (named by the word back), then "~3 min", said by Intl (portal.js says it again
+   on the device, whose Intl may know the language better). Nothing while too few have played; never how many. ---- */
+export function pctText(L, n) { try { return new Intl.NumberFormat(numTag(L), { style: "percent", maximumFractionDigits: 0 }).format(n / 100); } catch (e) { return n + "%"; } }
+export function minsText(L, n) {
+  if (L === "en" || intlTag(L) !== "en") { try { return "~" + new Intl.NumberFormat(ownTag(L), { style: "unit", unit: "minute", unitDisplay: "short" }).format(n); } catch (e) { /* min */ } }
+  return "~" + num(L, n) + " min";
+}
+const backOf = (g) => (typeof g.back === "number" ? g.back : null);
+export const backText = (L, n) => word(L, "back").replace("{p}", pctText(L, n));
+const backTag = (L, n) => `<span class="gc-back" role="img"${enOf(L, "back")} aria-label="${esc(backText(L, n))}" title="${esc(backText(L, n))}" dir="ltr">${icon("i-again")}<span class="gc-back-v">${esc(pctText(L, n))}</span></span>`;
+const minsTag = (L, n) => `<span class="gc-mins" data-mins="${n}" dir="auto">${esc(minsText(L, n))}</span>`;
+const numTags = (L, avg, g) => (avg === null && backOf(g) === null && !g.mins ? ""
+  : `<span class="gc-nums">${rateTag(L, avg)}${backOf(g) === null ? "" : backTag(L, g.back)}${g.mins ? minsTag(L, g.mins) : ""}</span>`);
 /* the card's button: ▶ where it plays inside Play, ↗ where it opens on its own site; both count a play */
 function cardGo(L, g, ins, lgIn) {
   if (ins) return `<a class="gc-go" href="${esc(ins)}" data-hit aria-label="${T(L, "play")} ${esc(g.name)}" title="${T(L, "play")}">${icon("i-play")}</a>`;
   if (!g.url) return "";
   return `<a class="gc-go gc-out" href="${esc(g.url)}" target="_blank" rel="noopener" data-hit aria-label="${T(L, "open_site")}: ${esc(g.name)}" title="${T(L, "open_site")}">${icon("i-out")}</a>`;
 }
-/* the card's icon: the maker's logo or the game's own icon (both a picture on our own address, /p/), Logicers' drawing, or the letters */
+/* the card's icon: the maker's logo or the game's own icon (both a picture on our own address, /p/), Logicers' drawing, or the letters.
+   Chat Fix, 14 Dec 2026 (F1): a picture always has its letters under it (class ov: portal.js adds ov-in once the picture is in, and the
+   letters go), so a slow or broken one shows letters, never an empty square. o.now: it loads at once (a page's first CARDS_NOW cards,
+   the Today card); o.high: the one that loads first (the game of the day's). */
+export const CARDS_NOW = 8;
+const firstCards = (d) => { d.load = { n: CARDS_NOW }; return d; };
 export function cardIcon(g, o) {
   const k = o && o.lg ? lgLogo(g) : null, u = o && o.lg ? null : picUrl(g);
   if (k) return `<svg class="tile-logo tile-logo-lg" aria-hidden="true" focusable="false"><use href="${ASSET.icons}#lg-${k}"></use></svg>`;
-  if (u) return `<img class="tile-logo" src="${esc(u)}" alt="" width="52" height="52" loading="lazy" decoding="async">`;
-  return `<span class="tile-l" aria-hidden="true" dir="auto">${esc(coinLetters(g.name))}</span>`;
+  const l = `<span class="tile-l" aria-hidden="true" dir="auto">${esc(coinLetters(g.name))}</span>`;
+  return u ? `${l}<img class="tile-logo ov" src="${esc(u)}" alt="" width="52" height="52" loading="${o && o.now ? "eager" : "lazy"}"${o && o.high ? ' fetchpriority="high"' : ""} decoding="async">` : l;
 }
 export function coinTile(d, g, o) {
   o = o || {};
@@ -523,7 +567,7 @@ export function coinTile(d, g, o) {
   }
   const today = g.today || 0, n = num(d.lang, today);
   if (!today) cls.push("is-0");
-  const logo = tileLogo(g, o);
+  const logo = tileLogo(g, o), zero = `<span class="tile-zero tile-l" aria-hidden="true" dir="auto">${esc(coinLetters(g.name))}</span>`;
   const en = o.en ? ' lang="en"' : "";
   /* Logicers' own play inside Play, in this tab (chat Stay, 9 Dec 2026, D1); their own address stays on the tile (data-url) for My run */
   const lgIn = o.lg ? lgInside(d.lang, g) : null;
@@ -535,7 +579,7 @@ export function coinTile(d, g, o) {
     + (!o.lg && g.isNew ? `<span class="tile-badge">${T(d.lang, "new")}</span>` : "")
     + (o.en ? `<span class="tile-chip" lang="en">${T(d.lang, "en_chip")}</span>` : "")
     + (!o.lg && g.crown ? icon("i-crown", "tile-crown-i") : "")
-    + (logo || icon("k-" + g.kind, "tile-kind") + `<span class="tile-zero tile-l" aria-hidden="true" dir="auto">${esc(coinLetters(g.name))}</span>`)
+    + (logo ? (o.lg ? "" : zero) + logo : icon("k-" + g.kind, "tile-kind") + zero)
     + `<span class="tile-n${today ? numCls(n) : ""}" data-count="today" aria-hidden="true">${today ? esc(n) : ""}</span>`
     + `<span class="vh"><span class="tile-vn">${o.lg ? T(d.lang, "play") + " " : ""}<span${en}>${esc(g.name)}</span></span>${!o.lg && g.crown ? `<span class="tile-gotw">, ${T(d.lang, "gotw")}</span>` : ""}<span data-count-label="today">${today ? ", " + esc(withN(d.lang, "today_n", today)) : ""}</span></span>`
     + `</a>`
@@ -548,7 +592,7 @@ export function coinTile(d, g, o) {
 function tileLogo(g, o) {
   const k = o.lg ? lgLogo(g) : null, u = o.lg ? null : picUrl(g);
   if (k) return `<svg class="tile-logo tile-logo-lg" aria-hidden="true" focusable="false"><use href="${ASSET.icons}#lg-${k}"></use></svg>`;
-  if (u) return `<img class="tile-logo" src="${esc(u)}" alt="" width="64" height="64" loading="lazy" decoding="async">`;
+  if (u) return `<img class="tile-logo ov" src="${esc(u)}" alt="" width="64" height="64" loading="lazy" decoding="async">`;   // its letters under it (coinTile)
   return "";
 }
 /* the template portal.js fills (Yours, More): the coin goes to the game's page; for a Logicers game portal.js makes it play */
@@ -561,7 +605,7 @@ function runFix(L) {
    In Yours' line the card shows as its icon alone, a 44 px coin (portal.css .row-mine); portal.js makes the icon its link there. */
 function tplTile(d) {
   const L = d.lang;
-  return `<template id="tpl-tile"><li class="tile" data-game="" data-kind=""><a class="tile-a gc-i" href="" tabindex="-1" aria-hidden="true"><img class="tile-logo" alt="" width="52" height="52" decoding="async" hidden><svg class="tile-logo tile-logo-lg" aria-hidden="true" focusable="false" hidden><use href=""></use></svg><span class="tile-l" aria-hidden="true" dir="auto"></span></a><div class="gc-b"><p class="gc-h"><a class="tile-name" href="" dir="auto"></a><span class="gc-pill gc-en" lang="en" hidden>${T(L, "en_chip")}</span><span class="gc-pill gc-new" hidden>${T(L, "new")}</span><span class="gc-crown" role="img" aria-label="${T(L, "gotw")}" title="${T(L, "gotw")}" hidden>${icon("i-crown")}</span><span class="gc-rate" dir="ltr" hidden>${icon("i-rate")}<span class="gc-rate-v"></span></span></p><p class="gc-l" dir="auto" hidden></p></div><a class="gc-go" href="" data-hit data-play="${T(L, "play")}" data-out="${T(L, "open_site")}">${icon("i-play", "card-go-p")}${icon("i-out", "card-go-o")}</a></li></template>`;
+  return `<template id="tpl-tile"><li class="tile" data-game="" data-kind=""><a class="tile-a gc-i" href="" tabindex="-1" aria-hidden="true"><span class="tile-l" aria-hidden="true" dir="auto"></span><img class="tile-logo ov" alt="" width="52" height="52" decoding="async" hidden><svg class="tile-logo tile-logo-lg" aria-hidden="true" focusable="false" hidden><use href=""></use></svg></a><div class="gc-b"><p class="gc-h"><a class="tile-name" href="" dir="auto"></a><span class="gc-pill gc-en" lang="en" hidden>${T(L, "en_chip")}</span><span class="gc-pill gc-new" hidden>${T(L, "new")}</span><span class="gc-crown" role="img" aria-label="${T(L, "gotw")}" title="${T(L, "gotw")}" hidden>${icon("i-crown")}</span><span class="gc-nums"><span class="gc-rate" dir="ltr" hidden>${icon("i-rate")}<span class="gc-rate-v"></span></span><span class="gc-back" role="img"${enOf(L, "back")} dir="ltr" hidden>${icon("i-again")}<span class="gc-back-v"></span></span><span class="gc-mins" dir="auto" hidden></span></span></p><p class="gc-l" dir="auto" hidden></p></div><a class="gc-go" href="" data-hit data-play="${T(L, "play")}" data-out="${T(L, "open_site")}">${icon("i-play", "card-go-p")}${icon("i-out", "card-go-o")}</a></li></template>`;
 }
 /* a row's head: its name, and More at the end. href: the name is a link to that page (a kind's row: its kind page, chat X,
    23 Nov 2026), so every kind page is reached from its language's page even when the row is short and has no More, and a
@@ -648,15 +692,37 @@ ${shown.map((g) => tile(d, g)).join("\n")}
 }
 /* ---- the Today card (chat Look, 12 Dec 2026; claude/play-shape-11dec.md L3) ----
    The game of the day: one per language and UTC day, the same for everyone, drawn by the day's number from the first GOTD_POOL games
-   in the page's order (the kinds' rows, ROW_MAX each) that play inside Play and are daily. None plays here: the first listed game
-   (its button is ↗). gotdOf(d, day) -> the game, or null for a language with no game of the makers'. */
-export const GOTD_POOL = 30, RUN_N = 5, SMALL_LANG = 6;
+   in the page's order (the kinds' rows, ROW_MAX each) that play inside Play and are daily; where GOTD_PICS of those or more have a logo
+   or an icon, those alone (chat Fix, 14 Dec 2026, F2: the day's game has its picture). None plays here: the first listed game (its
+   button is ↗). Chat Score, 16 Dec 2026 (Khayyam: "once a day, at midnight UTC, from the same 30 games"): the page's order moves with
+   every play, and the draw moved with it (9 games in one day), so each day's draw is made once and kept (gotd.js), and d.gotds has
+   them, { day: the game's id }. A game drawn on one of the days before waits until the others of the pool have had theirs.
+     gotdPool(d)            the games a draw is made from
+     gotdDraw(d, day, kept) one day's draw (kept: the draws of the days before), or null for a language with no game of the makers'
+     gotdOf(d, day)         the day's game: the kept one while it is on the list, else a draw
+     nextOf(d, gotd)        tomorrow's game, where it is drawn and is not today's (S6) */
+export const GOTD_POOL = 30, GOTD_PICS = 5, RUN_N = 5, SMALL_LANG = 6;
 export const dayNumber = (day) => Math.floor(Date.parse(day + "T00:00:00Z") / 864e5);
 export const pageOrder = (byKind) => kindOrder(byKind).flatMap((k) => byKind[k].slice(0, ROW_MAX));
+export function gotdPool(d) {
+  const here = pageOrder(d.byKind).filter((g) => insideOf(g) && isDaily(g)), pics = here.filter((g) => picUrl(g));
+  return (pics.length >= GOTD_PICS ? pics : here).slice(0, GOTD_POOL);
+}
+export function gotdDraw(d, day, kept) {
+  const pool = gotdPool(d), had = new Set();
+  if (!pool.length) return pageOrder(d.byKind)[0] || null;
+  for (let i = 1; i < pool.length; i++) had.add((kept || {})[dayAdd(day, -i)]);      // at most all but one: there is always one left
+  const left = pool.filter((g) => !had.has(g.id));
+  return left[dayNumber(day) % left.length];
+}
+export const listedOf = (d, id) => (id ? KINDS.reduce((f, k) => f || d.byKind[k].find((g) => g.id === id), null) || null : null);
 export function gotdOf(d, day) {
-  const order = pageOrder(d.byKind), pool = order.filter((g) => insideOf(g) && isDaily(g)).slice(0, GOTD_POOL);
-  if (!pool.length) return order[0] || null;
-  return pool[dayNumber(day || utcDay()) % pool.length];
+  day = day || utcDay();
+  return listedOf(d, d.gotds && d.gotds[day]) || gotdDraw(d, day, d.gotds);
+}
+export function nextOf(d, gotd) {
+  const g = listedOf(d, d.gotds && d.gotds[dayAdd(d.day || utcDay(), 1)]);
+  return g && (!gotd || g.id !== gotd.id) ? g : null;
 }
 /* today's run as the page draws it before portal.js knows Yours: the game of the day, Logicers' own first game (where Logicers has the
    language), then the first game that plays here of each kind's row in order, RUN_N in all (portal.js runList keeps this order and puts
@@ -671,14 +737,46 @@ export function runOf(d, gotd) {
   }
   return out.slice(0, RUN_N);
 }
-/* "today" and the date in the page's language, from Intl alone (no word of ours); portal.js says them again on the device */
+/* "today" and a day ("14 dic") in the page's language, from Intl where it knows the language. Chat Fix, 14 Dec 2026 (F3): the Worker's
+   Intl lists languages it holds no words for (az, kk, uz: "today" and a raw "M12 14") and does not know many others, and both came out
+   English. So each is asked once: where its "today" is the English one the page says td.today (a word of ours), and where its days are
+   the English ones, or hold a pattern's letter, a day is written in digits, in the language's own order (dayPattern). */
 const intlTag = (L) => { try { return Intl.DateTimeFormat.supportedLocalesOf([htmlLang(L)]).length ? htmlLang(L) : "en"; } catch (e) { return "en"; } };
+/* the language itself with its own digits, for words that are its own (a month, "min"): numTag may name a neighbour whose numbers it
+   writes (Neapolitan's are Italian's), and the neighbour's words are not its words */
+const ownTag = (L) => htmlLang(L) + (LANG.get(L) && LANG.get(L).nu ? "-u-nu-" + LANG.get(L).nu : "");
+/* the order of a day and its month in digits: the month first where the language writes it so (CLDR's short and long dates; the small
+   languages of China and the Philippines as their neighbours), a dot between them where its countries write one, else a slash */
+const MONTH_FIRST = new Set("en fil ceb ilo hil war bcl pam zu xh ee or chr nv ja ko zh-hans zh-hant yue nan hak wuu hu eu lt mn ne sah cv ps si bo dz".split(" "));
+const DOTTED = new Set(("de no fi lv ru pl uk da ro he az bg et kk ka cs hr sr sk sl ko hu lt is fo lb gsw bar nds csb szl hsb rm se kl vro sq mk bs be hy ku la "
+  + "mn uz ky tg tk tt ba cv ce os ab sah av kbd xal bua mdf myv udm kv").split(" "));
+export const dayPattern = (L) => (MONTH_FIRST.has(L) ? ["m", "d"] : ["d", "m"]).join(DOTTED.has(L) ? "." : "/");
+const DAY_O = { day: "numeric", month: "short", timeZone: "UTC" };
+const knows = new Map();                                                  // L -> { rel, day }: does this Intl say them in the language?
+export function intlKnows(L) {
+  if (knows.has(L)) return knows.get(L);
+  const tag = intlTag(L), k = { rel: L === "en", day: L === "en" };
+  if (tag !== "en") {
+    try { k.rel = new Intl.RelativeTimeFormat(tag, { numeric: "auto" }).format(0, "day") !== "today"; } catch (e) { /* not known */ }
+    try {
+      const f = new Intl.DateTimeFormat(tag, DAY_O), en = new Intl.DateTimeFormat("en", DAY_O);
+      const year = Array.from({ length: 12 }, (_, i) => Date.UTC(2026, i, 14)), said = year.map((t) => f.format(t));
+      k.day = !said.some((s) => /M\d/.test(s)) && said.some((s, i) => s !== en.format(year[i]));
+    } catch (e) { /* not known */ }
+  }
+  knows.set(L, k);
+  return k;
+}
+/* a day of the year, as the page writes it, with the language's own digits */
+export function dayText(L, t) {
+  const at = new Date(t);
+  if (intlKnows(L).day) { try { return new Intl.DateTimeFormat(ownTag(L), DAY_O).format(at); } catch (e) { /* digits */ } }
+  return dayPattern(L).replace(/[dm]/g, (c) => num(L, c === "d" ? at.getUTCDate() : at.getUTCMonth() + 1));
+}
 export function todayWords(L, day) {
-  const tag = intlTag(L), t = new Date(day + "T12:00:00Z");
-  let rel = "today", date = day;
-  try { rel = new Intl.RelativeTimeFormat(tag, { numeric: "auto" }).format(0, "day"); } catch (e) { /* English */ }
-  try { date = new Intl.DateTimeFormat(tag, { day: "numeric", month: "short", timeZone: "UTC" }).format(t); } catch (e) { /* the day */ }
-  return { rel, date };
+  let rel = word(L, "td.today"), own = false;
+  if (intlKnows(L).rel) { try { rel = new Intl.RelativeTimeFormat(intlTag(L), { numeric: "auto" }).format(0, "day"); own = true; } catch (e) { /* our word */ } }
+  return { rel, date: dayText(L, day + "T12:00:00Z"), en: !own && isEnglish(L, "td.today") };
 }
 /* ---- the ring of today's five (chat Hooks, 12 Dec 2026; claude/play-shape-11dec.md H5; Claude's call: the daily goal is today's five,
    RUN_N, the Today card's number) ----
@@ -695,22 +793,27 @@ export function goalRing(L, cls) {
 function runCoin(d, g) {
   const L = d.lang, lgIn = g.lg ? lgInside(L, g) : null, ins = g.lg ? lgIn : insideOf(g);
   const href = ins ? ins + "#run" : g.url, out = ins ? "" : ' target="_blank" rel="noopener"';
-  return `<li class="tile td-coin ${ring(g.id)}${g.lg ? " tile-lg" : ""}" data-game="${esc(g.id)}" data-kind="${esc(g.kind)}"${ins ? ` data-inside="${esc(ins)}"` : ""} data-url="${esc(g.url)}"><a class="td-coin-a tile-a" href="${esc(href)}"${out} data-hit aria-label="${T(L, "play")} ${esc(g.name)}" title="${esc(g.name)}">${cardIcon(g, { lg: g.lg })}</a><span class="tile-name" hidden>${esc(g.name)}</span></li>`;
+  return `<li class="tile td-coin ${ring(g.id)}${g.lg ? " tile-lg" : ""}" data-game="${esc(g.id)}" data-kind="${esc(g.kind)}"${ins ? ` data-inside="${esc(ins)}"` : ""} data-url="${esc(g.url)}"><a class="td-coin-a tile-a" href="${esc(href)}"${out} data-hit aria-label="${T(L, "play")} ${esc(g.name)}" title="${esc(g.name)}">${cardIcon(g, { lg: g.lg, now: true })}</a><span class="tile-name" hidden>${esc(g.name)}</span></li>`;
 }
-function todayCard(d, gotd, run) {
+/* At five (chat Score, 16 Dec 2026; claude/play-best-14dec.md S5, S6) the card is the day's end, in the same room, so nothing moves:
+   Share (the day as a picture: portal.js shareDay, day.js) takes Play's place once the day's game is played, a Random game takes Save's,
+   and the line of coins says All played today, and under it Tomorrow with the time left, beside tomorrow's game of the day, its coin
+   blurred (next: nextOf). Drawn hidden here; portal.js paintFive shows it on a device that played five. */
+function todayCard(d, gotd, run, next) {
   if (!gotd) return "";
   const L = d.lang, day = d.day || utcDay(), w = todayWords(L, day), ins = insideOf(gotd);
+  const roll = (d.dice || 0) - KINDS.reduce((n, k) => n + d.byKind[k].filter((g) => !isDaily(g)).length, 0) > 1;      // a Random game: from two daily games (db.js DICE_DAILY, portal.js diceInit)
   const href = ins ? ins + "#run" : gotd.url, out = ins ? "" : ' target="_blank" rel="noopener"';
-  return `<section class="td-c" id="td-c" aria-labelledby="td-h" data-day="${esc(day)}" data-tag="${esc(intlTag(L))}">
-<div class="td-top"><p class="td-d"><span class="td-rel">${esc(w.rel)}</span><span class="td-sep" aria-hidden="true">·</span><time class="td-date" datetime="${esc(day)}">${esc(w.date)}</time></p><p class="td-left" id="td-left">${icon("i-clock")}<span class="td-left-t" dir="ltr"></span></p></div>
+  return `<section class="td-c" id="td-c" aria-labelledby="td-h" data-day="${esc(day)}" data-tag="${esc(ownTag(L))}">
+<div class="td-top"><p class="td-d"><span class="td-rel"${w.en ? ' lang="en"' : ""}>${esc(w.rel)}</span><span class="td-sep" aria-hidden="true">·</span><time class="td-date" datetime="${esc(day)}">${esc(w.date)}</time></p><p class="td-left" id="td-left">${icon("i-clock")}<span class="td-left-t" dir="auto"></span></p></div>
 <div class="tile td-g ${ring(gotd.id)}" data-game="${esc(gotd.id)}" data-kind="${esc(gotd.kind)}"${ins ? ` data-inside="${esc(ins)}"` : ""} data-url="${esc(gotd.url)}">
-<a class="tile-a td-i" href="/${esc(L)}/g/${esc(gotd.slug)}/" tabindex="-1" aria-hidden="true">${cardIcon(gotd, {})}</a>
+<a class="tile-a td-i" href="/${esc(L)}/g/${esc(gotd.slug)}/" tabindex="-1" aria-hidden="true">${cardIcon(gotd, { now: true, high: true })}</a>
 <div class="td-b"><h2 class="td-n" id="td-h"><a class="tile-name" href="/${esc(L)}/g/${esc(gotd.slug)}/" dir="auto">${esc(gotd.name)}</a></h2>${gotd.line ? `<p class="td-l" dir="auto">${esc(gotd.line)}</p>` : ""}</div>
 </div>
-<div class="td-acts"><a class="td-play" id="td-play" href="${esc(href)}"${out} data-hit data-game="${esc(gotd.id)}">${icon(ins ? "i-play" : "i-out")}<span>${T(L, "play")}</span></a><button class="td-save" type="button" aria-pressed="false" aria-label="${T(L, "star")}" title="${T(L, "star")}" data-star="${esc(gotd.id)}">${icon("i-star")}</button></div>
+<div class="td-acts"><a class="td-play" id="td-play" href="${esc(href)}"${out} data-hit data-game="${esc(gotd.id)}">${icon(ins ? "i-play" : "i-out")}<span>${T(L, "play")}</span></a><button class="td-save" type="button" aria-pressed="false" aria-label="${T(L, "star")}" title="${T(L, "star")}" data-star="${esc(gotd.id)}">${icon("i-star")}</button><button class="td-share" type="button" data-day-share aria-label="${T(L, "sp.share")}"${enOf(L, "sp.share")} hidden>${icon("i-share")}<span class="td-share-t">${T(L, "sp.share")}</span></button>${roll ? `<a class="td-dice dice-fin" data-dice data-hit data-game="" aria-label="${T(L, "dice")}" title="${T(L, "dice")}" hidden>${icon("i-dice")}</a>` : ""}</div>
 <div class="td-run"${run.length > 1 ? "" : " hidden"}><ol class="td-coins" id="td-coins" role="list" data-ids="${esc(run.slice(1).map((g) => g.id).join(","))}">
 ${run.slice(1).map((g) => runCoin(d, g)).join("\n")}
-</ol><p class="td-done" id="td-done" hidden><span class="td-done-t">${T(L, "run_done")}</span><a class="td-dice dice-fin" data-dice data-hit data-game="" aria-label="${T(L, "dice")}" title="${T(L, "dice")}" hidden>${icon("i-dice")}</a></p>${goalRing(L, "td-k")}</div>
+</ol><div class="td-five" id="td-five" hidden>${next ? `<span class="td-tm ${ring(next.id)}" aria-hidden="true" data-tm="${esc(next.id)}" data-kind="${esc(next.kind)}" data-n="${esc(next.name)}">${cardIcon(next)}</span>` : ""}<p class="td-done" id="td-done"><span class="td-done-t">${T(L, "run_done")}</span><span class="td-next"><span${enOf(L, "tomorrow")}>${T(L, "tomorrow")}</span> <b class="td-next-t" dir="auto"></b></span></p></div>${goalRing(L, "td-k")}</div>
 </section>`;
 }
 function rowWanted(d, kinds) {
@@ -915,7 +1018,7 @@ function langCard(t) {
   return `<section class="td-c lc" id="lc" data-lang="${esc(t.code)}" aria-labelledby="lc-h">
 <div class="lc-top"><h2 class="lc-h" id="lc-h"><a class="lc-a" href="/${esc(t.code)}/" lang="${esc(htmlLang(t.code))}" dir="${l.dir}"><span class="brand-play">${getLook() === "rings" ? ringLetters(play) : esc(play)}</span> <span class="lc-rest">${esc(rest)}</span></a></h2><p class="lc-place"${t.place ? "" : " hidden"}><b class="lc-place-n">#${esc(num("en", t.place || 0))}</b> <span class="lc-rel">${esc(w.rel)}</span></p></div>
 <ul class="lc-icons td-coins" role="list">
-${t.icons.map((x) => `<li class="tile td-coin ${ring(x.id)}"><span class="tile-a" aria-hidden="true">${cardIcon(x, {})}</span></li>`).join("\n")}
+${t.icons.map((x) => `<li class="tile td-coin ${ring(x.id)}"><span class="tile-a" aria-hidden="true">${cardIcon(x, { now: true })}</span></li>`).join("\n")}
 </ul>
 <div class="td-acts"><a class="td-play lc-play" href="${esc(href)}"${out} data-hit data-game="${esc(g.id)}">${icon(ins ? "i-play" : "i-out")}<span>Play</span></a><a class="td-save lc-dice" data-lc-dice data-hit data-game="" aria-label="${T("en", "dice")}" title="${T("en", "dice")}" aria-disabled="true">${icon("i-dice")}</a></div>
 </section>`;
@@ -926,9 +1029,10 @@ export function pageWall(d) {
   d = quiet(d);
   d = Object.assign({}, d, { lang: "en", wall: true, page: "wall" });
   const langs = d.langs.map((x) => Object.assign({}, x, LANG.get(x.code))), L = langs.filter((l) => (l.games || 0) > 0), total = L.reduce((n, l) => n + l.games, 0);
+  const claim = claimOf(L.length);
   const body = `${headerWall(d)}
 <main class="main main-wall">
-<h1 class="claim">${esc(CLAIM)}</h1>
+<h1 class="claim">${esc(claim).replace(", in the ", ", in&nbsp;the ")}</h1>
 ${total ? `<div class="wall-nums" id="brand-n"><p class="wall-num"><b class="wall-num-n" data-games>${esc(num("en", total))}</b><span class="wall-num-w">${total === 1 ? "game" : "games"}</span></p><span class="wall-sep" aria-hidden="true"></span><p class="wall-num"><b class="wall-num-n" data-langs>${esc(num("en", L.length))}</b><span class="wall-num-w">${L.length === 1 ? "language" : "languages"}</span></p></div>` : ""}
 ${todayLine("en", d.today, "all")}
 ${langCard(d.card)}
@@ -936,7 +1040,7 @@ ${rowRace(d)}
 </main>
 ${footer(d)}
 ${sheetAdd(d)}`;
-  return doc({ lang: "en", cls: "pl-wall", title: "Play Logicers", canonical: d.site + "/", desc: CLAIM + ": words, numbers, maps and more, one page for each language.",
+  return doc({ lang: "en", cls: "pl-wall", title: "Play Logicers", canonical: d.site + "/", desc: claim + ": words, numbers, maps and more, one page for each language.",
     jsonld: graph([itemList("Play Logicers", langs.map((l) => ({ url: d.site + "/" + l.code + "/", name: pageName(l.code) }))), webSite(d)]),
     body, data: pageData(d, { langs: langs.map((l) => l.code), card: d.card ? d.card.code : "" }) });
 }
@@ -952,21 +1056,25 @@ export function pageLang(d) {
   const kinds = kindOrder(d.byKind), n = kinds.reduce((s, k) => s + d.byKind[k].length, 0), small = n < SMALL_LANG;
   const wanted = KINDS.filter((k) => !d.byKind[k].length);
   const name = pageName(d.lang), endonym = LANG.get(d.lang).endonym;
-  const gotd = gotdOf(d, d.day), run = runOf(d, gotd);
+  firstCards(d);
+  /* no game twice on one screen (chat Fix, F5): the kinds' rows keep their first cards free of what New and Top show above them */
+  const auto = small ? "" : rowAuto(d, "new", T(d.lang, "new"), d.newRow) + rowAuto(d, "top", T(d.lang, "top"), d.topRow);
+  const above = new Set(small ? [] : (d.newRow || []).concat(d.topRow || []).map((g) => g.id)), byRow = Object.fromEntries(KINDS.map((k) => [k, rowApart(d.byKind[k], above)]));
+  const gotd = gotdOf(d, d.day), run = runOf(Object.assign({}, d, { byKind: byRow }), gotd);
   const rows = small ? (n ? `<section class="row row-all" aria-labelledby="h-all">
 <h2 class="vh" id="h-all">${esc(name)}</h2>
 <ul class="tiles gcs-all" role="list">
 ${pageOrder(d.byKind).map((g) => tile(d, g)).join("\n")}
 </ul>
-</section>` : "") : kinds.map((k) => rowKind(d, k, d.byKind[k], ROW_MAX)).join("\n");
+</section>` : "") : kinds.map((k) => rowKind(d, k, byRow[k], ROW_MAX)).join("\n");
   const body = `${headerLang(d)}
 <main class="main main-lang${small ? " main-small" : ""}">
-${todayCard(d, gotd, run)}
+${todayCard(d, gotd, run, nextOf(d, gotd))}
 ${rowMine(d)}
 ${rowSpaces(d)}
 ${topicChips(d, d.topics)}
 ${rowLg(d)}
-${small ? "" : rowAuto(d, "new", T(d.lang, "new"), d.newRow) + rowAuto(d, "top", T(d.lang, "top"), d.topRow)}
+${auto}
 ${rows}
 ${rowWanted(d, wanted)}
 ${googleLine(withMore(d.lang, "seo.lede", word(d.lang, "seo.lede"), d.anyNotDaily))}
@@ -978,10 +1086,10 @@ ${sheetLangs(d)}
 ${sheetFind(d)}
 ${tplTile(d)}`;
   const lists = [itemList(word(d.lang, "from_logicers"), d.lgRow.map((g) => ({ url: g.url, name: g.name })))]
-    .concat(kinds.map((k) => itemList(word(d.lang, "cat." + k), d.byKind[k].slice(0, ROW_MAX).map((g) => ({ url: gameUrl(d, g), name: g.name })))));
+    .concat(kinds.map((k) => itemList(word(d.lang, "cat." + k), byRow[k].slice(0, ROW_MAX).map((g) => ({ url: gameUrl(d, g), name: g.name })))));
   return doc({ lang: d.lang, cls: "pl-lang", title: word(d.lang, "seo.daily") + " · " + name, canonical: d.site + "/" + d.lang + "/",
     desc: withMore(d.lang, "seo.desc", word(d.lang, "seo.desc").replace("{lang}", endonym), d.anyNotDaily), jsonld: graph(lists), body,
-    data: pageData(d, { lgLang: d.lgLang, me: meOf(d), sp: spLoad(d.lang), gotd: gotd ? gotd.id : "", runN: RUN_N }) });
+    data: pageData(d, { lgLang: d.lgLang, me: meOf(d), sp: spLoad(d.lang), gotd: gotd ? gotd.id : "", runN: RUN_N, day: dayLoad(d) }) });
 }
 /* the line for Google (chat Look, L3): at the foot of a language's and a kind's page, quiet; the words are the page's line as before */
 const googleLine = (text, cls) => `<p class="lede lede-foot${cls ? " " + cls : ""}">${esc(text)}</p>`;
@@ -1011,7 +1119,7 @@ function kindCount(L, n) {
 export function pageKind(d) {
   d = quiet(d);
   const pg = d.pg > 1 ? d.pg : 1;
-  d = Object.assign({}, d, { page: "kind", pg });
+  d = firstCards(Object.assign({}, d, { page: "kind", pg }));
   const games = d.byKind[d.kind], from = (pg - 1) * KIND_MAX, shown = games.slice(from, from + KIND_MAX), any = anyNotDaily(games);   // a kind with a game that is not daily: "and more" (chat Beyond)
   const kpath = (n) => `/${d.lang}/${d.kind}/${n > 1 ? n + "/" : ""}`;
   const next = from + KIND_MAX < games.length
@@ -1056,7 +1164,7 @@ ${tplTile(d)}`;
 export function pageTopic(d) {
   d = quiet(d);
   const pg = d.pg > 1 ? d.pg : 1, t = d.topic, L = d.lang;
-  d = Object.assign({}, d, { page: "kind", pg });
+  d = firstCards(Object.assign({}, d, { page: "kind", pg }));
   const games = d.topicGames, from = (pg - 1) * KIND_MAX, shown = games.slice(from, from + KIND_MAX), any = anyNotDaily(games);
   const tpath = (n) => `/${L}/${t}/${n > 1 ? n + "/" : ""}`;
   const next = from + KIND_MAX < games.length
@@ -1100,9 +1208,20 @@ function makerPills(d, g, inside) {
    and Persian ؟, and the Greek one, written ; (U+037E, which NFC turns into ;) (chat Q, 23 Nov 2026) */
 export const QMARK = /^[^?？؟;\u037E]*[?？؟;\u037E]/;
 export const yoursQ = (L) => { const s = word(L, "yours_q"), m = QMARK.exec(s); return (m ? m[0] : s).trim(); };
+/* a game's page, under its buttons (chat Fix, 14 Dec 2026, F10): one line of what is known of it, each part only once it is: the stars'
+   average, how many in 100 come back (the word back), its minutes; then its address, as people write it */
+function gameFacts(L, g) {
+  const avg = rateOf(g), b = backOf(g);
+  const part = (cls, hidden, inner) => `<span class="game-fact ${cls}"${hidden ? " hidden" : ""}>${inner}</span>`;
+  return `<p class="game-facts"${avg === null && b === null && !g.mins ? " hidden" : ""}>`
+    + part("game-fact-rate", avg === null, `${icon("i-rate")}<b class="game-fact-v">${esc(rateText(L, avg))}</b>`)
+    + (b === null ? "" : part("game-fact-back", false, `${icon("i-again")}<span${enOf(L, "back")}>${esc(backText(L, b))}</span>`))
+    + (g.mins ? part("game-fact-mins", false, `${icon("i-clock")}${minsTag(L, g.mins)}`) : "") + `</p>`;
+}
+export const siteText = (u) => { try { const x = new URL(u); return x.hostname.replace(/^www\./, "") + x.pathname.replace(/\/+$/, ""); } catch (e) { return String(u || ""); } };
 export function pageGame(d) {
   d = quiet(d);
-  d = Object.assign({}, d, { page: "game" });
+  d = firstCards(Object.assign({}, d, { page: "game" }));
   const g = d.game, L = d.lang, pic = picUrl(g), mk = g.maker_id && d.maker ? d.maker : null, sk = studioMaker(g);
   /* where its site allows a frame and nobody turned it off, Play and the big coin open the game inside this page (same tab); the
      small arrow beside Play always opens the game's own site in a new tab (chat Inside, 27 Nov 2026) */
@@ -1112,7 +1231,7 @@ export function pageGame(d) {
 <article class="game ${ring(g.id)}${d.crown ? " is-crown" : ""}" data-game="${esc(g.id)}" data-kind="${esc(g.kind)}">
 <div class="game-body">
 <div class="game-top">
-<a class="game-icon${pic ? " has-pic" : ""}" href="${esc(inside || g.url)}"${out} data-hit tabindex="-1" aria-hidden="true">${d.crown ? icon("i-crown", "game-crown") : ""}${pic ? `<img class="game-logo" src="${esc(pic)}" alt="" width="72" height="72" decoding="async">` : `<span class="tile-l" dir="auto">${esc(coinLetters(g.name))}</span>`}</a>
+<a class="game-icon${pic ? " has-pic" : ""}" href="${esc(inside || g.url)}"${out} data-hit tabindex="-1" aria-hidden="true">${d.crown ? icon("i-crown", "game-crown") : ""}<span class="tile-l" dir="auto">${esc(coinLetters(g.name))}</span>${pic ? `<img class="game-logo ov" src="${esc(pic)}" alt="" width="72" height="72" fetchpriority="high" decoding="async">` : ""}</a>
 <div class="game-head">
 <h1 class="game-name" dir="auto">${esc(g.name)}</h1>
 ${d.crown ? `<p class="game-gotw">${icon("i-crown")}<span>${T(L, "gotw")}</span></p>` : ""}
@@ -1122,7 +1241,7 @@ ${d.crown ? `<p class="game-gotw">${icon("i-crown")}<span>${T(L, "gotw")}</span>
 </div>
 </div>
 ${g.line ? `<p class="game-line">${esc(g.line)}</p>` : ""}
-${isDaily(g) ? "" : `<p class="game-any"${enOf(L, "anytime")}>${T(L, "anytime")}</p>\n`}<p class="game-nums"${d.today || d.all ? "" : " hidden"}>${numBlock(L, "today_n", d.today, "today")} ${numBlock(L, "total_n", d.all, "all")}</p>
+${"" /* the game's picture goes here, 16:10, under the one-liner (claude/play-best-14dec.md, P4) */}${isDaily(g) ? "" : `<p class="game-any"${enOf(L, "anytime")}>${T(L, "anytime")}</p>\n`}<p class="game-nums"${d.today || d.all ? "" : " hidden"}>${numBlock(L, "today_n", d.today, "today")} ${numBlock(L, "total_n", d.all, "all")}</p>
 <div class="game-acts">
 <a class="btn btn-play" href="${esc(inside || g.url)}"${out} data-hit>${icon(inside ? "i-play" : "i-out")}<span>${T(L, "play")}</span></a>
 ${inside ? `<a class="btn-site" href="${esc(g.url)}" target="_blank" rel="noopener" data-hit aria-label="${T(L, "open_site")}" title="${T(L, "open_site")}">${icon("i-out")}</a>` : ""}
@@ -1130,8 +1249,11 @@ ${d.vote ? `<button class="btn btn-vote" type="button" data-vote="${esc(g.id)}" 
 <button class="tile-star game-star" type="button" aria-pressed="false" aria-label="${T(L, "star")}" data-star="${esc(g.id)}">${icon("i-star")}</button>
 ${inside ? `<button class="game-star game-sp" type="button" data-sp-add="${esc(g.id)}" aria-label="${T(L, "sp.lists")}" title="${T(L, "sp.lists")}" hidden>${icon("i-list")}</button>` : ""}
 </div>
+${gameFacts(L, g)}
+<p class="game-at"><a class="game-site" href="${esc(g.url)}" target="_blank" rel="noopener" data-hit>${icon("i-globe")}<span class="game-site-t" dir="ltr">${esc(siteText(g.url))}</span></a></p>
 </div>
 </article>
+${chartCard(d)}
 ${rateCard(d)}
 <aside class="game-foot">
 ${g.maker_id || g.source === "logicers" || isStudio(g) ? `<p class="yours-q">${T(L, "yours_q")} <span class="mail" dir="ltr">${esc(CONTACT)}</span></p>`
@@ -1173,13 +1295,35 @@ ${tplTile(d)}`;
     data: pageData(d, { game: g.id, url: g.url, lgLang: d.lgLang, me: meOf(d), sp: spLoad(d.lang) }) });
 }
 
+/* ---- results (chat Score, 16 Dec 2026; claude/play-best-14dec.md S4; results.js barsOf): a game's day in 7 bars, each with its % on it and
+   the value it stands for under it; never how many. This device's own bar is ink (portal.js paintChart). Left to right in every script, as
+   the stars. The bars are SVG, as no inline style is allowed; portal.js drawBars draws the same in the sheet and on the maker's form. */
+const digitsOf = (L, s) => String(s).replace(/\d/g, (c) => num(L, +c));
+export const BAR_H = 76;                                  // the tallest bar, in px (portal.js has the same)
+export function barsHtml(L, bars) {
+  const top = Math.max(1, ...bars.map((b) => b.p));
+  return `<ol class="rb-l" role="list" dir="ltr">\n` + bars.map((b) => {
+    const h = b.p ? Math.max(4, Math.round(BAR_H * b.p / top)) : 2;
+    return `<li class="rb-i${b.p ? "" : " is-0"}" data-a="${b.a}" data-b="${b.b}"><span class="rb-n">${esc(digitsOf(L, b.l))}</span> <b class="rb-p">${esc(pctText(L, b.p))}</b><svg class="rb-v" height="${h}" aria-hidden="true" focusable="false"><rect width="100%" height="${h + 6}" rx="${b.p ? 4 : 0}"></rect></svg></li>`;
+  }).join("\n") + `\n</ol>`;
+}
+/* on a game's page: today's, or yesterday's under its date while today has fewer than RES.min results; neither: nothing */
+function chartCard(d) {
+  const c = d.chart, L = d.lang;
+  if (!c) return "";
+  return `<section class="rb rb-game" id="res-c" data-game="${esc(d.game.id)}" data-day="${esc(c.day)}" data-k="${esc(c.k)}" aria-labelledby="h-res">
+<h2 class="rb-h" id="h-res"${c.today ? enOf(L, "res.today") : ""}>${c.today ? T(L, "res.today") : `<time datetime="${esc(c.day)}">${esc(dayText(L, c.day + "T12:00:00Z"))}</time>`}</h2>
+${barsHtml(L, c.bars)}
+</section>`;
+}
+
 /* ---- the stars and comments on a game's page (chat Hooks, 12 Dec 2026; claude/play-shape-11dec.md H2), a soft card under the game ----
    The average (where it shows) and five stars of 52 px, one radio group (each star named "n / 5"); a tap saves this device's rating
    (portal.js; it needs a play of the game this week on this device: before one, a tap points at Play). After a tap: the comment's field
    (c.comment), the name (f.name, optional) and Send (f.send). Then the comments, newest first, COMMENT_PAGE of them and More; each its
    name, its day, its text (text only, dir="auto"), a Report flag (one tap, then r.thanks) and, on the device that wrote it, Delete
    (sp.delete). Logicers' own games have no page here, so none. Words that exist, and c.comment. */
-const cmDay = (L, t) => { try { return new Intl.DateTimeFormat(numTag(L), { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(t)); } catch (e) { return new Date(t).toISOString().slice(0, 10); } };
+const cmDay = (L, t) => dayText(L, t);
 export function commentLi(L, c) {
   const day = new Date(c.made).toISOString().slice(0, 10);
   return `<li class="cm" data-cm="${esc(String(c.id))}"><p class="cm-h">${c.name ? `<b class="cm-n" dir="auto">${esc(c.name)}</b>` : ""}<time class="cm-d" datetime="${day}">${esc(cmDay(L, c.made))}</time></p>`
@@ -1232,13 +1376,18 @@ export const COMMENT_MAX = 200;
    large arrow with "Open its own site" (.in-stuck). Words that exist. */
 export function pageInside(d) {
   d = Object.assign({}, d, { page: "inside", nums: false });
-  const g = d.game, L = d.lang, pic = picUrl(g), back = g.source === "logicers" ? `/${L}/` : `/${L}/g/${g.slug}/`, kind = KINDS.includes(g.kind) ? g.kind : "other";   // Logicers' own has no page here (chat Stay)
+  const g = d.game, L = d.lang, lgk = g.source === "logicers" ? lgLogo(g) : null, pic = lgk ? null : picUrl(g), back = g.source === "logicers" ? `/${L}/` : `/${L}/g/${g.slug}/`, kind = KINDS.includes(g.kind) ? g.kind : "other";   // Logicers' own has no page here (chat Stay)
   /* a Random game (chat Stay, S2): the last coin of the rail and of the phone's line, and at the end of a run's line: never a dead end */
+  /* the end of a run: All played today, a button (chat Score, S1, S6): the last game has no Next game to bring the sheet, so this does */
+  const fin = (cls) => `<button class="run-done ${cls} in-fin" type="button" data-rs-end hidden>${icon("i-check")}<span class="run-w">${T(L, "run_done")}</span></button>`;
   const dice = (cls) => `<a class="run ${cls} in-dice" data-dice data-hit data-game="" aria-label="${T(L, "dice")}" title="${T(L, "dice")}" hidden>${icon("i-dice")}<span class="run-w">${T(L, "dice")}</span></a>`;
-  const coin = pic ? `<span class="in-coin has-pic ${ring(g.id)}"><img class="in-logo" src="${esc(pic)}" alt="" width="28" height="28" decoding="async"></span>`
+  /* Logicers' own: their drawing on ink, as their cards (chat Fix, F7); a picture has its letters under it (F1) */
+  const lgArt = (cls) => `<svg class="${cls}" aria-hidden="true" focusable="false"><use href="${ASSET.icons}#lg-${lgk}"></use></svg>`;
+  const coin = lgk ? `<span class="in-coin is-lg">${lgArt("in-lg")}</span>`
+    : pic ? `<span class="in-coin has-pic ${ring(g.id)}">${coinCl(g.name, "in-l")}<img class="in-logo ov" src="${esc(pic)}" alt="" width="28" height="28" decoding="async"></span>`
     : `<span class="in-coin ${ring(g.id)}">${coinFace(g.name, kind, "in-l")}</span>`;
-  const wait = `<span class="in-wait" aria-hidden="true"><span class="in-wait-c ${ring(g.id)}${pic ? " has-pic" : ""}">${pic
-    ? `<img class="in-wait-logo" src="${esc(pic)}" alt="" width="96" height="96" decoding="async">` : coinFace(g.name, kind, "in-wait-l")}</span></span>`;
+  const wait = `<span class="in-wait" aria-hidden="true"><span class="in-wait-c ${ring(g.id)}${lgk ? " is-lg" : pic ? " has-pic" : ""}">${lgk ? lgArt("in-wait-lg") : pic
+    ? `${coinCl(g.name, "in-wait-l")}<img class="in-wait-logo ov" src="${esc(pic)}" alt="" width="96" height="96" decoding="async">` : coinFace(g.name, kind, "in-wait-l")}</span></span>`;
   const [play, rest] = nameParts(L);
   const name = `<a class="in-brand" href="/${L}/" aria-label="${esc(pageName(L))}"><span class="brand-play">${getLook() === "rings" ? ringLetters(play) : esc(play)}</span>`
     + (rest ? `<span class="in-brand-rest"> ${esc(rest)}</span>` : "") + `</a>`;
@@ -1261,7 +1410,7 @@ ${dice("in-more-dice")}
 ${d.rail.map((x) => stripItem(d, x)).join("\n")}
 </ol>
 <a class="run in-q-go" id="run-s" data-hit data-game="" hidden>${icon("i-play")}<span class="run-w">${T(L, "run")}</span><span class="run-t"></span></a>
-<span class="run-done in-q-go in-fin" role="img" hidden>${icon("i-check")}<span class="run-w">${T(L, "run_done")}</span></span>
+${fin("in-q-go")}
 ${dice("in-q-go")}
 </nav>` : "";
   const body = `<div class="in${strip ? " has-strip" : ""}">
@@ -1275,7 +1424,7 @@ ${g.source === "logicers" ? "" : `<button class="in-sp in-flag" type="button" da
 <a class="in-open" href="${esc(g.url)}" target="_blank" rel="noopener" aria-label="${T(L, "open_site")}" title="${T(L, "open_site")}">${icon("i-out")}</a>
 ${goalRing(L, "in-gr")}
 <a class="run in-run" id="run" data-hit data-game="" hidden>${icon("i-play")}<span class="run-w">${T(L, "run")}</span><span class="run-t"></span></a>
-<span class="run-done in-run in-fin" role="img" hidden>${icon("i-check")}<span class="run-w">${T(L, "run_done")}</span></span>
+${fin("in-run")}
 </header>
 <div class="in-main">
 <div class="in-card">
@@ -1287,39 +1436,54 @@ ${wait}
 <h2 class="in-q-h" id="in-q-h"><a class="in-q-to" href="/${L}/"><span class="in-q-name" dir="auto">${T(L, "mine")}</span></a><span class="in-q-n"></span></h2>
 <ol class="in-q-l" role="list"></ol>
 <a class="run in-q-go" id="run-q" data-hit data-game="" hidden>${icon("i-play")}<span class="run-w">${T(L, "run")}</span><span class="run-t"></span></a>
-<span class="run-done in-q-go in-fin" role="img" hidden>${icon("i-check")}<span class="run-w">${T(L, "run_done")}</span></span>
+${fin("in-q-go")}
 ${dice("in-q-go")}
 </nav>${strip}${rail}
 </div>
 ${g.source === "logicers" ? "" : `<p class="in-thanks" role="status" hidden${enOf(L, "r.thanks")}>${T(L, "r.thanks")}</p>`}
 </div>
-${g.source === "logicers" ? "" : sheetRate(d, g, kind, pic)}`;
+${sheetRate(d, g, kind, pic, lgk)}`;
   return doc({ lang: L, cls: "pl-inside", title: g.name + " · " + pageName(L), noindex: true, body,
-    data: pageData(d, { game: g.id, sp: spLoad(L) }) });
+    data: pageData(d, { game: g.id, url: g.url, sp: spLoad(L), day: Object.assign(dayLoad(d), { g: { name: g.name, kind, ring: ring(g.id), pic: pic || "", logo: lgk || "" } }) }) });
 }
 
-/* stars after a game (chat Hooks, 12 Dec 2026; claude/play-shape-11dec.md H3): on Next game, where this device has not rated the game,
-   was not asked for it before and has seen fewer than two of these today (portal.js rsWants), this sheet rises over the page (a dialog:
-   nothing under it moves): the game's icon and name, five stars of 60 px, Close and Next game. A star saves (/api/rate), thanks for a
-   moment and goes on; Close and Next game go on without a rating. Never on Logicers' own (not drawn there). Words Play has. */
-function sheetRate(d, g, kind, pic) {
+/* the sheet after a game (the stars' of chat Hooks, 12 Dec 2026, H3; since chat Score, 16 Dec 2026, S1, the result's): on Next game, after
+   60 s of the game on a visible screen, every time and for every game, Logicers' own too, it rises over the page (a dialog: nothing under
+   it moves). It holds the game's icon and name; Paste your result (S2; a field to paste into where the clipboard is refused), then what was
+   read, the place and the day in 7 bars (S4); five stars of 60 px, only where this device has not rated the game, was not asked for it
+   before and has seen fewer than two today (portal.js rsStars), never on Logicers' own (not drawn there); Next game and Close. Close and Esc
+   go on to the next game; a tap beside the sheet goes back to the game, to copy its result first. At the end of a run (All played today)
+   there is no next game: Tomorrow (S6), Share once five are played (S5) and a Random game in its place. */
+const PASTE_I = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5.5H7A1.5 1.5 0 0 0 5.5 7v12A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V7A1.5 1.5 0 0 0 17 5.5h-2"></path><rect x="9" y="3.5" width="6" height="4" rx="1.2"></rect><path d="M12 10.8v5.4M9.6 14l2.4 2.4 2.4-2.4"></path></svg>';
+function sheetRate(d, g, kind, pic, lgk) {
   const L = d.lang;
-  const face = pic ? `<img class="rs-logo" src="${esc(pic)}" alt="" width="56" height="56" decoding="async">` : coinFace(g.name, kind, "rs-l");
+  const face = lgk ? `<svg class="rs-lg" aria-hidden="true" focusable="false"><use href="${ASSET.icons}#lg-${lgk}"></use></svg>`
+    : pic ? `${coinCl(g.name, "rs-l")}<img class="rs-logo ov" src="${esc(pic)}" alt="" width="56" height="56" decoding="async">` : coinFace(g.name, kind, "rs-l");
   const stars = [1, 2, 3, 4, 5].map((n) => `<button class="rate-b rs-b" type="button" role="radio" aria-checked="false" data-rs="${n}" aria-label="${esc(num(L, n))} / ${esc(num(L, 5))}">${icon("i-rate")}</button>`).join("");
   return `<dialog class="sheet sheet-rate" id="sheet-rate" aria-labelledby="rs-h">
 <span class="sheet-grab" aria-hidden="true"></span>
 <button class="sheet-x" type="button" data-rs-go aria-label="${T(L, "close")}">${icon("i-close")}</button>
-<div class="rs-g"><span class="rs-c ${ring(g.id)}${pic ? " has-pic" : ""}" aria-hidden="true">${face}</span><h2 class="rs-h" id="rs-h" dir="auto">${esc(g.name)}</h2></div>
-<div class="rs-s" role="radiogroup" aria-labelledby="rs-h">${stars}</div>
+<div class="rs-g"><span class="rs-c ${ring(g.id)}${lgk ? " is-lg" : pic ? " has-pic" : ""}" aria-hidden="true">${face}</span><h2 class="rs-h" id="rs-h" dir="auto">${esc(g.name)}</h2></div>
+<div class="rs-p">
+<div class="rs-ok" role="status"><p class="rs-say" hidden>${icon("i-check")}<b class="rs-v" dir="ltr"></b></p><p class="rs-better" dir="auto"${enOf(L, "res.better")} hidden></p></div>
+<button class="btn rs-paste" type="button" data-rs-paste>${PASTE_I}<span${enOf(L, "sp.paste")}>${T(L, "sp.paste")}</span></button>
+<label class="rs-f" hidden><span class="rs-f-l"${enOf(L, "sp.paste")}>${T(L, "sp.paste")}</span><textarea class="rs-t" rows="3" dir="auto" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send"></textarea></label>
+<p class="rs-err" data-e="not" role="alert" dir="auto"${enOf(L, "res.not")} hidden>${T(L, "res.not")}</p>
+<p class="rs-err" data-e="busy" role="alert" dir="auto"${enOf(L, "f.e_busy")} hidden>${T(L, "f.e_busy")}</p>
+</div>
+<section class="rb rs-rb" aria-labelledby="rs-rb-h" hidden><h3 class="rb-h" id="rs-rb-h"${enOf(L, "res.today")}>${T(L, "res.today")}</h3><ol class="rb-l" role="list" dir="ltr"></ol></section>
+${lgk || g.source === "logicers" ? "" : `<div class="rs-s" role="radiogroup" aria-labelledby="rs-h" hidden>${stars}</div>
 <p class="rs-thanks" role="status" hidden${enOf(L, "r.thanks")}>${T(L, "r.thanks")}</p>
+`}<p class="rs-tm" hidden><span class="rs-tm-c" aria-hidden="true"></span><span class="rs-tm-w"${enOf(L, "tomorrow")}>${T(L, "tomorrow")}</span> <b class="rs-tm-t" dir="auto"></b></p>
 <a class="btn btn-send rs-next" href="" data-rs-go>${icon("i-play")}<span>${T(L, "run")}</span></a>
+<div class="rs-end" hidden><button class="btn btn-send rs-share" type="button" data-day-share${enOf(L, "sp.share")} hidden>${icon("i-share")}<span>${T(L, "sp.share")}</span></button><a class="btn btn-send rs-dice" data-dice data-hit data-game="" hidden>${icon("i-dice")}<span>${T(L, "dice")}</span></a></div>
 </dialog>`;
 }
 /* one coin of the inside page's line on a phone (pageInside's strip): the run's line's look (portal.js paintQueue), drawn here */
 function stripItem(d, x) {
   const pic = picUrl(x), kind = KINDS.includes(x.kind) ? x.kind : "other";
   const coin = `<span class="sp-mc in-s-c ${ring(x.id)}" aria-hidden="true" data-id="${esc(x.id)}">${pic
-    ? `<img class="sp-ml" src="${esc(pic)}" alt="" width="64" height="64" loading="lazy" decoding="async">` : coinFace(x.name, kind)}</span>`;
+    ? `${coinCl(x.name)}<img class="sp-ml ov" src="${esc(pic)}" alt="" width="64" height="64" loading="lazy" decoding="async">` : coinFace(x.name, kind)}</span>`;
   const link = x.inside ? `href="${esc(x.inside)}" data-hit data-game="${esc(x.id)}"` : `href="/${esc(x.lang || d.lang)}/g/${esc(x.slug)}/"`;
   return `<li class="in-s-i"><a class="in-s-a" ${link} title="${esc(x.name)}">${coin}<span class="in-s-t" dir="auto">${esc(x.name)}</span></a></li>`;
 }
@@ -1337,8 +1501,7 @@ export function numbersBlock(d) {
   const total = days.reduce((a, [, n]) => a + n, 0);
   if (!total) return "";
   const max = Math.max(...days.map(([, n]) => n)), tag = htmlLang(L), rtl = !!(LANG.get(L) && LANG.get(L).dir === "rtl");
-  const fmt = new Intl.DateTimeFormat(numTag(L), { day: "numeric", month: "short", timeZone: "UTC" });
-  const date = (day) => fmt.format(new Date(day + "T00:00:00Z"));
+  const date = (day) => dayText(L, day + "T00:00:00Z");
   const bars = days.map(([day, n], i) => {
     if (!n) return "";
     const h = Math.max(2, Math.round(n / max * 100 * 10) / 10);
@@ -1369,7 +1532,7 @@ ${cs.map((c) => `<li class="nums-ci"><span class="nums-cn">${esc(c.nm)}</span><s
    have; its words in one language (?l=, else the language most of its games are in); noindex for now */
 export function pageMakerPublic(d) {
   d = quiet(d);
-  d = Object.assign({}, d, { page: "mk", wall: false });
+  d = firstCards(Object.assign({}, d, { page: "mk", wall: false }));
   const L = d.lang, m = d.maker;
   const body = `${headerSub(Object.assign({}, d, { back: "/" + L + "/" }))}
 <main class="main main-mk">
@@ -1408,10 +1571,12 @@ ${p("Anyone can add a game with its link. A machine looks at the page first. Eve
 ${h("What the numbers count")}
 ${p((d.nums === false ? "We count how many people go to play each game from Play Logicers and how many people open each page. The numbers are not shown yet; the maker of a game can see its own." : "Each game shows how many people went to play it from Play Logicers today and in all, and each page shows how many people opened it today.") + " A day is the world's day, from midnight to midnight UTC. Each device counts once a day for each game and each page.")}
 ${h("What we keep")}
-${p("Nothing about you. No cookies, no accounts. Your device makes one random number and keeps it; it is sent with a count only so the same device is counted once a day. We keep a scrambled form of it for that day only, and delete it every night. We never keep your IP address: for one day we keep a scrambled form of it, only to stop fake counts, and delete it every night. We keep the counts by game, day and country. When a search here finds nothing, we keep only its words, for 90 days, to see which games are missing. Cloudflare, which serves these pages, also counts visits for us, without cookies.")}
+${p("Nothing about you. No cookies, no accounts. Your device makes one random number and keeps it; it is sent with a count, so the same device is counted once a day. To count, we keep a scrambled form of it for that day only, and delete it every night. We never keep your IP address: for one day we keep a scrambled form of it, only to stop fake counts, and delete it every night. We keep the counts by game, day and country. When a search here finds nothing, we keep only its words, for 90 days, to see which games are missing. Cloudflare, which serves these pages, also counts visits for us, without cookies.")}
 ${p("The games you save and your streak stay on your device. If you keep a My Logicers code on logicers.com, they also go with it to your other devices, locked so that only your code opens them.")}
 ${p("A game shown inside Play Logicers keeps its own saved progress apart from the same game on its own site.")}
+${p("To see which games people come back to, we keep a scrambled form of that number with each game it played, the first and last day, and on how many days; it is deleted 42 days after the last play. A page says only a share, \u201c64% come back\u201d, and only once 20 people have played. When a game was played here, your device also sends how long it was on the screen, once a day; we keep only how many plays were short or long, nothing about the device.", "back")}
 ${p("When you rate a game, we keep your stars with a scrambled form of your device's number and the game, never the number itself, so a new tap replaces the old one; a game shows its average once five people have rated it. A comment keeps its words, the name you give (if any) and the day; your device can delete it, and we look at every comment. Neither keeps your IP address or any email.", "stars")}
+${p("When you paste a game's result, your device first checks that the text names the game; any other text never leaves it. We read one value from it, like 3/6 or 2:46, and keep only that value with the game, the day and a scrambled form of your device's number that is different every day. It is deleted after 30 days. We never keep the text. How you did shows only as a share, \u201cBetter than 64% of players today\u201d, and only once 10 people have pasted a result that day. Your own results and the picture of your day stay on your device.", "results")}
 ${p("Anyone can make a list of games at its own link, with no sign-up. We keep its name, its line, the maker's name if given and its games; the device that made it keeps its key, and we keep only a scrambled form of it. If you join a list, we keep the name you choose and which of its games you played on which day (and a result you paste), for this month and the last. Leave deletes you and your days at once; the key deletes the whole list; a list nobody opens for a year is deleted.")}
 ${p("When you add a game, we keep its link, and your name and email if you give them; only Khayyam sees your email. We keep them while the game is on the list, so we can tell its maker the numbers, and delete them 90 days after a game is turned down or taken off. A report keeps its reason and the day.")}
 ${p(`Other sites collect daily games too. <a class="about-a" href="/playdle/">Playdle</a> lists them all, with how makers can list a game on each.`)}

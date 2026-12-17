@@ -189,7 +189,34 @@ hak | Hak-kâ-ngî        | Hakka              | Latn | ltr | latn    | -       
 wuu | 吴语               | Wu Chinese         | Hans | ltr | latn    | -                | zh-Hans | Play
 # added for the games chats: Punjabi in Shahmukhi (Pakistan), beside pa in Gurmukhi
 pnb | پنجابی            | Shahmukhi Punjabi  | Arab | rtl | latn    | -                | ur    | Play
+# added by chat R, 16 Dec 2026 (claude/play-langs-16dec.md): languages beyond the 206 that the hunt H1-H4 found a game in
+# with a Wikipedia edition, its own name as there (Latgalian latgaļu; toki pona and la .lojban. are never written with capitals)
+ik  | Iñupiatun         | Iñupiaq            | Latn | ltr | latn    | -                | en    | Play
+ia  | Interlingua       | Interlingua        | Latn | ltr | latn    | one              | -     | Play
+ie  | Interlingue       | Interlingue        | Latn | ltr | latn    | one              | -     | Play
+ltg | Latgaļu           | Latgalian          | Latn | ltr | latn    | -                | lv    | Play
+mhr | Олык марий        | Meadow Mari        | Cyrl | ltr | latn    | -                | ru    | Play
+tok | toki pona         | Toki Pona          | Latn | ltr | latn    | -                | en    | Play
+jbo | la .lojban.       | Lojban             | Latn | ltr | latn    | other            | en    | Play
+# with an ISO 639-3 code and speakers or writers, no Wikipedia edition: its name as its own people write it (the note under the table)
+pau | Tekoi er a Belau  | Palauan            | Latn | ltr | latn    | -                | en    | Play
+com | Nʉmʉ Tekwapʉ̱      | Comanche           | Latn | ltr | latn    | -                | en    | Play
+git | Gitsenimx̱         | Gitxsan            | Latn | ltr | latn    | -                | en-CA | Play
+str | SENĆOŦEN          | SENĆOŦEN (Saanich) | Latn | ltr | latn    | -                | en-CA | Play
+pqm | Wolastoqey        | Wolastoqey (Maliseet) | Latn | ltr | latn | -                | en-CA | Play
+kld | Gamilaraay        | Gamilaraay         | Latn | ltr | latn    | -                | en-AU | Play
+bcj | Bardi             | Bardi              | Latn | ltr | latn    | -                | en-AU | Play
+mzs | Patuá             | Macanese Patois    | Latn | ltr | latn    | -                | pt    | Play
+grc | Ἀρχαία ἑλληνική   | Ancient Greek      | Grek | ltr | latn    | -                | el    | Play
 `;
+/* Chat R's nine names with no Wikipedia edition, where each comes from (16 Dec 2026): pau the game's own page and Wikipedia's "a tekoi
+   er a Belau", without the article a name stands without; com the Comanche Language and Cultural Preservation Committee's dictionary
+   (an underline is a voiceless vowel: U+0331); git the First Peoples' Cultural Council's list of B.C. languages (2025) and FirstVoices;
+   str the W̱SÁNEĆ spelling, always in capitals (ISO's str is Straits Salish); pqm the game's and its makers' word (ISO's pqm is
+   Maliseet-Passamaquoddy); kld, bcj and mzs the games' own pages; grc MediaWiki's name for it, as a name on its own writes its accent.
+   Four of the sixteen are auxiliary languages (ia ie tok jbo), as Esperanto is, and one is classical (grc), as Latin and Sanskrit are;
+   a fictional one (Klingon, Quenya...) has no row. Plural: ie has rules in CLDR since 48 (a Node with ICU 78); tok's numbers are written as
+   English ones, for CLDR's own pattern groups by two digits (12 34), which nobody here expects. */
 
 /* the rows of the table, as langs.js keeps them */
 export function parseTable(text) {

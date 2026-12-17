@@ -64,7 +64,7 @@ npx wrangler secret put REVIEW_KEY
 npx wrangler deploy
 ```
 
-This also sets the address `play.logicers.com` (the `routes` line) and the nightly job at 02:10 UTC (the `triggers`
+This also sets the address `play.logicers.com` (the `routes` line), the game of the day at 00:00 and the nightly job at 02:10 UTC (the `triggers`
 line). Check it: open `https://play.logicers.com/health`. It should say
 `"db":true,"key":"secret","admin":true,"review":true,"assets":true`.
 Then open `https://play.logicers.com/`: the six languages of Logicers are open at once (their games come from
@@ -547,13 +547,71 @@ Khayyam, 11 Dec: "a more proper evaluation", stars and comments; rows that chang
   (`/api/comment/delete`, the keyed hash matches). The blocklist, the lists' name rule, no link, no @, no 7 digits; one a UTC day a device
   and game. Each new one writes a queue card (filter Comments; `POST /admin/comment` done, hide, show, delete). About `#stars`.
 - **Stars after a game** (H3): on the inside page's Next game, a sheet (`#sheet-rate`): the icon and name, five stars of 60 px, Close,
-  Next game; asked once a game and two a day at most, never where this device rated, never on Logicers' own (`portal.js rsWants`).
+  Next game; asked once a game and two a day at most, never where this device rated, never on Logicers' own (`portal.js rsStars`). Since
+  chat Score it is the result's sheet and comes on every Next game: see Score.
 - **New and Top** (H4): after From Logicers (`db.js newRow`, `topRow`): listed in the last 14 days (hidden under 3); the week's plays x
   average / 3 where the average shows, the games that play here first (hidden under 6). `.row-auto`, not `.row-kind`.
 - **The ring of today's five** (H5): `pages.js goalRing`, filled by `portal.js paintGoal` for the games played today on this device (any
   game): in the Today card (in place of "n / 5"; at five All played today and the dice), on the fixed pill, in the inside bar.
 - **On Google** (H6): `aggregateRating` in a game page's VideoGame where the average shows (its count stays in the data).
 - **The maker's form** (H7): `/api/maker` gives each game `stars: { avg, n, comments }`; `maker.js starsPart` shows them, to the maker only.
+
+## Fixes, who comes back, minutes (chat Fix, 14 Dec 2026; claude/play-best-14dec.md)
+
+Tests: `test/test_fix.mjs` (14). Words: `td.today` and `back` (in the page set; in `en.json` alone until chats Words A and B of that doc,
+so `test/lib.mjs SOON` lets the other files be without them). Rules and limits of the numbers: `src/back.js`.
+- **Letters under every picture** (F1): a coin's picture (`.ov`) lies over its letters; `portal.js` adds `ov-in` once it is in (the
+  letters go) or `ov-out` where it will not come (the picture goes). The Today card's pictures and a page's first `CARDS_NOW` (8) cards
+  load at once, the day's game first.
+- **The game of the day** (F2): drawn from the games with a picture where `GOTD_PICS` (5) or more of the pool have one.
+- **Today in every language** (F3): Cloudflare's Intl lists languages it holds no words for and lacks many more: of 206 languages 153
+  came out English, six of them with a raw "M12 14". `pages.js intlKnows` asks it once a language; where it does not know, the card says
+  `td.today` and the day in digits (`dayPattern`: day.month, day/month, month/day). On the device the same test (`portal.js daysKnown`,
+  `unitsKnown`); the time left is then a clock, 4:22. Comments' and a maker's days go the same way (`dayText`).
+- **Stars after a real play** (F4): the sheet asks only after 60 s of the game on a visible screen (`portal.js seenSec`).
+- **No game twice** (F5): Top leaves out New's games; a kind's first four cards leave out New's and Top's, which come right after
+  (`db.js rowApart`; the kind's own page and the API keep `rowOrder`).
+- **The home's first three** (F6): `pages.js raceTop`, a box with the place, the game of the day's coin, the name and its games. An arrow
+  only for a move of ten places or fewer (`MOVE_MAX`).
+- **Logicers' own** (F7): their one line (`logicers.js LG_LINES`, the short lines of the six homes; `syncLogicers` writes them into
+  `games.line`) and their drawing in the inside bar.
+- **Who comes back** (F8): each counted `/api/hit` writes `back` (a keyed hash of the device and the game, the first and last UTC day, how
+  many days). Nightly (`cron.js`, part `back`): rows not touched for 42 days go; `games.back` = of the players whose first play was 7 to
+  35 days ago, the % who played on a second day, from 20 of them, else NULL. Shown as ↺ 64% on a card, "64% come back" on the game's page,
+  `back` in `/api/<lang>/games`, a ninth place in `/api/<lang>/names`; not in the JSON-LD; never how many. Top goes by it once
+  `TOP_ROW.back` (6) of the language's games have it.
+- **Minutes** (F9): `POST /api/time { game, id, s }` as an inside page is left (20 to 3,600 s on a visible screen; one a device, game and
+  UTC day; `NET.time` a day from one address) adds one to a bucket of `times` (1, 2, 3, 5, 8, 12, 20 minutes; no device, no day).
+  Nightly: `games.mins` = the middle bucket, from 10 plays. Shown as "~3 min" (Intl), `mins` in the API, a tenth place in the names.
+- **The game's page** (F10): under the buttons one line of what is known (the average, who comes back, the minutes), then the game's address;
+  under "From Logicers", `SAME_N` (6) more of its kind, the ones that play here first.
+
+## Score (chat Score, 16 Dec 2026; claude/play-best-14dec.md)
+
+Tests: `test/test_score.mjs`. Words: `tomorrow`, `res.better`, `res.today`, `res.not` (in the page set; in `en.json` alone until chats Words A
+and B, `test/lib.mjs SOON`); the button is the Lists' `sp.paste`. How a result is read, and every limit: the head of `src/results.js`.
+- **The sheet on Next game** (S1; `pages.js sheetRate`, `portal.js rsOpen`): the stars' sheet of H3 is the result's now: after 60 s of the game
+  on a visible screen, on every Next game, Logicers' own too. Paste your result; the stars inside keep their rules (`rsStars`) and no longer
+  go on by themselves; Next game. Close and Esc go on to the next game; a tap beside the sheet goes back to the game. At a run's end
+  All played today (a button now) and the Random game beside it open it too: Tomorrow, Share at five, Random game.
+- **Reading** (S2): the tap reads the clipboard; refused, missing or empty, a field opens, and what is pasted into it sends itself. The device
+  asks first whether the text names the game (`namesGame`, the same lines in `portal.js` and `results.js`), so nothing else leaves it.
+- **The server** (S3): `POST /api/result { game, id, text }` keeps one value in `results` (game, UTC day, a keyed hash of day, device and game,
+  the kind, the value), 30 days, never the text. A new paste the same day replaces. At most `RATE.perNet` (3) new devices a game and day
+  from one address; past it the place is told and nothing is kept. `games.res_kind` (tries, time, points): the majority of a game's first
+  five, then only that is read; the queue card, "Results pasted here", changes it (`fields.res`).
+- **Shown** (S4): "Better than 64% of players today" and the day in 7 bars (`results.js barsOf`), only a %, only from `RES.min` (10) results
+  that day: in the sheet, on the game's page (today's, or yesterday's under its date), on the maker's form. The device keeps its own last
+  results (`portal.res`), so its bar is ink.
+- **The day as a picture** (S5): with five played, Share on the Today card and in the end's sheet. `portal/a/day.js` (loaded only then) draws
+  1080 x 1350 on the device: the name, the day, up to five games with their results or a tick, the streak, the Logicer number, the address.
+  A phone gets its own share sheet with the picture and the text; a computer copies the text and saves the picture. `portal.day` (the
+  day's games) stays on the device.
+- **Tomorrow** (S6): at five the Today card says All played today, Tomorrow and the time left, beside tomorrow's coin, blurred; the end's sheet
+  too. For that **the game of the day is drawn once a day, at midnight UTC** (`src/gotd.js`, the cron `0 0 * * *`), from the same 30 games
+  (`pages.js gotdPool`), and kept in `gotd` (language, day, game; 40 days): the day's plays no longer move it. Each game of the 30 has its
+  day before one comes back. Tomorrow's is drawn a day ahead; one that left the list is drawn again; a language's first page view draws
+  what is missing, so a missed cron changes nothing.
 
 ## Is every listed game alive? (chat Alive, 30 Nov 2026; claude/play-big-29nov.md)
 
@@ -674,6 +732,7 @@ printf 'PORTAL_KEY="local-portal-key-0123456789abcdefghij"\nADMIN_KEY="local-adm
 npx wrangler dev --local --port 8787 --test-scheduled --var ALLOW_ORIGINS:localhost
 npm run import -- --to http://localhost:8787 seed/es.json        (in another window; ADMIN_KEY=… npm run … skips the question)
 curl "http://localhost:8787/__scheduled?cron=10+2+*+*+*"          (the nightly job, now)
+curl "http://localhost:8787/__scheduled?cron=0+0+*+*+*"           (midnight: the game of the day; chat Score)
 ```
 
 `.dev.vars` is never pushed (`.gitignore`). Two things seen on 19 Nov 2026: wrangler dev passes a browser's Origin on as
@@ -724,6 +783,7 @@ pages (the Origin `https://play.logicers.com`); the queue's POSTs may also come 
 | `POST /api/view` | `{ lang, id }` | `{ counted }` |
 | `POST /api/add` | `{ url, lang, kind, daily?, name?, email?, hp }` | `{}` (`daily`: the sheet's switch, 1 or 0; none: not known, taken as daily; anything else: `bad`); the look at the page runs after the answer; `hp` filled: kept, flagged. `here` for a listed game that is not Logicers' and not claimed also carries `game: { id, name }`, and the sheet shows Claim beside "It's already here" (chat N) |
 | `POST /api/report` | `{ game, reason, browser }` (`broken notdaily lang unsafe other`) | `{}`; `unsafe` starts the nightly look at that game at once (once a day) |
+| `POST /api/result` | `{ game, id, text }` (text: 4,000 characters at most) | `{ say, k, v, day, better, bars, me }` (chat Score): what was read ("3/6", "X/6", "2:46", "85%"), its kind and value, how many in 100 of the day's players it beats, the day in 7 bars `[{ l, p, a, b }]` and the index of this one's; the last three null under 10 results that day. `{ say: null }` alone: the text names the game and holds nothing to read. e `not` (it does not name the game), `nogame`, `busy` (600 in ten minutes, or 600 new ones a day from one address) |
 | `POST /api/vote` | `{ game, id }` | `{ week }`; the game of the week (plan 2.20): one vote a device, language and UTC week (Monday 00:00), final, only for a listed game (not Logicers') this device was counted playing this week; e `notplayed`, `voted` (with `same`), `nogame`, `busy` (20 a language and week from one address) |
 | `POST /api/claim/code` | `{ game }` | `{ code, s, line }`: the line for the page's `<head>` (`<meta name="logicers-portal" content="lp-…">`) and the secret `s` only this device gets; a newer line replaces the older; e `nogame`, `busy` (20 an hour) |
 | `POST /api/claim/check` | `{ game, s, key? }` | the Worker opens the game's own address (the fetch rules of the add check) and looks for the line → `{ game, lang, maker: { name, slug }, how, key? }`; `how`: `new` (a new maker, with its key), `joined` (to the maker of the key on the device), `same`, `rotated` (the game had a maker: the proof gives that maker a new key, the recovery); e `nocode`, `nometa`, `noopen`, `moved`, `nogame`, `busy` (10 looks an hour from one address) |
@@ -742,8 +802,8 @@ pages (the Origin `https://play.logicers.com`); the queue's POSTs may also come 
 Actions (chat J adds `nocrown`, admin key: the game of the week's crown taken off, its card closed; `pic_ok`, `pic_no`, `pic_off`, both keys: the waiting logo shown or refused, the shown one taken off — Done leaves a waiting logo open; `told`, admin key: the To tell email is sent): `list` and `show` (need kind, name, line ≤ 60 characters and lang), `reject` (with `reason`: `notdaily notgame
 broken unsafe copy other`), `leave`, `edit`, `done` — both keys; `hide`, `delete`, the `url` of a game that has been on the
 list, and closing a "numbers jump" card — the admin key only. `fields`: `kind
-name maker line lang url daily` (`daily` 1 or 0, both keys, with any action: a "Not daily" report is closed with `done` and
-`{ daily: 0 }`; chat Beyond). The queue page offers `reject` without `notdaily` (still taken). Logicers' own games take only `done` (they change in `src/logicers.js`).
+name maker line lang url daily res` (`daily` 1 or 0, both keys, with any action: a "Not daily" report is closed with `done` and
+`{ daily: 0 }`; chat Beyond; `res` `tries`, `time`, `points` or `""`, both keys: how the results pasted for it are read, chat Score). The queue page offers `reject` without `notdaily` (still taken). Logicers' own games take only `done` (they change in `src/logicers.js`).
 
 A card: `flags` first (`blocklist_host blocklist_words other_site hp lang_differs noopen`), then the game, `sent` (who sent
 it: name, and email for the admin key only), `check` (what the look saw: `final`, `status`, `same_site`, `title`, `lang`,
@@ -861,7 +921,12 @@ days after the last. A sender's name and email
 stay while the game may be listed and go 90 days after it is rejected, hidden or dead (at once with a delete). Lists (chat Lists): see
 Lists above (a list's words and games, its members' names and the keyed hashes of their tokens and its key, the days they played, this
 month and the last). Stars and comments (chat Hooks): each rating with the keyed hash of (device, game); each comment's words, name, UTC
-day and that keyed hash, its reports' keyed hashes; kept while the comment and the game are (`src/stars.js`).
+day and that keyed hash, its reports' keyed hashes; kept while the comment and the game are (`src/stars.js`). Who comes back (chat Fix):
+`back`, a keyed hash of (device, game), its first and last UTC day and how many days, 42 days after the last; `times`, how many plays of a
+game fell in each bucket of minutes, with no device and no day, while the game is here; `games.back` and `games.mins`, the two numbers
+the pages show (`src/back.js`). Results (chat Score): `results`, the value read from a pasted result with the game, the UTC day and a keyed hash
+of (day, device, game), 30 days, never the text (`src/results.js`); `games.res_kind`, how a game's results are read; `gotd`, each language's
+game of the day, 40 days.
 
 ## A new language
 
@@ -918,12 +983,22 @@ language as the queue's Edit does with its language field (they keep their id, d
 `/<new>/g/<slug>/`). Run it before importing a seed that lists the same games under the new language, so the import updates
 them there instead of adding them twice.
 
-**Fonts.** Geologica draws every Latin and Cyrillic name; the letters its six files lack (ʻ ɣ ʋ ṭ ṣ ԥ: Oʻzbekcha, Hawaiʻi,
-Eʋegbe, Tamaziɣt n laṭlaṣ, Аԥсшәа) are in `portal/a/fonts/geologica-extra.v1.woff2`, built from Geologica's own outlines by
-`python3 scripts/fontextra.py` (its seventh `@font-face`, last). Every other script is drawn by the visitor's own fonts. Hokkien and Hakka
-write tones with marks Geologica does not have (a̍ ô͘ ṳ̂): their pages' text takes the visitor's own font, letter and mark together
-(`html:lang(nan) body.pl` in `portal.css`); `test/test_q4.mjs` 7 fails when another page's words need such a mark.
+**Fonts.** Geologica draws every Latin, Cyrillic and Greek name; the letters its six files lack (ʻ ɣ ʋ ṭ ṣ ԥ ʉ Ἀ ἑ and the line under a
+letter, U+0331: Oʻzbekcha, Hawaiʻi, Eʋegbe, Tamaziɣt n laṭlaṣ, Аԥсшәа, Nʉmʉ Tekwapʉ̱, Ἀρχαία ἑλληνική) are in
+`portal/a/fonts/geologica-extra.v2.woff2`, built from Geologica's own outlines by `python3 scripts/fontextra.py` (its seventh
+`@font-face`, last; a changed file takes a new number, also in `portal.css` and `scripts/glyphs.py`). A letter and its mark are drawn
+from one file or not at all, so Gitsenimx̱ has an x of its own there (the family "Geologica line", for that name only). Every other
+script is drawn by the visitor's own fonts. Hokkien and Hakka write tones with marks Geologica does not have (a̍ ô͘ ṳ̂), and Guarani,
+Iñupiaq, Comanche, Gitxsan, SENĆOŦEN and Ancient Greek letters it lacks (g̃ ḷ a̱ g̱ Ȼ ῆ): their pages' text takes the visitor's own
+font, letter and mark together (`html:lang(nan) body.pl` in `portal.css`); `test/test_q4.mjs` 7 fails when another page's words need
+such a mark.
 Chinese and Cantonese ledes keep their words whole and break at 、，。 only (`word-break: keep-all`; `test_q4.mjs` 8).
+
+**Chat R, 16 Dec 2026 (`claude/play-langs-16dec.md`): 16 languages beyond the 206** (ik ia ie ltg pau tok kld com pqm git str bcj jbo mzs
+grc mhr), each a row as above, found with their first game by the hunt H1-H4. A new language counts if it has its own Wikipedia edition,
+or an ISO 639-3 code and real speakers or writers; auxiliary languages count (Interlingua, toki pona), fictional ones do not. From
+`MOST_LANGS_FROM` (159) open languages the home's claim ends ", in the most languages" (`pages.js claimOf`): one more than Wordles of the
+World, whose page is checked each week. Tests: `test/test_langs16.mjs`.
 
 ## For the front end (chat B)
 

@@ -12,7 +12,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { env, get, importGames, seedGames, one, resetBrakes , flat } from "./lib.mjs";
+import { env, get, importGames, seedGames, one, resetBrakes , flat, SOON } from "./lib.mjs";
 import { WORDS, word, pluralKey, withN, aroundN, bestLang, fill } from "../src/words.js";
 import { LANGS, LANG, LAUNCH, htmlLang, pageName } from "../src/langs.js";
 import { ROW_MAX } from "../src/pages.js";
@@ -97,7 +97,7 @@ test("3. the 19 languages have a words file each, imported, with every key of en
   assert.deepEqual(files, LANGS.map((l) => l.code).sort(), "51 files: the 12 launch languages, the 19 of waves 1 and 2, and wave 3's 20 (chat S: test_s.mjs)");
   assert.deepEqual(LANGS.filter((l) => l.group === "phase2").map((l) => l.code).sort(), WAVE1.concat(WAVE2).sort(), "the 19 are langs.js's phase 2");
   const en = fs.readFileSync(path.join(ROOT, "words", "en.json"), "utf8");
-  const plain = (keys) => keys.filter((k) => !PLURAL.test(k) && !k.startsWith("sp."));   // sp.*: chat Lists's words (test_sp_pages.mjs)
+  const plain = (keys) => keys.filter((k) => !PLURAL.test(k) && !k.startsWith("sp.") && !SOON.has(k));   // sp.*: chat Lists's words (test_sp_pages.mjs)
   const bases = [...new Set(Object.keys(WORDS.en).filter((k) => PLURAL.test(k)).map((k) => k.replace(PLURAL, "")))];
   for (const c of WAVE1.concat(WAVE2)) {
     assert.ok(WORDS[c], c + ": imported in src/words.js");

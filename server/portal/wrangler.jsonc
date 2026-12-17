@@ -13,7 +13,7 @@
    except /a/* (CSS, JS, icons, fonts with stamps in their names, never made by the Worker). The Studio's lesson of
    9 Nov 2026: a path a "!" pattern matches never reaches the Worker (an empty 404 when no such file exists), so the only
    "!" pattern is /a/*, where nothing is dynamic; test/test_misc.mjs fails if another one comes back.
-   The cron: 02:10 UTC every night (cron.js). limits.cpu_ms: the most Workers Paid allows (5 minutes); the nightly run
+   The crons: 00:00 UTC, the game of the day (gotd.js; chat Score, 16 Dec 2026), and 02:10 UTC, the nightly job (cron.js). limits.cpu_ms: the most Workers Paid allows (5 minutes); the nightly run
    needs little CPU (300 link checks spend their time waiting on the network, which is not CPU), the number is a ceiling.
    Workers Logs and traces stay OFF: About promises that nothing else is kept.
    version_metadata (chat K, 20 Nov 2026): Cloudflare tells the Worker the id of its own version (env.CF_VERSION_METADATA.id);
@@ -40,7 +40,7 @@
   "workers_dev": false,
   "preview_urls": false,
   "observability": { "enabled": false, "logs": { "enabled": false, "invocation_logs": false } },
-  "triggers": { "crons": ["10 2 * * *"] },
+  "triggers": { "crons": ["0 0 * * *", "10 2 * * *"] },
   "limits": { "cpu_ms": 300000 },
   "version_metadata": { "binding": "CF_VERSION_METADATA" },
   "routes": [{ "pattern": "play.logicers.com", "custom_domain": true }],

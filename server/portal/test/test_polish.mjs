@@ -37,8 +37,8 @@ test("P1. the add sheet: f.first under the link, in the page set after f.link, i
   const es = (await get(e, "/es/")).text;
   assert.match(es, new RegExp(`<input name="url" type="url"[^>]* aria-describedby="add-first"[^>]*>\\s*</label>\\n<p class="fld-first" id="add-first">${re(esc(word("es", "f.first")))}</p>`));
   /* a page-set file still in English shows the English line, marked so */
-  await importGames(e, seedGames("ky", 1));
-  assert.match((await get(e, "/ky/")).text, /<p class="fld-first" id="add-first" lang="en">Games you can play here come first\. The others go lower\.<\/p>/);
+  await importGames(e, seedGames("xh", 1));
+  assert.match((await get(e, "/xh/")).text, /<p class="fld-first" id="add-first" lang="en">Games you can play here come first\. The others go lower\.<\/p>/);
   /* after Send: the two lines, hidden until the answer says which */
   assert.match(es, new RegExp(`<p class="sheet-frame" data-f="1" hidden><svg[^>]*><use href="[^"]+#i-play"></use></svg><span>${re(esc(word("es", "maker.frame")))}</span></p>`));
   assert.match(es, new RegExp(`<p class="sheet-frame" data-f="0" hidden><svg[^>]*><use href="[^"]+#i-out"></use></svg><span>${re(esc(word("es", "open_site")))}</span><a class="sheet-frame-a" href="/about/#frame">${re(esc(word("es", "about")))}</a></p>`));
@@ -156,7 +156,7 @@ test("P4. every coin with no logo shows its letters and its kind small: tiles, t
   /* a logo stays a logo */
   await set(e, g.id, { pic: "0123456789abcdef.png" });
   const withPic = new RegExp(`<li class="tile [^"]*" data-game="${g.id}"[\\s\\S]*?</li>`).exec((await get(e, "/es/")).text)[0];
-  assert.ok(!withPic.includes("tile-zero tile-l") && withPic.includes('class="tile-logo"'), "a logo: no letters");
+  assert.match(withPic, /<span class="tile-l" aria-hidden="true" dir="auto">GE<\/span><img class="tile-logo ov"/, "a logo: its letters under it, gone once it is in (chat Fix, F1)");
   /* the client's coins: Next game's, the playlist's and a list's sheets pass the name */
   assert.match(JS, /else if \(typeof c\.name === "string" && letters\(c\.name\)\) face\(el, c\.name, kind\);/);
   assert.match(JS, /spCoin\(\{ id: p\.id, kind: p\.kind, ring: p\.ring, pic: p\.pic, logo: p\.logo, name: p\.name \}\)/);

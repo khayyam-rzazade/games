@@ -19,7 +19,7 @@ CREATE TABLE IF NOT EXISTS games (
   hits INTEGER NOT NULL DEFAULT 0, block TEXT, off_at INTEGER, maker_id TEXT, claimed_at INTEGER, line_by TEXT,
   tell_n INTEGER NOT NULL DEFAULT 0, pic TEXT, told_at INTEGER, frame INTEGER, frame_off INTEGER NOT NULL DEFAULT 0, frame_at TEXT,
   daily INTEGER, pic_by TEXT, icon_at INTEGER, icon_off INTEGER NOT NULL DEFAULT 0, rate_n INTEGER NOT NULL DEFAULT 0,
-  rate_sum INTEGER NOT NULL DEFAULT 0);
+  rate_sum INTEGER NOT NULL DEFAULT 0, back INTEGER, mins INTEGER, res_kind TEXT);
 
 CREATE UNIQUE INDEX IF NOT EXISTS games_url ON games (lang, norm);
 
@@ -134,5 +134,17 @@ CREATE UNIQUE INDEX IF NOT EXISTS comments_day ON comments (game, d, day);
 CREATE INDEX IF NOT EXISTS comments_game ON comments (game, state, id);
 
 CREATE TABLE IF NOT EXISTS creports (comment INTEGER NOT NULL, d TEXT NOT NULL, PRIMARY KEY (comment, d));
+
+-- Who comes back and how long a game takes (chat Fix, 14 Dec 2026; src/back.js); games.back and games.mins come with them
+CREATE TABLE IF NOT EXISTS back (h TEXT PRIMARY KEY, game TEXT NOT NULL, first TEXT NOT NULL, last TEXT NOT NULL, days INTEGER NOT NULL);
+
+CREATE INDEX IF NOT EXISTS back_game ON back (game);
+
+CREATE TABLE IF NOT EXISTS times (game TEXT NOT NULL, b INTEGER NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (game, b));
+
+-- A pasted result's value, and the game of the day (chat Score, 16 Dec 2026; src/results.js, src/gotd.js); games.res_kind comes with them
+CREATE TABLE IF NOT EXISTS results (game TEXT NOT NULL, day TEXT NOT NULL, d TEXT NOT NULL, k TEXT NOT NULL, v REAL NOT NULL, PRIMARY KEY (game, day, d));
+
+CREATE TABLE IF NOT EXISTS gotd (lang TEXT NOT NULL, day TEXT NOT NULL, game TEXT NOT NULL, PRIMARY KEY (lang, day));
 
 CREATE INDEX IF NOT EXISTS games_maker ON games (maker_id);
