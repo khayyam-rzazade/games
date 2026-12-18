@@ -23,8 +23,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PORTAL = os.path.dirname(HERE)
 FONTS = os.path.join(PORTAL, "..", "..", "portal", "a", "fonts")
 OUT = os.path.join(PORTAL, "src", "glyphs.js")
-FILES = ["latin", "latin-ext", "cyrillic", "cyrillic-ext", "greek", "vietnamese", "extra"]   # extra: ʻ ɣ ʋ ṭ ṣ ԥ ʉ ̱ Ἀ ἑ (scripts/fontextra.py, chats Tail and R)
-VERSION = {"extra": "v2"}     # the others are v1 (chat R, 16 Dec 2026)
+FILES = ["latin", "latin-ext", "cyrillic", "cyrillic-ext", "greek", "vietnamese", "extra"]   # extra: ʻ ɣ ʋ ṭ ṣ ԥ ʉ ̱ Ἀ ἑ ɬ (scripts/fontextra.py, chats Tail, R and R2)
+VERSION = {"extra": "v3"}     # the others are v1 (chats R and R2, Dec 2026)
 SCALE = 1000 / 2000          # Geologica has 2000 units to the em; the table keeps 1000
 
 faces = []

@@ -7,7 +7,9 @@
     "deploy": "wrangler deploy",
     "dev": "wrangler dev",
     "test": "node --test 'test/test_*.mjs'",
+    "shots": "caffeinate -i node scripts/shots.mjs --new --send",
     "import": "node scripts/import.mjs",
+    "langs": "node scripts/import.mjs --since 2026-12-16",
     "stamp": "node scripts/stamp.mjs"
   },
   "devDependencies": {

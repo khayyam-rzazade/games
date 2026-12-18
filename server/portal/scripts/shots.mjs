@@ -2,19 +2,24 @@
 /* A picture of each game (chat Passport, 17 Dec 2026; claude/play-best-14dec.md P3; src/shots.js).
 
    It reads the live list (play.logicers.com/api/langs, then /api/<lang>/games in pages of 100: every listed game, Logicers' own too) and
-   opens each game's address once, in a Chromium of its own, at 1200 x 750 and in the game's language: it waits for the page's load and
-   3 seconds, clicks nothing (no consent banner either), and takes one picture, at half size (600 x 375), a JPEG of 70 KB at most. The
-   browser says what it is; a site that turns it away stays without a picture. Not kept: a page that did not open, one that ended on
-   another site, and a near-blank one (one colour over 95% of it). Four games at a time, one site at a time, 1 s between two of a site.
-   It keeps what was refused, and why, in notes/shots-<day>.json (no pictures in it).
+   opens each game's address once, in a browser of its own, at 1200 x 750 and in the game's language: it waits for the page's load and
+   3 seconds, clicks nothing, puts cookie boxes (unanswered: nothing is agreed to) and ads out of sight for the picture, and takes one, at
+   half size (600 x 375), a JPEG of 70 KB at most. The browser says what it is; a site that turns it away stays without a picture. Not kept: a page that did not open, one that ended on
+   another site, and a near-blank one (one colour over 98.5% of it). Four games at a time, one site at a time, 1 s between two of a site.
+   It keeps what was refused, and why, in notes/shots-<day>.json (no pictures in it). Without internet it waits, and goes on by itself.
 
-   Once, on the Mac:  cd ~/games/server/portal && npm i && npx playwright install chromium
+   Once, on the Mac:  cd ~/games/server/portal && npm i
+   The browser: Playwright's own Chromium where it is there (npx playwright install chromium), else the Google Chrome of this computer:
+   Playwright has none for an older macOS (13: "does not support chromium on mac13", Khayyam's Mac, 17 Dec 2026). Chrome runs hidden, in a new
+   empty profile, so nobody's tabs, sign-ins or history are touched. SHOTS_CHROME=<path> names another one.
    The first fill, about an hour and a half (caffeinate keeps the Mac awake; it asks for the admin key first, unless ADMIN_KEY is set):
                       caffeinate -i node scripts/shots.mjs --send
-   Each week:         node scripts/shots.mjs --new --send
+   Each week:         npm run shots   (caffeinate -i node scripts/shots.mjs --new --send)
    --send  the pictures go to the site as they are taken (POST /admin/shots, 40 a call), so a run that stops loses nothing: start it again
            with --new. Without --send nothing is sent: it only says how many it would keep and how much they weigh
-   --new   only the games without a picture, and not those refused in the last 28 days (notes/shots-*.json)
+   --new   only the games without a picture, and not those refused in the last 28 days (notes/shots-*.json); one that only did not
+           answer in time is tried once more
+   --site <a.com,b.com>  the games of these sites, the ones with a picture too: it is taken again (with --new: these and the new ones)
    --max <n>  the first n games only, for a try        --to <address>  another address (a local run)
    --out <folder>  the pictures are written there too, to look at */
 import fs from "node:fs";
@@ -26,8 +31,9 @@ import { htmlLang } from "../src/langs.js";
 import { site } from "../src/check.js";
 
 export const VIEW = { width: SHOT.w * 2, height: SHOT.h * 2 };
-export const AGAIN_DAYS = 28, BLANK = 0.95;
-const PARALLEL = 4, GAP_MS = 1000, SETTLE_MS = 3000, OPEN_MS = 20000, LOAD_MS = 15000, GAME_MS = 60000;
+export const AGAIN_DAYS = 28, BLANK = 0.985;
+const PARALLEL = 4, GAP_MS = 1000, SETTLE_MS = 3000, OPEN_MS = 20000, LOAD_MS = 15000, FONTS_MS = 5000, GAME_MS = 60000;
+const NET = /^(timeout|no answer|ERR_)/;                                   // it may be the line, not the game: tried once more, another day
 const NOTES = fileURLToPath(new URL("../notes/", import.meta.url));
 
 const host = (u) => { try { return new URL(u).hostname.toLowerCase(); } catch { return ""; } };
@@ -49,17 +55,50 @@ export async function listedGames(get) {
   }
   return { langs, games: out };
 }
-/* the ids refused in the last AGAIN_DAYS days: files [{ name, text }] of notes/ */
+/* the ids refused in the last AGAIN_DAYS days: files [{ name, text }] of notes/. One that did not answer (NET) counts from its second time;
+   a blank one only if the same rule found it blank */
 export function refusedLately(files, now) {
-  const out = new Set(), since = new Date(now - AGAIN_DAYS * 864e5).toISOString().slice(0, 10);
+  const out = new Set(), late = new Map(), since = new Date(now - AGAIN_DAYS * 864e5).toISOString().slice(0, 10);
   for (const f of files) {
     const m = /^shots-(\d{4}-\d{2}-\d{2})\.json$/.exec(f.name);
     if (!m || m[1] <= since) continue;
-    try { for (const r of JSON.parse(f.text).refused || []) out.add(r.id); } catch { /* not ours */ }
+    try {
+      const d = JSON.parse(f.text);
+      for (const r of d.refused || []) if (NET.test(r.e)) late.set(r.id, (late.get(r.id) || 0) + (r.n || 1)); else if (r.e !== "blank" || d.blank === BLANK) out.add(r.id);
+    } catch { /* not ours */ }
   }
+  for (const [id, n] of late) if (n > 1) out.add(id);
   return out;
 }
-export const pick = (games, o) => games.filter((g) => !o.onlyNew || (!g.shot && !o.refused.has(g.id))).slice(0, o.max || Infinity);
+export const pick = (games, o) => games.filter((g) => o.sites && o.sites.includes(site(host(g.url))) || (o.onlyNew ? !g.shot && !o.refused.has(g.id) : !o.sites)).slice(0, o.max || Infinity);
+
+/* in the game's page, before the picture: Google's ads (they float over the game, and are the ones of the Mac's town) and a cookie or
+   consent box are put out of sight, never answered -> how many. Three ways to know a cookie box:
+   the known tools' own boxes; an id or class that says consent, on something that floats; and a small floating box with a button whose
+   words speak of cookies. Never one that holds the page itself (a main, a canvas, a box to type in, a keyboard's buttons, most of the page's words) */
+export function hideOver() {
+  const ADS = "ins.adsbygoogle,.google-auto-placed,[id^=google_ads_iframe],[id^=div-gpt-ad]";
+  const KNOWN = "#onetrust-consent-sdk,.fc-consent-root,.qc-cmp2-container,#CybotCookiebotDialog,#CybotCookiebotDialogBodyUnderlay,#usercentrics-root,#usercentrics-cmp-ui,#didomi-host,[id^=sp_message_container],#cmpbox,#cmpbox2,#cmpwrapper,.cky-consent-container,.cky-overlay,#cmplz-cookiebanner-container,#cookie-notice,#cookie-law-info-bar,.cc-window,#cc-main,#cc--main,.klaro,#iubenda-cs-banner,#axeptio_overlay,#tarteaucitronRoot,#BorlabsCookieBox,#truste-consent-track,#ez-cookie-dialog-wrapper,#moove_gdpr_cookie_info_bar,.termly-styles-root,#silktide-wrapper,#stcm-wrapper,#stcm-banner,#stcm-backdrop,#stcm-icon";
+  const NAMED = ["cookie", "consent", "gdpr", "rgpd"].map((w) => `[id*=${w} i],[class*=${w} i]`).join(",");
+  const WORDS = /cookie|gdpr|rgpd|dsgvo|кук[иі]|бисквитк|çerez|μπισκότ|עוגיות|كوكيز|ملفات تعريف|クッキー|쿠키|คุกกี้|कुकी/i, HOLDS = "main,canvas,h1,input:not([type=checkbox]):not([type=hidden]),textarea";
+  const all = String(document.body && document.body.textContent || "").length, gone = new Set();
+  const floats = (e) => { const p = getComputedStyle(e).position; return p === "fixed" || p === "sticky" || e.tagName === "DIALOG" && e.open; };
+  const page = (e) => e === document.body || e === document.documentElement || !!e.querySelector(HOLDS) || e.querySelectorAll("button").length > 12;
+  const hide = (e) => { if (!gone.has(e)) { gone.add(e); e.style.setProperty("display", "none", "important"); } };
+  for (const e of document.querySelectorAll(ADS)) if (!e.querySelector("main,canvas")) hide(e);
+  for (const e of document.querySelectorAll(KNOWN)) if (e !== document.body && e !== document.documentElement && !e.querySelector("main,canvas")) hide(e);
+  for (const e of document.querySelectorAll(NAMED)) {
+    let up = e;
+    while (up && up !== document.body && !floats(up)) up = up.parentElement;
+    if (up && up !== document.body && !page(up) && (up === e || up.textContent.length < all / 2)) hide(up);
+  }
+  for (const e of document.querySelectorAll("div,section,aside,dialog,footer,form,p")) {
+    if (!floats(e) || page(e) || !e.querySelector("button,[role=button],a,input[type=button]")) continue;
+    const t = e.textContent.trim();
+    if (t.length < 1500 && (t.length < all / 2 || t.length < 400) && WORDS.test(t)) hide(e);
+  }
+  return gone.size;
+}
 
 /* in a page of the browser: the picture at half size as a JPEG, or { blank: true }. One colour: the pixels within 10 of the most common one */
 export async function shrink({ b64, w, h, max, blank }) {
@@ -103,6 +142,8 @@ export async function takeShot(browser, helper, g) {
       await page.waitForLoadState("load", { timeout: LOAD_MS }).catch(() => {});     // a page that never ends loading is taken as it stands
       await page.waitForTimeout(SETTLE_MS);
       if (site(host(page.url())) !== site(host(g.url))) return no("moved");
+      await Promise.race([page.evaluate(() => document.fonts.ready.then(() => 1)).catch(() => 0), sleep(FONTS_MS)]);   // a font that never comes
+      if (await page.evaluate(hideOver).catch(() => 0)) await page.waitForTimeout(200);
       const png = await page.screenshot({ type: "png", timeout: 15000 });
       const r = await helper.evaluate(shrink, { b64: png.toString("base64"), w: SHOT.w, h: SHOT.h, max: SHOT.max, blank: BLANK });
       return r.data ? { id: g.id, ok: true, data: r.data, bytes: r.bytes } : no(r.blank ? "blank" : "big");
@@ -111,7 +152,7 @@ export async function takeShot(browser, helper, g) {
     return await Promise.race([work, sleep(GAME_MS).then(() => no("timeout"))]);
   } catch (e) {
     const m = String(e && e.message || e);
-    return no(/Timeout/i.test(m) ? "timeout" : (/net::(ERR_[A-Z_]+)/.exec(m) || [])[1] || "no answer");
+    return no(/Timeout/i.test(m) ? (/goto/.test(m) ? "timeout opening" : "timeout picture") : (/net::(ERR_[A-Z_]+)/.exec(m) || [])[1] || "no answer");
   } finally { if (ctx) await Promise.race([ctx.close().catch(() => {}), sleep(5000)]); }
 }
 
@@ -131,6 +172,14 @@ export async function send(rows, to, key, f, pause) {
   }
 }
 
+/* the browser: the one SHOTS_CHROME names, else Playwright's own, else this computer's Google Chrome */
+export async function launch(chromium, named) {
+  const o = { args: ["--mute-audio"] };
+  if (named) return chromium.launch(Object.assign({ executablePath: named }, o));
+  try { return await chromium.launch(o); } catch (e) { if (!/Executable doesn't exist|playwright install/i.test(String(e && e.message || e))) throw e; }
+  try { return await chromium.launch(Object.assign({ channel: "chrome" }, o)); } catch (e) { throw new Error("No browser to take the pictures with: install Google Chrome, or npx playwright install chromium. " + String(e && e.message || e).split("\n")[0]); }
+}
+
 const args = process.argv.slice(2);
 const argOf = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
 function ask(q) {
@@ -141,10 +190,27 @@ function ask(q) {
   });
 }
 
+/* is the line there? If not, it waits for it, all the workers on the same wait -> did it wait */
+export function lineOf(base, o) {
+  o = Object.assign({ f: fetch, every: 15000, most: 480, say: console.log }, o);
+  const there = async () => { try { await o.f(base.replace(/\/+$/, "") + "/api/langs", { signal: AbortSignal.timeout(10000) }); return true; } catch { return false; } };
+  let waiting = null;
+  return () => waiting || (waiting = (async () => {
+    if (await there()) return false;
+    o.say("  No internet. Waiting; it goes on by itself.");
+    for (let n = 0; n < o.most; n++) { await sleep(o.every); if (await there()) { o.say("  The internet is back."); return true; } }
+    throw new Error("no internet for two hours");
+  })().finally(() => { waiting = null; }));
+}
+
 async function main() {
   const BASE = argOf("--to") || process.env.PLAY_BASE || "https://play.logicers.com", sending = args.includes("--send"), out = argOf("--out");
   let chromium;
-  try { ({ chromium } = await import("playwright")); } catch { throw new Error("Playwright is not here yet. Once: npm i && npx playwright install chromium"); }
+  try { ({ chromium } = await import("playwright")); } catch { throw new Error("Playwright is not here yet. Once: npm i"); }
+  let up = launch(chromium, process.env.SHOTS_CHROME);                    // first of all: without a browser there is nothing to ask a key for
+  console.log("Browser: " + (await up).version());
+  const line = lineOf(BASE);
+  await line();
   const key = sending ? process.env.ADMIN_KEY || (await ask("Admin key: ")) : "";
   if (sending) {                                                          // the key is right before an hour and a half of work: an empty list answers "shots"
     const r = await (await fetch(BASE.replace(/\/+$/, "") + "/admin/shots", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key, shots: [] }) })).json().catch(() => ({ e: "no answer" }));
@@ -153,27 +219,29 @@ async function main() {
   const getJson = async (path) => (await fetch(BASE.replace(/\/+$/, "") + path)).json();
   const files = fs.readdirSync(NOTES).filter((n) => /^shots-.*\.json$/.test(n)).map((name) => ({ name, text: fs.readFileSync(NOTES + name, "utf8") }));
   const all = await listedGames(getJson);
-  const games = pick(all.games, { onlyNew: args.includes("--new"), refused: refusedLately(files, Date.now()), max: +argOf("--max") || 0 });
+  const games = pick(all.games, { onlyNew: args.includes("--new"), refused: refusedLately(files, Date.now()), max: +argOf("--max") || 0, sites: argOf("--site") ? argOf("--site").split(",").map((s) => site(s.trim().toLowerCase())) : null });
   console.log(`${all.games.length} listed games in ${all.langs.length} languages; pictures to take: ${games.length}.`);
-  if (!games.length) return;
+  if (!games.length) { await (await up).close(); return; }
   if (out) fs.mkdirSync(out, { recursive: true });
 
   const byHost = new Map();
   for (const g of games) { const h = site(host(g.url)); if (!byHost.has(h)) byHost.set(h, []); byHost.get(h).push(g); }
   const queue = [...byHost.values()].sort((a, b) => b.length - a.length);    // the biggest sites start first
-  let up = null;
   const browser = async () => {                                           // one browser for all; a new one if it fell
     const was = up, b = was && await was.catch(() => null);
-    if ((!b || !b.isConnected()) && up === was) up = chromium.launch({ args: ["--mute-audio"], executablePath: process.env.SHOTS_CHROME || undefined });
+    if ((!b || !b.isConnected()) && up === was) up = launch(chromium, process.env.SHOTS_CHROME);
     return up;
   };
   const refused = [], ready = [];
   let done = 0, kept = 0, bytes = 0, set = 0, sends = Promise.resolve(), failed = null;
   const t0 = Date.now();
+  const sure = async (part) => {                                          // a call the line lost is sent again when the line is back
+    for (let n = 0; ; n++) try { return await send(part, BASE, key); } catch (e) { if (n > 9 || !/no answer/.test(e.message)) throw e; await line(); }
+  };
   const flush = (last) => {
     while (sending && ready.length >= (last ? 1 : SHOTS_MAX)) {
       const part = ready.splice(0, SHOTS_MAX);
-      sends = sends.then(() => (failed ? null : send(part, BASE, key))).then((r) => { if (r) { set += r.set; for (const s of r.skipped) refused.push({ id: s.id, e: s.e }); } }).catch((e) => { failed = failed || e; });
+      sends = sends.then(() => (failed ? null : sure(part))).then((r) => { if (r) { set += r.set; for (const s of r.skipped) refused.push({ id: s.id, e: s.e }); } }).catch((e) => { failed = failed || e; });
     }
   };
   const worker = async () => {
@@ -182,9 +250,16 @@ async function main() {
       const list = queue.shift();
       for (const g of list) {
         if (failed) break;
-        const now = await browser();
-        if (now !== b || !helper || helper.isClosed()) { b = now; helper = await (await b.newContext()).newPage(); }
-        const r = await takeShot(b, helper, g);
+        let r;
+        for (let n = 0; n < 4; n++) {
+          const now = await browser();
+          if (now !== b || !helper || helper.isClosed()) { b = now; helper = await (await b.newContext()).newPage(); }
+          r = await takeShot(b, helper, g);
+          if (r.ok || !NET.test(r.e)) break;
+          const waited = await line().catch((e) => { failed = failed || e; return false; });
+          if (failed || !(waited || (!n && /^ERR_(INTERNET|NETWORK|SOCKET)/.test(r.e)))) break;        // the line was away: the same game again
+        }
+        if (failed && !r.ok) break;
         if (r.ok) {
           kept++; bytes += r.bytes;
           if (out) fs.writeFileSync(out + "/" + r.id + ".jpg", Buffer.from(r.data, "base64"));
@@ -200,14 +275,15 @@ async function main() {
   const day = new Date().toISOString().slice(0, 10), file = NOTES + "shots-" + day + ".json";
   let before = [];
   try { before = JSON.parse(fs.readFileSync(file, "utf8")).refused || []; } catch { /* the day's first run */ }
-  const now = new Set(games.map((g) => g.id));
-  fs.writeFileSync(file, JSON.stringify({ when: new Date().toISOString(), base: BASE, of: done, kept, bytes, refused: before.filter((r) => !now.has(r.id)).concat(refused) }, null, 1));
+  const now = new Set(games.map((g) => g.id)), tries = new Map(before.map((r) => [r.id, r.n || 1]));
+  for (const r of refused) if (NET.test(r.e)) r.n = (tries.get(r.id) || 0) + 1;
+  fs.writeFileSync(file, JSON.stringify({ when: new Date().toISOString(), base: BASE, blank: BLANK, of: done, kept, bytes, refused: before.filter((r) => !now.has(r.id)).concat(refused) }, null, 1));
   console.log(`Kept ${kept} of ${done}: ${(bytes / 1048576).toFixed(1)} MB, ${Math.round(bytes / Math.max(1, kept) / 1024)} KB each on average, in ${Math.round((Date.now() - t0) / 60000)} min.`);
   const why = new Map();
   for (const r of refused) { const k = String(r.e); why.set(k, (why.get(k) || 0) + 1); }
   console.log("Not kept: " + ([...why.entries()].sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join(", ") || "none") + `. Details: ${file}`);
   if (sending) console.log(`Written on the site: ${set}.`);
-  if (failed) throw new Error(`stopped: ${failed.message}. What was sent is kept; go on with --new --send`);
+  if (failed) throw new Error(`stopped: ${failed.message}. What was sent is kept; go on with: npm run shots`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main().catch((e) => { console.error(e.message || e); process.exit(1); });

@@ -1,0 +1,849 @@
+{
+ "when": "2026-12-17T12:22:49.580Z",
+ "base": "https://play.logicers.com",
+ "of": 1331,
+ "kept": 1163,
+ "bytes": 25733104,
+ "refused": [
+  {
+   "id": "lg-hundred-en",
+   "url": "https://logicers.com/100-of-us/?embed=1",
+   "e": "timeout"
+  },
+  {
+   "id": "d3rztqpgt4",
+   "url": "https://killdoku.juegalo.eu/es",
+   "e": "blank"
+  },
+  {
+   "id": "tpsapk3oz5",
+   "url": "https://kakuru.juegalo.eu/es",
+   "e": "blank"
+  },
+  {
+   "id": "r6ns4qzsty",
+   "url": "https://kakuru.juegalo.eu/fr",
+   "e": "blank"
+  },
+  {
+   "id": "dckwqljt66",
+   "url": "https://kakuru.juegalo.eu/it",
+   "e": "blank"
+  },
+  {
+   "id": "zigtbvlkb4",
+   "url": "https://melodia.juegalo.eu/it",
+   "e": "blank"
+  },
+  {
+   "id": "25hag5wdkf",
+   "url": "https://kakuru.juegalo.eu/pt",
+   "e": "blank"
+  },
+  {
+   "id": "lg-apart-es",
+   "url": "https://logicers.com/es/years-apart/?embed=1",
+   "e": "timeout"
+  },
+  {
+   "id": "3srkw2uhtk",
+   "url": "https://geogames.io/pt/games/guess-the-flag",
+   "e": "timeout"
+  },
+  {
+   "id": "lg-gets-es",
+   "url": "https://logicers.com/es/who-gets-what/?embed=1",
+   "e": "timeout"
+  },
+  {
+   "id": "hz4l44vl3p",
+   "url": "https://hanjie.juegalo.eu/pt",
+   "e": "timeout"
+  },
+  {
+   "id": "5272u3js57",
+   "url": "https://kakuru.juegalo.eu/de",
+   "e": "blank"
+  },
+  {
+   "id": "5u2rjgjflc",
+   "url": "https://kakuru.juegalo.eu/ko",
+   "e": "blank"
+  },
+  {
+   "id": "cvymlx6f4b",
+   "url": "https://melodia.juegalo.eu/ko",
+   "e": "blank"
+  },
+  {
+   "id": "qp5mpixt7q",
+   "url": "https://kakuru.juegalo.eu/pl",
+   "e": "blank"
+  },
+  {
+   "id": "virsazksoa",
+   "url": "https://melodia.juegalo.eu/sl",
+   "e": "blank"
+  },
+  {
+   "id": "znwijoqycn",
+   "url": "https://kakuru.juegalo.eu/eu",
+   "e": "blank"
+  },
+  {
+   "id": "epfbutf5c6",
+   "url": "https://kakuru.juegalo.eu/gl",
+   "e": "blank"
+  },
+  {
+   "id": "me7a5bk2za",
+   "url": "https://melodia.juegalo.eu/fil",
+   "e": "blank"
+  },
+  {
+   "id": "w46qejnree",
+   "url": "https://melodia.juegalo.eu/hi",
+   "e": "blank"
+  },
+  {
+   "id": "ljanuufltx",
+   "url": "https://melodia.juegalo.eu/bn",
+   "e": "blank"
+  },
+  {
+   "id": "mpjycnlibw",
+   "url": "https://kakuru.juegalo.eu/ga",
+   "e": "blank"
+  },
+  {
+   "id": "cc6he5eqw2",
+   "url": "https://melodia.juegalo.eu/ga",
+   "e": "blank"
+  },
+  {
+   "id": "r2evbkyuna",
+   "url": "https://melodia.juegalo.eu/mt",
+   "e": "blank"
+  },
+  {
+   "id": "bxv7j6utdy",
+   "url": "https://melodia.juegalo.eu/mr",
+   "e": "blank"
+  },
+  {
+   "id": "qbvmckm4kd",
+   "url": "https://melodia.juegalo.eu/gu",
+   "e": "blank"
+  },
+  {
+   "id": "pindjsvd4w",
+   "url": "https://melodia.juegalo.eu/pa",
+   "e": "blank"
+  },
+  {
+   "id": "eorad5t2kc",
+   "url": "https://linkdle.com/mk",
+   "e": "timeout"
+  },
+  {
+   "id": "bn3enngff3",
+   "url": "https://melodia.juegalo.eu/ml",
+   "e": "blank"
+  },
+  {
+   "id": "k6uzilb6me",
+   "url": "https://plix.gg/cs/guess-the-game",
+   "e": "page 403"
+  },
+  {
+   "id": "sqku7ntf53",
+   "url": "https://plix.gg/da/guess-the-game",
+   "e": "page 403"
+  },
+  {
+   "id": "i262vtoaqu",
+   "url": "https://plix.gg/fi/guess-the-game",
+   "e": "page 403"
+  },
+  {
+   "id": "eic5d2ensn",
+   "url": "https://plix.gg/hu/guess-the-game",
+   "e": "page 403"
+  },
+  {
+   "id": "5x5rfedl6a",
+   "url": "https://plix.gg/ro/guess-the-game",
+   "e": "page 403"
+  },
+  {
+   "id": "wqqybwknwt",
+   "url": "https://plix.gg/sv/guess-the-game",
+   "e": "page 403"
+  },
+  {
+   "id": "orzk4kwx3h",
+   "url": "https://plix.gg/uk/guess-the-game",
+   "e": "page 403"
+  },
+  {
+   "id": "3lwbesbi6n",
+   "url": "https://plix.gg/hr/guess-the-game",
+   "e": "page 403"
+  },
+  {
+   "id": "hku5m4pqeu",
+   "url": "https://plix.gg/sr/guess-the-game",
+   "e": "page 403"
+  },
+  {
+   "id": "ywjzidsyv7",
+   "url": "https://plix.gg/bg/guess-the-game",
+   "e": "page 403"
+  },
+  {
+   "id": "7fppetfdt7",
+   "url": "https://plix.gg/sk/guess-the-game",
+   "e": "page 403"
+  },
+  {
+   "id": "rhon3i3ruc",
+   "url": "https://plix.gg/sl/guess-the-game",
+   "e": "page 403"
+  },
+  {
+   "id": "wfcmcig3g2",
+   "url": "https://plix.gg/lt/guess-the-game",
+   "e": "page 403"
+  },
+  {
+   "id": "6uuzzely5z",
+   "url": "https://plix.gg/lv/guess-the-game",
+   "e": "page 403"
+  },
+  {
+   "id": "y4zpnl7r7s",
+   "url": "https://plix.gg/et/guess-the-game",
+   "e": "page 403"
+  },
+  {
+   "id": "x33u6do6if",
+   "url": "https://plix.gg/ms/guess-the-game",
+   "e": "page 403"
+  },
+  {
+   "id": "4fbg4ctc3k",
+   "url": "https://plix.gg/fil/guess-the-game",
+   "e": "page 403"
+  },
+  {
+   "id": "bhlzttkov4",
+   "url": "https://plix.gg/hi/guess-the-game",
+   "e": "page 403"
+  },
+  {
+   "id": "vxixvybklw",
+   "url": "https://plix.gg/bn/guess-the-game",
+   "e": "page 403"
+  },
+  {
+   "id": "tfppxppm4c",
+   "url": "https://plix.gg/ur/guess-the-game",
+   "e": "page 403"
+  },
+  {
+   "id": "oneulv24yt",
+   "url": "https://plix.gg/ta/guess-the-game",
+   "e": "page 403"
+  },
+  {
+   "id": "6v2l6fxp43",
+   "url": "https://plix.gg/sw/guess-the-game",
+   "e": "page 403"
+  },
+  {
+   "id": "iekibilxdx",
+   "url": "https://plix.gg/sq/guess-the-game",
+   "e": "page 403"
+  },
+  {
+   "id": "7vtmfqbntz",
+   "url": "https://plix.gg/mk/guess-the-game",
+   "e": "page 403"
+  },
+  {
+   "id": "fw7n656lca",
+   "url": "https://plix.gg/bs/guess-the-game",
+   "e": "page 403"
+  },
+  {
+   "id": "csfofamjzc",
+   "url": "https://plix.gg/te/guess-the-game",
+   "e": "page 403"
+  },
+  {
+   "id": "4qgdvmye5n",
+   "url": "https://www.renderfoot.com/pt/games/football-bingo",
+   "e": "blank"
+  },
+  {
+   "id": "zfrfzqdgas",
+   "url": "https://www.renderfoot.com/pt/games/tic-tac-toe/brasileirao",
+   "e": "blank"
+  },
+  {
+   "id": "zitpj7sz6f",
+   "url": "https://www.renderfoot.com/de/games/tic-tac-toe/bundesliga",
+   "e": "blank"
+  },
+  {
+   "id": "ekgbovitbg",
+   "url": "https://connections.game/ru/unlimited/",
+   "e": "timeout"
+  },
+  {
+   "id": "acec66gbkq",
+   "url": "https://mathorio.com/de/games/compare",
+   "e": "timeout"
+  },
+  {
+   "id": "jzpywkqrdt",
+   "url": "https://www.gamedle.wtf/artwork?lang=pt",
+   "e": "timeout"
+  },
+  {
+   "id": "sfctn354me",
+   "url": "https://www.geopunk.io/fi/",
+   "e": "timeout"
+  },
+  {
+   "id": "ojvrywalgr",
+   "url": "https://www.gamedle.wtf/characters?lang=de",
+   "e": "timeout"
+  },
+  {
+   "id": "acsjhzxepi",
+   "url": "https://www.gamedle.wtf/classic?lang=de",
+   "e": "timeout"
+  },
+  {
+   "id": "ghprq3prkp",
+   "url": "https://mainichi-game.com/nakama/",
+   "e": "timeout"
+  },
+  {
+   "id": "awaxcoz22o",
+   "url": "https://www.geopunk.io/th/",
+   "e": "timeout"
+  },
+  {
+   "id": "6sk6fzsxjq",
+   "url": "https://www.gamedle.wtf/keywords?lang=de",
+   "e": "timeout"
+  },
+  {
+   "id": "gfwbyw55xo",
+   "url": "https://mainichi-game.com/jukugo/",
+   "e": "timeout"
+  },
+  {
+   "id": "3p32v5uv4y",
+   "url": "https://www.geopunk.io/uk/",
+   "e": "timeout"
+  },
+  {
+   "id": "kvv2lflyoo",
+   "url": "https://mathorio.com/nl/daily",
+   "e": "timeout"
+  },
+  {
+   "id": "o2xqhfuugi",
+   "url": "https://puzoro.com/ja/nonogram/",
+   "e": "timeout"
+  },
+  {
+   "id": "jau2xjejbz",
+   "url": "https://mainichi-game.com/kaidan/",
+   "e": "timeout"
+  },
+  {
+   "id": "rbcxitqtce",
+   "url": "https://puzzleboxs.com/hexspell",
+   "e": "blank"
+  },
+  {
+   "id": "ycznvadcul",
+   "url": "https://puzzleboxs.com/letterloop",
+   "e": "blank"
+  },
+  {
+   "id": "ah6q3ysv5t",
+   "url": "https://puzzleboxs.com/wordweave",
+   "e": "blank"
+  },
+  {
+   "id": "tw732gyptg",
+   "url": "https://playfunto.com/little-rooms",
+   "e": "blank"
+  },
+  {
+   "id": "a53pcljfze",
+   "url": "https://mapcade.app/play/size-it-up/",
+   "e": "timeout"
+  },
+  {
+   "id": "36ccfjuan5",
+   "url": "https://bingedle.com/big-bang-theory/",
+   "e": "timeout"
+  },
+  {
+   "id": "pcdpzhmf5j",
+   "url": "https://www.geographygames.net/guess-the-city",
+   "e": "timeout"
+  },
+  {
+   "id": "cqwf5ndpjl",
+   "url": "https://planetrotter.com/",
+   "e": "timeout"
+  },
+  {
+   "id": "lzvnoxvi4t",
+   "url": "https://kveez.com/si/filmle/",
+   "e": "timeout"
+  },
+  {
+   "id": "3gynviawbt",
+   "url": "https://onlinesudoku.io/daily-puzzles/futoshiki",
+   "e": "timeout"
+  },
+  {
+   "id": "vlsq4qo7cl",
+   "url": "https://minepuzzle.net/en/minecraft-numbers/",
+   "e": "timeout"
+  },
+  {
+   "id": "w6y7gw7dck",
+   "url": "https://planetrotter.com/fr/",
+   "e": "timeout"
+  },
+  {
+   "id": "27ilstjdv7",
+   "url": "https://www.disney.heardledecades.com/",
+   "e": "timeout"
+  },
+  {
+   "id": "duhx5wslxx",
+   "url": "https://onlinesudoku.io/daily-puzzles/hitori",
+   "e": "timeout"
+  },
+  {
+   "id": "22tnzwq33o",
+   "url": "https://minepuzzle.net/en/item-of-the-day/",
+   "e": "timeout"
+  },
+  {
+   "id": "uxe5uythr7",
+   "url": "https://planetrotter.com/it/",
+   "e": "timeout"
+  },
+  {
+   "id": "hqf366q6zr",
+   "url": "https://50s.heardledecades.com/",
+   "e": "timeout"
+  },
+  {
+   "id": "2llxiq3waz",
+   "url": "https://onlinesudoku.io/daily-puzzles/killer",
+   "e": "timeout"
+  },
+  {
+   "id": "b2epbl5343",
+   "url": "https://minepuzzle.net/en/3x3-grid/",
+   "e": "timeout"
+  },
+  {
+   "id": "r2qooeryoi",
+   "url": "https://planetrotter.com/de/",
+   "e": "timeout"
+  },
+  {
+   "id": "epqpsmkdeh",
+   "url": "https://onlinesudoku.io/daily-puzzles/classic-sudoku",
+   "e": "timeout"
+  },
+  {
+   "id": "xkg5pjtqob",
+   "url": "https://70s.heardledecades.com/",
+   "e": "timeout"
+  },
+  {
+   "id": "4tmn6pfzai",
+   "url": "https://minepuzzle.net/en/block-of-the-day/",
+   "e": "timeout"
+  },
+  {
+   "id": "y44gksxv5d",
+   "url": "https://planetrotter.com/ja/",
+   "e": "timeout"
+  },
+  {
+   "id": "gsrq3g7ghh",
+   "url": "https://onlinesudoku.io/daily-puzzles/star-battle",
+   "e": "timeout"
+  },
+  {
+   "id": "xyorzzt7hv",
+   "url": "https://80s.heardledecades.com/",
+   "e": "timeout"
+  },
+  {
+   "id": "k47nw355dm",
+   "url": "https://minepuzzle.net/en/craft-of-the-day/",
+   "e": "timeout"
+  },
+  {
+   "id": "lkwivcusks",
+   "url": "https://planetrotter.com/ko/",
+   "e": "timeout"
+  },
+  {
+   "id": "3ruvwzpsvj",
+   "url": "https://onlinesudoku.io/daily-puzzles/tents-and-trees",
+   "e": "timeout"
+  },
+  {
+   "id": "j6bm6aeayc",
+   "url": "https://90s.heardledecades.com/",
+   "e": "timeout"
+  },
+  {
+   "id": "jhyp4tqeky",
+   "url": "https://minepuzzle.net/en/crafting-hive/",
+   "e": "timeout"
+  },
+  {
+   "id": "elkoarlux3",
+   "url": "https://planetrotter.com/nl/",
+   "e": "timeout"
+  },
+  {
+   "id": "svogy3gg6k",
+   "url": "https://guessong.co/es/play",
+   "e": "timeout"
+  },
+  {
+   "id": "wrdqksf3k3",
+   "url": "https://00s.heardledecades.com/",
+   "e": "timeout"
+  },
+  {
+   "id": "yp5xqo6l45",
+   "url": "https://minepuzzle.net/en/mob-of-the-day/",
+   "e": "timeout"
+  },
+  {
+   "id": "x7gplzxdw6",
+   "url": "https://planetrotter.com/ru/",
+   "e": "timeout"
+  },
+  {
+   "id": "qf7pw2ly3s",
+   "url": "https://guessong.co/fr/play/",
+   "e": "timeout"
+  },
+  {
+   "id": "mx2wo27zig",
+   "url": "https://20s.heardledecades.com/",
+   "e": "timeout"
+  },
+  {
+   "id": "525yxkxev7",
+   "url": "https://minepuzzle.net/en/impostor/",
+   "e": "ERR_CONNECTION_CLOSED"
+  },
+  {
+   "id": "7oh6cb75za",
+   "url": "https://www.maxvandaag.nl/max-puzzels/woordkraker/",
+   "e": "timeout"
+  },
+  {
+   "id": "dghnuf7oyp",
+   "url": "https://kpop.heardledecades.com/",
+   "e": "timeout"
+  },
+  {
+   "id": "zgwibr4tml",
+   "url": "https://morningcoffee.games/crosscheck",
+   "e": "timeout"
+  },
+  {
+   "id": "st6fupmfdr",
+   "url": "https://www.maxvandaag.nl/max-puzzels/kruiswoord/",
+   "e": "timeout"
+  },
+  {
+   "id": "peivmk465y",
+   "url": "https://guessong.co/pt/play",
+   "e": "timeout"
+  },
+  {
+   "id": "eh7sded6sd",
+   "url": "https://guessong.co/tr/play/",
+   "e": "timeout"
+  },
+  {
+   "id": "764g5ummaz",
+   "url": "https://morningcoffee.games/sudoku",
+   "e": "timeout"
+  },
+  {
+   "id": "4sxys46smv",
+   "url": "https://www.linerko.com/link",
+   "e": "timeout"
+  },
+  {
+   "id": "6msh27us4j",
+   "url": "https://www.maxvandaag.nl/max-puzzels/woordzoeker/",
+   "e": "timeout"
+  },
+  {
+   "id": "i2reqylkfm",
+   "url": "https://guessong.co/de/play/",
+   "e": "timeout"
+  },
+  {
+   "id": "xzih4bmpfw",
+   "url": "https://morningcoffee.games/expressions",
+   "e": "timeout"
+  },
+  {
+   "id": "htvltuqtjk",
+   "url": "https://www.linerko.com/math",
+   "e": "timeout"
+  },
+  {
+   "id": "rw4t6x5awk",
+   "url": "https://www.maxvandaag.nl/max-puzzels/woordwiel/",
+   "e": "timeout"
+  },
+  {
+   "id": "maeygpapyb",
+   "url": "https://guessong.co/ja/play/",
+   "e": "timeout"
+  },
+  {
+   "id": "rzuwoqalsq",
+   "url": "https://morningcoffee.games/islands",
+   "e": "timeout"
+  },
+  {
+   "id": "o2cw576xkv",
+   "url": "https://www.linerko.com/geo",
+   "e": "timeout"
+  },
+  {
+   "id": "vurwc6dom3",
+   "url": "https://www.maxvandaag.nl/max-puzzels/cryptogram-mini/",
+   "e": "timeout"
+  },
+  {
+   "id": "wnueda4ovi",
+   "url": "https://guessong.co/ko/play/",
+   "e": "timeout"
+  },
+  {
+   "id": "jbin2iimyt",
+   "url": "https://morningcoffee.games/roads",
+   "e": "timeout"
+  },
+  {
+   "id": "pc237wlyet",
+   "url": "https://www.linerko.com/price",
+   "e": "timeout"
+  },
+  {
+   "id": "sonbrcdy4m",
+   "url": "https://www.maxvandaag.nl/max-puzzels/zweeds/",
+   "e": "timeout"
+  },
+  {
+   "id": "nplzmy5ik2",
+   "url": "https://guessong.co/nl/play/",
+   "e": "timeout"
+  },
+  {
+   "id": "bxmta5sy3v",
+   "url": "https://morningcoffee.games/star-battle",
+   "e": "timeout"
+  },
+  {
+   "id": "enczotaym4",
+   "url": "https://www.linerko.com/order",
+   "e": "timeout"
+  },
+  {
+   "id": "vcxywv4cmg",
+   "url": "https://www.maxvandaag.nl/max-puzzels/tectonic/",
+   "e": "timeout"
+  },
+  {
+   "id": "lujb7ru4n3",
+   "url": "https://tenminute.games/even-distance/",
+   "e": "timeout"
+  },
+  {
+   "id": "aybhawgmue",
+   "url": "https://statele.teuteuf.fr/",
+   "e": "timeout"
+  },
+  {
+   "id": "jgq7rbbgvm",
+   "url": "https://www.linerko.com/logic",
+   "e": "timeout"
+  },
+  {
+   "id": "ojbg575u3q",
+   "url": "https://www.maxvandaag.nl/max-puzzels/binaire-puzzel/",
+   "e": "timeout"
+  },
+  {
+   "id": "bb73z3jbtg",
+   "url": "https://wheretaken.teuteuf.fr/",
+   "e": "timeout"
+  },
+  {
+   "id": "g2zikbydl5",
+   "url": "https://www.linerko.com/print",
+   "e": "timeout"
+  },
+  {
+   "id": "2qrmeju2xr",
+   "url": "https://www.maxvandaag.nl/max-puzzels/sudoku/",
+   "e": "timeout"
+  },
+  {
+   "id": "geecwq56pg",
+   "url": "https://worldle.teuteuf.fr/",
+   "e": "timeout"
+  },
+  {
+   "id": "tnb7cnhjum",
+   "url": "https://tenminute.games/country-caravan/",
+   "e": "timeout"
+  },
+  {
+   "id": "3egqizahb5",
+   "url": "https://cocoronda.shutek.chatgpt.site/ya?v=02&ref=directorio",
+   "e": "timeout"
+  },
+  {
+   "id": "ehn73kl2ky",
+   "url": "https://gameosaic.com/geography/play/ranking",
+   "e": "timeout"
+  },
+  {
+   "id": "bpiho7inji",
+   "url": "https://wheretakenusa.teuteuf.fr/",
+   "e": "timeout"
+  },
+  {
+   "id": "y5isxn5vnb",
+   "url": "https://tenminute.games/country-scales/",
+   "e": "ERR_SOCKET_NOT_CONNECTED"
+  },
+  {
+   "id": "ortan2c4qj",
+   "url": "https://gameosaic.com/music/play/artist",
+   "e": "timeout"
+  },
+  {
+   "id": "apo6vixgk5",
+   "url": "https://cineguessr.com/fr/daily",
+   "e": "timeout"
+  },
+  {
+   "id": "udn3c7xme7",
+   "url": "https://emovi.teuteuf.fr/",
+   "e": "blank"
+  },
+  {
+   "id": "krododmqlg",
+   "url": "https://bossfeed.fun/games/color-gates/",
+   "e": "timeout"
+  },
+  {
+   "id": "kihtue4qrh",
+   "url": "https://bossfeed.fun/games/morning-mystery/",
+   "e": "ERR_NETWORK_CHANGED"
+  },
+  {
+   "id": "kwjy4cxjy5",
+   "url": "https://www.scorewit.com/footyphoria",
+   "e": "ERR_NETWORK_CHANGED"
+  },
+  {
+   "id": "un52vnmivz",
+   "url": "https://playpowerpin.com/rugby",
+   "e": "ERR_NETWORK_CHANGED"
+  },
+  {
+   "id": "w5stuo7i5o",
+   "url": "https://bossfeed.fun/games/prediction/",
+   "e": "ERR_INTERNET_DISCONNECTED"
+  },
+  {
+   "id": "blqez57viq",
+   "url": "https://www.scorewit.com/gridiron",
+   "e": "ERR_INTERNET_DISCONNECTED"
+  },
+  {
+   "id": "ibrhw2cdys",
+   "url": "https://emoji-social-challenge-games.web.app/emoji-dont-tap-the-clown/",
+   "e": "ERR_INTERNET_DISCONNECTED"
+  },
+  {
+   "id": "p23pywqdjr",
+   "url": "https://bossfeed.fun/games/lakeshift/",
+   "e": "ERR_INTERNET_DISCONNECTED"
+  },
+  {
+   "id": "oibpvk2mfh",
+   "url": "https://www.scorewit.com/worldcup",
+   "e": "ERR_INTERNET_DISCONNECTED"
+  },
+  {
+   "id": "z4zlvmrd2n",
+   "url": "https://emoji-social-challenge-games.web.app/emoji-alchemy/",
+   "e": "ERR_INTERNET_DISCONNECTED"
+  },
+  {
+   "id": "h6vfsn5k3m",
+   "url": "https://cineguessr.com/ru/daily",
+   "e": "ERR_INTERNET_DISCONNECTED"
+  },
+  {
+   "id": "r5bg4vddmd",
+   "url": "https://sudokuaday.com/es",
+   "e": "ERR_INTERNET_DISCONNECTED"
+  },
+  {
+   "id": "6feychbs5x",
+   "url": "https://www.geofungames.com/es/games/daily-challenge",
+   "e": "ERR_INTERNET_DISCONNECTED"
+  },
+  {
+   "id": "xawh6uxz5x",
+   "url": "https://emoji-social-challenge-games.web.app/emoji-alibi/",
+   "e": "ERR_INTERNET_DISCONNECTED"
+  },
+  {
+   "id": "kbsuhxol4x",
+   "url": "https://cineguessr.com/sv",
+   "e": "ERR_INTERNET_DISCONNECTED"
+  },
+  {
+   "id": "nc3vjtzspe",
+   "url": "https://sudokuaday.com/fr",
+   "e": "ERR_INTERNET_DISCONNECTED"
+  }
+ ]
+}

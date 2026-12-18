@@ -1,0 +1,722 @@
+{
+ "when": "2026-12-18T00:19:33.101Z",
+ "base": "https://play.logicers.com",
+ "blank": 0.985,
+ "of": 3631,
+ "kept": 3498,
+ "bytes": 84594625,
+ "refused": [
+  {
+   "id": "uiwoovn5gv",
+   "url": "https://tenminute.games/through-line/",
+   "e": "timeout picture",
+   "n": 1
+  },
+  {
+   "id": "aybhawgmue",
+   "url": "https://statele.teuteuf.fr/",
+   "e": "timeout picture",
+   "n": 1
+  },
+  {
+   "id": "sii3xg66z5",
+   "url": "https://footballclubsmap.com/games/find-the-club/de/",
+   "e": "timeout picture",
+   "n": 1
+  },
+  {
+   "id": "w6y7gw7dck",
+   "url": "https://planetrotter.com/fr/",
+   "e": "timeout picture",
+   "n": 1
+  },
+  {
+   "id": "3shwmidltx",
+   "url": "https://francele.teuteuf.fr/",
+   "e": "timeout picture",
+   "n": 1
+  },
+  {
+   "id": "y44gksxv5d",
+   "url": "https://planetrotter.com/ja/",
+   "e": "timeout picture",
+   "n": 1
+  },
+  {
+   "id": "3zbox4b5lb",
+   "url": "https://gameosaic.com/movies/play/snake",
+   "e": "timeout picture",
+   "n": 1
+  },
+  {
+   "id": "3egqizahb5",
+   "url": "https://cocoronda.shutek.chatgpt.site/ya?v=02&ref=directorio",
+   "e": "moved"
+  },
+  {
+   "id": "oqg5sxvyzd",
+   "url": "https://footballclubsmap.com/games/guess-the-table/de/",
+   "e": "timeout picture",
+   "n": 1
+  },
+  {
+   "id": "elkoarlux3",
+   "url": "https://planetrotter.com/nl/",
+   "e": "timeout picture",
+   "n": 1
+  },
+  {
+   "id": "udn3c7xme7",
+   "url": "https://emovi.teuteuf.fr/",
+   "e": "timeout picture",
+   "n": 1
+  },
+  {
+   "id": "6set54rnit",
+   "url": "https://puzzelsamen.nl/zweedse-puzzel",
+   "e": "timeout picture",
+   "n": 1
+  },
+  {
+   "id": "k352kypxs4",
+   "url": "https://footballclubsmap.com/games/find-the-club/ms/",
+   "e": "timeout picture",
+   "n": 1
+  },
+  {
+   "id": "locjgrjtde",
+   "url": "https://www.merriam-webster.com/games/tagline",
+   "e": "timeout picture",
+   "n": 1
+  },
+  {
+   "id": "2epdvnyu3b",
+   "url": "https://www.merriam-webster.com/games/octordle/",
+   "e": "timeout picture",
+   "n": 1
+  },
+  {
+   "id": "7blifa67b7",
+   "url": "https://www.merriam-webster.com/games/quordle/",
+   "e": "timeout picture",
+   "n": 1
+  },
+  {
+   "id": "4g4yklv4vm",
+   "url": "https://spoton.letsdle.com/",
+   "e": "timeout picture",
+   "n": 1
+  },
+  {
+   "id": "nwkp7tovg6",
+   "url": "https://flipple.clevergoat.com/",
+   "e": "timeout picture",
+   "n": 1
+  },
+  {
+   "id": "zakgjy3x6n",
+   "url": "https://footballclubsmap.com/games/find-the-club/hi/",
+   "e": "timeout picture",
+   "n": 1
+  },
+  {
+   "id": "r7zrxi6odw",
+   "url": "https://stacked.clevergoat.com/",
+   "e": "timeout picture",
+   "n": 1
+  },
+  {
+   "id": "bxutnoru6d",
+   "url": "https://www.merriam-webster.com/games/blossom-word-game",
+   "e": "timeout picture",
+   "n": 1
+  },
+  {
+   "id": "6xbuctpmi5",
+   "url": "https://wordchase.clevergoat.com/",
+   "e": "timeout picture",
+   "n": 1
+  },
+  {
+   "id": "bidjaypwdd",
+   "url": "https://www.merriam-webster.com/games/missing-letter",
+   "e": "timeout picture",
+   "n": 1
+  },
+  {
+   "id": "gth5dpieci",
+   "url": "https://mayhex.gg/kobako/",
+   "e": "blank"
+  },
+  {
+   "id": "kxlosqkj77",
+   "url": "https://nibble.games/swapple/swapple-easy.html",
+   "e": "moved"
+  },
+  {
+   "id": "vqtq5rzqtp",
+   "url": "https://www.sports-reference.com/immaculate-grid/",
+   "e": "page 403"
+  },
+  {
+   "id": "vxevgkdm56",
+   "url": "https://www.sports-reference.com/immaculate-footy/",
+   "e": "page 403"
+  },
+  {
+   "id": "pd2hyrskbu",
+   "url": "https://www.sports-reference.com/immaculate-grid/football",
+   "e": "page 403"
+  },
+  {
+   "id": "re3ifva4xr",
+   "url": "https://www.sports-reference.com/immaculate-grid/hockey",
+   "e": "page 403"
+  },
+  {
+   "id": "7jytevqsxx",
+   "url": "https://www.sports-reference.com/immaculate-grid/basketball/mens",
+   "e": "page 403"
+  },
+  {
+   "id": "ngvza2dey4",
+   "url": "https://www.lanacion.com.ar/juegos/panal-de-letras/",
+   "e": "timeout picture",
+   "n": 1
+  },
+  {
+   "id": "zeqpngdprc",
+   "url": "https://dailypuzzles.com/es/sudoku-del-dia",
+   "e": "timeout picture",
+   "n": 1
+  },
+  {
+   "id": "5nkqw2xca6",
+   "url": "https://geographle.com/es/grafico-circular",
+   "e": "timeout picture",
+   "n": 1
+  },
+  {
+   "id": "wsswu36kqy",
+   "url": "https://www.lanacion.com.ar/juegos/crucigrama/",
+   "e": "timeout picture",
+   "n": 1
+  },
+  {
+   "id": "wutwxyrxsv",
+   "url": "https://www.lanacion.com.ar/juegos/nexos/",
+   "e": "timeout picture",
+   "n": 1
+  },
+  {
+   "id": "oz5cwntncy",
+   "url": "https://www.lanacion.com.ar/juegos/palabra-oculta/",
+   "e": "timeout picture",
+   "n": 1
+  },
+  {
+   "id": "r5jab5r34l",
+   "url": "https://chesstactics.app/pt/daily-chess-puzzle",
+   "e": "timeout picture",
+   "n": 1
+  },
+  {
+   "id": "5j7ao5vdwf",
+   "url": "https://www.livesudoku.com/it/daily-sudoku.php",
+   "e": "page 403"
+  },
+  {
+   "id": "klarsxn23s",
+   "url": "https://www.livesudoku.com/nl/daily-sudoku.php",
+   "e": "page 403"
+  },
+  {
+   "id": "irhdrx6isx",
+   "url": "https://www.livesudoku.com/da/daily-sudoku.php",
+   "e": "page 403"
+  },
+  {
+   "id": "2rtmao3ivg",
+   "url": "https://www.livesudoku.com/fi/daily-sudoku.php",
+   "e": "page 403"
+  },
+  {
+   "id": "wccsnkfrhx",
+   "url": "https://www.livesudoku.com/se/daily-sudoku.php",
+   "e": "page 403"
+  },
+  {
+   "id": "yd7k63vsai",
+   "url": "https://hellosindh.com/sd/dharti",
+   "e": "blank"
+  },
+  {
+   "id": "crxfuii3xs",
+   "url": "https://noggin.games/eyeball/",
+   "e": "blank"
+  },
+  {
+   "id": "6o34b65kys",
+   "url": "https://csworth.com/cs2-bingo",
+   "e": "blank"
+  },
+  {
+   "id": "e6q65orrsv",
+   "url": "https://rachacuca.com.br/palavras/anagramania/",
+   "e": "page 403"
+  },
+  {
+   "id": "qfnwepar7h",
+   "url": "https://rachacuca.com.br/palavras/entre-aspas/",
+   "e": "page 403"
+  },
+  {
+   "id": "s3cni7b65k",
+   "url": "https://rachacuca.com.br/palavras/palavras-quebradas/uma-dica/",
+   "e": "page 403"
+  },
+  {
+   "id": "hvg4avxx53",
+   "url": "https://rachacuca.com.br/logica/quase-nada/",
+   "e": "page 403"
+  },
+  {
+   "id": "2knfslqwnm",
+   "url": "https://wortsuche.eu/mini-kreuzwortraetsel/",
+   "e": "page 404"
+  },
+  {
+   "id": "c35ly62huj",
+   "url": "https://www.washingtonpost.com/games/mini-meta/",
+   "e": "ERR_HTTP",
+   "n": 1
+  },
+  {
+   "id": "75hrxbpjmr",
+   "url": "https://www.washingtonpost.com/games/wridges",
+   "e": "ERR_HTTP",
+   "n": 1
+  },
+  {
+   "id": "hdoo7un4af",
+   "url": "https://www.washingtonpost.com/games/news-quiz/",
+   "e": "ERR_HTTP",
+   "n": 1
+  },
+  {
+   "id": "bcjokfiwrf",
+   "url": "https://www.technobezz.com/games/sort-circuit",
+   "e": "page 403"
+  },
+  {
+   "id": "6bfr43oosi",
+   "url": "https://www.technobezz.com/games/techle",
+   "e": "page 403"
+  },
+  {
+   "id": "2wvck6dm3k",
+   "url": "https://www.technobezz.com/games/beacons",
+   "e": "page 403"
+  },
+  {
+   "id": "tiw5d7ichs",
+   "url": "https://daily.zalize.com/",
+   "e": "page 403"
+  },
+  {
+   "id": "edmbev4egh",
+   "url": "https://daily.zalize.com/zh-cn/",
+   "e": "page 403"
+  },
+  {
+   "id": "juimievvn4",
+   "url": "https://daily.zalize.com/zh-tw/",
+   "e": "page 403"
+  },
+  {
+   "id": "4t2q5vbpdr",
+   "url": "https://lira-ia.github.io/sevenfair/range/",
+   "e": "timeout picture",
+   "n": 1
+  },
+  {
+   "id": "qkcpx2ke3p",
+   "url": "https://www.puzzleship.com/logic/zebra-puzzles",
+   "e": "page 403"
+  },
+  {
+   "id": "42tg3h3oqz",
+   "url": "https://www.puzzleship.com/logic/logic-puzzles",
+   "e": "page 403"
+  },
+  {
+   "id": "pqnb3cjbgb",
+   "url": "https://kuakua.app/th/games/countryle",
+   "e": "page 403"
+  },
+  {
+   "id": "lrjxcy2lwm",
+   "url": "https://kuakua.app/zh-TW/games/countryle",
+   "e": "page 403"
+  },
+  {
+   "id": "lej3ainsig",
+   "url": "https://plausiblegame.com/en",
+   "e": "blank"
+  },
+  {
+   "id": "7u5zjdcfaz",
+   "url": "https://shoale.xyz/",
+   "e": "blank"
+  },
+  {
+   "id": "w755bjo5mo",
+   "url": "https://www.thewordfinder.com/word-connection/",
+   "e": "page 403"
+  },
+  {
+   "id": "jzyfopt4yo",
+   "url": "https://wordquartet.com/",
+   "e": "ERR_NAME_NOT_RESOLVED",
+   "n": 1
+  },
+  {
+   "id": "hztkoxlgmj",
+   "url": "https://quotadle.com/",
+   "e": "blank"
+  },
+  {
+   "id": "mk3xkczfqe",
+   "url": "https://www.digly.io/",
+   "e": "page 402"
+  },
+  {
+   "id": "ufrllnvjsw",
+   "url": "https://guessmiddleword.com/",
+   "e": "page 404"
+  },
+  {
+   "id": "xpihwmdx4k",
+   "url": "https://www.puppetsquid.com/revertle/",
+   "e": "blank"
+  },
+  {
+   "id": "eyfxmokdgx",
+   "url": "https://www.stepdle.com/",
+   "e": "blank"
+  },
+  {
+   "id": "dfntcd25jw",
+   "url": "https://wordbunny.app/",
+   "e": "blank"
+  },
+  {
+   "id": "wq2zynw3ad",
+   "url": "https://wordnetic.com/",
+   "e": "blank"
+  },
+  {
+   "id": "gmyxymqbuy",
+   "url": "https://minutecryptic.top/",
+   "e": "ERR_NAME_NOT_RESOLVED",
+   "n": 1
+  },
+  {
+   "id": "ur6x2whmle",
+   "url": "https://fusele.netlify.app/",
+   "e": "page 404"
+  },
+  {
+   "id": "z4wmmeccf3",
+   "url": "https://hiddenjoey.com/",
+   "e": "blank"
+  },
+  {
+   "id": "6mavgwyqw2",
+   "url": "https://www.lostartgames.com/letterbox",
+   "e": "page 403"
+  },
+  {
+   "id": "wzhck3mqij",
+   "url": "https://www.500toolbox.com/tools/games/live-typing-race",
+   "e": "page 403"
+  },
+  {
+   "id": "c2srvzxfe4",
+   "url": "https://andyyim175.github.io/Inverse/",
+   "e": "blank"
+  },
+  {
+   "id": "youyxiej6f",
+   "url": "https://pinfact.app/",
+   "e": "blank"
+  },
+  {
+   "id": "r3wxm6zryu",
+   "url": "https://travle.earth/",
+   "e": "timeout picture",
+   "n": 1
+  },
+  {
+   "id": "gpxsxbp55n",
+   "url": "https://electle.fun/",
+   "e": "page 503"
+  },
+  {
+   "id": "kfdtxh3aj4",
+   "url": "https://flagguessr.app/",
+   "e": "moved"
+  },
+  {
+   "id": "we4e4uo6yi",
+   "url": "https://courseguessr.com/",
+   "e": "blank"
+  },
+  {
+   "id": "q6f2kykyo6",
+   "url": "https://lostgamer.io/",
+   "e": "page 403"
+  },
+  {
+   "id": "h4ajv62rrj",
+   "url": "https://eraguessr.ai/play/daily",
+   "e": "blank"
+  },
+  {
+   "id": "mqqau7i26g",
+   "url": "https://cardle.boxbox.autos/",
+   "e": "moved"
+  },
+  {
+   "id": "h4fumhyixk",
+   "url": "https://cocktailguessr.app/",
+   "e": "moved"
+  },
+  {
+   "id": "hzo6uxflrh",
+   "url": "https://tacklevillage.com/fishdle-game",
+   "e": "timeout picture",
+   "n": 1
+  },
+  {
+   "id": "crpyzzy4ku",
+   "url": "https://layersgame.org/",
+   "e": "moved"
+  },
+  {
+   "id": "veavpcadx5",
+   "url": "https://shelflifegame.netlify.app/",
+   "e": "blank"
+  },
+  {
+   "id": "toxrdtyjsp",
+   "url": "https://strongsuitgame.com/",
+   "e": "blank"
+  },
+  {
+   "id": "6x3uwhjcdb",
+   "url": "https://www.thenewdaily.com.au/puzzles/quiz-trivia",
+   "e": "page 403"
+  },
+  {
+   "id": "pbnfp4qmkv",
+   "url": "https://www.birdforum.net/games/birdle/",
+   "e": "page 403"
+  },
+  {
+   "id": "d7k7jjzl62",
+   "url": "https://heatmapquest.com/",
+   "e": "blank"
+  },
+  {
+   "id": "bs3mbzseuu",
+   "url": "https://downtheline.io/",
+   "e": "moved"
+  },
+  {
+   "id": "hgugi3ah27",
+   "url": "https://www.jetpunk.com/daily-trivia",
+   "e": "page 403"
+  },
+  {
+   "id": "zdfnm3iqvr",
+   "url": "https://snapdle.github.io/classic",
+   "e": "page 404"
+  },
+  {
+   "id": "5psygssbyx",
+   "url": "https://toearth.io/",
+   "e": "page 403"
+  },
+  {
+   "id": "k3scu6vnok",
+   "url": "https://vocaloidle.sodapines.dev/",
+   "e": "moved"
+  },
+  {
+   "id": "smca6zidyp",
+   "url": "https://beatdle.fun/",
+   "e": "timeout opening",
+   "n": 1
+  },
+  {
+   "id": "rwl2zeduef",
+   "url": "https://soundofsliver.com/",
+   "e": "page 429"
+  },
+  {
+   "id": "jgigwmdvih",
+   "url": "https://www.ranked.film/",
+   "e": "blank"
+  },
+  {
+   "id": "xdmk7mjh6i",
+   "url": "https://digi-dle.com/",
+   "e": "blank"
+  },
+  {
+   "id": "imugekiwvn",
+   "url": "https://dexteam.app/pokemon-daily-challenge/",
+   "e": "page 403"
+  },
+  {
+   "id": "2g2r4gw73r",
+   "url": "https://bazaardb.gg/doku",
+   "e": "page 403"
+  },
+  {
+   "id": "vo4sy62cgc",
+   "url": "https://routle.ca/",
+   "e": "blank"
+  },
+  {
+   "id": "lv5lbnesri",
+   "url": "https://putt.day/play",
+   "e": "blank"
+  },
+  {
+   "id": "ltsni52ouk",
+   "url": "https://prod.kr/dle/2",
+   "e": "timeout opening",
+   "n": 1
+  },
+  {
+   "id": "ghqvlobrdm",
+   "url": "https://www.logicgridpuzzles.com/",
+   "e": "page 403"
+  },
+  {
+   "id": "6cmcr2en2s",
+   "url": "https://plazzle.netlify.app/",
+   "e": "timeout opening",
+   "n": 1
+  },
+  {
+   "id": "g5qcw7ln3g",
+   "url": "https://puzzine.life/",
+   "e": "timeout opening",
+   "n": 1
+  },
+  {
+   "id": "ha3nne2zxj",
+   "url": "https://thinkygames.com/dailies/today/",
+   "e": "page 403"
+  },
+  {
+   "id": "uulsjftgvc",
+   "url": "https://goblinarcade.com/play/goblin-maze",
+   "e": "ERR_NAME_NOT_RESOLVED",
+   "n": 1
+  },
+  {
+   "id": "vwsyfx5x2a",
+   "url": "https://www.jigsawexplorer.com/",
+   "e": "page 403"
+  },
+  {
+   "id": "3ramkbdoum",
+   "url": "https://modusponens.app/",
+   "e": "blank"
+  },
+  {
+   "id": "xlodkgf4wp",
+   "url": "https://pixeal.gg/",
+   "e": "page 404"
+  },
+  {
+   "id": "ty76cw36qe",
+   "url": "https://discloops.com/daily",
+   "e": "blank"
+  },
+  {
+   "id": "m5qva5m3wv",
+   "url": "https://www.nga.gov/artle",
+   "e": "page 403"
+  },
+  {
+   "id": "ci62z6ubmh",
+   "url": "https://lichess.org/training/daily",
+   "e": "page 403"
+  },
+  {
+   "id": "vr2lcykomn",
+   "url": "https://www.chess.com/daily",
+   "e": "page 403"
+  },
+  {
+   "id": "4wc4hbphke",
+   "url": "https://arrowdle.net/",
+   "e": "blank"
+  },
+  {
+   "id": "lein2dq5rx",
+   "url": "https://www.giotto-game.com/",
+   "e": "blank"
+  },
+  {
+   "id": "hr4o6bnb5v",
+   "url": "https://lateralthinkingpuzzles.org/",
+   "e": "ERR_HTTP",
+   "n": 1
+  },
+  {
+   "id": "rd5dumlpkg",
+   "url": "https://filmkoloji.com/bilinmeyen-film",
+   "e": "blank"
+  },
+  {
+   "id": "ju6ztcbd3o",
+   "url": "https://motemen.github.io/kanjile/",
+   "e": "blank"
+  },
+  {
+   "id": "drilqzusv7",
+   "url": "https://eumdle.pages.dev/",
+   "e": "ERR_HTTP_RESPONSE_CODE_FAILURE",
+   "n": 1
+  },
+  {
+   "id": "i3xxpoqwca",
+   "url": "https://kinonym.de/",
+   "e": "timeout",
+   "n": 1
+  },
+  {
+   "id": "2stfqugqbr",
+   "url": "https://videnskab.dk/noerdle/",
+   "e": "timeout",
+   "n": 1
+  },
+  {
+   "id": "plifrguakj",
+   "url": "https://www.gissaordet.se/",
+   "e": "ERR_NAME_NOT_RESOLVED",
+   "n": 1
+  },
+  {
+   "id": "hhbs3awlqp",
+   "url": "https://forward.com/yiddish/wordle/",
+   "e": "page 403"
+  }
+ ]
+}

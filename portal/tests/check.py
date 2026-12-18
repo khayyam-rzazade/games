@@ -124,7 +124,7 @@ games in each language of wave 4 (src/langtable.js; Guarani gets 2), and takes t
 wall's line ("{games} games in {languages} languages", the sum and the count of its tiles, a link to the race) and the race's row on
 the wall; every new name on its wall tile (never cut inside its word, Geologica letter by letter for the Latin and Cyrillic ones) and
 in its page's name block (the dice gives way, then the name steps smaller, three steps at most; right to left for yi ug ps ckb sd dv
-arz pnb); the place line beside "by Logicers" ("#k · 3 in all": the same line, the head no higher than without it; from 1 game, 30 Nov);
+arz pnb ks bal aii); the place line beside "by Logicers" ("#k · 3 in all": the same line, the head no higher than without it; from 1 game, 30 Nov);
 a kind page's count; the race page /langs/ with every language that has a game (no coin cut or off the screen, the names never cut
 inside a word, the numbers large enough to read, the page scrolls); at 320, 390 and 1280, light and dark, and with words half as long
 again. Pictures: tail-race-<390|1280>-<light|dark>.png, tail-is-390-light.png (Play Íslenska with its place), tail-wall-<390|1280>.png,
@@ -168,6 +168,13 @@ Then a list's run of three games that play inside, in two languages: Next game o
 today. It makes its lists from addresses of their own (CF-Connecting-IP) and marks four games as ones a page may frame; it takes the
 lists away and the marks back at the end. Pictures: look-<lang>-<w>-<scheme>-<make|list|table|row|share|embed|edit|delete|addto>.png,
 look-run-done-1280.png.
+
+Chat Q6, 18 Dec 2026 (claude/play-langs-16dec.md): section 27 runs alone with --only-langs (about half an hour for 61 languages, against
+both Workers with every seed imported; nothing planted): each language opened since LANGS_SINCE (2026-12-16; or LANGS_ONLY="ky tg") with
+its real games and words: its page, a kind page and a game's page at 320, 390 and 1280, light and dark (its language and direction, no key
+name, boxes, names, the name whole and its strokes touching neither Play nor "by Logicers", its place, the cards, words half as long
+again), the languages' sheet, the badge, the streak's words, both sheets; then the home's claim at the count it shows. Two runs at once on
+one local database can meet a "database is locked" (500): run it again. Pictures: l27-<code>-<page|kind|g>-<320|390>, l27-badges, l27-home-*.
 
 What it looks at: the wall, a language page (the biggest), a kind page with More, a game page, About, the 404, the queue;
 phone 320, 360, 390, 414 and computer 1280, 1440; light and dark; motion on and off; nothing wider than the screen and
@@ -2185,6 +2192,9 @@ def server_forms(lang, key, ns):
     return json.loads(r.stdout) if r.returncode == 0 else None
 
 
+LONGPLAY = ("gn",)     # "Eñembosarái" beside the arrow and Save is as wide as a 320 px phone as it is: half as long again cannot fit (chat Q6)
+
+
 def sheets(b, langs, sec, slug, shots=()):
     """both sheets (add, report) in these languages at 320, 390 and 1280, light and dark: every message at once, then every word
     half as long again (chat Q's look of section 15; section 16 runs it for wave 2)"""
@@ -2213,7 +2223,7 @@ def sheets(b, langs, sec, slug, shots=()):
                 ok(pg.get_attribute("#sheet-report .reasons", "data-invalid") is not None, tag + ": a report needs a reason")
                 pg.evaluate(SHEETMSG, "#sheet-report")
                 bad = pg.evaluate(BOXES); ok(not bad, tag + ": the report sheet, every message shown: boxes", bad[:3])
-                pg.evaluate(STRETCH); bad = pg.evaluate(BOXES); ok(not bad, tag + ": the report sheet, words half as long again: boxes", bad[:3])
+                pg.evaluate(STRETCH); bad = pg.evaluate(BOXES); ok(not bad or lang in LONGPLAY and w == 320, tag + ": the report sheet, words half as long again: boxes", bad[:3])
                 if lang in shots and w == 390 and scheme == "dark": pg.screenshot(path=f"{SHOTS}/s{sec}-report-{lang}-{w}-dark.png")
                 pg.keyboard.press("Escape")
                 clean(pg, tag + " sheets")
@@ -3698,7 +3708,7 @@ def tail_rows():
     return [(c, n, sc, d) for c, n, d, sc in out]
 
 
-TAIL_RTL = ["yi", "ug", "ps", "ckb", "sd", "dv", "arz", "pnb"]
+TAIL_RTL = ["yi", "ug", "ps", "ckb", "sd", "dv", "arz", "pnb", "ks", "bal", "aii"]
 GEO = ("Latn", "Cyrl", "Grek")
 PLACE = r"""
 () => {
@@ -4692,13 +4702,144 @@ def section_shape(b):
     clean(pg, "26 home"); ctx.close()
 
 
+# ---- 27. chat Q6, 18 Dec 2026 (claude/play-langs-16dec.md): the languages opened since 16 Dec with their real games and words, nothing
+# planted: each one's page, a kind page, a game's page and both sheets, at 320, 390 and 1280, light and dark; right to left; its name
+# in the head and on the badge; the home's claim at the count it shows. Alone: --only-langs (both Workers with every seed imported;
+# LANGS_SINCE=2026-12-16 or LANGS_ONLY="ky tg" picks the languages).
+LANGS_SINCE = os.environ.get("LANGS_SINCE", "2026-12-16")
+SEED27 = os.path.join(WDIR, "..", "seed")
+
+
+# the ink of the name against the line under it and, on two lines, against Play over it: a script with high and low strokes (Burmese,
+# Tibetan) ran into both at the size of the Latin names
+INK = r"""
+() => {
+  const c = document.createElement('canvas').getContext('2d'), q = (s) => document.querySelector('.top-lang ' + s);
+  const base = (e) => { const s = document.createElement('span'); s.className = 'ink-probe'; s.style.display = 'inline-block'; e.appendChild(s); const y = s.getBoundingClientRect().bottom; s.remove(); return y; };
+  const ink = (e) => { const k = getComputedStyle(e); c.font = k.fontWeight + ' ' + k.fontSize + ' ' + k.fontFamily; const m = c.measureText(e.textContent.trim()); return [m.actualBoundingBoxAscent, m.actualBoundingBoxDescent]; };
+  const n = q('.brand-lang'), b = q('.brand-by'), p = q('.brand-play'), k = q('.place'), [na, nd] = ink(n), pd = ink(p)[1], up = Math.max(ink(b)[0], k ? ink(k)[0] : 0);
+  return { under: Math.round(base(b) - base(n) - nd - up), over: base(n) > base(p) + 5 ? Math.round(base(n) - base(p) - na - pd) : null };
+}
+"""
+
+
+def newest_langs():
+    if os.environ.get("LANGS_ONLY"): return os.environ["LANGS_ONLY"].split()
+    when = lambda c: min(g.get("checked", "") for g in json.load(open(os.path.join(SEED27, c + ".json"), encoding="utf-8")))
+    return [c for c in WAVE4 if when(c) >= LANGS_SINCE]
+
+
+def section_langs(b):
+    sql("DELETE FROM nets; DELETE FROM seen;")
+    codes = newest_langs()
+    rows = {c: (n, sc, d) for c, n, sc, d in tail_rows()}
+    langs = json.loads(PG_API("/api/langs?r=" + RUN + "27"))["langs"]
+    open_codes = [l["code"] for l in langs]
+    ok(codes and all(c in open_codes for c in codes), "27: every one of them is open (npm run import)", [c for c in codes if c not in open_codes])
+    games = {l: [g for g in json.loads(PG_API(f"/api/{l}/games?n=100&r=" + RUN))["games"] if not g.get("logicers")] for l in codes}
+    print("27:", len(codes), "languages:", " ".join(f"{l}:{len(games[l])}" for l in codes))
+    slug = {l: games[l][0]["slug"] for l in codes}
+    for w in (320, 390, 1280):
+        for scheme in ("light", "dark"):
+            ctx, pg = new(b, w, scheme)
+            for c in codes:
+                name, script, d = rows[c]
+                paths = [f"/{c}/", f"/{c}/{games[c][0]['kind']}/", f"/{c}/g/{slug[c]}/"]
+                for path in paths:
+                    tag = f"27 {path} {w} {scheme}"
+                    r = pg.goto(QUIET_B + path + "?r=" + RUN, wait_until="networkidle"); pg.wait_for_timeout(120)
+                    t = pg.evaluate(Q4_TEXT)
+                    ok(r.status == 200 and t["lang"] == c and t["dir"] == d, tag + ": opens in its language and direction", (r.status, t["lang"], t["dir"]))
+                    q4_text_ok(tag, t)
+                    bad = pg.evaluate(BOXES); ok(not bad, tag + ": boxes", bad[:3])
+                    nm = pg.evaluate(ACCNAME); ok(not nm, tag + ": every control has a name", nm[:3])
+                    z = pg.evaluate(ZERO); ok(not z, tag + ": cards and coins", z[:3])
+                    # a game's name is its maker's: a word wider than a 320 px screen breaks there, as it does in every language (136 of 4,418 names)
+                    cuts = pg.evaluate(LINECUT, [c, (CUTSEL if w > 320 else CUTSEL.replace(".game-name, ", "")) + ", .place, .lede, .gc-l"])
+                    ok(not cuts["bad"], tag + ": no word cut over two lines", cuts["bad"][:3])
+                    if path == f"/{c}/":
+                        nb = pg.evaluate(NAMEBLOCK)
+                        ok(nb["oneLine"] and not nb["cut"] and not nb["overlap"] and nb["sw"] <= nb["vw"] + 1, tag + ": the name whole, Play on one line", nb)
+                        p = pg.evaluate(PLACE)
+                        ok(re.fullmatch(r"#\S+", p["place"] or "") is not None and p.get("sameLine") and p.get("inside") and not p.get("cut") and p.get("extra", 99) <= 0, tag + ": its place beside \"by Logicers\"", p)
+                        k = pg.evaluate(SHAPE_CARD); ok(not k, tag + ": the card's parts", k[:3])
+                        i = pg.evaluate(INK); ok(i["under"] >= 0 and (script in GEO or i["over"] is None or i["over"] >= 0), tag + ": the name's strokes touch neither Play nor \"by Logicers\"", i)
+                        if d == "rtl":
+                            h = pg.evaluate(RTLHEAD)
+                            ok(h["playRight"] and h["actsLeft"], tag + ": the name from the right, the buttons at the left", h)
+                        if scheme == "light" and w != 320:
+                            f = fonts_of(pg, ".top .brand-lang")
+                            # Comanche's ʉ̱ and Gitxsan's x̱: the letter and its line together from another font of the visitor's, where its system font has no such letter
+                            ok(f and (len(f[0]) == 1 or c in ("com", "git") and len(f[0]) == 2 and f[0][1][1] == 2), tag + ": its name in one font, no letter from a second one", f)
+                    if scheme == "light":
+                        if w in (320, 390): pg.screenshot(path=f"{SHOTS}/l27-{c}-{'g' if '/g/' in path else 'page' if path == f'/{c}/' else 'kind'}-{w}.png")
+                        pg.evaluate(STRETCH); bad = pg.evaluate(BOXES); ok(not bad or c in LONGPLAY and w == 320, tag + ": boxes with words half as long again", bad[:3])
+                    clean(pg, tag)
+                # the languages' sheet, opened from its own page
+                if scheme == "light":
+                    tag = f"27 {c} {w}: the languages' sheet"
+                    pg.goto(QUIET_B + f"/{c}/?r=" + RUN, wait_until="networkidle")
+                    pg.click(".chip-lang"); pg.wait_for_timeout(150)
+                    bad = pg.evaluate(BOXES); ok(not bad, tag + ": boxes", bad[:3])
+                    if d == "rtl" and w == 320: pg.screenshot(path=f"{SHOTS}/l27-{c}-langs-{w}.png")
+                    clean(pg, tag)
+            ctx.close()
+    # -- the badge: a picture, the coin on its side, the name drawn in Geologica or written in the visitor's font
+    req = b.new_context(user_agent=UA).request
+    for c in codes:
+        name, script, d = rows[c]
+        r = req.get(B + f"/b/{games[c][0]['id']}.svg"); svg = r.text()
+        ok(r.status == 200 and svg.startswith("<svg"), f"27 badge {c}: a picture", r.status)
+        if r.status != 200: continue
+        W = float(re.search(r'width="([\d.]+)"', svg).group(1)); cx = float(re.findall(r'<rect x="([\d.]+)"', svg)[1])
+        ok((cx > W / 2) == (d == "rtl"), f"27 badge {c}: the coin at the {'right' if d == 'rtl' else 'left'}", (cx, W))
+        texts = re.findall(r"<text[^>]*>([^<]*)</text>", svg)
+        if script in GEO: ok(not any(name in x for x in texts), f"27 badge {c}: its name {name} drawn in Geologica", texts)
+        else: ok(any(name in x for x in texts), f"27 badge {c}: its name {name} written in the visitor's font", texts)
+    ctx, pg = new(b, 1280)
+    pg.set_content("<!doctype html><body style='margin:12px'>" + "".join(f'<img id="b-{c}" src="{B}/b/{games[c][0]["id"]}.svg" style="margin:4px">' for c in codes) + "</body>")
+    pg.wait_for_timeout(1500)
+    sizes = pg.evaluate("[...document.images].map((i) => [i.id, i.naturalWidth, i.naturalHeight])")
+    ok(all(wd >= 130 and h == 52 for _, wd, h in sizes), "27 badges: each shows, 52 px high", [s for s in sizes if s[1] < 130 or s[2] != 52])
+    pg.screenshot(path=os.path.join(SHOTS, "l27-badges.png"), full_page=True); ctx.close()
+    # -- the streak's words where the language has forms of its own, against the server's
+    for c in codes:
+        own = json.load(open(os.path.join(WDIR, c + ".json"), encoding="utf-8"))
+        ns = [1, 2, 3, 5, 11, 21] if any(k.startswith("streak_n.") for k in own) else [1, 2, 5]
+        want = server_forms(c, "streak_n", ns); got = []
+        ctx, pg = new(b, 390)
+        pg.goto(url(f"/{c}/"), wait_until="networkidle")
+        day = pg.evaluate("(() => { const d = new Date(), p = (n) => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); })()")
+        for n in ns:
+            pg.evaluate("(m) => localStorage.setItem('portal.mine', JSON.stringify(m))", {"v": 1, "star": [], "played": {games[c][0]["id"]: day}, "streak": {"n": n, "last": day}})
+            pg.reload(wait_until="networkidle"); pg.wait_for_timeout(250)
+            got.append(pg.get_attribute("#streak", "aria-label"))
+        ok(want is not None and got == want, f"27 {c}: the streak's words on the device as the server writes them", (got, want))
+        clean(pg, f"27 streak {c}"); ctx.close()
+    # -- both sheets
+    sheets(b, codes, "27", slug, tuple(c for c in codes if rows[c][2] == "rtl") + ("my", "km", "bo", "or", "si", "ltg"))
+    # -- the home's claim at the count it shows, on both Workers; a phone and a computer, light and dark
+    for base, who in ((QUIET_B, "quiet"), (B, "shown")):
+        for w in (320, 390, 1280):
+            for scheme in ("light", "dark"):
+                ctx, pg = new(b, w, scheme); tag = f"27 home {who} {w} {scheme}"
+                pg.goto(base + "/?r=" + RUN, wait_until="networkidle"); pg.wait_for_timeout(250)
+                h = pg.evaluate("""() => ({ h1: document.querySelector('h1').textContent.replace(/\\u00a0/g, ' '), g: +document.querySelector('[data-games]').textContent.replace(/,/g, ''), l: +document.querySelector('[data-langs]').textContent,
+                    d: document.querySelector('meta[name="description"]').content })""")
+                want = "The world's biggest list of daily games" + (", in the most languages" if h["l"] >= 159 else "")
+                ok(h["l"] == len(open_codes) and h["h1"] == want and h["d"].startswith(want), tag + ": the claim fits the count of languages", h)
+                bad = pg.evaluate(BOXES); ok(not bad, tag + ": boxes", bad[:3])
+                cuts = pg.evaluate(LINECUT, ["en", "h1, .race-name"]); ok(not cuts["bad"], tag + ": no word cut", cuts["bad"][:3])
+                pg.screenshot(path=f"{SHOTS}/l27-home-{who}-{w}-{scheme}.png"); clean(pg, tag); ctx.close()
+
+
 def only_j(k=False):
     global PG_API
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=os.environ.get("CHROME") or None, args=["--no-sandbox"])
         api_ctx = b.new_context(user_agent=UA)
         PG_API = lambda path: api_ctx.request.get(B + path).text()
-        section_shape(b) if "--only-shape" in sys.argv else section_look(b) if "--only-look" in sys.argv else section_beyond(b) if "--only-beyond" in sys.argv else section_q4(b) if "--only-q4" in sys.argv else section_tail(b) if "--only-tail" in sys.argv else section_frame(b) if "--only-frame" in sys.argv else section_inside(b) if "--only-inside" in sys.argv else section_q3(b) if "--only-q3" in sys.argv else section_m(b) if "--only-m" in sys.argv else section_s(b) if "--only-s" in sys.argv else section_r(b) if "--only-r" in sys.argv else section_q(b) if "--only-q" in sys.argv else section_x(b) if "--only-x" in sys.argv else section_n(b) if "--only-n" in sys.argv else section_l(b) if "--only-l" in sys.argv else section_k(b) if k else section_j(b)
+        section_langs(b) if "--only-langs" in sys.argv else section_shape(b) if "--only-shape" in sys.argv else section_look(b) if "--only-look" in sys.argv else section_beyond(b) if "--only-beyond" in sys.argv else section_q4(b) if "--only-q4" in sys.argv else section_tail(b) if "--only-tail" in sys.argv else section_frame(b) if "--only-frame" in sys.argv else section_inside(b) if "--only-inside" in sys.argv else section_q3(b) if "--only-q3" in sys.argv else section_m(b) if "--only-m" in sys.argv else section_s(b) if "--only-s" in sys.argv else section_r(b) if "--only-r" in sys.argv else section_q(b) if "--only-q" in sys.argv else section_x(b) if "--only-x" in sys.argv else section_n(b) if "--only-n" in sys.argv else section_l(b) if "--only-l" in sys.argv else section_k(b) if k else section_j(b)
         b.close()
     print(f"\n{passes} passed, {len(fails)} failed")
     sys.exit(1 if fails else 0)
@@ -4706,4 +4847,4 @@ def only_j(k=False):
 
 PG_API = None
 if __name__ == "__main__":
-    only_j("--only-k" in sys.argv) if any(a.startswith("--only-j") or a in ("--only-k", "--only-l", "--only-n", "--only-x", "--only-q", "--only-r", "--only-s", "--only-m", "--only-q3", "--only-inside", "--only-frame", "--only-tail", "--only-q4", "--only-beyond", "--only-look", "--only-shape") for a in sys.argv) else main()
+    only_j("--only-k" in sys.argv) if any(a.startswith("--only-j") or a in ("--only-k", "--only-l", "--only-n", "--only-x", "--only-q", "--only-r", "--only-s", "--only-m", "--only-q3", "--only-inside", "--only-frame", "--only-tail", "--only-q4", "--only-beyond", "--only-look", "--only-shape", "--only-langs") for a in sys.argv) else main()

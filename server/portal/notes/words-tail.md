@@ -104,15 +104,15 @@ A form is never taken from English; while the file holds the English copy, the p
 ## Check once per language
 
 - **"Play"**: is "Play" alone a big local brand (a phone company, a TV channel named just "Play")? If so, change nothing; tell Khayyam.
-- **Digits**: the table writes every number in `digits` (`src/langtable.js`). Own digits: ps ۱۲۳ (arabext), ckb sd arz ٠١٢٣ (arab),
+- **Digits**: the table writes every number in `digits` (`src/langtable.js`). Own digits: ps ks ۱۲۳ (arabext), ckb sd arz ٠١٢٣ (arab),
   ne mr bho sa १२३ (deva), as ০১২৩ (beng), my ၁၂၃ (mymr), km ១២៣ (khmr), dz ༡༢༣ (tibt); every other language 0123. Look at the
   language's big native sites: if they write 0123, say so in your note (the row changes in one word).
 - **The endonym** (the page's name, never in the words file): as the table has it. If natives write it otherwise, say so in your note.
-- **Right to left**: yi ug ps ckb sd dv arz pnb. Read the head once at 320 px with the language button open.
+- **Right to left**: yi ug ps ckb sd dv arz pnb ks bal aii. Read the head once at 320 px with the language button open.
 
 ## Scripts
 
-Geologica (the display face) draws every Latin, Cyrillic and Greek name (with `portal/a/fonts/geologica-extra.v2.woff2` for ʻ ɣ ʋ ṭ ṣ ԥ ʉ Ἀ ἑ
+Geologica (the display face) draws every Latin, Cyrillic and Greek name (with `portal/a/fonts/geologica-extra.v3.woff2` for ʻ ɣ ʋ ṭ ṣ ԥ ʉ Ἀ ἑ ɬ
 and the line under a letter); the pages of gn ik com git str grc (as nan and hak) take the visitor's own font, for letters it lacks;
-Armenian, Hebrew, Arabic, Devanagari, Sinhala, Gujarati, Gurmukhi, Telugu, Kannada, Malayalam, Odia, Bengali, Burmese, Khmer, Lao,
+Armenian, Hebrew, Arabic, Syriac, Devanagari, Sinhala, Gujarati, Gurmukhi, Telugu, Kannada, Malayalam, Odia, Bengali, Burmese, Khmer, Lao,
 Tibetan, Ethiopic, Thaana, Canadian syllabics, Cherokee and Chinese come in the visitor's own fonts, as Thai and Japanese do.

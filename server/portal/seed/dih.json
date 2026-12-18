@@ -1,0 +1,12 @@
+[
+  {
+    "name": "Word Guessing Game - Northern Kumeyaay",
+    "url": "https://iipay-aa-wordle.vercel.app/",
+    "lang": "dih",
+    "kind": "words",
+    "line": "Guess the word.",
+    "daily": 1,
+    "maker": "Nicholas Smith",
+    "checked": "2026-12-16"
+  }
+]

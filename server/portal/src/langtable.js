@@ -14,7 +14,7 @@
      english   its English name, only for the English copy of its words (the copy's lines say "Daily games in Icelandic")
      script    ISO 15924. Geologica draws Latn, Cyrl and Grek (portal/a/fonts, src/glyphs.js); every other script is drawn by
                the visitor's own fonts, as Thai and Chinese are
-     dir       ltr | rtl (the Arabic, Hebrew and Thaana scripts)
+     dir       ltr | rtl (the Arabic, Hebrew, Thaana and Syriac scripts)
      digits    the numbering system every number on its pages is written in (CLDR's default for the language; where CLDR has
                none, the main language of the country it is spoken in): latn 0123, deva ०१२३, beng ০১২৩, mymr ၀၁၂၃, arab ٠١٢٣,
                arabext ۰۱۲۳, tibt ༠༡༢༣, khmr ០១២៣ (Khmer: big Khmer sites write their own digits). Its words chat checks it
@@ -208,6 +208,31 @@ kld | Gamilaraay        | Gamilaraay         | Latn | ltr | latn    | -         
 bcj | Bardi             | Bardi              | Latn | ltr | latn    | -                | en-AU | Play
 mzs | Patuá             | Macanese Patois    | Latn | ltr | latn    | -                | pt    | Play
 grc | Ἀρχαία ἑλληνική   | Ancient Greek      | Grek | ltr | latn    | -                | el    | Play
+# added by chat R2, 17 Dec 2026 (the same doc): 23 more that the hunt H5 found a game in. With a Wikipedia edition, its own name as there
+crh | Qırımtatarca      | Crimean Tatar      | Latn | ltr | latn    | -                | uk    | Play
+gom | Konknni           | Konkani            | Latn | ltr | latn    | one              | -     | Play
+ks  | کٲشُر             | Kashmiri           | Arab | rtl | arabext | one              | ur    | Play
+pdc | Deitsch           | Pennsylvania Dutch | Latn | ltr | latn    | -                | en    | Play
+# with an ISO 639-3 code and speakers or writers, no Wikipedia edition: CLDR's name, or as its own people write it (the note under the table)
+bal | بلوچی             | Balochi            | Arab | rtl | latn    | one              | ur    | Play
+aii | ܣܘܪܝܬ             | Assyrian Neo-Aramaic | Syrc | rtl | latn    | -                | ar    | Play
+smj | Julevsámegiella   | Lule Sami          | Latn | ltr | latn    | one two          | sv    | Play
+sma | Åarjelsaemien gïele | Southern Sami      | Latn | ltr | latn    | one two          | no    | Play
+sje | Bidumsámegiella   | Pite Sami          | Latn | ltr | latn    | -                | sv    | Play
+izh | Ižoran keeli      | Ingrian            | Latn | ltr | latn    | -                | ru    | Play
+aqc | Аршаттен чӀат     | Archi              | Cyrl | ltr | latn    | -                | ru    | Play
+nus | Thok Nath         | Nuer               | Latn | ltr | latn    | -                | -     | Play
+pyu | Pinuyumayan       | Puyuma             | Latn | ltr | latn    | -                | zh-Hant | Play
+nkr | Nukuoro           | Nukuoro            | Latn | ltr | latn    | -                | en    | Play
+ess | Akuzipik          | Siberian Yupik     | Latn | ltr | latn    | -                | en    | Play
+mic | Mi’gmaq           | Mi'kmaq            | Latn | ltr | latn    | -                | en-CA | Play
+crg | Michif            | Michif             | Latn | ltr | latn    | -                | en-CA | Play
+kut | Ktunaxa           | Ktunaxa (Kutenai)  | Latn | ltr | latn    | -                | en-CA | Play
+dih | Iipay Aa          | Kumeyaay           | Latn | ltr | latn    | -                | en    | Play
+akz | Albaamo innaaɬiilka | Alabama (Albaamo)  | Latn | ltr | latn    | -                | en    | Play
+mxp | Ayuujk            | Mixe               | Latn | ltr | latn    | -                | es-MX | Play
+zku | Kaurna Warra      | Kaurna             | Latn | ltr | latn    | -                | en-AU | Play
+mpj | Martu Wangka      | Martu Wangka       | Latn | ltr | latn    | -                | en-AU | Play
 `;
 /* Chat R's nine names with no Wikipedia edition, where each comes from (16 Dec 2026): pau the game's own page and Wikipedia's "a tekoi
    er a Belau", without the article a name stands without; com the Comanche Language and Cultural Preservation Committee's dictionary
@@ -217,6 +242,15 @@ grc | Ἀρχαία ἑλληνική   | Ancient Greek      | Grek | ltr | latn
    Four of the sixteen are auxiliary languages (ia ie tok jbo), as Esperanto is, and one is classical (grc), as Latin and Sanskrit are;
    a fictional one (Klingon, Quenya...) has no row. Plural: ie has rules in CLDR since 48 (a Node with ICU 78); tok's numbers are written as
    English ones, for CLDR's own pattern groups by two digits (12 34), which nobody here expects. */
+/* Chat R2's 23 names (17 Dec 2026): crh, ks and pdc as MediaWiki names their editions; gom in Roman letters, as its game and its players
+   write it ("Konknni", CLDR's kok-Latn; the edition writes both scripts); smj, sma and nus as CLDR; sje as MediaWiki. The rest as its own
+   people write it: bal as its game spells it (CLDR writes بلۆچی), aii the game's language (ISO's name is Assyrian
+   Neo-Aramaic), izh Wikipedia's and Omniglot's ižoran keeli, aqc Wikipedia's аршаттен чӏат with the big palochka Ӏ, as Chechen and Avar
+   type it, pyu the language's and the people's own word, ess and crg and nkr and kut the games' own pages, mic the Listuguj spelling, as
+   its game (Mi'kmaq elsewhere), dih as the Iipay Nation writes it (dictionaries put an apostrophe, a glottal stop, before it), akz the
+   Alabama dictionary's, mxp the word-book of Tlahuitoltepec the game takes its words from, zku Kaurna Warra Pintyanthi's, mpj its game's
+   "About": the hunt had filed it as Wangkatha with Wajarri's code (wbv). Plains Cree (crk) has no row: its game is on cr, whose name is the
+   Plains Cree one. Numbers: ks takes Urdu's locale, not Persian's, whose dates are in the Iranian calendar. */
 
 /* the rows of the table, as langs.js keeps them */
 export function parseTable(text) {

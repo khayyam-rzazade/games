@@ -186,7 +186,7 @@ test("2. every file of wave 4 holds the page set (its English copy until its wor
 });
 
 /* ==== 3. the table ==== */
-const SCRIPTS = { Latn: 1, Cyrl: 1, Grek: 1, Armn: 0, Hebr: 0, Arab: 0, Thaa: 0, Deva: 0, Beng: 0, Guru: 0, Gujr: 0, Orya: 0, Taml: 0, Telu: 0, Knda: 0, Mlym: 0,
+const SCRIPTS = { Latn: 1, Cyrl: 1, Grek: 1, Armn: 0, Hebr: 0, Arab: 0, Thaa: 0, Syrc: 0, Deva: 0, Beng: 0, Guru: 0, Gujr: 0, Orya: 0, Taml: 0, Telu: 0, Knda: 0, Mlym: 0,
   Sinh: 0, Thai: 0, Laoo: 0, Tibt: 0, Mymr: 0, Khmr: 0, Ethi: 0, Cher: 0, Cans: 0, Hans: 0, Hant: 0 };
 test("3. the table: every row parses, one per language, as CLDR and the language's own sites have it; each is a row of langs.js with its words file", () => {
   assert.ok(ROWS.length >= 150, "about 150 languages: " + ROWS.length);
@@ -206,7 +206,7 @@ test("3. the table: every row parses, one per language, as CLDR and the language
     assert.equal(r.endonym, r.endonym.normalize("NFC").trim(), r.code + ": composed, trimmed");
     assert.ok(r.english && r.play === "Play", r.code);
     assert.ok(r.script in SCRIPTS, r.code + ": " + r.script);
-    assert.equal(r.dir, ["Arab", "Hebr", "Thaa"].includes(r.script) ? "rtl" : "ltr", r.code + ": right to left exactly for Arabic, Hebrew and Thaana");
+    assert.equal(r.dir, ["Arab", "Hebr", "Thaa", "Syrc"].includes(r.script) ? "rtl" : "ltr", r.code + ": right to left exactly for Arabic, Hebrew, Thaana and Syriac");
     /* digits: a real numbering system, and every number of the page in it */
     const f = new Intl.NumberFormat(numTag(r.code)).formatToParts(1234567);
     assert.equal(new Intl.NumberFormat(numTag(r.code)).resolvedOptions().numberingSystem, r.digits, r.code + ": " + numTag(r.code));
@@ -232,7 +232,7 @@ test("3. the table: every row parses, one per language, as CLDR and the language
     assert.ok(fs.existsSync(path.join(ROOT, "words", r.code + ".json")), r.code + ": its words file");
   }
   /* the scripts the doc names, right to left, Mongolian in Cyrillic, Sorani in Arabic, Cantonese in traditional characters */
-  assert.deepEqual(ROWS.filter((r) => r.dir === "rtl").map((r) => r.code).sort(), ["arz", "ckb", "dv", "pnb", "ps", "sd", "ug", "yi"]);
+  assert.deepEqual(ROWS.filter((r) => r.dir === "rtl").map((r) => r.code).sort(), ["aii", "arz", "bal", "ckb", "dv", "ks", "pnb", "ps", "sd", "ug", "yi"]);
   assert.match(LANG.get("mn").endonym, /^[Ѐ-ӿ]+$/, "Mongolian in Cyrillic, as mn.wikipedia");
   for (const [c, s] of [["hy", "Armn"], ["am", "Ethi"], ["ti", "Ethi"], ["bo", "Tibt"], ["dz", "Tibt"], ["my", "Mymr"], ["km", "Khmr"], ["lo", "Laoo"], ["si", "Sinh"], ["dv", "Thaa"], ["chr", "Cher"], ["iu", "Cans"], ["yue", "Hant"], ["wuu", "Hans"]])
     assert.equal(LANG.get(c).script, s, c);
@@ -243,12 +243,12 @@ test("3. the table: every row parses, one per language, as CLDR and the language
 });
 
 /* ==== 3b. every endonym drawn ==== */
-test("3. Geologica holds every Latin, Cyrillic and Greek name (the extra file: ʻ ɣ ʋ ṭ ṣ ԥ ʉ Ἀ ἑ and the line under a letter); the badge draws them, the visitor's fonts draw the rest", async () => {
+test("3. Geologica holds every Latin, Cyrillic and Greek name (the extra file: ʻ ɣ ʋ ṭ ṣ ԥ ʉ Ἀ ἑ ɬ and the line under a letter); the badge draws them, the visitor's fonts draw the rest", async () => {
   const css = fs.readFileSync(path.join(ROOT, "..", "..", "portal", "a", "portal.css"), "utf8");
   const ranges = [...css.matchAll(/@font-face \{ font-family: "Geologica";[^}]*unicode-range: ([^;]+);/g)].flatMap((m) => m[1].split(",").map((x) => x.trim().slice(2).split("-").map((h) => parseInt(h, 16))));
   const covered = (cp) => ranges.some(([a, b]) => cp >= a && cp <= (b === undefined ? a : b));
-  assert.match(css, /src: url\("fonts\/geologica-extra\.v2\.woff2"\) format\("woff2"\); unicode-range: U\+02BB, U\+0263, U\+0289, U\+028B, U\+0331, U\+0525, U\+1E63, U\+1E6D, U\+1F08, U\+1F11;/);
-  assert.ok(fs.existsSync(path.join(ROOT, "..", "..", "portal", "a", "fonts", "geologica-extra.v2.woff2")));
+  assert.match(css, /src: url\("fonts\/geologica-extra\.v3\.woff2"\) format\("woff2"\); unicode-range: U\+02BB, U\+0263, U\+026C, U\+0289, U\+028B, U\+0331, U\+0525, U\+1E63, U\+1E6D, U\+1F08, U\+1F11;/);
+  assert.ok(fs.existsSync(path.join(ROOT, "..", "..", "portal", "a", "fonts", "geologica-extra.v3.woff2")));
   const { NAMES, SRC } = await import("../src/glyphs.js");
   assert.deepEqual(SRC, LANGS.map((l) => [l.code, l.play_word, l.name_lang || l.endonym]), "glyphs.js made from these names: python3 scripts/glyphs.py");
   for (const r of ROWS) {
@@ -257,7 +257,7 @@ test("3. Geologica holds every Latin, Cyrillic and Greek name (the extra file: �
       assert.ok(NAMES[r.code], r.code + ": the badge draws its name in Geologica");
     } else assert.equal(NAMES[r.code], undefined, r.code + ": its script is the visitor's fonts'");
   }
-  for (const c of ["uz", "haw", "ab", "ee", "tzm", "com", "git", "grc"]) assert.ok(NAMES[c], c + ": a letter of the extra file");
+  for (const c of ["uz", "haw", "ab", "ee", "tzm", "com", "git", "grc", "akz"]) assert.ok(NAMES[c], c + ": a letter of the extra file");
   /* the badge: Play and its name, its width as the others', its words escaped, the coin at the right in a right-to-left one */
   const { badgeSvg, badgeLayout } = await import("../src/badge.js");
   const esc = (s) => s.replace(/&/g, "&amp;").replace(/'/g, "&#39;").replace(/</g, "&lt;");

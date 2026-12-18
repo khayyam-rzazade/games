@@ -85,6 +85,9 @@ innocent "bet" in a title, say) is hidden with a "Blocklist" card under Dead lin
 The blocklist reads a page in the game's own language: an everyday word there is no hit (Swedish "sex" is six); the exceptions are `EVERYDAY` in `src/check.js`.
 Running it again changes nothing that is already there except a starting game's name, kind, line and maker. One file:
 `npm run import -- seed/es.json`.
+A new batch is one short command (chat Q6, 18 Dec 2026: a list of 62 files broke when it was copied): `npm run langs` sends only the games
+checked since the day written in `package.json` (`import.mjs --since 2026-12-16`). The chat that closes the next batch changes that day.
+If it stops half-way, the same command again goes on: what is already there is not added twice.
 
 **6. Once, in the Cloudflare dashboard**
 
@@ -635,14 +638,17 @@ Tests: `test/test_passport.mjs`; in Chrome: `portal/tests/playlist.test.mjs`, it
 
 ```
 cd ~/games/server/portal
-npm i && npx playwright install chromium          (once)
+npm i                                             (once)
 caffeinate -i node scripts/shots.mjs --send       (the first time: about an hour and a half; asks for the admin key first)
-node scripts/shots.mjs --new --send               (each week: only the games without one)
+npm run shots                                     (each week, the same with --new: only the games without one)
 ```
 
-  It clicks nothing, so a consent banner is in the picture. Not kept: a page that does not open or ends on another site, and a near-blank
-  one (one colour over 95%); `notes/shots-<day>.json` says which, and `--new` leaves those alone for 28 days. A run that stops loses
-  nothing: start it again with `--new --send`. On the queue's card: **Take the picture off** (`shot_off`, both keys: none is taken again until
+  It uses Playwright's own Chromium where `npx playwright install chromium` put one, else this computer's Google Chrome, hidden and in an empty
+  profile (Playwright has none for macOS 13). It clicks nothing; cookie
+  boxes (never answered) and Google's ads are put out of sight for the picture (`hideOver`). Not kept: a page that does not open or ends on another site, and a near-blank
+  one (one colour over 98.5%); `notes/shots-<day>.json` says which, and `--new` leaves those alone for 28 days (one that only did not answer
+  in time: from the second time). Without internet it waits and goes on by itself. A run that stops loses nothing: start it again with
+  `npm run shots`. `npm run shots -- --site a.com,b.com` also takes the pictures of these sites again. On the queue's card: **Take the picture off** (`shot_off`, both keys: none is taken again until
   Allow a picture again, `shot_on`); **Take the logo off** takes the picture too.
 - **Shown** (P4): on the game's page under its line (a tap is Play); in the Today card from 900 px, on its empty side; as `og:image` and
   `twitter:image` (a large card) and the JSON-LD `image` of the game's page and of the inside page. A game without one looks as before.
@@ -1021,9 +1027,9 @@ language as the queue's Edit does with its language field (they keep their id, d
 `/<new>/g/<slug>/`). Run it before importing a seed that lists the same games under the new language, so the import updates
 them there instead of adding them twice.
 
-**Fonts.** Geologica draws every Latin, Cyrillic and Greek name; the letters its six files lack (ʻ ɣ ʋ ṭ ṣ ԥ ʉ Ἀ ἑ and the line under a
-letter, U+0331: Oʻzbekcha, Hawaiʻi, Eʋegbe, Tamaziɣt n laṭlaṣ, Аԥсшәа, Nʉmʉ Tekwapʉ̱, Ἀρχαία ἑλληνική) are in
-`portal/a/fonts/geologica-extra.v2.woff2`, built from Geologica's own outlines by `python3 scripts/fontextra.py` (its seventh
+**Fonts.** Geologica draws every Latin, Cyrillic and Greek name; the letters its six files lack (ʻ ɣ ʋ ṭ ṣ ԥ ʉ Ἀ ἑ ɬ and the line under a
+letter, U+0331: Oʻzbekcha, Hawaiʻi, Eʋegbe, Tamaziɣt n laṭlaṣ, Аԥсшәа, Nʉmʉ Tekwapʉ̱, Ἀρχαία ἑλληνική, Albaamo innaaɬiilka) are in
+`portal/a/fonts/geologica-extra.v3.woff2`, built from Geologica's own outlines by `python3 scripts/fontextra.py` (its seventh
 `@font-face`, last; a changed file takes a new number, also in `portal.css` and `scripts/glyphs.py`). A letter and its mark are drawn
 from one file or not at all, so Gitsenimx̱ has an x of its own there (the family "Geologica line", for that name only). Every other
 script is drawn by the visitor's own fonts. Hokkien and Hakka write tones with marks Geologica does not have (a̍ ô͘ ṳ̂), and Guarani,
@@ -1037,6 +1043,20 @@ grc mhr), each a row as above, found with their first game by the hunt H1-H4. A 
 or an ISO 639-3 code and real speakers or writers; auxiliary languages count (Interlingua, toki pona), fictional ones do not. From
 `MOST_LANGS_FROM` (159) open languages the home's claim ends ", in the most languages" (`pages.js claimOf`): one more than Wordles of the
 World, whose page is checked each week. Tests: `test/test_langs16.mjs`.
+
+**Chat R2, 17 Dec 2026 (the same doc): 23 more** (crh gom ks pdc bal aii smj sma sje izh aqc nus pyu nkr ess mic crg kut dih akz mxp zku
+mpj), found by the hunt H5: 245 rows in all. Where each name comes from: the notes under the table. Plains Cree has no row of its own: its
+game is on `cr`, whose name is the Plains Cree one (a variant goes on the main page, as Nynorsk on `no`). With chat R's import and this one
+Play is open in 164 languages, so the home's claim ends ", in the most languages". ks, bal and aii run right to left; ks writes ۰۱۲۳ in
+Urdu's locale (Persian's has the Iranian calendar). If a words chat writes Nuer or Ktunaxa, their marks (ɛ̱̈ ɔ̱ k̓) need the visitor's own
+font: add the language to the `html:lang(...)` rule in `portal.css` (`test/test_q4.mjs` 7 says so). Tests: `test/test_langs17.mjs`.
+
+**Chat Q6, 18 Dec 2026 (the same doc), the check of the 61 languages opened by both imports** (and one more game in Scots): with their real
+games and words on a local Worker, `portal/tests/check.py --only-langs` (section 27; `LANGS_SINCE`, `LANGS_ONLY`) looks at each one's page, a
+kind page, a game's page, the languages' sheet, both sheets, the badge and the streak's words at 320, 390 and 1280, light and dark. Run it
+after every batch of new languages. Two faults fixed: the Burmese and Tibetan names (and Dzongkha's, not open yet) are drawn a little smaller
+on a higher line, since their strokes ran into "Play" and "by Logicers"; a Wanted kind has 8 px more room, where Guarani's "Ta'angambyry"
+broke in two. Tests: `test/test_langs18.mjs`.
 
 ## For the front end (chat B)
 

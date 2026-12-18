@@ -9,7 +9,7 @@ import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import { env, get, call, admin, importGames, seedGames, one, rows, resetBrakes, setNow, device, A, R, SOON, _test } from "./lib.mjs";
 import { SHOT, SHOTS_MAX, shotCheck, shotUrl } from "../src/shots.js";
-import { listedGames, refusedLately, pick, send, VIEW, AGAIN_DAYS } from "../scripts/shots.mjs";
+import { listedGames, refusedLately, pick, send, launch, takeShot, hideOver, lineOf, VIEW, AGAIN_DAYS, BLANK } from "../scripts/shots.mjs";
 import { WORDS } from "../src/words.js";
 import { PAGE_SET } from "../src/pageset.js";
 import { D1 } from "./d1shim.mjs";
@@ -114,23 +114,51 @@ test("P3. scripts/shots.mjs: every listed game and Logicers' own at the address 
   assert.equal(es.filter((x) => !x.id.startsWith("lg-")).length, 103, "past the API's hundred"); assert.equal(new Set(l.games.map((x) => x.id)).size, l.games.length);
   assert.match(by.get("lg-club-es").url, /^https:\/\/logicers\.com\/.*[?&]embed=1$/, "without their question of the language");
   assert.match(by.get(g.id).shot, /^\/s\//); assert.equal(by.get("lg-energy-es").shot, null);
-  const files = [{ name: "shots-2026-12-10.json", text: JSON.stringify({ refused: [{ id: "a", e: "blank" }] }) }, { name: "shots-2026-11-01.json", text: JSON.stringify({ refused: [{ id: "b", e: "moved" }] }) }, { name: "shots-2026-12-16.json", text: "no" }];
+  const files = [{ name: "shots-2026-12-10.json", text: JSON.stringify({ blank: BLANK, refused: [{ id: "a", e: "blank" }] }) }, { name: "shots-2026-11-01.json", text: JSON.stringify({ refused: [{ id: "b", e: "moved" }] }) }, { name: "shots-2026-12-16.json", text: "no" }];
   const no = refusedLately(files, T0);
   assert.equal(AGAIN_DAYS, 28); assert.deepEqual([...no], ["a"], "an older refusal is tried again");
   const list = [{ id: "a", shot: null }, { id: "b", shot: null }, { id: "c", shot: "/s/c/x.jpg" }];
   assert.deepEqual(pick(list, { onlyNew: true, refused: no }).map((x) => x.id), ["b"]); assert.equal(pick(list, { refused: no }).length, 3); assert.equal(pick(list, { refused: no, max: 2 }).length, 2);
+  const day = (d, refused, blank) => ({ name: `shots-2026-12-${d}.json`, text: JSON.stringify({ blank, refused }) });
+  assert.deepEqual([...refusedLately([day(15, [{ id: "a", e: "timeout" }, { id: "b", e: "ERR_INTERNET_DISCONNECTED" }, { id: "c", e: "page 403" }, { id: "d", e: "blank" }, { id: "e", e: "timeout opening", n: 2 }]), day(16, [{ id: "a", e: "timeout picture", n: 1 }])], T0)].sort(), ["a", "c", "e"], "no answer in time: from the second time; blank by the old rule: again");
+  const at = [{ id: "a", url: "https://x.one.com/1", shot: "/s/a/x.jpg" }, { id: "b", url: "https://two.com/", shot: null }];
+  assert.deepEqual(pick(at, { refused: no, sites: ["one.com"] }).map((x) => x.id), ["a"], "--site takes it again"); assert.deepEqual(pick(at, { onlyNew: true, refused: no, sites: ["one.com"] }).map((x) => x.id), ["a", "b"], "with --new: these and the new ones");
+  assert.equal(JSON.parse(read("server/portal/package.json")).scripts.shots, "caffeinate -i node scripts/shots.mjs --new --send");
   let n = 0;
   const f = async (u, o) => { n++; assert.equal(u, "http://x/admin/shots"); if (n < 3) throw new Error("down"); return new Response(JSON.stringify({ ok: true, set: 1, skipped: [{ i: 1, e: "off" }] })); };
   assert.deepEqual(await send([{ id: "a", data: "x" }, { id: "b", data: "y" }], "http://x/", "k", f, 0), { set: 1, skipped: [{ id: "b", e: "off" }] }); assert.equal(n, 3);
   await assert.rejects(send([{ id: "a", data: "x" }], "http://x", "k", async () => new Response('{"ok":false,"e":"key"}'), 0), /key/, "a wrong key is not tried again");
   const src = read("server/portal/scripts/shots.mjs");
   assert.deepEqual(VIEW, { width: 1200, height: 750 });
-  assert.doesNotMatch(src, /\.(click|tap|check|press)\(|page\.(mouse|keyboard)/, "never a click, no consent banner either"); assert.doesNotMatch(src, /^import .*playwright/m, "the tests need no browser");
+  assert.doesNotMatch(src, /\.(click|tap|check|press)\(|page\.(mouse|keyboard)/, "never a click, no cookie box either"); assert.doesNotMatch(src, /^import .*playwright/m, "the tests need no browser");
   assert.equal(JSON.parse(read("server/portal/package.json")).devDependencies.playwright, "1.63.0");
+});
+
+test("P3. the browser: Playwright's own, else this computer's Google Chrome (macOS 13 gets none of Playwright's), or the one named", async () => {
+  const asked = [], fake = (own, chrome) => ({ launch: async (o) => { asked.push(o.executablePath || o.channel || "own"); if (o.executablePath || (o.channel ? chrome : own)) return "up"; throw new Error(o.channel ? "Chromium distribution 'chrome' is not found" : "browserType.launch: Executable doesn't exist at /x"); } });
+  assert.equal(await launch(fake(true, true)), "up"); assert.equal(await launch(fake(false, true)), "up"); assert.equal(await launch(fake(false, true), "/my/chrome"), "up");
+  assert.deepEqual(asked, ["own", "own", "chrome", "/my/chrome"]);
+  await assert.rejects(launch(fake(false, false)), /install Google Chrome/);
+  await assert.rejects(launch({ launch: async () => { throw new Error("crashed"); } }), /crashed/, "another fault is not hidden");
 });
 
 /* ==== P4: where it shows ==== */
 const ld = (t) => JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(t)[1])["@graph"];
+test("P3. a cookie box and the ads are put out of sight before the picture, and nothing on the page is clicked", async () => {
+  const did = [], page = new Proxy({ url: () => "https://a.example/g", goto: async () => ({ status: () => 200 }), waitForLoadState: async () => {}, waitForTimeout: async () => {}, on: () => {},
+    evaluate: async (f) => { did.push(f === hideOver ? "hide" : "fonts"); return 1; }, screenshot: async () => { did.push("picture"); return Buffer.from("x"); } },
+  { get: (o, k) => k in o || k === "then" ? o[k] : () => { did.push("asked " + String(k)); } });
+  const browser = { newContext: async () => ({ newPage: async () => page, on: () => {}, close: async () => {} }) };
+  const r = await takeShot(browser, { evaluate: async () => ({ data: "eA==", bytes: 1 }) }, { id: "g", lang: "en", url: "https://a.example/g" });
+  assert.equal(r.ok, true); assert.deepEqual(did, ["fonts", "hide", "picture"]);
+});
+test("P3. without internet the run waits, all its workers on one wait, and goes on when it is back", async () => {
+  let n = 0; const said = [], line = lineOf("http://x/", { every: 1, say: (t) => said.push(t), f: async (u) => { assert.equal(u, "http://x/api/langs"); if (++n < 4) throw new Error("down"); return new Response("{}"); } });
+  assert.deepEqual(await Promise.all([line(), line(), line()]), [true, true, true]); assert.equal(n, 4); assert.equal(said.length, 2);
+  assert.equal(await line(), false, "there at once: no wait"); assert.equal(said.length, 2);
+  await assert.rejects(lineOf("http://x", { every: 1, most: 2, say: () => {}, f: async () => { throw new Error("down"); } })(), /no internet/);
+});
+
 test("P4. the game's page: the picture under its line, a tap is Play; og:image, twitter:image (a large card) and the JSON-LD; without one, as before", async () => {
   const e = await setup(2), g = await gameOf(e, "Game es 1"), out = await gameOf(e, "Game es 2");
   await e.DB.prepare("UPDATE games SET frame = 0 WHERE id = ?").bind(out.id).run();

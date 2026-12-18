@@ -1,6 +1,6 @@
 """Play Logicers: the letters Geologica's six files lack and the names of wave 4 need (chat Tail, 30 Nov 2026; four more,
-v2: chat R, 16 Dec 2026, claude/play-langs-16dec.md).
-Writes portal/a/fonts/geologica-extra.v2.woff2 from Geologica's own files (SIL OFL, portal/a/fonts/OFL.txt), with the same
+v2: chat R, 16 Dec 2026, and one more, v3: chat R2, 17 Dec 2026; claude/play-langs-16dec.md).
+Writes portal/a/fonts/geologica-extra.v3.woff2 from Geologica's own files (SIL OFL, portal/a/fonts/OFL.txt), with the same
 weight axis (200-700), each letter built from Geologica's own outlines, so it is drawn in the same hand:
 
   U+02BB  ʻ  (Oʻzbekcha, Hawaiʻi)      the turned comma: Geologica's ‘ (U+2018), as the two are drawn alike
@@ -18,8 +18,10 @@ weight axis (200-700), each letter built from Geologica's own outlines, so it is
                                        line"); every other x is the Latin file's
   U+1F08  Ἀ  (Ἀρχαία ἑλληνική)         Α with the smooth breathing: Geologica's comma below, raised to where Ά has its accent
   U+1F11  ἑ  (Ἀρχαία ἑλληνική)         ε with the rough breathing: the same comma, turned over, where έ has its accent
+  U+026C  ɬ  (Albaamo innaaɬiilka)     l with a belt: Geologica's l, and a belt as heavy as the bar of its ŧ: a small round loop on
+                                       the left that runs through the stem and out to the right
 
-  A new set of letters is a new file (v2, v3...): browsers keep a font for a year (portal/_headers).
+  A new set of letters is a new file (v3, v4...): browsers keep a font for a year (portal/_headers).
 
   cd ~/games/server/portal
   pip install fonttools brotli          (once)
@@ -38,8 +40,8 @@ from fontTools.varLib.instancer import instantiateVariableFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONTS = os.path.join(HERE, "..", "..", "..", "portal", "a", "fonts")
-OUT = os.path.join(FONTS, "geologica-extra.v2.woff2")
-CODES = [0x02BB, 0x0263, 0x028B, 0x1E6D, 0x1E63, 0x0525, 0x0289, 0x0331, 0x1F08, 0x1F11, 0x0078]
+OUT = os.path.join(FONTS, "geologica-extra.v3.woff2")
+CODES = [0x02BB, 0x0263, 0x028B, 0x1E6D, 0x1E63, 0x0525, 0x0289, 0x0331, 0x1F08, 0x1F11, 0x026C, 0x0078]
 
 def load(name):
     t = TTFont(os.path.join(FONTS, f"geologica-{name}.v1.woff2"))
@@ -177,10 +179,34 @@ e0, e1 = box(eps, 0), box(eps, 1)
 m0, m1 = (e0[0] + e0[2]) / 2, (e1[0] + e1[2]) / 2
 draw("uni1F11", eps + fit(comma, (m0 - w0 / 2, e0[3] + 120, m0 + w0 / 2, e0[3] + 120 + g0), (m1 - w1 / 2, e1[3] + 85, m1 + w1 / 2, e1[3] + 85 + g1), flip=True), eps_w)
 
+# ---- v3 (chat R2, 17 Dec 2026): ɬ, l with a belt, at both ends of the weight axis as above. The belt is a ring left of the stem, its
+# bottom the bar, which goes through the stem and a little past it; the bar's weight and height are those of ŧ's
+from math import cos, sin, pi
+def ring(cx, cy, rx, ry, inner=False):
+    """an ellipse in eight arcs (on-curve points and the corners between them), clockwise; the inner one the other way, so it is a hole"""
+    pts, fl, k = [], [], 1 / cos(pi / 8)
+    for i in range(16):
+        a = (pi / 2 - i * pi / 8) if not inner else (pi / 2 + i * pi / 8)
+        r = k if i % 2 else 1
+        pts.append((round(cx + rx * r * cos(a)), round(cy + ry * r * sin(a)))); fl.append(0 if i % 2 else 1)
+    return pts, fl
+def belted(k, stem, belt):
+    """one end of the axis: stem = the width of l's stem; belt = the bar's bottom and top; the loop's size and the sides by k (0 light, 1 bold)"""
+    lsb, w, h, reach, rsb = ((78, 440, 440, 190, 84), (54, 570, 550, 150, 70))[k]
+    y0, y1 = belt; t = y1 - y0
+    cx = lsb + w / 2; x0 = round(cx + w / 2 - 62 - 34 * k); x1 = x0 + stem           # the loop's right side stands inside the stem
+    tx = t * (0.98 if k == 0 else 0.9)                                                # a loop's sides a little lighter than its flats, as in o
+    return ([(x0, 0), (x0, 1440), (x1, 1440), (x1, 0)], [(round(cx), y0), (round(cx), y1), (x1 + reach, y1), (x1 + reach, y0)],
+            ring(cx, y0 + h / 2, w / 2, h / 2), ring(cx, y0 + h / 2, w / 2 - tx, h / 2 - t, True), x1 + reach + rsb)
+l0 = both("latin", "l")
+(sx0, _y, sx1, _y), (bx0, _y, bx1, _y) = box(l0, 0), box(l0, 1)
+L, B = belted(0, sx1 - sx0, (b0, t0)), belted(1, bx1 - bx0, (b1, t1))
+draw("uni026C", [(L[0], B[0], [1] * 4), (L[1], B[1], [1] * 4), (L[2][0], B[2][0], L[2][1]), (L[3][0], B[3][0], L[3][1])], (L[4], B[4]))
+
 base.setGlyphOrder(order)
 for t in cmap.tables:
     if t.isUnicode():
-        for cp, name in zip(CODES, ["uni02BB", "uni0263", "uni028B", "uni1E6D", "uni1E63", "uni0525", "uni0289", "uni0331", "uni1F08", "uni1F11", "x.line"]):
+        for cp, name in zip(CODES, ["uni02BB", "uni0263", "uni028B", "uni1E6D", "uni1E63", "uni0525", "uni0289", "uni0331", "uni1F08", "uni1F11", "uni026C", "x.line"]):
             t.cmap[cp] = name
 del base["HVAR"]                                                              # widths from each glyph's phantom points
 if "post" in base: base["post"].formatType = 3.0                              # no glyph names to carry

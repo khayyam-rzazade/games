@@ -16,13 +16,13 @@
 @font-face { font-family: "Geologica"; font-style: normal; font-weight: 200 700; font-display: swap; src: url("fonts/geologica-cyrillic-ext.v1.woff2") format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
 @font-face { font-family: "Geologica"; font-style: normal; font-weight: 200 700; font-display: swap; src: url("fonts/geologica-greek.v1.woff2") format("woff2"); unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF; }
 @font-face { font-family: "Geologica"; font-style: normal; font-weight: 200 700; font-display: swap; src: url("fonts/geologica-vietnamese.v1.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
-/* the letters the six files lack and the names of wave 4 need (chat Tail, 30 Nov 2026, and chat R, 16 Dec 2026; scripts/fontextra.py
-   builds it from Geologica's own outlines): ʻ ɣ ʋ ṭ ṣ ԥ ʉ Ἀ ἑ and the line under a letter (U+0331). Last, so a browser asks it first for
+/* the letters the six files lack and the names of wave 4 need (chats Tail, 30 Nov 2026, R and R2, 17 Dec 2026; scripts/fontextra.py
+   builds it from Geologica's own outlines): ʻ ɣ ʋ ṭ ṣ ԥ ʉ Ἀ ἑ ɬ and the line under a letter (U+0331). Last, so a browser asks it first for
    these letters and for nothing else */
-@font-face { font-family: "Geologica"; font-style: normal; font-weight: 200 700; font-display: swap; src: url("fonts/geologica-extra.v2.woff2") format("woff2"); unicode-range: U+02BB, U+0263, U+0289, U+028B, U+0331, U+0525, U+1E63, U+1E6D, U+1F08, U+1F11; }
+@font-face { font-family: "Geologica"; font-style: normal; font-weight: 200 700; font-display: swap; src: url("fonts/geologica-extra.v3.woff2") format("woff2"); unicode-range: U+02BB, U+0263, U+026C, U+0289, U+028B, U+0331, U+0525, U+1E63, U+1E6D, U+1F08, U+1F11; }
 /* a letter and its mark are drawn from one file or from the visitor's font: Gitsenimx̱'s x̱ asks this family first, the same file with its
    own x (the rule is by .race-name) */
-@font-face { font-family: "Geologica line"; font-style: normal; font-weight: 200 700; font-display: swap; src: url("fonts/geologica-extra.v2.woff2") format("woff2"); unicode-range: U+0078, U+0331; }
+@font-face { font-family: "Geologica line"; font-style: normal; font-weight: 200 700; font-display: swap; src: url("fonts/geologica-extra.v3.woff2") format("woff2"); unicode-range: U+0078, U+0331; }
 
 /* ---------------------------------------------------------------- the two palettes (the canvas's Theme tweak) ---- */
 :root {
@@ -101,6 +101,8 @@ html:lang(yue) .lede, html:lang(zh) .lede { word-break: keep-all; }   /* Chinese
 .brand-play { font-family: var(--f); font-weight: 500; }
 .brand-lang { font-family: var(--f-sys); font-weight: 600; letter-spacing: -0.01em; word-break: keep-all; }   /* 简体中文 stays whole: a line breaks after "Play", never inside the name (chat R) */
 .top-wall .brand-lang, .admin-top .brand-lang { font-family: var(--f); font-weight: 500; letter-spacing: -0.02em; }
+html:lang(my) .brand, html:lang(bo) .brand, html:lang(dz) .brand { line-height: 1.2; }   /* Burmese, Tibetan, Dzongkha: high and low strokes; at the Latin size they ran into Play and "by Logicers" (chat Q6) */
+html:lang(my) .brand-lang, html:lang(bo) .brand-lang, html:lang(dz) .brand-lang { font-size: .84em; }
 .brand-a { display: inline; border-radius: 6px; }
 .brand-by { font-size: 12px; color: var(--soft); margin-block-start: 6px; letter-spacing: 0.01em; }
 .brand-by-a { display: inline-block; padding-block: 8px; margin-block: -8px; border-radius: 6px; transition: color .15s var(--ease); }
@@ -436,7 +438,7 @@ img.tile-logo { background: var(--card); box-shadow: 0 0 0 1px var(--line); }
 /* chat Polish, 9 Dec 2026 (P6): a Wanted kind is a live button, not a switched-off one: a solid ring, ink, the card's ground */
 .wanted-k {
   inline-size: 100%; aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
-  padding: 8px; border: 1.5px solid var(--line); border-radius: 24px; background: var(--card); color: var(--ink); font-size: 12px; font-weight: 500; line-height: 1.15; text-align: center;
+  padding: 8px 4px; border: 1.5px solid var(--line); border-radius: 24px; background: var(--card); color: var(--ink); font-size: 12px; font-weight: 500; line-height: 1.15; text-align: center;
   cursor: pointer; transition: border-color .15s var(--ease), transform .15s var(--ease);
 }
 .wanted-k .ico { inline-size: 22px; block-size: 22px; }

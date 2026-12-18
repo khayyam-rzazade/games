@@ -108,14 +108,14 @@ test("4. the home's claim says \"in the most languages\" from 159 open languages
 
 test("5. the new names in Geologica: ʉ, the line under a letter, Ἀ and ἑ in the extra file; Gitsenimx̱'s x rides in the same file as its line", async () => {
   const s = css();
-  assert.match(s, /@font-face \{ font-family: "Geologica line";[^}]*src: url\("fonts\/geologica-extra\.v2\.woff2"\) format\("woff2"\); unicode-range: U\+0078, U\+0331; \}/);
+  assert.match(s, /@font-face \{ font-family: "Geologica line";[^}]*src: url\("fonts\/geologica-extra\.v3\.woff2"\) format\("woff2"\); unicode-range: U\+0078, U\+0331; \}/);
   const rule = /\n((?:\.[a-z-]+:lang\(git\)(?:, )?)+) \{ font-family: "Geologica line", var\(--f\); \}/.exec(s);
   assert.ok(rule, "the rule for Gitsenimx̱");
   assert.deepEqual(rule[1].split(", ").sort(), [".lang-chip-a", ".lang-name", ".lc-rest", ".race-name", ".race-row-t"].map((x) => x + ":lang(git)"), "where the home and the race write a language's name");
   /* a name that puts a line under a letter other than ʉ needs the same: today only Gitsenimx̱ */
   assert.deepEqual(LANGS.filter((l) => /[^ʉ]̱/.test(l.endonym.normalize("NFC"))).map((l) => l.code), ["git"]);
-  assert.doesNotMatch(s, /geologica-extra\.v1/, "a changed font file has a new name (/a/ is kept a year)");
-  for (const f of [path.join(ROOT, "scripts", "glyphs.py"), path.join(ROOT, "scripts", "fontextra.py")]) assert.match(fs.readFileSync(f, "utf8"), /\bv2\b/, f);
+  assert.doesNotMatch(s, /geologica-extra\.v[12]\b/, "a changed font file has a new name (/a/ is kept a year)");
+  for (const f of [path.join(ROOT, "scripts", "glyphs.py"), path.join(ROOT, "scripts", "fontextra.py")]) assert.match(fs.readFileSync(f, "utf8"), /\bv3\b/, f);   // v3: ɬ (chat R2, test_langs17.mjs)
   /* the badge: every letter of the name drawn, and nothing for a space (a box stood in Nʉmʉ Tekwapʉ̱ until looked at) */
   const { NAMES } = await import("../src/glyphs.js");
   for (const c of ["com", "git", "grc", "pau", "mhr", "jbo", "tok"]) assert.equal(NAMES[c][1].length, [...NEW[c][0].replace(/\s/g, "")].length, c + ": " + NEW[c][0]);
