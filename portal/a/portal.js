@@ -2303,6 +2303,7 @@
     var split = function (s) { return String(s == null ? "" : s).split(/[\p{Z}\p{P}\p{S}\p{C}]+/u).map(function (w) { return fold(w); }).filter(Boolean); };
     var n = split(String(name || "").replace(/\s*[(（][^()（）]*[)）]\s*$/, "") || name), t = split(text), all = n.join("");
     if (all && (/^[a-z0-9]{1,4}$/.test(all) ? (" " + t.join(" ") + " ").indexOf(" " + n.join(" ") + " ") >= 0 : t.join("").indexOf(all) >= 0)) return true;
+    if (n.length > 1 && /^(?!(?:m|b|tr)illion$)[a-z]+(?:illion|rdle|ldle)$/.test(n[0]) && t.indexOf(n[0]) >= 0) return true;      // "Krillion auf Deutsch" copies "Krillion #12"
     var u = /^https?:\/\/(?:www\.)?([^\/?#:]+)[^\/?#]*([^?#]*)/i.exec(url || ""), low = String(text || "").toLowerCase();
     if (!u) return false;
     var need = u[1].toLowerCase() + (own ? (u[2] || "").toLowerCase().replace(/\/+$/, "") : ""), i = low.indexOf(need);

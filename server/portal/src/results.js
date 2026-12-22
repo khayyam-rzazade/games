@@ -14,6 +14,7 @@
      The value     read in this order (valueOf): tries "n/m" (X: a fail), a number of tries written out, a time "m:ss" or "h:mm:ss", points
                    "n/100" or "n%", a grid of squares. Fewer tries and less time are better, more points are. An "n/m" that counts what
                    was right (7/10 in a quiz) is points: told from the grid, the stars, the words around it, the kind of game.
+                   The Krillion family (rareOf): its points alone, out of 100 a prompt.
      games.res_kind  how this game's results are read: tries, time or points. The majority of its first RES.settle says; then only that
                    is read, so the day's values can be compared. The queue's card may change it (admin.js, fields.res).
      Kept          `results`: the game, the UTC day, a keyed hash of (day, device id, game), the kind and the value, RES.keep days. Never
@@ -40,6 +41,7 @@ const h32 = async (env, s) => (await mac(env, s)).slice(0, 32);
     var split = function (s) { return String(s == null ? "" : s).split(/[\p{Z}\p{P}\p{S}\p{C}]+/u).map(function (w) { return fold(w); }).filter(Boolean); };
     var n = split(String(name || "").replace(/\s*[(（][^()（）]*[)）]\s*$/, "") || name), t = split(text), all = n.join("");
     if (all && (/^[a-z0-9]{1,4}$/.test(all) ? (" " + t.join(" ") + " ").indexOf(" " + n.join(" ") + " ") >= 0 : t.join("").indexOf(all) >= 0)) return true;
+    if (n.length > 1 && /^(?!(?:m|b|tr)illion$)[a-z]+(?:illion|rdle|ldle)$/.test(n[0]) && t.indexOf(n[0]) >= 0) return true;      // "Krillion auf Deutsch" copies "Krillion #12"
     var u = /^https?:\/\/(?:www\.)?([^\/?#:]+)[^\/?#]*([^?#]*)/i.exec(url || ""), low = String(text || "").toLowerCase();
     if (!u) return false;
     var need = u[1].toLowerCase() + (own ? (u[2] || "").toLowerCase().replace(/\/+$/, "") : ""), i = low.indexOf(need);
@@ -128,14 +130,35 @@ function gridOf(lines, rows, only) {
   const won = last.parts.some((p) => p.length > 1 && new Set(p).size === 1 && !DEAD.test(p[0]));
   return tries(won ? rows.length : RES.fail);
 }
+/* the Krillion family (Q8, 22 Dec 2026), the games most played from Play: seven prompts, up to 100 points each, more for a rarer answer.
+   It copies "Krillion #127 🦐 410" and a picture for each prompt. The pictures say how rare an answer was, not right or wrong (⬛ is one
+   prompt missed, not a game lost), so only the points are read: "n/m", the number after the day's, beside a word for points, or the
+   depth (10 m a point). The most there is to win: 100 for each picture, else 700 */
+const RARE = /(?<!\p{L})(?!(?:m|b|tr|verm)illions?(?!\p{L}))\p{L}*(?:illion|krill)/iu;
+const PTS = "points?|pts|punkte?|pkt|puntos?|pts\\.|punti|pontos?|punkt\\p{L}*|poäng|poeng|puan|xal|очк\\p{L}*|点|分|점|points";
+const NUM = "(\\d{1,3})(?![\\d/%:]|[.,]\\d)";
+const RARE_AT = [new RegExp("(?:[#№＃]\\s?\\d{1,4}|∞)[^\\p{L}\\p{N}/(+%.,-]*" + NUM, "u"), new RegExp("(?<![\\d.,/#])" + NUM + "\\s?(?:" + PTS + ")(?!\\p{L})", "iu"),
+  new RegExp("(?<!\\p{L})(?:score|" + PTS + ")\\s?[:=]?\\s?" + NUM, "iu")];
+const DEPTH = /(?<![\d.,/#])(\d{1,2}[.,]?\d{3}|\d{3})\s?m(?![\p{L}\p{N}])/iu;
+function rareOf(t, lines) {
+  for (const r of t.matchAll(OVER)) { const m = numOf(r[2]), n = /^\d/.test(r[1]) ? numOf(r[1]) : -1; if (n >= 0 && n <= m && m >= 300 && m % 100 === 0) return share(n, m); }
+  const pics = Math.max(0, ...lines.map((l) => (l.replace(/^.*\p{N}/u, "").match(/\p{Extended_Pictographic}/gu) || []).length)), max = pics >= 4 && pics <= 10 ? 100 * pics : 700;
+  let n = null;
+  for (const re of RARE_AT) { const m = re.exec(t); if (m) { n = +m[1]; break; } }
+  if (n === null) { const m = DEPTH.exec(t); if (m) n = Math.round(numOf(m[1]) / 10); }
+  return n === null || n > max ? null : share(n, max);
+}
+const STRANDS = /(?<!\p{L})strands(?!\p{L})/iu;                          // its dots are the order of the words found, two rows of them on every day: no result to read
+export const isRare = (name) => RARE.test(name || "");
 /* the value of a text that names the game -> { k, v, say } or null. game: its kind of game, and res_kind once it is settled */
 export function valueOf(text, game) {
   const t = text.replace(/[︎️⃣]/g, "").replace(/[⁄／]/g, "/").replace(/：/g, ":").replace(/🔟/gu, "10").replace(/\p{Nd}/gu, (c) => fold(c));
   const lines = t.split("\n").map((l) => l.trim()).filter(Boolean), rows = grid(lines), only = game && RES_KINDS.includes(game.res_kind) ? game.res_kind : null;
+  if (game && isRare(game.name)) return rareOf(t, lines);
   const want = (k) => !only || only === k;
   const said = () => { const m = TRIES.exec(t); return m && +m[1] ? tries(+m[1]) : null; };
   return (only !== "time" ? overOf(t, rows, game, only) : null) || (want("tries") ? said() : null) || (want("time") ? timeOf(t) : null)
-    || (want("points") ? overOf(t, rows, game, only, true) || percentOf(t) : null) || (only !== "time" ? gridOf(lines, rows, only) : null);
+    || (want("points") ? overOf(t, rows, game, only, true) || percentOf(t) : null) || (only !== "time" && !(game && STRANDS.test(game.name)) ? gridOf(lines, rows, only) : null);
 }
 /* a pasted text -> null when it does not name the game, { k: null } when it holds nothing to read, else { k, v, say } */
 export function parseResult(text, game) {
@@ -201,6 +224,10 @@ export async function result(env, req, b) {
   if (!r.k) return json({ ok: true, say: null });
   const day = utcDay();
   let kind = g.res_kind, kept = false;
+  if (kind && kind !== "points" && r.k === "points" && isRare(g.name)) {   // settled before 22 Dec 2026, when its pictures were read as tries
+    await env.DB.batch([st(env, "UPDATE games SET res_kind = 'points' WHERE id = ?", g.id), ...resKindStmts(env, g.id, "points")]);
+    kind = "points";
+  }
   if (!isRobot(req) && hashReady(env)) {
     const d = await h32(env, "r|" + day + "|" + b.id + "|" + g.id);
     kept = !!(await one(env, "SELECT 1 AS k FROM results WHERE game = ? AND day = ? AND d = ?", g.id, day, d));

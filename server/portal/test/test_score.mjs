@@ -68,6 +68,17 @@ const TEXTS = [
   ["Sudoku", "https://sudoku.example.org/", "numbers", "Daily Sudoku: 12m 46s, no mistakes", "time 12:46"],
   ["Günün Testi", "https://test.example.org/", "knowledge", "Günün Testi: %85", "points 85%"],
   ["Altitude", "https://logicers.com/altitude/", "words", "Logicers Altitude · 7 letters · 14 guesses · 🇮🇹\nhttps://logicers.com/altitude/?beat=7", "tries 14"],
+  /* the Krillion family (Q8, 22 Dec 2026): what players posted, and its variants */
+  ["Krillion", "https://krillion.io/", "knowledge", "Krillion #127 🦐 410\n🦑🐟🦑🏮🐟🏮🦑", "points 410/700"],
+  ["Krillion", "https://krillion.io/", "knowledge", "Krillion #118 🦐 415 🏮⬛⬛🏮🦑🏮🌟", "points 415/700"],
+  ["Krillion", "https://krillion.io/", "knowledge", "Krillion #90 440", "points 440/700"],
+  ["Krillion", "https://krillion.io/", "knowledge", "Krillion ∞ 🦐 275\n🐟🫧⬛🦑🐟🏮🦑", "points 275/700"],
+  ["Krillion auf Deutsch", "https://krillion.de/", "knowledge", "Krillion #12 🦐 360\n🐟🦑🦑🦑🐟🦑🦑", "points 360/700"],
+  ["Rekrillion", "https://rekrillion.com/", "knowledge", "Rekrillion #003 245/500\n🐟🦑🏮🐟🦑", "points 245/500"],
+  ["Hungerillion", "https://hungerillion.net/", "screen", "Hungerillion #20 · 300 pts\n⬜🟪🟧🟥🟥⬛🟧", "points 300/700"],
+  ["Mineillion", "https://mineillion.example.org/", "knowledge", "Mineillion 22/12: 3,000 m\n🟦🟥🟩🟪🟨✨⬛", "points 300/700"],
+  ["Football Krillion", "https://footballkrillion.app/", "sport", "Football Krillion\n🐟🦑⬛🏮🐟🏮🦑", null],
+  ["Strands", "https://www.nytimes.com/games/strands", "words", "Strands #658\n“Holiday mode”\n🔵🔵🟡🔵\n🔵💡🔵", null],
   /* names the game, holds nothing to read: a date is no result, nor a place among others */
   ["Chronophoto", "https://www.chronophoto.app/", "knowledge", "I got a score of 3245 on today's Chronophoto: 16/12/2026", null],
   ["Squaredle", "https://squaredle.com/", "words", "#squaredle 12/16:\n*48 words (+5 bonus words)\n📖 In the top 20% by bonus words", null],
@@ -440,4 +451,24 @@ test("the four new words: in en.json and the page set; no other new one; a page 
   for (const [k, v] of Object.entries(NEW)) { assert.equal(WORDS.en[k], v); assert.ok(PAGE_SET.includes(k), k); }
   assert.equal(PAGE_SET[PAGE_SET.indexOf("td.today") + 1], "tomorrow"); assert.equal(PAGE_SET[PAGE_SET.indexOf("c.comment") + 1], "res.better");
   for (const k of ["sp.paste", "sp.share"]) assert.ok(WORDS.es[k] && WORDS.es[k] !== WORDS.en[k], k + " was there already");
+});
+
+/* ==== Q8, 22 Dec 2026: the Krillion family ==== */
+test("a Krillion game settled as tries before is read as points from its next result on, and what was read wrongly goes", async () => {
+  const e = await setup(2, "en"), g = await one(e, "SELECT * FROM games WHERE source = 'seed' LIMIT 1");
+  await e.DB.prepare("UPDATE games SET name = 'Krillion', res_kind = 'tries' WHERE id = ?").bind(g.id).run();
+  for (let i = 0; i < 9; i++) await e.DB.prepare("INSERT INTO results (game, day, d, k, v) VALUES (?, ?, ?, 'tries', 1000000)").bind(g.id, TODAY, "old" + i).run();
+  const r = await paste(e, g.id, "Krillion #118 🦐 415 🏮⬛⬛🏮🦑🏮🌟");
+  assert.equal(r.json.say, "415/700"); assert.equal(r.json.k, "points"); assert.equal(r.json.bars, null);
+  assert.equal((await one(e, "SELECT res_kind AS k FROM games WHERE id = ?", g.id)).k, "points");
+  assert.deepEqual(await rows(e, "SELECT k, v FROM results WHERE game = ?", g.id), [{ k: "points", v: 59.3 }]);
+});
+test("a name with words of Play's own after the game's: the game's own word names it, an everyday word does not", () => {
+  const says = (name, text) => !!parseResult(text, asGame([name, "https://x.example.org/", "words"]));
+  assert.ok(says("Krillion auf Deutsch", "Krillion #12 🦐 360"));
+  assert.ok(says("Wordle på dansk", "Wordle 312 4/6"));
+  assert.ok(!says("Krillion auf Deutsch", "Wordle 312 4/6"));
+  assert.ok(!says("Football Wordle", "Wordle 312 4/6"), "only the first word");
+  assert.ok(!says("Billion Dollar Quiz", "a billion things 4/6"));
+  assert.ok(!says("Daily Trivia", "my daily shop: 4/6 eggs"));
 });

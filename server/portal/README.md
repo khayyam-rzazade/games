@@ -599,6 +599,10 @@ and B, `test/lib.mjs SOON`); the button is the Lists' `sp.paste`. How a result i
   All played today (a button now) and the Random game beside it open it too: Tomorrow, Share at five, Random game.
 - **Reading** (S2): the tap reads the clipboard; refused, missing or empty, a field opens, and what is pasted into it sends itself. The device
   asks first whether the text names the game (`namesGame`, the same lines in `portal.js` and `results.js`), so nothing else leaves it.
+- **The Krillion family** (Q8, 22 Dec 2026; `results.js rareOf`): a game named …illion or Krill… copies its points out of 100 a prompt and a
+  picture a prompt that says how rare the answer was. Only the points are read ("410/700"), never the pictures: until then a 415 with two
+  prompts missed was read as a lost game, X. A game settled as tries before turns to points with its next result. A name with words of
+  Play's own after the game's ("Krillion auf Deutsch", "Wordle på dansk") is named by its first word alone. Strands holds nothing to read.
 - **The server** (S3): `POST /api/result { game, id, text }` keeps one value in `results` (game, UTC day, a keyed hash of day, device and game,
   the kind, the value), 30 days, never the text. A new paste the same day replaces. At most `RATE.perNet` (3) new devices a game and day
   from one address; past it the place is told and nothing is kept. `games.res_kind` (tries, time, points): the majority of a game's first

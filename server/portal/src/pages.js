@@ -130,7 +130,7 @@ import { badgeSvg } from "./badge.js";
 import { SHOT, shotUrl } from "./shots.js";
 
 /* the static files under /a/, with the start of their SHA-256 as a stamp (npm run stamp writes this line; a test checks it) */
-export const ASSET = { css: "/a/portal.css?v=e63c2a0585", js: "/a/portal.js?v=55dcb97265", admin: "/a/admin.js?v=82d554b49f", icons: "/a/icons.svg?v=ebdcc8a7cb", icon: "/a/icon.svg?v=adb3f8129b", maker: "/a/maker.js?v=ff49824607", space: "/a/space.js?v=f712eb6dc1", spaceCss: "/a/space.css?v=303febdbe5", day: "/a/day.js?v=9ef5412101" };
+export const ASSET = { css: "/a/portal.css?v=e63c2a0585", js: "/a/portal.js?v=e7f8773bbd", admin: "/a/admin.js?v=82d554b49f", icons: "/a/icons.svg?v=ebdcc8a7cb", icon: "/a/icon.svg?v=adb3f8129b", maker: "/a/maker.js?v=ff49824607", space: "/a/space.js?v=f712eb6dc1", spaceCss: "/a/space.css?v=303febdbe5", day: "/a/day.js?v=9ef5412101" };
 /* how many tiles a row shows before More (the rest is on the kind page) */
 export const ROW_MAX = 12;
 /* how many tiles a kind page shows before its More button (portal.js asks /api/<lang>/games for the rest): full lines at
