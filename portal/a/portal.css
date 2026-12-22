@@ -32,7 +32,10 @@
   --f: "Geologica", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
   --f-sys: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
   --gut: 20px; --max: 1200px;
-  --ease: cubic-bezier(.2, .7, .2, 1);
+  --ease: cubic-bezier(.2, .7, .2, 1); --quick: 220ms;
+  /* the wall (chat Wall, 22 Dec 2026): its dark ground, ink, soft words and hairline, the same in both themes; --up: the ground of a card
+     that comes forward */
+  --night: #07080A; --night-ink: #F2F4F7; --night-soft: #A2AABA; --night-line: rgba(255, 255, 255, .15); --up: #FFFFFF;
   /* the twelve ring colours (r0-r11 on the canvas); the words in a ring's colour use a shade that reads (4.5:1 or more);
      a filled coin (place 1) is white on a deepened fill, or ink on a bright one */
   --c0: #FF5A36; --c1: #2E6BFF; --c2: #10B981; --c3: #E0A800; --c4: #9B5CFF; --c5: #FF3D9A;
@@ -43,7 +46,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #0E1014; --ink: #F2F4F7; --soft: #9AA3B2; --card: #161920; --line: #262B35;
-    --err: #FF7383; --scrim: rgba(0, 0, 0, 0.6);
+    --err: #FF7383; --scrim: rgba(0, 0, 0, 0.6); --up: #171A21;
     --w0: #FF5A36; --w1: #6F95FF; --w2: #10B981; --w3: #E0A800; --w4: #A877FF; --w5: #FF3D9A;
     --w6: #11B8D4; --w7: #FF8A1F; --w8: #8A94A6; --w9: #FF5C6E; --w10: #7FB800; --w11: #3DA6C9;
   }
@@ -376,9 +379,9 @@ img.tile-logo { background: var(--card); box-shadow: 0 0 0 1px var(--line); }
 .is-0 .tile-logo { grid-area: 1 / 1 / -1 / -1; place-self: center; justify-self: center; inline-size: 52cqi; block-size: 52cqi; }
 .is-0 .tile-logo-lg { inline-size: 62cqi; block-size: 62cqi; }
 @media (min-width: 700px) { .tile-logo { inline-size: 26px; block-size: 26px; } }
-.tile:not(.is-0):has(.tile-star:focus-visible) .tile-logo, .tile:not(.is-0).is-star .tile-logo { visibility: hidden; }
+.tile:not(.is-0, .gc, .td-coin):has(.tile-star:focus-visible) .tile-logo, .tile:not(.is-0, .gc, .td-coin).is-star .tile-logo { visibility: hidden; }
 .tile-mine.is-star .tile-logo { visibility: visible; }
-@media (hover: hover) { .tile:not(.is-0):hover .tile-logo { visibility: hidden; } .tile-mine.is-star:hover .tile-logo { visibility: hidden; } }
+@media (hover: hover) { .tile:not(.is-0, .gc, .td-coin):hover .tile-logo { visibility: hidden; } .tile-mine.is-star:hover .tile-logo { visibility: hidden; } }
 /* the name: under the coin, its own target (44 px at least), two lines at most */
 .tile-name {
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
@@ -504,30 +507,19 @@ img.tile-logo { background: var(--card); box-shadow: 0 0 0 1px var(--line); }
 @media (min-width: 1024px) { .topics-kind { margin-block: -12px 32px; } }
 
 /* ---------------------------------------------------------------- a game's page ---- */
-.main-game { padding-block-start: 30px; }
-/* a phone: the coin and the name side by side, then the line, the numbers and Play under them */
-.game { display: grid; grid-template-columns: 120px minmax(0, 1fr); column-gap: 18px; row-gap: 22px; }
-.game-tile { grid-column: 1; grid-row: 1 / span 2; align-self: center; inline-size: 120px; block-size: 120px; border-radius: 32px; border: 2px solid var(--r); display: grid; place-items: center; color: var(--r); background: var(--bg); transition: transform .18s var(--ease); }
-@media (hover: hover) { .game-tile:hover { transform: translateY(-3px); } }
-.game-ico { inline-size: 44px; block-size: 44px; stroke-width: 1.8; }
-.game-logo { inline-size: 72%; block-size: 72%; border-radius: 999px; object-fit: cover; background: var(--card); box-shadow: 0 0 0 1px var(--line); }
-/* the game of the week: a crown on the big coin, and the words above the name (beside the coin: no extra height) */
-.game-tile { position: relative; }
-.game-crown { position: absolute; inset-block-start: 9%; inset-inline: 0; margin-inline: auto; inline-size: 20%; block-size: 20%; color: var(--rt); }
-.game-gotw { order: -1; display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; line-height: 1.2; color: var(--rt); }
+/* the game of the week: a crown on the big box, and the words under the name */
+.game-crown { color: var(--rt); }
+.game-gotw { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; line-height: 1.2; color: var(--rt); }
 .game-gotw .ico { inline-size: 14px; block-size: 14px; }
-.game-body { display: contents; }
-.game-head { grid-column: 2; grid-row: 1 / span 2; align-self: center; display: flex; flex-direction: column; gap: 8px; min-inline-size: 0; }
-.game-name { font-size: 34px; font-weight: 500; line-height: 1.05; letter-spacing: -0.02em; overflow-wrap: anywhere; }
-.game-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; font-size: 13px; color: var(--soft); }
-.game-line, .game-nums, .game-acts { grid-column: 1 / -1; }
+.game-name { overflow-wrap: anywhere; }
+.game-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; color: var(--soft); }
 .game-kind-a, .game-topic-a { display: inline-flex; align-items: center; min-block-size: 24px; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; text-decoration-thickness: 1.5px; transition: color .15s var(--ease); }
+.game-kind-a, .game-topic-a { position: relative; } .game-kind-a::after, .game-topic-a::after { content: ""; position: absolute; inset: -10px 0; }   /* 44 px for a finger */
 .game-kind-a:hover, .game-topic-a:hover { color: var(--ink); }   /* a game's topics beside its kind (chat Topics) */
 .game-maker { overflow-wrap: anywhere; }
-.game-line { font-size: 19px; line-height: 1.4; font-weight: 300; }
 /* a game that is not daily (chat Beyond, 3 Dec 2026): one quiet line under its line, "Play any time", led by a dot in its ring colour;
    no mark on its coin */
-.game-any { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; margin-block-start: -10px; font-size: 13px; line-height: 1.3; color: var(--soft); }
+.game-any { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 1.3; color: var(--soft); }
 .game-any::before { content: ""; flex: none; inline-size: 6px; block-size: 6px; border-radius: 50%; background: var(--r); }
 .game-nums { display: flex; flex-wrap: wrap; gap: 14px 32px; padding-block: 16px; border-block: 1.5px solid var(--line); }
 .num { display: flex; flex-direction: column; min-inline-size: 0; }
@@ -563,35 +555,8 @@ img.tile-logo { background: var(--card); box-shadow: 0 0 0 1px var(--line); }
 }
 
 .game-star:hover, .game-star[aria-pressed="true"] { border-color: var(--ink); }
-@media (max-width: 379px) {
-  .game { grid-template-columns: 96px minmax(0, 1fr); column-gap: 14px; }
-  .game-tile { inline-size: 96px; block-size: 96px; border-radius: 28px; }
-  .game-ico { inline-size: 36px; block-size: 36px; }
-  .game-name { font-size: 28px; }
-}
-/* a computer: the coin large on the left, everything else beside it */
-@media (min-width: 700px) {
-  .game { grid-template-columns: 220px minmax(0, 1fr); grid-template-rows: auto; column-gap: 44px; }
-  .game-tile { grid-row: 1; align-self: start; inline-size: 220px; block-size: 220px; border-radius: 48px; }
-  .game-ico { inline-size: 72px; block-size: 72px; stroke-width: 1.5; }
-  .game-body { display: grid; grid-column: 2; grid-row: 1; grid-template-columns: minmax(0, 1fr); row-gap: 24px; align-content: start; }
-  .game-head, .game-line, .game-any, .game-nums, .game-acts { grid-column: auto; grid-row: auto; }
-  .game-any { margin-block-start: -14px; font-size: 14px; }
-  .game-head { gap: 12px; }
-  .game-name { font-size: 48px; }
-  .game-meta { font-size: 14px; }
-  .game-line { font-size: 21px; max-inline-size: 36em; }
-  .num-n { font-size: 56px; }
-  .game-acts { max-inline-size: 440px; }
-}
-@media (min-width: 1024px) {
-  .main-game { padding-block-start: 48px; }
-  .game { grid-template-columns: 300px minmax(0, 1fr); column-gap: 64px; }
-  .game-tile { inline-size: 300px; block-size: 300px; border-radius: 64px; }
-  .game-ico { inline-size: 96px; block-size: 96px; }
-  .game-name { font-size: 64px; }
-  .num-n { font-size: 64px; }
-}
+@media (min-width: 700px) { .game-any { font-size: 14px; } .num-n { font-size: 56px; } }
+@media (min-width: 1024px) { .num-n { font-size: 64px; } }
 /* the same kind: four small coins on a phone, coins of the grid on a computer */
 .row-same .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; overflow: visible; margin-inline: 0; padding: 0; }
 .row-same .tiles > .tile { inline-size: auto; }
@@ -1190,7 +1155,7 @@ a.in-q-a:hover .in-q-c, a.in-s-a:hover .in-s-c { transform: translateY(-1px); }
 .race-name.race-name-fit { font-size: 12px; } .race-name.race-name-fit2 { font-size: 11px; } .race-name.race-name-fit3 { font-size: 10px; }   /* never cut inside its word (portal.js fitLangs) */
 @media (min-width: 700px) { .race-p, .race-up { font-size: 12px; } .race-name { font-size: 14px; padding-block-start: 10px; } }
 /* Gitsenimx̱: its x̱ is x and a line under it, so the letter comes from the line's own file (chat R, 16 Dec 2026; the faces above) */
-.race-name:lang(git), .race-row-t:lang(git), .lang-name:lang(git), .lang-chip-a:lang(git), .lc-rest:lang(git) { font-family: "Geologica line", var(--f); }
+.race-name:lang(git), .race-row-t:lang(git), .lang-name:lang(git), .lang-chip-a:lang(git), .go:lang(git) { font-family: "Geologica line", var(--f); }
 .race-one .race-a { background: var(--rf); border-color: var(--rf); color: var(--ro); }
 .race-one .race-p, .race-one .race-up { color: var(--ro); }
 /* the race on the wall: its first coins, one line that slides sideways on a phone (as a row of games), one row of eight on a computer */
@@ -1342,7 +1307,7 @@ a.in-q-a:hover .in-q-c, a.in-s-a:hover .in-s-c { transform: translateY(-1px); }
   .run-f:not([hidden]) { display: inline-flex; position: fixed; z-index: 30; inset-inline-end: 16px; inset-block-end: calc(16px + env(safe-area-inset-bottom)); min-block-size: 52px; padding-inline: 18px 22px; font-size: 16px; box-shadow: 0 12px 28px -12px rgba(0, 0, 0, .55), 0 0 0 3px var(--bg); }
   .run-x .ico, .run-f .ico { inline-size: 16px; block-size: 16px; }
   body:has(dialog[open]) #run, body:has(dialog[open]) .dice-fin, body:has(dialog[open]) .run-f { display: none !important; }
-  .pl-lang .main, .pl-kind .main, .pl-game .main, .pl-game .game { padding-block-end: 92px; }
+  .pl-lang .main, .pl-kind .main, .pl-game .main { padding-block-end: 92px; }
 }
 
 /* ================================================================ chat Look, 12 Dec 2026 (claude/play-shape-11dec.md, L1-L4) ====
@@ -1430,58 +1395,17 @@ a.in-q-a:hover .in-q-c, a.in-s-a:hover .in-s-c { transform: translateY(-1px); }
 /* the line for Google, at the foot of a language's and a kind's page */
 .lede-foot, .lede.lede-kind.lede-foot { margin-block: 30px 0; max-inline-size: 62ch; font-size: 12px; line-height: 1.5; color: var(--soft); text-wrap: pretty; overflow-wrap: anywhere; }
 
-/* ---- the Today gc (L3): ink (in the dark: the gc's ground with a hairline), the four colours of "Play" as a strip on top ---- */
-.td-c { position: relative; display: flex; flex-direction: column; gap: 16px; margin-block-start: 22px; padding: 24px 20px 18px; border-radius: 28px; overflow: hidden;
-  background: #0B0C10; color: #FFFFFF; --td-soft: #9AA3B2; --td-line: #262B35; }
-@media (prefers-color-scheme: dark) { .td-c { background: var(--card); box-shadow: inset 0 0 0 1px var(--line); } }
-.td-c::before { content: ""; position: absolute; inset-block-start: 0; inset-inline: 0; block-size: 4px;
-  background: linear-gradient(90deg, var(--c0) 0 25%, var(--c1) 25% 50%, var(--c2) 50% 75%, var(--c5) 75% 100%); }
+/* ---- the Today card (L3): its head. The card since 22 Dec 2026: "the wall", at the end of this file ---- */
 .td-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-block-size: 18px; }
-.td-d { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--td-soft); }
-.td-left { display: inline-flex; align-items: center; gap: 6px; min-inline-size: 7.5em; justify-content: flex-end; font-size: 12px; color: var(--td-soft); font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+.td-d { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--night-soft); }
+.td-left { display: inline-flex; align-items: center; gap: 6px; justify-content: flex-end; font-size: 12px; color: var(--night-soft); font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
 .td-left .ico { inline-size: 14px; block-size: 14px; }
-.td-left-t { min-inline-size: 6em; text-align: end; }   /* the time is written by the script: its box keeps its place, so the clock never moves */
-.td-g { display: flex; flex-direction: row; align-items: center; gap: 14px; min-inline-size: 0; container-type: normal; color: #FFFFFF; }
-@media (prefers-color-scheme: dark) { .td-g { color: var(--ink); } }
-.td-g .tile-a { position: relative; flex: none; display: grid; place-items: center; inline-size: 72px; block-size: 72px; border-radius: 20px; background: var(--rf); color: #FFFFFF; overflow: visible; }
-.td-g .tile-l { font-size: 30px; font-weight: 500; letter-spacing: -0.03em; color: var(--ro, #FFFFFF); }
-.td-g .tile-logo { inline-size: 100%; block-size: 100%; border-radius: inherit; object-fit: cover; background: #FFFFFF; }
-.td-g .tile-tick-i { position: absolute; inset-block-start: -5px; inset-inline-end: -5px; inline-size: 22px; block-size: 22px; padding: 4px; border-radius: 999px; background: #FFFFFF; color: #0B0C10; stroke-width: 3.2; }
-.td-b { min-inline-size: 0; }
-.td-n { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
-.td-n .tile-name { display: block; color: inherit; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-radius: 6px; }
-.td-n .tile-name:hover { opacity: .85; }
-.td-l { margin-block-start: 6px; font-size: 14px; line-height: 1.4; color: #C9CED6; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
-@media (prefers-color-scheme: dark) { .td-l { color: var(--soft); } }
-.td-acts { display: flex; align-items: center; gap: 12px; }
-.td-play { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-block-size: 56px; border-radius: 999px; background: #FFFFFF; color: #0B0C10; font-size: 17px; font-weight: 600; transition: opacity .15s var(--ease); }
-.td-play .ico { inline-size: 18px; block-size: 18px; }
-.td-play:hover { opacity: .9; }
-.td-play:focus-visible, .td-save:focus-visible, .td-coin .tile-a:focus-visible, .td-n .tile-name:focus-visible { outline-color: #FFFFFF; }
-@media (prefers-color-scheme: dark) { .td-play { background: var(--ink); color: var(--bg); } .td-play:focus-visible, .td-save:focus-visible, .td-coin .tile-a:focus-visible, .td-n .tile-name:focus-visible { outline-color: var(--ink); } }
-.td-save { flex: none; display: grid; place-items: center; inline-size: 56px; block-size: 56px; padding: 0; border-radius: 999px; border: 1.5px solid #3A404C; background: transparent; color: #FFFFFF; cursor: pointer; transition: border-color .15s var(--ease); }
-.td-save .ico { inline-size: 20px; block-size: 20px; }
-.td-save[aria-pressed="true"] .ico { fill: currentColor; }
-.td-save:hover, .td-save[aria-pressed="true"] { border-color: #FFFFFF; }
-@media (prefers-color-scheme: dark) { .td-save { border-color: var(--line); color: var(--ink); } .td-save:hover, .td-save[aria-pressed="true"] { border-color: var(--ink); } }
-.td-run { display: flex; align-items: center; gap: 8px; padding-block-start: 14px; border-block-start: 1px solid var(--td-line); min-block-size: 54px; }
-@media (prefers-color-scheme: dark) { .td-run { border-color: var(--line); } }
-.td-run[hidden] { display: none; }
-.td-coins { display: flex; gap: 8px; min-inline-size: 0; overflow: hidden; }
+.td-left:has(.td-left-t:empty) { visibility: hidden; }   /* the time is written by the script: the clock comes with it, so it never moves */
 .td-coin, .mine-l > li { display: block; flex: none; container-type: normal; min-inline-size: auto; }
-.td-coin .tile-a { position: relative; display: grid; place-items: center; inline-size: 40px; block-size: 40px; border-radius: 12px; background: var(--rf); color: #FFFFFF; overflow: visible; }
-.td-coin.tile-lg .tile-a { background: #FFFFFF; color: #0B0C10; }
-@media (prefers-color-scheme: dark) { .td-coin.tile-lg .tile-a { background: var(--ink); color: var(--bg); } }
-.td-coin .tile-l { font-size: 16px; font-weight: 500; color: var(--ro, #FFFFFF); }
-.td-coin .tile-logo { inline-size: 100%; block-size: 100%; border-radius: inherit; object-fit: cover; background: #FFFFFF; }
-.td-coin .tile-logo-lg { inline-size: 72%; block-size: 72%; border-radius: 0; background: none; }
-.td-coin .tile-tick-i { position: absolute; inset-block-start: -4px; inset-inline-end: -4px; inline-size: 16px; block-size: 16px; padding: 3px; border-radius: 999px; background: #FFFFFF; color: #0B0C10; stroke-width: 3.4; }
-.td-coin.tile-tick .tile-a { opacity: .55; }
-.td-k { margin-inline-start: auto; font-size: 13px; font-weight: 500; color: var(--td-soft); white-space: nowrap; font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
-.td-k-n { font-weight: 600; color: #FFFFFF; }
-@media (prefers-color-scheme: dark) { .td-k-n { color: var(--ink); } }
-@media (max-width: 359px) { .td-c { padding-inline: 16px; } .td-n { font-size: 22px; } .td-g .tile-a { inline-size: 64px; block-size: 64px; } }
-@media (min-width: 700px) { .td-c { padding: 28px 28px 20px; } .td-acts { max-inline-size: 460px; } }
+/* a language's first game on the home (Most played today) */
+.race-c-g .tile-a { position: relative; display: grid; place-items: center; border-radius: 12px; background: var(--rf); color: #FFFFFF; overflow: visible; }
+.race-c-g .tile-l { font-size: 16px; font-weight: 500; color: var(--ro, #FFFFFF); }
+.race-c-g .tile-logo { inline-size: 100%; block-size: 100%; border-radius: inherit; object-fit: cover; background: #FFFFFF; }
 
 /* ---- Yours, one line of 44 px (L3): the word, the Logicer number, the streak, the coins that slide, one dashed "+", Share ---- */
 .row-mine { display: flex; align-items: center; gap: 8px; margin-block-start: 22px; min-block-size: 44px; min-inline-size: 0; }
@@ -1520,52 +1444,17 @@ a.in-q-a:hover .in-q-c, a.in-s-a:hover .in-s-c { transform: translateY(-1px); }
 .pl-lang.today-off .run-x#run-done:not([hidden]) { background: var(--bg); }
 body:has(dialog[open]) .run-x { display: none !important; }
 
-/* ---- a game's page (L4): its icon (72 px), name, kind and maker; the line at 17 px; Play an ink pill of 56 px, ↗ and Save beside it ---- */
-.pl-game .game { display: block; max-inline-size: 680px; }
-.pl-game .game-body { display: flex; flex-direction: column; gap: 20px; }
-.game-top { display: flex; align-items: center; gap: 16px; min-inline-size: 0; }
-.game-icon { position: relative; flex: none; display: grid; place-items: center; inline-size: 72px; block-size: 72px; border-radius: 20px; background: color-mix(in srgb, var(--r) 16%, var(--bg)); color: var(--rt); }
-.game-icon .tile-l { font-size: 30px; font-weight: 500; letter-spacing: -0.03em; }
-.game-icon .game-logo { inline-size: 100%; block-size: 100%; border-radius: inherit; object-fit: cover; box-shadow: 0 0 0 1px var(--line); }
-.pl-game .game-head { grid-column: auto; grid-row: auto; gap: 6px; }
-.pl-game .game-name { font-size: 28px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
-.pl-game .game-line { font-size: 17px; line-height: 1.45; font-weight: 400; }
-.pl-game .game-acts { max-inline-size: 460px; align-items: center; }
-.pl-game .btn-play { min-block-size: 56px; font-size: 17px; font-weight: 600; }
-.pl-game .game-star, .pl-game .btn-site { inline-size: 56px; block-size: 56px; }
-@media (min-width: 700px) { .pl-game .game-name { font-size: 40px; } .game-icon { inline-size: 88px; block-size: 88px; border-radius: 24px; } }
-/* the Today card's game and coins keep none of the coin's grid, name box or logo corner (chat Look) */
-.td-g .tile-a, .td-coin .tile-a { grid-template: none; padding: 0; border: 0; aspect-ratio: auto; }
-.td-n .tile-name { display: block; min-block-size: 0; padding: 0; font-size: inherit; font-weight: inherit; line-height: inherit; -webkit-line-clamp: none; line-clamp: none; color: inherit; overflow-wrap: normal; }
-.td-g .tile-logo, .td-coin .tile-logo { grid-area: auto; justify-self: auto; place-self: stretch; visibility: visible; }
-.td-coin .tile-logo-lg { place-self: center; color: inherit; }
-.td-coins { margin: 0; padding: 0; list-style: none; }
+/* ---- a game's page (L4): Play a pill, ↗ and Save round beside it. Its first screen since 22 Dec 2026: "the wall", at the end of this file ---- */
+.game-more { display: flex; flex-direction: column; gap: 20px; max-inline-size: 680px; }
+.pl-game .btn-play { min-block-size: 58px; font-size: 17px; font-weight: 600; }
+.pl-game .game-star, .pl-game .btn-site { inline-size: 58px; block-size: 58px; }
+.race-c-g .tile-a { grid-template: none; padding: 0; border: 0; aspect-ratio: auto; }
+.race-c-g .tile-logo { grid-area: auto; justify-self: auto; place-self: stretch; visibility: visible; }
 
-/* ---- the wall (chat Look, L5): the name small, the claim, the two numbers, the visitor's language, Most played today ---- */
+/* ---- the home (chat Look, L5): the name small; Most played today. Its first screen since 22 Dec 2026: "the wall", at the end of this file ---- */
 .top-wall { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "brand add"; row-gap: 0; padding-block: 20px 0; border-block-end: 0; }   /* two columns at every width: a third, empty one kept its gap on a computer, and Add a game stood 24 px short of the edge (22 Dec 2026) */
 @media (min-width: 900px) { .top-wall { padding-block-end: 14px; } .top-wall .add-top { margin-block-end: 0; } }   /* the name and the buttons on one line, as on a phone; what is under them stays where it was */
 .top-wall .brand { font-size: 22px; }
-.claim { margin-block-start: 26px; font-size: 31px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.12; text-wrap: balance; max-inline-size: 18em; }
-.wall-nums { display: flex; align-items: stretch; margin-block-start: 18px; max-inline-size: 420px; }
-.wall-num { flex: 1; display: flex; flex-direction: column; gap: 6px; }
-.wall-num-n { font-size: 30px; font-weight: 600; letter-spacing: -0.02em; line-height: 1; font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
-.wall-num-w { font-size: 13px; color: var(--soft); }
-.wall-sep { inline-size: 1px; margin-inline: 20px; background: var(--line); }
-@media (min-width: 700px) { .claim { margin-block-start: 40px; font-size: 48px; } .wall-num-n { font-size: 40px; } .wall-nums { margin-block-start: 24px; } }
-.lc { margin-block-start: 24px; }
-.lc-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-inline-size: 0; }
-.lc-h { min-inline-size: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
-.lc-a { display: block; color: inherit; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-radius: 6px; }
-.lc-a:focus-visible { outline-color: #FFFFFF; }
-.lc .brand-play .pc0 { color: var(--c0); } .lc .brand-play .pc1 { color: #6F95FF; } .lc .brand-play .pc2 { color: var(--c2); } .lc .brand-play .pc3 { color: var(--c5); } .lc .brand-play .pc4 { color: var(--c3); } .lc .brand-play .pc5 { color: var(--c6); }
-.lc-place { flex: none; font-size: 13px; color: var(--td-soft); white-space: nowrap; }
-.lc-place-n { font-weight: 600; color: #FFFFFF; font-variant-numeric: tabular-nums; }
-@media (prefers-color-scheme: dark) { .lc-place-n { color: var(--ink); } .lc-a:focus-visible { outline-color: var(--ink); } }
-.lc-icons { gap: 8px; min-block-size: 44px; }
-.lc-icons .td-coin .tile-a { inline-size: 44px; block-size: 44px; border-radius: 13px; }
-.lc-dice[aria-disabled="true"] { opacity: .5; pointer-events: none; }
-.lc-dice .ico { inline-size: 22px; block-size: 22px; }
-
 .race-c { margin-block-start: 4px; }
 .wall-find { margin-block-start: 12px; display: flex; align-items: center; gap: 10px; min-block-size: 48px; padding-inline: 16px; border: 1.5px solid var(--line); border-radius: 999px; color: var(--soft); }
 .wall-find:focus-within { border-color: var(--ink); }
@@ -1608,8 +1497,6 @@ body:has(dialog[open]) .run-x { display: none !important; }
 .maker-pill:hover, .maker-pills .btn-claim:hover { border-color: var(--ink); background: none; color: var(--ink); }
 .about-badge { margin: 14px 0 0; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .about-badge svg { max-inline-size: 100%; block-size: auto; }
-.td-k-n[hidden], .td-k-sep[hidden] { display: none; }
-.game-icon .game-crown { position: absolute; inset-block-start: -7px; inset-inline-end: -7px; inline-size: 22px; block-size: 22px; padding: 4px; border-radius: 999px; background: var(--bg); color: var(--c3); box-shadow: 0 0 0 1px var(--line); }
 
 /* ================================================================ chat Hooks, 12 Dec 2026 (claude/play-shape-11dec.md, H1-H5) ====
    The average beside a card's name (a small filled star, one decimal), the stars and comments of a game's page in a soft card, the
@@ -1645,7 +1532,6 @@ body:has(dialog[open]) .run-x { display: none !important; }
 .rate-row { display: flex; align-items: flex-end; gap: 10px; min-inline-size: 0; }
 .rate-row .fld { flex: 1 1 0; min-inline-size: 0; }
 .rate-send { flex: none; inline-size: auto; min-block-size: 48px; padding-inline: 28px; font-size: 16px; }
-.pl-game .game:has(+ .rate-c) { padding-block-end: 0; }   /* the space Look left under the buttons is the card's */
 .rate-send[aria-busy="true"] { opacity: .6; pointer-events: none; }
 .rate-err { font-size: 13px; color: var(--err); }
 .cms { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
@@ -1693,8 +1579,7 @@ dialog.sheet-rate[open] { display: flex; flex-direction: column; align-items: ce
 .gr.is-full .gr-t { opacity: 1; }
 .gr.is-full .gr-s { stroke: var(--c2, currentColor); }
 @media (prefers-reduced-motion: reduce) { .gr-s.is-on.is-new { animation: none; } }   /* the step is still made: it shows at once */
-.td-run .gr { margin-inline-start: auto; inline-size: 36px; block-size: 36px; color: #FFFFFF; }
-@media (prefers-color-scheme: dark) { .td-run .gr { color: var(--ink); } }
+
 .run .run-gr { inline-size: 24px; block-size: 24px; color: var(--bg); margin-inline-start: 2px; }
 .run-done .run-gr { inline-size: 24px; block-size: 24px; color: var(--ink); }
 .in-gr { inline-size: 30px; block-size: 30px; }
@@ -1714,8 +1599,8 @@ dialog.sheet-rate[open] { display: flex; flex-direction: column; align-items: ce
 /* ================================================================ chat Fix, 14 Dec 2026 (claude/play-best-14dec.md, F1-F10) ====
    A coin's picture (.ov) lies over its letters: until it is in (.ov-in, portal.js) it has no ground of its own, so a slow or broken
    picture shows the letters, never an empty square; once it is in, the letters go (a picture may be see-through). */
-.gc .tile-a > .tile-l, .gc .tile-a > .tile-logo.ov, .td-g .tile-a > .tile-l, .td-g .tile-a > .tile-logo.ov, .td-coin .tile-a > .tile-l, .td-coin .tile-a > .tile-logo.ov,
-.game-icon > .tile-l, .game-icon > .game-logo.ov, .in-coin > .cl, .in-coin > .ov, .in-wait-c > .cl, .in-wait-c > .ov, .rs-c > .cl, .rs-c > .ov, .sp-mc > .cl, .sp-mc > .sp-ml.ov { grid-area: 1 / 1; }
+.gc .tile-a > .tile-l, .gc .tile-a > .tile-logo.ov, .race-c-g .tile-a > .tile-l, .race-c-g .tile-a > .tile-logo.ov,
+.in-coin > .cl, .in-coin > .ov, .in-wait-c > .cl, .in-wait-c > .ov, .rs-c > .cl, .rs-c > .ov, .sp-mc > .cl, .sp-mc > .sp-ml.ov { grid-area: 1 / 1; }
 img.ov.ov:not(.ov-in) { background: none; box-shadow: none; }
 img.ov.ov.ov-out { display: none; }
 @media (scripting: none) { img.ov.ov:not(.ov-in) { background: var(--bg); } }
@@ -1797,7 +1682,7 @@ img.ov.ov.ov-out { display: none; }
 .rs-tm { display: inline-flex; align-items: center; justify-content: center; gap: 10px; max-inline-size: 100%; font-size: 15px; font-weight: 500; line-height: 1.25; }
 .rs-tm-c { flex: none; display: grid; inline-size: 40px; block-size: 40px; border-radius: 12px; overflow: hidden; background: var(--card); }
 .rs-tm-c > .sp-mc { inline-size: 100%; border-radius: 0; filter: blur(5px); transform: scale(1.12); }
-.rs-tm-t, .td-next-t { font-weight: 400; color: var(--soft); white-space: nowrap; font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+.rs-tm-t { font-weight: 400; color: var(--soft); white-space: nowrap; font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
 
 /* a day in 7 bars (S4): the % over each, what it stands for under it, left to right in every script; the player's own in ink. In the sheet,
    on a game's page (a soft card, as the stars' under it) and on the maker's form */
@@ -1813,7 +1698,6 @@ img.ov.ov.ov-out { display: none; }
 .rb-i.is-me .rb-n, .rb-i.is-me .rb-p { font-weight: 600; color: var(--ink); }
 .rb-i.is-0 .rb-p { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
 .rb-game { max-inline-size: 680px; margin-block-start: 26px; padding: 18px 18px 16px; border-radius: 24px; background: color-mix(in srgb, var(--ink) 4%, var(--bg)); box-shadow: inset 0 0 0 1px var(--line); }
-.pl-game .game:has(+ .rb-game) { padding-block-end: 0; }
 .rb-game + .rate-c { margin-block-start: 14px; }
 @media (prefers-color-scheme: dark) { .rb-game { background: var(--card); } }
 @media (max-width: 359px) { .rb-game { padding-inline: 10px; } .rb-n { font-size: 11.5px; } .rb-p { font-size: 11px; } }
@@ -1821,38 +1705,8 @@ img.ov.ov.ov-out { display: none; }
 
 /* the Today card at five (S5, S6): Share where Play was (round beside Play while the day's game waits), a Random game where Save was, and
    over the line of coins All played today, with Tomorrow and the time left under it: the same heights, so nothing moves */
-.td-share { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-inline-size: 0; min-block-size: 56px; padding-inline: 20px; border: 0; border-radius: 999px; background: #FFFFFF; color: #0B0C10; font-size: 17px; font-weight: 600; cursor: pointer; transition: opacity .15s var(--ease); }
-.td-share .ico { flex: none; inline-size: 18px; block-size: 18px; }
-.td-share:hover { opacity: .9; }
-.td-play:not([hidden]) ~ .td-share { flex: none; inline-size: 56px; padding: 0; border: 1.5px solid #3A404C; background: transparent; color: #FFFFFF; }
-.td-play:not([hidden]) ~ .td-share .td-share-t { display: none; }
-.td-dice { flex: none; display: grid; place-items: center; inline-size: 56px; block-size: 56px; border: 1.5px solid #3A404C; border-radius: 999px; color: #FFFFFF; transition: border-color .15s var(--ease); }
-.td-dice .ico { inline-size: 20px; block-size: 20px; }
-.td-dice:hover, .td-play:not([hidden]) ~ .td-share:hover { border-color: #FFFFFF; }
-.td-share:focus-visible, .td-dice:focus-visible { outline-color: #FFFFFF; }
-.td-five { flex: 1 1 auto; display: flex; align-items: center; gap: 12px; min-inline-size: 0; min-block-size: 40px; }
-.td-tm { flex: none; display: grid; place-items: center; inline-size: 40px; block-size: 40px; border-radius: 12px; overflow: hidden; background: var(--rf); }
-.td-tm > * { grid-area: 1 / 1; filter: blur(5px); }
-.td-tm .tile-l { font-size: 17px; font-weight: 600; color: var(--ro, #FFFFFF); filter: blur(4px); }
-.td-tm .tile-logo { place-self: stretch; inline-size: 100%; block-size: 100%; border-radius: 0; object-fit: cover; visibility: visible; transform: scale(1.12); }
-.td-done { min-inline-size: 0; font-size: 14px; font-weight: 600; line-height: 1.3; color: #FFFFFF; }
-.td-done-t, .td-next { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.td-next { font-size: 13px; font-weight: 400; color: var(--td-soft); }
-.td-next-t { color: inherit; }
-.td-done-t.td-fit { font-size: 13px; } .td-done-t.td-fit2 { font-size: 12px; } .td-next.td-fit { font-size: 12px; } .td-next.td-fit2 { font-size: 11.5px; } .td-next.td-fit3 { font-size: 11px; }   /* whole in every language (portal.js fitFive) */
-.td-done-t.td-fit3 { font-size: 11px; line-height: 1.15; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
-.td-done-t.td-fit3 + .td-next { font-size: 11px; line-height: 1.2; }
-@media (prefers-color-scheme: dark) {
-  .td-share { background: var(--ink); color: var(--bg); }
-  .td-play:not([hidden]) ~ .td-share, .td-dice { border-color: var(--line); background: transparent; color: var(--ink); }
-  .td-dice:hover, .td-play:not([hidden]) ~ .td-share:hover { border-color: var(--ink); }
-  .td-share:focus-visible, .td-dice:focus-visible { outline-color: var(--ink); }
-  .td-done { color: var(--ink); }
-}
-/* today's ticks in the card's line of coins and in Yours' line hung under their coins and were cut by the line's edge: whole now, at the
-   coin's lower corner, as on a card */
-.td-coin .tile-tick-i, .mine-l .gc .tile-tick-i { grid-area: auto; inset-block: auto -4px; }
-.td-coins { padding-block-end: 6px; margin-block-end: -6px; padding-inline-end: 6px; margin-inline-end: -6px; }
+/* today's ticks in Yours' line hung under their coins and were cut by the line's edge: whole now, at the coin's lower corner, as on a card */
+.mine-l .gc .tile-tick-i { grid-area: auto; inset-block: auto -4px; }
 /* All played today, on the inside page: the run's last button, where Next game was and as it looks */
 button.in-fin { cursor: pointer; border-color: var(--ink); background: var(--ink); color: var(--bg); }
 button.in-fin:hover { opacity: .9; }
@@ -1897,7 +1751,6 @@ button.in-fin:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px
 @media (max-width: 359px) { .pass-l { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 700px) { dialog.sheet-pass { max-inline-size: 760px; } .pass-l { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; } }
 /* the tick on the day's game hung under its icon, onto the button: at its lower corner now, as on the coins (chat Score did the coins') */
-.td-g .tile-tick-i { grid-area: auto; inset-block: auto -5px; }
 /* P2. "I'm learning this": in the Today card's head, 44 px to the finger and 34 to the eye, in a row that keeps its height; on a phone it
    stands where the clock is */
 .td-learn { position: relative; flex: 0 1 auto; display: inline-flex; align-items: center; gap: 7px; min-inline-size: 44px; min-block-size: 44px; margin-block: -13px; margin-inline: auto 0; padding: 0 13px; border: 0; background: none; color: #FFFFFF; font-family: var(--f); font-size: 13px; font-weight: 500; line-height: 1.15; text-align: start; cursor: pointer; z-index: 0; }
@@ -1928,26 +1781,11 @@ button.in-fin:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px
 @media (min-width: 1100px) { .in-q-a > .lang-chip { position: static; flex: none; min-inline-size: 24px; block-size: 18px; font-size: 10px; box-shadow: none; } }
 /* P4. the game's picture, 16:10. On its page under its line, a tap is Play */
 .game-shot { position: relative; display: block; inline-size: 100%; max-inline-size: 460px; border-radius: 20px; background: var(--card); box-shadow: 0 0 0 1px var(--line); overflow: hidden; }
-.game-shot img, .td-shot img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.game-shot img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 16 / 10; object-fit: cover; }
 .game-shot-go { position: absolute; inset-block-end: 12px; inset-inline-end: 12px; display: grid; place-items: center; inline-size: 44px; block-size: 44px; border-radius: 999px; background: #0B0C10; color: #FFFFFF; box-shadow: 0 0 0 1px rgba(255, 255, 255, .22), 0 8px 20px -8px rgba(0, 0, 0, .6); transition: transform .15s var(--ease); }
 .game-shot-go .ico { inline-size: 16px; block-size: 16px; }
 @media (hover: hover) { .game-shot:hover .game-shot-go { transform: scale(1.08); } }
 @media (prefers-reduced-motion: reduce) { .game-shot-go { transition: none; } }
-/* and in the Today card on a computer, on its empty side: the card's parts at the start, the picture beside the game and its buttons */
-.td-shot { display: none; }
-@media (min-width: 900px) {
-  .td-c.has-shot { display: grid; grid-template-columns: minmax(0, 1fr) 336px; grid-template-rows: auto minmax(0, 1fr) auto auto; column-gap: 40px; }
-  .td-c.has-shot .td-top, .td-c.has-shot .td-run { grid-column: 1 / -1; }
-  .td-c.has-shot .td-g { grid-column: 1; grid-row: 2; align-self: center; }
-  .td-c.has-shot .td-acts { grid-column: 1; grid-row: 3; align-self: end; }
-  .td-c.has-shot .td-run { grid-row: 4; }
-  .td-shot { display: block; grid-column: 2; grid-row: 2 / 4; align-self: center; border-radius: 18px; overflow: hidden; background: #1A1D24; box-shadow: 0 0 0 1px rgba(255, 255, 255, .14); }
-  .td-shot img { transition: opacity .15s var(--ease); }
-  .td-shot:hover img { opacity: .9; }
-  .td-c.has-shot .td-g .tile-a { inline-size: 88px; block-size: 88px; border-radius: 24px; }
-  .td-c.has-shot .td-n { font-size: 30px; }
-}
-
 /* ==== the "?" of the intro, 22 Dec 2026 (claude/play-intro-22dec.md): it opens Play's short introduction (intro.js, intro.css, loaded on the
    tap). A round button of 44 px in the head of the home page and of a language's page, beside Add a game. On a phone a language's head has no
    room for a fourth: there it is a small ring after "by Logicers" and the place, its tap still 44 px. It takes no room of its own (.q-at is
@@ -1977,3 +1815,231 @@ html:lang(he) .q-i, html:lang(yi) .q-i { transform: none; }
 .q-at.is-up .q-b { inset-block-start: -15px; inset-inline: auto -18px; }
 .q-at.is-near .q-b { inset-inline-start: -5px; }
 @media (min-width: 900px) { .top-quiet:not(.q-low) .top-acts .q-b { display: inline-flex; } .top-quiet:not(.q-low) .q-at { display: none; } }   /* .q-low (fitDice): a long name keeps its one line, so the small one stands here too */
+
+/* ================================================================ the wall, 22 Dec 2026 (claude/play-wall-22dec.md) ====
+   The home's first screen, a game's page and the Today card stand in a dark room of lit boxes, one for each game, its ring in the game's
+   own colour (wall.js draws the room where it is alive; elsewhere one grey picture of it, wall-dark.v1.webp, which the browser colours). The
+   room is dark in both themes; what is under it follows the device. Only transform and opacity move, nothing loops, nothing takes longer than
+   1.2 s; with reduced motion all lights are on and nothing moves. README, "The wall" */
+/* everything on the dark has the dark theme's ink, lines and letters, whatever the device's theme */
+.on-night {
+  --ink: #F2F4F7; --bg: #0E1014; --soft: #A2AABA; --card: #161920; --line: rgba(255, 255, 255, .16);
+  --w0: #FF5A36; --w1: #6F95FF; --w2: #10B981; --w3: #E0A800; --w4: #A877FF; --w5: #FF3D9A;
+  --w6: #11B8D4; --w7: #FF8A1F; --w8: #8A94A6; --w9: #FF5C6E; --w10: #7FB800; --w11: #3DA6C9;
+  color: var(--ink);
+}
+/* ---- 1. the stage, a page's first screen; what follows comes up over its edge (.under) ---- */
+.stage { position: relative; flex: none; isolation: isolate; overflow: clip; background: var(--night); color: var(--night-ink); }
+.stage-c { position: absolute; inset: 0; z-index: -2; display: block; inline-size: 100%; block-size: 100%; opacity: 0; transition: opacity 300ms linear; }
+.stage-c.is-on { opacity: 1; }
+.stage::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }   /* the calm behind the words */
+.stage .q-b, .stage .back { background: rgba(12, 13, 17, .72); }
+.under { position: relative; z-index: 1; flex: 1 0 auto; display: flex; flex-direction: column; margin-block-start: -28px; padding-block-start: 26px; border-radius: 28px 28px 0 0; background: var(--bg); }
+/* the dark room behind a big box, lit in the game's colour (--r); on the home page a cool grey-blue, until the living room stands there */
+.lit::after { content: ""; position: absolute; z-index: -2; pointer-events: none; inline-size: 1200px; block-size: 720px; inset-inline-start: calc(var(--x, 50%) - 600px); inset-block-start: calc(var(--y, 200px) - 342px);
+  background: url("wall-dark.v1.webp") 50% 50% / 100% 100% no-repeat, color-mix(in srgb, var(--r) 88%, #FFFFFF); background-blend-mode: multiply; opacity: .5; transition: opacity 320ms linear;
+  -webkit-mask-image: radial-gradient(ellipse 560px 330px at 50% 48%, #000 10%, rgba(0, 0, 0, .55) 45%, transparent 100%); mask-image: radial-gradient(ellipse 560px 330px at 50% 48%, #000 10%, rgba(0, 0, 0, .55) 45%, transparent 100%); }
+.lit.is-dim::after { opacity: 0; }                         /* one game's light goes out, the next one's comes on */
+
+/* the big buttons on the dark: one white pill, and round ones beside it */
+.go { flex: 1; min-inline-size: 0; min-block-size: 58px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 6px 20px; border: 0; border-radius: 999px; background: #FFFFFF; color: #0B0C10; font-family: var(--f); font-size: 17px; font-weight: 600; line-height: 1.15; text-align: center; cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 10px 34px rgba(0, 0, 0, .45); transition: transform var(--quick) var(--ease); }
+.go .ico { flex: none; inline-size: 17px; block-size: 17px; stroke-width: 2.4; }
+.go > span { min-inline-size: 0; overflow-wrap: anywhere; text-wrap: balance; }
+.rnd { flex: none; display: grid; place-items: center; inline-size: 58px; block-size: 58px; padding: 0; border: 1px solid var(--night-line); border-radius: 999px; background: rgba(18, 20, 26, .78); color: var(--night-ink); cursor: pointer; transition: transform var(--quick) var(--ease), border-color .15s var(--ease); }
+.rnd .ico { inline-size: 21px; block-size: 21px; }
+.rnd[aria-pressed="true"] .ico { fill: currentColor; }
+.rnd[aria-pressed="true"], .rnd:hover { border-color: rgba(255, 255, 255, .6); }
+.go:active, .rnd:active { transform: scale(.965); }
+@media (hover: hover) { .go:hover { transform: scale(1.02); } .rnd:hover { transform: scale(1.05); } .go:active, .rnd:active { transform: scale(.965); } }
+
+/* ---- 2. the lit box: a dark box, the ring in the game's colour, its picture (or its letters) inside; --s: how wide it is ---- */
+.coin { --s: 56px; position: relative; flex: none; display: block; inline-size: var(--s); block-size: var(--s); border-radius: calc(var(--s) * .235); color: var(--rt);
+  background: radial-gradient(circle at 50% 50%, #0A0B0E 48%, transparent 72%), linear-gradient(172deg, #343843 0%, #1B1E25 20%, #111318 62%, #1A1D24 100%);
+  box-shadow: inset 0 max(1px, calc(var(--s) * .010)) max(1px, calc(var(--s) * .012)) rgba(255, 255, 255, .24), inset 0 calc(var(--s) * -.012) calc(var(--s) * .02) rgba(0, 0, 0, .7), inset 0 0 0 1px rgba(255, 255, 255, .05); }
+.coin::before { content: ""; position: absolute; inset: calc(var(--s) * .076); border: max(1.5px, calc(var(--s) * .029)) solid var(--r); border-radius: calc(var(--s) * .165);
+  box-shadow: 0 0 calc(var(--s) * .11) color-mix(in srgb, var(--r) 52%, transparent), inset 0 0 calc(var(--s) * .12) color-mix(in srgb, var(--r) 38%, transparent); }
+.coin > :is(img, svg.tile-logo) { position: absolute; inset: calc(var(--s) * .212); inline-size: calc(var(--s) * .576); block-size: calc(var(--s) * .576); border-radius: calc(var(--s) * .075); object-fit: cover; }
+.coin > svg.tile-logo { padding: calc(var(--s) * .02); color: #FFFFFF; }
+.coin > .tile-l { position: absolute; inset: 0; display: grid; place-items: center; max-inline-size: none; font-size: calc(var(--s) * .3); font-weight: 600; line-height: 1; letter-spacing: -.03em; color: var(--rt); }
+.coin.is-off::before { opacity: .2; box-shadow: none; } .coin.is-off > :is(img, svg.tile-logo, .tile-l) { opacity: .2; }
+.coin::before, .coin > :is(img, svg.tile-logo, .tile-l) { transition: opacity 320ms linear; }
+/* the big one, on a page of its own or today's: it has a back and a gloss, leans to the mouse (portal.js lean) and stands on a floor that
+   mirrors it (.big-m) */
+.big-b { position: relative; flex: none; perspective: 760px; margin-block-end: 46px; }
+.big { --s: 152px; transform-style: preserve-3d; box-shadow: inset 0 1.5px 2px rgba(255, 255, 255, .28), inset 0 -2px 3px rgba(0, 0, 0, .7), inset 0 0 0 1px rgba(255, 255, 255, .06), 0 14px 40px 4px rgba(4, 5, 7, .85), 0 0 70px color-mix(in srgb, var(--r) 26%, transparent); }
+.big::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: linear-gradient(168deg, #15171C, #050608 60%); transform: translateZ(-26px); }
+.big-gl { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; }
+.big-gl::before { content: ""; position: absolute; inset: -60% -30%; background: linear-gradient(115deg, transparent 43%, rgba(255, 255, 255, .13) 49%, rgba(255, 255, 255, .05) 54%, transparent 60%); }
+.big-m { position: absolute; inset-inline: 0; inset-block-start: calc(100% + 7px); block-size: 56px; overflow: hidden; pointer-events: none; -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, .42), transparent); mask-image: linear-gradient(to bottom, rgba(0, 0, 0, .42), transparent); }
+.big-m .coin { --s: 152px; transform: scaleY(-1); filter: blur(1.6px); }
+@media (min-width: 900px) { .big, .big-m .coin { --s: 208px; } .big-m { block-size: 74px; } }
+@media (forced-colors: active) { .stage-c, .td-w, .lit::after { display: none; } }
+
+/* ---- 3. the home's first screen. Narrow: the drum above, the words under it; from 900 px the room is all around the words. --box: a box in
+   front, wall.js takes it from .stage-room's height (3.72 boxes) ---- */
+.stage-home { --r: #8494B4; --box: min(21.5vw, calc(64.5px + 5vw), max(46px, 13svh)); --y: calc(72px + var(--box) * 1.6); display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.stage-home::after { z-index: -3; background: none; border: 1px solid transparent; border-image: url("wall-dark.v1.webp") 1 fill / 1px stretch; filter: sepia(.5) hue-rotate(185deg) brightness(.66); animation: wall-room 320ms linear 60ms backwards; }   /* here a border's picture, not a ground's: a browser never takes that one for the page's largest paint, which stays the claim */
+.stage-home.is-alive::after { visibility: hidden; transition: visibility 0s 500ms; }   /* the living room lies over it by then */
+@keyframes wall-room { from { opacity: 0; } }
+.stage-home .top-wall { inline-size: auto; padding-block: 14px; }
+.stage-room { block-size: calc(var(--box) * 3.72); }
+.stage-home::before { background: linear-gradient(to bottom, transparent calc(var(--box) * 3.72 + 60px), rgba(7, 8, 10, .74) calc(var(--box) * 3.72 + 150px), var(--night) 88%); }
+.say { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; padding: 30px var(--gut) 58px; text-align: center; }
+.claim { max-inline-size: 15.5em; font-size: clamp(25px, 7.9vw, 38px); font-weight: 600; line-height: 1.1; letter-spacing: -.022em; text-wrap: balance; }
+.wall-nums { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px clamp(12px, 5.6vw, 22px); margin-block-start: 18px; }
+.wall-num { display: flex; align-items: baseline; gap: 7px; font-size: 15px; color: var(--night-soft); }
+.wall-num-n { font-size: 22px; font-weight: 600; letter-spacing: -.01em; color: var(--night-ink); font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+.wall-sep { inline-size: 1px; block-size: 20px; background: var(--night-line); }
+.say .today { margin-block-start: 14px; font-size: 14px; color: var(--night-soft); } .say .today-n { font-size: inherit; font-weight: 600; color: var(--night-ink); }
+.say-a { display: flex; gap: 12px; inline-size: 100%; max-inline-size: 420px; margin-block-start: 22px; }
+/* the box that stands out: a real link over the drawn one, and its name under it. wall.js puts both in their place, frame by frame */
+.pick { position: absolute; inset: 0 auto auto 0; display: block; inline-size: 100px; block-size: 100px; transform-origin: 0 0; border-radius: 24%; color: inherit; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+.pick:focus-visible { outline-offset: 5px; }
+.pick-n { position: absolute; inset: 0 auto auto 0; display: flex; gap: .45em; max-inline-size: 230px; padding: 6px 13px 7px; border: 1px solid var(--night-line); border-radius: 999px; background: rgba(8, 9, 12, .86); font-size: 14px; font-weight: 600; line-height: 1.2; white-space: nowrap; pointer-events: none; }
+.pick-n > :first-child { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; }
+.pick-n > :last-child:not(:first-child) { flex: none; font-weight: 400; color: var(--night-soft); }   /* a game of another language: that language's own name */
+.pick[hidden], .pick-n[hidden] { display: none; }
+.pick .coin { position: absolute; inset: 0; --s: 100px; opacity: 0; }
+.pick.is-going .coin { opacity: 1; }
+.pl-wall .under :is(.main-wall, .race-c, .row-top-c) { margin-block-start: 0; padding-block-start: 0; }
+@media (min-width: 900px) {
+  .stage-home { block-size: clamp(600px, 91svh, 880px); grid-template-rows: auto 1fr; --y: 44%; }
+  .stage-room { display: none; }
+  .say { align-content: center; inline-size: min(600px, 56vw); margin-inline: auto; padding: 0 0 12vh; }
+  .claim { max-inline-size: 13em; font-size: clamp(38px, 3.7vw, 54px); line-height: 1.07; }
+  .wall-nums { column-gap: 28px; margin-block-start: 24px; } .wall-num { font-size: 16px; } .wall-num-n { font-size: 26px; }
+  .say-a { max-inline-size: 380px; margin-block-start: 32px; }
+  .stage-home::before { background: radial-gradient(ellipse 34% 44% at 50% 44%, rgba(7, 8, 10, .80), rgba(7, 8, 10, .42) 62%, transparent 100%), linear-gradient(to bottom, rgba(7, 8, 10, .94), rgba(7, 8, 10, .60) 64px, transparent 132px, transparent 84%, rgba(7, 8, 10, .85)); }
+  .stage-home::after { inline-size: max(100%, 1500px); block-size: max(100%, 900px); inset-inline-start: 50%; inset-block-start: 50%; translate: -50% -50%; -webkit-mask-image: radial-gradient(ellipse 46% 60% at 50% 46%, rgba(0, 0, 0, .12) 30%, #000 80%, rgba(0, 0, 0, .7) 100%); mask-image: radial-gradient(ellipse 46% 60% at 50% 46%, rgba(0, 0, 0, .12) 30%, #000 80%, rgba(0, 0, 0, .7) 100%); }
+}
+
+/* ---- 4. a game's page: its box on its own stage, then the words and the buttons; --y: the middle of the box, where the room is brightest ---- */
+.g-stage { --y: 162px; padding-block-end: 64px; }
+.g-stage::before { background: linear-gradient(to bottom, rgba(7, 8, 10, .60), transparent 90px, transparent 210px, rgba(7, 8, 10, .80) 320px, var(--night) 460px); }
+.g-stage .top-sub { padding-block: 14px; }
+.g-stage .game { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; max-inline-size: 1200px; margin-inline: auto; padding: 14px var(--gut) 0; text-align: center; }
+.g-stage .game > :not(.big-b) { position: relative; z-index: 1; }
+.g-stage .game-name { margin-block-start: 6px; font-size: 32px; font-weight: 600; line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+.g-stage .game-gotw { margin-block-start: 9px; }
+.g-stage .game-meta { justify-content: center; margin-block-start: 9px; font-size: 14.5px; }
+.g-stage .game-line { max-inline-size: 26em; margin-block-start: 14px; font-size: 17px; line-height: 1.4; text-wrap: balance; overflow-wrap: anywhere; }
+.g-stage .game-acts { inline-size: 100%; max-inline-size: 420px; margin-block-start: 24px; align-items: center; }
+.g-stage .btn-play { border-color: #FFFFFF; background: #FFFFFF; color: #0B0C10; box-shadow: 0 10px 34px rgba(0, 0, 0, .45); }
+@media (max-width: 359px) { .g-stage .btn-play { padding-inline: 10px; font-size: 15px; } }   /* a long word for Play (Guaraní, Sakha, Tajik) beside its two round buttons on one line */
+.g-stage :is(.game-star, .btn-site) { border: 1px solid var(--night-line); background: rgba(18, 20, 26, .78); color: var(--night-ink); }
+.g-stage :is(.game-star, .btn-site):hover, .g-stage .game-star[aria-pressed="true"] { border-color: rgba(255, 255, 255, .6); }
+.g-stage .game-crown { position: absolute; inset-block-start: -9px; inset-inline-end: -9px; inline-size: 34px; block-size: 34px; padding: 7px; border-radius: 999px; background: #0B0C10; color: var(--c3); box-shadow: 0 0 0 1px var(--night-line); }
+.main-game { padding-block-start: 8px; }
+.main-game > :is(.game-more, .rb-game, .rate-c, .game-foot) { inline-size: 100%; max-inline-size: 600px; margin-inline: auto; }   /* one column in the middle, under the box, as wide as the game's picture */
+.main-game .game-shot { max-inline-size: none; }
+@media (min-width: 900px) {
+  .g-stage { --y: 202px; }
+  .g-stage .game { padding-block-start: 26px; }
+  .g-stage .game-name { font-size: 46px; }
+  .g-stage::before { background: linear-gradient(to bottom, rgba(7, 8, 10, .60), transparent 100px, transparent 270px, rgba(7, 8, 10, .76) 400px, var(--night) 640px); }
+  .g-stage::after { inline-size: 1800px; block-size: 1080px; inset-inline-start: calc(50% - 900px); inset-block-start: calc(var(--y) - 513px); -webkit-mask-image: radial-gradient(ellipse 860px 430px at 50% 48%, #000 8%, rgba(0, 0, 0, .5) 45%, transparent 100%); mask-image: radial-gradient(ellipse 860px 430px at 50% 48%, #000 8%, rgba(0, 0, 0, .5) 45%, transparent 100%); }
+}
+
+/* ---- 5. the cards: the list is calm. The one under the mouse, the finger or the keyboard comes forward, its ring lights up, and the others
+   step back a little (.is-up on it, .has-up on its list: portal.js cards). On a language's, a kind's, a topic's, a maker's and a game's page, and
+   Most played today on the home; not in a sheet ---- */
+.has-up { isolation: isolate; }
+:is(.tiles > .gc, .race-e, li.race-row) { transition: transform 260ms var(--ease), opacity 260ms linear; -webkit-tap-highlight-color: transparent; }
+:is(.tiles > .gc, .race-e, li.race-row)::before, :is(.tiles > .gc, .race-e, li.race-row)::after { content: ""; position: absolute; opacity: 0; pointer-events: none; transition: opacity var(--quick) linear; }
+.tiles > .gc::before { z-index: -1; inset: -4px -12px; border-radius: 22px; background: var(--up); box-shadow: 0 1px 2px rgba(11, 12, 16, .10), 0 22px 44px -18px color-mix(in srgb, var(--r) 58%, rgba(11, 12, 16, .5)); }
+.tiles > .gc::after { inset: 0 -8px; border: 2px solid var(--r); border-radius: 18px; box-shadow: 0 0 16px color-mix(in srgb, var(--r) 42%, transparent), inset 0 0 14px color-mix(in srgb, var(--r) 20%, transparent); }
+.is-up:is(.gc, .race-e, li.race-row) { z-index: 2; transform: scale(1.02); }
+.is-up:is(.gc, .race-e, li.race-row)::before, .is-up:is(.gc, .race-e, li.race-row)::after { opacity: 1; }
+.has-up > .gc { border-block-end-color: transparent; }
+.tile.gc.is-up.is-up > .tile-a { transform: scale(1.1); } .is-up.gc .tile-name:hover { color: var(--ink); }
+.gc > .gc-go { transition: transform 260ms var(--ease), opacity .15s var(--ease), border-color .15s var(--ease); } .is-up.gc > .gc-go { transform: scale(1.06); }
+.has-up > :not(.is-up) { transform: scale(.985); opacity: .74; }
+/* a row that slides sideways cuts what stands out of it: room above and below, taken back outside */
+@media (max-width: 699px) { :is(.row-kind, .row-auto, .row-lg, .row-same) .tiles:has(> .gc) { padding-block: 8px 16px; margin-block: -8px -12px; } }
+@media (min-width: 700px) { .tiles > .gc::before { inset-inline: -16px; border-radius: 24px; } .tiles > .gc::after { inset-inline: -11px; border-radius: 19px; } .is-up:is(.gc, .race-e, li.race-row) { transform: scale(1.035); } }
+/* Most played today: its boxes and its slim rows */
+:is(.race-e, li.race-row) { position: relative; }
+.race-e::before, li.race-row::before { z-index: -1; inset: 0; border-radius: 20px; box-shadow: 0 22px 44px -18px color-mix(in srgb, var(--r) 58%, rgba(11, 12, 16, .5)); }
+.race-e::after { inset: 0; border: 2.5px solid var(--r); border-radius: 20px; box-shadow: 0 0 16px color-mix(in srgb, var(--r) 42%, transparent), inset 0 0 14px color-mix(in srgb, var(--r) 20%, transparent); }
+li.race-row::before { border-radius: 16px; }
+li.race-row::after { inset: 0; border: 2px solid var(--r); border-radius: 16px; box-shadow: 0 0 12px color-mix(in srgb, var(--r) 36%, transparent); }
+li.race-row .race-mv:not(.is-down) { color: inherit; }
+@media (prefers-reduced-motion: reduce) { .is-up:is(.gc, .race-e, li.race-row), .has-up > :not(.is-up), .tile.gc.is-up.is-up > :is(.tile-a, .gc-go) { transform: none; } }
+
+/* ---- 6. today's card (pages.js todayCard, portal.js paintToday): the big box of the game to play now, in the room lit in its colour; under it
+   the day's five. --x, --y: the middle of the big box ---- */
+.td-c { --y: 168px; position: relative; isolation: isolate; overflow: clip; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; min-block-size: 564px; margin-block-start: 22px; border-radius: 30px; background: var(--night); color: var(--night-ink); }
+.td-c::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(to bottom, rgba(7, 8, 10, .55), transparent 18%, transparent 38%, rgba(7, 8, 10, .80) 56%, var(--night) 82%); }
+.td-w { position: absolute; inset: 0; z-index: -2; display: block; inline-size: 100%; block-size: 100%; opacity: 0; transition: opacity 260ms linear; }
+.td-top { padding: 22px 24px 0; }
+.td-one, .td-five { grid-area: 2 / 1; min-inline-size: 0; }
+.td-one { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; padding: 26px 24px 0; text-align: center; }   /* over the line: the big box drops onto its small one */
+.td-b { position: relative; z-index: 1; inline-size: 100%; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; }
+.td-t { min-block-size: 100px; max-inline-size: 100%; }     /* its room is kept, so Play stays where it is from game to game */
+.td-n { font-size: 28px; font-weight: 600; line-height: 1.12; letter-spacing: -.018em; }
+.td-n-a { margin-block: -7px; padding-block: 7px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; color: inherit; overflow-wrap: anywhere; text-wrap: balance; border-radius: 6px; }
+.td-n.is-long { font-size: 22px; }
+.td-l { max-inline-size: 24em; margin-block-start: 8px; margin-inline: auto; font-size: 15.5px; line-height: 1.4; color: var(--night-soft); text-wrap: balance; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.td-l[hidden], .td-c .td-acts > [hidden], .td-streak[hidden], .td-five[hidden], .td-run[hidden] { display: none; }
+.td-acts { display: flex; gap: 12px; inline-size: 100%; max-inline-size: 420px; }
+.td-run { padding: 22px 16px 26px; }
+.td-coins { display: flex; justify-content: center; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.td-coins .coin { --s: 46px; transition: transform 380ms var(--ease); }
+.td-coins .coin.is-now { transform: translateY(-3px); } .td-coins .coin.is-now::before { opacity: .9; }
+@media (hover: hover) { .td-coins a.coin:hover { transform: translateY(-3px) scale(1.06); } }
+@media (max-width: 359px) { .td-one { padding-inline: 16px; } .td-coins { gap: 7px; } .td-coins .coin { --s: 43px; } }
+/* the five are done: the words in the middle, the living room behind them (.is-room: it stands) */
+.td-c.is-five .td-one { visibility: hidden; }
+.td-five { z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; padding: 0 24px 20px; text-align: center; }
+.td-done { max-inline-size: 100%; font-size: clamp(32px, 9vw, 44px); font-weight: 600; line-height: 1.08; letter-spacing: -.024em; text-wrap: balance; }
+.td-done-t { display: block; overflow-wrap: break-word; }
+.td-done-t.td-fit { font-size: .84em; } .td-done-t.td-fit2 { font-size: .7em; } .td-done-t.td-fit3 { font-size: .58em; }   /* a long word whole, in every language (portal.js fitFive) */
+.td-streak { display: inline-flex; align-items: center; gap: 8px; margin-block-start: 14px; font-size: 16px; font-weight: 600; }
+.td-streak .ico { inline-size: 19px; block-size: 19px; color: var(--c7); }
+.td-five .td-acts { margin-block-start: 22px; }
+.td-next { display: flex; align-items: center; justify-content: center; gap: 10px; max-inline-size: 100%; min-block-size: 40px; margin-block-start: 16px; font-size: 15px; color: var(--night-soft); }
+.td-next > :last-child { min-inline-size: 0; }
+.td-next-t { font-weight: 600; color: var(--night-ink); white-space: nowrap; font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+.td-tm { flex: none; display: grid; place-items: center; inline-size: 40px; block-size: 40px; border-radius: 12px; overflow: hidden; background: var(--rf); }   /* tomorrow's game, covered */
+.td-tm > * { grid-area: 1 / 1; filter: blur(5px); }
+.td-tm .tile-l { font-size: 17px; font-weight: 600; color: var(--ro, #FFFFFF); filter: blur(4px); }
+.td-tm .tile-logo { place-self: stretch; inline-size: 100%; block-size: 100%; object-fit: cover; transform: scale(1.12); }
+.td-c.is-five::before { background: radial-gradient(ellipse 74% 40% at 50% 46%, rgba(7, 8, 10, .93), rgba(7, 8, 10, .66) 60%, transparent 100%), linear-gradient(to bottom, rgba(7, 8, 10, .92), rgba(7, 8, 10, .66) 15%, transparent 30%, transparent 74%, rgba(7, 8, 10, .86)); }
+.td-c.is-room .td-w { opacity: 1; } .td-c.is-room::after { opacity: 0; }
+.td-c.is-five .td-coins .coin { transform: translateY(-4px) scale(1.12); }
+@media (min-width: 900px) {
+  .td-c { --x: 182px; --y: 196px; min-block-size: 452px; }
+  .td-top { padding: 26px 34px 0; } .td-d { font-size: 12.5px; } .td-left { font-size: 14px; }
+  .td-one { grid-template-columns: auto minmax(0, 1fr); column-gap: 62px; align-content: center; align-items: center; justify-items: start; padding: 0 64px 0 78px; text-align: start; }
+  .td-one .big-b { margin-block: 0 26px; }
+  .td-b { justify-items: start; padding-block-end: 22px; } .td-t { min-block-size: 82px; }
+  .td-n { font-size: 44px; } .td-n.is-long { font-size: 34px; } .td-l { margin-inline: 0; font-size: 18px; text-wrap: wrap; }
+  .td-one .td-acts { max-inline-size: 360px; margin-block-start: 28px; } .td-five .td-acts { max-inline-size: 360px; margin-block-start: 28px; }
+  .td-c::before { background: linear-gradient(to bottom, rgba(7, 8, 10, .45), transparent 20%, transparent 74%, rgba(7, 8, 10, .55)), linear-gradient(to right, transparent 24%, rgba(7, 8, 10, .62) 40%, rgba(7, 8, 10, .30) 100%); }
+  [dir="rtl"] .td-c:not(.is-five)::before { background: linear-gradient(to bottom, rgba(7, 8, 10, .45), transparent 20%, transparent 74%, rgba(7, 8, 10, .55)), linear-gradient(to left, transparent 24%, rgba(7, 8, 10, .62) 40%, rgba(7, 8, 10, .30) 100%); }
+  .td-c::after { inline-size: 2000px; block-size: 1200px; inset-inline-start: calc(var(--x) - 1000px); inset-block-start: calc(var(--y) - 570px); -webkit-mask-image: radial-gradient(ellipse 1000px 520px at 50% 47.5%, #000 8%, rgba(0, 0, 0, .56) 38%, rgba(0, 0, 0, .24) 72%, transparent 100%); mask-image: radial-gradient(ellipse 1000px 520px at 50% 47.5%, #000 8%, rgba(0, 0, 0, .56) 38%, rgba(0, 0, 0, .24) 72%, transparent 100%); }
+  .td-run { padding: 0 40px 34px; } .td-coins { justify-content: flex-end; gap: 14px; } .td-coins .coin { --s: 54px; } .td-c.is-five .td-coins { justify-content: center; }
+}
+
+/* 7. a box grows into its page (portal.js names the card one leaves by and the one one comes back to; the page's own room and box have their
+   names here, so that a page that comes before its script has them too). A browser without it opens pages as ever. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  html:not(.is-vt) :is(.stage, .td-c), .is-vt-stage { view-transition-name: stage; }
+  html:not(.is-vt) .big-b, .is-vt-coin { view-transition-name: coin; }
+}
+.is-vt-stage.gc { background: var(--up); border-radius: 22px; }
+::view-transition-group(*) { animation-duration: 440ms; animation-timing-function: var(--ease); }
+::view-transition-group(coin) { z-index: 3; }
+::view-transition-old(coin), ::view-transition-new(coin) { block-size: 100%; inline-size: 100%; }
+/* the room: the old words go first, then the new ones come; its picture keeps its own scale, the frame grows or shrinks around it */
+::view-transition-group(stage) { overflow: clip; border-radius: 26px; background: var(--night); }
+.is-vt-one::view-transition-group(stage) { background: none; }   /* only one of the two pages has a room: it comes or goes with its page */
+::view-transition-old(stage), ::view-transition-new(stage) { inline-size: 100%; block-size: auto; mix-blend-mode: normal; }
+::view-transition-old(stage) { animation: wall-out 130ms linear both; }
+::view-transition-new(stage) { animation: wall-in 260ms linear 90ms both; }
+::view-transition-old(root) { animation: wall-out 160ms linear both; }
+::view-transition-new(root) { animation: wall-in 260ms linear 60ms both; }
+@keyframes wall-out { to { opacity: 0; } }
+@keyframes wall-in { from { opacity: 0; } }

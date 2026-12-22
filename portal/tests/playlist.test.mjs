@@ -106,7 +106,7 @@ async function device(o) {
     if (c.mine) localStorage.setItem("portal.mine", JSON.stringify(c.mine));
   }, { play: PLAY, lists: o.lists || null, mine: o.mine || null });
   const page = await ctx.newPage(), errors = [];
-  page.on("pageerror", (e) => errors.push("pageerror " + e.message));
+  page.on("pageerror", (e) => { if (!/ViewTransition opt-in disabled/.test(e.message)) errors.push("pageerror " + e.message); });      // these tests run without a cache: the browser may then open a page without its turn (chat Wall)
   page.on("console", (m) => { if (m.type() === "error" && !/Failed to load resource/.test(m.text())) errors.push("console " + m.text()); });
   return { ctx, page, errors };
 }
@@ -284,7 +284,7 @@ try {
     await S.ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: PLAY });
     await S.ctx.addInitScript(() => { window.__shared = []; navigator.canShare = (x) => !!(x && x.files && x.files.length); navigator.share = (x) => { window.__shared.push({ text: x.text, type: x.files && x.files[0] && x.files[0].type, size: x.files && x.files[0] && x.files[0].size }); return Promise.resolve(); }; });
     await pg.goto(PLAY + "/" + lang + "/"); await pg.waitForTimeout(700);
-    const look = () => pg.evaluate(() => { const c = document.querySelector("#td-c"), vis = (s) => { const x = c.querySelector(s); return !!x && x.getClientRects().length > 0; }, r = [...c.querySelectorAll("a:not(.tile-name), button")].filter((x) => x.getClientRects().length && x.tabIndex >= 0).map((x) => x.getBoundingClientRect());
+    const look = () => pg.evaluate(() => { const c = document.querySelector("#td-c"), vis = (s) => { const x = c.querySelector(s); return !!x && x.checkVisibility({ visibilityProperty: true }); }, r = [...c.querySelectorAll("a:not(.tile-name), button")].filter((x) => x.checkVisibility({ visibilityProperty: true }) && x.tabIndex >= 0).map((x) => x.getBoundingClientRect());
       return { h: Math.round(c.getBoundingClientRect().height * 10) / 10, play: vis("#td-play"), share: vis(".td-share"), dice: vis(".td-dice"), save: vis(".td-save"), coins: vis("#td-coins"), left: vis("#td-left"), tm: vis(".td-tm"), next: vis(".td-next") ? c.querySelector(".td-next").textContent : "", over: document.documentElement.scrollWidth - innerWidth, small: r.filter((b) => b.height < 39.5).length }; });
     const before = await look();
     await pg.evaluate(() => { const run = JSON.parse(localStorage.getItem("portal.run")), d = new Date(), day = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"), m = { v: 1, star: [], t: {}, g: {}, played: {}, week: { w: "", ids: [] }, streak: { n: 4, last: day } };
@@ -294,7 +294,7 @@ try {
     await pg.goto(PLAY + "/" + lang + "/"); await pg.waitForTimeout(1600);
     const at5 = await look();
     check(name + ": before five, Play, Save and the line of coins", before.play && before.save && before.coins && before.left && !before.share && !before.dice && !before.tm, before);
-    check(name + ": at five, Share, the dice, Tomorrow and the time left beside a blurred coin", !at5.play && at5.share && at5.dice && !at5.save && !at5.coins && !at5.left && at5.tm && /[0-9٠-٩]/.test(at5.next), at5);
+    check(name + ": at five, Share, the dice, Tomorrow and the time left beside a blurred coin, over the line of five (chat Wall)", !at5.play && at5.share && at5.dice && !at5.save && at5.coins && !at5.left && at5.tm && /[0-9٠-٩]/.test(at5.next), at5);
     check(name + ": the card keeps its height; nothing off screen", Math.abs(at5.h - before.h) < 1 && at5.over <= 0 && at5.small === 0, [before.h, at5]);
     await pg.screenshot({ path: path.join(SHOTS, "five-" + name.replace(/[^a-z0-9]+/gi, "-").toLowerCase() + ".png") });
     if (ctx === COMPUTER) {

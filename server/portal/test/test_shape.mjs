@@ -149,8 +149,8 @@ test("L3. the game of the day: the same for everyone, one per day, from the firs
   const e = env();
   await importGames(e, seedGames("es", 40));
   await frame(e, "lang = 'es' AND source = 'seed'");
-  const g1 = /<div class="tile td-g [^"]*" data-game="([a-z0-9]+)"/.exec((await get(e, "/es/")).text)[1];
-  assert.equal(/<div class="tile td-g [^"]*" data-game="([a-z0-9]+)"/.exec((await get(e, "/es/?y=1")).text)[1], g1, "the same for everyone");
+  const g1 = /<li class="tile td-coin t\d+(?: tile-lg)? td-g" data-game="([a-z0-9]+)"/.exec((await get(e, "/es/")).text)[1];
+  assert.equal(/<li class="tile td-coin t\d+(?: tile-lg)? td-g" data-game="([a-z0-9]+)"/.exec((await get(e, "/es/?y=1")).text)[1], g1, "the same for everyone");
   const d = { byKind: { words: [], numbers: [], maps: [], knowledge: [], music: [], screen: [], sport: [], other: [] } };
   for (let i = 0; i < 40; i++) d.byKind.words.push({ id: "g" + i, status: "listed", source: "seed", slug: "s" + i, lang: "es", frame: i % 2, url: "https://g" + i + ".example.org/", daily: 1 });
   const pool = d.byKind.words.slice(0, 12).filter((g) => g.frame === 1);   // the row shows 12: the pool is what the page shows
@@ -163,7 +163,7 @@ test("L3. the game of the day: the same for everyone, one per day, from the firs
   assert.equal(gotdOf(d, days[0]).id, "g0", "none plays here: the first listed game");
   await e.DB.prepare("UPDATE games SET frame = 0 WHERE lang = 'es'").run();
   const t = (await get(e, "/es/?z=1")).text;
-  assert.match(t, /<a class="td-play" id="td-play" href="https:\/\/g[0-9]+-es\.example\.org\/" target="_blank" rel="noopener" data-hit/, "and its Play opens its own site");
+  assert.match(t, /<a class="td-play go" id="td-play" href="https:\/\/g[0-9]+-es\.example\.org\/" target="_blank" rel="noopener" data-hit/, "and its Play opens its own site");
 });
 
 test("L3. the Today card: today and the date from Intl, the time left (the script), the game with its line, Play and Save, the run's other games and n / 5; first on the page", async () => {
@@ -171,19 +171,18 @@ test("L3. the Today card: today and the date from Intl, the time left (the scrip
   await importGames(e, seedGames("es", 9).concat(seedGames("es", 4, "maps", "Map"), seedGames("es", 3, "numbers", "Num")));
   await frame(e, "lang = 'es' AND source = 'seed'");
   const t = (await get(e, "/es/")).text;
-  const c = /<section class="td-c"[\s\S]*?<\/section>/.exec(t)[0];
+  const c = /<section class="td-c lit on-night t\d+"[\s\S]*?<\/section>/.exec(t)[0];
   const day = new Date(NOW).toISOString().slice(0, 10);
   assert.match(c, new RegExp(`data-day="${day}" data-tag="es"`));
   assert.match(c, new RegExp(`<span class="td-rel">${new Intl.RelativeTimeFormat("es", { numeric: "auto" }).format(0, "day")}</span>`), "\"hoy\", from Intl: no word of ours");
   assert.match(c, /<p class="td-left" id="td-left"><svg class="ico"[^>]*><use href="[^"]*#i-clock"><\/use><\/svg><span class="td-left-t" dir="auto"><\/span><\/p>/);
-  assert.match(c, /<h2 class="td-n" id="td-h"><a class="tile-name" href="\/es\/g\/[a-z0-9-]+\/" dir="auto">[^<]+<\/a><\/h2><p class="td-l" dir="auto">Guess/);
-  assert.match(c, /<a class="td-play" id="td-play" href="\/es\/g\/[a-z0-9-]+\/play\/#run" data-hit data-game="[a-z0-9]+"><svg[^>]*><use href="[^"]*#i-play"><\/use><\/svg><span>Jugar<\/span><\/a><button class="td-save" type="button" aria-pressed="false" aria-label="Guardar"/);
-  assert.equal((c.match(/<li class="tile td-coin/g) || []).length, 4, "the run's other four games");
-  /* chat Hooks (H5): the ring of today's five in place of "n / 5", drawn empty; at five Share, the dice, All played today and Tomorrow (chat Score, S5, S6; hidden until then) */
-  assert.match(c, /<button class="td-share" type="button" data-day-share aria-label="[^"]+" hidden>[\s\S]*?<\/button><a class="td-dice dice-fin" data-dice data-hit data-game="" aria-label="[^"]+" title="[^"]+" hidden>/);
-  assert.match(c, /<div class="td-five" id="td-five" hidden>[\s\S]*?<p class="td-done" id="td-done"><span class="td-done-t">[^<]+<\/span><span class="td-next">[\s\S]*?<\/span><\/p><\/div><span class="gr td-k" role="img" aria-label="0 \/ 5" data-of="5">/, "the ring, empty, and the day's end hidden");
-  assert.equal((c.match(/<circle class="gr-s"/g) || []).length, 5, "five steps");
-  assert.ok(t.indexOf('class="td-c"') < t.indexOf('id="row-mine"') && t.indexOf('id="row-mine"') < t.indexOf("row-spaces") && t.indexOf("row-spaces") < t.indexOf('class="row row-lg"') && t.indexOf('class="row row-lg"') < t.indexOf('class="row row-kind"'), "Today, Yours, Lists, From Logicers, the kinds");
+  assert.match(c, /<h2 class="td-n(?: is-long)?" id="td-h"><a class="td-n-a" href="\/es\/g\/[a-z0-9-]+\/" dir="auto">[^<]+<\/a><\/h2><p class="td-l" dir="auto">Guess/);
+  assert.match(c, /<a class="td-play go" id="td-play" href="\/es\/g\/[a-z0-9-]+\/play\/#run" data-hit data-game="[a-z0-9]+"><svg[^>]*><use href="[^"]*#i-play"><\/use><\/svg><span>Jugar<\/span><\/a><button class="td-save rnd" type="button" aria-pressed="false" aria-label="Guardar"/);
+  assert.equal((c.match(/<li class="tile td-coin/g) || []).length, 5, "the run's five games, the day's game first (chat Wall)"); assert.match(c, /<ol class="td-coins"[^>]*>\n<li class="tile td-coin t\d+ td-g"[^>]*><a class="td-coin-a coin is-off is-now"/);
+  /* chat Wall (22 Dec 2026): the line of five boxes is the count, by name; at five All played today, the streak, Share with the dice, Tomorrow (hidden until then) */
+  assert.match(c, /<ol class="td-coins" id="td-coins" role="list" aria-label="0 \/ 5"/); assert.doesNotMatch(c, /class="gr |<circle/, "no ring");
+  assert.match(c, /<div class="td-five" id="td-five" hidden>\n<h2 class="td-done" id="td-done"><span class="td-done-t">[^<]+<\/span><\/h2>\n<p class="td-streak" hidden>[\s\S]*?<button class="td-share go" type="button" data-day-share aria-label="[^"]+">[\s\S]*?<\/button><a class="td-dice rnd dice-fin" data-dice data-hit data-game="" aria-label="[^"]+" title="[^"]+" hidden>[\s\S]*?<p class="td-next">/, "the day's end, hidden");
+  assert.ok(t.indexOf('<section class="td-c ') < t.indexOf('id="row-mine"') && t.indexOf('id="row-mine"') < t.indexOf("row-spaces") && t.indexOf("row-spaces") < t.indexOf('class="row row-lg"') && t.indexOf('class="row row-lg"') < t.indexOf('class="row row-kind"'), "Today, Yours, Lists, From Logicers, the kinds");
   assert.ok(t.indexOf('class="lede lede-foot"') > t.indexOf('class="row row-wanted"'), "the line for Google at the foot");
   assert.match(t, /<a class="run run-x" id="run"/, "the fixed Play, shown by the script only while the card is out of view");
   assert.match(JS, /new IntersectionObserver\(function \(es\) \{ es\.forEach\(function \(e\) \{ doc\.body\.classList\.toggle\("today-off", !e\.isIntersecting\); \}\); \}/);
@@ -212,19 +211,19 @@ test("L3. a language with fewer than 6 games: the Today card and one plain list 
   await importGames(e, seedGames("is", 2).concat(seedGames("is", 1, "maps", "Map")));
   const t = (await get(e, "/is/")).text;
   assert.match(t, /<main class="main main-lang main-small">/);
-  assert.match(t, /<section class="td-c"/);
+  assert.match(t, /<section class="td-c lit on-night t\d+"/);
   assert.doesNotMatch(t, /class="row row-kind"/, "no kind rows");
   const list = /<section class="row row-all"[\s\S]*?<\/section>/.exec(t)[0];
   assert.equal((list.match(/<li class="tile t\d+ gc"/g) || []).length, 3, "its three games, as cards");
 });
 
 /* ==== L4: the game page ==== */
-test("L4. a game page: the icon (72), name, kind and maker, the line, Play an ink pill with ↗ and Save beside it; the maker's three pills", async () => {
+test("L4. a game page: the big box, name, kind and maker, the line, Play an ink pill with ↗ and Save beside it; the maker's three pills", async () => {
   const e = env();
   await importGames(e, seedGames("es", 3));
   await frame(e, "slug = 'game-es-1'");
   const p1 = (await get(e, "/es/g/game-es-1/")).text, p2 = (await get(e, "/es/g/game-es-2/")).text;
-  assert.match(p1, /<div class="game-top">\n<a class="game-icon" href="\/es\/g\/game-es-1\/play\/" data-hit tabindex="-1" aria-hidden="true"><span class="tile-l" dir="auto">GE<\/span><\/a>\n<div class="game-head">/);
+  assert.match(p1, /<div class="big-b"><a class="game-icon coin big" href="\/es\/g\/game-es-1\/play\/" data-hit tabindex="-1" aria-hidden="true"><span class="tile-l" dir="auto">GE<\/span><span class="big-gl"><\/span><\/a><span class="big-m" aria-hidden="true">[\s\S]*?<\/div>\n<h1 class="game-name" dir="auto">/);
   assert.match(p1, /<a class="btn btn-play" href="\/es\/g\/game-es-1\/play\/" data-hit>[\s\S]*?<a class="btn-site"[\s\S]*?class="tile-star game-star"/);
   /* L8: the maker's row: Claim, Badge, and Play it here where the game does not play here; each to its place */
   assert.match(p1, /<p class="maker-pills"><a class="btn btn-claim" href="\/claim\/\?g=[a-z0-9]+" rel="nofollow">Reclamar<\/a><a class="maker-pill" href="\/about\/\?l=es#badge"[^>]*>[^<]+<\/a><\/p>/, "plays here: no Play it here");
@@ -235,7 +234,7 @@ test("L4. a game page: the icon (72), name, kind and maker, the line, Play an in
 });
 
 /* ==== L5 and L6: the home and the race ==== */
-test("L5. the home: the claim (h1, meta and og), the two numbers, the visitor's language as a card, Most played today with its Search and More", async () => {
+test("L5. the home: the claim (h1, meta and og), the two numbers, the button to the visitor's language, Most played today with its Search and More", async () => {
   const e = env();
   await importGames(e, seedGames("en", 8).concat(seedGames("es", 4), seedGames("fr", 2)));
   await frame(e, "source = 'seed'");
@@ -245,13 +244,12 @@ test("L5. the home: the claim (h1, meta and og), the two numbers, the visitor's 
   assert.match(w, /<meta name="description" content="The world&#39;s biggest list of daily games: /);
   assert.match(w, /<meta property="og:description" content="The world&#39;s biggest list of daily games: /);
   assert.doesNotMatch(w, /most languages/i, "never \"most languages\"");
-  assert.match(w, /<section class="td-c lc" id="lc" data-lang="en"/, "English until the script knows the visitor's language");
-  assert.equal((/<ul class="lc-icons td-coins" role="list">([\s\S]*?)<\/ul>/.exec(w)[1].match(/<li /g) || []).length, 6, "six icons of its first games");
-  assert.match(w, /<a class="td-save lc-dice" data-lc-dice data-hit data-game="" aria-label="Random game" title="Random game" aria-disabled="true">/);
+  assert.match(w, /<a class="go" id="wall-go" href="\/en\/" data-lang="en" lang="en" dir="ltr"><span class="go-t">Play English<\/span>/, "English until the script knows the visitor's language");
+  assert.match(w, /<button class="rnd" id="wall-dice" type="button" aria-label="Random game" title="Random game">/);
   assert.match(w, /<h2 class="row-h" id="h-race">Most played today<\/h2>/);
   assert.match(w, /<input class="wall-q" type="search"/);
   const api = (await get(e, "/api/es/today")).json;
-  assert.equal(api.ok, true); assert.equal(api.code, "es"); assert.equal(api.icons.length, 4); assert.ok(api.gotd && api.gotd.inside);
+  assert.equal(api.ok, true); assert.equal(api.code, "es"); assert.equal(api.name, "Play Español"); assert.ok(api.gotd && api.gotd.inside);
   assert.equal((await get(e, "/api/de/today")).status, 404, "a language that is not open");
   assert.match(JS, /function wallCard\(\)/);
 });

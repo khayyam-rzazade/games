@@ -56,9 +56,9 @@ test("F1. every picture has its letters under it: cards, the Today card, the run
   const load = cards.map((c) => /loading="(\w+)"/.exec(c)[1]);
   assert.deepEqual(load, load.map((_, i) => (i < CARDS_NOW ? "eager" : "lazy")), "the first 8 cards of the page at once, the rest as they come near");
   assert.equal(CARDS_NOW, 8);
-  const td = /<section class="td-c"[\s\S]*?<\/section>/.exec(t)[0];
-  assert.match(td, /<a class="tile-a td-i"[^>]*><span class="tile-l"[^>]*>GE<\/span><img class="tile-logo ov"[^>]* loading="eager" fetchpriority="high"/, "the day's game loads first");
-  assert.equal((td.replace(/<div class="td-five"[\s\S]*?<\/div>/, "").match(/loading="lazy"/g) || []).length, 0, "nothing of the Today card waits");   // but tomorrow's coin, which shows only at five (chat Score)
+  const td = /<section class="td-c lit on-night t\d+"[\s\S]*?<\/section>/.exec(t)[0];
+  assert.match(td, /<a class="td-i coin big"[^>]*><span class="tile-l"[^>]*>GE<\/span><img class="tile-logo ov"[^>]* loading="eager" fetchpriority="high"/, "the day's game loads first");
+  assert.equal((td.replace(/<div class="td-five"[\s\S]*?<div class="td-run">/, "").match(/loading="lazy"/g) || []).length, 0, "nothing of the Today card waits");   // but tomorrow's coin, which shows only at five (chat Score)
   assert.equal((t.match(/fetchpriority="high"/g) || []).length, 1, "one picture goes first");
   assert.match(t, /<template id="tpl-tile">[\s\S]*?<span class="tile-l" aria-hidden="true" dir="auto"><\/span><img class="tile-logo ov"/, "the template");
   const k = (await get(e, "/es/words/")).text;
@@ -69,7 +69,7 @@ test("F1. every picture has its letters under it: cards, the Today card, the run
   assert.match(ins, /<span class="tile-zero tile-l"[^>]*>GE<\/span><img class="tile-logo ov"/, "the rail");
   assert.match(ins, /<span class="sp-mc in-s-c[^>]*><span class="cl"[^>]*>GE<\/span><img class="sp-ml ov"/, "the phone's line");
   assert.match(ins, /<span class="cl rs-l"[^>]*>GE<\/span><img class="rs-logo ov"/, "the stars' sheet");
-  assert.match((await get(e, `/es/g/${g.slug}/`)).text, /<a class="game-icon has-pic"[^>]*><span class="tile-l" dir="auto">GE<\/span><img class="game-logo ov"/, "its page");
+  assert.match((await get(e, `/es/g/${g.slug}/`)).text, /<a class="game-icon coin big has-pic"[^>]*><span class="tile-l" dir="auto">GE<\/span><img class="game-logo ov"/, "its page");
   /* until the picture is in it has no ground; in, the letters go; broken, the picture goes */
   assert.match(CSS, /img\.ov\.ov:not\(\.ov-in\) \{ background: none; box-shadow: none; \}/);
   assert.match(CSS, /\.tile-l:has\(\+ \.ov-in\), \.cl:has\(\+ \.ov-in\) \{ visibility: hidden; \}/);
@@ -183,8 +183,8 @@ test("F5. no game twice on one screen: Top leaves out New's; a kind's first four
   assert.deepEqual(row.slice(0, 4).filter((x) => news.includes(x) || top.includes(x)), [], "the row's first four are its own");
   assert.equal(new Set(row).size, 12);
   /* the day's run is drawn from the rows as they show (portal.js runList reads them), so the device draws no other coins */
-  const run = [...t.match(/<ol class="td-coins"[\s\S]*?<\/ol>/)[0].matchAll(/data-game="([a-z0-9]+)"/g)].map((m) => m[1]), gotd = /<div class="tile td-g [^"]*" data-game="([a-z0-9]+)"/.exec(t)[1];
-  assert.deepEqual(run, [row.find((x) => x !== gotd)]);
+  const run = [...t.match(/<ol class="td-coins"[\s\S]*?<\/ol>/)[0].matchAll(/data-game="([a-z0-9]+)"/g)].map((m) => m[1]), gotd = /<li class="tile td-coin t\d+(?: tile-lg)? td-g" data-game="([a-z0-9]+)"/.exec(t)[1];
+  assert.deepEqual(run, [gotd, row.find((x) => x !== gotd)]);   // the day's game is the line's first box (chat Wall)
   /* the kind's own page keeps its order */
   const kp = [...(await get(e, "/es/words/")).text.split('class="tiles tiles-all"')[1].matchAll(/<li class="tile [^"]*\bgc" data-game="([a-z0-9]+)"/g)].map((m) => m[1]);
   assert.deepEqual(kp, (await get(e, "/api/es/games?kind=words")).json.games.map((x) => x.id));

@@ -42,12 +42,12 @@ import { PDL_CHECKED } from "./playdle.js";
 import { rate, comment, commentReport, commentDelete, commentsApi } from "./stars.js";
 import { time } from "./back.js";
 import { result, chartOf } from "./results.js";
-import { ensure, one, all, openSet, langData, wallData, raceData, gameBySlug, gameById, gameData, gameNumbers, makerData, indexable, insideOf, railData, KINDS } from "./db.js";
+import { ensure, one, all, openSet, langData, wallData, wallMore, raceData, gameBySlug, gameById, gameData, gameNumbers, makerData, indexable, insideOf, railData, KINDS } from "./db.js";
 import { originOf } from "./check.js";
 import { LANG, isLang, CODES } from "./langs.js";
 import { FULL, bestLang } from "./words.js";
 import { lgRowLang, lgShown, lgOfKind, lgForGame, lgEn, EN_LINE, LG_HOME, LG_GAMES } from "./logicers.js";
-import { todayOf, todayJson, RACE_TOP } from "./pages.js";
+import { todayOf, todayJson, wallFill, WALL_MIN, RACE_TOP } from "./pages.js";
 import { pageWall, pageRace, pageLang, pageKind, pageTopic, pageGame, pageInside, cspInside, setLook, pageAbout, pagePlaydle, pageNotFound, pageAdmin, pageClaim, pageClaimLink, pageMaker, pageMakerPublic, CSP, CSP_PUBLIC, CSP_ADMIN, ASSET, BRIDGE, cspPlay, KIND_MAX } from "./pages.js";
 import { claimCode, claimCheck, claimToken, makerGet, makerEdit, makerPicApi, tokenGame } from "./claim.js";
 import { servePic, PIC_BODY } from "./pics.js";
@@ -187,6 +187,13 @@ async function langPageData(env, lang, topic) {
 
 /* a language's page and its card on the wall also show the day's game, drawn once, and tomorrow's (chat Score, 16 Dec 2026; gotd.js): d.gotds */
 const dayPageData = async (env, lang) => gotdKeep(env, lang, await langPageData(env, lang));
+/* a language on the home page (chat Wall, 22 Dec 2026): its day's game and the games on its wall; one with few pictures of its own is filled
+   up with the first games of the others */
+async function todayFor(env, lang) {
+  const t = todayOf(await dayPageData(env, lang));
+  if (t.wall.length < WALL_MIN) t.wall = wallFill(t.wall, await wallMore(env, lang));
+  return t;
+}
 
 async function notFound(env, site, lang, open) {
   if (lang && open.has(lang)) {
@@ -298,12 +305,12 @@ async function page(req, env, ctx, url) {
       const [w, race] = await Promise.all([wallData(env), raceData(env)]);       // the race's first coins on the wall (chat Tail)
       const at = new Map(race.map((r) => [r.code, r.place]));                // the race's order, ties too (8 Dec 2026: one order on the wall)
       w.langs.sort((a, b) => (at.get(a.code) || 1e9) - (at.get(b.code) || 1e9) || b.games - a.games || CODES.indexOf(a.code) - CODES.indexOf(b.code));
-      /* the visitor's language card starts as English (chat Look, L5); the race's first three show their game of the day's coin (chat
+      /* the button to the visitor's language, and the wall, start as English (chat Look, L5; chat Wall); the race's first three show their game of the day's coin (chat
          Fix, F6), as their own pages and /api/<lang>/today say it */
       const top = race.slice(0, RACE_TOP).map((r) => r.code), codes = [...new Set((open.has("en") ? ["en"] : []).concat(top))];
-      const at3 = Object.fromEntries(await Promise.all(codes.map(async (c) => [c, todayOf(await dayPageData(env, c))])));
+      const first = codes[0], at3 = Object.fromEntries(await Promise.all(codes.map(async (c) => [c, c === first ? await todayFor(env, c) : todayOf(await dayPageData(env, c))])));
       const tops = Object.fromEntries(top.map((c) => [c, at3[c].gotd]));
-      return pub(pageWall({ site, nums, race, tops, langs: w.langs.filter((l) => LANG.has(l.code)), today: w.today, lgHome: "https://logicers.com/", card: at3.en || null }));
+      return pub(pageWall({ site, nums, race, tops, langs: w.langs.filter((l) => LANG.has(l.code)), today: w.today, lgHome: "https://logicers.com/", card: at3[first] || null }));
     }
     if (segs[0] === "m" && segs.length === 2) {                             // a maker's page (chat J, plan 2.20)
       const d = await makerData(env, segs[1], url.searchParams.get("l"), open);
@@ -431,12 +438,12 @@ async function handle(req, env, ctx) {
     if (path === "/api/counts" || path === "/api/counts/") return cors(await cached(req, env, ctx, () => countsApi(env, req, url)), origin, env);
     if ((m = /^\/api\/([a-z]{2,3}(?:-[a-z]{4})?)\/games\/?$/.exec(path))) return cors(await gamesApi(env, req, url, m[1]), origin, env);
     if ((m = /^\/api\/([a-z]{2,3}(?:-[a-z]{4})?)\/dice\/?$/.exec(path))) return cors(await cached(req, env, ctx, () => diceApi(env, req, url, m[1])), origin, env);
-    /* the wall's card for one language (chat Look, L5): its name, its place, its game of the day and six icons of its first games */
+    /* one language on the home page (chat Look, L5; chat Wall): its page's name, its place, its game of the day and the games on its wall */
     if ((m = /^\/api\/([a-z]{2,3}(?:-[a-z]{4})?)\/today\/?$/.exec(path))) {
       const code = m[1];
       return cors(await cached(req, env, ctx, async () => {
         if (!LANG.has(code) || !(await openSet(env)).has(code)) return bad("lang", 404);
-        return json(Object.assign({ ok: true }, todayJson(todayOf(await dayPageData(env, code)))), 200, { "Cache-Control": "public, max-age=300" });
+        return json(Object.assign({ ok: true }, todayJson(await todayFor(env, code))), 200, { "Cache-Control": "public, max-age=300" });
       }), origin, env);
     }
     if ((m = /^\/api\/([a-z]{2,3}(?:-[a-z]{4})?)\/names\/?$/.exec(path))) return cors(await cached(req, env, ctx, () => namesApi(env, req, url, m[1])), origin, env);   // search (chat S): kept as the dice is

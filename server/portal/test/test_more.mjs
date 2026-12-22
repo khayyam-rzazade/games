@@ -36,7 +36,7 @@ test("a language page: Yours waits hidden with its template; every tile has a Sa
   assert.match(r.text, /<template id="tpl-tile"><li class="tile" data-game="" data-kind="">/);
   /* chat Look: no Save on a card (Save is on the game's page, the inside bar and the picker); the Today card's game has it */
   assert.doesNotMatch(r.text.replace(/<template[\s\S]*?<\/template>/, ""), /class="tile-star"/, "no Save on the cards");
-  const stars = [...r.text.matchAll(/<button class="td-save" type="button" aria-pressed="false" aria-label="([^"]+)" title="[^"]+" data-star="[a-z0-9-]+">/g)];
+  const stars = [...r.text.matchAll(/<button class="td-save rnd" type="button" aria-pressed="false" aria-label="([^"]+)" title="[^"]+" data-star="[a-z0-9-]+">/g)];
   assert.equal(stars.length, 1, "the game of the day's Save");
   assert.ok(stars.every((m) => m[1] === word("es", "star")), "the word star of es.json");
   assert.ok(r.text.includes(`<button class="sheet-x" type="button" data-close aria-label="${word("es", "close")}">`));

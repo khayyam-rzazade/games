@@ -68,12 +68,12 @@
     codes.concat(all.map(function (l) { return l.c; })).forEach(function (c) { if (by[c] && out.length < n) { out.push(by[c]); by[c] = null; } });
     return out;
   }
-  /* five coins: the Today card's game and its run (on the home page the card's icons), as they are drawn there; a language with fewer
-     shows the kinds' own drawings in their place */
+  /* five coins: the Today card's game and its run (on the home page the first five on its wall), as they are drawn there; a language with
+     fewer shows the kinds' own drawings in their place */
   var KIND = [["k-words", "t3"], ["k-maps", "t1"], ["k-numbers", "t2"], ["k-music", "t4"], ["k-knowledge", "t5"]];
   function coins() {
-    var g = P.$(".td-g"), from = WALL ? P.$$("#lc .lc-icons li") : (g ? [g] : []).concat(P.$$("#td-coins li.tile"));
-    var out = from.slice(0, 5).map(function (e) {
+    var from = WALL ? [] : P.$$("#td-coins li.tile");
+    var out = WALL ? P.wall().slice(0, 5).map(function (x) { return { ring: "t" + x.c, l: P.letters(x.name), pic: x.src, logo: x.own ? "lg-" + x.own : "" }; }) : from.slice(0, 5).map(function (e) {
       var img = P.$("img.tile-logo", e), use = P.$("svg.tile-logo use", e), ring = /\bt\d{1,2}\b/.exec(String(e.className || ""));
       return { ring: ring ? ring[0] : "t8", l: text(P.$(".tile-l", e)), pic: img && !img.classList.contains("ov-out") ? img.getAttribute("src") || "" : "",
         logo: use ? String(use.getAttribute("href") || "").split("#")[1] || "" : "" };
@@ -115,7 +115,7 @@
     return add(box, s, nums);
   }
   function picToday() {
-    var box = el("div", "it-pic it-p2"), card = el("div", "it-card"), list = coins(), g = P.$(".td-g"), name = g && text(P.$(".tile-name", g)), line = g && text(P.$(".td-l", g));
+    var box = el("div", "it-pic it-p2"), card = el("div", "it-card"), list = coins(), g = P.$("#td-c"), name = g && text(P.$(".td-n", g)), line = g && text(P.$(".td-l", g));
     var head = el("div", "it-card-g"), b = el("div", "it-card-b"), run = el("div", "it-card-r");
     if (name) {
       var nm = el("b", "it-card-n", name); nm.setAttribute("dir", "auto"); add(b, at(nm, 750, "enter"));
@@ -219,9 +219,9 @@
     P.$$(".it-end-h", host).forEach(function (h) { fitOne(h, function (e) { return e.scrollWidth > e.clientWidth + 1; }); });
   }
 
-  /* ---- where Play goes: the day's game, as the Today card's Play; on the home page the visitor's own language's page (its card has it) ---- */
+  /* ---- where Play goes: the day's game, as the Today card's Play; on the home page the visitor's own language's page (its button has it) ---- */
   function playLink() {
-    var a = el("a", "it-go"), from = WALL ? P.$("#lc .lc-a") : P.$("#td-play") || P.$(".main a.gc-go[href]"), host1 = from && P.closest(from, "[data-game]");
+    var a = el("a", "it-go"), from = WALL ? P.$("#wall-go") : P.$("#td-play") || P.$(".main a.gc-go[href]"), host1 = from && P.closest(from, "[data-game]");
     a.setAttribute("href", (from && from.getAttribute("href")) || (WALL ? "/en/" : "/" + D.lang + "/"));
     if (from && !WALL) {
       if (from.getAttribute("target") === "_blank") { a.target = "_blank"; a.rel = "noopener"; }

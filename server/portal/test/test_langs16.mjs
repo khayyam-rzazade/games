@@ -111,7 +111,7 @@ test("5. the new names in Geologica: ʉ, the line under a letter, Ἀ and ἑ in
   assert.match(s, /@font-face \{ font-family: "Geologica line";[^}]*src: url\("fonts\/geologica-extra\.v3\.woff2"\) format\("woff2"\); unicode-range: U\+0078, U\+0331; \}/);
   const rule = /\n((?:\.[a-z-]+:lang\(git\)(?:, )?)+) \{ font-family: "Geologica line", var\(--f\); \}/.exec(s);
   assert.ok(rule, "the rule for Gitsenimx̱");
-  assert.deepEqual(rule[1].split(", ").sort(), [".lang-chip-a", ".lang-name", ".lc-rest", ".race-name", ".race-row-t"].map((x) => x + ":lang(git)"), "where the home and the race write a language's name");
+  assert.deepEqual(rule[1].split(", ").sort(), [".go", ".lang-chip-a", ".lang-name", ".race-name", ".race-row-t"].map((x) => x + ":lang(git)"), "where the home and the race write a language's name");
   /* a name that puts a line under a letter other than ʉ needs the same: today only Gitsenimx̱ */
   assert.deepEqual(LANGS.filter((l) => /[^ʉ]̱/.test(l.endonym.normalize("NFC"))).map((l) => l.code), ["git"]);
   assert.doesNotMatch(s, /geologica-extra\.v[12]\b/, "a changed font file has a new name (/a/ is kept a year)");

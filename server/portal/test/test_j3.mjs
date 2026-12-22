@@ -121,7 +121,7 @@ test("the maker sends a logo; it waits for a look, is served from our origin wit
   const api = (await get(e, "/api/es/games?ids=" + g.id)).json.games[0];
   assert.equal(api.pic, `/p/${g.id}/${file}`);
   const page = (await get(e, "/es/g/" + g.slug + "/")).text;
-  assert.match(page, new RegExp(`<a class="game-icon has-pic"[^>]*><span class="tile-l" dir="auto">GE</span><img class="game-logo ov" src="/p/${g.id}/${file}"`));
+  assert.match(page, new RegExp(`<a class="game-icon coin big has-pic"[^>]*><span class="tile-l" dir="auto">GE</span><img class="game-logo ov" src="/p/${g.id}/${file}"`));
   assert.match(page, new RegExp(`<meta property="og:image" content="https://play.logicers.com/p/${g.id}/${file}">`));
 
   /* a new one waits while the old one stays; refused, it is gone; taken off, nothing is shown */

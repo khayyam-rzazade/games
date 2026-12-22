@@ -281,7 +281,7 @@ test("no 0 is ever written: a coin with nobody today shows its kind's icon; the 
   await importGames(e, seedGames("es", 2));
   const g = await idOf(e, "slug = 'game-es-1'");
   let p = await get(e, "/es/");
-  const tile = (t, id) => new RegExp(`<li class="tile [^"]*" data-game="${id}"[\\s\\S]*?</li>`).exec(t)[0];
+  const tile = (t, id) => new RegExp(`<li class="tile [^"]*\\bgc" data-game="${id}"[\\s\\S]*?</li>`).exec(t)[0];   // its card: today's five are boxes (chat Wall)
   /* chat Look, 12 Dec 2026: a game is a card, with no number at all (its icon: here its letters) */
   assert.match(tile(p.text, g), /^<li class="tile t\d+ gc"/);
   assert.match(tile(p.text, g), /<span class="tile-l" aria-hidden="true" dir="auto">GE<\/span>/);
@@ -307,7 +307,7 @@ test("the coin and the name under it open the game's page (chat N, 22 Nov 2026; 
   assert.match(p, /<a class="tile-a gc-i" href="\/es\/g\/game-es-1\/" tabindex="-1" aria-hidden="true">/);
   assert.match(p, /<a class="tile-name" href="\/es\/g\/game-es-1\/" dir="auto">Game es 1<\/a>/);
   const g = (await get(e, "/es/g/game-es-1/")).text;
-  assert.match(g, /<a class="game-icon" href="https:\/\/g1-es.example.org\/" target="_blank" rel="noopener" data-hit tabindex="-1" aria-hidden="true">/);
+  assert.match(g, /<a class="game-icon coin big" href="https:\/\/g1-es.example.org\/" target="_blank" rel="noopener" data-hit tabindex="-1" aria-hidden="true">/);
 });
 
 /* ---- 2. Logicers weighs most ---- */

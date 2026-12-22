@@ -56,7 +56,7 @@ function english(text, names) {
 test("a maker's coin opens the game's page in the same tab and counts nothing; the name is the same link, out of the tab order", async () => {
   const e = await fresh();
   const g = await game(e, "es", 0);
-  const coin = (html, id) => (html.match(new RegExp(`<li class="tile[^"]*" data-game="${id}"[^>]*>([\\s\\S]*?)</li>`)) || [])[1] || "";
+  const coin = (html, id) => (html.match(new RegExp(`<li class="tile[^"]*\\bgc" data-game="${id}"[^>]*>([\\s\\S]*?)</li>`)) || [])[1] || "";
   const want = (html, id, lang, slug, where) => {
     const c = coin(html, id);
     assert.ok(c, where + ": the coin is there");
@@ -76,7 +76,7 @@ test("a maker's coin opens the game's page in the same tab and counts nothing; t
   const ord = (await get(e, "/api/es/games?kind=words&n=100")).json.games, nb = ord[(ord.findIndex((x) => x.id === h.id) + 1) % ord.length];
   want(gp, nb.id, "es", nb.slug, "the same-kind tiles of a game page");
   /* the game's own page still plays: Play and the big coin, counted */
-  assert.match(gp, /<a class="game-icon" href="https:\/\/g2-es\.example\.org\/" target="_blank" rel="noopener" data-hit tabindex="-1" aria-hidden="true">/);   // the game's icon (chat Look)
+  assert.match(gp, /<a class="game-icon coin big" href="https:\/\/g2-es\.example\.org\/" target="_blank" rel="noopener" data-hit tabindex="-1" aria-hidden="true">/);   // the game's icon (chat Look)
   assert.match(gp, /<a class="btn btn-play" href="https:\/\/g2-es\.example\.org\/" target="_blank" rel="noopener" data-hit>/);
   /* Logicers' own coins have no page here: they keep opening the game, counted */
   /* chat Stay, 9 Dec 2026 (D1): Logicers' own play inside Play, in this tab, and count */

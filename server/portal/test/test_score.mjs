@@ -242,7 +242,7 @@ test("S3. kept 30 days: the nightly job", async () => {
 });
 
 /* ==== S6: the game of the day, drawn once ==== */
-const shownOf = async (e, lang) => /<div class="tile td-g [^"]*" data-game="([a-z0-9]+)"/.exec((await get(e, `/${lang || "es"}/`)).text)[1];
+const shownOf = async (e, lang) => /<li class="tile td-coin t\d+(?: tile-lg)? td-g" data-game="([a-z0-9]+)"/.exec((await get(e, `/${lang || "es"}/`)).text)[1];
 test("S6. the game of the day is drawn once, for the whole UTC day: the day's plays do not move it; the wall and the page say the same", async () => {
   const e = await setup(30), first = await shownOf(e), seen = new Set([first]);
   const ids = (await rows(e, "SELECT id FROM games WHERE source = 'seed' ORDER BY id")).map((r) => r.id);
@@ -407,8 +407,8 @@ test("S5. the day's games in the order they were played, with their results; the
   assert.deepEqual(Array.from(n.dayGames(n.readMine()), (y) => y.name), ["Game a", "Saved Q"]);
 });
 test("S5. Share waits for five on the Today card; the picture is drawn on the device, in the card's colours; nothing of it is sent", async () => {
-  const e = await setup(9), t = (await get(e, "/es/")).text, card = /<section class="td-c"[\s\S]*?<\/section>/.exec(t)[0], d = JSON.parse(/<script type="application\/json" id="pl-data">([\s\S]*?)<\/script>/.exec(t)[1]);
-  assert.match(card, new RegExp(`<button class="td-share" type="button" data-day-share aria-label="${WORDS.es["sp.share"]}" hidden>`));
+  const e = await setup(9), t = (await get(e, "/es/")).text, card = /<section class="td-c lit on-night t\d+"[\s\S]*?<\/section>/.exec(t)[0], d = JSON.parse(/<script type="application\/json" id="pl-data">([\s\S]*?)<\/script>/.exec(t)[1]);
+  assert.match(card, new RegExp(`<div class="td-five" id="td-five" hidden>[\\s\\S]*?<button class="td-share go" type="button" data-day-share aria-label="${WORDS.es["sp.share"]}">`));
   assert.match(d.day.js, /^\/a\/day\.js\?v=[0-9a-f]{10}$/); assert.deepEqual(d.day.name, ["Play", "Español"]); assert.match(d.day.nf, /\{n\}/);
   assert.doesNotMatch(t, /<script[^>]*day\.js/, "loaded only when it is wanted");
   const g = await gameOf(e, "Game es 1"), ins = JSON.parse(/<script type="application\/json" id="pl-data">([\s\S]*?)<\/script>/.exec((await get(e, `/es/g/${g.slug}/play/`)).text)[1]);
@@ -426,25 +426,26 @@ test("S5. Share waits for five on the Today card; the picture is drawn on the de
 
 /* ==== S6: Tomorrow on the card ==== */
 test("S6. at five the card says Tomorrow and the time left beside tomorrow's coin, which is named to nobody; a language with one game has none", async () => {
-  const e = await setup(5), t = (await get(e, "/es/")).text, card = /<section class="td-c"[\s\S]*?<\/section>/.exec(t)[0], next = (await one(e, "SELECT game FROM gotd WHERE lang = 'es' AND day = ?", TOMORROW)).game;
-  assert.match(card, new RegExp(`<div class="td-five" id="td-five" hidden><span class="td-tm t\\d+" aria-hidden="true" data-tm="${next}"`));
-  assert.match(card, /<span class="td-next"><span>Mañana<\/span> <b class="td-next-t" dir="auto"><\/b><\/span>/);
+  const e = await setup(5), t = (await get(e, "/es/")).text, card = /<section class="td-c lit on-night t\d+"[\s\S]*?<\/section>/.exec(t)[0], next = (await one(e, "SELECT game FROM gotd WHERE lang = 'es' AND day = ?", TOMORROW)).game;
+  assert.match(card, new RegExp(`<div class="td-five" id="td-five" hidden>[\\s\\S]*?<p class="td-next"><span class="td-tm t\\d+" aria-hidden="true" data-tm="${next}"`));
+  assert.match(card, /<span><span>Mañana<\/span> <b class="td-next-t" dir="auto"><\/b><\/span><\/p>/);
   assert.match(CSS, /\.td-tm > \* \{ grid-area: 1 \/ 1; filter: blur\(5px\); \}/); assert.match(CSS, /\.rs-tm-c > \.sp-mc \{[^}]*filter: blur\(5px\)/);
   const f = await setup(1); assert.doesNotMatch((await get(f, "/es/")).text, /td-tm t\d/);
-  /* the script: Share, the dice and Tomorrow take the places of Play, Save and the line of coins */
-  const seen = {}, box = vm.createContext({ diceNone: false, localDay: () => TODAY, daySoon: () => { seen.soon = true; }, fitFive: () => { seen.fit = true; }, $: (s, r) => ({ "#td-c": { classList: { toggle: (c, on) => { seen[c] = on; } } }, "#td-five": seen.five = seen.five || {}, ".td-g": { getAttribute: () => "g1" } })[s] || (r ? (seen[s] = seen[s] || {}) : null) });
+  /* the script (since chat Wall, 22 Dec 2026): the day's end takes the big box's place whole (.is-five); the line of five stays under it */
+  const seen = {}, box = vm.createContext({ diceNone: false, localDay: () => TODAY, withN: (k, n) => k + " " + n, daySoon: () => { seen.soon = true; }, fitFive: () => { seen.fit = true; },
+    $: (s, r) => ({ "#td-c": { classList: { toggle: (c, on) => { seen[c] = on; }, remove: () => {} } }, "#td-five": seen.five = seen.five || {}, ".td-g": { getAttribute: () => "g1" } })[s] || (r ? (seen[s] = seen[s] || {}) : null) });
   vm.runInContext(between(JS, "  function paintFive(full, m) {", "  /* ---- the game's page: its stars and comments ---- */") + "\nthis.paintFive = paintFive;", box);
-  const at = () => Object.fromEntries(["#td-play", ".td-share", ".td-save", ".td-dice", "#td-coins", "#td-left"].map((s) => [s, !seen[s].hidden]));
-  box.paintFive(false, { played: { g1: TODAY } }); assert.deepEqual(at(), { "#td-play": true, ".td-share": false, ".td-save": true, ".td-dice": false, "#td-coins": true, "#td-left": true }); assert.equal(seen.five.hidden, true);
-  box.paintFive(true, { played: { g1: TODAY } }); assert.deepEqual(at(), { "#td-play": false, ".td-share": true, ".td-save": false, ".td-dice": true, "#td-coins": false, "#td-left": false }); assert.equal(seen.five.hidden, false); assert.ok(seen.soon && seen.fit);
-  box.paintFive(true, { played: {} }); assert.deepEqual([at()["#td-play"], at()[".td-share"], at()[".td-dice"]], [true, true, false], "the day's game still waits: Play stays, Share beside it");
+  const S = { n: 3, last: TODAY }, at = () => [seen["is-five"], !seen.five.hidden, !seen["#td-left"].hidden, !seen[".td-dice"].hidden, !seen[".td-first"].hidden, seen[".td-streak"].hidden ? "" : seen[".td-streak-t"].textContent];
+  box.paintFive(false, { played: { g1: TODAY }, streak: S }); assert.deepEqual(at().slice(0, 5), [false, false, true, false, false]);
+  box.paintFive(true, { played: { g1: TODAY }, streak: S }); assert.deepEqual(at(), [true, true, false, true, false, "streak_n 3"], "the streak, Share, the dice, Tomorrow; the head's clock goes"); assert.ok(seen.soon && seen.fit);
+  box.paintFive(true, { played: {}, streak: { n: 3, last: "2026-01-01" } }); assert.deepEqual(at(), [true, true, false, false, true, ""], "the day's game still waits: its Play beside Share; a streak that ended is not said");
   /* a language with fewer than two daily games has no Random game (17 Dec 2026: the dice came back at five and opened nothing) */
-  box.diceNone = true; box.paintFive(true, { played: { g1: TODAY } }); assert.deepEqual([at()["#td-play"], at()[".td-share"], at()[".td-dice"]], [false, true, false], "no list: Share alone");
+  box.diceNone = true; box.paintFive(true, { played: { g1: TODAY }, streak: S }); assert.deepEqual(at().slice(3, 5), [false, false], "no list: Share alone");
   const none = between(JS, "  function diceInit() {", "  function pickDice() {");
   assert.match(none, /if \(diceList\.length < 2\) \{ a\.hidden = true; diceNone = true; diceList = null; return; \}/); assert.match(none, /\.catch\(function \(\) \{ a\.hidden = true; diceNone = true; \}\)/);
   assert.match(JS, /done\.hidden = false; if \(df\) df\.hidden = diceNone;/, "nor does the fixed line's come back");
-  const cardOf = async (n, daily) => { const x = env(); await importGames(x, seedGames("fo", n)); if (daily === 0) await x.DB.prepare("UPDATE games SET daily = 0 WHERE name = 'Game fo 1'").run(); return /<section class="td-c"[\s\S]*?<\/section>/.exec((await get(x, "/fo/")).text)[0]; };
-  assert.match(await cardOf(2), /class="td-dice dice-fin"/); assert.doesNotMatch(await cardOf(1), /td-dice/, "one game: not even drawn"); assert.doesNotMatch(await cardOf(2, 0), /td-dice/, "the dice takes daily games only");
+  const cardOf = async (n, daily) => { const x = env(); await importGames(x, seedGames("fo", n)); if (daily === 0) await x.DB.prepare("UPDATE games SET daily = 0 WHERE name = 'Game fo 1'").run(); return /<section class="td-c lit on-night t\d+"[\s\S]*?<\/section>/.exec((await get(x, "/fo/")).text)[0]; };
+  assert.match(await cardOf(2), /class="td-dice rnd dice-fin"/); assert.doesNotMatch(await cardOf(1), /td-dice/, "one game: not even drawn"); assert.doesNotMatch(await cardOf(2, 0), /td-dice/, "the dice takes daily games only");
 });
 
 /* ==== S7 and the words ==== */

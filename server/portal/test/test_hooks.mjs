@@ -261,7 +261,7 @@ function hooks(o) {
     localDay: () => o.day || "2026-12-12", utcWeek: () => "2026-12-07", fmt: (n) => String(n), readMine: () => o.mine || { played: {}, week: { w: "", ids: [] } },
     $: (s, r) => (o.$ ? o.$(s, r) : s === "#sheet-rate" ? {} : null), $$: (s, r) => (o.$$ ? o.$$(s, r) : []), Intl, JSON, Object, Math, Number, String, Array,
     window: { setTimeout: () => 0, fetch: null, addEventListener: () => {} }, doc: { visibilityState: "visible", addEventListener: () => {} }, closest: () => null,
-    beacon: () => {}, deviceId: () => "x", fitFive: () => {}, Date: { now: () => at },
+    beacon: () => {}, deviceId: () => "x", fitFive: () => {}, daySoon: () => {}, TD: { hold: "", busy: false }, Date: { now: () => at },
   });
   let at = 1000;                                                // the page opens; then the game was o.sec seconds on the screen: a real play (chat Fix, F4)
   const a = JS.indexOf("  /* ---- stars, comments and the ring of today's five"), b = JS.indexOf("  /* ---- one listener for every tap ---- */");
@@ -337,19 +337,20 @@ test("H5. the ring of today's five: drawn empty, filled for each game played tod
   const e = await setup(9);
   await e.DB.prepare("UPDATE games SET frame = 1 WHERE lang = 'es' AND source = 'seed'").run();
   const t = (await get(e, "/es/")).text;
-  assert.match(t, /<span class="gr td-k" role="img" aria-label="0 \/ 5" data-of="5"><svg class="gr-svg"/, "the Today card, in place of n / 5");
+  assert.match(t, /<ol class="td-coins" id="td-coins" role="list" aria-label="0 \/ 5"/, "the Today card: since chat Wall (22 Dec 2026) the five boxes themselves, named by the count"); assert.doesNotMatch(t, /gr td-k/);
   assert.match(t, /<span class="gr run-gr" role="img"/, "the fixed pill");
   const g = await gameOf(e, "Game es 1");
   assert.match((await get(e, `/es/g/${g.slug}/play/`)).text, /<span class="gr in-gr" role="img"[\s\S]*?<\/span>\n<a class="run in-run" id="run"/, "the inside bar, beside Next game");
   const ring = (k, other) => {
     const segs = Array.from({ length: 5 }, () => { const c = new Set(); return { c, classList: { toggle: (x, on) => (on ? c.add(x) : c.delete(x)), add: (x) => c.add(x), remove: (x) => c.delete(x) } }; });
-    const rc = new Set(), at = { "data-of": "5" }, done = { hidden: true }, dice = { hidden: true }, day = { getAttribute: () => "g0" }, card = { classList: { toggle: () => {} } };   // the day's game: played first
+    const rc = new Set(), at = { "data-of": "5" }, done = { hidden: true }, dice = { hidden: true }, line = {}, day = { getAttribute: () => "g0" }, card = { classList: { toggle: () => {}, remove: () => {} } };   // the day's game: played first
     const r = { getAttribute: (x) => at[x], setAttribute: (x, v) => { at[x] = v; }, classList: { toggle: (x, on) => (on ? rc.add(x) : rc.delete(x)) } };
     const played = {};
     for (let i = 0; i < k; i++) played["g" + i] = "2026-12-12";
     for (let i = 0; i < (other || 0); i++) played["old" + i] = "2026-12-11";
-    const h = hooks({ page: "lang", mine: { played, week: { w: "", ids: [] } }, $$: (s) => (s === ".gr" ? [r] : s === ".gr-s" ? segs : []), $: (s) => ({ "#td-c": card, "#td-five": done, ".td-g": day, ".td-dice": dice })[s] || null });
+    const h = hooks({ page: "lang", mine: { played, week: { w: "", ids: [] } }, $$: (s) => (s === ".gr" ? [r] : s === ".gr-s" ? segs : []), $: (s) => ({ "#td-c": card, "#td-five": done, ".td-g": day, ".td-dice": dice, "#td-coins": { setAttribute: (x, v) => { line[x] = v; } } })[s] || null });
     h.paintGoal();
+    assert.equal(line["aria-label"], at["aria-label"], "the line of five says the same");
     return { on: segs.filter((s) => s.c.has("is-on")).length, full: rc.has("is-full"), label: at["aria-label"], done: !done.hidden, dice: !dice.hidden };
   };
   assert.deepEqual(ring(0, 3), { on: 0, full: false, label: "0 / 5", done: false, dice: false }, "0: yesterday's games do not count");

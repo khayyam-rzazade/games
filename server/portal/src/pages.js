@@ -105,7 +105,7 @@
                   .rs-end (.rs-share .rs-dice)   the chart: .rb .rb-h .rb-l (ol) .rb-i (li; data-a, data-b; .is-me, .is-0) .rb-n .rb-p .rb-v
                   on a game's page #res-c.rb-game   the Today card at five: .is-five .td-share (data-day-share) .td-share-t .td-five
                   .td-tm (tomorrow's coin, blurred; data-tm, data-kind, data-n) .td-next .td-next-t
-                  .gr (the ring of today's five: .gr-svg .gr-s .gr-t; .td-k, .run-gr, .in-gr) .td-done .td-done-t .td-dice  .row-auto
+                  .gr (the ring of today's five: .gr-svg .gr-s .gr-t; .run-gr, .in-gr) .td-done .td-done-t .td-dice  .row-auto
                   (New and Top)  .mine-sp (a device's list in Yours' line)
      templates    template#tpl-tile (one tile, for the Yours row and the kind page's More)
      helpers      .vh (visually hidden, read by screen readers)
@@ -131,7 +131,7 @@ import { SHOT, shotUrl } from "./shots.js";
 import { descOf } from "./how.js";
 
 /* the static files under /a/, with the start of their SHA-256 as a stamp (npm run stamp writes this line; a test checks it) */
-export const ASSET = { css: "/a/portal.css?v=5062e9f504", js: "/a/portal.js?v=9fdaeda083", admin: "/a/admin.js?v=82d554b49f", icons: "/a/icons.svg?v=ebdcc8a7cb", icon: "/a/icon.svg?v=adb3f8129b", maker: "/a/maker.js?v=4461855858", space: "/a/space.js?v=f712eb6dc1", spaceCss: "/a/space.css?v=303febdbe5", day: "/a/day.js?v=9ef5412101", intro: "/a/intro.js?v=ea1961eedb", introCss: "/a/intro.css?v=b6ae36b449", share: "/a/share.jpg?v=4b46e4f478" };
+export const ASSET = { css: "/a/portal.css?v=0c28972808", js: "/a/portal.js?v=1405353181", admin: "/a/admin.js?v=82d554b49f", icons: "/a/icons.svg?v=ebdcc8a7cb", icon: "/a/icon.svg?v=adb3f8129b", maker: "/a/maker.js?v=4461855858", space: "/a/space.js?v=f712eb6dc1", spaceCss: "/a/space.css?v=303febdbe5", day: "/a/day.js?v=9ef5412101", intro: "/a/intro.js?v=d9bee29c5a", introCss: "/a/intro.css?v=b6ae36b449", share: "/a/share.jpg?v=4b46e4f478", wall: "/a/wall.js?v=b99ce70f7b" };
 /* how many tiles a row shows before More (the rest is on the kind page) */
 export const ROW_MAX = 12;
 /* how many tiles a kind page shows before its More button (portal.js asks /api/<lang>/games for the rest): full lines at
@@ -249,7 +249,7 @@ const ogPic = (url, size, alt) => `<meta property="og:image" content="${esc(url)
 
 /* ---- the document ---- */
 function doc(o) {
-  const lang = o.lang || "en", l = LANG.get(lang);
+  const lang = o.lang || "en", l = LANG.get(lang), room = /<section class="(?:stage|td-c)[^"]*" id="([a-z-]+)"/.exec(o.body || "");
   const head = [
     '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
@@ -258,8 +258,9 @@ function doc(o) {
     o.canonical ? `<link rel="canonical" href="${esc(o.canonical)}">` : "",
     o.noindex ? `<meta name="robots" content="${o.noindex === true ? "noindex" : esc(o.noindex)}">` : "",
     '<meta name="color-scheme" content="light dark">',
-    '<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">',
-    '<meta name="theme-color" content="#0E1014" media="(prefers-color-scheme: dark)">',
+    /* a page that opens on the dark stage (o.night: the home and a game's page) has the browser's bar in its colour, in both themes */
+    ...(o.night ? ['<meta name="theme-color" content="#07080A">'] : ['<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">',
+      '<meta name="theme-color" content="#0E1014" media="(prefers-color-scheme: dark)">']),
     '<meta property="og:site_name" content="Play Logicers">',
     '<meta property="og:type" content="website">',
     `<meta property="og:title" content="${esc(o.title)}">`,
@@ -272,6 +273,10 @@ function doc(o) {
     `<meta name="twitter:card" content="${o.shot || o.share ? "summary_large_image" : "summary"}">`,
     `<link rel="icon" href="${ASSET.icon}" type="image/svg+xml">`,
     `<link rel="preload" href="/a/fonts/geologica-latin.v1.woff2" as="font" type="font/woff2" crossorigin>`,
+    /* a page is first shown with its dark room whole, so that the box one comes from can grow into it (chat Wall, 22 Dec 2026, W6) */
+    room ? `<link rel="expect" href="#${room[1]}" blocking="render">` : "",
+    /* the dark room is the largest thing painted there: asked for at once, not first when the style sheet is read */
+    room ? '<link rel="preload" href="/a/wall-dark.v1.webp" as="image" type="image/webp">' : "",
     `<link rel="stylesheet" href="${ASSET.css}">`,
     o.css2 ? `<link rel="stylesheet" href="${o.css2}">` : "",
     `<script src="${o.script || ASSET.js}" defer></script>`,
@@ -422,7 +427,7 @@ function raceTop(r, g) {
 }
 function raceSlim(r) {
   const l = LANG.get(r.code);
-  return `<li class="race-row" data-lang="${r.code}"><a class="race-row-a" href="/${r.code}/"><span class="race-row-p">${esc(num("en", r.place))}</span><span class="race-row-t" lang="${esc(htmlLang(r.code))}" dir="${l.dir}">${esc(l.endonym)}</span>${raceMove(r)}<span class="race-row-n" aria-label="${gamesN(r.n)}">${esc(num("en", r.n))}</span></a></li>`;
+  return `<li class="race-row ${ring(r.code)}" data-lang="${r.code}"><a class="race-row-a" href="/${r.code}/"><span class="race-row-p">${esc(num("en", r.place))}</span><span class="race-row-t" lang="${esc(htmlLang(r.code))}" dir="${l.dir}">${esc(l.endonym)}</span>${raceMove(r)}<span class="race-row-n" aria-label="${gamesN(r.n)}">${esc(num("en", r.n))}</span></a></li>`;
 }
 function rowRace(d) {
   const race = d.race || [], open = new Set((d.langs || []).map((l) => l.code).concat(race.map((r) => r.code)));
@@ -830,8 +835,8 @@ export function todayWords(L, day) {
 }
 /* ---- the ring of today's five (chat Hooks, 12 Dec 2026; claude/play-shape-11dec.md H5; Claude's call: the daily goal is today's five,
    RUN_N, the Today card's number) ----
-   Five steps for the games played today on this device, any game: in the Today card in place of "n / 5", on the fixed pill and in the
-   inside bar beside Next game. portal.js paintGoal fills a step for each game (and draws the last one in, still where motion is off);
+   Five steps for the games played today on this device, any game: on the fixed pill and in the inside bar beside Next game (the Today card
+   shows the five themselves, lit: chat Wall). portal.js paintGoal fills a step for each game (and draws the last one in, still where motion is off);
    at five: full, a tick. Drawn empty here, so nothing moves when the device fills it. Named by its numbers ("2 / 5"); no new word. */
 export function goalRing(L, cls) {
   const seg = (i) => `<circle class="gr-s" cx="18" cy="18" r="15" pathLength="100" stroke-dasharray="13 87" stroke-dashoffset="${-(i * 20 + 3.5)}"></circle>`;
@@ -839,36 +844,47 @@ export function goalRing(L, cls) {
     + `<svg class="gr-svg" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><g transform="rotate(-90 18 18)">${[0, 1, 2, 3, 4].map(seg).join("")}</g>`
     + `<path class="gr-t" d="M12.5 18.5l3.8 3.8 7.2-7.6"></path></svg></span>`;
 }
-/* a run's coin (40 px): the game's icon, a link that plays it as the run's own link does */
-function runCoin(d, g) {
+/* one of the day's five (chat Wall, 22 Dec 2026): the game's small box, a link that plays it as the run's own link does. Dark until it was
+   played today, the next one a little higher (portal.js paintToday). first: the game of the day (.td-g) */
+function runCoin(d, g, first) {
   const L = d.lang, lgIn = g.lg ? lgInside(L, g) : null, ins = g.lg ? lgIn : insideOf(g);
   const href = ins ? ins + "#run" : g.url, out = ins ? "" : ' target="_blank" rel="noopener"';
-  return `<li class="tile td-coin ${ring(g.id)}${g.lg ? " tile-lg" : ""}" data-game="${esc(g.id)}" data-kind="${esc(g.kind)}"${ins ? ` data-inside="${esc(ins)}"` : ""} data-url="${esc(g.url)}"><a class="td-coin-a tile-a" href="${esc(href)}"${out} data-hit aria-label="${T(L, "play")} ${esc(g.name)}" title="${esc(g.name)}">${cardIcon(g, { lg: g.lg, now: true })}</a><span class="tile-name" hidden>${esc(g.name)}</span></li>`;
+  return `<li class="tile td-coin ${ring(g.id)}${g.lg ? " tile-lg" : ""}${first ? " td-g" : ""}" data-game="${esc(g.id)}" data-kind="${esc(g.kind)}"${ins ? ` data-inside="${esc(ins)}"` : ""} data-url="${esc(g.url)}"${g.lg ? "" : ` data-page="/${esc(L)}/g/${esc(g.slug)}/"`} data-line="${esc(g.line || "")}"><a class="td-coin-a coin is-off${first ? " is-now" : ""}" href="${esc(href)}"${out} data-hit aria-label="${T(L, "play")} ${esc(g.name)}" title="${esc(g.name)}">${cardIcon(g, { lg: g.lg, now: true })}</a><span class="tile-name" hidden>${esc(g.name)}</span></li>`;
 }
-/* At five (chat Score, 16 Dec 2026; claude/play-best-14dec.md S5, S6) the card is the day's end, in the same room, so nothing moves:
-   Share (the day as a picture: portal.js shareDay, day.js) takes Play's place once the day's game is played, a Random game takes Save's,
-   and the line of coins says All played today, and under it Tomorrow with the time left, beside tomorrow's game of the day, its coin
-   blurred (next: nextOf). Drawn hidden here; portal.js paintFive shows it on a device that played five. */
-/* Chat Passport, 17 Dec 2026 (claude/play-best-14dec.md P2, P4): "I'm learning this", in the card's head: drawn hidden, portal.js paintLearn
-   shows it on any page but the device's home language's (on a phone in the clock's place); the game's picture on a computer, in the card's
-   empty right side (a phone does not load it: lazy, and not drawn there) */
+/* The Today card since chat Wall (22 Dec 2026; claude/play-wall-22dec.md W5): a dark room lit in the game's colour, dark in both themes. The
+   head: today, its date, the time left. The big box with the game's name, line, Play and Save: the game of the day as the page is drawn, then,
+   on the device, the first of the five not played yet (portal.js paintToday). Under it the day's five as small boxes, each lit once it was
+   played today; the line's name says "2 / 5".
+   At five (chat Score, 16 Dec 2026; claude/play-best-14dec.md S5, S6) the card is the day's end, in the same room, so nothing moves: All played
+   today, the streak, Share (the day as a picture: portal.js shareDay, day.js) with a Random game beside it (or, where the day's game still
+   waits, its ▶), and Tomorrow with the time left, beside tomorrow's game of the day, its picture blurred (next: nextOf). The room behind the
+   words is then alive (.td-w, wall.js). Drawn hidden here; portal.js paintFive shows it on a device that played five. */
+/* Chat Passport, 17 Dec 2026 (claude/play-best-14dec.md P2): "I'm learning this", in the card's head: drawn hidden, portal.js paintLearn shows
+   it on any page but the device's home language's (on a phone in the clock's place). The game's 16:10 picture is on the game's page alone */
 function todayCard(d, gotd, run, next) {
   if (!gotd) return "";
-  const shot = shotUrl(gotd);
-  const L = d.lang, day = d.day || utcDay(), w = todayWords(L, day), ins = insideOf(gotd);
+  const L = d.lang, day = d.day || utcDay(), w = todayWords(L, day), ins = insideOf(gotd), page = `/${esc(L)}/g/${esc(gotd.slug)}/`;
   const roll = (d.dice || 0) - KINDS.reduce((n, k) => n + d.byKind[k].filter((g) => !isDaily(g)).length, 0) > 1;      // a Random game: from two daily games (db.js DICE_DAILY, portal.js diceInit)
   const href = ins ? ins + "#run" : gotd.url, out = ins ? "" : ' target="_blank" rel="noopener"';
-  return `<section class="td-c${shot ? " has-shot" : ""}" id="td-c" aria-labelledby="td-h" data-day="${esc(day)}" data-tag="${esc(ownTag(L))}">
+  return `<section class="td-c lit on-night ${ring(gotd.id)}" id="td-c" aria-labelledby="td-h" data-day="${esc(day)}" data-tag="${esc(ownTag(L))}">
+<canvas class="td-w" aria-hidden="true"></canvas>
 <div class="td-top"><p class="td-d"><span class="td-rel"${w.en ? ' lang="en"' : ""}>${esc(w.rel)}</span><span class="td-sep" aria-hidden="true">·</span><time class="td-date" datetime="${esc(day)}">${esc(w.date)}</time></p><button class="td-learn" id="td-learn" type="button" data-learn aria-pressed="false" hidden>${LEARN_I}${icon("i-check", "td-learn-on")}<span class="td-learn-t"${enOf(L, "learn")}>${T(L, "learn")}</span></button><p class="td-left" id="td-left">${icon("i-clock")}<span class="td-left-t" dir="auto"></span></p></div>
-<div class="tile td-g ${ring(gotd.id)}" data-game="${esc(gotd.id)}" data-kind="${esc(gotd.kind)}"${ins ? ` data-inside="${esc(ins)}"` : ""} data-url="${esc(gotd.url)}">
-<a class="tile-a td-i" href="/${esc(L)}/g/${esc(gotd.slug)}/" tabindex="-1" aria-hidden="true">${cardIcon(gotd, { now: true, high: true })}</a>
-<div class="td-b"><h2 class="td-n" id="td-h"><a class="tile-name" href="/${esc(L)}/g/${esc(gotd.slug)}/" dir="auto">${esc(gotd.name)}</a></h2>${gotd.line ? `<p class="td-l" dir="auto">${esc(gotd.line)}</p>` : ""}</div>
+<div class="td-one">
+<div class="big-b"><a class="td-i coin big" href="${page}" tabindex="-1" aria-hidden="true">${cardIcon(gotd, { now: true, high: true })}<span class="big-gl"></span></a><span class="big-m" aria-hidden="true"><span class="coin">${cardIcon(gotd, { now: true })}</span></span></div>
+<div class="td-b">
+<div class="td-t"><h2 class="td-n${gotd.name.length > 18 ? " is-long" : ""}" id="td-h"><a class="td-n-a" href="${page}" dir="auto">${esc(gotd.name)}</a></h2><p class="td-l" dir="auto"${gotd.line ? "" : " hidden"}>${esc(gotd.line || "")}</p></div>
+<div class="td-acts"><a class="td-play go" id="td-play" href="${esc(href)}"${out} data-hit data-game="${esc(gotd.id)}">${icon(ins ? "i-play" : "i-out")}<span>${T(L, "play")}</span></a><button class="td-save rnd" type="button" aria-pressed="false" aria-label="${T(L, "star")}" title="${T(L, "star")}" data-star="${esc(gotd.id)}">${icon("i-star")}</button></div>
 </div>
-${shot ? `<a class="td-shot" href="${esc(href)}"${out} data-hit data-game="${esc(gotd.id)}" tabindex="-1" aria-hidden="true"><img src="${esc(shot)}" alt="" width="${SHOT.w}" height="${SHOT.h}" loading="lazy" decoding="async"></a>
-` : ""}<div class="td-acts"><a class="td-play" id="td-play" href="${esc(href)}"${out} data-hit data-game="${esc(gotd.id)}">${icon(ins ? "i-play" : "i-out")}<span>${T(L, "play")}</span></a><button class="td-save" type="button" aria-pressed="false" aria-label="${T(L, "star")}" title="${T(L, "star")}" data-star="${esc(gotd.id)}">${icon("i-star")}</button><button class="td-share" type="button" data-day-share aria-label="${T(L, "sp.share")}"${enOf(L, "sp.share")} hidden>${icon("i-share")}<span class="td-share-t">${T(L, "sp.share")}</span></button>${roll ? `<a class="td-dice dice-fin" data-dice data-hit data-game="" aria-label="${T(L, "dice")}" title="${T(L, "dice")}" hidden>${icon("i-dice")}</a>` : ""}</div>
-<div class="td-run"${run.length > 1 ? "" : " hidden"}><ol class="td-coins" id="td-coins" role="list" data-ids="${esc(run.slice(1).map((g) => g.id).join(","))}">
-${run.slice(1).map((g) => runCoin(d, g)).join("\n")}
-</ol><div class="td-five" id="td-five" hidden>${next ? `<span class="td-tm ${ring(next.id)}" aria-hidden="true" data-tm="${esc(next.id)}" data-kind="${esc(next.kind)}" data-n="${esc(next.name)}">${cardIcon(next)}</span>` : ""}<p class="td-done" id="td-done"><span class="td-done-t">${T(L, "run_done")}</span><span class="td-next"><span${enOf(L, "tomorrow")}>${T(L, "tomorrow")}</span> <b class="td-next-t" dir="auto"></b></span></p></div>${goalRing(L, "td-k")}</div>
+</div>
+<div class="td-five" id="td-five" hidden>
+<h2 class="td-done" id="td-done"><span class="td-done-t">${T(L, "run_done")}</span></h2>
+<p class="td-streak" hidden>${icon("i-flame")}<span class="td-streak-t"></span></p>
+<div class="td-acts"><button class="td-share go" type="button" data-day-share aria-label="${T(L, "sp.share")}"${enOf(L, "sp.share")}>${icon("i-share")}<span class="td-share-t">${T(L, "sp.share")}</span></button>${roll ? `<a class="td-dice rnd dice-fin" data-dice data-hit data-game="" aria-label="${T(L, "dice")}" title="${T(L, "dice")}" hidden>${icon("i-dice")}</a>` : ""}<a class="td-first rnd" href="${esc(href)}"${out} data-hit data-game="${esc(gotd.id)}" aria-label="${T(L, "play")} ${esc(gotd.name)}" title="${esc(gotd.name)}" hidden>${icon(ins ? "i-play" : "i-out")}</a></div>
+<p class="td-next">${next ? `<span class="td-tm ${ring(next.id)}" aria-hidden="true" data-tm="${esc(next.id)}" data-kind="${esc(next.kind)}" data-n="${esc(next.name)}">${cardIcon(next)}</span>` : ""}<span><span${enOf(L, "tomorrow")}>${T(L, "tomorrow")}</span> <b class="td-next-t" dir="auto"></b></span></p>
+</div>
+<div class="td-run"${run.length > 1 ? "" : " hidden"}><ol class="td-coins" id="td-coins" role="list" aria-label="${esc(num(L, 0))} / ${esc(num(L, RUN_N))}" data-ids="${esc(run.slice(1).map((g) => g.id).join(","))}">
+${run.map((g, n) => runCoin(d, g, !n)).join("\n")}
+</ol></div>
 </section>`;
 }
 function rowWanted(d, kinds) {
@@ -1056,51 +1072,70 @@ const langChip = (l) => `<li class="lang-chip" data-lang="${l.code}" lang="${esc
 
 /* ==== the pages. d: { site, lang, page, ... } as index.js gathers it ==== */
 
-/* the visitor's language on the wall (chat Look, L5): an ink card as the Today card is: "Play" and the language's own name, its place
-   ("#k" and the word for today, from Intl), six icons of its first games, Play (that language's game of the day, as its run starts) and
-   a Random game. The page comes with English; portal.js wallCard puts the device's language in its place (else the browser's), from
-   /api/<lang>/today, in the same room, so nothing moves. t: todayOf(d) */
+/* the visitor's language on the home page (chat Look, L5; since chat Wall, 22 Dec 2026, one white button with its page's own name, and its
+   games on the wall). The page comes with English; portal.js wallCard puts the device's language in its place (else the browser's), from
+   /api/<lang>/today. t: todayOf(d) */
 export function todayOf(d) {
-  const gotd = gotdOf(d, d.day), first = pageOrder(d.byKind);
-  const icons = (gotd ? [gotd] : []).concat(first.filter((g) => !gotd || g.id !== gotd.id)).slice(0, 6);
-  return { code: d.lang, gotd, icons, place: d.place ? d.place.place : 0 };
+  const gotd = gotdOf(d, d.day);
+  return { code: d.lang, gotd, wall: wallOf(d, gotd), place: d.place ? d.place.place : 0 };
 }
-const cardGame = (g) => ({ id: g.id, name: g.name, kind: g.kind, ring: ring(g.id), pic: picUrl(g), inside: insideOf(g), url: g.url, slug: g.slug });
+const cardGame = (g) => ({ id: g.id, name: g.name, kind: g.kind, ring: ring(g.id), pic: picUrl(g), inside: insideOf(g), url: g.url, slug: g.slug, line: g.line || "" });
 /* day: the UTC day of its game of the day: a learner's home page keeps that game for the day (chat Passport, portal.js learnAsk) */
 export const todayJson = (t) => ({ code: t.code, day: t.day || utcDay(), name: pageName(t.code), play: nameParts(t.code)[0], rest: nameParts(t.code)[1], dir: LANG.get(t.code).dir, place: t.place,
-  rel: todayWords("en", t.day || utcDay()).rel, gotd: t.gotd ? cardGame(t.gotd) : null, icons: t.icons.map(cardGame) });
-function langCard(t) {
-  if (!t || !t.gotd) return "";
-  const [play, rest] = nameParts(t.code), l = LANG.get(t.code), w = todayWords("en", t.day || utcDay()), g = t.gotd, ins = insideOf(g);
-  const href = ins ? ins + "#run" : g.url, out = ins ? "" : ' target="_blank" rel="noopener"';
-  return `<section class="td-c lc" id="lc" data-lang="${esc(t.code)}" aria-labelledby="lc-h">
-<div class="lc-top"><h2 class="lc-h" id="lc-h"><a class="lc-a" href="/${esc(t.code)}/" lang="${esc(htmlLang(t.code))}" dir="${l.dir}"><span class="brand-play">${getLook() === "rings" ? ringLetters(play) : esc(play)}</span> <span class="lc-rest">${esc(rest)}</span></a></h2><p class="lc-place"${t.place ? "" : " hidden"}><b class="lc-place-n">#${esc(num("en", t.place || 0))}</b> <span class="lc-rel">${esc(w.rel)}</span></p></div>
-<ul class="lc-icons td-coins" role="list">
-${t.icons.map((x) => `<li class="tile td-coin ${ring(x.id)}"><span class="tile-a" aria-hidden="true">${cardIcon(x, { now: true })}</span></li>`).join("\n")}
-</ul>
-<div class="td-acts"><a class="td-play lc-play" href="${esc(href)}"${out} data-hit data-game="${esc(g.id)}">${icon(ins ? "i-play" : "i-out")}<span>Play</span></a><a class="td-save lc-dice" data-lc-dice data-hit data-game="" aria-label="${T("en", "dice")}" title="${T("en", "dice")}" aria-disabled="true">${icon("i-dice")}</a></div>
-</section>`;
+  rel: todayWords("en", t.day || utcDay()).rel, gotd: t.gotd ? cardGame(t.gotd) : null, wall: t.wall });
+/* ---- whose games stand on the wall (chat Wall, 22 Dec 2026; claude/play-wall-22dec.md W2) ----
+   Up to WALL_N games of the language that have a picture, the game of the day first (it is the one that stands out at the start), then one of
+   each kind in turn, each kind in its row's order, without Other: so the light falls on every kind. Where Logicers has the language, its own
+   games stand among them, one after every five (their white drawing, the symbol lg-<key> of icons.svg). A language with fewer than WALL_MIN
+   is filled up with the first games of the other languages, in the race's order (db.js wallMore, index.js todayFor).
+   One entry: [id, slug, language, name, kind (its place in WALL_KINDS, from 1), ring, picture (the file of /p/<id>/, or lg-<key>), 1 where it
+   plays inside Play]; portal.js wallGames unfolds it. */
+export const WALL_N = 72, WALL_MIN = 48, WALL_OWN = 5;
+export const WALL_KINDS = ["words", "knowledge", "maps", "numbers", "screen", "sport", "music", "other"];
+export const WALL_SIGNS = "/a/wall-signs.v1.webp";               // the kinds' white signs in one strip, in this order
+const wallKind = (g) => WALL_KINDS.indexOf(KINDS.includes(g.kind) ? g.kind : "other") + 1;
+const wallRow = (g) => [g.id, g.slug, g.lang, g.name, wallKind(g), +ring(g.id).slice(1), g.pic, insideOf(g) ? 1 : 0];
+const wallOwn = (g) => [g.id, "lg-" + lgLogo(g), g.lang, g.name, wallKind(g), +ring(g.id).slice(1), "lg-" + lgLogo(g), 1];
+export function wallOf(d, gotd) {
+  const rows = kindOrder(d.byKind).filter((k) => k !== "other").map((k) => d.byKind[k].filter((g) => picUrl(g) && g.slug));
+  const mine = gotd && picUrl(gotd) && gotd.slug && gotd.kind !== "other" ? [gotd] : [], ids = new Set(mine.map((g) => g.id)), most = Math.max(0, ...rows.map((r) => r.length));
+  for (let i = 0; i < most && mine.length < WALL_N; i++) for (const r of rows) if (r[i] && !ids.has(r[i].id) && mine.length < WALL_N) mine.push(r[i]);
+  const own = lgEn(d.lang) ? [] : (d.lgRow || []).filter((g) => lgLogo(g)), out = [];
+  mine.forEach((g, i) => { out.push(wallRow(g)); if (i % WALL_OWN === WALL_OWN - 1 && own.length) out.push(wallOwn(own.shift())); });
+  return out.concat(own.map(wallOwn));
 }
-/* the wall "/" (chat Look, 12 Dec 2026; L5, English words): the head, the claim, the two numbers (games, languages), the visitor's
-   language, "Most played today" */
+export const wallFill = (wall, more) => wall.concat(more.map(wallRow)).slice(0, Math.max(WALL_N, wall.length));
+/* the home "/" (chat Look, 12 Dec 2026; L5, English words). Since chat Wall (22 Dec 2026) its first screen is the stage: the wall of games
+   (a canvas; wall.js), on a phone a drum above the words, on a computer the room around them; on it the head, the claim, the two numbers
+   (games, languages), the button to the visitor's language and a Random game. The box that stands out is a real link (.pick), its name beside
+   it (.pick-n). Under the stage "Most played today". Without the script or WebGL 2 the dark room is a picture (.lit) and all else is there. */
 export function pageWall(d) {
   d = quiet(d);
   d = Object.assign({}, d, { lang: "en", wall: true, page: "wall" });
   const langs = d.langs.map((x) => Object.assign({}, x, LANG.get(x.code))), L = langs.filter((l) => (l.games || 0) > 0), total = L.reduce((n, l) => n + l.games, 0);
-  const claim = claimOf(L.length);
-  const body = `${headerWall(d)}
-<main class="main main-wall">
+  const claim = claimOf(L.length), t = d.card, l = t && LANG.get(t.code);
+  const body = `<section class="stage stage-home lit on-night" id="stage">
+<canvas class="stage-c" aria-hidden="true"></canvas>
+${headerWall(d)}
+<div class="stage-room" aria-hidden="true"></div>
+<div class="say">
 <h1 class="claim">${esc(claim).replace(", in the ", ", in&nbsp;the ")}</h1>
 ${total ? `<div class="wall-nums" id="brand-n"><p class="wall-num"><b class="wall-num-n" data-games>${esc(num("en", total))}</b><span class="wall-num-w">${total === 1 ? "game" : "games"}</span></p><span class="wall-sep" aria-hidden="true"></span><p class="wall-num"><b class="wall-num-n" data-langs>${esc(num("en", L.length))}</b><span class="wall-num-w">${L.length === 1 ? "language" : "languages"}</span></p></div>` : ""}
 ${todayLine("en", d.today, "all")}
-${langCard(d.card)}
+${t ? `<div class="say-a"><a class="go" id="wall-go" href="/${esc(t.code)}/" data-lang="${esc(t.code)}" lang="${esc(htmlLang(t.code))}" dir="${l.dir}"><span class="go-t">${esc(pageName(t.code))}</span>${icon("i-more", "ico-flip")}</a><button class="rnd" id="wall-dice" type="button" aria-label="${T("en", "dice")}" title="${T("en", "dice")}">${icon("i-dice")}</button></div>` : ""}
+</div>
+<a class="pick" href="/" hidden></a><span class="pick-n" aria-hidden="true" hidden></span>
+</section>
+<div class="under">
+<main class="main main-wall">
 ${rowRace(d)}
 </main>
 ${footer(d)}
+</div>
 ${sheetAdd(d)}`;
-  return doc({ lang: "en", cls: "pl-wall", title: "Play Logicers", canonical: d.site + "/", share: d.site + ASSET.share, desc: claim + ": words, numbers, maps and more, one page for each language.",
+  return doc({ lang: "en", cls: "pl-wall", night: true, script2: ASSET.wall, title: "Play Logicers", canonical: d.site + "/", share: d.site + ASSET.share, desc: claim + ": words, numbers, maps and more, one page for each language.",
     jsonld: graph([itemList("Play Logicers", langs.map((l) => ({ url: d.site + "/" + l.code + "/", name: pageName(l.code) }))), webSite(d)]),
-    body, data: pageData(d, { langs: langs.map((l) => l.code), card: d.card ? d.card.code : "", intro: introLoad("en", d.card && d.card.day, { langs: L.length, games: total }) }) });
+    body, data: pageData(d, { langs: langs.map((l) => l.code), card: t ? t.code : "", wall: t ? t.wall : [], signs: { src: WALL_SIGNS, n: WALL_KINDS.length }, intro: introLoad("en", d.card && d.card.day, { langs: L.length, games: total }) }) });
 }
 
 /* a language's page "/<lang>/" (chat Look, 12 Dec 2026; claude/play-shape-11dec.md L3). From the top: the header, the Today card, the
@@ -1148,7 +1183,7 @@ ${tplTile(d)}`;
     .concat(kinds.map((k) => itemList(word(d.lang, "cat." + k), byRow[k].slice(0, ROW_MAX).map((g) => ({ url: gameUrl(d, g), name: g.name })))));
   return doc({ lang: d.lang, cls: "pl-lang", title: word(d.lang, "seo.daily") + " · " + name, canonical: d.site + "/" + d.lang + "/", share: d.site + ASSET.share,
     desc: withMore(d.lang, "seo.desc", word(d.lang, "seo.desc").replace("{lang}", endonym), d.anyNotDaily), jsonld: graph(lists), body,
-    data: pageData(d, { lgLang: d.lgLang, me: meOf(d), sp: spLoad(d.lang), gotd: gotd ? gotd.id : "", runN: RUN_N, day: dayLoad(d), intro: introLoad(d.lang, d.day, d.play || { langs: (d.open || []).length, games: 0 }) }) });
+    data: pageData(d, { lgLang: d.lgLang, me: meOf(d), sp: spLoad(d.lang), gotd: gotd ? gotd.id : "", runN: RUN_N, day: dayLoad(d), room: { js: ASSET.wall, src: WALL_SIGNS, n: WALL_KINDS.length }, intro: introLoad(d.lang, d.day, d.play || { langs: (d.open || []).length, games: 0 }) }) });
 }
 /* the line for Google (chat Look, L3): at the foot of a language's and a kind's page, quiet; the words are the page's line as before */
 const googleLine = (text, cls) => `<p class="lede lede-foot${cls ? " " + cls : ""}">${esc(text)}</p>`;
@@ -1285,22 +1320,19 @@ export function pageGame(d) {
   /* where its site allows a frame and nobody turned it off, Play and the big coin open the game inside this page (same tab); the
      small arrow beside Play always opens the game's own site in a new tab (chat Inside, 27 Nov 2026) */
   const inside = insideOf(g), out = inside ? "" : ' target="_blank" rel="noopener"';
-  const body = `${headerSub(d)}
-<main class="main main-game">
+  /* the first screen (chat Wall, 22 Dec 2026; claude/play-wall-22dec.md W3): the game's box in a dark room lit in its ring's colour, large, a link
+     that plays; under it the name, the kind and the topics, the line and the buttons. All else follows on the page's own ground (.under) */
+  const face = (more) => `<span class="tile-l" dir="auto">${esc(coinLetters(g.name))}</span>${pic ? `<img class="game-logo ov" src="${esc(pic)}" alt="" width="120" height="120"${more} decoding="async">` : ""}`;
+  const body = `<section class="stage g-stage lit on-night ${ring(g.id)}" id="g-stage">
+${headerSub(d)}
 <article class="game ${ring(g.id)}${d.crown ? " is-crown" : ""}" data-game="${esc(g.id)}" data-kind="${esc(g.kind)}">
-<div class="game-body">
-<div class="game-top">
-<a class="game-icon${pic ? " has-pic" : ""}" href="${esc(inside || g.url)}"${out} data-hit tabindex="-1" aria-hidden="true">${d.crown ? icon("i-crown", "game-crown") : ""}<span class="tile-l" dir="auto">${esc(coinLetters(g.name))}</span>${pic ? `<img class="game-logo ov" src="${esc(pic)}" alt="" width="72" height="72" fetchpriority="high" decoding="async">` : ""}</a>
-<div class="game-head">
+<div class="big-b"><a class="game-icon coin big${pic ? " has-pic" : ""}" href="${esc(inside || g.url)}"${out} data-hit tabindex="-1" aria-hidden="true">${face(' fetchpriority="high"')}<span class="big-gl"></span>${d.crown ? icon("i-crown", "game-crown") : ""}</a><span class="big-m" aria-hidden="true"><span class="coin">${face("")}</span></span></div>
 <h1 class="game-name" dir="auto">${esc(g.name)}</h1>
 ${d.crown ? `<p class="game-gotw">${icon("i-crown")}<span>${T(L, "gotw")}</span></p>` : ""}
 <p class="game-meta"><a class="game-kind-a" href="/${L}/${esc(g.kind)}/">${T(L, "cat." + g.kind)}</a>${topicsOn(L) ? (d.topics || []).map((t) => `<span class="game-dot" aria-hidden="true">·</span><a class="game-topic-a" href="/${L}/${t}/">${esc(topicName(L, t))}</a>`).join("") : ""}${mk ? `<span class="game-dot" aria-hidden="true">·</span><a class="game-maker game-maker-a" href="/m/${esc(mk.slug)}/?l=${L}" dir="auto">${esc(mk.name)}</a>`
     : sk ? `<span class="game-dot" aria-hidden="true">·</span><a class="game-maker game-maker-a" href="${esc(sk.url)}" rel="noopener" dir="auto">${esc(sk.name)}</a>`
     : g.maker ? `<span class="game-dot" aria-hidden="true">·</span><span class="game-maker" dir="auto">${esc(g.maker)}</span>` : ""}</p>
-</div>
-</div>
 ${g.line ? `<p class="game-line">${esc(g.line)}</p>` : ""}
-${shot ? `<a class="game-shot" href="${esc(inside || g.url)}"${out} data-hit tabindex="-1" aria-hidden="true"><img src="${esc(shot)}" alt="" width="${SHOT.w}" height="${SHOT.h}" decoding="async"><span class="game-shot-go">${icon(inside ? "i-play" : "i-out")}</span></a>\n` : "" /* the game's picture, 16:10, a tap is Play (chat Passport, P4) */}${isDaily(g) ? "" : `<p class="game-any"${enOf(L, "anytime")}>${T(L, "anytime")}</p>\n`}<p class="game-nums"${d.today || d.all ? "" : " hidden"}>${numBlock(L, "today_n", d.today, "today")} ${numBlock(L, "total_n", d.all, "all")}</p>
 <div class="game-acts">
 <a class="btn btn-play" href="${esc(inside || g.url)}"${out} data-hit>${icon(inside ? "i-play" : "i-out")}<span>${T(L, "play")}</span></a>
 ${inside ? `<a class="btn-site" href="${esc(g.url)}" target="_blank" rel="noopener" data-hit aria-label="${T(L, "open_site")}" title="${T(L, "open_site")}">${icon("i-out")}</a>` : ""}
@@ -1308,10 +1340,15 @@ ${d.vote ? `<button class="btn btn-vote" type="button" data-vote="${esc(g.id)}" 
 <button class="tile-star game-star" type="button" aria-pressed="false" aria-label="${T(L, "star")}" data-star="${esc(g.id)}">${icon("i-star")}</button>
 ${inside ? `<button class="game-star game-sp" type="button" data-sp-add="${esc(g.id)}" aria-label="${T(L, "sp.lists")}" title="${T(L, "sp.lists")}" hidden>${icon("i-list")}</button>` : ""}
 </div>
+</article>
+</section>
+<div class="under">
+<main class="main main-game">
+<div class="game-more ${ring(g.id)}" data-game="${esc(g.id)}" data-kind="${esc(g.kind)}">
+${shot ? `<a class="game-shot" href="${esc(inside || g.url)}"${out} data-hit tabindex="-1" aria-hidden="true"><img src="${esc(shot)}" alt="" width="${SHOT.w}" height="${SHOT.h}" decoding="async"><span class="game-shot-go">${icon(inside ? "i-play" : "i-out")}</span></a>\n` : "" /* the game's picture, 16:10, a tap is Play (chat Passport, P4) */}${isDaily(g) ? "" : `<p class="game-any"${enOf(L, "anytime")}>${T(L, "anytime")}</p>\n`}<p class="game-nums"${d.today || d.all ? "" : " hidden"}>${numBlock(L, "today_n", d.today, "today")} ${numBlock(L, "total_n", d.all, "all")}</p>
 ${gameFacts(L, g)}
 ${g.how ? `<p class="game-how">${esc(g.how)}</p>\n` : "" /* how it plays, in a few sentences (how.js) */}<p class="game-at"><a class="game-site" href="${esc(g.url)}" target="_blank" rel="noopener" data-hit>${icon("i-globe")}<span class="game-site-t" dir="ltr">${esc(siteText(g.url))}</span></a></p>
 </div>
-</article>
 ${chartCard(d)}
 ${rateCard(d)}
 <aside class="game-foot">
@@ -1330,6 +1367,7 @@ ${d.same.map((x) => tile(d, x)).join("\n")}
 </section>` : ""}
 </main>
 ${footer(d)}
+</div>
 ${runFix(L)}
 ${sheetAdd(d)}
 ${sheetReport(d, g)}
@@ -1345,7 +1383,7 @@ ${tplTile(d)}`;
      it stays in the data for search engines and never shows on the page) */
   const avg = rateOf(g);
   if (avg !== null) vg.aggregateRating = { "@type": "AggregateRating", ratingValue: avg, bestRating: 5, worstRating: 1, ratingCount: g.rate_n };
-  return doc({ lang: L, cls: "pl-game", title: g.name + " · " + pageName(L), canonical: gameUrl(d, g), noindex: indexable(g) ? null : "noindex, follow",
+  return doc({ lang: L, cls: "pl-game", night: true, title: g.name + " · " + pageName(L), canonical: gameUrl(d, g), noindex: indexable(g) ? null : "noindex, follow",
     image: pic && !shot ? d.site + pic : null, shot: shot ? d.site + shot : null,
     desc: descOf(g.line, g.how) || word(L, "seo.desc").replace("{lang}", LANG.get(L).endonym), body,
     /* the VideoGame and the trail go together in one @graph (chat Trail, 6 Dec 2026); the last item is the game, its name as the heading shows it */
@@ -1636,7 +1674,7 @@ ${p((d.nums === false ? "We count how many people go to play each game from Play
 ${h("What we keep")}
 ${p("Nothing about you. No cookies, no accounts. Your device makes one random number and keeps it; it is sent with a count, so the same device is counted once a day. To count, we keep a scrambled form of it for that day only, and delete it every night. We never keep your IP address: for one day we keep a scrambled form of it, only to stop fake counts, and delete it every night. We keep the counts by game, day and country. When a search here finds nothing, we keep only its words, for 90 days, to see which games are missing. Cloudflare, which serves these pages, also counts visits for us, without cookies.")}
 ${p("Your passport (the languages you have played in, the first day and the games you tried in each) and the languages you are learning stay on your device; we keep nothing of them.", "passport")}
-${p("The games you save and your streak stay on your device. If you keep a My Logicers code on logicers.com, they also go with it to your other devices, locked so that only your code opens them.")}
+${p("The games you save and your streak stay on your device. If you keep a My Logicers code on logicers.com, they also go with it to your other devices, locked so that only your code opens them. Which of today's five games comes next stays on your device too.")}
 ${p("A game shown inside Play Logicers keeps its own saved progress apart from the same game on its own site.")}
 ${p("To see which games people come back to, we keep a scrambled form of that number with each game it played, the first and last day, and on how many days; it is deleted 42 days after the last play. A page says only a share, \u201c64% come back\u201d, and only once 20 people have played. When a game was played here, your device also sends how long it was on the screen, once a day; we keep only how many plays were short or long, nothing about the device.", "back")}
 ${p("When you rate a game, we keep your stars with a scrambled form of your device's number and the game, never the number itself, so a new tap replaces the old one; a game shows its average once five people have rated it. A comment keeps its words, the name you give (if any) and the day; your device can delete it, and we look at every comment. Neither keeps your IP address or any email.", "stars")}

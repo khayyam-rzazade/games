@@ -570,7 +570,7 @@ Khayyam, 11 Dec: "a more proper evaluation", stars and comments; rows that chang
 - **New and Top** (H4): after From Logicers (`db.js newRow`, `topRow`): listed in the last 14 days (hidden under 3); the week's plays x
   average / 3 where the average shows, the games that play here first (hidden under 6). `.row-auto`, not `.row-kind`.
 - **The ring of today's five** (H5): `pages.js goalRing`, filled by `portal.js paintGoal` for the games played today on this device (any
-  game): in the Today card (in place of "n / 5"; at five All played today and the dice), on the fixed pill, in the inside bar.
+  game): on the fixed pill and in the inside bar. In the Today card the five are boxes since 22 Dec 2026 (The wall, below).
 - **On Google** (H6): `aggregateRating` in a game page's VideoGame where the average shows (its count stays in the data).
 - **The maker's form** (H7): `/api/maker` gives each game `stars: { avg, n, comments }`; `maker.js starsPart` shows them, to the maker only.
 
@@ -669,7 +669,7 @@ npm run shots                                     (each week, the same with --ne
   in time: from the second time). Without internet it waits and goes on by itself. A run that stops loses nothing: start it again with
   `npm run shots`. `npm run shots -- --site a.com,b.com` also takes the pictures of these sites again. On the queue's card: **Take the picture off** (`shot_off`, both keys: none is taken again until
   Allow a picture again, `shot_on`); **Take the logo off** takes the picture too.
-- **Shown** (P4): on the game's page under its line (a tap is Play); in the Today card from 900 px, on its empty side; as `og:image` and
+- **Shown** (P4): on the game's page under its stage (a tap is Play); as `og:image` and
   `twitter:image` (a large card) and the JSON-LD `image` of the game's page and of the inside page. A game without one looks as before.
 
 ## The intro behind the "?" (22 Dec 2026; claude/play-intro-22dec.md)
@@ -689,6 +689,35 @@ Tests: `test/test_intro.mjs`; in Chrome: `node portal/tests/intro.test.mjs` (two
   page (the card's). Nothing else is counted, kept or sent.
 - **Pace**: `--it-pace` in `intro.css`, the one constant. A moment of a scene is two classes, `it-a<n>` (500 ms each) and `it-b<n>` (50 ms
   each): the CSP allows no inline style. Controls that have no word are named by their numbers ("2 / 6"), as the ring of today's five is.
+
+## The wall (chat Wall, 22 Dec 2026; claude/play-wall-22dec.md)
+
+The look of the site: a dark room of lit boxes, a game in each. Tests: `test/test_wall.mjs`; in Chrome: `node portal/tests/wall.test.mjs` (four
+minutes; pictures in `/tmp/wall-shots`). The dark stage is dark in both themes; everything under it follows the device.
+- **The home** (`pages.js pageWall`, `.stage-home`): the page's head, the claim, the two numbers, one button with the page's own name (`#wall-go`,
+  the visitor's language: `portal.js wallCard`) and the dice, over the wall. On the wall: up to `WALL_N` (72) games of that language, those with
+  a picture, one of each kind in turn, the day's game first, one of Logicers' own after every five (`wallOf`); a language with fewer than
+  `WALL_MIN` (48) is filled up with the other languages' first games in the race's order (`db.js wallMore`, `wallFill`). The list is in the page's
+  data and in `/api/<lang>/today` (`wall`; one entry: id, slug, language, name, kind, ring, picture, plays inside). A box in the light asks for
+  its picture, no other: about 20 on a phone before the first touch. Until it is there a box shows its kind's sign (`wall-signs.v1.webp`).
+- **The hand**: a finger's stroke along the line turns the drum, up and down moves the page, a tap opens the game; a mouse brings the box it
+  points at forward, with its name; the arrows walk, Enter opens. The dice turns it, stops and opens a game that plays inside, counted once.
+- **A game's page** (`.g-stage`) and **today's card** (`.td-c`) stand in the same room as a picture (`wall-dark.v1.webp`, grey, coloured by the
+  game's ring): no script draws there. The big box leans to a mouse (`portal.js lean`). A card comes forward under a mouse, a finger or the
+  keyboard (`cards`).
+- **Today's five**: one line of five boxes, dark until played (any language, any place on Play); the next one stands a little higher and is the big
+  box over them. They are five even with little in Yours (`runList` fills them up with the kinds' first games) and stay the day's five (`dayRun`).
+  Back from a game its big box drops into its small one, that lights up, the next one comes (`dayDrop`). At the fifth, once a day, waves of the five
+  colours run over the room, the five hop, the words come (`dayFin`); later that day it stands lit and still. `wall.js` is asked for when four are
+  played, with the pictures the page has already and the kinds' signs for the rest: nothing more is loaded.
+- **A box grows into its page**: `@view-transition` in `portal.css` (part 7), only where motion is on: `stage` is a page's dark room, `coin` its big
+  box; leaving by a card, the card and its icon take the two names (`pageswap`), coming back the card of the page left behind (`pagereveal`). It
+  needs the style sheet at hand, so it starts with the second page of a visit; where a browser does not know it (Firefox) pages open as ever.
+- **Rules**: only transform and opacity move, nothing loops, nothing takes longer than 1.2 s, a tap works at any moment; with motion off every light
+  is on and nothing moves; without WebGL 2 the picture of the room stays. The claim is the home's largest paint, the grey room is a border picture so
+  that it does not count as one. `wall.js` is on the home only (17 KB on the way), `defer`.
+- **The dark room again**: `node scripts/wall-dark.mjs` draws it (every light out, one white lamp, Logicers' drawings and the kinds' signs) into
+  `/tmp/wall-dark.webp`; to use a new one give it the next version in its name (the head of the script says how).
 
 ## Is every listed game alive? (chat Alive, 30 Nov 2026; claude/play-big-29nov.md)
 
@@ -1007,7 +1036,8 @@ the pages show (`src/back.js`). Results (chat Score): `results`, the value read 
 of (day, device, game), 30 days, never the text (`src/results.js`); `games.res_kind`, how a game's results are read; `gotd`, each language's
 game of the day, 40 days. Pictures (chat Passport): `shots`, the newest picture of each game's page, with `games.shot` and `games.shot_off`, until
 the game is deleted or the picture taken off. On the device only, never sent: `portal.pass` (the languages played in, the first day and the games
-tried), `portal.home` and `portal.learn` (the languages being learned and their game of today).
+tried), `portal.home` and `portal.learn` (the languages being learned and their game of today); of the wall (22 Dec 2026) `portal.now` (which
+of today's five was the next one) and `portal.fin` (the day the five were celebrated). The wall keeps nothing about anyone and sends nothing.
 
 ## A new language
 

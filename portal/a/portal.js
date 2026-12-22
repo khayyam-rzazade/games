@@ -16,7 +16,7 @@
      - the game of the week (chat J, 20 Nov 2026, plan 2.20): the games played this UTC week (portal.mine.week), the vote on a
        game's page (shown once this device played that game this week; one vote a language and week, final: portal.vote keeps
        { <lang>: { w: the week's Monday, g: the game } }), and the crown on the coins the API marks
-     - the language: a language's page is remembered (portal.lang); the wall puts it, or the browser's language, first; the
+     - the language: a language's page is remembered (portal.lang); the home page's button and wall are that one's, or the browser's; the
        language button of a language's page opens the list of the open languages (a sheet, as Add a game: chat K, 20 Nov 2026)
      - the sheets (add a game, report) with every error, and More on a kind's page; the add sheet sends its switch "New puzzle every
        day" as daily 1 or 0 (chat Beyond)
@@ -31,6 +31,9 @@
        (portal.me keeps it, so it shows at once on the next page). Without an answer from logicers.com the page is as before.
      - a picture's letters (chat Fix, 14 Dec 2026): every coin has its letters under its picture (class ov), which gets ov-in once it is in
      - the time a game was on the screen inside Play (chat Fix): /api/time, once, as the page is left; the sheet after a game comes after a minute of it
+     - the wall (chat Wall, 22 Dec 2026; claude/play-wall-22dec.md): the home page's stage and its games (wall.js draws them), the big box that
+       leans to the mouse, the cards that come forward, and today's card: the box of the game to play now drops into the line of five once it
+       was played (portal.now: which game that was, on this device), and at five the room behind the words is lit, once a day (portal.fin)
      - Score (chat Score, 16 Dec 2026; claude/play-best-14dec.md): the sheet on Next game takes the result the player's game copied (read from
        the clipboard on a tap, or pasted into its field; /api/result, only a text that names the game), says the place and draws the day in 7
        bars; this device keeps its last results (portal.res: the value, not the text) and the day's games (portal.day); at five played the
@@ -383,7 +386,7 @@
           $$('[data-count="today"]', el).forEach(function (x) { if (x.classList.contains("tile-n")) x.setAttribute("data-today", String(t)); setNum(x, t); });
           $$('[data-count="all"]', el).forEach(function (x) { setNum(x, Math.max(c.a, shownNum(x), t)); });
           $$('[data-count-label="today"]', el).forEach(function (x) { setLabel(x, t); });
-          var art = el.tagName === "ARTICLE" ? el : null;
+          var art = el.classList.contains("game-more") ? el : null;   // a game's page: its numbers
           if (art) {
             $$(".num-today", art).forEach(function (b) { setWords(b, "today_n", t); b.hidden = !t; });
             $$(".num-all", art).forEach(function (b) { setWords(b, "total_n", c.a); b.hidden = !c.a; });
@@ -479,11 +482,12 @@
       var ins = li && li.getAttribute("data-inside") || "";    // a game that plays inside Play (chat Inside): its inside page
       if (!id || seen[id] || !(SAFE.test(u || "") || INSIDE.test(ins)) || li.hasAttribute("data-any")) return;   // a run is a daily routine: daily games only (chat Beyond)
       var p = { id: id, url: SAFE.test(u || "") ? u : "", inside: INSIDE.test(ins) ? ins : "" }, t = tileMeta(li);   // its name and coin, for the playlist (chat Playlist)
-      p.name = t.name; p.kind = t.kind; p.ring = t.ring; p.pic = t.pic; p.logo = t.logo;
+      p.name = t.name; p.kind = t.kind; p.ring = t.ring; p.pic = t.pic; p.logo = t.logo; p.line = t.line; p.page = t.page;   // and its line and its page, for today's card (chat Wall)
       seen[id] = 1; out.push(p);
     }
     /* today's run (chat Look, 12 Dec 2026; L3): the game of the day, Logicers' own first game, then Yours as before (the games that play
-       inside Play first: chat Playlist); with nothing in Yours, today's picks: the first game that plays here of each next kind's row; D.runN in all */
+       inside Play first: chat Playlist); with nothing in Yours, or too little for five (chat Wall, 22 Dec 2026: the day's five are five boxes),
+       today's picks: the first game that plays here of each next kind's row; D.runN in all */
     add($(".td-g"));
     add($(".row-lg:not(.row-lg-en) li.tile"));
     var lg = out.length, mine = [];
@@ -491,28 +495,34 @@
     mine = out.splice(lg);
     mine = mine.filter(function (p) { return p.inside; }).concat(mine.filter(function (p) { return !p.inside; }));
     out = out.concat(mine);
-    if (!mine.length) {
+    if (cap ? out.length < cap : !mine.length) {
       var rows = $$(".row-kind");
       if (rows.length) rows.forEach(function (r) { add($("li.tile[data-inside]:not([data-any])", r)); });
       else $$(".row-all li.tile[data-inside]:not([data-any])").forEach(add);   // a language with few games: its one list
     }
     return cap ? out.slice(0, cap) : out;
   }
-  /* a tile's name and coin as the page draws them (its name, kind, ring colour, logo): the inside page shows them in the playlist */
+  /* a tile's name and coin as the page draws them (its name, kind, ring colour, logo): the inside page shows them in the playlist; its line
+     and the address of its page for today's card */
+  var PAGE_OK = /^\/[a-z]{2,3}(?:-[a-z]{4})?\/g\/[a-z0-9-]{1,64}\/$/;
   function tileMeta(li) {
     var nm = $(".tile-name", li), cls = String(li.className || ""), ring = /\bt(\d{1,2})\b/.exec(cls), kind = String(li.getAttribute("data-kind") || "");
     var img = $("img.tile-logo", li), use = $("svg.tile-logo use", li), pic = img && !img.hidden ? img.getAttribute("src") || "" : "";
     var logo = use ? String(use.getAttribute("href") || "").split("#lg-")[1] || "" : "";
+    var ln = $(".gc-l", li), line = li.getAttribute("data-line") || (ln && !ln.hidden ? ln.textContent : "") || "", page = li.getAttribute("data-page") || (nm && nm.getAttribute("href")) || "";
     return { name: nm ? String(nm.textContent || "").trim().slice(0, 80) : "", kind: /^[a-z]{1,12}$/.test(kind) ? kind : "other", ring: ring ? "t" + ring[1] : "",
+      line: String(line).trim().slice(0, 160), page: PAGE_OK.test(page) ? page : "",
       pic: /^\/p\/[a-z0-9-]{1,40}\/[0-9a-f]{16}\.(png|jpg|webp)$/.test(pic) ? pic : "", logo: /^[a-z0-9]{2,12}$/.test(logo) ? logo : "" };
   }
   function paintRun(m) {
     var a = $("#run"), done = $("#run-done"), sec = $("#row-mine");
     if (!a || !done || !sec || held) return;
     m = m || readMine();
-    var list = learnRun(runList()), today = localDay(), r = runNext(list, m.played, today), k = r.k, next = r.next;
+    var list = learnRun(runList()), today = localDay(), r, k, next;
+    list = dayRun(list, keptRun(today), m, today);
+    r = runNext(list, m.played, today); k = r.k; next = r.next;
     var df = $(".run-x.dice-fin");                         // the pill's (the Today card's dice is its own: paintGoal)
-    paintToday(list, m, today, k);
+    paintToday(list, m, today);
     if (list.length < 2) { a.hidden = true; done.hidden = true; if (df) df.hidden = true; return; }
     var text = k ? fmt(k) + "/" + fmt(list.length) : fmt(list.length);   // a 0 is never written
     if (list.length >= 2) put("portal.run", JSON.stringify({ lang: LANG, day: today, list: list, tm: tmOf() }));   // for the inside page's Next game
@@ -531,6 +541,23 @@
       $(".run-t", done).textContent = text;
     }
   }
+  /* today's run of this page as it was drawn last (portal.run), whole: each game with its name; a list's run, another day's or language's: none */
+  function keptRun(today) {
+    var r = readObj("portal.run"), l = r.lang === LANG && r.day === today && !r.sp && Array.isArray(r.list) ? r.list.filter(function (p) { return okP(p) && typeof p.name === "string" && p.name; }) : [], g = $(".td-g");
+    return l.length > 1 && l.length === r.list.length && g && l[0].id === g.getAttribute("data-game") ? l : null;
+  }
+  /* the day's five stay the day's five (chat Wall): until Yours is here, the run as it was, so the card does not change twice; and once one of
+     them was played, those played keep their places, then come the ones that are still in the run, then what is new in it, and at the end, up
+     to five, those that left it (a game played enters Yours, and Yours takes the kinds' games' place) */
+  function dayRun(list, kept, m, today) {
+    if (!kept) return list;
+    if (!mineGot) return kept;
+    var cap = Math.max(list.length, Math.min(kept.length, +(D.runN || 0) || kept.length)), ids = function (l) { return l.map(function (p) { return p.id; }); }, now = ids(list), out, late;
+    if (!kept.some(function (p) { return m.played[p.id] === today; })) return list;
+    out = kept.filter(function (p) { return m.played[p.id] === today || now.indexOf(p.id) >= 0; });
+    late = list.filter(function (p) { return ids(kept).indexOf(p.id) < 0; }).concat(kept.filter(function (p) { return !p.l && out.indexOf(p) < 0; }));
+    return out.concat(late).slice(0, cap);
+  }
   /* tomorrow's game of the day, as the page drew it for five (chat Score, S6): the sheet of the run's last game shows it too. d: the UTC
      day the page was drawn on; once that day is over, its tomorrow is today and the coin shows nowhere */
   function tmOf() {
@@ -538,37 +565,169 @@
     return t ? { d: c.getAttribute("data-day"), id: t.getAttribute("data-tm"), kind: t.getAttribute("data-kind"), name: t.getAttribute("data-n"), ring: ring ? "t" + ring[1] : "", pic: img ? img.getAttribute("src") : "" } : null;
   }
   function utcDay() { return new Date().toISOString().slice(0, 10); }
-  /* the Today card (chat Look, 12 Dec 2026; L3): the other games of today's run as coins, and "n / 5" (the games of the run played
-     today on this device). The coins are drawn again only when the run's games change. */
-  function paintToday(list, m, today, k) {
-    var ol = $("#td-coins"), g = $(".td-g");
-    if (!ol) return;
-    var rest = list.filter(function (p) { return !g || p.id !== g.getAttribute("data-game"); }), ids = rest.map(function (p) { return p.id; }).join(",");
+  /* ---- today's card (chat Look, 12 Dec 2026, L3; since chat Wall, 22 Dec 2026; claude/play-wall-22dec.md W5) ----
+     The big box is the game to play now: the first of today's run not played yet (all of them played and five not reached: the game of the
+     day). Under it the run's games as small boxes, each lit once it was played today, the next one a little higher. Back from a game its big
+     box drops into its small one, that lights up, and the next comes up (dayDrop). At five the card is the day's end (paintFive, dayFin).
+     TD.on: the game in the big box; TD.hold: a game just played, still shown as the one to play until its box drops; TD.busy: it is dropping;
+     TD.away: a game was opened from here a moment ago: the card waits for the player to come back. */
+  var TD = { on: "", hold: "", busy: false, five: false, away: false };
+  function dayGame(p, today, m) { return m.played[p.id] === today && p.id !== TD.hold; }
+  function paintToday(list, m, today) {
+    var c = $("#td-c"), g = $(".td-g"), was, first = !TD.on;
+    if (!c || !g || TD.busy || TD.hold || TD.away) return;    // a box on its way: it paints the card itself when it lands
+    if (first) { was = readObj("portal.now"); was = was.lang === LANG && was.day === today ? was.id : ""; TD.on = g.getAttribute("data-game"); }
+    else was = TD.on;
+    var fresh = !!was && m.played[was] === today && !TD.five && list.some(function (p) { return p.id === was; }) && $(".td-c:not(.is-five)") && (first || !$('#td-coins li[data-game="' + was + '"] .coin:not(.is-off)'));
+    if (fresh && !STILL && c.animate) TD.hold = was;
+    dayDraw(list, m, today);
+    paintGoal(m);
+    if (TD.hold) window.setTimeout(function () { vtThen(function () { dayDrop(list, today); }); }, first ? 420 : 60);      // a page just opened shows itself first
+    else if (TD.five) dayFin(fresh);
+    if (goalK(m) >= goalOf() - 1) roomSoon();
+  }
+  /* at five: the run's played games, then the others played today, in the order they were played; any still missing: the run's, dark */
+  function dayFive(list, m, today) {
+    var day = readObj("portal.day"), has = {}, out = list.filter(function (p) { return m.played[p.id] === today; });
+    out.forEach(function (p) { has[p.id] = 1; });
+    (day.day === today && Array.isArray(day.g) ? day.g : []).forEach(function (x) { if (x && GAME_ID.test(x.id || "") && x.name && !has[x.id] && m.played[x.id] === today) { has[x.id] = 1; out.push({ id: x.id, name: String(x.name), kind: x.kind, ring: x.ring, pic: x.pic, logo: x.logo, url: "", inside: "" }); } });
+    return out.concat(list.filter(function (p) { return !has[p.id]; })).slice(0, goalOf());
+  }
+  /* a box's face, as pages.js cardIcon draws it: Logicers' drawing, or the letters with the picture over them */
+  function dayFace(el, p) {
+    var keep = $(".big-gl", el), im;
+    clear(el);
+    if (p.logo && /^[a-z0-9]{2,12}$/.test(p.logo)) el.appendChild(icon("lg-" + p.logo, "tile-logo tile-logo-lg"));
+    else {
+      el.appendChild(letterUnder(p.name, "tile-l"));
+      if (p.pic && /^\/p\/[a-z0-9-]{1,40}\/[0-9a-f]{16}\.(png|jpg|webp)$/.test(p.pic)) { im = doc.createElement("img"); im.className = "tile-logo ov"; im.setAttribute("alt", ""); im.width = im.height = 52; im.setAttribute("src", p.pic); if (im.complete && im.naturalWidth) picIn(im); el.appendChild(im); }
+    }
+    if (keep) el.appendChild(keep);
+  }
+  function dayDraw(list, m, today) {
+    var c = $("#td-c"), ol = $("#td-coins"), g = $(".td-g"), full = goalFull(m) && !TD.hold, now = null;
+    var boxes = full ? dayFive(list, m, today) : list, own = g.getAttribute("data-game"), rest = boxes.filter(function (p) { return p.id !== own; }), ids = rest.map(function (p) { return p.id; }).join(",");
+    list.forEach(function (p) { if (!now && !dayGame(p, today, m)) now = p; });
+    now = now || list[0];
     if (ol.getAttribute("data-ids") !== ids) {
-      clear(ol);
+      $$("li", ol).forEach(function (li) { if (li !== g) ol.removeChild(li); });
       rest.forEach(function (p) {
-        var li = doc.createElement("li"), a = doc.createElement("a"), nm = doc.createElement("span");
-        li.className = "tile td-coin " + (/^t\d{1,2}$/.test(p.ring) ? p.ring : ringOf(p.id)) + (p.logo ? " tile-lg" : "");
-        li.setAttribute("data-game", p.id);
-        a.className = "td-coin-a tile-a"; openAs(a, p); a.setAttribute("data-hit", "");
-        a.setAttribute("aria-label", (W.play || "") + " " + p.name); a.setAttribute("title", p.name);
-        if (p.logo) { a.appendChild(icon("lg-" + p.logo, "tile-logo tile-logo-lg")); }
-        else if (p.pic) { a.appendChild(letterUnder(p.name, "tile-l")); var im = doc.createElement("img"); im.className = "tile-logo ov"; im.setAttribute("src", p.pic); im.setAttribute("alt", ""); im.width = 40; im.height = 40; a.appendChild(im); }
-        else a.appendChild(letterUnder(p.name, "tile-l"));
+        var li = doc.createElement("li"), a = doc.createElement(p.url || p.inside ? "a" : "span"), nm = doc.createElement("span");
+        li.className = "tile td-coin " + (/^t\d{1,2}$/.test(p.ring || "") ? p.ring : ringOf(p.id)) + (p.logo ? " tile-lg" : "");
+        li.setAttribute("data-game", p.id); li.setAttribute("data-kind", p.kind || "other"); if (p.line) li.setAttribute("data-line", p.line); if (p.page) li.setAttribute("data-page", p.page);
+        a.className = "td-coin-a coin is-off"; dayFace(a, p); a.setAttribute("title", p.name);
+        if (a.tagName === "A") { openAs(a, p); a.setAttribute("data-hit", ""); a.setAttribute("aria-label", (W.play || "") + " " + p.name); }
         nm.className = "tile-name"; nm.hidden = true; nm.textContent = p.name;
         if (p.l) { a.appendChild(langChip(p.l)); a.setAttribute("aria-label", (W.play || "") + " " + p.name + ", " + (p.ln || p.l)); }
         li.appendChild(a); li.appendChild(nm); ol.appendChild(li);
       });
       ol.setAttribute("data-ids", ids);
     }
-    $$(".td-coin", ol).forEach(function (li) {
-      var on = m.played[li.getAttribute("data-game")] === today, a = $(".tile-a", li), i = $(".tile-tick-i", li);
-      li.classList.toggle("tile-tick", on);
-      if (on && !i && a) a.appendChild(icon("i-check", "tile-tick-i"));
-      if (!on && i) i.parentNode.removeChild(i);
+    g.hidden = !boxes.some(function (p) { return p.id === own; });      // five others were played: the day's game waits beside Share
+    $$("li", ol).forEach(function (li) {
+      var x = $(".coin", li), id = li.getAttribute("data-game"), on = dayGame({ id: id }, today, m);
+      x.classList.toggle("is-off", !on); x.classList.toggle("is-now", !full && id === now.id);
     });
-    if (ol.parentNode) ol.parentNode.hidden = list.length < 2 && !(LANG === homeLang() && readLearn().l.length);      // a run of one game is the card itself: no band under it (a learner's waits for its game, so nothing moves when it comes: chat Passport)
-    paintGoal(m);                                             // the ring of today's five in place of "n / 5" (chat Hooks, H5)
+    if (ol.parentNode) ol.parentNode.hidden = boxes.length < 2 && !(LANG === homeLang() && readLearn().l.length);      // a run of one game is the card itself: no line under it (a learner's waits for its game, so nothing moves when it comes: chat Passport)
+    TD.five = full;
+    dayBig(now);
+    put("portal.now", JSON.stringify({ lang: LANG, day: today, id: full || dayGame(now, today, m) ? "" : now.id }));   // to know, on the way back, which box was the big one
+  }
+  function dayBig(p) {
+    var c = $("#td-c"), box = $(".td-i", c), a = $(".td-n-a", c), l = $(".td-l", c), go = $("#td-play"), save = $(".td-save", c), page = p.page || (INSIDE.test(p.inside || "") && !/\/g\/lg-/.test(p.inside) ? p.inside.replace(/play\/$/, "") : "");
+    if (TD.on === p.id && c.getAttribute("data-on") === p.id) return;
+    c.className = c.className.replace(/\bt\d{1,2}\b/, /^t\d{1,2}$/.test(p.ring || "") ? p.ring : ringOf(p.id));
+    if (TD.on !== p.id || c.hasAttribute("data-on")) {        // as the page came it is there already
+      dayFace(box, p); dayFace($(".big-m .coin", c), p);
+      a.textContent = p.name; l.textContent = p.line || ""; l.hidden = !p.line;
+      [box, a].forEach(function (x) {                         // to the game's page; one with none (Logicers' own) plays
+        if (page) { x.setAttribute("href", page); ["target", "rel", "data-hit", "data-game"].forEach(function (k) { x.removeAttribute(k); }); }
+        else { openAs(x, p); x.setAttribute("data-hit", ""); x.setAttribute("data-game", p.id); }
+      });
+      openAs(go, p); go.setAttribute("data-game", p.id);
+      var gi = $("svg.ico", go); if (gi) go.replaceChild(icon(openOf(p).blank ? "i-out" : "i-play"), gi);
+      save.setAttribute("data-star", p.id); save.setAttribute("aria-pressed", readMine().star.indexOf(p.id) >= 0 ? "true" : "false");
+      save.hidden = !!p.l;                                    // a learned language's game is not one of this language's Yours
+    }
+    $(".td-n", c).classList.toggle("is-long", p.name.length > 18);
+    TD.on = p.id; c.setAttribute("data-on", p.id);
+  }
+  /* the box drops into its place in the line and lights up; the next one comes up out of the line, or, after the fifth, the room is lit */
+  function dayDrop(list, today) {
+    var c = $("#td-c"), id = TD.hold, li = $('#td-coins li[data-game="' + id + '"]'), small = li && $(".coin", li), box = $(".big-b", c), b = $(".td-b", c), mir = $(".big-m", c), moves = [];
+    var end = function () {
+      var m = readMine(), next, from, r, s;
+      TD.hold = ""; TD.busy = false;
+      moves.forEach(function (x) { x.cancel(); });
+      dayDraw(list, m, today); paintGoal(m);
+      c.classList.remove("is-dim");
+      if (TD.five) { dayFin(true); return; }
+      next = $("#td-coins .is-now");
+      if (!next || !small) return;
+      from = next.getBoundingClientRect(); r = box.getBoundingClientRect(); s = from.width / r.width;
+      box.animate([{ transform: "translate(" + (from.left + from.width / 2 - r.left - r.width / 2) + "px," + (from.top + from.height / 2 - r.top - r.height / 2) + "px) scale(" + s + ")" }, { transform: "none" }], { duration: 460, easing: "cubic-bezier(.2,.8,.2,1)" });
+      mir.animate([{ opacity: 0 }, { opacity: 0, offset: .6 }, { opacity: 1 }], 620);
+      b.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: 380, delay: 120, fill: "backwards", easing: "cubic-bezier(.2,.7,.2,1)" });
+    };
+    if (!small || !small.getClientRects().length || doc.visibilityState === "hidden") { end(); return; }
+    TD.busy = true;
+    c.classList.add("is-dim");
+    var f = box.getBoundingClientRect(), t = small.getBoundingClientRect();
+    moves = [box.animate([{ transform: "none" }, { transform: "translate(" + (t.left + t.width / 2 - f.left - f.width / 2) + "px," + (t.top + t.height / 2 - f.top - f.height / 2) + "px) scale(" + t.width / f.width + ")" }], { duration: 340, easing: "cubic-bezier(.5,0,.3,1)", fill: "forwards" }),
+      b.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: "forwards" }), mir.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, fill: "forwards" })];
+    moves[0].onfinish = end;
+  }
+  /* the five are done (dayFin): once a day waves of the five colours run over the room, the five hop and the words come; later that day the
+     room stands lit and still. The room is wall.js, asked for once four are played (roomSoon). It has the games of this page: the pictures the
+     page has loaded already, the kinds' signs for the rest, so nothing more is asked for */
+  var ROOM = null, roomAsk = null, ROOM_KINDS = ["words", "knowledge", "maps", "numbers", "screen", "sport", "music", "other"];
+  function roomGames() {
+    var seen = {}, out = [];
+    $$("#td-coins li.tile, .main .tiles > .gc[data-game]").forEach(function (li) {
+      var id = li.getAttribute("data-game"), t, img;
+      if (!id || seen[id]) return;
+      seen[id] = 1; t = tileMeta(li); img = $("img.tile-logo", li);
+      out.push({ name: t.name, c: +((t.ring || ringOf(id)).slice(1)), k: ROOM_KINDS.indexOf(t.kind) + 1 || 8, pic: img && img.complete && img.naturalWidth ? img : null });
+    });
+    return out.filter(function (g) { return g.pic; }).concat(out.filter(function (g) { return !g.pic; })).slice(0, 72);
+  }
+  function room() {                                         // the living room behind the words, once: wall.js, or null where it cannot be
+    var R = D.room || {};
+    if (roomAsk) return roomAsk;
+    roomAsk = new Promise(function (ok, no) {
+      if (window.WallUI) { ok(); return; }
+      if (!/^\/a\/wall\.js\?v=[0-9a-f]{10}$/.test(R.js || "")) { no(new Error("no room here")); return; }
+      var js = doc.createElement("script"); js.src = R.js; js.async = true; js.onload = ok; js.onerror = no; doc.head.appendChild(js);
+    }).then(function () {
+      var games = roomGames(), w = games.length ? window.WallUI.day($(".td-w"), { games: games, signs: { src: R.src, n: R.n } }) : null;
+      if (!w || !w.live) return null;
+      ROOM = w;
+      return w.load(12).then(function () { return w; });
+    }).catch(function () { return null; });
+    return roomAsk;
+  }
+  var roomWait = false;
+  function roomSoon() {                                     // in the browser's next quiet time
+    if (roomWait) return;
+    roomWait = true;
+    var go = function () { room(); };
+    window.setTimeout(function () { if (window.requestIdleCallback) window.requestIdleCallback(go, { timeout: 1500 }); else go(); }, 300);
+  }
+  function dayFin(show) {
+    var c = $("#td-c"), day = localDay(), five = $$("#td-coins li:not([hidden]) .coin");
+    if (!c || c.classList.contains("is-room")) return;
+    show = show && !STILL && get("portal.fin") !== day && !!c.animate;
+    if (show) {
+      put("portal.fin", day);
+      five.forEach(function (x, i) { x.animate([{ transform: "none" }, { transform: "translateY(-26px) scale(1.34)", offset: .42 }, { transform: "translateY(-4px) scale(1.12)" }], { duration: 620, delay: i * 80, easing: "cubic-bezier(.3,.6,.3,1)", fill: "backwards" }); });
+      $$("#td-five > *").forEach(function (e, i) { e.animate([{ opacity: 0, transform: "translateY(18px) scale(" + (i ? 1 : .9) + ")" }, { opacity: 1, transform: "none" }], { duration: 460, delay: 200 + i * 100, fill: "backwards", easing: "cubic-bezier(.2,.8,.2,1)" }); });
+    }
+    room().then(function (w) {
+      if (!w || !TD.five) return;                             // no room: the picture of it stays behind the words
+      w.boxes.forEach(function (b) { b.amp = show ? 0 : 1; });
+      w.size(); w.draw(); c.classList.add("is-room");
+      if (show) w.cheer($$("#td-coins li:not([hidden])").map(function (li) { return +(/\bt(\d{1,2})\b/.exec(li.className) || [0, 8])[1]; }), [c.clientWidth / 2, c.clientHeight * .46]);
+    });
   }
   /* a day and the time left in the page's language (chat Fix, 14 Dec 2026, F3; the Worker's intlKnows is the same test): where the device's
      Intl does not know the language it answers in English, in the device's own language or with a raw pattern ("M12 14"), so it is asked
@@ -609,16 +768,12 @@
     var unit = function (n, u) { return new Intl.NumberFormat(tag, { style: "unit", unit: u, unitDisplay: "narrow" }).format(n); };
     return unitsKnown(tag) ? (h ? unit(h, "hour") + " " : "") + unit(mn, "minute") : fmt(h) + ":" + two(mn);
   }
-  /* at five, All played today and Tomorrow are whole in every language: a step smaller where they would be cut, the first on two lines at
-     most (Finnish and Tamil on a 320 px phone); the card keeps its height */
+  /* at five, All played today is whole in every language: a step smaller where one of its words would be cut (Tamil on a 320 px phone) */
   function fitFive() {
-    var c = $(".td-c.is-five"), steps = ["td-fit", "td-fit2", "td-fit3"];
-    if (!c) return;
-    [$(".td-done-t", c), $(".td-next", c)].forEach(function (e) {
-      if (!e) return;
-      steps.forEach(function (x) { e.classList.remove(x); });
-      for (var i = 0; i < steps.length && e.scrollWidth > e.clientWidth; i++) { if (i) e.classList.remove(steps[i - 1]); e.classList.add(steps[i]); }
-    });
+    var e = $(".td-c.is-five .td-done-t"), steps = ["td-fit", "td-fit2", "td-fit3"];
+    if (!e) return;
+    steps.forEach(function (x) { e.classList.remove(x); });
+    for (var i = 0; i < steps.length && e.scrollWidth > e.clientWidth; i++) { if (i) e.classList.remove(steps[i - 1]); e.classList.add(steps[i]); }
   }
   /* the Today card's head: "today" and the date in the page's language (Intl, on this device), and the time left; at five the time
      stands beside Tomorrow instead (chat Score, S6) */
@@ -629,7 +784,7 @@
     if (day !== c.getAttribute("data-day")) { $(".td-date", c).textContent = dayText(now, tag); if (tm) tm.hidden = true; }   // a page from yesterday's cache: its date as the device has it; the game stays
     var left = leftText(tag);
     if (t) t.textContent = left;
-    if (n) { n.textContent = left; fitFive(); }
+    if (n) n.textContent = left;
   }
   /* the fixed Play shows only while the Today card is out of view */
   function watchToday() {
@@ -958,7 +1113,7 @@
     }
     /* chat Stay, 9 Dec 2026 (S4): the row stays; its "+" coins stay after the games (three with none, one with any) */
     var plus = $$("li.mine-plus", ul), keep = function (n) { $$("li:not(.mine-plus):not(.space-own)", ul).forEach(function (li) { if (!li.classList.contains("mine-pass")) ul.removeChild(li); }); plus.forEach(function (p, i) { p.hidden = n ? i > 0 : false; }); sec.hidden = false; };
-    if (!ids.length) { keep(0); paintShare(); refocus(); mineGot = true; mineShow(); return; }
+    if (!ids.length) { keep(0); paintShare(); refocus(); mineGot = true; mineShow(); paintRun(m); return; }
     window.fetch("/api/" + encodeURIComponent(LANG) + "/games?ids=" + ids.join(","), { credentials: "omit" })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) {
@@ -969,10 +1124,11 @@
         list.forEach(function (g) { var li = build(g, true); if (li) ul.insertBefore(li, plus[0] || null); });
         paintShare();
         paintStars(m);
+        mineGot = true;                                       // the run is drawn with them
         paintTicks(m);
         fitMark();
         refocus();
-        mineGot = true; mineShow();
+        mineShow();
       })
       .catch(function () { mineGot = true; mineShow(); /* the row stays as it was */ });
   }
@@ -1020,6 +1176,10 @@
     if (s.last !== today) { s.n = s.last === dayBack(1) ? s.n + 1 : 1; s.last = today; }
     saveMine(m);
     mePush();
+    if (PAGE === "lang") {                                  // today's card shows what was played when the player is back (chat Wall); a game opened behind this page: in a moment
+      TD.away = true;
+      window.setTimeout(function () { if (TD.away && doc.visibilityState === "visible") { TD.away = false; paintRun(); } }, 2500);
+    }
     dayNote(id, coinOf(id));                                // for the day's picture (chat Score, S5)
     stamp(playLang(el, host, id), id);                      // the passport (chat Passport, P1)
     if (closest(el, '[target="_blank"]')) window.setTimeout(function () { paintPass(); passMark(); }, 600);   // a game in another tab; one in this tab leaves the page, which paints its coin on the way back
@@ -1056,12 +1216,11 @@
     return out;
   }
   /* the language a play is in: Logicers' own say theirs (the English ones shown on a page of another language are English), a learned
-     language's game carries it (data-l), the wall's card is one language's, a game's address here names it; else the page's */
+     language's game carries it (data-l), a game's address here names it; else the page's */
   function playLang(el, host, id) {
-    var lg = /^lg-[a-z0-9]+-([a-z]{2,3}(?:-[a-z]{4})?)$/.exec(id), dl = closest(el, "[data-l]"), lc = closest(el, "#lc"), nm = $(".tile-name[href], .tile-a[href]", host), at = null;
+    var lg = /^lg-[a-z0-9]+-([a-z]{2,3}(?:-[a-z]{4})?)$/.exec(id), dl = closest(el, "[data-l]"), nm = $(".tile-name[href], .tile-a[href]", host), at = null;
     if (lg) return lg[1];
     if (dl) return dl.getAttribute("data-l");
-    if (lc) return lc.getAttribute("data-lang");
     [closest(el, "a[href]"), nm].forEach(function (a) { if (!at && a) at = /^\/([a-z]{2,3}(?:-[a-z]{4})?)\/g\//.exec(a.getAttribute("href") || ""); });
     return at ? at[1] : LANG;
   }
@@ -1145,7 +1304,7 @@
     o.l.forEach(function (c) {
       var x = o.g[c], p = {};
       if (!x || x.d !== day) return;
-      ["id", "url", "inside", "name", "kind", "ring", "pic"].forEach(function (k) { p[k] = x.p[k] || ""; });
+      ["id", "url", "inside", "name", "kind", "ring", "pic", "line"].forEach(function (k) { p[k] = x.p[k] || ""; });
       p.logo = ""; p.l = c; p.ln = x.n; p.h = homeOf();
       add.push(p);
     });
@@ -1184,7 +1343,7 @@
       Object.keys(o.g).forEach(function (c) { if (o.l.indexOf(c) < 0) delete o.g[c]; });
       if (g) {                                              // today's game is on this page: the home page need not ask for it
         t = tileMeta(g); u = g.getAttribute("data-url") || "";
-        o.g[LANG] = { d: $("#td-c").getAttribute("data-day") || "", n: String((D.day && D.day.name && D.day.name[1]) || ""), p: { id: g.getAttribute("data-game"), url: SAFE.test(u) ? u : "", inside: g.getAttribute("data-inside") || "", name: t.name, kind: t.kind, ring: t.ring, pic: t.pic } };
+        o.g[LANG] = { d: $("#td-c").getAttribute("data-day") || "", n: String((D.day && D.day.name && D.day.name[1]) || ""), p: { id: g.getAttribute("data-game"), url: SAFE.test(u) ? u : "", inside: g.getAttribute("data-inside") || "", name: t.name, kind: t.kind, ring: t.ring, pic: t.pic, line: t.line } };
       }
     }
     keepLearn(o);
@@ -1284,53 +1443,181 @@
     var nf = $(".lang-nf", dlg); if (nf) nf.hidden = n > 0 || !q && dlg.classList.contains("race-c");
     dlg.classList.toggle("is-q", !!q);                       // the wall: while a word is typed, the matches stand in for the race (chat Look)
   }
-  /* the wall's card (chat Look, 12 Dec 2026; L5): the device's language (else the browser's, else English as the page came), from
-     /api/<lang>/today, drawn in the card's own room; its Random game from /api/<lang>/dice */
-  var SIMPLE = /^[A-Za-z\u00C0-\u024F\u0370-\u03FF\u0400-\u04FF]{1,12}$/;
-  function ringWord(el, w) {
-    clear(el);
-    if (!doc.body.classList.contains("play-rings") || !SIMPLE.test(w)) { el.textContent = w; return; }
-    Array.prototype.forEach.call(w, function (c, i) { var sp = doc.createElement("span"); sp.className = "pc pc" + (i % 6); sp.textContent = c; el.appendChild(sp); });
+  /* the big box, on a game's page and today's: it leans to the mouse, and its gloss runs over it (chat Wall, 22 Dec 2026). No inline style:
+     the places come from the Web Animations API. Not with a finger, nor where motion is off */
+  var STILL = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  function holdAt(el) {                                     // holds an element where it is told to be, frame by frame
+    var a = el.animate([{ transform: "none" }, { transform: "none" }], { duration: 1, fill: "both" });
+    a.pause();
+    return function (f) { a.effect.setKeyframes([f, f]); };
   }
-  function lcDice(code) {
-    var a = $("[data-lc-dice]");
-    if (!a || !window.fetch) return;
-    window.fetch("/api/" + encodeURIComponent(code) + "/dice", { credentials: "omit" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
-      var list = j && j.ok && Array.isArray(j.games) ? j.games.filter(function (p) { return Array.isArray(p) && GAME_ID.test(p[0] || "") && SAFE.test(p[1] || ""); }) : [];
-      if (!list.length) return;
-      var pick = function () {
-        var ins = list.filter(function (p) { return p[2]; }), pool = ins.length ? ins : list, p = pool[Math.floor(Math.random() * pool.length)];
-        openAs(a, { url: p[1], inside: p[2] || "" }, false); a.setAttribute("data-game", p[0]); a.removeAttribute("aria-disabled");
-      };
-      pick();
-      a.addEventListener("click", function () { window.setTimeout(pick, 80); });
-    }).catch(function () { /* it stays as it came */ });
+  function lean(root, box) {
+    if (!root || !box || STILL || !box.animate || !window.matchMedia || !window.matchMedia("(hover: hover)").matches) return;
+    var gl = $(".big-gl", box), put = holdAt(box), shine = gl && holdAt(gl), x = 0, y = 0, tx = 0, ty = 0, raf = 0;
+    var near = function (v) { return v < -1 ? -1 : v > 1 ? 1 : v; };
+    var step = function () {
+      x += (tx - x) * .14; y += (ty - y) * .14;
+      put({ transform: "rotateY(" + (x * 15).toFixed(2) + "deg) rotateX(" + (-y * 12).toFixed(2) + "deg)" });
+      if (shine) shine({ transform: "translateX(" + (x * 26).toFixed(1) + "%)" });
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > .002 ? window.requestAnimationFrame(step) : 0;
+    };
+    root.addEventListener("pointermove", function (e) {
+      if (e.pointerType === "touch") return;
+      var r = box.getBoundingClientRect();
+      tx = near((e.clientX - r.left - r.width / 2) / 420); ty = near((e.clientY - r.top - r.height / 2) / 320);
+      if (!raf) raf = window.requestAnimationFrame(step);
+    });
+    root.addEventListener("pointerleave", function () { tx = ty = 0; if (!raf) raf = window.requestAnimationFrame(step); });
   }
-  function wallCard() {
-    var c = $("#lc");
-    if (!c) return;
-    var have = c.getAttribute("data-lang"), code = bestOf(D.langs || []) || have;
-    lcDice(code);
-    if (code === have || !window.fetch) return;
-    window.fetch("/api/" + encodeURIComponent(code) + "/today", { credentials: "omit" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
-      if (!j || !j.ok || !j.gotd) return;
-      var a = $(".lc-a", c), pl = $(".lc-place", c), ul = $(".lc-icons", c), go = $(".lc-play", c);
-      a.setAttribute("href", "/" + j.code + "/"); a.setAttribute("lang", j.code); a.setAttribute("dir", j.dir || "auto");
-      ringWord($(".brand-play", a), j.play || ""); $(".lc-rest", a).textContent = j.rest || "";
-      pl.hidden = !j.place; if (j.place) $(".lc-place-n", pl).textContent = "#" + fmt(j.place);
-      clear(ul);
-      (j.icons || []).slice(0, 6).forEach(function (g) {
-        var li = doc.createElement("li"), sp = doc.createElement("span");
-        li.className = "tile td-coin " + (/^t\d{1,2}$/.test(g.ring) ? g.ring : ringOf(g.id)); sp.className = "tile-a"; sp.setAttribute("aria-hidden", "true");
-        if (g.pic && /^\/p\/[a-z0-9-]{1,40}\/[0-9a-f]{16}\.(png|jpg|webp)$/.test(g.pic)) { sp.appendChild(letterUnder(g.name || "", "tile-l")); var im = doc.createElement("img"); im.className = "tile-logo ov"; im.setAttribute("src", g.pic); im.setAttribute("alt", ""); im.width = 40; im.height = 40; sp.appendChild(im); }
-        else sp.appendChild(letterUnder(g.name || "", "tile-l"));
-        li.appendChild(sp); ul.appendChild(li);
+
+  /* the cards (chat Wall, 22 Dec 2026): the one under the mouse, the finger or the keyboard comes forward (.is-up), its list knows (.has-up);
+     one listener for the page, so a card drawn later has it too. Not in a sheet, not Yours' line of coins */
+  /* ---- a box grows into its page (chat Wall, 22 Dec 2026; claude/play-wall-22dec.md W6) ----
+     From one page to the next the browser joins what has the same name on both (portal.css, @view-transition; not where motion is off, and a
+     browser without it opens pages as ever: nothing waits for it). The page's own room is "stage" and its big box "coin", in the style sheet:
+     so a page that arrives before this script has them too. Leaving by a card, the card and its icon take the two names and the page's own
+     give theirs up; leaving by the wall, the box that came forward is "coin". Coming back, the card of the page left behind takes them, if it
+     is on the screen; the page's own room off the screen takes part in nothing. */
+  var VT = null, vtWent = null, vtLeft, VT_PAGE = /^\/[a-z]{2,3}(?:-[a-z]{4})?\/(?:g\/[a-z0-9-]{1,64}\/)?$/, VT_CARD = ".gc, .race-e, li.race-row", VT_COIN = ".gc-i, .race-c-g .tile-a";
+  function vtPath(u) { try { var x = new URL(u, window.location.href); return x.origin === window.location.origin ? x.pathname : ""; } catch (e) { return ""; } }
+  function vtSeen(el) {                                     // its middle is on the screen
+    var r = el && el.getBoundingClientRect(), x = r && r.left + r.width / 2, y = r && r.top + r.height / 2;
+    return !!r && r.width > 0 && x > 0 && y > 0 && x < window.innerWidth && y < window.innerHeight;
+  }
+  function vtName(card, coin, off) {
+    $$(".is-vt-stage, .is-vt-coin").forEach(function (x) { x.classList.remove("is-vt-stage", "is-vt-coin"); });
+    doc.documentElement.classList.toggle("is-vt", !!card || !!off);
+    if (card) card.classList.add("is-vt-stage");
+    if (coin) coin.classList.add("is-vt-coin");
+  }
+  function vtBack(from) {                                   // the card on this page that leads to the page one comes from
+    var own = $(".td-i"), room = $(".stage, .td-c"), a;
+    if (!VT_PAGE.test(from)) return;
+    if (own && vtSeen(own) && vtPath(own.getAttribute("href")) === from) return;                                      // today's card itself
+    a = vtLeft !== undefined && vtLeft !== from ? null : $$(VT_CARD).filter(function (c) { return vtSeen(c) && !closest(c, "dialog") && $$("a[href]", c).some(function (x) { return !x.target && vtPath(x.getAttribute("href")) === from; }); })[0];
+    if (a) vtName(a, $(VT_COIN, a)); else if (room && !vtSeen(room)) vtName(null, null, true);
+  }
+  doc.addEventListener("click", function (e) {
+    var a = closest(e.target, "a[href]"), c = a && closest(a, VT_CARD), to = c && vtPath(a.getAttribute("href"));
+    vtWent = c && !a.target && !e.button && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && VT_PAGE.test(to) && !closest(c, "dialog") ? { card: c, to: to } : null;
+  }, true);
+  window.addEventListener("pageswap", function (e) {
+    var on = e.activation, to = on && on.entry ? vtPath(on.entry.url) : "", p = $(".pick.is-going .coin");
+    vtLeft = !p && vtWent && vtWent.to === to && on.navigationType !== "traverse" ? to : "";      // left by this card: a page that is still there when one comes back knows it
+    if (!e.viewTransition) return;
+    e.viewTransition.ready.catch(function () {}); e.viewTransition.finished.catch(function () {});      // the next page did not take it up: it opens as ever
+    if (p) vtName(null, p); else if (vtLeft) vtName(vtWent.card, $(VT_COIN, vtWent.card));
+    else if (/\/play\/$/.test(to)) vtName(null, null, true);      // a game that opens inside has no room: this one goes with the rest of its page
+  });
+  window.addEventListener("pagereveal", function (e) {
+    var on = window.navigation && window.navigation.activation, root = doc.documentElement, end = function () { VT = null; vtName(); root.classList.remove("is-vt-one"); };
+    vtName(); vtWent = null; VT = null;
+    if (!e.viewTransition) return;
+    if (on && on.from) vtBack(vtPath(on.from.url));
+    e.viewTransition.ready.then(function () {               // a room on one of the two pages alone has no frame to grow or shrink
+      root.classList.toggle("is-vt-one", !doc.getAnimations().some(function (a) { return !!a.effect && a.effect.pseudoElement === "::view-transition-group(stage)"; }));
+    }).catch(function () { /* the page is simply there */ });
+    VT = e.viewTransition.finished.then(end, end);
+  });
+  function vtThen(f) { if (VT) VT.then(f, f); else f(); }   // after the page has turned
+  function cards() {
+    var OF = PAGE === "wall" ? ".race-e, li.race-row" : /^(lang|kind|game|mk)$/.test(PAGE) ? ".tiles > .gc" : "", up = null;
+    if (!OF) return;
+    var set = function (c) {
+      if (c === up) return;
+      if (up) { up.classList.remove("is-up"); if (up.parentNode) up.parentNode.classList.remove("has-up"); }
+      up = c;
+      if (c) { c.classList.add("is-up"); c.parentNode.classList.add("has-up"); }
+    };
+    var at = function (e) { var c = closest(e.target, OF); return c && !closest(c, "dialog") ? c : null; }, none = function () { set(null); };
+    doc.addEventListener("pointerover", function (e) { if (e.pointerType !== "touch") set(at(e)); });
+    doc.addEventListener("pointerdown", function (e) { if (e.pointerType === "touch") set(at(e)); });
+    doc.addEventListener("pointerup", function (e) { if (e.pointerType === "touch") window.setTimeout(none, 220); });
+    doc.addEventListener("pointercancel", none);
+    doc.documentElement.addEventListener("pointerleave", none);
+    doc.addEventListener("focusin", function (e) { if (e.target.matches && e.target.matches(":focus-visible")) set(at(e)); });
+    doc.addEventListener("focusout", none);
+    window.addEventListener("pagehide", none);              // the page may come back as it was left
+  }
+
+  /* ---- the home page's wall (chat Wall, 22 Dec 2026; claude/play-wall-22dec.md) ----
+     The device's language (else the browser's, else English as the page came): the white button goes to its page and says that page's name, and
+     its games stand on the wall, from /api/<lang>/today. The wall is lit once, when the language is known, never English first and then
+     again; it is wall.js that draws it and listens to the hand. A tap on a box opens the game's page (one of Logicers' own, which has none,
+     plays). The dice: a game that plays here first; the wall turns, one box comes forward, and the game opens as a Random game does. */
+  var STAGE = null, onWall = [];
+  function wallGames(list) {                                // pages.js wallOf: [id, slug, language, name, kind, ring, picture, plays inside]
+    var bare = !!(navigator.connection && navigator.connection.saveData);   // Save-Data: no picture is asked for, the kinds' signs stand in
+    return (Array.isArray(list) ? list : []).filter(function (x) { return Array.isArray(x) && GAME_ID.test(x[0] || "") && LANG_OK.test(x[2] || "") && /^[a-z0-9-]{1,64}$/.test(x[1] || ""); }).map(function (x) {
+      var own = (/^lg-([a-z0-9]{2,12})$/.exec(x[6] || "") || [])[1] || "", path = "/" + x[2] + "/g/" + x[1] + "/", file = /^[0-9a-f]{16}\.(png|jpg|webp)$/.test(x[6] || "") ? "/p/" + x[0] + "/" + x[6] : "";
+      return { id: x[0], lang: x[2], name: String(x[3] || ""), k: +x[4] || 8, c: +x[5] >= 0 && +x[5] < 12 ? +x[5] : 8, src: file, pic: bare ? "" : file, own: own, href: own ? path + "play/" : path, play: x[7] ? path + "play/" : "" };
+    });
+  }
+  /* Logicers' own are drawings in the sprite: each its own small picture for the wall, white, as a data address (the CSP lets those in) */
+  function ownPics(games) {
+    var own = games.filter(function (g) { return g.own; });
+    if (!own.length || !window.fetch || !window.DOMParser) return Promise.resolve();
+    return window.fetch(SPRITE, { credentials: "omit" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (s) {
+      var svg = new DOMParser().parseFromString(s, "image/svg+xml"), ser = new XMLSerializer();
+      own.forEach(function (g) {
+        var sym = svg.getElementById("lg-" + g.own);
+        if (!sym) return;
+        var o = doc.createElementNS(SVG, "svg");
+        [["width", "168"], ["height", "168"], ["viewBox", "-4 -4 108 108"], ["color", "#fff"]].forEach(function (a) { o.setAttribute(a[0], a[1]); });
+        Array.prototype.forEach.call(sym.childNodes, function (n) { o.appendChild(doc.importNode(n, true)); });
+        g.pic = "data:image/svg+xml," + encodeURIComponent(ser.serializeToString(o));
       });
-      openAs(go, { url: j.gotd.url, inside: j.gotd.inside || "" });
-      go.setAttribute("data-game", j.gotd.id);
-      var gi = $("svg.ico", go); if (gi) go.replaceChild(icon(j.gotd.inside ? "i-play" : "i-out"), gi);
-      c.setAttribute("data-lang", j.code);
-    }).catch(function () { /* English stays */ });
+    }).catch(function () { /* their kinds' signs stay */ });
+  }
+  function litCoin(g) {                                     // a box as markup, over the drawn one while its page opens
+    var s = doc.createElement("span"), i;
+    s.className = "coin t" + g.c;
+    if (g.own) s.appendChild(icon("lg-" + g.own, "tile-logo"));
+    else if (g.src) { i = doc.createElement("img"); i.setAttribute("src", g.src); i.setAttribute("alt", ""); i.width = i.height = 58; s.appendChild(i); }
+    return s;
+  }
+  function langName(c) { var x = $('.wall-opts li[data-lang="' + c + '"] .lang-opt-t'); return x ? String(x.textContent || "") : ""; }
+  function wallOpen(g, dice) {
+    var p = $(".stage .pick"), plays = g.own || (dice && g.play);
+    if (plays) { p.setAttribute("href", g.play || g.href); p.setAttribute("data-game", g.id); played(p); p.removeAttribute("data-game"); }   // counted, as a tap on Play is
+    window.location.assign(plays ? g.play || g.href : g.href);
+  }
+  function wallDice() {
+    if (STAGE && STAGE.dice()) return;
+    var pool = onWall.filter(function (g) { return g.play; });      // no wall here: the game opens at once
+    if (!pool.length) pool = onWall;
+    if (pool.length) wallOpen(pool[Math.floor(Math.random() * pool.length)], true);
+  }
+  function wallUp(list, home) {
+    var root = $("#stage"), games = wallGames(list), S = D.signs || {};
+    if (!root || !games.length) return;
+    onWall = games;
+    Promise.race([ownPics(games), new Promise(function (r) { window.setTimeout(r, 1200); })]).then(function () {
+      var st = new window.WallUI.Stage(root, { games: games, signs: { src: S.src, n: S.n }, first: 0, coin: litCoin,
+        name: function (g) { var a = doc.createElement("span"), b; a.setAttribute("dir", "auto"); a.textContent = g.name; if (g.lang === home) return [a]; b = doc.createElement("span"); b.setAttribute("dir", "auto"); b.textContent = langName(g.lang); return [a, b]; },
+        say: function (g) { var l = g.lang === home ? "" : langName(g.lang); return g.name + (l ? ", " + l : ""); },
+        may: function (g) { return !!g.play; }, open: wallOpen });
+      if (!st.wall.live) return;
+      STAGE = st; root.classList.add("is-alive");
+      return st.start();
+    }).catch(function () { root.classList.remove("is-alive"); /* the picture of the room stays */ });
+  }
+  window.addEventListener("pageshow", function (e) { if (e.persisted && STAGE) STAGE.back(); });   // back from a game: its box goes home into the wall
+  function wallCard() {
+    var b = $("#wall-go"), have = b && b.getAttribute("data-lang"), code = bestOf(D.langs || []) || have;
+    if (!b) return;
+    onWall = wallGames(D.wall);
+    var up = function (list, home) {                        // once wall.js is in, and after the page's first paint
+      var s = $('script[src^="/a/wall.js"]'), go = function () { window.requestAnimationFrame(function () { window.setTimeout(function () { wallUp(list, home); }, 0); }); };
+      if (window.WallUI) go(); else if (s) s.addEventListener("load", go);
+    };
+    if (code === have || !window.fetch) { up(D.wall, have); return; }
+    window.fetch("/api/" + encodeURIComponent(code) + "/today", { credentials: "omit" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j || !j.ok || !j.name) throw new Error("today");
+      b.setAttribute("href", "/" + j.code + "/"); b.setAttribute("data-lang", j.code); b.setAttribute("lang", j.code); b.setAttribute("dir", j.dir || "auto");
+      $(".go-t", b).textContent = j.name;
+      if (Array.isArray(j.wall) && j.wall.length) up(j.wall, j.code); else up(D.wall, have);
+    }).catch(function () { up(D.wall, have); /* English stays */ });
   }
   function wall() {
     $$(".langs").forEach(function (ul) {
@@ -2096,7 +2383,7 @@
     fmt: fmt, pct: pct, wordN: wordN, withN: withN, fold: fold, foldGame: foldGame, rankOf: rankOf, ringOf: ringOf, readMine: readMine, saveMine: saveMine,
     paintStars: paintStars, paintTicks: paintTicks, post: post, SAFE: SAFE, GAME_ID: GAME_ID, INSIDE: INSIDE, KIND_OK: KIND_OK, openOf: openOf,
     runNext: runNext, yoursIds: yoursIds, readLists: readLists, saveLists: lsSave, readCache: readCache, keepCache: keepCache, spMosaic: spMosaic,
-    spCoin: spCoin, letters: letters, paintLists: paintLists, paintSpAdd: paintSpAdd, hold: function (on) { held = !!on; }, drawBars: drawBars, dayText: dayText, daysText: daysText, mePush: mePush, played: played };
+    spCoin: spCoin, letters: letters, paintLists: paintLists, paintSpAdd: paintSpAdd, hold: function (on) { held = !!on; }, drawBars: drawBars, dayText: dayText, daysText: daysText, wall: function () { return onWall; }, mePush: mePush, played: played };
 
   /* ---- stars, comments and the ring of today's five (chat Hooks, 12 Dec 2026; claude/play-shape-11dec.md H1-H3, H5) ---- */
   var RF = null;
@@ -2125,7 +2412,8 @@
      All played today and the dice beside it then (the time to the next day is in its head). The step just made is drawn in. */
   var goalWas = -1;
   function goalK(m) { var t = localDay(), k = 0; Object.keys(m.played).forEach(function (x) { if (m.played[x] === t) k++; }); return k; }
-  function goalFull(m) { var r = $(".gr"); return goalK(m) >= (r && +r.getAttribute("data-of") || 5); }
+  function goalOf() { var r = $(".gr"); return r && +r.getAttribute("data-of") || 5; }
+  function goalFull(m) { return goalK(m) >= goalOf(); }
   function paintGoal(m) {
     var rings = $$(".gr");
     if (!rings.length) return;
@@ -2141,19 +2429,21 @@
       r.setAttribute("aria-label", full ? W.run_done + ", " + fmt(k) + " / " + fmt(of) : fmt(k) + " / " + fmt(of));
     });
     goalWas = k;
-    paintFive(full, m);
+    var ol = $("#td-coins"); if (ol) ol.setAttribute("aria-label", full ? W.run_done + ", " + fmt(k) + " / " + fmt(of) : fmt(k) + " / " + fmt(of));   // today's five, by name (chat Wall)
+    paintFive(full && !TD.hold && !TD.busy, m);
   }
-  /* the Today card at five (chat Score, 16 Dec 2026, S5, S6): the day's end in the same room, so nothing moves. Share takes Play's place
-     once the day's game is played (before, it stands beside Play, round), a Random game takes Save's; the line of coins says All played
-     today, with Tomorrow and the time left under it beside tomorrow's coin, blurred, and the head's clock goes */
+  /* the Today card at five (chat Score, 16 Dec 2026, S5, S6; chat Wall): the day's end in the same room, so nothing moves: All played today,
+     the streak, Share with a Random game beside it (or, where the day's game was not played yet, its own ▶), Tomorrow and the time left beside
+     tomorrow's covered game; the head's clock goes */
   function paintFive(full, m) {
-    var c = $("#td-c"), five = $("#td-five"), g = $(".td-g"), done = !!g && m.played[g.getAttribute("data-game")] === localDay();
+    var c = $("#td-c"), five = $("#td-five"), g = $(".td-g"), done = !!g && m.played[g.getAttribute("data-game")] === localDay(), st = $(".td-streak", c || doc);
     if (!c || !five) return;
     var show = function (s, on) { var x = $(s, c); if (x) x.hidden = !on; };
     c.classList.toggle("is-five", full);
     five.hidden = !full;
-    show("#td-coins", !full); show("#td-left", !full);
-    show("#td-play", !full || !done); show(".td-save", !full); show(".td-share", full); show(".td-dice", full && done && !diceNone);
+    show("#td-left", !full); show(".td-dice", full && done && !diceNone); show(".td-first", full && !done);
+    if (!full) c.classList.remove("is-room");
+    if (st) { st.hidden = !(m.streak.last === localDay() && m.streak.n >= 1); $(".td-streak-t", st).textContent = st.hidden ? "" : withN("streak_n", m.streak.n); }
     if (full) { fitFive(); daySoon(); }
   }
   /* ---- the game's page: its stars and comments ---- */
@@ -2488,7 +2778,7 @@
      on this device only. The picture is made ahead, once Share shows, as a browser hands a file over only right after a tap. On a phone the
      browser's own share sheet takes the picture and the text; on a computer the text is copied and the picture saved. */
   function coinOf(id) {                                     // what this page knows of a game: its tile, the run's list, the game's own page
-    var li = $('li.tile[data-game="' + id + '"], .td-g[data-game="' + id + '"]'), t = li && tileMeta(li), r = readObj("portal.run"), art = PAGE === "game" && id === D.game ? $("article.game") : null;
+    var li = $('li.tile[data-game="' + id + '"]'), t = li && tileMeta(li), r = readObj("portal.run"), art = PAGE === "game" && id === D.game ? $("article.game") : null;
     if (t && t.name) return t;
     if (PAGE === "inside" && id === D.game && D.day && D.day.g) return D.day.g;
     if (art && $(".game-name", art)) {
@@ -2630,6 +2920,7 @@
     var hit = closest(t, "[data-hit]");
     if (hit && !hit.getAttribute("href")) { e.preventDefault(); return; }   // the dice before its list has come
     if (hit) { played(hit); var hd = closest(hit, "#sheet-rate"); if (hd) closeSheet(hd); return; }   // the link opens the game as it is (the sheet's Random game: and the sheet goes)
+    if (closest(t, "#wall-dice")) { e.preventDefault(); wallDice(); return; }
     var iq = closest(t, "[data-intro]");                    // the "?": Play's introduction
     if (iq) { e.preventDefault(); introOpen(iq); return; }
     var open = closest(t, "[data-open]");
@@ -2700,6 +2991,9 @@
   }
   if (PAGE === "wall" || PAGE === "nf" || PAGE === "race") wall();
   if (PAGE === "wall") wallCard();
+  if (PAGE === "game") lean($(".g-stage"), $(".g-stage .big"));
+  if (PAGE === "lang") lean($("#td-c"), $("#td-c .big"));
+  cards();
   $$(".btn-more[data-more]").forEach(function (b) { b.hidden = false; });
   var mine = readMine();
   paintLearn();
@@ -2759,9 +3053,10 @@
        fitDice itself sets, so it never calls itself again. */
     if (window.MutationObserver) new MutationObserver(refit).observe($(".top-lang"), { subtree: true, childList: true, characterData: true });
   }
-  doc.addEventListener("visibilitychange", function () {
+  function shown() {                                        // the page is looked at again: after a game in another tab, or back to it
     if (doc.visibilityState !== "visible") return;
     var m = readMine();
+    TD.away = false;
     paintStars(m);
     paintTicks(m);
     paintVote(m);
@@ -2775,5 +3070,7 @@
     paintLearn(); learnAsk();
     if (diceList && Date.now() - diceAt > 600000) { diceAt = Date.now(); diceList = null; diceInit(); } else pickDice();
     if (Date.now() - lastCounts > 30000 || hitAt > lastCounts) { counts(); renderMine(); }
-  });
+  }
+  doc.addEventListener("visibilitychange", shown);
+  window.addEventListener("pageshow", function (e) { if (e.persisted) shown(); });
 })();

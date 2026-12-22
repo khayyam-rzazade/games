@@ -45,7 +45,7 @@ test("a language page: name, lang, title, canonical, rows, JSON-LD, words from i
   assert.match(r.text, new RegExp(`<p class="brand-by"><a class="brand-by-a" href="https://logicers.com/es/">${re(W("es", "by"))}</a></p>`));
   assert.match(r.text, /<section class="row row-mine" id="row-mine" aria-labelledby="h-mine">/, "Yours, always there (chat Stay)");
   /* chat Look: five games (fewer than 6): the Today card, then one list of cards in place of the kinds' rows */
-  const iT = r.text.indexOf('class="td-c"'), iLg = r.text.indexOf('class="row row-lg"'), iAll = r.text.indexOf('class="row row-all"'), iWanted = r.text.indexOf('class="row row-wanted"');
+  const iT = r.text.indexOf('<section class="td-c '), iLg = r.text.indexOf('class="row row-lg"'), iAll = r.text.indexOf('class="row row-all"'), iWanted = r.text.indexOf('class="row row-wanted"');
   assert.ok(iT > 0 && iT < iLg && iLg < iAll && iAll < iWanted, "Today, Yours, From Logicers, the one list, Wanted");
   assert.match(r.text, /data-inside="\/es\/g\/lg-energy\/play\/" data-url="https:\/\/logicers.com\/es\/same-energy\/"><a class="tile-a gc-i" href="\/es\/g\/lg-energy\/play\/" data-hit tabindex="-1" aria-hidden="true">/, "Logicers' own play inside Play (chat Stay)");
   assert.doesNotMatch(r.text.replace(/<template[\s\S]*?<\/template>/, ""), /tile-chip/, "no EN chip where Logicers has the language");

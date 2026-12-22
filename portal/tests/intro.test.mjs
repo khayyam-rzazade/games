@@ -72,7 +72,7 @@ async function device(o) {
     window.tab = (hidden) => { off = hidden; document.dispatchEvent(new Event("visibilitychange")); };
   });
   const page = await ctx.newPage(), errors = [], asked = [];
-  page.on("pageerror", (e) => errors.push("pageerror " + e.message));
+  page.on("pageerror", (e) => { if (!/ViewTransition opt-in disabled/.test(e.message)) errors.push("pageerror " + e.message); });      // these tests run without a cache: the browser may then open a page without its turn (chat Wall)
   page.on("console", (m) => { if (m.type() === "error" && !/Failed to load resource/.test(m.text())) errors.push("console " + m.text()); });
   page.on("request", (r) => asked.push(r.method() + " " + r.url().replace(PLAY, "")));
   return { ctx, page, errors, asked };

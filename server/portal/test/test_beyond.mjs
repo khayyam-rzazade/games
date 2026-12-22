@@ -256,7 +256,7 @@ test("6. search engines: \"and more\" only where the page has a game that is not
   assert.equal(a["@type"], "VideoGame");
 });
 
-test("7. a game page that is not daily says Play any time under its line; its coin carries no mark", async () => {
+test("7. a game page that is not daily says Play any time, first under its stage; its coin carries no mark", async () => {
   const e = env();
   await importGames(e, [
     { name: "Loose", url: "https://at.example.com/", lang: "en", kind: "words", line: "Find the word.", daily: 0 },
@@ -264,12 +264,12 @@ test("7. a game page that is not daily says Play any time under its line; its co
     { name: "Juego", url: "https://jg.example.com/", lang: "es", kind: "words", line: "Encuentra la palabra.", daily: 0 },
   ]);
   const a = (await get(e, "/en/g/loose/")).text;
-  assert.match(a, /<p class="game-line">Find the word\.<\/p>\n<p class="game-any">Play any time<\/p>\n<p class="game-nums"/);
+  assert.match(a, /<div class="game-more t\d+" data-game="[^"]+" data-kind="words">\n<p class="game-any">Play any time<\/p>\n<p class="game-nums"/);
   assert.doesNotMatch((await get(e, "/en/g/daily/")).text, /game-any/);
   assert.ok((await get(e, "/es/g/juego/")).text.includes(`<p class="game-any"${isEnglish("es", "anytime") ? ' lang="en"' : ""}>${word("es", "anytime")}</p>`), "English until the words chats: marked so");
   /* the coin: the same parts as a daily game's coin (its id, ring, place and name aside), and nothing that says "any time" */
   const row = (await get(e, "/en/")).text;
-  const coin = (n) => new RegExp(`<li class="tile [^"]*" data-game="${n}"[\\s\\S]*?</li>`).exec(row)[0];
+  const coin = (n) => new RegExp(`<li class="tile [^"]*\\bgc" data-game="${n}"[\\s\\S]*?</li>`).exec(row)[0];   // its card: today's five are boxes (chat Wall)
   const parts = (h) => [...h.matchAll(/<([a-z]+)[^>]*?(?: class="([^"]*)")?[^>]*>/g)].map((m) => m[1] + "." + String(m[2] || "").split(" ").filter((c) => !/^(t\d+|tile-one|tile-new)$/.test(c)).sort().join("."));
   const any = coin(await id(e, "Loose"));
   assert.deepEqual(parts(any), parts(coin(await id(e, "Daily"))));

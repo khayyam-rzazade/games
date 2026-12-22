@@ -159,7 +159,7 @@ test("P3. without internet the run waits, all its workers on one wait, and goes 
   await assert.rejects(lineOf("http://x", { every: 1, most: 2, say: () => {}, f: async () => { throw new Error("down"); } })(), /no internet/);
 });
 
-test("P4. the game's page: the picture under its line, a tap is Play; og:image, twitter:image (a large card) and the JSON-LD; without one, as before", async () => {
+test("P4. the game's page: the picture first under its stage, a tap is Play; og:image, twitter:image (a large card) and the JSON-LD; without one, as before", async () => {
   const e = await setup(2), g = await gameOf(e, "Game es 1"), out = await gameOf(e, "Game es 2");
   await e.DB.prepare("UPDATE games SET frame = 0 WHERE id = ?").bind(out.id).run();
   await e.DB.prepare("UPDATE games SET pic = '0123456789abcdef.png' WHERE id = ?").bind(g.id).run();
@@ -167,7 +167,7 @@ test("P4. the game's page: the picture under its line, a tap is Play; og:image, 
   assert.doesNotMatch(plain, /game-shot|twitter:image/); assert.match(plain, /<meta name="twitter:card" content="summary">/); assert.match(plain, /og:image" content="[^"]+\/p\//);
   await admin(e, "shots", { key: A, shots: [shot(g.id), shot(out.id)] });
   const u = shotUrl(await gameOf(e, "Game es 1")), t = (await get(e, `/es/g/${g.slug}/`)).text;
-  assert.match(t, new RegExp(`<p class="game-line">[^<]+</p>\\n<a class="game-shot" href="/es/g/${g.slug}/play/" data-hit tabindex="-1" aria-hidden="true"><img src="${u}" alt="" width="600" height="375" decoding="async"><span class="game-shot-go"><svg[^>]*><use href="[^"]*#i-play">`));
+  assert.match(t, new RegExp(`<div class="game-more t\\d+"[^>]*>\\n<a class="game-shot" href="/es/g/${g.slug}/play/" data-hit tabindex="-1" aria-hidden="true"><img src="${u}" alt="" width="600" height="375" decoding="async"><span class="game-shot-go"><svg[^>]*><use href="[^"]*#i-play">`));
   for (const [k, v] of [["property=\"og:image\"", SITE + u], ["property=\"og:image:width\"", "600"], ["property=\"og:image:height\"", "375"], ["name=\"twitter:image\"", SITE + u], ["name=\"twitter:card\"", "summary_large_image"]])
     assert.equal(t.split(`<meta ${k} content="${v}">`).length, 2, k);
   assert.equal((t.match(/property="og:image"/g) || []).length, 1, "one, not the logo too");
@@ -180,16 +180,14 @@ test("P4. the game's page: the picture under its line, a tap is Play; og:image, 
   await admin(e, "shots", { key: A, shots: [shot("lg-club-es")] });
   assert.match((await get(e, "/es/g/lg-club/play/")).text, /og:image" content="https:\/\/play\.logicers\.com\/s\/lg-club-es\/[0-9a-f]{16}\.jpg"/);
 });
-test("P4. the Today card: the day's game's picture, only from 900 px, never fetched on a phone; without one the card is as before", async () => {
+test("P4. the Today card has no picture of the game (chat Wall, 22 Dec 2026: the big box stands in its lit room): one more or less in the store changes nothing on it", async () => {
   const e = await setup(3);
-  const card = async () => /<section class="td-c[\s\S]*?<\/section>/.exec((await get(e, "/es/")).text)[0];
-  assert.doesNotMatch(await card(), /has-shot|td-shot/);
-  const id = /class="tile td-g [^"]*" data-game="([^"]+)"/.exec(await card())[1];
+  const card = async () => /<section class="td-c lit on-night t\d+"[\s\S]*?<\/section>/.exec((await get(e, "/es/")).text)[0];
+  const was = await card(); assert.doesNotMatch(was, /has-shot|td-shot/);
+  const id = /<li class="tile td-coin t\d+(?: tile-lg)? td-g" data-game="([a-z0-9]+)"/.exec(was)[1];
   await admin(e, "shots", { key: A, shots: [shot(id)] });
-  const c = await card(), g = await one(e, "SELECT * FROM games WHERE id = ?", id);
-  assert.match(c, /^<section class="td-c has-shot"/);
-  assert.match(c, new RegExp(`<a class="td-shot" href="/es/g/${g.slug}/play/#run" data-hit data-game="${id}" tabindex="-1" aria-hidden="true"><img src="${shotUrl(g)}" alt="" width="600" height="375" loading="lazy" decoding="async"></a>`));
-  assert.match(CSS, /\n\.td-shot \{ display: none; \}\n@media \(min-width: 900px\) \{/); assert.match(CSS, /\.game-shot img, \.td-shot img \{[^}]*aspect-ratio: 16 \/ 10;/, "its room is kept");
+  assert.equal(await card(), was);
+  assert.doesNotMatch(CSS, /td-shot|has-shot/); assert.match(CSS, /\.game-shot img \{[^}]*aspect-ratio: 16 \/ 10;/, "the game's page keeps it, and its room");
 });
 
 /* ==== P1, P2: on the device ==== */
@@ -218,7 +216,7 @@ test("P1. every counted play stamps its language, on the device only: the first 
   const l = (near, host, id) => { const p = el(near, host); return x.b.playLang(p.el, p.host, id || "g1"); };
   assert.equal(l({}), "es", "the page's");
   assert.equal(l({ "a[href]": at({ href: "/pl/g/lg-club/play/" }) }, null, "lg-club-en"), "en", "Logicers' English game on another language's page is English");
-  assert.equal(l({ "[data-l]": at({ "data-l": "de" }) }), "de", "a learned language's"); assert.equal(l({ "#lc": at({ "data-lang": "tr" }) }), "tr", "the wall's card");
+  assert.equal(l({ "[data-l]": at({ "data-l": "de" }) }), "de", "a learned language's"); assert.equal(l({ "a[href]": at({ href: "/tr/g/x/play/" }) }), "tr", "a game on the home page's wall");
   assert.equal(l({ "a[href]": at({ href: "/fr/g/x/play/#run" }) }), "fr", "a game's address names its language (a list, a maker's page)");
   const pl = between(JS, "  function played(el) {", "  /* ---- the passport");
   assert.match(pl, /beacon\("\/api\/hit", hitBody\(id\)\);[\s\S]*stamp\(playLang\(el, host, id\), id\);/, "with the count");

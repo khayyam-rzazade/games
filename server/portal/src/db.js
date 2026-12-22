@@ -508,6 +508,16 @@ export function raceRank(rows) {
 export async function raceData(env) {
   return raceRank(rowsOf(await raceStmt(env).all()));
 }
+/* the games that fill the home page's wall where a language has few with a picture (chat Wall, 22 Dec 2026; pages.js wallFill): of every other
+   language in the race its most played ones with a picture, in the race's order, first one of each, then a second, WALL_EACH in all */
+const WALL_EACH = 3;
+export async function wallMore(env, lang) {
+  const [race, rows] = (await env.DB.batch([raceStmt(env), st(env, `SELECT * FROM (SELECT id, slug, lang, name, kind, url, pic, status, source, frame, frame_off,
+     ROW_NUMBER() OVER (PARTITION BY lang ORDER BY hits DESC, listed_at, id) AS nth FROM games
+     WHERE status = 'listed' AND source <> 'logicers' AND lang <> ? AND kind <> 'other' AND pic IS NOT NULL AND slug IS NOT NULL) WHERE nth <= ?`, lang, WALL_EACH)])).map(rowsOf);
+  const at = new Map(raceRank(race).map((r) => [r.code, r.place]));
+  return rows.filter((g) => at.has(g.lang) && picUrl(g)).sort((a, b) => a.nth - b.nth || at.get(a.lang) - at.get(b.lang));
+}
 /* the nightly job (cron.js): yesterday's last places, kept for the arrows; two days are kept */
 export async function keepPlaces(env, today) {
   const y = dayAdd(today, -1), r = raceRank(rowsOf(await raceStmt(env, y).all()));

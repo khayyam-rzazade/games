@@ -152,7 +152,7 @@ test("P4. every coin with no logo shows its letters and its kind small: tiles, t
   assert.match(ins, /<span class="in-wait-c t\d+"><span class="cl in-wait-l" aria-hidden="true" dir="auto">GE<\/span><svg class="ico ck"/);
   assert.match(ins, /<span class="sp-mc in-s-c t\d+" aria-hidden="true" data-id="[a-z0-9]+"><span class="cl" aria-hidden="true" dir="auto">GE<\/span><svg class="ico ck"/);
   const gp = (await get(e, "/es/g/game-es-1/")).text;
-  assert.match(gp, /<a class="game-icon"[^>]*><span class="tile-l" dir="auto">GE<\/span><\/a>/);   // the game's icon of chat Look
+  assert.match(gp, /<a class="game-icon coin big"[^>]*><span class="tile-l" dir="auto">GE<\/span><span class="big-gl"><\/span><\/a>/);   // the game's icon of chat Look
   /* a logo stays a logo */
   await set(e, g.id, { pic: "0123456789abcdef.png" });
   const withPic = new RegExp(`<li class="tile [^"]*" data-game="${g.id}"[\\s\\S]*?</li>`).exec((await get(e, "/es/")).text)[0];

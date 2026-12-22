@@ -133,8 +133,8 @@ test("4. portal.js as it stands: My run carries each game's name and coin; Logic
   vm.runInContext(body + "\n;this.runList = runList;", box);
   const run = JSON.parse(JSON.stringify(box.runList()));
   assert.deepEqual(run.map((p) => p.id), ["lg1", "y2", "y5", "y1", "y4"], "Logicers' first game, then Yours inside Play, then the others; any time stays out");
-  assert.deepEqual(run[0], { id: "lg1", url: "https://lg1.example.com/", inside: "", name: "The Club", kind: "numbers", ring: "t4", pic: "", logo: "club" });
-  assert.deepEqual(run[1], { id: "y2", url: "https://y2.example.com/", inside: "/en/g/y2/play/", name: "In one", kind: "words", ring: "t7", pic: "/p/ab/0123456789abcdef.png", logo: "" });
+  assert.deepEqual(run[0], { id: "lg1", url: "https://lg1.example.com/", inside: "", name: "The Club", kind: "numbers", ring: "t4", pic: "", logo: "club", line: "", page: "" });
+  assert.deepEqual(run[1], { id: "y2", url: "https://y2.example.com/", inside: "/en/g/y2/play/", name: "In one", kind: "words", ring: "t7", pic: "/p/ab/0123456789abcdef.png", logo: "", line: "", page: "" });   // its line and its page, for today's card (chat Wall)
   assert.equal(run[2].kind, "other", "a kind of the wrong shape: other");
   assert.equal(run[4].kind, "maps");
 });

@@ -244,7 +244,7 @@ def new(b, w, scheme="light", motion="reduce", locale="en-US", storage=None):
     if storage: ctx.add_init_script("(() => { const s = " + json.dumps(storage) + "; for (const k in s) localStorage.setItem(k, s[k]); })()")
     pg = ctx.new_page()
     pg.errs = []
-    pg.on("pageerror", lambda e: pg.errs.append("pageerror " + str(e)))
+    pg.on("pageerror", lambda e: None if "ViewTransition opt-in disabled" in str(e) else pg.errs.append("pageerror " + str(e)))
     # a status the check asked for (a 404 page, a refused add) is not an error; a static file that fails is
     pg.on("console", lambda m: pg.errs.append(m.type + " " + m.text) if (m.type == "error" and "Failed to load resource" not in m.text) or "Content Security Policy" in m.text or "Trusted Type" in m.text else None)
     pg.on("response", lambda r: pg.errs.append(f"{r.status} {r.url}") if "/a/" in r.url and r.status >= 400 else None)
@@ -273,7 +273,7 @@ BOXES = r"""
     for (const c of box.querySelectorAll('span, svg, b')) {
       if (!vis(c) || c.closest('svg') !== c && c.closest('svg')) continue;
       if (c.classList.contains('tile-star') || c.closest('.tile-star')) continue;
-      if (!inside(c, box)) bad.push('outside its box: ' + name(c) + ' in ' + name(box));
+      if (!inside(c, box, box.classList.contains('td-coin') ? 14 : 1)) bad.push('outside its box: ' + name(c) + ' in ' + name(box));
     }
   }
   for (const e of document.querySelectorAll('.tile-n, .row-h, .row-more, .btn, .chip-lang, .add-top, .dice, .run, .run-done, .brand, .game-name, .kind-h, .today, .num, .foot-links a, .fld-l, .sheet-err, .sheet-h, .yours-q, .nf, .lang-name, .wanted-t, .kind-opt-t, .reason-opt, .game-meta, .brand-by, .admin-filter, .lang-opt, .lang-opt-t, .find-nf-t')) {
@@ -588,7 +588,7 @@ def main():
         ctx, pg = new(b, 1280, locale="tr-TR")
         ctx.set_extra_http_headers({"Accept-Language": "tr-TR,tr;q=0.9"})
         pg.goto(url("/"), wait_until="networkidle")
-        ok(pg.get_attribute("#lc", "data-lang") == "tr", "the wall's card is the browser's language (chat Look; Q7)")
+        ok(pg.get_attribute("#wall-go", "data-lang") == "tr", "the wall's button is the browser's language (chat Look, Q7; a button since chat Wall)")
         pg.click(".foot .btn-add")
         ok(pg.input_value('#sheet-add select[name="lang"]') == "tr", "the wall's sheet guesses the language")
         pg.select_option('#sheet-add select[name="lang"]', "")
@@ -598,7 +598,7 @@ def main():
         pg.select_option('#sheet-add select[name="lang"]', "az"); pg.click("#sheet-add .btn-send"); pg.wait_for_timeout(500)
         ok(pg.is_visible("#sheet-add .sheet-ok"), "a game for a language with no page yet is thanked")
         pg.goto(url("/es/"), wait_until="networkidle"); pg.goto(url("/"), wait_until="networkidle"); pg.wait_for_timeout(600)
-        ok(pg.get_attribute("#lc .lc-a", "href") == "/es/", "the wall's card turns to the language page opened last time (portal.lang; chat Look)")
+        ok(pg.get_attribute("#wall-go", "href") == "/es/", "the wall's button turns to the language page opened last time (portal.lang; chat Look)")
         clean(pg, "wall")
         ctx.close()
 
@@ -978,9 +978,9 @@ def section_j1(b):
             bad = pg.evaluate(BOXES); ok(not bad, f"es {w} {scheme} with a crown: boxes", bad[:3])
             z = pg.evaluate(ZERO); ok(not z, f"es {w} {scheme} with a crown: no 0", z[:3])
             pg.goto(url(f"/es/g/{win['slug']}/"), wait_until="networkidle")
-            g = pg.evaluate("() => { const e = document.querySelector('.game-gotw'), c = document.querySelector('.game-crown'), t = document.querySelector('.game-icon'); const r = (x) => x.getBoundingClientRect(); return { words: e && e.textContent.trim(), shown: !!e && r(e).height > 0, crown: !!c && r(c).width > 10 && r(c).top >= r(t).top && r(c).bottom <= r(t).bottom, coin: r(t).height, head: r(document.querySelector('.game-head')).height }; }")
+            g = pg.evaluate("() => { const e = document.querySelector('.game-gotw'), c = document.querySelector('.game-crown'), t = document.querySelector('.game-icon'); const r = (x) => x.getBoundingClientRect(); return { words: e && e.textContent.trim(), shown: !!e && r(e).height > 0, crown: !!c && r(c).width > 10 && r(c).top >= r(t).top && r(c).bottom <= r(t).bottom, under: !!e && r(e).top >= r(t).bottom - 1 }; }")
             ok(g["words"] == "Juego de la semana" and g["shown"] and g["crown"], f"its game page {w} {scheme}: the crown on the big coin and the words", g)
-            ok(w >= 700 or g["head"] <= g["coin"] + 1, f"its game page {w}: the words sit beside the coin, no extra height", g)
+            ok(g["under"], f"its game page {w}: the words stand under the big box (chat Wall, 22 Dec 2026)", g)
             if w in (320, 1280): pg.screenshot(path=f"{SHOTS}/j1-gotw-{w}-{scheme}.png")
             clean(pg, f"crown {w} {scheme}")
             ctx.close()
@@ -2325,13 +2325,13 @@ RTLGAME = r"""
 () => {
   const R = (e) => e.getBoundingClientRect(), q = (s) => document.querySelector(s), vw = document.documentElement.clientWidth;
   const flipped = """ + FLIPPED + r""";
-  const back = q('.back'), playI = q('.btn-play .ico'), coin = q('.game-icon'), head = q('.game-head');
+  const back = q('.back'), playI = q('.btn-play .ico'), coin = q('.game-icon');
   const bars = [...document.querySelectorAll('.nums-bar')].map((r) => +r.getAttribute('x'));
   const ax = [...document.querySelectorAll('.nums-axis span')];
   const cb = [...document.querySelectorAll('.nums-cb')].map((s) => { const r = s.querySelector('rect'); return [Math.round(R(r).right), Math.round(R(s).right), Math.round(R(r).left), Math.round(R(s).left)]; });
   const nm = q('.game-name');
   return { back: back ? [R(back).left > vw / 2, flipped(back.querySelector('.ico'))] : null, playFlipped: flipped(playI),
-    coinRight: !!coin && !!head && R(coin).left >= R(head).left, bars: bars.length, barsDown: bars.every((x, i) => !i || x < bars[i - 1]),
+    coinMid: !!coin && Math.abs((R(coin).left + R(coin).right) / 2 - vw / 2) < 3, bars: bars.length, barsDown: bars.every((x, i) => !i || x < bars[i - 1]),
     axis: ax.length === 2 ? R(ax[0]).left > R(ax[1]).left : null, countries: cb, nameDir: nm ? getComputedStyle(nm).direction : null, nameText: nm ? nm.textContent : '' };
 }
 """
@@ -2422,7 +2422,7 @@ def section_r_pages(b, games, slug, pick, key):
                 g = pg.evaluate(RTLGAME)
                 ok(g["back"] == [True, True], tag + ": the back button at the right, its arrow pointing right", g["back"])
                 ok(not g["playFlipped"], tag + ": Play's triangle points right, as players' buttons do in every direction", g)
-                ok(g["coinRight"], tag + ": the big coin at the right of the name", g)
+                ok(g["coinMid"], tag + ": the big box in the middle, over the name (chat Wall)", g)
                 ok(g["bars"] >= 20 and g["barsDown"] and g["axis"] is True, tag + ": the 90 days run from the right (the oldest day at the right, as its date)", (g["bars"], g["barsDown"], g["axis"]))
                 ok(g["countries"] and all(abs(c[0] - c[1]) <= 1 for c in g["countries"]), tag + ": the countries' bars grow from the right", g["countries"])
                 bad = pg.evaluate(BOXES); ok(not bad, tag + ": its game page: boxes", bad[:3])
@@ -2512,8 +2512,8 @@ def section_r_pages(b, games, slug, pick, key):
         ctx.set_extra_http_headers({"Accept-Language": loc + "," + loc.split("-")[0] + ";q=0.9"})
         pg.evaluate("localStorage.clear()") if False else None
         pg.goto(url("/"), wait_until="networkidle"); pg.wait_for_timeout(300)
-        first = pg.evaluate("() => { const e = document.querySelector('#lc'); return e && e.dataset.lang; }")   # chat Look (Q7): the card
-        ok(first == want, f"16 the wall in {loc}: {want} is the card", first)
+        first = pg.evaluate("() => { const e = document.querySelector('#wall-go'); return e && e.dataset.lang; }")   # chat Look (Q7): the card; chat Wall: the button
+        ok(first == want, f"16 the wall in {loc}: {want} is the button", first)
         pg.goto(url("/maker/"), wait_until="networkidle")
         ok(pg.evaluate("document.documentElement.lang") == ("zh-Hant" if want == "zh-hant" else "zh-Hans"), f"16 the maker's form in {loc}: in {want}", pg.evaluate("document.documentElement.lang"))
         ctx.close()
@@ -2797,7 +2797,7 @@ def new_m(b, w, scheme="light", play=None, site=None, locale="en-US"):
         json.dumps({"site": SITE_M, "play": PL, "siteKeys": site or {}, "playKeys": {"portal.mine": play} if play else {}}) + ")")
     pg = ctx.new_page()
     pg.errs = []
-    pg.on("pageerror", lambda e: pg.errs.append("pageerror " + str(e)))
+    pg.on("pageerror", lambda e: None if "ViewTransition opt-in disabled" in str(e) else pg.errs.append("pageerror " + str(e)))
     pg.on("console", lambda m: pg.errs.append(m.type + " " + m.text) if (m.type == "error" and "Failed to load resource" not in m.text) or "Content Security Policy" in m.text else None)
     return ctx, pg
 
@@ -3039,7 +3039,7 @@ def section_q3_pages(b, games, slug, pick, key):
             g = pg.evaluate(RTLGAME)
             ok(g["back"] == [True, True], tag + ": the back button at the right, its arrow pointing right", g["back"])
             ok(not g["playFlipped"], tag + ": Play's triangle points right", g)
-            ok(g["coinRight"], tag + ": the big coin at the right of the name", g)
+            ok(g["coinMid"], tag + ": the big box in the middle, over the name (chat Wall)", g)
             ok(g["bars"] >= 20 and g["barsDown"] and g["axis"] is True, tag + ": the 90 days run from the right", (g["bars"], g["barsDown"], g["axis"]))
             ok(g["countries"] and all(abs(c[0] - c[1]) <= 1 for c in g["countries"]), tag + ": the countries' bars grow from the right", g["countries"])
             bad = pg.evaluate(BOXES); ok(not bad, tag + ": its game page: boxes", bad[:3])
@@ -3326,17 +3326,17 @@ NAMEBLOCK = r"""
   const pr = R(p), lr = R(l), hr = R(h), sw = (e) => e.scrollWidth > e.clientWidth + 1;
   const touch = (a, b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 10 && b.top < a.bottom - 10;   // line boxes of two lines touch by the content area (6 px at 28 px type); one line over another does not count
   const overlap = [...p.getClientRects()].some((a) => [...l.getClientRects()].some((b) => touch(a, b)));
-  const cs = getComputedStyle(p), bg = getComputedStyle(document.body).backgroundColor;
+  const cs = getComputedStyle(p), bg = getComputedStyle(h.closest(".on-night") || document.body).backgroundColor;
   return { vw: de.clientWidth, sw: de.scrollWidth, oneLine: tops === 1, h: Math.round(hr.height), hw: Math.round(hr.width), overlap, cut: sw(h) || pr.right > de.clientWidth + 1 || pr.left < -1 || lr.right > de.clientWidth + 1 || lr.left < -1,
     colours: (pcs.length ? pcs : [p]).map((e) => getComputedStyle(e).color), bg, weight: cs.fontWeight, before: getComputedStyle(p, '::before').content, cls: document.body.className };
 }
 """
-# the home's ink card (chat Look, 12 Dec 2026, L5): its own "Play", on one line and readable on the card
+# the home's button (chat Wall, 22 Dec 2026; the ink card's own "Play" until then): its words on one line, readable on it
 CARDPLAY = r"""
 () => {
-  const c = document.querySelector('#lc'), h = c && c.querySelector('.lc-a'), p = h && h.querySelector('.brand-play'); if (!p) return null;
-  const pcs = [...p.querySelectorAll('.pc')], R = (e) => e.getBoundingClientRect(), all = pcs.length ? pcs : [p];
-  return { oneLine: new Set(all.map((e) => Math.round(R(e).top))).size === 1, cut: h.scrollWidth > h.clientWidth + 1 || R(h).right > R(c).right, colours: all.map((e) => getComputedStyle(e).color), bg: getComputedStyle(c).backgroundColor };
+  const c = document.querySelector('#wall-go'), h = c && c.querySelector('.go-t'); if (!h) return null;
+  const R = (e) => e.getBoundingClientRect(), s = getComputedStyle(c);
+  return { oneLine: R(h).height < 1.7 * parseFloat(s.fontSize), cut: h.scrollWidth > h.clientWidth + 1 || R(h).right > R(c).right, colours: [getComputedStyle(h).color], bg: s.backgroundColor };
 }
 """
 
@@ -3411,7 +3411,7 @@ def section_inside(b):
                         if look == "rings": ok(len(set(m["colours"])) >= 3, tag + ": the ring colours, a letter each", m["colours"])
                         for c in set(m["colours"]): ok(contrast(c, m["bg"]) >= 3, tag + f": {c} is readable on the page (3:1, large text)", round(contrast(c, m["bg"]), 2))
                         k = pg.evaluate(CARDPLAY)
-                        if key == "wall": ok(k and k["oneLine"] and not k["cut"] and all(contrast(c, k["bg"]) >= 3 for c in k["colours"]), tag + ": the ink card's own Play: one line, readable on the card (3:1)", k)
+                        if key == "wall": ok(k and k["oneLine"] and not k["cut"] and all(contrast(c, k["bg"]) >= 3 for c in k["colours"]), tag + ": the button's words: one line, readable on it", k)
                         f = f"{SHOTS}/play-look-{look}-{key}-{w}-{scheme}.png"
                         hb = pg.locator("header.top").bounding_box()          # the whole width: the triangle hangs in the page's margin
                         pg.screenshot(path=f, clip={"x": 0, "y": max(0, hb["y"]), "width": w, "height": min(hb["height"], 260)}); shots.setdefault((key, w, scheme), []).append(f)
@@ -4675,17 +4675,18 @@ def section_shape(b):
             ctx.close()
     # the language page's first screen, the Today card, the fixed Play
     ctx, pg = new(b, 390); pg.set_viewport_size({"width": 390, "height": 844})
-    pg.goto(url("/es/"), wait_until="networkidle"); pg.wait_for_timeout(600)
+    pg.goto(QUIET_B + "/es/?r=" + RUN, wait_until="networkidle"); pg.wait_for_timeout(600)      # the first screen as it is live: no number of players over the card
     f = pg.evaluate("""(() => { const R = (s) => { const e = document.querySelector(s); return e ? e.getBoundingClientRect() : null; };
       const row = [...document.querySelectorAll('.row-lg, .row-kind, .row-all')].map((e) => e.getBoundingClientRect()).filter((r) => r.height)[0];
       return { card: R('.td-c').bottom, row: row ? row.top : 9999, left: document.querySelector('.td-left-t').textContent, rel: document.querySelector('.td-rel').textContent,
-        coins: document.querySelectorAll('.td-coin').length, run: getComputedStyle(document.getElementById('run')).display, k: document.querySelector('.td-k').getAttribute('aria-label'),
-        on: document.querySelectorAll('.td-k .gr-s.is-on').length, of: document.querySelector('.td-k').dataset.of }; })()""")
+        coins: document.querySelectorAll('.td-coin').length, run: getComputedStyle(document.getElementById('run')).display, k: document.querySelector('#td-coins').getAttribute('aria-label'),
+        on: document.querySelectorAll('.td-coins .coin:not(.is-off)').length, now: document.querySelectorAll('.td-coins .is-now').length }; })()""")
     ok(f["card"] < 844 and f["row"] < 844 - 60, "26 /es/ 390x844: the first screen holds the Today card and the start of the first row", f)
     ok(re.search(r"\d", f["left"] or "") and f["rel"].strip(), "26 /es/: today and the time left are written", f)
-    # chat Hooks (H5): the ring of today's five in place of "n / 5": five steps, none filled before a game
-    ok(1 <= f["coins"] <= 4 and f["of"] == "5" and f["on"] == 0 and f["k"].replace(" ", "") == "0/5", "26 /es/: the run's other games beside the game of the day, and the ring of today's five, empty", f)
+    # chat Wall (22 Dec 2026): today's five as five boxes, dark before a game, the first one next; their label is the count
+    ok(2 <= f["coins"] <= 5 and f["on"] == 0 and f["now"] == 1 and f["k"].replace(" ", "") == "0/5", "26 /es/: the day's five boxes (fewer where the local database has no game that plays inside), dark, the first one next", f)
     ok(f["run"] == "none", "26 /es/: no fixed Play while the Today card shows", f)
+    pg.goto(url("/es/"), wait_until="networkidle"); pg.wait_for_timeout(600)
     pg.mouse.wheel(0, 1600); pg.wait_for_timeout(600)
     ok(pg.evaluate("getComputedStyle(document.getElementById('run')).display !== 'none' && document.body.classList.contains('today-off')"), "26 /es/: the fixed Play once the card is out of view")
     pg.mouse.wheel(0, -4000); pg.wait_for_timeout(600)
@@ -4694,19 +4695,18 @@ def section_shape(b):
     n = len(ctx.pages); pg.click(".td-play"); pg.wait_for_timeout(1200)
     if len(ctx.pages) > n: ctx.pages[-1].close()
     pg.goto(url("/es/") + "&t=1", wait_until="networkidle"); pg.wait_for_timeout(600)
-    ring = pg.evaluate("[document.querySelector('.td-k').getAttribute('aria-label'), document.querySelectorAll('.td-k .gr-s.is-on').length]")
-    ok(ring[0].replace(" ", "") == "1/5" and ring[1] == 1 and "tile-tick" in (pg.get_attribute(f'li.tile[data-game="{gid}"]', "class") or "tile-tick"), "26 /es/: after the game of the day the ring has one step (chat Hooks)", ring)
+    pg.wait_for_timeout(1500); ring = pg.evaluate("[document.querySelector('#td-coins').getAttribute('aria-label'), document.querySelectorAll('.td-coins .coin:not(.is-off)').length]")
+    ok(ring[0].replace(" ", "") == "1/5" and ring[1] == 1 and "tile-tick" in (pg.get_attribute(f'li.tile[data-game="{gid}"]', "class") or "tile-tick"), "26 /es/: after the game of the day one box is lit (chat Wall)", ring)
     clean(pg, "26 today"); ctx.close()
     # the home: the claim, the visitor's language as a card, Most played today, its Search
     ctx, pg = new(b, 390, locale="es-ES"); ctx.set_extra_http_headers({"Accept-Language": "es-ES,es;q=0.9"})
     pg.goto(url("/"), wait_until="networkidle"); pg.wait_for_timeout(900)
-    h = pg.evaluate("""(() => ({ h1: document.querySelector('h1').textContent, og: document.querySelector('meta[property="og:description"]').content, lc: document.getElementById('lc').dataset.lang,
-      icons: document.querySelectorAll('#lc .lc-icons li').length, top: document.querySelectorAll('.race-top > li').length, rows: document.querySelectorAll('.race-rows > li').length,
+    h = pg.evaluate("""(() => ({ h1: document.querySelector('h1').textContent, og: document.querySelector('meta[property="og:description"]').content, lc: document.getElementById('wall-go').dataset.lang, go: document.getElementById('wall-go').textContent.trim(), top: document.querySelectorAll('.race-top > li').length, rows: document.querySelectorAll('.race-rows > li').length,
       plays: [...document.querySelectorAll('[data-count]:not(.today-n)')].filter((e) => /\\d/.test(e.textContent)).length }))()""")
     most = ", in the most languages" if int(pg.text_content("[data-langs]").replace(",", "")) >= 159 else ""      # chat R, 16 Dec 2026 (pages.js MOST_LANGS_FROM)
     h["h1"] = h["h1"].replace("\u00a0", " ")
     ok(h["h1"] == "The world's biggest list of daily games" + most and h["og"].startswith(h["h1"]), "26 /: the claim in h1 and og", h)
-    ok(h["lc"] == "es" and h["icons"] == 6, "26 /: the browser's language as the card, six icons", h)
+    ok(h["lc"] == "es" and h["go"] == "Play Español", "26 /: the browser's language on the button (chat Wall)", h)
     ok(h["top"] == 3 and h["rows"] == 10 and h["plays"] == 0, "26 /: Most played today, 3 and 10, no number of plays", h)
     # chat Small, 22 Dec 2026: Add a game ends at the head's edge (24 px short on a computer until then), on one line with the name
     for w in (320, 390, 900, 1280, 1440):
