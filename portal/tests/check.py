@@ -104,8 +104,9 @@ Worker that shows numbers): the number of games on top of the wall (the sum of i
 in its three looks (warm, tri, rings: the class on <body>) on the wall and Play Español at 390 and 1280, light and dark, with pictures
 (play-look-<look>-<wall|es>-<w>-<scheme>.png and the three above one another in play-looks-*.png), and the name block in the 51 languages
 in every look at 320 (light and dark) and 1280, stretched too: "Play" whole on one line, nothing cut, the head no higher than before the
-looks, the ring colours readable (3:1); the game page's Play and small arrow in the 51 languages at 320, 390 and 1280 with and
-without the vote (one line, no more height, 44 px, the arrow named in the language), and stretched; the inside view with a stand-in
+looks, the ring colours readable (3:1); the game page's Play and small arrow in the open languages at 320, 390 and 1280 (one line, no
+more height, 44 px, the arrow named in the language; without the vote, which is out since 27 Nov 2026: chat Small, 22 Dec), with add to
+a list beside them as on a device that holds a list, and stretched; the inside view with a stand-in
 game page at 320, 390 and 1280, light and dark (one slim bar, the game under it, the page does not scroll, 44 px, the game works and keeps
 its own saved progress, the sandbox stops it taking the player off the page); a run with Next game. It plants four games and marks the
 local database's games as ones a page may frame, and takes both away at the end.
@@ -3320,7 +3321,7 @@ INSIDEVIEW = r"""
 NAMEBLOCK = r"""
 () => {
   const R = (e) => e.getBoundingClientRect(), q = (s) => document.querySelector(s), de = document.documentElement;
-  const h = q('.brand'), p = q('.brand-play'), l = q('.brand-lang'), pcs = [...document.querySelectorAll('.brand-play .pc')];
+  const h = q('.brand'), p = q('.brand-play'), l = q('.brand-lang'), pcs = [...h.querySelectorAll('.brand-play .pc')];   // the head's name only: the home's ink card has a Play of its own since chat Look, 12 Dec 2026 (CARDPLAY)
   const tops = new Set((pcs.length ? pcs : [p]).map((e) => Math.round(R(e).top))).size;
   const pr = R(p), lr = R(l), hr = R(h), sw = (e) => e.scrollWidth > e.clientWidth + 1;
   const touch = (a, b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 10 && b.top < a.bottom - 10;   // line boxes of two lines touch by the content area (6 px at 28 px type); one line over another does not count
@@ -3328,6 +3329,14 @@ NAMEBLOCK = r"""
   const cs = getComputedStyle(p), bg = getComputedStyle(document.body).backgroundColor;
   return { vw: de.clientWidth, sw: de.scrollWidth, oneLine: tops === 1, h: Math.round(hr.height), hw: Math.round(hr.width), overlap, cut: sw(h) || pr.right > de.clientWidth + 1 || pr.left < -1 || lr.right > de.clientWidth + 1 || lr.left < -1,
     colours: (pcs.length ? pcs : [p]).map((e) => getComputedStyle(e).color), bg, weight: cs.fontWeight, before: getComputedStyle(p, '::before').content, cls: document.body.className };
+}
+"""
+# the home's ink card (chat Look, 12 Dec 2026, L5): its own "Play", on one line and readable on the card
+CARDPLAY = r"""
+() => {
+  const c = document.querySelector('#lc'), h = c && c.querySelector('.lc-a'), p = h && h.querySelector('.brand-play'); if (!p) return null;
+  const pcs = [...p.querySelectorAll('.pc')], R = (e) => e.getBoundingClientRect(), all = pcs.length ? pcs : [p];
+  return { oneLine: new Set(all.map((e) => Math.round(R(e).top))).size === 1, cut: h.scrollWidth > h.clientWidth + 1 || R(h).right > R(c).right, colours: all.map((e) => getComputedStyle(e).color), bg: getComputedStyle(c).backgroundColor };
 }
 """
 
@@ -3401,6 +3410,8 @@ def section_inside(b):
                         if look == "warm": ok(int(m["weight"]) >= 700, tag + ": heavier", m["weight"])
                         if look == "rings": ok(len(set(m["colours"])) >= 3, tag + ": the ring colours, a letter each", m["colours"])
                         for c in set(m["colours"]): ok(contrast(c, m["bg"]) >= 3, tag + f": {c} is readable on the page (3:1, large text)", round(contrast(c, m["bg"]), 2))
+                        k = pg.evaluate(CARDPLAY)
+                        if key == "wall": ok(k and k["oneLine"] and not k["cut"] and all(contrast(c, k["bg"]) >= 3 for c in k["colours"]), tag + ": the ink card's own Play: one line, readable on the card (3:1)", k)
                         f = f"{SHOTS}/play-look-{look}-{key}-{w}-{scheme}.png"
                         hb = pg.locator("header.top").bounding_box()          # the whole width: the triangle hangs in the page's margin
                         pg.screenshot(path=f, clip={"x": 0, "y": max(0, hb["y"]), "width": w, "height": min(hb["height"], 260)}); shots.setdefault((key, w, scheme), []).append(f)
@@ -3452,14 +3463,20 @@ def section_inside(b):
                 ok(r["lines"] <= r["before"]["lines"] and r["h"] <= r["before"]["h"] + 1 and not r["over"], tag + ": the arrow adds no line and no height to Play and Save", r)
                 if lang in ("es", "ja", "ar", "pl") and w in (320, 1280) and scheme == "light": pg.screenshot(path=f"{SHOTS}/inside-game-{lang}-{w}.png")
                 if scheme == "light" and w in (320, 390):
+                    # the vote is out since 27 Nov 2026 (Khayyam: "for now just take it out"; README "The vote for the game of the week"): the live
+                    # site draws none, so after a play this week the row must be as before; section 21 looks at the vote itself (chat Small, 22 Dec)
                     mine_week(pg, [g["id"]]); pg.reload(wait_until="networkidle")
+                    pg.evaluate("() => { for (const e of document.querySelectorAll('.btn-vote')) e.remove(); }")
+                    after = pg.evaluate(GAMEROW)
+                    ok(after["lines"] == r["lines"] and after["h"] == r["h"] and not after["over"], tag + ": the row is the same after a play this week", [r, after])
+                    # a device that holds a list has add to a list there too: the row stays inside, its small buttons are equal circles of 44 px or more
+                    k = pg.evaluate("""() => { document.querySelector('.game-sp').hidden = false; const a = document.querySelector('.game-acts'), R = (e) => { const r = e.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height), r.right, r.left]; };
+                      return { over: a.scrollWidth > a.clientWidth + 1, vw: document.documentElement.clientWidth, sw: document.documentElement.scrollWidth, b: ['.btn-site', '.game-star', '.game-sp'].map((q) => R(a.querySelector(q))) }; }""")
+                    ok(not k["over"] and k["sw"] <= k["vw"] and all(x[0] == x[1] == k["b"][0][0] and x[0] >= 44 and x[2] <= k["vw"] and x[3] >= 0 for x in k["b"]), tag + ": with add to a list too: inside the screen, three equal circles", k)
+                    pg.evaluate("() => { document.querySelector('.game-sp').hidden = true; }")
+                    pg.evaluate(STRETCH); pg.evaluate("() => window.dispatchEvent(new Event('resize'))"); pg.wait_for_timeout(120)
                     r = pg.evaluate(GAMEROW)
-                    wraps = lang == "ka" and w < 360
-                    ok((r["lines"] <= r["before"]["lines"] or wraps) and r["h"] <= r["before"]["h"] + 1 + (60 if wraps else 0) and not r["over"], tag + ": with the vote showing, still no line and no height added", r)
-                    pg.evaluate(STRETCH); pg.evaluate("() => { for (const e of document.querySelectorAll('.vote-t')) e.textContent += e.textContent.slice(0, Math.ceil(e.textContent.length / 2)); }")
-                    pg.evaluate("() => window.dispatchEvent(new Event('resize'))"); pg.wait_for_timeout(120)
-                    r = pg.evaluate(GAMEROW)
-                    ok(not r["over"], tag + ": and with every word half as long again: nothing wider than the row (it may wrap, as the vote's own stress test says)", r)
+                    ok(not r["over"], tag + ": and with every word half as long again: nothing wider than the row (it may wrap)", r)
                 bad = pg.evaluate(BOXES); ok(not bad, tag + ": boxes", bad[:3])
                 clean(pg, tag)
                 ctx.close()
@@ -4691,6 +4708,17 @@ def section_shape(b):
     ok(h["h1"] == "The world's biggest list of daily games" + most and h["og"].startswith(h["h1"]), "26 /: the claim in h1 and og", h)
     ok(h["lc"] == "es" and h["icons"] == 6, "26 /: the browser's language as the card, six icons", h)
     ok(h["top"] == 3 and h["rows"] == 10 and h["plays"] == 0, "26 /: Most played today, 3 and 10, no number of plays", h)
+    # chat Small, 22 Dec 2026: Add a game ends at the head's edge (24 px short on a computer until then), on one line with the name
+    for w in (320, 390, 900, 1280, 1440):
+        pg.set_viewport_size({"width": w, "height": 844}); pg.wait_for_timeout(150)
+        t = pg.evaluate("""(() => { const R = (s) => document.querySelector(s).getBoundingClientRect(), h = R('.top-wall'), a = R('.top-wall .add-top'), n = R('.top-wall .brand'), q = R('.top-wall .q-b');
+          return { edge: h.right - a.right, line: (a.top + a.bottom) / 2 - (n.top + n.bottom) / 2, q: (a.top + a.bottom) / 2 - (q.top + q.bottom) / 2, gap: a.left - q.right }; })()""")
+        ok(abs(t["edge"]) < 0.6 and abs(t["line"]) < 1.1 and abs(t["q"]) < 0.6 and abs(t["gap"] - 8) < 0.6, f"26 / {w}: Add a game at the head's edge, on one line with the name and the ?", t)
+    pg.set_viewport_size({"width": 390, "height": 844})
+    # the share picture (chat Small): the address the page gives answers with a picture of the size it says
+    og = pg.evaluate("Object.fromEntries([...document.querySelectorAll('meta[property^=\"og:image\"]')].map((e) => [e.getAttribute('property'), e.content]))")
+    im = ctx.request.get(B + re.sub(r"^https?://[^/]+", "", og.get("og:image", "/none")))
+    ok(im.status == 200 and im.headers.get("content-type") == og.get("og:image:type") == "image/jpeg" and len(im.body()) < 150 * 1024, "26 /: the share picture answers, a JPEG under 150 KB", [og, im.status, im.headers.get("content-type"), len(im.body())])
     pg.fill(".wall-q", "portu"); pg.wait_for_timeout(400)
     ok(pg.evaluate("[...document.querySelectorAll('.wall-opts li')].filter((e) => !e.hidden && e.offsetParent).map((e) => e.dataset.lang).includes('pt')"), "26 /: the Search finds Português")
     # Q7: the Search field is dressed (no browser border), and the slim rows' names are never cut at 320 (one column under 400 px)

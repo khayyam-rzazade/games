@@ -288,9 +288,9 @@ test("L6. the place by today's plays (makers' games only), each tie; ▲ and ▼
 });
 
 /* ==== L7, L8 ==== */
-test("L7. Playdle: the new hubs, each once, and Alldle's number of 11 Dec", () => {
+test("L7. Playdle: the new hubs, each once, and Alldle's number, of 11 Dec or later", () => {
   for (const id of ["todaysdailies", "dlenow", "bestdaily", "dlearena", "wordel"]) assert.ok(HUBS.some((h) => h.id === id), id);
-  assert.equal(HUBS.find((h) => h.id === "alldle").n, 3618);
+  assert.ok(HUBS.find((h) => h.id === "alldle").n >= 3618);
   assert.ok(!HUBS.some((h) => /rdle\.me|likewordle/.test(h.url)), "not a list: left out");
 });
 

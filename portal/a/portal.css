@@ -534,7 +534,7 @@ img.tile-logo { background: var(--card); box-shadow: 0 0 0 1px var(--line); }
 .num-n { order: -1; font-size: 44px; font-weight: 200; line-height: 1; letter-spacing: -0.03em; }
 .num-w { font-size: 13px; color: var(--soft); margin-block-start: 4px; }
 .num-w:empty { display: none; }
-.game-acts { display: flex; gap: 12px; }
+.game-acts { display: flex; flex-wrap: wrap; gap: 12px; }   /* it wraps only where a language's word for Play leaves no room, so nothing runs off the screen (22 Dec 2026) */
 .btn-play { flex: 1 1 auto; min-block-size: 60px; font-size: 19px; }
 .btn-play:hover { opacity: .9; }
 .game-star { position: static; flex: none; inline-size: 60px; block-size: 60px; opacity: 1; color: var(--ink); border: 1.5px solid var(--line); border-radius: 999px; transition: border-color .15s var(--ease); }
@@ -1271,10 +1271,13 @@ a.in-q-a:hover .in-q-c, a.in-s-a:hover .in-s-c { transform: translateY(-1px); }
 @media (max-width: 459px) {
   .game-acts:has(> .game-sp:not([hidden])) { gap: 8px; }
   .game-acts:has(> .game-sp:not([hidden])) .btn-play { min-block-size: 52px; padding-inline: 14px; gap: 8px; font-size: 17px; }
-  .game-acts:has(> .game-sp:not([hidden])) .game-star, .game-acts:has(> .game-sp:not([hidden])) .game-sp { inline-size: 52px; block-size: 52px; }
-  .game-acts:has(> .game-sp:not([hidden])) .btn-site { inline-size: 44px; }
+  .game-acts:has(> .game-sp:not([hidden])) .game-star, .game-acts:has(> .game-sp:not([hidden])) .game-sp, .game-acts:has(> .game-sp:not([hidden])) .btn-site { inline-size: 48px; block-size: 48px; }   /* three equal circles; the arrow was a pill of 44 x 56 (22 Dec 2026) */
 }
 @media (max-width: 359px) { .game-acts:has(> .game-sp:not([hidden])) .btn-play .ico { display: none; } }
+/* Guarani's Play is one long word, "Eñembosarái", and the row ran off a 320 px screen (22 Dec 2026): there it goes without its triangle; with
+   add to a list beside it too, Play has the first line to itself */
+@media (max-width: 359px) { html:lang(gn) .game-acts:has(> .btn-site) .btn-play { padding-inline: 14px; } html:lang(gn) .game-acts:has(> .btn-site) .btn-play .ico { display: none; } }
+@media (max-width: 374px) { html:lang(gn) .game-acts:has(> .game-sp:not([hidden])) .btn-play { flex-basis: 100%; } html:lang(gn) .game-acts:has(> .game-sp:not([hidden])) .btn-play .ico { display: block; } }
 .game-acts:has(> .game-sp:not([hidden])):has(> .btn-vote:not([hidden])) { flex-wrap: wrap; }
 .tile-sp {
   position: absolute; inset-block-start: 2px; inset-inline-end: 42px; inline-size: 44px; block-size: 44px; border-radius: 999px;
@@ -1539,7 +1542,8 @@ body:has(dialog[open]) .run-x { display: none !important; }
 .td-coins { margin: 0; padding: 0; list-style: none; }
 
 /* ---- the wall (chat Look, L5): the name small, the claim, the two numbers, the visitor's language, Most played today ---- */
-.top-wall { grid-template-areas: "brand add"; row-gap: 0; padding-block: 20px 0; border-block-end: 0; }
+.top-wall { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "brand add"; row-gap: 0; padding-block: 20px 0; border-block-end: 0; }   /* two columns at every width: a third, empty one kept its gap on a computer, and Add a game stood 24 px short of the edge (22 Dec 2026) */
+@media (min-width: 900px) { .top-wall { padding-block-end: 14px; } .top-wall .add-top { margin-block-end: 0; } }   /* the name and the buttons on one line, as on a phone; what is under them stays where it was */
 .top-wall .brand { font-size: 22px; }
 .claim { margin-block-start: 26px; font-size: 31px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.12; text-wrap: balance; max-inline-size: 18em; }
 .wall-nums { display: flex; align-items: stretch; margin-block-start: 18px; max-inline-size: 420px; }
@@ -1950,7 +1954,7 @@ button.in-fin:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px
    empty and as wide as nothing), so nothing else in the head moves by a pixel. Where that line is full to its end ("Logicers yapımı #6" at
    320 px) it stands at the end of the name's first line (.is-up), or, where that is full too, a little nearer to the text (.is-near): portal.js
    fitQ, which also shows it, once, in its place ==== */
-.q-b { flex: none; display: inline-flex; align-items: center; justify-content: center; inline-size: 44px; block-size: 44px; padding: 0; border: 1.5px solid var(--line); border-radius: 999px; background: none; color: var(--ink); transition: border-color .15s var(--ease); }
+.q-b { flex: none; display: inline-flex; align-items: center; justify-content: center; inline-size: 44px; block-size: 44px; padding: 0; border: 1.5px solid var(--line); border-radius: 999px; background: none; color: var(--ink); -webkit-tap-highlight-color: transparent; transition: border-color .15s var(--ease); }   /* no tap colour: on Android it flashed a pale square around the small ring */
 .q-b:hover { border-color: var(--ink); }
 .q-b[aria-busy="true"] { opacity: .5; }
 .q-i { inline-size: 20px; block-size: 20px; stroke-width: 2.3; }
@@ -1958,7 +1962,7 @@ button.in-fin:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px
 html:lang(he) .q-i, html:lang(yi) .q-i { transform: none; }
 .top-wall .brand-box { justify-self: start; }              /* the name's own width: the "?" has the rest of its place in the grid */
 .top-wall .q-b { grid-area: brand; justify-self: end; margin-inline-end: -8px; }
-@media (min-width: 900px) { .top-wall .q-b { align-self: end; margin-block-end: 14px; margin-inline-end: -16px; } }
+@media (min-width: 900px) { .top-wall .q-b { margin-inline-end: -16px; } }
 .top-acts .q-b { display: none; }
 .top-lang .brand-box { position: relative; }
 .top-lang .top-acts { position: relative; z-index: 1; }   /* where the two meet, the tap is the button's */

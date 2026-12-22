@@ -94,6 +94,12 @@ export const HUBS = [
     line: "A short list with a daily checklist kept without an account, filters by minutes and a browser extension.",
     tags: ["Daily checklist", "Minutes per game", "Extension"],
     list: { how: "A form on the site.", link: "https://bestdaily.games/submit/", label: "Submit a game" } },
+  /* 22 Dec 2026: Daily List asked by mail and was opened. GamePebbles asked too and is not added: a player for six games of other
+     makers, with no way for a maker to list one. */
+  { id: "dailylist", name: "Daily List", url: "https://dailylist.games/", n: 48, unit: "games",
+    line: "Daily games with the minutes each one takes, and a short guide that names what its editors liked less.",
+    tags: ["Minutes per game", "Guides", "Checked by hand"],
+    list: { how: "Free form, your email needed. New games are tried every week; featured places are on offer.", link: "https://dailylist.games/submit", label: "Submit a game" } },
   { id: "dlearena", name: "DLE Arena", url: "https://dlearena.com/", n: 59, unit: "games",
     line: "A directory of daily puzzles with a daily game of its own, Arena Rank.",
     tags: ["Own daily game"],

@@ -108,6 +108,10 @@ If it stops half-way, the same command again goes on: what is already there is n
   on the Words page, which keeps `seo.words_d`.
 - **Titles and trail (chat Trail, 6 Dec 2026):** a language page's title is `{seo.daily} · {page name}`, a kind page's the first part of `seo.kind.<kind>` (up to its colon) and ` · {page name}` while it fits in 60 characters (`kindTitle` in `pages.js`; no colon, or the Words page: as before); JSON-LD: WebSite on the wall only, a BreadcrumbList on kind and game pages (`test/test_trail.mjs`).
 - **Links (chat Links, 6 Dec 2026):** a kind has real pages `/<lang>/<kind>/2/`, `/3/` … of `KIND_MAX` (60) games each in the API's order (More is a link that `portal.js` still takes over; page 1 alone keeps Logicers' own tiles; `/1/` goes to the kind, a page past the end is a 404; each page is in the language's sitemap); a game page shows the four games that follow it in the kind; the games that play inside Play (`insideOf`) come first in `rowOrder`, the inside page's rail and the dice (`DICE_INSIDE_MIN`); claim links are `nofollow` (`test/test_links.mjs`).
+- **The share picture (22 Dec 2026):** a link to the home, a language, a kind (its pages 2, 3 … too) or a topic shows one large picture in a
+  chat and on X: `portal/a/share.jpg`, 1200 x 630, under 150 KB. Its only words are "Play" and "Logicers", so it serves every language
+  (`pages.js SHARE`, `ogPic`; a game's page keeps its own). `scripts/share.py` draws it. A new one: put it in place, then `npm run stamp`
+  (`test/test_small.mjs`).
 - **Game pages are indexed** and every listed game's page is in its language's sitemap (`db.js indexable`). Hidden, dead and
   rejected games answer 410 with `noindex`; the inside page and the maker's page stay `noindex`.
 - **IndexNow:** `vars.INDEXNOW_KEY` in `wrangler.jsonc` (public by design; the Worker answers it at `/<key>.txt`). Every night
@@ -820,7 +824,7 @@ Pages (HTML, rendered by the Worker, cached at the edge 5 minutes; the numbers c
 | Path | Page |
 |---|---|
 | `/` | the wall: "{games} games in {languages} languages" (the sum and the count of its tiles, a link to the race), Play Logicers, today's players in every language, the race's first eight coins (More: `/langs/`), one tile per open language |
-| `/<lang>/` | Play Español: today's players (from 1), Yours (filled on the device), From Logicers (where Logicers lacks the language: the English games, one line, The Club first), one row per kind (12 tiles, then More), Wanted |
+| `/<lang>/` | Play Español: today's players (from 1), Yours (filled on the device), From Logicers (where Logicers lacks the language: the English games, one line, The Club first), one row per kind (the most games first, Other last: `pages.js kindOrder`, which the search, today's run and the game of the day read too; 12 tiles, then More), Wanted |
 | `/<lang>/<topic>/` | a topic's games (chat Topics: English only, from 12 listed games; see Topics), paged as the kinds |
 | `/<lang>/<kind>/` | Logicers' games of that kind first (two where they are English), then every game of one kind (`words numbers maps knowledge music screen sport other`); none: 404 |
 | `/<lang>/g/<slug>/` | one game (indexed and in its language's sitemap since 29 Nov 2026; before, only a claimed game with the maker's own line and a logo; a claimed game shows its players by day for 90 days and by country); taken off (hidden, dead, rejected): 410 |

@@ -16,6 +16,7 @@ import { fileURLToPath } from "node:url";
 import { env, get, importGames, seedGames, one, resetBrakes, setNow, WEB, page, _test } from "./lib.mjs";
 import * as CHECK from "../src/check.js";
 import * as DB from "../src/db.js";
+import { HUBS } from "../src/playdle.js";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const A_DIR = path.join(ROOT, "..", "..", "portal", "a");
@@ -144,7 +145,8 @@ test("3. Playdle: our own row says what the wall says today (games and languages
   assert.match(ours, /a page for each of 3 languages, written in that language\./);
   assert.match(ours, /<li>3 languages<\/li>/);
   assert.ok(!/51 languages|1,028/.test(ours), "not the numbers of 29 November");
-  assert.match(t, /<li class="pdl-item" id="alldle">[\s\S]*?<p class="pdl-n"><b>3,618<\/b> <span>games<\/span><\/p>/, "another hub: as checked (11 Dec 2026, chat Look)");
+  const n = HUBS.find((h) => h.id === "alldle").n.toLocaleString("en-US");      // the number is checked again now and then (playdle.js PDL_CHECKED): read there, not written here (22 Dec 2026)
+  assert.match(t, new RegExp(`<li class="pdl-item" id="alldle">[\\s\\S]*?<p class="pdl-n"><b>${n}</b> <span>games</span></p>`), "another hub: as checked");
 });
 
 /* ---- 4 ---- */

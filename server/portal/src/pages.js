@@ -131,7 +131,7 @@ import { SHOT, shotUrl } from "./shots.js";
 import { descOf } from "./how.js";
 
 /* the static files under /a/, with the start of their SHA-256 as a stamp (npm run stamp writes this line; a test checks it) */
-export const ASSET = { css: "/a/portal.css?v=b2217dd9fb", js: "/a/portal.js?v=9fdaeda083", admin: "/a/admin.js?v=82d554b49f", icons: "/a/icons.svg?v=ebdcc8a7cb", icon: "/a/icon.svg?v=adb3f8129b", maker: "/a/maker.js?v=4461855858", space: "/a/space.js?v=f712eb6dc1", spaceCss: "/a/space.css?v=303febdbe5", day: "/a/day.js?v=9ef5412101", intro: "/a/intro.js?v=ea1961eedb", introCss: "/a/intro.css?v=b6ae36b449" };
+export const ASSET = { css: "/a/portal.css?v=5062e9f504", js: "/a/portal.js?v=9fdaeda083", admin: "/a/admin.js?v=82d554b49f", icons: "/a/icons.svg?v=ebdcc8a7cb", icon: "/a/icon.svg?v=adb3f8129b", maker: "/a/maker.js?v=4461855858", space: "/a/space.js?v=f712eb6dc1", spaceCss: "/a/space.css?v=303febdbe5", day: "/a/day.js?v=9ef5412101", intro: "/a/intro.js?v=ea1961eedb", introCss: "/a/intro.css?v=b6ae36b449", share: "/a/share.jpg?v=4b46e4f478" };
 /* how many tiles a row shows before More (the rest is on the kind page) */
 export const ROW_MAX = 12;
 /* how many tiles a kind page shows before its More button (portal.js asks /api/<lang>/games for the rest): full lines at
@@ -242,6 +242,11 @@ function englishLine(lang, key) {
    Arabic and Persian digits for no digit at all; a 4-digit number was cut on a phone by 2 px. */
 export const numCls = (s) => { const n = [...String(s)].length; return n >= 7 ? " n7" : n === 6 ? " n6" : n === 5 ? " n5" : ""; };
 
+/* Play's one share picture (portal/a/share.jpg, 22 Dec 2026): the name before the wall of coins; its only words are "Play" and
+   "Logicers", so it serves every language. A new picture: the same size, under 150 KB, then npm run stamp */
+export const SHARE = { w: 1200, h: 630 };
+const ogPic = (url, size, alt) => `<meta property="og:image" content="${esc(url)}">\n<meta property="og:image:type" content="image/jpeg">\n<meta property="og:image:width" content="${size.w}">\n<meta property="og:image:height" content="${size.h}">\n<meta property="og:image:alt" content="${esc(alt)}">\n<meta name="twitter:image" content="${esc(url)}">`;
+
 /* ---- the document ---- */
 function doc(o) {
   const lang = o.lang || "en", l = LANG.get(lang);
@@ -261,9 +266,10 @@ function doc(o) {
     o.desc ? `<meta property="og:description" content="${esc(o.desc)}">` : "",
     o.canonical ? `<meta property="og:url" content="${esc(o.canonical)}">` : "",
     o.image ? `<meta property="og:image" content="${esc(o.image)}">` : "",
-    /* a game's picture (chat Passport, 17 Dec 2026, P4; o.shot, its address): a link shared in a chat shows the game, large */
-    o.shot ? `<meta property="og:image" content="${esc(o.shot)}">\n<meta property="og:image:type" content="image/jpeg">\n<meta property="og:image:width" content="${SHOT.w}">\n<meta property="og:image:height" content="${SHOT.h}">\n<meta property="og:image:alt" content="${esc(o.title)}">\n<meta name="twitter:image" content="${esc(o.shot)}">` : "",
-    `<meta name="twitter:card" content="${o.shot ? "summary_large_image" : "summary"}">`,
+    /* a link shared in a chat shows a large picture: a game's own (chat Passport, 17 Dec 2026, P4; o.shot, its address), or Play's one
+       picture (o.share, 22 Dec 2026) on the home, the language, the kind and the topic pages */
+    o.shot ? ogPic(o.shot, SHOT, o.title) : o.share ? ogPic(o.share, SHARE, "Play Logicers") : "",
+    `<meta name="twitter:card" content="${o.shot || o.share ? "summary_large_image" : "summary"}">`,
     `<link rel="icon" href="${ASSET.icon}" type="image/svg+xml">`,
     `<link rel="preload" href="/a/fonts/geologica-latin.v1.woff2" as="font" type="font/woff2" crossorigin>`,
     `<link rel="stylesheet" href="${ASSET.css}">`,
@@ -874,9 +880,11 @@ ${kinds.map((k) => `<li><button class="wanted-k" type="button" data-open="sheet-
 </ul>
 </section>`;
 }
-/* the kinds that have games, by how many they hold (ties in the fixed order of 2.7) */
+/* the kinds that have games, by how many they hold (ties in the fixed order of 2.7); Other last, however many it holds (22 Dec 2026:
+   on /en/ it stood first of all). The page's rows, the search, today's run and the game of the day's 30 all read this order. */
 export function kindOrder(byKind) {
-  return KINDS.filter((k) => byKind[k].length).sort((a, b) => byKind[b].length - byKind[a].length || KINDS.indexOf(a) - KINDS.indexOf(b));
+  const end = (k) => (k === "other" ? 1 : 0);
+  return KINDS.filter((k) => byKind[k].length).sort((a, b) => end(a) - end(b) || byKind[b].length - byKind[a].length || KINDS.indexOf(a) - KINDS.indexOf(b));
 }
 
 /* ---- the sheets ---- */
@@ -1090,7 +1098,7 @@ ${rowRace(d)}
 </main>
 ${footer(d)}
 ${sheetAdd(d)}`;
-  return doc({ lang: "en", cls: "pl-wall", title: "Play Logicers", canonical: d.site + "/", desc: claim + ": words, numbers, maps and more, one page for each language.",
+  return doc({ lang: "en", cls: "pl-wall", title: "Play Logicers", canonical: d.site + "/", share: d.site + ASSET.share, desc: claim + ": words, numbers, maps and more, one page for each language.",
     jsonld: graph([itemList("Play Logicers", langs.map((l) => ({ url: d.site + "/" + l.code + "/", name: pageName(l.code) }))), webSite(d)]),
     body, data: pageData(d, { langs: langs.map((l) => l.code), card: d.card ? d.card.code : "", intro: introLoad("en", d.card && d.card.day, { langs: L.length, games: total }) }) });
 }
@@ -1138,7 +1146,7 @@ ${sheetFind(d)}
 ${tplTile(d)}`;
   const lists = [itemList(word(d.lang, "from_logicers"), d.lgRow.map((g) => ({ url: g.url, name: g.name })))]
     .concat(kinds.map((k) => itemList(word(d.lang, "cat." + k), byRow[k].slice(0, ROW_MAX).map((g) => ({ url: gameUrl(d, g), name: g.name })))));
-  return doc({ lang: d.lang, cls: "pl-lang", title: word(d.lang, "seo.daily") + " · " + name, canonical: d.site + "/" + d.lang + "/",
+  return doc({ lang: d.lang, cls: "pl-lang", title: word(d.lang, "seo.daily") + " · " + name, canonical: d.site + "/" + d.lang + "/", share: d.site + ASSET.share,
     desc: withMore(d.lang, "seo.desc", word(d.lang, "seo.desc").replace("{lang}", endonym), d.anyNotDaily), jsonld: graph(lists), body,
     data: pageData(d, { lgLang: d.lgLang, me: meOf(d), sp: spLoad(d.lang), gotd: gotd ? gotd.id : "", runN: RUN_N, day: dayLoad(d), intro: introLoad(d.lang, d.day, d.play || { langs: (d.open || []).length, games: 0 }) }) });
 }
@@ -1202,7 +1210,7 @@ ${tplTile(d)}`;
   /* the title says the searched words first (chat Trail, 6 Dec 2026): the kind's line up to its colon, see kindTitle; the trail
      (BreadcrumbList) follows the list in the @graph, its names as the page shows them (the heading's kind name, the head's page name) */
   return doc({ lang: d.lang, cls: "pl-kind", title: sw ? head + " · " + name + pageNo(pg) : kindTitle(d.lang, d.kind, name, pg),
-    canonical: d.site + kpath(pg), desc: sw ? withMore(d.lang, "seo.words_d", word(d.lang, "seo.words_d"), any) : withMore(d.lang, "seo.kind." + d.kind, word(d.lang, "seo.kind." + d.kind), any),
+    canonical: d.site + kpath(pg), share: d.site + ASSET.share, desc: sw ? withMore(d.lang, "seo.words_d", word(d.lang, "seo.words_d"), any) : withMore(d.lang, "seo.kind." + d.kind, word(d.lang, "seo.kind." + d.kind), any),
     jsonld: graph([itemList(head, shown.map((g) => ({ url: gameUrl(d, g), name: g.name })), from),
       breadcrumb([{ name: "Play Logicers", url: d.site + "/" }, { name, url: `${d.site}/${d.lang}/` }].concat(pg > 1 ? [{ name: cat, url: d.site + kpath(1) }, { name: String(pg) }] : [{ name: cat }]))]), body,
     data: pageData(d, { kind: d.kind, lgLang: d.lgLang, me: meOf(d), sp: spLoad(d.lang) }) });
@@ -1236,7 +1244,7 @@ ${runFix(L)}
 ${sheetAdd(d)}
 ${sheetFind(d)}
 ${tplTile(d)}`;
-  return doc({ lang: L, cls: "pl-kind pl-topic", title: topicTitle(L, t, pname, pg), canonical: d.site + tpath(pg), desc: line,
+  return doc({ lang: L, cls: "pl-kind pl-topic", title: topicTitle(L, t, pname, pg), canonical: d.site + tpath(pg), share: d.site + ASSET.share, desc: line,
     jsonld: graph([itemList(name, shown.map((g) => ({ url: gameUrl(d, g), name: g.name })), from),
       breadcrumb([{ name: "Play Logicers", url: d.site + "/" }, { name: pname, url: `${d.site}/${L}/` }].concat(pg > 1 ? [{ name, url: d.site + tpath(1) }, { name: String(pg) }] : [{ name }]))]),
     body, data: pageData(d, { topic: t, lgLang: d.lgLang, me: meOf(d), sp: spLoad(d.lang) }) });
