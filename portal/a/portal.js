@@ -588,6 +588,11 @@
     if (daysKnown(tag)) { try { return new Intl.DateTimeFormat(tag, DAY_O).format(when); } catch (e) { /* digits */ } }
     return String(D.dp || "d/m").replace(/[dm]/g, function (c) { return fmt(c === "d" ? when.getUTCDate() : when.getUTCMonth() + 1); });
   }
+  function daysText(a, b, tag) {                            // the days from a to b, "16–22 Dec" (pages.js daysText)
+    var x = new Date(a + "T12:00:00Z"), y = new Date(b + "T12:00:00Z");
+    if (daysKnown(tag)) { try { return new Intl.DateTimeFormat(tag, DAY_O).formatRange(x, y); } catch (e) { /* the two days */ } }
+    return dayText(x, tag) + " – " + dayText(y, tag);
+  }
   function unitsKnown(tag) {
     if (unitsOk !== null) return unitsOk;
     try {
@@ -2044,7 +2049,7 @@
     fmt: fmt, wordN: wordN, withN: withN, fold: fold, foldGame: foldGame, rankOf: rankOf, ringOf: ringOf, readMine: readMine, saveMine: saveMine,
     paintStars: paintStars, paintTicks: paintTicks, post: post, SAFE: SAFE, GAME_ID: GAME_ID, INSIDE: INSIDE, KIND_OK: KIND_OK, openOf: openOf,
     runNext: runNext, yoursIds: yoursIds, readLists: readLists, saveLists: lsSave, readCache: readCache, keepCache: keepCache, spMosaic: spMosaic,
-    spCoin: spCoin, letters: letters, paintLists: paintLists, paintSpAdd: paintSpAdd, hold: function (on) { held = !!on; }, drawBars: drawBars, dayText: dayText, mePush: mePush, played: played };
+    spCoin: spCoin, letters: letters, paintLists: paintLists, paintSpAdd: paintSpAdd, hold: function (on) { held = !!on; }, drawBars: drawBars, dayText: dayText, daysText: daysText, mePush: mePush, played: played };
 
   /* ---- stars, comments and the ring of today's five (chat Hooks, 12 Dec 2026; claude/play-shape-11dec.md H1-H3, H5) ---- */
   var RF = null;
@@ -2296,7 +2301,7 @@
   /* ---- Score: the result a game copied (chat Score, S2, S4; server/portal/src/results.js) ----
      Paste reads the clipboard on the tap; where that is refused, missing or empty, the field opens to paste into. The text goes to the
      Worker only when it names this game, so whatever else the clipboard holds never leaves the device. Back come what was read, the place
-     as a % and the day in 7 bars. The device keeps the value it read (not the text), for its own bar and the day's picture: portal.res =
+     as a % and the last 7 days in 7 bars. The device keeps the value it read (not the text), for its own bar and the day's picture: portal.res =
      { <game>: { d: the UTC day, t: the device's day, k, v, s: as it is written } }. */
   /* names: from here (src/results.js holds the same lines) */
   function namesGame(text, name, url, own) {
@@ -2338,7 +2343,7 @@
     v.textContent = j.say ? said(j.say) : ""; v.hidden = !j.say;
     $(".rs-say", dlg).hidden = false;
     bt.textContent = typeof j.better === "number" ? (W["res.better"] || "").replace("{p}", pct(j.better)) : ""; bt.hidden = !bt.textContent;
-    if (bars) drawBars($(".rb-l", rb), bars, j.me);
+    if (bars) { drawBars($(".rb-l", rb), bars, j.me); $(".rb-h", rb).textContent = daysText(j.from, j.day, D.ot || TAG); }
     rb.hidden = !bars;
   }
   function rsField() {                                      // the field in the button's place
@@ -2374,7 +2379,7 @@
       rsBusy(false);
       if (!j || !j.ok) { if (j && (j.e === "not" || j.e === "big")) rsNot(); else rsErr("busy"); return; }
       if (j.k) {
-        var o = readObj("portal.res"), old = dayBack(2);
+        var o = readObj("portal.res"), old = dayBack(7);
         Object.keys(o).forEach(function (x) { if (!o[x] || !(o[x].t > old)) delete o[x]; });
         o[D.game] = { d: j.day, t: localDay(), k: j.k, v: j.v, s: j.say };
         put("portal.res", JSON.stringify(o));
@@ -2420,9 +2425,10 @@
       v.appendChild(r); li.appendChild(n); li.appendChild(doc.createTextNode(" ")); li.appendChild(p); li.appendChild(v); ol.appendChild(li);
     });
   }
-  function paintChart() {                                   // on a game's page: the bar of this device's own result of that day
-    var c = $("#res-c"), r = c && resOf(c.getAttribute("data-game"), c.getAttribute("data-day"));
+  function paintChart() {                                   // on a game's page: the bar of this device's own last result, of one of those days
+    var c = $("#res-c"), r = c && resOf(c.getAttribute("data-game"));
     if (!c) return;
+    if (r && !(r.d >= c.getAttribute("data-from") && r.d <= c.getAttribute("data-day"))) r = null;
     $$(".rb-i", c).forEach(function (li) {
       var me = !!r && r.k === c.getAttribute("data-k") && r.v >= +li.getAttribute("data-a") && r.v < +li.getAttribute("data-b");
       li.classList.toggle("is-me", me);

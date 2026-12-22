@@ -19,7 +19,8 @@ CREATE TABLE IF NOT EXISTS games (
   hits INTEGER NOT NULL DEFAULT 0, block TEXT, off_at INTEGER, maker_id TEXT, claimed_at INTEGER, line_by TEXT,
   tell_n INTEGER NOT NULL DEFAULT 0, pic TEXT, told_at INTEGER, frame INTEGER, frame_off INTEGER NOT NULL DEFAULT 0, frame_at TEXT,
   daily INTEGER, pic_by TEXT, icon_at INTEGER, icon_off INTEGER NOT NULL DEFAULT 0, rate_n INTEGER NOT NULL DEFAULT 0,
-  rate_sum INTEGER NOT NULL DEFAULT 0, back INTEGER, mins INTEGER, res_kind TEXT, shot TEXT, shot_off INTEGER NOT NULL DEFAULT 0);
+  rate_sum INTEGER NOT NULL DEFAULT 0, back INTEGER, mins INTEGER, res_kind TEXT, shot TEXT, shot_off INTEGER NOT NULL DEFAULT 0,
+  how TEXT, how_at INTEGER);
 
 CREATE UNIQUE INDEX IF NOT EXISTS games_url ON games (lang, norm);
 

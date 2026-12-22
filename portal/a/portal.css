@@ -1753,6 +1753,8 @@ img.ov.ov.ov-out { display: none; }
 .game-fact-rate .ico { fill: var(--c3); stroke: var(--c3); stroke-width: 1.5; }
 .game-fact-v { font-weight: 600; }
 .game-fact .gc-mins { font-size: inherit; line-height: inherit; color: inherit; }
+/* how it plays, in two to four sentences (how.js, 22 Dec 2026) */
+.game-how { max-inline-size: 36em; font-size: 16px; line-height: 1.55; color: var(--soft); overflow-wrap: anywhere; }
 .game-at { margin-block: -12px -10px; min-inline-size: 0; }
 .game-site { display: inline-flex; align-items: center; gap: 8px; min-block-size: 44px; max-inline-size: 100%; border-radius: 8px; font-size: 14px; color: var(--soft); transition: color .15s var(--ease); }
 .game-site .ico { flex: none; inline-size: 16px; block-size: 16px; stroke-width: 1.8; }

@@ -21,6 +21,6 @@ export const PAGE_SET = ["play_word", "by", "seo.lede", "add", "search", "dice",
   "from_logicers", "more", "new", "top", "mine", "star", "streak_n", "passport", "run", "run_done", "td.today", "tomorrow", "learn", "today_n", "total_n",
   "cat.words", "cat.numbers", "cat.maps", "cat.knowledge", "cat.music", "cat.screen", "cat.sport", "cat.other", "wanted",
   "f.link", "f.first", "f.kind", "f.daily", "f.name", "f.email", "f.optional", "f.send", "f.thanks", "f.e_link", "f.e_here", "f.e_busy",
-  "play", "open_site", "anytime", "back", "report", "c.comment", "res.better", "res.today", "res.not", "yours_q", "claim", "nf", "about",
+  "play", "open_site", "anytime", "back", "report", "c.comment", "res.better", "res.not", "yours_q", "claim", "nf", "about",
   "seo.daily", "seo.desc", "seo.more", "seo.words_t", "seo.words_d",
   "seo.kind.words", "seo.kind.numbers", "seo.kind.maps", "seo.kind.knowledge", "seo.kind.music", "seo.kind.screen", "seo.kind.sport", "seo.kind.other"];

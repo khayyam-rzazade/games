@@ -136,7 +136,8 @@ export const SCHEMA = [
      hits INTEGER NOT NULL DEFAULT 0, block TEXT, off_at INTEGER, maker_id TEXT, claimed_at INTEGER, line_by TEXT,
      tell_n INTEGER NOT NULL DEFAULT 0, pic TEXT, told_at INTEGER, frame INTEGER, frame_off INTEGER NOT NULL DEFAULT 0, frame_at TEXT,
      daily INTEGER, pic_by TEXT, icon_at INTEGER, icon_off INTEGER NOT NULL DEFAULT 0, rate_n INTEGER NOT NULL DEFAULT 0,
-     rate_sum INTEGER NOT NULL DEFAULT 0, back INTEGER, mins INTEGER, res_kind TEXT, shot TEXT, shot_off INTEGER NOT NULL DEFAULT 0)`,
+     rate_sum INTEGER NOT NULL DEFAULT 0, back INTEGER, mins INTEGER, res_kind TEXT, shot TEXT, shot_off INTEGER NOT NULL DEFAULT 0,
+     how TEXT, how_at INTEGER)`,
   `CREATE UNIQUE INDEX IF NOT EXISTS games_url ON games (lang, norm)`,
   `CREATE UNIQUE INDEX IF NOT EXISTS games_slug ON games (lang, slug) WHERE slug IS NOT NULL`,
   `CREATE INDEX IF NOT EXISTS games_rows ON games (status, lang, kind)`,
@@ -242,7 +243,9 @@ export const MIGRATE = [["games", "block", "TEXT"], ["games", "off_at", "INTEGER
   /* how a game's pasted results are read: tries, time or points (chat Score, 16 Dec 2026; results.js); NULL until its first five say */
   ["games", "res_kind", "TEXT"],
   /* the game's picture (chat Passport, 17 Dec 2026; shots.js): the h of the one shown, and 1 once it was taken off */
-  ["games", "shot", "TEXT"], ["games", "shot_off", "INTEGER NOT NULL DEFAULT 0"]];
+  ["games", "shot", "TEXT"], ["games", "shot_off", "INTEGER NOT NULL DEFAULT 0"],
+  /* how a game plays, in a few sentences, and when that was written (22 Dec 2026; how.js) */
+  ["games", "how", "TEXT"], ["games", "how_at", "INTEGER"]];
 async function migrate(env) {
   const have = {};
   for (const [t, c, type] of MIGRATE) {

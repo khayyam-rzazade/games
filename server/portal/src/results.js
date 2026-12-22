@@ -1,12 +1,12 @@
 /* Play Logicers — results (chat Score, 16 Dec 2026; claude/play-best-14dec.md S3, S4). Daily games copy a small text when they end
    ("Worldle #1060 3/6"). A player pastes it after the game (the sheet on Next game, portal.js), Play reads one value from it and says
    how it stands among today's: no other list reads results.
-     POST /api/result { game, id, text }   -> { say, k, v, day, better, bars, me } or e: bad | nogame | not | busy
+     POST /api/result { game, id, text }   -> { say, k, v, day, from, better, bars, me } or e: bad | nogame | not | busy
                                  say     what was read, "3/6", "X/6", "2:46", "85%" (digits 0-9), or null where the text names the game and
                                          holds nothing Play can read (then nothing is kept, and the rest is not there)
-                                 better  how many in 100 of the day's players this result beats, or null
-                                 bars    the day in 7 bars [{ l, p, a, b }]: l the label, p the %, a and b the values it holds (a <= v < b)
-                                 me      the index of this result's bar      better, bars and me: only from RES.min results that day
+                                 better  how many in 100 of the results of the last RES.days days (from to day) this one beats, or null
+                                 bars    those days in 7 bars [{ l, p, a, b }]: l the label, p the %, a and b the values it holds (a <= v < b)
+                                 me      the index of this result's bar      better, bars and me: only from RES.min results in those days
    The rules.
      The text      must name the game, its name (case, accents, spaces and marks ignored; what stands in brackets at its end is ours) or
                    its site's host, else "not". One of Logicers' own: its name or its own address. The device asks the same before it
@@ -22,14 +22,15 @@
                    same device pasting again that day replaces its value.
      One address   at most RATE.perNet new devices a game and day count (stars.js; a school: three), by a keyed hash in `nets`, emptied
                    nightly; past it the place is told all the same and nothing is kept. A robot, or no PORTAL_KEY: the same.
-     Shown         only a % and a place, never how many (Khayyam, 21 Nov and 14 Dec 2026), and only from RES.min results that day. */
+     Shown         only a % and a place, never how many (Khayyam, 21 Nov and 14 Dec 2026), and only from RES.min results in the last
+                   RES.days days. Until 22 Dec 2026 it was one day's: no game had ten in a day (Khayyam: count the last 7 days). */
 import { json, bad, utcDay, dayAdd, brake, mac, hashReady, deviceOk, isRobot, netHash } from "./util.js";
 import { one, all, run, st, NET, netStmt, changed } from "./db.js";
 import { RATE } from "./stars.js";
 import { resultOf } from "./spaces.js";
 import { fold } from "./search.js";
 
-export const RES = { min: 10, keep: 30, settle: 5, bars: 7, fail: 1e6, chars: 4000, lines: 120 };   // fail: "X", worse than any number of tries
+export const RES = { min: 10, days: 7, keep: 30, settle: 5, bars: 7, fail: 1e6, chars: 4000, lines: 120 };   // fail: "X", worse than any number of tries
 const END = 1e6;                                                        // the open end of a day's bars: no value reaches it but a fail
 export const RES_KINDS = ["tries", "time", "points"];
 const GAME = /^[a-z0-9-]{1,40}$/;
@@ -167,10 +168,10 @@ export function parseResult(text, game) {
   return (c.v ? valueOf(c.v, game) : null) || { k: null };
 }
 
-/* ---- the day: rows [{ v, n }] of one game and day, all of its kind ---- */
+/* ---- the last days: rows [{ v, n }] of one game, all of its kind ---- */
 const sum = (rows) => rows.reduce((s, r) => s + r.n, 0);
 const beats = (k, a, b) => (k === "points" ? a > b : a < b);
-/* how many in 100 of the day's players a value beats, itself among them; null under RES.min, and where it beats nobody */
+/* how many in 100 of the results a value beats, itself among them; null under RES.min, and where it beats nobody */
 export function betterThan(rows, k, v) {
   const n = sum(rows);
   return n < RES.min ? null : Math.floor(100 * sum(rows.filter((r) => beats(k, v, r.v))) / n) || null;
@@ -183,7 +184,7 @@ function quantile(rows, q) {
 }
 const STEPS = { tries: [1, 2, 3, 4, 5, 10, 15, 20, 25, 30, 40, 50, 75, 100, 150, 200, 300, 500, 1000, 2000], points: [1, 2, 5, 10, 15],
   time: [5, 10, 15, 20, 30, 45, 60, 90, 120, 180, 240, 300, 600, 900, 1800, 3600, 7200, 14400] };
-/* the day in 7 bars. Tries: six for the tries and the last for a fail, 1 to 6 where that holds them, else in even steps. Time: even steps
+/* the results in 7 bars. Tries: six for the tries and the last for a fail, 1 to 6 where that holds them, else in even steps. Time: even steps
    from the fastest. Points: even steps down from the best. The far end, where a few are far off (a game left open), is one open bar */
 export function barsOf(rows, k) {
   const n = sum(rows), N = RES.bars;
@@ -211,7 +212,8 @@ export function barsOf(rows, k) {
   return out.map((x) => ({ l: x.l, p: Math.round(100 * x.n / n), a: x.a, b: x.b }));
 }
 const barAt = (bars, v) => (bars ? bars.findIndex((b) => v >= b.a && v < b.b) : -1);
-const dayRows = (env, game, day) => all(env, "SELECT v, COUNT(*) AS n FROM results WHERE game = ? AND day = ? GROUP BY v", game, day);
+const fromDay = (day) => dayAdd(day, 1 - RES.days);                      // the first of the last RES.days days, today among them
+const lastRows = (env, game, k, day) => all(env, "SELECT v, COUNT(*) AS n FROM results WHERE game = ? AND k = ? AND day >= ? GROUP BY v", game, k, fromDay(day));
 
 /* ---- POST /api/result ---- */
 export async function result(env, req, b) {
@@ -240,10 +242,10 @@ export async function result(env, req, b) {
       if (!kind) kind = await settle(env, g.id);
     }
   }
-  const out = { ok: true, say: r.say, k: r.k, v: r.v, day, better: null, bars: null, me: null };
+  const out = { ok: true, say: r.say, k: r.k, v: r.v, day, from: fromDay(day), better: null, bars: null, me: null };
   if (kind === r.k) {
-    let rows = await dayRows(env, g.id, day);
-    if (!kept) rows = rows.concat([{ v: r.v, n: 1 }]);                 // not counted: its place among the day's all the same
+    let rows = await lastRows(env, g.id, kind, day);
+    if (!kept) rows = rows.concat([{ v: r.v, n: 1 }]);                 // not counted: its place among them all the same
     out.bars = barsOf(rows, kind);
     if (out.bars) { out.better = betterThan(rows, kind, r.v); out.me = barAt(out.bars, r.v); }
   }
@@ -258,18 +260,18 @@ async function settle(env, game) {
   return k;
 }
 
-/* ---- the chart on a game's page and on the maker's form: today's bars, or yesterday's where today has fewer than RES.min -> { day, k, bars }
-   or null. One read for many games (ids, at most 90 a query: D1 binds 100) ---- */
+/* ---- the chart on a game's page and on the maker's form: the results of the last RES.days days in 7 bars -> { from, day, k, bars } or null
+   (under RES.min). One read for many games (ids, at most 90 a query: D1 binds 100) ---- */
 export async function chartsOf(env, ids) {
-  const day = utcDay(), was = dayAdd(day, -1), out = {}, by = {};
+  const day = utcDay(), from = fromDay(day), out = {}, by = {};
   for (let i = 0; i < ids.length; i += 90) {
     const part = ids.slice(i, i + 90);
-    for (const r of await all(env, `SELECT r.game, r.day, r.k, r.v, COUNT(*) AS n FROM results r JOIN games g ON g.id = r.game AND g.res_kind = r.k
-       WHERE r.game IN (${part.map(() => "?").join(",")}) AND r.day >= ? GROUP BY r.game, r.day, r.v`, ...part, was)) ((by[r.game] = by[r.game] || {})[r.day] = by[r.game][r.day] || []).push(r);
+    for (const r of await all(env, `SELECT r.game, r.k, r.v, COUNT(*) AS n FROM results r JOIN games g ON g.id = r.game AND g.res_kind = r.k
+       WHERE r.game IN (${part.map(() => "?").join(",")}) AND r.day >= ? GROUP BY r.game, r.v`, ...part, from)) (by[r.game] = by[r.game] || []).push(r);
   }
-  for (const id of Object.keys(by)) for (const x of [day, was]) {
-    const rows = by[id][x], bars = rows && barsOf(rows, rows[0].k);
-    if (bars) { out[id] = { day: x, today: x === day, k: rows[0].k, bars }; break; }
+  for (const id of Object.keys(by)) {
+    const bars = barsOf(by[id], by[id][0].k);
+    if (bars) out[id] = { from, day, k: by[id][0].k, bars };
   }
   return out;
 }

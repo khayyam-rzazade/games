@@ -1,5 +1,7 @@
 # Six newer page-set words in 21 languages (chat Q6, 18 Dec 2026)
 
+**22 Dec 2026:** Khayyam counts the last 7 days, so "today" went from `res.better` in every file and the key `res.today` is gone. The table below shows the older lines.
+
 Khayyam asked chat Q6 to translate the six keys that the 21 languages of waves W5a and W5b still showed in English: `tomorrow`, `learn`, `passport`, `res.better`, `res.today`, `res.not`. Claude wrote them from its own knowledge; Wiktionary could not be reached. Each file keeps the page set in its order (`passport` after `streak_n`, `tomorrow` and `learn` after `td.today`, the three `res.*` after `c.comment`), every length within `words-tail.md`, `{p}` once in `res.better`, and a full stop only in `res.not` (Odia and Burmese end with their own sentence mark). `npm test`: 478 tests, 477 pass, 1 skipped.
 
 ## For a native reader first

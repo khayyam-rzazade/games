@@ -23,8 +23,8 @@ export const SEED = path.join(HERE, "..", "seed");
 /* a tag file's name: tags-<lang>-<n>.json (or tags-<lang>.json); the language is the game's */
 export const TAG_FILE = /^tags-([a-z]{2,3}(?:-[a-z]+)?)(?:-\d+)?\.json$/;
 export const PART = 200;
-/* a game seed of seed/ (the import's): every .json but the tag files, which sit beside them (import.mjs and the seed tests skip them) */
-export const isGameSeed = (f) => f.endsWith(".json") && !/^tags-/.test(path.basename(f));
+/* a game seed of seed/ (the import's): every .json but the tag files and the texts (how.mjs), which sit beside them (import.mjs and the seed tests skip them) */
+export const isGameSeed = (f) => f.endsWith(".json") && !/^(?:tags|how)-/.test(path.basename(f));
 
 /* every tag file of a folder, in name order */
 export function tagFiles(dir) {
@@ -84,7 +84,7 @@ export async function send(entries, to, key) {
   return { sent: entries.length, set, tags, skipped };
 }
 
-function ask(q) {
+export function ask(q) {
   return new Promise((resolve) => {
     const rl = readline.createInterface({ input: process.stdin, output: process.stdout, terminal: true });
     rl._writeToOutput = (s) => { if (s.includes(q)) rl.output.write(s); };

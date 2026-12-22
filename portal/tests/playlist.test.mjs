@@ -174,14 +174,15 @@ try {
   const paste = async (pg, text) => { await pg.evaluate((t) => navigator.clipboard.writeText(t), text); await pg.locator("#sheet-rate [data-rs-paste]").click(); await pg.waitForTimeout(500); };
   const sheet = (pg) => pg.evaluate(() => { const d = document.querySelector("#sheet-rate"), vis = (x) => !!x && x.getClientRects().length > 0, q = (s) => d.querySelector(s), r = d.getBoundingClientRect();
     return { open: d.open, read: d.classList.contains("is-read"), say: vis(q(".rs-v")) ? q(".rs-v").textContent : "", better: vis(q(".rs-better")) ? q(".rs-better").textContent : "", not: vis(q('.rs-err[data-e="not"]')),
-      bars: vis(q(".rs-rb")) ? [...d.querySelectorAll(".rb-i")].map((x) => x.querySelector(".rb-n").textContent + (x.classList.contains("is-me") ? "*" : "")) : [], stars: vis(q(".rs-s")), next: vis(q(".rs-next")), share: vis(q(".rs-share")), dice: vis(q(".rs-dice")), tm: vis(q(".rs-tm")),
+      h: vis(q(".rs-rb")) ? q("#rs-rb-h").textContent : "", bars: vis(q(".rs-rb")) ? [...d.querySelectorAll(".rb-i")].map((x) => x.querySelector(".rb-n").textContent + (x.classList.contains("is-me") ? "*" : "")) : [], stars: vis(q(".rs-s")), next: vis(q(".rs-next")), share: vis(q(".rs-share")), dice: vis(q(".rs-dice")), tm: vis(q(".rs-tm")),
       small: [...d.querySelectorAll("button, a, textarea")].filter(vis).map((x) => x.getBoundingClientRect()).filter((b) => b.width < 43.5 || b.height < 43.5).length, side: d.scrollWidth - d.clientWidth, off: r.left < -1 || r.right > innerWidth + 1 || r.top < -1 }; });
   await paste(A.page, "my password is hunter22");
   let sc = await sheet(A.page);
   check("Score: a text that does not name the game is not sent; the sheet says so", sc.not && !sc.read && asked.length === 0, [sc, asked]);
   await paste(A.page, "Flag Hunt #9 3/6\n🟨⬛🟩\n🟩🟩🟨\n🟩🟩🟩");
   sc = await sheet(A.page);
-  check("Score: the game's result: what was read, the place, 7 bars with its own marked", sc.read && sc.say === "3/6" && sc.better === "Better than 72% of players today" && sc.bars.join(" ") === "1 2 3* 4 5 6 X" && !sc.not, sc);
+  check("Score: the game's result: what was read, the place, 7 bars with its own marked", sc.read && sc.say === "3/6" && sc.better === "Better than 72% of players" && sc.bars.join(" ") === "1 2 3* 4 5 6 X" && !sc.not, sc);
+  check("Score: the last 7 days' dates over the bars, no words", /^[A-Z][a-z]{2} \d{1,2}(, \d{4})?\s?–\s?([A-Z][a-z]{2} )?\d{1,2}(, \d{4})?$/.test(sc.h), sc.h);
   check("Score: every tap 44 px, nothing off the sheet", sc.small === 0 && sc.side <= 0 && !sc.off, sc);
   check("Score: the device keeps the value, not the text", await A.page.evaluate(() => { const r = JSON.parse(localStorage.getItem("portal.res")), k = Object.keys(r); return k.length === 1 && r[k[0]].s === "3/6" && !/🟩|#9/.test(JSON.stringify(r)); }));
   await A.page.screenshot({ path: path.join(SHOTS, "phone-390-result.png") });

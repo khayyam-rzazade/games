@@ -58,6 +58,8 @@
           -> { set, skipped: [{ i, e }] }: each game's own icon, as scripts/icons.mjs --send fetched it from its site
      POST /admin/shots  { key, shots: [{ id, data }] }   (admin key; at most 40 a call; chat Passport, 17 Dec 2026; shots.js shotsSave)
           -> { set, skipped: [{ i, e }] }: each game's picture, as scripts/shots.mjs --send took it
+     POST /admin/how    { key, games: [{ slug, how, lang? }] }   (admin key; at most 200 a call; 22 Dec 2026; how.js howSave)
+          -> { set, same, skipped: [{ i, e }] }: how a game plays, in a few sentences, for its page; scripts/how.mjs --send
      POST /admin/tags   { key, games: [{ url, tags: [topic, ...], lang? }] }   (admin key; at most 500 a call; chat Topics, 6 Dec 2026)
           -> { set, tags, skipped: [{ i, e }] }: a game's topics (topics.js), by its address in its language (lang, "en" when none);
           what scripts/tags.mjs --send reads from seed/tags-<lang>-*.json. Each entry sets the game's topics to exactly its list (an
@@ -86,6 +88,7 @@ import { commentCards, commentOpen, commentAct, gameGoneStmts } from "./stars.js
 import { RES_KINDS, resKindStmts } from "./results.js";
 import { backGoneStmts } from "./back.js";
 import { studioAct } from "./studio_in.js";
+import { howSave } from "./how.js";
 
 export const ACTIONS = ["list", "reject", "leave", "show", "edit", "done", "hide", "delete", "nocrown", "pic_ok", "pic_no", "pic_off", "shot_off", "shot_on", "told", "frame_off", "frame_on"];
 export const ADMIN_ONLY = ["hide", "delete", "nocrown", "told", "frame_off", "frame_on"];
@@ -455,6 +458,13 @@ export async function adminPic(env, req, b) {
   return json({ ok: true, data: "data:" + p.type + ";base64," + btoa(bin) });
 }
 
+/* POST /admin/how (22 Dec 2026): how a game plays, for its page (how.js howSave) */
+export async function adminHow(env, req, b) {
+  const who = await role(env, req, b);
+  if (who instanceof Response) return who;
+  if (who !== "admin") return bad("admin_only", 403);
+  return howSave(env, b);
+}
 /* POST /admin/shots (chat Passport, 17 Dec 2026): each game's picture, as scripts/shots.mjs --send took it (shots.js shotsSave) */
 export async function adminShots(env, req, b) {
   const who = await role(env, req, b);

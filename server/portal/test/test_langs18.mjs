@@ -35,7 +35,7 @@ test("1. npm run langs sends every game checked since the day in package.json, a
   const day = (/^node scripts\/import\.mjs --since (\d{4}-\d\d-\d\d)$/.exec(s) || [])[1];
   assert.ok(day, "package.json: " + s);
   const want = [];
-  for (const f of fs.readdirSync(path.join(ROOT, "seed")).filter((x) => x.endsWith(".json") && !x.startsWith("tags-")))
+  for (const f of fs.readdirSync(path.join(ROOT, "seed")).filter((x) => x.endsWith(".json") && !/^(tags|how)-/.test(x)))
     for (const g of JSON.parse(fs.readFileSync(path.join(ROOT, "seed", f), "utf8"))) if ((g.checked || "") >= day) want.push(g.lang + " " + g.url);
   const r = await run(["--since", day]);
   assert.equal(r.code, 0, r.out);

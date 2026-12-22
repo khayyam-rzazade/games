@@ -38,7 +38,7 @@ export async function indexNowUrls(env, site, since) {
   if (opened.length) add(site + "/");
   for (const r of opened) add(`${site}/${r.code}/`);
   const games = await all(env, `SELECT lang, slug, kind, status FROM games WHERE source <> 'logicers' AND slug IS NOT NULL
-     AND (listed_at > ? OR claimed_at > ? OR off_at > ?) ORDER BY lang, slug`, since, since, since);
+     AND (listed_at > ? OR claimed_at > ? OR off_at > ? OR how_at > ?) ORDER BY lang, slug`, since, since, since, since);
   for (const g of games) {
     if (!open.has(g.lang)) continue;
     add(`${site}/${g.lang}/`);

@@ -272,10 +272,10 @@
     }
     return box;
   }
-  /* how the game's players did (chat Score, 16 Dec 2026; claude/play-best-14dec.md S4): the same 7 bars as on its page, today's, or
-     yesterday's under the date; only a %, never how many. portal.js draws them (window.PL.drawBars), as in the sheet after a game */
+  /* how the game's players did (chat Score, 16 Dec 2026; claude/play-best-14dec.md S4): the same 7 bars as on its page, the last
+     7 days', under their dates; only a %, never how many. portal.js draws them (window.PL.drawBars), as in the sheet after a game */
   function resPart(c) {
-    var box = el("section", "rb maker-res"), h = el("h3", "rb-h", c.today ? w("res.today") : window.PL.dayText(new Date(c.day + "T12:00:00Z"), D.ot || D.tag || "en")), ol = el("ol", "rb-l");
+    var box = el("section", "rb maker-res"), h = el("h3", "rb-h", window.PL.daysText(c.from, c.day, D.ot || D.tag || "en")), ol = el("ol", "rb-l");
     ol.setAttribute("role", "list"); ol.setAttribute("dir", "ltr");
     window.PL.drawBars(ol, c.bars);
     box.appendChild(h); box.appendChild(ol);

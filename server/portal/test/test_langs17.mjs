@@ -76,7 +76,7 @@ test("2. H5's seeds: every file goes in whole, each language opens under its own
   }
   /* what is live, chat R's import and this one: one game of each language with a seed file is enough to open it */
   const open = new Map();
-  for (const f of fs.readdirSync(path.join(ROOT, "seed")).filter((x) => x.endsWith(".json") && !x.startsWith("tags-"))) for (const g of seed(f.slice(0, -5))) if (!open.has(g.lang)) open.set(g.lang, g);
+  for (const f of fs.readdirSync(path.join(ROOT, "seed")).filter((x) => x.endsWith(".json") && !/^(tags|how)-/.test(x))) for (const g of seed(f.slice(0, -5))) if (!open.has(g.lang)) open.set(g.lang, g);
   for (const c of IMPORT) open.delete(c);
   await importGames(e, [...open.values()]);
   const w = (await get(e, "/?r=2")).text, n = +/data-langs>([^<]+)</.exec(w)[1];

@@ -7,7 +7,7 @@ import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import { env, get, call, importGames, seedGames, one, rows, resetBrakes, setNow, device, freshIp, admin, worker, ctx, A, R, NOW, SITE, _test } from "./lib.mjs";
-import { gotdOf, gotdDraw, gotdPool, nextOf, dayNumber, GOTD_POOL, RUN_N } from "../src/pages.js";
+import { gotdOf, gotdDraw, gotdPool, nextOf, dayNumber, dayText, daysText, GOTD_POOL, RUN_N } from "../src/pages.js";
 import { gotdNight, GOTD, MIDNIGHT } from "../src/gotd.js";
 import { RES, parseResult, barsOf, betterThan, clockText, resultsNight } from "../src/results.js";
 import { resultOf } from "../src/spaces.js";
@@ -135,7 +135,7 @@ test("S3. the list's cleaner reads a longer text for Score and refuses no word o
 test("S3. POST /api/result keeps the value alone: a keyed hash of the day, the device and the game; never the text; the same device replaces its own", async () => {
   const e = await setup(3), g = await gameOf(e, "Game es 1"), id = device();
   const r = await paste(e, g.id, "Game es 1 #7 4/6\n⬛🟩⬛⬛🟨", { id });
-  assert.deepEqual(r.json, { ok: true, say: "4/6", k: "tries", v: 4, day: TODAY, better: null, bars: null, me: null }, "one result: its value, no place, no word about few");
+  assert.deepEqual(r.json, { ok: true, say: "4/6", k: "tries", v: 4, day: TODAY, from: dayOf(T0 - 6 * DAY), better: null, bars: null, me: null }, "one result: its value, no place, no word about few");
   let all = await rows(e, "SELECT * FROM results");
   assert.equal(all.length, 1);
   assert.deepEqual(Object.keys(all[0]).sort(), ["d", "day", "game", "k", "v"]);
@@ -176,10 +176,12 @@ test("S3. one address counts at most RATE.perNet new devices a game and day; pas
   assert.ok(!net.includes(ip), "the address is never kept");
 });
 const day10 = ["1/6", "2/6", "3/6", "3/6", "4/6", "4/6", "4/6", "5/6", "X/6"];
-test("S3, S4. the place as a % and the day in 7 bars, only from 10 results that day; never how many", async () => {
+test("S3, S4. the place as a % and the last 7 days in 7 bars, only from 10 results in them; never how many", async () => {
   const e = await setup(2), g = await gameOf(e, "Game es 1");
   for (const x of day10) { const r = (await paste(e, g.id, "Game es 1 " + x)).json; assert.deepEqual([r.better, r.bars, r.me], [null, null, null], "fewer than 10: nothing"); }
+  setNow(T0 + 6 * DAY);                                    // Khayyam, 22 Dec 2026: the last 7 days count, not one
   const r = (await paste(e, g.id, "Game es 1 3/6")).json;
+  assert.deepEqual([r.from, r.day], [TODAY, dayOf(T0 + 6 * DAY)], "six days later the first nine still count");
   assert.equal(r.better, 50, "better than the five of ten with more tries (4, 4, 4, 5, X)");
   assert.deepEqual(r.bars.map((b) => [b.l, b.p]), [["1", 10], ["2", 10], ["3", 30], ["4", 30], ["5", 10], ["6", 0], ["X", 10]]);
   assert.equal(r.me, 2);
@@ -190,6 +192,10 @@ test("S3, S4. the place as a % and the day in 7 bars, only from 10 results that 
   /* the first five settled the kind; a text of another kind is read no more */
   assert.equal((await one(e, "SELECT res_kind FROM games WHERE id = ?", g.id)).res_kind, "tries");
   assert.equal((await paste(e, g.id, "Game es 1 in 2:46")).json.say, null);
+  setNow(T0 + 7 * DAY); resetBrakes();
+  const late = (await paste(e, g.id, "Game es 1 2/6")).json;
+  assert.deepEqual([late.better, late.bars], [null, null], "the eighth day: the first nine are out, three are left");
+  setNow(T0);
 });
 test("S3. games.res_kind is the majority of the first five; what was read another way goes; the queue's card changes it", async () => {
   const e = await setup(2), g = await gameOf(e, "Game es 1"), kind = async () => (await one(e, "SELECT res_kind FROM games WHERE id = ?", g.id)).res_kind;
@@ -335,23 +341,23 @@ test("S2. the tap reads the clipboard; refused, missing or empty: the field; wha
 });
 
 /* ==== S4: the chart on the pages ==== */
-test("S4. a game's page shows today's bars, or yesterday's under the date while today has fewer than 10, or none; the maker's form too; never how many", async () => {
+test("S4. a game's page shows the last 7 days' bars under their dates, or none while they hold fewer than 10; the maker's form too; never how many", async () => {
   const e = await setup(3), g = await gameOf(e, "Game es 1"), page = async () => { const t = (await get(e, `/es/g/${g.slug}/?z=${Math.random()}`)).text, m = /<section class="rb rb-game"[\s\S]*?<\/section>/.exec(t); return m ? m[0] : null; };
   for (const x of day10) await paste(e, g.id, "Game es 1 " + x);
   assert.equal(await page(), null, "nine: nothing, and no word about it");
   await paste(e, g.id, "Game es 1 3/6");
   const c = await page();
-  assert.match(c, new RegExp(`id="res-c" data-game="${g.id}" data-day="${TODAY}" data-k="tries" aria-labelledby="h-res"`));
-  assert.match(c, /<h2 class="rb-h" id="h-res" lang="en">Today on Play<\/h2>/);
+  assert.match(c, new RegExp(`id="res-c" data-game="${g.id}" data-from="${dayOf(T0 - 6 * DAY)}" data-day="${TODAY}" data-k="tries" aria-labelledby="h-res"`));
+  assert.match(c, /<h2 class="rb-h" id="h-res" dir="auto">10\s?[–-]\s?16 dic<\/h2>/, "dates, no words");
   const li = [...c.matchAll(/<li class="rb-i( is-0)?" data-a="(-?[\d.]+)" data-b="([\d.]+)"><span class="rb-n">([^<]+)<\/span> <b class="rb-p">([^<]+)<\/b><svg class="rb-v" height="(\d+)"/g)].map((m) => [m[4], m[5].replace(/\s/g, " "), +m[6], !!m[1]]);
   assert.deepEqual(li.map((x) => [x[0], x[1]]), [["1", "10 %"], ["2", "10 %"], ["3", "30 %"], ["4", "30 %"], ["5", "10 %"], ["6", "0 %"], ["X", "10 %"]], "each bar its label and its %");
   assert.deepEqual(li.map((x) => x[2]), [25, 25, 76, 76, 25, 2, 25], "as tall as its %"); assert.equal(li[5][3], true);
   assert.doesNotMatch(c.replace(/data-[a-z]+="[^"]*"/g, ""), /\bstyle=|players|jugador/);
-  setNow(T0 + DAY);
-  const y = await page();
-  assert.match(y, /<h2 class="rb-h" id="h-res"><time datetime="2026-12-16">16 dic<\/time><\/h2>/, "yesterday's, under its date"); assert.match(y, new RegExp(`data-day="${TODAY}"`));
-  setNow(T0 + 2 * DAY); assert.equal(await page(), null, "older: none");
+  setNow(T0 + 6 * DAY); assert.match(await page(), /id="h-res" dir="auto">16\s?[–-]\s?22 dic</, "six days later they still count");
+  setNow(T0 + 7 * DAY); assert.equal(await page(), null, "a week later: none");
   setNow(T0);
+  /* a language Intl lacks has the two dates in digits */
+  assert.equal(daysText("jbo", "2026-12-10", "2026-12-16"), "10/12 – 16/12"); assert.equal(dayText("jbo", "2026-12-10T12:00:00Z"), "10/12");
   /* Arabic writes its own digits; the bars run left to right in every script */
   await importGames(e, seedGames("ar", 1)); const a = await one(e, "SELECT * FROM games WHERE lang = 'ar' AND source = 'seed'");
   for (const x of day10.concat("3/6")) await paste(e, a.id, a.name + " #7 " + x);
@@ -362,7 +368,8 @@ test("S4. a game's page shows today's bars, or yesterday's under the date while 
   await e.DB.prepare("INSERT INTO makers (id, slug, name, key_hash, made) VALUES ('m1', 'ana', 'Ana', ?, ?)").bind(await keyHash(e, "maker", key), T0).run();
   await e.DB.prepare("UPDATE games SET maker_id = 'm1', claimed_at = ? WHERE id IN (?, ?)").bind(T0, g.id, h.id).run();
   const mine = (await call(e, "POST", "/api/maker", { key })).json.games, of = (id) => mine.find((x) => x.id === id).chart;
-  assert.deepEqual([of(g.id).day, of(g.id).today, of(g.id).k, of(g.id).bars.map((b) => b.p)], [TODAY, true, "tries", [10, 10, 30, 30, 10, 0, 10]]);
+  assert.deepEqual([of(g.id).from, of(g.id).day, of(g.id).k, of(g.id).bars.map((b) => b.p)], [dayOf(T0 - 6 * DAY), TODAY, "tries", [10, 10, 30, 30, 10, 0, 10]]);
+  assert.match(read("portal/a/maker.js"), /window\.PL\.daysText\(c\.from, c\.day,/);
   assert.equal(of(h.id), null, "a game with none");
   assert.match(read("portal/a/maker.js"), /if \(g\.chart && window\.PL && window\.PL\.drawBars\) a\.appendChild\(resPart\(g\.chart\)\);/);
   assert.match(JS, /drawBars: drawBars, dayText: dayText, /);
@@ -443,12 +450,13 @@ test("S6. at five the card says Tomorrow and the time left beside tomorrow's coi
 /* ==== S7 and the words ==== */
 test("S7. About says what is read, what is kept and for how long, and that the place is a %", async () => {
   const e = await setup(1), t = (await get(e, "/about/")).text, p = /<p class="about-p" id="results">([\s\S]*?)<\/p>/.exec(t);
-  assert.ok(p); for (const x of [/any other text never leaves it/, /keep only that value/, /deleted after 30 days/, /never keep the text/, /share, \u201cBetter than 64% of players today\u201d/, /only once 10 people/]) assert.match(p[1], x);
+  assert.ok(p); for (const x of [/any other text never leaves it/, /keep only that value/, /deleted after 30 days/, /never keep the text/, /share, \u201cBetter than 64% of players\u201d/, /only once 10 results were pasted for the game in the last 7 days/]) assert.match(p[1], x);
   const md = read("server/portal/README.md"); assert.match(md, /^## Score \(chat Score, 16 Dec 2026/m); assert.match(md, /`results`, the value read from a pasted result[\s\S]{0,160}30 days, never the text/);
 });
-test("the four new words: in en.json and the page set; no other new one; a page without them shows English, marked so", async () => {
-  const NEW = { tomorrow: "Tomorrow", "res.better": "Better than {p} of players today", "res.today": "Today on Play", "res.not": "That's not this game's result." };
+test("the three new words: in en.json and the page set; no other new one; a page without them shows English, marked so", async () => {
+  const NEW = { tomorrow: "Tomorrow", "res.better": "Better than {p} of players", "res.not": "That's not this game's result." };
   for (const [k, v] of Object.entries(NEW)) { assert.equal(WORDS.en[k], v); assert.ok(PAGE_SET.includes(k), k); }
+  for (const l of Object.keys(WORDS)) assert.ok(!("res.today" in WORDS[l]), l + ": the chart has its dates, no words (22 Dec 2026)");
   assert.equal(PAGE_SET[PAGE_SET.indexOf("td.today") + 1], "tomorrow"); assert.equal(PAGE_SET[PAGE_SET.indexOf("c.comment") + 1], "res.better");
   for (const k of ["sp.paste", "sp.share"]) assert.ok(WORDS.es[k] && WORDS.es[k] !== WORDS.en[k], k + " was there already");
 });

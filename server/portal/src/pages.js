@@ -128,9 +128,10 @@ import { TOPICS, TOPIC_ICON, topicsOn, topicName, topicLine, topicsLabel } from 
 import { rowSpaces } from "./space_pages.js";
 import { badgeSvg } from "./badge.js";
 import { SHOT, shotUrl } from "./shots.js";
+import { descOf } from "./how.js";
 
 /* the static files under /a/, with the start of their SHA-256 as a stamp (npm run stamp writes this line; a test checks it) */
-export const ASSET = { css: "/a/portal.css?v=e63c2a0585", js: "/a/portal.js?v=e7f8773bbd", admin: "/a/admin.js?v=82d554b49f", icons: "/a/icons.svg?v=ebdcc8a7cb", icon: "/a/icon.svg?v=adb3f8129b", maker: "/a/maker.js?v=ff49824607", space: "/a/space.js?v=f712eb6dc1", spaceCss: "/a/space.css?v=303febdbe5", day: "/a/day.js?v=9ef5412101" };
+export const ASSET = { css: "/a/portal.css?v=c9e5fdf33e", js: "/a/portal.js?v=26687b101e", admin: "/a/admin.js?v=82d554b49f", icons: "/a/icons.svg?v=ebdcc8a7cb", icon: "/a/icon.svg?v=adb3f8129b", maker: "/a/maker.js?v=4461855858", space: "/a/space.js?v=f712eb6dc1", spaceCss: "/a/space.css?v=303febdbe5", day: "/a/day.js?v=9ef5412101" };
 /* how many tiles a row shows before More (the rest is on the kind page) */
 export const ROW_MAX = 12;
 /* how many tiles a kind page shows before its More button (portal.js asks /api/<lang>/games for the rest): full lines at
@@ -796,6 +797,12 @@ export function dayText(L, t) {
   if (intlKnows(L).day) { try { return new Intl.DateTimeFormat(ownTag(L), DAY_O).format(at); } catch (e) { /* digits */ } }
   return dayPattern(L).replace(/[dm]/g, (c) => num(L, c === "d" ? at.getUTCDate() : at.getUTCMonth() + 1));
 }
+/* the days from a to b, "16–22 Dec", over a chart of the last days (22 Dec 2026): dates need no words. a, b: UTC days */
+export function daysText(L, a, b) {
+  const x = new Date(a + "T12:00:00Z"), y = new Date(b + "T12:00:00Z");
+  if (intlKnows(L).day) { try { return new Intl.DateTimeFormat(ownTag(L), DAY_O).formatRange(x, y); } catch (e) { /* the two days */ } }
+  return dayText(L, x) + " – " + dayText(L, y);
+}
 export function todayWords(L, day) {
   let rel = word(L, "td.today"), own = false;
   if (intlKnows(L).rel) { try { rel = new Intl.RelativeTimeFormat(intlTag(L), { numeric: "auto" }).format(0, "day"); own = true; } catch (e) { /* our word */ } }
@@ -1280,7 +1287,7 @@ ${d.vote ? `<button class="btn btn-vote" type="button" data-vote="${esc(g.id)}" 
 ${inside ? `<button class="game-star game-sp" type="button" data-sp-add="${esc(g.id)}" aria-label="${T(L, "sp.lists")}" title="${T(L, "sp.lists")}" hidden>${icon("i-list")}</button>` : ""}
 </div>
 ${gameFacts(L, g)}
-<p class="game-at"><a class="game-site" href="${esc(g.url)}" target="_blank" rel="noopener" data-hit>${icon("i-globe")}<span class="game-site-t" dir="ltr">${esc(siteText(g.url))}</span></a></p>
+${g.how ? `<p class="game-how">${esc(g.how)}</p>\n` : "" /* how it plays, in a few sentences (how.js) */}<p class="game-at"><a class="game-site" href="${esc(g.url)}" target="_blank" rel="noopener" data-hit>${icon("i-globe")}<span class="game-site-t" dir="ltr">${esc(siteText(g.url))}</span></a></p>
 </div>
 </article>
 ${chartCard(d)}
@@ -1307,7 +1314,7 @@ ${sheetReport(d, g)}
 ${tplTile(d)}`;
   const vg = { "@type": "VideoGame", name: g.name, url: g.url, inLanguage: htmlLang(L),
     genre: word(L, "cat." + g.kind), gamePlatform: "Web browser", mainEntityOfPage: gameUrl(d, g) };
-  if (g.line) vg.description = g.line;
+  if (g.how || g.line) vg.description = g.how || g.line;
   if (g.maker) vg.author = { "@type": "Organization", name: g.maker };
   if (mk) vg.author = { "@type": "Organization", name: mk.name, url: `${d.site}/m/${mk.slug}/` };
   else if (sk) vg.author = { "@type": "Organization", name: sk.name, url: sk.url };
@@ -1318,7 +1325,7 @@ ${tplTile(d)}`;
   if (avg !== null) vg.aggregateRating = { "@type": "AggregateRating", ratingValue: avg, bestRating: 5, worstRating: 1, ratingCount: g.rate_n };
   return doc({ lang: L, cls: "pl-game", title: g.name + " · " + pageName(L), canonical: gameUrl(d, g), noindex: indexable(g) ? null : "noindex, follow",
     image: pic && !shot ? d.site + pic : null, shot: shot ? d.site + shot : null,
-    desc: g.line || word(L, "seo.desc").replace("{lang}", LANG.get(L).endonym), body,
+    desc: descOf(g.line, g.how) || word(L, "seo.desc").replace("{lang}", LANG.get(L).endonym), body,
     /* the VideoGame and the trail go together in one @graph (chat Trail, 6 Dec 2026); the last item is the game, its name as the heading shows it */
     jsonld: graph([vg, breadcrumb([{ name: "Play Logicers", url: d.site + "/" }, { name: pageName(L), url: `${d.site}/${L}/` },
       { name: word(L, "cat." + g.kind), url: `${d.site}/${L}/${g.kind}/` }, { name: g.name }])]),
@@ -1337,12 +1344,12 @@ export function barsHtml(L, bars) {
     return `<li class="rb-i${b.p ? "" : " is-0"}" data-a="${b.a}" data-b="${b.b}"><span class="rb-n">${esc(digitsOf(L, b.l))}</span> <b class="rb-p">${esc(pctText(L, b.p))}</b><svg class="rb-v" height="${h}" aria-hidden="true" focusable="false"><rect width="100%" height="${h + 6}" rx="${b.p ? 4 : 0}"></rect></svg></li>`;
   }).join("\n") + `\n</ol>`;
 }
-/* on a game's page: today's, or yesterday's under its date while today has fewer than RES.min results; neither: nothing */
+/* on a game's page: the last 7 days', under their dates; fewer than RES.min results: nothing */
 function chartCard(d) {
   const c = d.chart, L = d.lang;
   if (!c) return "";
-  return `<section class="rb rb-game" id="res-c" data-game="${esc(d.game.id)}" data-day="${esc(c.day)}" data-k="${esc(c.k)}" aria-labelledby="h-res">
-<h2 class="rb-h" id="h-res"${c.today ? enOf(L, "res.today") : ""}>${c.today ? T(L, "res.today") : `<time datetime="${esc(c.day)}">${esc(dayText(L, c.day + "T12:00:00Z"))}</time>`}</h2>
+  return `<section class="rb rb-game" id="res-c" data-game="${esc(d.game.id)}" data-from="${esc(c.from)}" data-day="${esc(c.day)}" data-k="${esc(c.k)}" aria-labelledby="h-res">
+<h2 class="rb-h" id="h-res" dir="auto">${esc(daysText(L, c.from, c.day))}</h2>
 ${barsHtml(L, c.bars)}
 </section>`;
 }
@@ -1505,7 +1512,7 @@ function sheetRate(d, g, kind, pic, lgk) {
 <p class="rs-err" data-e="not" role="alert" dir="auto"${enOf(L, "res.not")} hidden>${T(L, "res.not")}</p>
 <p class="rs-err" data-e="busy" role="alert" dir="auto"${enOf(L, "f.e_busy")} hidden>${T(L, "f.e_busy")}</p>
 </div>
-<section class="rb rs-rb" aria-labelledby="rs-rb-h" hidden><h3 class="rb-h" id="rs-rb-h"${enOf(L, "res.today")}>${T(L, "res.today")}</h3><ol class="rb-l" role="list" dir="ltr"></ol></section>
+<section class="rb rs-rb" aria-labelledby="rs-rb-h" hidden><h3 class="rb-h" id="rs-rb-h" dir="auto"></h3><ol class="rb-l" role="list" dir="ltr"></ol></section>
 ${lgk || g.source === "logicers" ? "" : `<div class="rs-s" role="radiogroup" aria-labelledby="rs-h" hidden>${stars}</div>
 <p class="rs-thanks" role="status" hidden${enOf(L, "r.thanks")}>${T(L, "r.thanks")}</p>
 `}<p class="rs-tm" hidden><span class="rs-tm-c" aria-hidden="true"></span><span class="rs-tm-w"${enOf(L, "tomorrow")}>${T(L, "tomorrow")}</span> <b class="rs-tm-t" dir="auto"></b></p>
@@ -1611,7 +1618,7 @@ ${p("The games you save and your streak stay on your device. If you keep a My Lo
 ${p("A game shown inside Play Logicers keeps its own saved progress apart from the same game on its own site.")}
 ${p("To see which games people come back to, we keep a scrambled form of that number with each game it played, the first and last day, and on how many days; it is deleted 42 days after the last play. A page says only a share, \u201c64% come back\u201d, and only once 20 people have played. When a game was played here, your device also sends how long it was on the screen, once a day; we keep only how many plays were short or long, nothing about the device.", "back")}
 ${p("When you rate a game, we keep your stars with a scrambled form of your device's number and the game, never the number itself, so a new tap replaces the old one; a game shows its average once five people have rated it. A comment keeps its words, the name you give (if any) and the day; your device can delete it, and we look at every comment. Neither keeps your IP address or any email.", "stars")}
-${p("When you paste a game's result, your device first checks that the text names the game; any other text never leaves it. We read one value from it, like 3/6 or 2:46, and keep only that value with the game, the day and a scrambled form of your device's number that is different every day. It is deleted after 30 days. We never keep the text. How you did shows only as a share, \u201cBetter than 64% of players today\u201d, and only once 10 people have pasted a result that day. Your own results and the picture of your day stay on your device.", "results")}
+${p("When you paste a game's result, your device first checks that the text names the game; any other text never leaves it. We read one value from it, like 3/6 or 2:46, and keep only that value with the game, the day and a scrambled form of your device's number that is different every day. It is deleted after 30 days. We never keep the text. How you did shows only as a share, \u201cBetter than 64% of players\u201d, and only once 10 results were pasted for the game in the last 7 days. Your own results and the picture of your day stay on your device.", "results")}
 ${p("Anyone can make a list of games at its own link, with no sign-up. We keep its name, its line, the maker's name if given and its games; the device that made it keeps its key, and we keep only a scrambled form of it. If you join a list, we keep the name you choose and which of its games you played on which day (and a result you paste), for this month and the last. Leave deletes you and your days at once; the key deletes the whole list; a list nobody opens for a year is deleted.")}
 ${p("When you add a game, we keep its link, and your name and email if you give them; only Khayyam sees your email. We keep them while the game is on the list, so we can tell its maker the numbers, and delete them 90 days after a game is turned down or taken off. A report keeps its reason and the day.")}
 ${p(`Other sites collect daily games too. <a class="about-a" href="/playdle/">Playdle</a> lists them all, with how makers can list a game on each.`)}

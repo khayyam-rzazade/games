@@ -32,7 +32,7 @@
                  /api/rate /api/comment /api/comment/report /api/comment/delete (stars.js, chat Hooks)  /admin/comment (admin.js)
                  /api/time (back.js, chat Fix)    /api/result (results.js, chat Score)
                  /api/maker /api/maker/edit /api/maker/pic (claim.js, pics.js)    /admin/queue /admin/game /admin/act /admin/import
-                 /admin/frames /admin/tags /admin/pic /admin/space /admin/icons /admin/shots (admin.js; icons.js; shots.js)
+                 /admin/frames /admin/tags /admin/pic /admin/space /admin/icons /admin/shots /admin/how (admin.js; icons.js; shots.js; how.js)
                  /api/sp/make edit add delete join leave kick table member result report (spaces.js, chat Lists)
    GET (JSON):   /api/comments?g= (stars.js)  /api/sp/<code>  /api/sp/few?c= (spaces.js)  /api/langs  /api/<lang>/games  /api/<lang>/dice  /api/<lang>/today (the wall's card, chat Look)  /api/<lang>/names (search.js, chat S)  /api/counts
    Kept: see api.js and db.js. Never kept: an IP address, a user agent, the device id itself. Workers Logs stay off. */
@@ -54,7 +54,7 @@ import { servePic, PIC_BODY } from "./pics.js";
 import { serveShot, SHOT_FILE } from "./shots.js";
 import { badgeRoute } from "./badge.js";
 import { hit, view, add, report, vote, langsApi, gamesApi, diceApi, countsApi } from "./api.js";
-import { adminQueue, adminGame, adminAct, adminImport, adminFrames, adminTags, adminPic, adminSpace, adminStudio, adminIcons, adminShots, adminComment } from "./admin.js";
+import { adminQueue, adminGame, adminAct, adminImport, adminFrames, adminTags, adminPic, adminSpace, adminStudio, adminIcons, adminShots, adminHow, adminComment } from "./admin.js";
 import { namesApi, miss } from "./search.js";
 import { nightly } from "./cron.js";
 import { gotdKeep, gotdNight, MIDNIGHT } from "./gotd.js";
@@ -67,7 +67,7 @@ const API_POSTS = { "/api/hit": hit, "/api/view": view, "/api/add": add, "/api/r
   "/api/time": time,                                                    // chat Fix (back.js)
   "/api/result": result,                                                // chat Score (results.js)
   "/api/claim/code": claimCode, "/api/claim/check": claimCheck, "/api/claim/token": claimToken, "/api/maker": makerGet, "/api/maker/edit": makerEdit, "/api/maker/pic": makerPicApi, ...SP_POSTS };
-const ADMIN_POSTS = { "/admin/queue": adminQueue, "/admin/game": adminGame, "/admin/act": adminAct, "/admin/import": adminImport, "/admin/frames": adminFrames, "/admin/tags": adminTags, "/admin/pic": adminPic, "/admin/space": adminSpace, "/admin/studio": adminStudio, "/admin/icons": adminIcons, "/admin/shots": adminShots, "/admin/comment": adminComment };
+const ADMIN_POSTS = { "/admin/queue": adminQueue, "/admin/game": adminGame, "/admin/act": adminAct, "/admin/import": adminImport, "/admin/frames": adminFrames, "/admin/tags": adminTags, "/admin/how": adminHow, "/admin/pic": adminPic, "/admin/space": adminSpace, "/admin/studio": adminStudio, "/admin/icons": adminIcons, "/admin/shots": adminShots, "/admin/comment": adminComment };
 const siteOf = (env) => String(env.SITE || "https://play.logicers.com").replace(/\/+$/, "");
 
 /* which browser pages may call: the portal itself; ALLOW_ORIGINS adds more ("localhost" lets http://localhost:* in, for
@@ -217,7 +217,7 @@ async function sitemapLang(env, site, lang) {
   const last = rows.reduce((m, r) => Math.max(m, r.t || 0), 0);
   const kinds = {};
   for (const r of rows) { const k = KINDS.includes(r.kind) ? r.kind : "other", c = kinds[k] || (kinds[k] = { t: 0, n: 0 }); c.t = Math.max(c.t, r.t || 0); c.n += r.n; }
-  const own = await all(env, `SELECT slug, COALESCE(claimed_at, listed_at) AS t FROM games WHERE lang = ? AND status = 'listed' AND source <> 'logicers'
+  const own = await all(env, `SELECT slug, MAX(COALESCE(claimed_at, listed_at, 0), COALESCE(how_at, 0)) AS t FROM games WHERE lang = ? AND status = 'listed' AND source <> 'logicers'
      AND slug IS NOT NULL ORDER BY slug`, lang);
   const kindUrls = [];
   for (const k of KINDS) {
@@ -408,7 +408,7 @@ async function handle(req, env, ctx) {
     if (!fn) return bad("not_found", 404);
     /* the API counts only from the portal's own pages; the queue also takes calls with no Origin (Terminal: the import) */
     if (API_POSTS[route] ? !originOk(env, origin) : origin && !originOk(env, origin)) return bad("origin", 403);
-    const r = await readJson(req, route === "/admin/import" || route === "/admin/frames" || route === "/admin/tags" ? IMPORT : route === "/admin/icons" || route === "/admin/shots" ? ICONS_BODY : route === "/api/maker/pic" ? PIC_BODY : SMALL);
+    const r = await readJson(req, route === "/admin/import" || route === "/admin/frames" || route === "/admin/tags" || route === "/admin/how" ? IMPORT : route === "/admin/icons" || route === "/admin/shots" ? ICONS_BODY : route === "/api/maker/pic" ? PIC_BODY : SMALL);
     if (r.e) return cors(bad(r.e, r.e === "big" ? 413 : 400), origin, env);
     await ensure(env);
     return cors(await fn(env, req, r.body, ctx), origin, env);

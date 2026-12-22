@@ -141,6 +141,17 @@ People type a topic with "like Wordle" ("dle games anime"), so each topic has a 
 - **Where they show:** one row of chips (names only) on `/en/` after From Logicers; on a kind page, under its line, the topics
   that have games of that kind; on a game page, its topics beside its kind. Only topics with a page. Tests: `test/test_topics.mjs`.
 
+## How a game plays (22 Dec 2026; claude/play-pages-22dec.md)
+
+In December Google stopped showing about a third of the English game pages: a page had one line of its own. A page can now carry two to
+four sentences on how its game plays, under its buttons.
+- **The texts** are in `seed/how-<lang>-<n>.json` (`[{ "slug": "daily-orbs", "how": "…" }]`, the slug from the page's address), 120 to 480
+  characters, whole sentences, written by someone who opened the game, in our own words. The import and the seed tests leave these files out.
+- **To send them:** `node scripts/how.mjs` (checks, sends nothing), then `node scripts/how.mjs --send` (asks for the admin key; `POST /admin/how`).
+  Sending again changes nothing; a corrected file corrects; `""` takes a text off.
+- **Where it shows** (`src/how.js`): `games.how` on the game's page; its description for Google is the line and the sentences that fit in 155
+  characters; the page's data carries it; `games.how_at` moves the page's day in the sitemap and tells IndexNow. Tests: `test/test_how.mjs`.
+
 ## Lists (chat Lists, 7 Dec 2026; claude/play-lists-6dec.md)
 
 A **list** is a named set of games at its own link, made by anyone with no sign-in: alone (my games, played in one run), shared
@@ -591,7 +602,7 @@ so `test/lib.mjs SOON` lets the other files be without them). Rules and limits o
 
 ## Score (chat Score, 16 Dec 2026; claude/play-best-14dec.md)
 
-Tests: `test/test_score.mjs`. Words: `tomorrow`, `res.better`, `res.today`, `res.not` (in the page set; in `en.json` alone until chats Words A
+Tests: `test/test_score.mjs`. Words: `tomorrow`, `res.better`, `res.not` (in the page set; in `en.json` alone until chats Words A
 and B, `test/lib.mjs SOON`); the button is the Lists' `sp.paste`. How a result is read, and every limit: the head of `src/results.js`.
 - **The sheet on Next game** (S1; `pages.js sheetRate`, `portal.js rsOpen`): the stars' sheet of H3 is the result's now: after 60 s of the game
   on a visible screen, on every Next game, Logicers' own too. Paste your result; the stars inside keep their rules (`rsStars`) and no longer
@@ -607,9 +618,9 @@ and B, `test/lib.mjs SOON`); the button is the Lists' `sp.paste`. How a result i
   the kind, the value), 30 days, never the text. A new paste the same day replaces. At most `RATE.perNet` (3) new devices a game and day
   from one address; past it the place is told and nothing is kept. `games.res_kind` (tries, time, points): the majority of a game's first
   five, then only that is read; the queue card, "Results pasted here", changes it (`fields.res`).
-- **Shown** (S4): "Better than 64% of players today" and the day in 7 bars (`results.js barsOf`), only a %, only from `RES.min` (10) results
-  that day: in the sheet, on the game's page (today's, or yesterday's under its date), on the maker's form. The device keeps its own last
-  results (`portal.res`), so its bar is ink.
+- **Shown** (S4): "Better than 64% of players" and the results of the last `RES.days` (7) days in 7 bars under their dates, "16–22 Dec"
+  (`results.js barsOf`), only a %, only from `RES.min` (10) results in those days: in the sheet, on the game's page, on the maker's form. Until
+  22 Dec 2026 it was one day's; no game had ten in a day. The device keeps its own last results 7 days (`portal.res`), so its bar is ink.
 - **The day as a picture** (S5): with five played, Share on the Today card and in the end's sheet. `portal/a/day.js` (loaded only then) draws
   1080 x 1350 on the device: the name, the day, up to five games with their results or a tick, the streak, the Logicer number, the address.
   A phone gets its own share sheet with the picture and the text; a computer copies the text and saves the picture. `portal.day` (the
