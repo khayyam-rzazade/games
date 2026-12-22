@@ -420,7 +420,7 @@ export async function langData(env, lang, lgLang, topic) {
   ])).map(rowsOf);
   const [games, today, week, lg, views, crown, dice] = res, race = res[res.length - 1];
   const crowned = crownSet(crown);
-  const place = raceRank(race).find((r) => r.code === lang) || null;     // its place in the race, or null with no game of the makers
+  const ranked = raceRank(race), place = ranked.find((r) => r.code === lang) || null;     // its place in the race, or null with no game of the makers
   const t = Object.fromEntries(today.map((r) => [r.game, r.n]));
   const w = Object.fromEntries(week.map((r) => [r.game, r.n]));
   const now = clock();
@@ -432,6 +432,7 @@ export async function langData(env, lang, lgLang, topic) {
   for (const k of KINDS) byKind[k] = rowOrder(byKind[k], w);
   const news = newRow(games, now);
   const out = { byKind, lg: lgMap(lg), page: views[0] ? views[0].n : 0, count: games.length, dice: dice[0] ? dice[0].n : 0, place,
+    play: { langs: ranked.length, games: ranked.reduce((n, r) => n + r.n, 0) },      // all of Play, as the wall counts it (the intro, 22 Dec 2026)
     newRow: news, topRow: topRow(games, w, news) };
   if (tl) out.topics = topicList(res[7]);
   if (tp) { const ids = new Set(res[8].map((r) => r.game)); out.topicGames = rowOrder(games.filter((g) => ids.has(g.id)), w); }

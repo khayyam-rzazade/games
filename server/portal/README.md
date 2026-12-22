@@ -668,6 +668,24 @@ npm run shots                                     (each week, the same with --ne
 - **Shown** (P4): on the game's page under its line (a tap is Play); in the Today card from 900 px, on its empty side; as `og:image` and
   `twitter:image` (a large card) and the JSON-LD `image` of the game's page and of the inside page. A game without one looks as before.
 
+## The intro behind the "?" (22 Dec 2026; claude/play-intro-22dec.md)
+
+Tests: `test/test_intro.mjs`; in Chrome: `node portal/tests/intro.test.mjs` (two minutes; pictures of every scene in `/tmp/intro-shots`).
+- **What**: six scenes of 4.2 seconds and an end, about 25 seconds: the languages, Today, Next game, a result, the passport, the streak, then
+  Play. Every line is a word of the page's (no new word; an English one is marked `lang="en"`); its coins, its game, its languages and its
+  numbers of languages and games are the page's own (`langData`'s `play`: as the wall counts them, from the race's query, no query more).
+- **Where**: the "?" (`pages.js qBtn`, `data-intro`, named `about`) on the home page and on a language's page, on no other, and it never opens
+  by itself. On a computer it is the first of the head's buttons. On a phone a language's head has no room for a fourth: there it is a small
+  ring after "by Logicers" and the place (its tap 44 px), out of the line's flow, so nothing else in the head moves; where that line is
+  full (23 languages at 320 px) `portal.js fitQ` puts it at the end of the name's first line. A computer has the small one too where the
+  big one would cost a long name its one line (`fitDice`, `.q-low`), and with the numbers of players shown (`SHOW_NUMBERS`).
+- **The files**: `portal/a/intro.js` and `intro.css`, named in the page's data (`introLoad`) and loaded by `portal.js introOpen` on the tap; a
+  page nobody taps loads neither. Where they do not come, the tap opens About. After a change to either: `npm run stamp`.
+- **Play** opens the day's game as the Today card's Play does and counts as it does; on the home page it opens the visitor's own language's
+  page (the card's). Nothing else is counted, kept or sent.
+- **Pace**: `--it-pace` in `intro.css`, the one constant. A moment of a scene is two classes, `it-a<n>` (500 ms each) and `it-b<n>` (50 ms
+  each): the CSP allows no inline style. Controls that have no word are named by their numbers ("2 / 6"), as the ring of today's five is.
+
 ## Is every listed game alive? (chat Alive, 30 Nov 2026; claude/play-big-29nov.md)
 
 `node scripts/alive.mjs` (from the Mac; `--hide`, `--yes`, `--langs es,fr`, `--all`, `--to <address>`) opens every listed game as

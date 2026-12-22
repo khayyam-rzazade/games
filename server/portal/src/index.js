@@ -181,7 +181,7 @@ async function langPageData(env, lang, topic) {
   const lgLang = lgRowLang(lang);
   const d = await langData(env, lang, lgLang, topic);
   const all = lgShown(lang, d.lg);
-  return { lang, lgLang, lgRow: lgEn(lang) ? all.slice(0, EN_LINE) : all, lgInfo: d.lg, byKind: d.byKind, page_today: d.page, lgHome: LG_HOME(lang), dice: d.dice, place: d.place,
+  return { lang, lgLang, lgRow: lgEn(lang) ? all.slice(0, EN_LINE) : all, lgInfo: d.lg, byKind: d.byKind, page_today: d.page, lgHome: LG_HOME(lang), dice: d.dice, place: d.place, play: d.play,
     topics: d.topics || [], topicGames: d.topicGames || [], newRow: d.newRow || [], topRow: d.topRow || [] };
 }
 

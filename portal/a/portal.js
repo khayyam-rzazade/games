@@ -1628,11 +1628,29 @@
     if (cutWord(h)) { h.classList.add("brand-fit"); if (cutWord(h)) { h.classList.remove("brand-fit"); h.classList.add("brand-fit2"); if (cutWord(h)) { h.classList.remove("brand-fit2"); h.classList.add("brand-fit3"); } } }
     /* chat Frame, 27 Nov 2026 (check.py section 12, Malay with every word half as long again): on a computer the name keeps to one
        line; where the buttons' words would push it onto a second, it is drawn a step smaller (two steps at most). A phone may take two. */
-    h.classList.remove("brand-wide", "brand-wide2");
+    h.classList.remove("brand-wide", "brand-wide2"); top.classList.remove("q-low");
+    if (nameLines(h) > 1) top.classList.add("q-low");       // the intro's "?" takes no line from the name (22 Dec 2026)
     if ((doc.documentElement.clientWidth || 0) >= 1024 && nameLines(h) > 1) {
       h.classList.add("brand-wide");
       if (nameLines(h) > 1) { h.classList.remove("brand-wide"); h.classList.add("brand-wide2"); }
     }
+    fitQ(top);
+  }
+  /* the small "?" of a phone's head (22 Dec 2026; portal.css .q-at): after the place, or, where that line has too little room left before the
+     buttons and the name's first line has more, at that line's end; drawn only once it has its place */
+  var Q_ROOM = 42;
+  function fitQ(top) {
+    var q = $(".q-at", top), acts = $(".top-acts", top), rtl = doc.documentElement.dir === "rtl", a, b, r, l;
+    if (!q || !acts) return;
+    q.classList.remove("is-up", "is-near");
+    a = acts.getBoundingClientRect(); b = q.getBoundingClientRect();
+    b = rtl ? b.left - a.right : a.left - b.left;
+    if (b < Q_ROOM) {
+      r = doc.createRange(); r.selectNodeContents($(".brand", top));
+      l = Array.prototype.filter.call(r.getClientRects(), function (x, i, all) { return x.width && x.top < all[0].top + all[0].height / 2; });
+      if (b < Math.min.apply(null, l.map(function (x) { return rtl ? x.left - a.right : a.left - x.right; }))) q.classList.add("is-up"); else q.classList.add("is-near");
+    }
+    q.classList.add("is-in");
   }
 
   /* a kind page's head (chat Q5, 4 Dec 2026): it has no dice to give way, so where the magnifier pushes the name onto a second line
@@ -2044,9 +2062,38 @@
     btn.setAttribute("aria-busy", "true");
     loadSpace().then(function (S) { btn.removeAttribute("aria-busy"); run(S); }).catch(function () { btn.removeAttribute("aria-busy"); });
   }
-  /* what space.js shares with Play: one copy of each thing (the words, the storage, the matching, the run, the sheets) */
+  /* the intro (22 Dec 2026; claude/play-intro-22dec.md): intro.js and intro.css, loaded once, on a tap on the "?" (pages.js qBtn). Where they do
+     not come (or the browser has no dialogs) the tap opens About, whose name the button has */
+  var introWait = null;
+  function loadIntro() {
+    if (window.PLIntro) return Promise.resolve(window.PLIntro);
+    if (introWait) return introWait;
+    var I = D.intro && typeof D.intro === "object" ? D.intro : null, ok = /^\/a\/intro\.(js|css)\?v=[0-9a-f]{10}$/;
+    if (!I || !ok.test(I.js || "") || !ok.test(I.css || "") || !window.HTMLDialogElement) return Promise.reject(new Error("no intro here"));
+    introWait = Promise.all([["link", I.css], ["script", I.js]].map(function (x) {
+      return new Promise(function (resolve, reject) {
+        var e = doc.createElement(x[0]);
+        if (x[0] === "link") { e.rel = "stylesheet"; e.href = x[1]; } else { e.src = x[1]; e.async = true; }
+        e.onload = resolve;
+        e.onerror = function () { e.parentNode.removeChild(e); reject(new Error(x[1])); };
+        doc.head.appendChild(e);
+      });
+    })).then(function () { if (!window.PLIntro) throw new Error("intro.js"); return window.PLIntro; });
+    introWait.catch(function () { introWait = null; });
+    return introWait;
+  }
+  function introOpen(b) {
+    if (b.hasAttribute("aria-busy")) return;
+    b.setAttribute("aria-busy", "true");
+    loadIntro().then(function (P) { b.removeAttribute("aria-busy"); P.open(b); }).catch(function () {
+      var a = $('.foot a[href^="/about/"]');
+      b.removeAttribute("aria-busy");
+      window.location.assign(a ? a.getAttribute("href") : "/about/");
+    });
+  }
+  /* what space.js and intro.js share with Play: one copy of each thing (the words, the storage, the matching, the run, the sheets) */
   window.PL = { D: D, W: W, LANG: LANG, $: $, $$: $$, closest: closest, icon: icon, clear: clear, get: get, put: put, localDay: localDay, dayBack: dayBack,
-    fmt: fmt, wordN: wordN, withN: withN, fold: fold, foldGame: foldGame, rankOf: rankOf, ringOf: ringOf, readMine: readMine, saveMine: saveMine,
+    fmt: fmt, pct: pct, wordN: wordN, withN: withN, fold: fold, foldGame: foldGame, rankOf: rankOf, ringOf: ringOf, readMine: readMine, saveMine: saveMine,
     paintStars: paintStars, paintTicks: paintTicks, post: post, SAFE: SAFE, GAME_ID: GAME_ID, INSIDE: INSIDE, KIND_OK: KIND_OK, openOf: openOf,
     runNext: runNext, yoursIds: yoursIds, readLists: readLists, saveLists: lsSave, readCache: readCache, keepCache: keepCache, spMosaic: spMosaic,
     spCoin: spCoin, letters: letters, paintLists: paintLists, paintSpAdd: paintSpAdd, hold: function (on) { held = !!on; }, drawBars: drawBars, dayText: dayText, daysText: daysText, mePush: mePush, played: played };
@@ -2583,6 +2630,8 @@
     var hit = closest(t, "[data-hit]");
     if (hit && !hit.getAttribute("href")) { e.preventDefault(); return; }   // the dice before its list has come
     if (hit) { played(hit); var hd = closest(hit, "#sheet-rate"); if (hd) closeSheet(hd); return; }   // the link opens the game as it is (the sheet's Random game: and the sheet goes)
+    var iq = closest(t, "[data-intro]");                    // the "?": Play's introduction
+    if (iq) { e.preventDefault(); introOpen(iq); return; }
     var open = closest(t, "[data-open]");
     if (open) { e.preventDefault(); openSheet(open.getAttribute("data-open"), open.getAttribute("data-kind")); return; }
     var x = closest(t, "[data-close]");

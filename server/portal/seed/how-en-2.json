@@ -1,0 +1,186 @@
+[
+{
+"slug": "kegillion",
+"how": "The day is drawn as a walk in pixel art, stopping at one question after another. You have 25 seconds at each stop, and the less expected your answer, the more it scores: from 10 points up to 100, for 700 at best. A miss can be typed again while time is left. The next walk starts at midnight in New York."
+},
+{
+"slug": "nichenaut",
+"how": "A prompt such as \"name a vegetable\" has many right answers, and you send just one. The fewer people would think of it, the further your astronaut flies from Earth. The daily mission is seven prompts, the same for all players. In a room of your own, friends join with a four-letter code and get 25 seconds a prompt unless you change it."
+},
+{
+"slug": "variant",
+"how": "The answer can be a Marvel hero, a film, a team or a place. You get seven questions a day with 25 seconds each, and a wrong guess costs nothing while the clock runs. A pick that few would think of scores higher, up to 100, and lifts Iron Man further up past eight landmarks. New questions arrive at your local midnight."
+},
+{
+"slug": "paint-swirl-game",
+"how": "You add drops from ten paints to a dish until the mix matches the color shown, 24 drops at most. Each stir gives a score out of 100; you may stir three times, the last stir counts, and later ones pay a little less. A set has five colors, for 500 points. The daily puzzle is different: a small landscape with three colors to mix."
+},
+{
+"slug": "canoedle",
+"how": "Fruit or dog breeds are the kind of topic you meet, with a 60-second clock for each of three rounds. Rarer answers are worth more, from 10 to 100 points, and those values are fixed before the day starts. After the last round you see every answer and what it was worth. You get one try a day; replaying older days needs a paid pass."
+},
+{
+"slug": "perceptle",
+"how": "First you count dots that flash for two seconds. Then you mark where a vanishing shot will land, set a pointer to a given angle, keep a beat going after the sound stops and cut a line at a given fraction. Each test scores up to 100 and your result is the average, with a new set at your local midnight. The beat test needs sound."
+},
+{
+"slug": "peakle",
+"how": "Your first pick is a free one, since anything on the day's list counts. Then you keep climbing, and the game shows the real figure behind each pick. One name that is lower or level and you tumble down: there is a single life. How high you get has no limit, and the next list comes at your local midnight."
+},
+{
+"slug": "metro-maneuver",
+"how": "You draw metro lines on a map, from start to end, with only so much track for each. A finished line scores for every stop on it: one point for a plain stop, two for a hub and three for an airport. Lines may cross only at hubs, a bridge over water eats three times the track, and green land is closed. A new map comes daily."
+},
+{
+"slug": "combinations",
+"how": "The tiles carry small groups of letters, and two to four of them make a word. You score a point for each letter. A number on every tile shows how many words still need it, and finding all the words earns five stars. Watching a short ad buys a hint, and a new set of tiles comes at midnight."
+},
+{
+"slug": "hooked",
+"how": "Each right answer becomes a fish, and the rarer the answer, the heavier the fish. They run from a Minnow up to a Kraken. The topics are things like countries or dog breeds, and the fifth one counts double. A new set opens at midnight, and playing days in a row earns new rods and bobbers."
+},
+{
+"slug": "loldoku",
+"how": "In the grid, each of the nine squares wants a champion who suits both its row and its column. You have three lives and cannot use a champion twice. Next to it are other dailies, such as naming a champion from a black outline or from a sound, sorting sixteen into four groups, or a quiz of ten questions. All change at midnight UTC."
+},
+{
+"slug": "sports-krillion",
+"how": "Five sports have their own round, so you can play one or all. They are basketball, American football, soccer, baseball and ice hockey. A question gets 30 seconds, and a right answer is worth 100, 180, 300 or 500 points by how hard it is. New rounds come at your local midnight, and a little krill plays your sport as you answer."
+},
+{
+"slug": "curryillion",
+"how": "Titles, teammates, awards, draft picks and playoff moments all come up, with 24 seconds for each. Naming a superstar is a layup worth 10 points, while a player hardly anyone remembers can bring 100, and every level between is named after a shot. Once the day's seven are done, there is an unlimited mode for practice."
+},
+{
+"slug": "alphaguess",
+"how": "There is one hidden word a day, and the only help is the alphabet. After each guess the game says which way to look, earlier or later in the dictionary, so the space where the word can hide gets smaller. Your guesses stay listed, and a Hard puzzle runs next to the Normal one."
+},
+{
+"slug": "eradle",
+"how": "Each day shows one map of how borders once ran, and you get six tries to name its year. Afterwards it explains which details gave the year away and links to a source. The flag mode is weekly, with ten flags, four choices and one try each. Another mode asks you to type every country that existed in a given year."
+},
+{
+"slug": "ao3dle",
+"how": "You click whichever character, ship or tag has more stories on the AO3 archive. Only the left card of the two shows its number. Everyone gets the same ten rounds a day, reset at midnight UTC. Endless play stops at your first mistake, and a hard mode deals three cards and hides every number."
+},
+{
+"slug": "geoslice",
+"how": "You drag one straight line across a real map until you think both sides hold the same number of people. Lock it in for a score out of 100; a game is three such rounds. Other modes cut the crowd into thirds with three spokes from one point, or into quarters with two crossed lines. A new game starts at your local midnight."
+},
+{
+"slug": "the-missing-letter",
+"how": "Every answer in this crossword by Matt Gaffney begins with a different letter. When the grid is full, one letter of the alphabet has not started any word: that is the day's find. Many clues are definitions from the Merriam-Webster dictionary. Save the finds from the week and unscramble them into the Mystery Word."
+},
+{
+"slug": "hopdown",
+"how": "Each answer digs your bunny's hole, and rare ones dig far deeper. There are seven questions, such as \"Name a cheese\": the first gives you 15 seconds and each later one half a second less. Wrong guesses cost nothing while time is left. The daily set is the same worldwide, and an unlimited mode gives you three lives."
+},
+{
+"slug": "echomost",
+"how": "Thinking like everybody else pays here. The most common answer to a prompt is worth 100 points, and rarer ones are worth less. You have 30 seconds each time and can skip by pressing Enter on an empty box. At the end a canyon wall shows the answers and how many players said each."
+},
+{
+"slug": "georankle",
+"how": "Countries turn up one at a time, and you choose a measure for each. The measures include forest cover, Olympic medals and average temperature, and each can be used only once. The country's real rank then shows on the one you chose. A new game comes each day."
+},
+{
+"slug": "unicorner",
+"how": "Answers can also be managers or stadiums, and each one is graded like a goal. An easy pick is a Tap-in worth 10 points, better ones are a Header, a Volley or a Bicycle kick, and a Screamer is worth 100. You have 30 seconds a question, and the day's set is the same for all. Leagues need a sign-in; the daily game does not."
+},
+{
+"slug": "fgodle",
+"how": "Name any Servant, and colors show how close you came to the hidden one. Class, gender, attribute and other traits turn green, yellow or red. Extra help opens as you go: the release year after 4 guesses, a bond line after 8 and a blurred portrait after 12. You can play the daily puzzle or keep going in endless mode."
+},
+{
+"slug": "cosmillion",
+"how": "There are seven questions a day, such as \"Name a fruit\", with 25 seconds each. The scale runs from Tourist, worth 10 points, to One in a Galaxy, worth 100. Spelling slips are forgiven, wrong answers are not. You log one launch a day and can send a friend a link to beat your height."
+},
+{
+"slug": "jigsaw-explorer",
+"how": "You pick how hard the day's pictures are, from 6 pieces to 1,050. Pieces can be set to turn, one button shows just the edges, and a timer runs. Friends can work on the same puzzle through a link. Every Friday brings a mystery puzzle whose picture stays partly hidden until you build it."
+},
+{
+"slug": "word-ladder-2",
+"how": "You climb through two to six steps, and each step has its own clue. The clock runs as you solve: a real but wrong word adds 20 seconds and shows you one letter, a made-up word costs nothing, and using Reveal adds 15 seconds. A new ladder comes at midnight UTC."
+},
+{
+"slug": "plot-hole",
+"how": "The clues are pieces of the story, told one by one, each plainer than the last. Get the movie from the first and you score 5; every skip costs a point, and missing them all scores nothing. A streak can be protected with freezes. The next movie comes at midnight Eastern time, and there are games for TV shows and actors as well."
+},
+{
+"slug": "farflung",
+"how": "A task might be a country where German is official: several fit, and you pick one on the map. The rarer your pick, the further you travel, with grades from Common up to Farflung. There are five tasks a day, with no clock or against a 60-second one, and a new set comes at your local midnight."
+},
+{
+"slug": "dsmdle",
+"how": "The case in front of you is invented, and every clue is about the same person. In Classic you have up to six guesses, and a miss opens the next clue. In Hard you get a single guess and choose how many clues to read first. It is for learning and fun, not for judging real people, and a new case comes at midnight Eastern time."
+},
+{
+"slug": "puffer-party",
+"how": "The tiles are sea creatures piled in layers, and only those with nothing on top can be taken. If all seven places in your tray fill up with no three alike, the run is over. Each try gives one Undo, one Shuffle and one Pop out, which sets three tiles aside. The daily board is very hard, can be retried and is new at midnight UTC."
+},
+{
+"slug": "spaceillion",
+"how": "You give one answer per prompt, and the less obvious it is, the higher your rocket flies. It passes real space landmarks on the way, and points run from 10 for Space Junk to 100 for One in a Spaceillion. At first rarity comes from a hand-made ranking, later from real players. The day turns at midnight UTC, and there is a party mode."
+},
+{
+"slug": "filmlink",
+"how": "You start at one film and must reach another. Pick a person from the cast or crew, such as a director or composer, then another film they worked on, and keep hopping until you arrive. A new pair comes every day. There are also weekly puzzles, a Hard Mode with extra rules and matches against another player."
+},
+{
+"slug": "overflow-bible",
+"how": "Each right answer lowers a bucket, and a name few people think of lowers it far more. You have 30 seconds a question, and everyone gets the same set, new at midnight. Beside it are a weekly round of ten multiple-choice questions, a five-letter Bible word game and verses to learn by heart."
+},
+{
+"slug": "moondle",
+"how": "Circles on screen each stand for a category, and you want one word that works for as many of them as you can. Words with two meanings help: a bat is an animal and a piece of sports gear. Filling every circle gives 100 points, fewer give less, and three misses end the level. There are five levels a day, new at midnight Eastern time."
+},
+{
+"slug": "nba-krillion",
+"how": "Awards, Finals rosters and stat leaders are the sort of thing it asks about. Many players fit, and you have 25 seconds to name one. A safe name is a Paint Layup worth 10 points, and a deep find can be a Buzzer Beater from 94 feet worth 100. Nicknames such as Steph or MJ work, misses cost nothing, and a new set arrives at midnight UTC."
+},
+{
+"slug": "cliffle",
+"how": "Tenth place on a list earns 10 meters, first place only 1, and misses take meters away. You get one guess per list and 45 seconds to make it. Easy mode offers up to 30 choices, while Hard mode is free typing. There is one run a day, and it renews at midnight GMT."
+},
+{
+"slug": "wonderhop",
+"how": "Four daily games each ask seven questions with typed answers. In Sky you want what most people say, in Abyss what few say, in Past the oldest thing that fits and in Future the newest. An answer can earn up to 100 points. You have 30 seconds, or 40 in Abyss, and everything renews at midnight Montreal time."
+},
+{
+"slug": "jinxed",
+"how": "The fewer people who share your idea, the stronger your potion, worth 1,000 to 8,000 points. You get 30 seconds a prompt and can see how many players brewed the same thing. A party mode takes up to 20 players over five rounds, where two who say the same are jinxed and split the points. The Daily Brew renews at midnight US Eastern."
+},
+{
+"slug": "weigh-it-up-magnitudle",
+"how": "The screen shows a scale with something very heavy on one side. You set a number for the small items on the other side and lock it in, then see how far off you were, with a score out of 100. A day has three rounds, and each day's set opens for practice the day after."
+},
+{
+"slug": "quizzical",
+"how": "The whole quiz lasts one minute: ten questions with four choices each. A tap takes you straight to the next one, so there is no time to think it over, and your score is the number you get right. Everyone meets the same questions on a given day, and some of them come from the Open Trivia Database."
+},
+{
+"slug": "word-spider",
+"how": "The day's 20 letters are the same for everyone, to be built into joined words across and down. Start wherever you like and aim for the bonus squares, which multiply letters or words or add points. Each word scores by itself, using every tile adds 25, and a reset lets you try again for more."
+},
+{
+"slug": "dwelple",
+"how": "The trick is knowing when to stop. Answers send your line deeper, rare ones much further, but the fish is yours only when you reel in. Each of three casts gives 20 seconds for the first answer and 10 for each after, and three wrong ones or a dead clock snap the line. New topics come at your local midnight."
+},
+{
+"slug": "f1dle",
+"how": "One game asks you to name a driver from career facts, another to rebuild a shuffled picture of a circuit. Others want the season behind a points table, the car or track in a picture, a 3 by 3 grid of drivers or the name behind some race results. Each keeps its own streak, and all reset at midnight Central European Time."
+},
+{
+"slug": "poople-2",
+"how": "Each start word has four letters and a par, the fewest moves it can take. Every step must be a real English word. Letters already in the right place turn green, undone moves do not count, and there is a hint button. A new word arrives at 08:00 UTC, and an unlimited mode is there for more."
+},
+{
+"slug": "football-krillion",
+"how": "A daily match is ten questions, each asking for one footballer, club or manager, with up to 30 seconds for it. By default a name few others type earns most and the five most typed earn least; you can flip this to reward the popular pick. Small typos pass, later questions are worth more, and the set changes at midnight UTC."
+},
+{
+"slug": "rivaldle",
+"how": "Type a hero, and the game marks which details match the hidden one. It compares role, species, group, eye and hair color, health and more, with arrows for higher or lower. Guesses have no limit, so try to use few. Other modes show a black outline, emoji, abilities or a blurry portrait, and a new hero comes at midnight UTC."
+}
+]

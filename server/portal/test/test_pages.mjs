@@ -227,7 +227,7 @@ test("the head: Add a game at the top of every page, the dice and the Yours row'
   const add = (L) => new RegExp(`<button class="add-top" type="button" data-open="sheet-add" aria-label="${re(word(L, "add"))}" title="${re(word(L, "add"))}">`);
   const lang = (await get(e, "/es/")).text;
   assert.match(lang, add("es"), "a language page has it, in the buttons at the end of its head");
-  assert.match(lang, /<div class="top-acts">\n<button class="add-top"[^]*?<a class="dice" id="dice"[^>]*data-hit data-game=""[^>]* hidden>[^]*?<button class="chip-lang" type="button" data-open="sheet-langs"/, "Add, the dice (hidden until the script gives it a game), then the language button");
+  assert.match(lang, /<div class="top-acts">\n<button class="q-b"[^\n]*\n<button class="add-top"[^]*?<a class="dice" id="dice"[^>]*data-hit data-game=""[^>]* hidden>[^]*?<button class="chip-lang" type="button" data-open="sheet-langs"/, "the intro's ? (22 Dec 2026), Add, the dice (hidden until the script gives it a game), then the language button");
   assert.ok(!/<a class="dice"[^>]* href=/.test(lang), "the dice has no address until the script picks one");
   assert.match(lang, new RegExp(`id="dice"[^>]*aria-label="${re(word("es", "dice"))}"`), "the dice has a name");
   assert.match(lang, /id="h-mine"><span class="row-t">[^<]*<\/span><\/h2><span class="streak" id="streak" role="img" hidden>/, "Yours: the streak, hidden until the script has something to say");

@@ -63,7 +63,7 @@ test("1. the magnifier: drawn once the language has 40 games as the dice counts 
       assert.match(t, /<template id="tpl-tile">/, p + ": the tile the results are built from");
     }
     assert.match(L, /<header class="top top-lang[^"]*has-find"/);
-    assert.match(L, /<div class="top-acts">\n<button class="add-top"[\s\S]*?<\/button>\n<button class="find-b"[\s\S]*?<\/button><a class="dice"/, lang + ": after Add a game, before the dice and the language");
+    assert.match(L, /<div class="top-acts">\n<button class="q-b"[^\n]*\n<button class="add-top"[\s\S]*?<\/button>\n<button class="find-b"[\s\S]*?<\/button><a class="dice"/, lang + ": after the ? (22 Dec 2026) and Add a game, before the dice and the language");
     assert.match(K, /<header class="top top-sub has-find">[\s\S]*?<button class="find-b"[\s\S]*?<\/button>\n<button class="add-top"/, lang + ": the kind page's head, before Add a game");
   }
   const g = (await one(e, "SELECT slug FROM games WHERE lang = 'es' AND source = 'seed' LIMIT 1")).slug;

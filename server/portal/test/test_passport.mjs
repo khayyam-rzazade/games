@@ -226,7 +226,7 @@ test("P1. every counted play stamps its language, on the device only: the first 
 });
 test("P1. the coin is the first of Yours' line on a language's page, and its sheet; a new stamp's mark once, none where motion is off", async () => {
   const e = await setup(2), t = (await get(e, "/es/")).text;
-  assert.match(t, /<ul class="mine-l" role="list">\n<li class="mine-pass"><button class="pass-b" id="pass-b" type="button" data-pass aria-haspopup="dialog" aria-label="Passport" title="Passport" lang="en"><svg[\s\S]*?<\/svg><span class="pass-n" aria-hidden="true" hidden><\/span><\/button><\/li>\n<li class="tile sp-plus mine-plus">/);
+  assert.match(t, /<ul class="mine-l" role="list">\n<li class="mine-pass"><button class="pass-b" id="pass-b" type="button" data-pass aria-haspopup="dialog" aria-label="Pasaporte" title="Pasaporte"><svg[\s\S]*?<\/svg><span class="pass-n" aria-hidden="true" hidden><\/span><\/button><\/li>\n<li class="tile sp-plus mine-plus">/);
   assert.match(t, /<dialog class="sheet sheet-pass" id="sheet-pass" aria-labelledby="sheet-pass-h">[\s\S]*?<ul class="pass-l" role="list"><\/ul>/);
   assert.doesNotMatch((await get(e, "/es/words/")).text, /pass-b|sheet-pass/, "the languages' sheet it is drawn from is on the language's page");
   assert.match(JS, /if \(!li\.classList\.contains\("mine-pass"\)\) ul\.removeChild\(li\)/, "it stays when the games come"); assert.match(JS, /at = ps \? ps\.nextSibling : ul\.firstChild/, "and before the lists");
@@ -265,7 +265,7 @@ test("P2. the button: on and off, two languages at most, the third takes the fir
 });
 test("P2. the button is in the Today card, hidden until the device shows it; /api/<lang>/today says its day and the game's kind", async () => {
   const e = await setup(3), t = (await get(e, "/es/")).text;
-  assert.match(t, /<\/time><\/p><button class="td-learn" id="td-learn" type="button" data-learn aria-pressed="false" hidden>[\s\S]*?<span class="td-learn-t" lang="en">I&#39;m learning this<\/span><\/button><p class="td-left"/);
+  assert.match(t, /<\/time><\/p><button class="td-learn" id="td-learn" type="button" data-learn aria-pressed="false" hidden>[\s\S]*?<span class="td-learn-t">Aprendo este idioma<\/span><\/button><p class="td-left"/);
   assert.match(CSS, /\.td-learn \{[^}]*min-inline-size: 44px; min-block-size: 44px; margin-block: -13px;/, "44 px in a row that keeps its 18");
   const j = (await get(e, "/api/es/today")).json;
   assert.equal(j.day, TODAY); assert.equal(j.gotd.kind, "words"); assert.match(j.gotd.inside, /^\/es\/g\//);

@@ -98,10 +98,10 @@ test("F3. Today in a language the server's Intl holds no words for: our word and
   const e = env(); resetBrakes(); setNow(T0);
   await importGames(e, [].concat(...["az", "kk", "eu", "cy", "es", "ar"].map((l) => seedGames(l, 2))));
   const head = async (l) => { const m = /<p class="td-d"><span class="td-rel"([^>]*)>([^<]*)<\/span>[\s\S]*?<time class="td-date"[^>]*>([^<]*)<\/time>/.exec((await get(e, `/${l}/`)).text); return [m[2], m[3], m[1].trim()]; };
-  assert.deepEqual(await head("az"), ["Today", "19.11", 'lang="en"'], "az: td.today (English until its words are written), day.month");
-  assert.deepEqual(await head("kk"), ["Today", "19.11", 'lang="en"']);
-  assert.deepEqual(await head("eu"), ["Today", "11/19", 'lang="en"'], "Basque writes the month first");
-  assert.deepEqual(await head("cy"), ["Today", "19/11", 'lang="en"']);
+  assert.deepEqual(await head("az"), ["Bu gün", "19.11", ""], "az: our word td.today, day.month");
+  assert.deepEqual(await head("kk"), ["Бүгін", "19.11", ""]);
+  assert.deepEqual(await head("eu"), ["Gaur", "11/19", ""], "Basque writes the month first");
+  assert.deepEqual(await head("cy"), ["Heddiw", "19/11", ""]);
   assert.deepEqual(await head("es"), ["hoy", "19 nov", ""], "where Intl knows the language: Intl, as before");
   assert.deepEqual(await head("en").catch(() => ["today", "Nov 19", ""]), ["today", "Nov 19", ""]);
   assert.equal((await head("ar"))[1], "١٩ نوفمبر", "with the page's own digits");
@@ -264,10 +264,10 @@ test("F8. who comes back: a counted play begins a row or adds a day; the night s
   assert.deepEqual([BACK.min, BACK.from, BACK.to, BACK.keep], [20, 7, 35, 42]);
 
   /* where it shows: the card, the page, the API; never how many, not in the JSON-LD */
-  assert.match(cardOf((await get(e, "/es/")).text, g.id), /<span class="gc-nums"><span class="gc-back" role="img" lang="en" aria-label="64\u00A0% come back" title="64\u00A0% come back" dir="ltr"><svg[^>]*><use href="[^"]*#i-again"><\/use><\/svg><span class="gc-back-v">64\u00A0%<\/span><\/span><\/span><\/p>/, "in Spanish's form");
+  assert.match(cardOf((await get(e, "/es/")).text, g.id), /<span class="gc-nums"><span class="gc-back" role="img" aria-label="El 64\u00A0% vuelve" title="El 64\u00A0% vuelve" dir="ltr"><svg[^>]*><use href="[^"]*#i-again"><\/use><\/svg><span class="gc-back-v">64\u00A0%<\/span><\/span><\/span><\/p>/, "in Spanish's form");
   assert.doesNotMatch(cardOf((await get(e, "/es/")).text, h.id), /gc-back|gc-nums/, "19 players: nothing at all");
   const gp = (await get(e, `/es/g/${g.slug}/`)).text;
-  assert.match(gp, /<span class="game-fact game-fact-back"><svg[^>]*><use href="[^"]*#i-again"><\/use><\/svg><span lang="en">64\u00A0% come back<\/span><\/span>/);
+  assert.match(gp, /<span class="game-fact game-fact-back"><svg[^>]*><use href="[^"]*#i-again"><\/use><\/svg><span>El 64\u00A0% vuelve<\/span><\/span>/);
   assert.doesNotMatch(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(gp)[1], /64|back/i);
   const api = (await get(e, "/api/es/games?kind=words")).json.games;
   assert.deepEqual([api.find((x) => x.id === g.id).back, api.find((x) => x.id === h.id).back], [64, null]);
@@ -338,7 +338,7 @@ test("F10. the game's page: one line of what is known under its buttons, its add
   await e.DB.prepare("UPDATE games SET back = 64, mins = 3, rate_n = 10, rate_sum = 46 WHERE id = ?").bind(g.id).run();
   t = (await get(e, `/es/g/${g.slug}/`)).text;
   const facts = /<p class="game-facts">[\s\S]*?<\/p>/.exec(t)[0];
-  assert.equal(facts.replace(/<[^>]+>/g, "|").replace(/\|+/g, "|"), "|4,6|64\u00A0% come back|~3 min|");
+  assert.equal(facts.replace(/<[^>]+>/g, "|").replace(/\|+/g, "|"), "|4,6|El 64\u00A0% vuelve|~3 min|");
   assert.ok(t.indexOf('class="game-acts"') < t.indexOf('class="game-facts"') && t.indexOf('class="game-facts"') < t.indexOf('class="game-at"') && t.indexOf('class="game-at"') < t.indexOf('id="rate-c"'), "under the buttons");
   const same = [.../<section class="row row-same"[\s\S]*?<\/section>/.exec(t)[0].matchAll(/<li class="tile [^"]*\bgc" data-game="([a-z0-9]+)"/g)].map((m) => m[1]);
   const all = await rows(e, "SELECT * FROM games WHERE source = 'seed'"), by = new Map(all.map((x) => [x.id, x]));

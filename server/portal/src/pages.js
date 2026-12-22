@@ -11,7 +11,7 @@
                   .brand-box  .brand-sm  .brand (h1 on the wall and a language page, else p)  .brand-a  .brand-play
                   ("Play", "Graj")  .brand-lang (the endonym, or "Logicers")  .brand-by ("by Logicers")  .brand-sub (the
                   wall's English line)  .back (the round back button)  .chip-lang (a button: opens the languages) .chip-lang-t
-                  .chip-g .chip-d
+                  .chip-g .chip-d  .q-b (the "?": data-intro) .q-i  .q-at (its place on a phone, after the place; .is-in, .is-up)
      today        .today (hidden while it would say 0)  .today-w (the words around the number)  .today-n (the number;
                   data-count="page" | "all")
      main         .main .main-wall .main-lang .main-kind .main-game .main-about .main-nf
@@ -131,7 +131,7 @@ import { SHOT, shotUrl } from "./shots.js";
 import { descOf } from "./how.js";
 
 /* the static files under /a/, with the start of their SHA-256 as a stamp (npm run stamp writes this line; a test checks it) */
-export const ASSET = { css: "/a/portal.css?v=c9e5fdf33e", js: "/a/portal.js?v=26687b101e", admin: "/a/admin.js?v=82d554b49f", icons: "/a/icons.svg?v=ebdcc8a7cb", icon: "/a/icon.svg?v=adb3f8129b", maker: "/a/maker.js?v=4461855858", space: "/a/space.js?v=f712eb6dc1", spaceCss: "/a/space.css?v=303febdbe5", day: "/a/day.js?v=9ef5412101" };
+export const ASSET = { css: "/a/portal.css?v=b2217dd9fb", js: "/a/portal.js?v=9fdaeda083", admin: "/a/admin.js?v=82d554b49f", icons: "/a/icons.svg?v=ebdcc8a7cb", icon: "/a/icon.svg?v=adb3f8129b", maker: "/a/maker.js?v=4461855858", space: "/a/space.js?v=f712eb6dc1", spaceCss: "/a/space.css?v=303febdbe5", day: "/a/day.js?v=9ef5412101", intro: "/a/intro.js?v=ea1961eedb", introCss: "/a/intro.css?v=b6ae36b449" };
 /* how many tiles a row shows before More (the rest is on the kind page) */
 export const ROW_MAX = 12;
 /* how many tiles a kind page shows before its More button (portal.js asks /api/<lang>/games for the rest): full lines at
@@ -314,6 +314,18 @@ const spLoad = (L) => ({ js: ASSET.space, css: ASSET.spaceCss, e: word(L, "maker
 /* the day as a picture (chat Score, S5): what portal.js needs to load day.js when a device has played five, the page's name in its two
    parts, and how Logicers writes a Logicer number in the page's language */
 const dayLoad = (d) => ({ js: ASSET.day, name: nameParts(d.lang), nf: meOf(d).nf });
+/* the intro (22 Dec 2026; claude/play-intro-22dec.md): six short scenes about Play, opened by the "?" of the wall and of a language's page and
+   of no other (never by itself, never at a game: most people arrive there to play). A real button named About, for a computer in the head's
+   buttons and for a phone after "by Logicers" (portal.css .q-b, .q-at), one of the two drawn. portal.js loads intro.js and intro.css on the
+   tap (introLoad: their addresses; how many languages and games all of Play has, as the wall says them; "today" in the page's language; which
+   of the scenes' words are still English here, so that the scene says so) */
+export const INTRO_KEYS = ["run", "res.better", "passport", "streak_n"];
+const Q_I = '<svg class="ico q-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.6 8.6a4.4 4.4 0 1 1 6.6 3.8c-1.4.8-2.2 1.6-2.2 3.1M12 20.2v.01"></path></svg>';
+const qBtn = (L) => `<button class="q-b" type="button" data-intro aria-haspopup="dialog" aria-label="${T(L, "about")}" title="${T(L, "about")}"${enOf(L, "about")}>${Q_I}</button>`;
+function introLoad(L, day, n) {
+  const w = todayWords(L, day || utcDay());
+  return { js: ASSET.intro, css: ASSET.introCss, langs: n.langs, games: n.games, rel: w.rel, en: (w.en ? ["td.today"] : []).concat(INTRO_KEYS.filter((k) => isEnglish(L, k))) };
+}
 /* The numbers are counted and, for now, not shown (Khayyam, 21 Nov 2026; util.js showNums; plan 2.8). A page whose data says
    nums: false is drawn as on a day with nobody: every "today", "in all" and "players today" it was given is 0, so each coin
    shows its picture, no line of players is written, and nothing on the page or in its source says how few came. A claimed
@@ -362,6 +374,7 @@ function headerWall(d) {
 <div class="brand-box">
 ${brand(d, "p")}
 </div>
+${qBtn("en")}
 ${addTop("en")}
 </header>`;
 }
@@ -442,9 +455,10 @@ function headerLang(d) {
 <div class="brand-box">
 ${brand(d, "h1")}
 ${brandBy(d)}
-${placeLine(d)}</div>
+${placeLine(d)}<span class="q-at">${qBtn(d.lang)}</span></div>
 ${todayLine(d.lang, d.page_today, "page")}
 <div class="top-acts">
+${qBtn(d.lang)}
 ${addTop(d.lang)}
 ${hasFind(d) ? findTop(d.lang) : ""}<a class="dice" id="dice" target="_blank" rel="noopener" data-hit data-game="" aria-label="${T(d.lang, "dice")}" title="${T(d.lang, "dice")}" hidden>${icon("i-dice")}<span class="dice-t" aria-hidden="true">${T(d.lang, "dice")}</span></a>
 <button class="chip-lang" type="button" data-open="sheet-langs" aria-haspopup="dialog" aria-label="${T(d.lang, "f.lang")}: ${esc(l.endonym)}" title="${T(d.lang, "f.lang")}">${icon("i-globe", "chip-g")}<span class="chip-lang-t">${esc(l.endonym)}</span>${icon("i-down", "chip-d")}</button>
@@ -1078,7 +1092,7 @@ ${footer(d)}
 ${sheetAdd(d)}`;
   return doc({ lang: "en", cls: "pl-wall", title: "Play Logicers", canonical: d.site + "/", desc: claim + ": words, numbers, maps and more, one page for each language.",
     jsonld: graph([itemList("Play Logicers", langs.map((l) => ({ url: d.site + "/" + l.code + "/", name: pageName(l.code) }))), webSite(d)]),
-    body, data: pageData(d, { langs: langs.map((l) => l.code), card: d.card ? d.card.code : "" }) });
+    body, data: pageData(d, { langs: langs.map((l) => l.code), card: d.card ? d.card.code : "", intro: introLoad("en", d.card && d.card.day, { langs: L.length, games: total }) }) });
 }
 
 /* a language's page "/<lang>/" (chat Look, 12 Dec 2026; claude/play-shape-11dec.md L3). From the top: the header, the Today card, the
@@ -1126,7 +1140,7 @@ ${tplTile(d)}`;
     .concat(kinds.map((k) => itemList(word(d.lang, "cat." + k), byRow[k].slice(0, ROW_MAX).map((g) => ({ url: gameUrl(d, g), name: g.name })))));
   return doc({ lang: d.lang, cls: "pl-lang", title: word(d.lang, "seo.daily") + " · " + name, canonical: d.site + "/" + d.lang + "/",
     desc: withMore(d.lang, "seo.desc", word(d.lang, "seo.desc").replace("{lang}", endonym), d.anyNotDaily), jsonld: graph(lists), body,
-    data: pageData(d, { lgLang: d.lgLang, me: meOf(d), sp: spLoad(d.lang), gotd: gotd ? gotd.id : "", runN: RUN_N, day: dayLoad(d) }) });
+    data: pageData(d, { lgLang: d.lgLang, me: meOf(d), sp: spLoad(d.lang), gotd: gotd ? gotd.id : "", runN: RUN_N, day: dayLoad(d), intro: introLoad(d.lang, d.day, d.play || { langs: (d.open || []).length, games: 0 }) }) });
 }
 /* the line for Google (chat Look, L3): at the foot of a language's and a kind's page, quiet; the words are the page's line as before */
 const googleLine = (text, cls) => `<p class="lede lede-foot${cls ? " " + cls : ""}">${esc(text)}</p>`;

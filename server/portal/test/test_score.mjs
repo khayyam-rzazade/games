@@ -310,7 +310,7 @@ test("S1. the sheet on Next game, for every game: coin and name, a big Paste you
   assert.match(s, new RegExp(`<button class="btn rs-paste" type="button" data-rs-paste><svg[\\s\\S]*?</svg><span>${WORDS.es["sp.paste"]}</span></button>`), "the Lists' own words");
   assert.match(s, /<label class="rs-f" hidden><span class="rs-f-l">[^<]+<\/span><textarea class="rs-t" rows="3" dir="auto"/, "the field, hidden");
   assert.equal((s.match(/role="alert"[^>]* hidden>/g) || []).length, 2, "not this game's; busy");
-  assert.ok(s.includes(`<p class="rs-err" data-e="not" role="alert" dir="auto" lang="en" hidden>That&#39;s not this game&#39;s result.</p>`), "English until chats Words A and B");
+  assert.ok(s.includes(`<p class="rs-err" data-e="not" role="alert" dir="auto" hidden>Ese no es un resultado de este juego.</p>`), "the language's own words");
   assert.match(s, /<div class="rs-ok" role="status"><p class="rs-say" hidden>/, "what was read is said");
   assert.match(s, /<div class="rs-s" role="radiogroup" aria-labelledby="rs-h" hidden>/, "the stars wait for rsStars");
   assert.ok(s.indexOf("rs-paste") < s.indexOf("rs-s\"") && s.indexOf("rs-s\"") < s.indexOf("rs-next"), "Paste, the stars, Next game");
@@ -428,7 +428,7 @@ test("S5. Share waits for five on the Today card; the picture is drawn on the de
 test("S6. at five the card says Tomorrow and the time left beside tomorrow's coin, which is named to nobody; a language with one game has none", async () => {
   const e = await setup(5), t = (await get(e, "/es/")).text, card = /<section class="td-c"[\s\S]*?<\/section>/.exec(t)[0], next = (await one(e, "SELECT game FROM gotd WHERE lang = 'es' AND day = ?", TOMORROW)).game;
   assert.match(card, new RegExp(`<div class="td-five" id="td-five" hidden><span class="td-tm t\\d+" aria-hidden="true" data-tm="${next}"`));
-  assert.match(card, /<span class="td-next"><span lang="en">Tomorrow<\/span> <b class="td-next-t" dir="auto"><\/b><\/span>/);
+  assert.match(card, /<span class="td-next"><span>Mañana<\/span> <b class="td-next-t" dir="auto"><\/b><\/span>/);
   assert.match(CSS, /\.td-tm > \* \{ grid-area: 1 \/ 1; filter: blur\(5px\); \}/); assert.match(CSS, /\.rs-tm-c > \.sp-mc \{[^}]*filter: blur\(5px\)/);
   const f = await setup(1); assert.doesNotMatch((await get(f, "/es/")).text, /td-tm t\d/);
   /* the script: Share, the dice and Tomorrow take the places of Play, Save and the line of coins */

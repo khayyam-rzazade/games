@@ -20,7 +20,7 @@
     "url": "https://paint-swirl.com/",
     "lang": "en",
     "kind": "other",
-    "line": "Mix colors to match the swirl you see.",
+    "line": "Mix colors to match the shade you see.",
     "checked": "2026-12-04"
   },
   {
@@ -2371,7 +2371,7 @@
     "url": "https://playdaily.org/krillion",
     "lang": "en",
     "kind": "knowledge",
-    "line": "Give uncommon answers, because only they score.",
+    "line": "Rare answers score most, and you can play without limit",
     "checked": "2026-12-04",
     "daily": 0
   },
