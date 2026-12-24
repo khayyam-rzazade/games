@@ -282,6 +282,7 @@
  "room.leave": "Esci dalla stanza",
  "host.title": "Fai il check-in con il tuo gruppo",
  "host.lede": "Ognuno risponde dal proprio telefono, in circa un minuto. Tu vedi il gruppo, mai una persona.",
+ "host.from10": "I risultati del gruppo compaiono da 10 persone.",
  "host.make": "Crea una stanza",
  "host.making": "Creo la tua stanza…",
  "host.make_sub": "Gratis. Nessun login.",

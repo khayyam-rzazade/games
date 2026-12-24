@@ -278,6 +278,7 @@
  "room.leave": "Odadan çık",
  "host.title": "Grubunla check-in yap",
  "host.lede": "Herkes kendi telefonundan cevaplar, yaklaşık bir dakikada. Sen grubu görürsün, tek bir kişiyi asla.",
+ "host.from10": "Grup sonuçları 10 kişi olunca açılır.",
  "host.make": "Oda kur",
  "host.making": "Oda kuruluyor…",
  "host.make_sub": "Ücretsiz. Hesap yok.",

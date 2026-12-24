@@ -15,6 +15,7 @@ for (const view of VIEWS) for (const scheme of ['light', 'dark']) {
   /* front, make a room */
   await page.goto('http://127.0.0.1:4180/checkin/host/');
   await page.waitForSelector('#ck-make');
+  ok((await page.textContent('.ck-from10')) === W('host.from10'), `${tag} the ten people said before a room is made`);
   await shot(page, `${tag}-front`);
   await page.click('#ck-make');
   await page.waitForSelector('.ck-joincard');
@@ -56,6 +57,7 @@ for (const view of VIEWS) for (const scheme of ['light', 'dark']) {
   await page.click('#ck-reveal');
   await page.waitForSelector('.ck-fewbox', { timeout: 8000 });
   ok(!(await page.$('.ck-curve')), `${tag} no curve under 10`);
+  ok(!(await page.$('.ck-lever')), `${tag} nothing said about what weighs under 10`);
   await shot(page, `${tag}-reveal-few`);
   ok((await page.$$('.ck-hostacts .btn')).length >= 2, `${tag} actions after reveal`);
 

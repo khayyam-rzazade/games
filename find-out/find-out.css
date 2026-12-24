@@ -34,6 +34,7 @@ body[data-g="findout"] > :is(.bar, .fo-main, noscript) { width: 100%; }   /* as 
 .fo-screen { animation: fo-enter var(--m-base) var(--e-out) both; }      /* enter: every screen arrives the same way */
 .fo-title { margin-top: 6px; font-family: var(--display); font-weight: 800; font-size: clamp(1.6rem, 7vw, 2.1rem); line-height: 1.08; letter-spacing: -0.035em; text-wrap: balance; }
 .fo-lede { margin-top: 8px; font-size: 1.08rem; line-height: 1.4; font-weight: 500; }
+.fo-from10 { margin-top: 8px; font-weight: 700; line-height: 1.4; }
 .fo-quiet { color: var(--soft); font-weight: 500; font-size: 0.95rem; line-height: 1.4; }
 .fo-card { margin-top: 14px; padding: 18px 18px 16px; border-radius: var(--r); background: var(--card); box-shadow: var(--shadow); }
 @media (prefers-color-scheme: dark) { .fo-card { box-shadow: inset 0 0 0 1px var(--line); } }

@@ -167,6 +167,7 @@
   function sessionGet(k) {
     try { var v = window.sessionStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; }
   }
+  function sessionSet(k, v) { try { window.sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* nothing kept */ } }
   function sessionDel(k) { try { window.sessionStorage.removeItem(k); } catch (e) { /* nothing kept */ } }
   /* the games its maker kept on this computer (the editor writes them, only when asked to) */
   function keptGames() {
@@ -239,6 +240,7 @@
   var ICON = {
     check: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.6 3.6 7.4-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     person: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="6.4" r="3.6" fill="currentColor"/><path d="M3.4 17.6c.6-3.6 3.3-5.6 6.6-5.6s6 2 6.6 5.6z" fill="currentColor"/></svg>',
+    save: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.8v9.4M6 8.6l4 3.8 4-3.8M3.8 13.4v2.3c0 .7.6 1.3 1.3 1.3h9.8c.7 0 1.3-.6 1.3-1.3v-2.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     share: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5v10M6 6.2l4-3.7 4 3.7M4.5 10.5v5.2c0 .7.6 1.3 1.3 1.3h8.4c.7 0 1.3-.6 1.3-1.3v-5.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     youIn: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle class="lf-c" cx="24" cy="24" r="22"/><path class="ls-card" d="M14 24.5l7 7 13-14" fill="none" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     years: '<svg viewBox="0 0 46 46" aria-hidden="true"><rect class="lf-c" x="5" y="9" width="36" height="31" rx="7"/><rect class="lf-c" x="5" y="9" width="36" height="10" rx="5"/><rect class="lf-card" x="9" y="19" width="28" height="17" rx="3"/><rect class="lf-c" x="13" y="5" width="4" height="9" rx="2"/><rect class="lf-c" x="29" y="5" width="4" height="9" rx="2"/><text class="lf-c" x="23" y="32" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="11">1971</text></svg>',
@@ -363,7 +365,7 @@
   function counted() { return !!document.querySelector("script[data-goatcounter]"); }
   function countedTwice() { return !!document.querySelector("script[data-cf-beacon]"); }   // Cloudflare Web Analytics too (16 Oct 2026)
   function privacyLine(kind) {
-    var s = kind === "alone" ? W("privacyAlone") + " " + W("privacyBrowser") : W("privacyLive");
+    var s = kind === "alone" ? W("privacyAlone") + " " + W("privacyBrowser") : W("privacyLive") + (made ? " " + W("hostSaves") : "");
     return s + (counted() ? " " + W(countedTwice() ? "countedBoth" : "counted") : "");
   }
   function reportHref() { return TO.here("report/") + "#lang=" + L + (app.code || kit.code ? "&code=" + (app.code || kit.code) : ""); }
@@ -405,6 +407,7 @@
   function show(id) {
     VIEWS.forEach(function (v) { $(v).hidden = v !== id; });
     if (id !== "v-game") { hostStrip(null); document.body.classList.remove("live-big"); }
+    TO.cardOff();                       // the end card of the screen before never stands over the next one
     window.scrollTo(0, 0);
   }
   var netnote = $("netnote");
@@ -428,21 +431,22 @@
     });
     $("n-after").innerHTML = "";
     show("v-note");
-    if (hooks) onwardInto($("n-after"));
+    if (hooks) onwardInto($("n-after"), app.role === "host");
   }
 
-  /* the way on to today's daily games: the site's own block, the same as at the end of every daily game */
+  /* the way on to today's daily games: the site's own block, the same as at the end of every daily game. While a live game goes on
+     ("quiet", 24 Dec 2026: the host may start the next round at any moment) and on the host's own screen, it is only the block under
+     the result: the "Next game" card stood over the players' places, over the next round's first question and over a projector. */
   var onwardTok = 0;
-  function onwardInto(box) {
+  function onwardInto(box, quiet) {
     var after = $("after"), tok = ++onwardTok;
     after.innerHTML = "";
     function build() {
       if (tok !== onwardTok) return;                // a newer call has taken over
       after.innerHTML = "";
-      try { TO.onward({ game: "how-sure", wait: 1600 }); } catch (e) { /* the way on must never break a game */ }
+      try { TO.onward({ game: "how-sure", wait: 1600, card: !quiet }); } catch (e) { /* the way on must never break a game */ }
       var b = $("onward");
       if (b && box !== after) box.appendChild(b);
-      if (app.role === "host") dropBar();
     }
     /* Logicers' own sets stay English, but the way on to today's games speaks the player's own language, the same as
        under a made game (setLook speaks the made game's); the quiet "English only" line stays, as the page is. */
@@ -457,6 +461,8 @@
     build();
   }
   function dropBar() {
+    onwardTok++;                        // one that still waits for its language stays away too
+    TO.cardOff();
     var bar = $("onbar");
     if (bar && bar.parentNode) bar.parentNode.removeChild(bar);
     document.body.classList.remove("onbar-room");
@@ -531,14 +537,16 @@
     drawSetupRows();
     $("setup-err").hidden = true;
   }
-  /* the sets to pick, their titles in the game's language, then the host's own made games */
+  /* the host's own made games, then the sets to pick, their titles in the game's language */
   function drawSets(kits) {
     var sets = $("sets"), gl = gameLang();
-    sets.innerHTML = SETS.map(function (s) {
+    /* the host's own games first (24 Dec 2026: they stood under eight sets, out of sight) */
+    sets.innerHTML = (kits.length ? '<p class="hs-yours">' + esc(W("suYours")) + "</p>" + kits.map(function (g) { return kitButton(g, !!setupKit && setupKit.code === g.code); }).join("") +
+      '<p class="hs-yours">' + esc(W("suSets")) + "</p>" : "") + SETS.map(function (s) {
       var w = setWords(s, gl);
       return '<button class="hs-set" type="button" role="radio" aria-checked="' + (!setupKit && s.id === setup.set) + '" data-set="' + esc(s.id) + '"' + (gl !== L ? ' lang="' + gl + '"' : "") + ">" +
         (ICON[s.id] || ICON.space) + '<span class="hs-set-t"><b>' + esc(w.title) + '</b><small>' + esc(w.line) + '</small></span></button>';
-    }).join("") + (kits.length ? '<p class="hs-yours">' + esc(W("suYours")) + "</p>" + kits.map(function (g) { return kitButton(g, !!setupKit && setupKit.code === g.code); }).join("") : "");
+    }).join("");
     each(sets.querySelectorAll(".hs-set"), function (b) {
       b.addEventListener("click", function () {
         var kc = b.getAttribute("data-kit");
@@ -595,13 +603,19 @@
   $("s-awards").addEventListener("change", function () { setup.awards = this.checked; });
   function setupErr(t) { var e = $("setup-err"); e.textContent = t; e.hidden = !t; }
   var opening = false;
-  $("open-game").addEventListener("click", function () {
+  $("open-game").addEventListener("click", function () { openIt(false); });
+  /* direct: "Host it now" in the editor (24 Dec 2026): the game opens at once with the settings chosen there, the host's screen as the big
+     screen; the lobby has "I'm playing too". When it cannot open, the setup is there with the reason and the button. */
+  function openIt(direct) {
     if (opening) return;
-    setup.name = $("s-name").value.replace(/\s+/g, " ").trim();
-    if (setup.play && !setup.name && !setup.picked) { setupErr(W("suErrName")); $("s-name").focus(); return; }
-    sset("setup", setup);
+    var play = !direct && !!setup.play;
+    if (!direct) {
+      setup.name = $("s-name").value.replace(/\s+/g, " ").trim();
+      if (setup.play && !setup.name && !setup.picked) { setupErr(W("suErrName")); $("s-name").focus(); return; }
+      sset("setup", setup);
+    }
     opening = true;
-    var btn = this;
+    var btn = $("open-game");
     btn.disabled = true;
     setupErr("");
     var kitOn = setupKit, body;
@@ -618,8 +632,8 @@
         opening = false;
         btn.disabled = false;
         if (r.status === 200 && r.b.code && r.b.key) {
-          sset("host:" + r.b.code, { key: r.b.key, play: !!setup.play, name: setup.name, pkey: setup.play ? randomKey() : null, pass: r.b.pass || null, t: now() });
-          if (kitOn) sessionDel("logicers-live:hostkit");
+          sset("host:" + r.b.code, { key: r.b.key, play: play, name: play ? setup.name : "", pkey: randomKey(), pass: r.b.pass || null, t: now() });
+          if (kitOn && !direct) sessionDel("logicers-live:hostkit");   // opened from the editor: Back still finds the game here
           TO.count(kitOn ? "live/hosted-made" : "live/hosted");
           if (!kitOn && gameLang() !== "en") TO.count("live/hosted-" + gameLang());   // which languages Logicers' sets are played in
           window.location.hash = r.b.code;
@@ -636,7 +650,7 @@
         btn.disabled = false;
         setupErr(W("suErrNet"));
       });
-  });
+  }
   /* The page outside a game speaks the host's or player's own language, the site's pick (the setup since 30 Oct 2026,
      the section's own page, joining and its notes since 3 Nov 2026). A game of Logicers' sets speaks the language
      its host picked on the setup (the site's, unless changed under More settings); a made game, its own. */
@@ -651,6 +665,16 @@
     paint("v-setup");
     drawSetup();
     show("v-setup");
+  }
+
+  /* the editor's "Host it now" (24 Dec 2026): the setup, already opening the game with the editor's settings. Once: a reload, or Back from
+     the game, finds the setup. */
+  function goKit() {
+    var hk = sessionGet("logicers-live:hostkit");
+    if (!hk || hk.went || !setupKit || setupKit.code !== hk.code) return;
+    hk.went = 1;
+    sessionSet("logicers-live:hostkit", hk);
+    openIt(true);
   }
 
   /* ================================================================ a game: the connection */
@@ -911,6 +935,9 @@
       case "players":
         playersList(m.ps);
         return;
+      case "results":
+        resultsIn(m);
+        return;
       case "over":
         gameOver(m.why);
         return;
@@ -1132,7 +1159,10 @@
   function lobbyRules() { return made ? (made.sure !== false ? levelsHtml() : "") : '<div class="live-rules" style="margin-top:0">' + rulesHtml() + "</div>"; }
   function lobbyHost(s) {
     var players = '<div class="live-card"><p class="hs-players" id="l-count"></p><div class="hs-chips" id="l-chips"></div></div>';
-    var sendLink = '<div class="hs-send"><button class="btn ghost" type="button" id="l-send">' + ICON.share + "<span>" + esc(W("sendLink")) + "</span></button></div>";
+    var sendLink = '<div class="hs-send"><button class="btn ghost" type="button" id="l-send">' + ICON.share + "<span>" + esc(W("sendLink")) + "</span></button>" +
+      (app.playing || !app.pkey ? "" : '<button class="btn ghost" type="button" id="l-me">' + ICON.person + "<span>" + esc(W("suPlaying")) + "</span></button>") + "</div>" +
+      (app.playing || !app.pkey ? "" : '<form class="hs-mein" id="l-mein" hidden><input class="live-field" id="l-mename" maxlength="14" autocomplete="nickname" placeholder="' + esc(W("namePh")) + '" aria-label="' + esc(W("yourName")) +
+        '"><button class="btn solid" type="submit">' + esc(W("join")) + "</button></form>");
     if (isBig()) {
       return '<div class="hs-bigrow"><div>' +
         '<h1 class="live-title" style="margin-top:12px" dir="auto">' + gameName(s) + "</h1>" +
@@ -1154,8 +1184,28 @@
       '<div class="hs-waiting"><span>' + esc(W("waitingHost")) + ' <span class="hs-dots"><i></i><i></i><i></i></span></span><span class="hs-count">' + ICON.person + '<span id="l-np"></span></span></div></div>' +
       '<div class="live-card"><div class="hs-chips" id="l-chips"></div></div>' + (made ? madeLine(false) : "");
   }
-  function wireLobby() {
-    var b = $("l-send");
+  /* the host joins from the lobby (24 Dec 2026): the key for it went with this screen's hello */
+  function hostPlays(name) {
+    var rec = sget("host:" + app.code);
+    if (rec) { rec.play = true; rec.name = name; sset("host:" + app.code, rec); }
+    app.playing = true; app.name = name; app.joining = true;
+    send(name ? { t: "join", name: name } : { t: "join", pick: true });
+  }
+  function wireLobby(s) {
+    var b = $("l-send"), me = $("l-me"), f = $("l-mein");
+    if (me) me.addEventListener("click", function () {
+      if (s.g.picked) { hostPlays(""); return; }
+      me.hidden = true; f.hidden = false;
+      $("l-mename").value = setup.name || "";
+      $("l-mename").focus();
+    });
+    if (f) f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var n = $("l-mename").value.replace(/\s+/g, " ").trim();
+      if (!n) { $("l-mename").focus(); return; }
+      setup.name = n; sset("setup", setup);
+      hostPlays(n);
+    });
     if (b) b.addEventListener("click", function () {
       var url = joinUrl();
       var nav = window.navigator;
@@ -1720,7 +1770,7 @@
     else if (mixed()) meter = '<div class="live-card"><h2 class="live-h">' + esc(W("howSureWere")) + "</h2>" + (played ? levelRows(y.meter, false) + '<p class="live-small">' + esc(W("rightBySure")) + "</p>" + verdictHtml(y.verdict) : '<p class="live-small">' + esc(W("noAnswersEnd")) + "</p>") + "</div>";
     else meter = '<div class="live-card"><h2 class="live-h">' + esc(W("yourMeter")) + "</h2>" + (played ? meterRows(y.meter, false) + verdictHtml(y.verdict) : '<p class="live-small">' + esc(W("noNetsEnd")) + "</p>") + "</div>";
     return topLine(s, esc(W("theEnd")) + (made ? "" : " · " + esc(s.g.title))) +
-      '<div class="live-card">' + podium(e) + awardsHtml(e, y.award) + "</div>" + meter + youBar(s) +
+      '<div class="live-card">' + podium(e) + awardsHtml(e, y.award) + "</div>" + saveCard() + meter + youBar(s) +
       '<div class="hs-hooks"><div class="live-btns">' + (e.plain ? "" : '<button class="btn ghost live-iconbtn" type="button" id="e-share">' + ICON.share + esc(W("share")) + "</button>") +
       (app.role === "host" ? "" : made ? '<a class="btn ghost" href="' + esc(TO.here("build/")) + '" id="e-make">' + esc(W("makeOwn")) + "</a>" : '<a class="btn ghost" href="#host" id="e-host">' + esc(W("hostOwn")) + "</a>") + "</div></div>" +
       (made ? madeLine(false) : "");
@@ -1733,16 +1783,65 @@
   }
   function endDisplay(s) {
     var e = s.end;
-    var left = '<div class="live-card">' + podium(e) + awardsHtml(e, null) + "</div>";
+    var left = '<div class="live-card">' + podium(e) + awardsHtml(e, null) + "</div>" + saveCard();
     var right = e.plain ? '<div class="live-card"><h2 class="live-h">' + esc(W("rightCofT", e.ok ? e.ok[0] : 0, e.ok ? e.ok[1] : 0)) + "</h2></div>"
       : '<div class="live-card"><h2 class="live-h">' + esc(mixed() ? W("howSureWere") : W("roomMeter")) + "</h2>" + (mixed() ? levelRows(e.room, true) : meterRows(e.room, true)) + '<p style="margin-top:14px;font-weight:700">' + esc(roomLine(e.room)) + "</p></div>";
     var tail = made ? madeLine(false) : "";
-    if (isBig()) return topLine(s, esc(W("theEnd")) + (made ? "" : " · " + esc(s.g.title))) + '<div class="hs-bigrow" style="grid-template-columns:1fr 1fr">' + left + right + "</div>" + tail;
+    if (isBig()) return topLine(s, esc(W("theEnd")) + (made ? "" : " · " + esc(s.g.title))) + '<div class="hs-bigrow" style="grid-template-columns:1fr 1fr"><div>' + left + "</div>" + right + "</div>" + tail;
     return topLine(s, esc(W("theEnd")) + (made ? "" : " · " + esc(s.g.title))) + left + right + tail;
   }
+  /* ---- the host of a made game saves the round (24 Dec 2026): names, points and answers as a file. The server gives them to this one
+     screen when it asks (game.js results) and keeps nothing more than before. ---- */
+  var RES = null;
+  function saveCard() {
+    if (!made || app.role !== "host") return "";
+    return '<div class="live-card hs-savecard"><button class="btn solid" type="button" id="e-save">' + ICON.save + "<span>" + esc(W("saveRes")) + '</span></button><p class="live-small" id="e-savep" role="status">' + esc(W("saveResP")) + "</p></div>";
+  }
+  function saveAsk() {
+    var b = $("e-save");
+    if (!b || b.disabled) return;
+    if (!send({ t: "results" })) { $("e-savep").textContent = W("connectingTry"); return; }
+    b.disabled = true;
+    RES = { rows: [], qs: [], t: setTimeout(function () { RES = null; b.disabled = false; $("e-savep").textContent = W("tryFewMin"); }, 9000) };
+  }
+  function resultsIn(m) {
+    if (!RES || !Array.isArray(m.rows)) return;
+    if (m.qs) RES.qs = m.qs;
+    RES.rows = RES.rows.concat(m.rows);
+    if (RES.rows.length < m.of) return;
+    clearTimeout(RES.t);
+    var r = RES, b = $("e-save"), a = document.createElement("a");
+    RES = null;
+    a.href = URL.createObjectURL(new Blob([resultsCsv(r)], { type: "text/csv;charset=utf-8" }));
+    a.download = "logicers-" + app.code + "-" + new Date().toISOString().slice(0, 10) + (m.r > 1 ? "-" + m.r : "") + ".csv";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    TO.count("live/saved-results");
+    if (b) b.disabled = false;
+    if ($("e-savep")) $("e-savep").textContent = "✓ " + a.download;
+  }
+  /* one line per player, by place; one column per question; the second line has the right answers. A cell a spreadsheet would run as a
+     formula gets a ' first, as in the Studio's file. */
+  function resultsCsv(r) {
+    var q = function (v) {
+      var x = String(v === undefined || v === null ? "" : v);
+      if (/^[=+\-@\t\r]/.test(x) && !/^-?\d+(\.\d+)?$/.test(x)) x = "'" + x;
+      return /[",\n;]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x;
+    };
+    var word = function (k, v) { return k.type === "num" ? String(v) + (k.u ? " " + k.u : "") : k.type === "mc" ? k.o[v] : k.type === "tf" ? W(v === 0 ? "true" : "false") : v; };
+    var head = [W("resPlace"), W("namePh"), W("resPts"), W("resRight"), W("resOf")].concat(r.qs.map(function (k) { return k.i + ". " + k.t; }));
+    var right = ["", W("rightAnswer"), "", "", ""].concat(r.qs.map(function (k) { return k.type === "tx" ? k.a.join(" / ") : word(k, k.a); }));
+    var lines = r.rows.map(function (x) {
+      return [x[2], x[0], x[1], x[3], r.qs.length].concat(x[4].map(function (a, i) { return a ? (a[1] ? "✓ " : "✗ ") + word(r.qs[i], a[0]) : ""; }));
+    });
+    return "\uFEFF" + [head, right].concat(lines).map(function (l) { return l.map(q).join(","); }).join("\r\n") + "\r\n";
+  }
   function endHooks(s) {
+    var sv = $("e-save");
+    if (sv) sv.addEventListener("click", saveAsk);
     if (isDisplay()) return;
-    onwardInto($("after"));
+    onwardInto($("after"), true);
     var sh = $("e-share");
     if (sh) sh.addEventListener("click", function () { sharePicture(s); });
     var ho = $("e-host");
@@ -2222,7 +2321,7 @@
     app.code = "";
     app.alone = false;
     kit = { code: "" };
-    if (h === "host") { showSetup(); return; }
+    if (h === "host") { showSetup(); goKit(); return; }
     showHome();
   }
   window.addEventListener("hashchange", route);

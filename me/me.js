@@ -345,6 +345,7 @@ function openResults(it) {
         t.appendChild(tb); wrap.appendChild(t); body.appendChild(wrap);
         if (plays.length > 30) body.appendChild(el('p', 'me-note', T('mine.more_in_edit', { n: fmtN(plays.length - 30) })));
       }
+      body.appendChild(el('p', 'me-note', T('mine.live_note')));      // a live round is saved on its own last screen (live/live.js)
       const row = el('div', 'me-btns');
       if (plays.length) row.appendChild(button('solid', T('mine.csv'), () => {
         const blob = new Blob([csvOf(plays)], { type: 'text/csv;charset=utf-8' }); const a = el('a'); a.href = URL.createObjectURL(blob);
@@ -702,7 +703,9 @@ function loseCard() {
     }
     c.appendChild(row);
   }
-  [['pw', 'lose.pw_on', 'pw.h', 'pw'], ['rq', 'lose.rq_on', 'rq.h', 'rq']].forEach(([k, on, set, route]) => {
+  /* a password and the questions open the page with the Logicer number: without a number they would open nothing */
+  const byNumber = [['pw', 'lose.pw_on', 'pw.h', 'pw'], ['rq', 'lose.rq_on', 'rq.h', 'rq']];
+  (S.stats && S.stats.logicer ? byNumber : byNumber.filter(([k]) => d[k])).forEach(([k, on, set, route]) => {
     const row = el('div', 'me-door');
     if (d[k]) {
       row.appendChild(el('span', 'st', T(on)));
@@ -839,7 +842,7 @@ function stepsOf(s) {
     { k: 'findout', done: (fo.done || 0) >= 9, href: '../find-out/', sub: fo.done > 0 ? T('step.findout_prog', { n: fo.done }) : T('step.findout_sub'), count: fo.done > 0 ? null : 'findouts' },
     { k: 'checkin', done: (ci.times || 0) > 0, href: '../checkin/', sub: T('step.checkin_sub'), count: 'checkins' },
     { k: 'streak', done: longest >= 3, href: '../', sub: cur > 0 ? T('step.streak_prog', { n: Math.min(cur, 3) }) : T('step.streak_sub') },
-    { k: 'code', done: !!S.code, tap: s.logicer ? () => nav('get') : null, sub: s.logicer ? T('step.code_sub') : T('step.code_after') }
+    { k: 'code', done: !!S.code, tap: canCode(s) ? () => nav('get') : null, sub: canCode(s) ? T('step.code_sub') : T('step.code_after') }
   ];
 }
 function stepsCard(s) {
@@ -891,10 +894,14 @@ function previewCard() {
   else c.classList.add('live');
   return sec;
 }
-function isFresh(s) {
+/* someone who has done something here: a game, a find-out, a check-in, or something made (24 Dec 2026: a teacher who only makes games). It is what
+   the number and the code need; assets/js/logicer.js played() has the same list. */
+function did(s) {
   const per = Array.isArray(s.per) ? s.per : [];
-  return !s.logicer && !S.code && !per.some((p) => p.played > 0) && !((s.findouts || {}).done > 0) && !((s.checkin || {}).times > 0) && !(Array.isArray(s.mine) && s.mine.length);
+  return per.some((p) => p.played > 0) || (s.findouts || {}).done > 0 || (s.checkin || {}).times > 0 || (Array.isArray(s.mine) && s.mine.length > 0) || api.madeInStudio();
 }
+function canCode(s) { return !!(s && (s.logicer || did(s))); }
+function isFresh(s) { return !s.logicer && !S.code && !did(s); }
 
 function homeScreen() {
   const s = S.stats; if (!s) return failScreen();
@@ -910,9 +917,13 @@ function homeScreen() {
   } else if (isFresh(s)) {
     const h1 = el('h1', 'me-title', T('app.name')); h1.tabIndex = -1; head.appendChild(h1);
   } else {
+    /* no number (the counts were left out, or the server did not answer): the name alone. "Finish a game to be a Logicer." is for a code with
+       nothing done yet */
     const h1 = el('h1', 'me-title', T('app.name')); h1.tabIndex = -1; head.appendChild(h1);
-    head.appendChild(el('p', 'me-lede', T('home.none')));
-    const row = el('div', 'me-btns'); const a = el('a', 'btn solid', T('act.play')); a.href = '../'; row.appendChild(a); head.appendChild(row);
+    if (!did(s)) {
+      head.appendChild(el('p', 'me-lede', T('home.none')));
+      const row = el('div', 'me-btns'); const a = el('a', 'btn solid', T('act.play')); a.href = '../'; row.appendChild(a); head.appendChild(row);
+    }
   }
   if (S.flash) { const f = el('p', 'me-flash', S.flash); f.setAttribute('role', 'status'); head.appendChild(f); announce(S.flash); S.flash = ''; }
   head.classList.add('full'); add(head);
@@ -948,7 +959,7 @@ function homeScreen() {
   if ((pl && (playList(pl).length || playStreak(pl.streak))) || listsOf(S.lists).length) add(playCard(pl || {}, listsOf(S.lists)));
 
   if (S.code) { add(codeCard(S.code)); add(loseCard()); }
-  else if (s.logicer) add(getCard());
+  else if (canCode(s)) add(getCard());
   if (!S.code) {
     const low = el('div', 'me-sec me-nocode');
     const row = el('div', 'me-btns'); row.style.marginTop = '0'; row.appendChild(button('tint block', T('have.h'), () => nav('have')));
@@ -1201,7 +1212,7 @@ function parse() {
 function nav(name) { if (parse().name === name && (name !== 'have' || !parse().arg)) render(false, true); else location.hash = name ? '#' + name : '#'; }
 function guard(name) {
   if (!(name in DEPTH)) return '';
-  if (name === 'get' && (S.code || !(S.stats && S.stats.logicer))) return '';
+  if (name === 'get' && (S.code || !canCode(S.stats))) return '';
   if ((name === 'have' || name === 'number') && S.code) return '';     // another code only after Exit: two people's games never mix
   if ((name === 'pw' || name === 'rq') && !S.code) return '';
   return name;
@@ -1280,6 +1291,12 @@ async function boot() {
     if (!e.key || !/^(turnsout:v1|altitude:v1|lookalike:v1|passport:v1|story:v1|lg\.|logicers-)/.test(e.key) || current !== '') return;
     clearTimeout(storageT); storageT = setTimeout(async () => { const before = drawn(); await refresh(); if (drawn() !== before) { S.quiet = true; try { render(false, true); } finally { S.quiet = false; } } }, 400);
   });
-  pull(true);
+  Promise.resolve(pull(true)).then(takeNumber);        // the other phones first: they may bring the number with them
+}
+/* the number, for someone who has done something and has none yet; the page then draws again, quietly, and counts up to it */
+async function takeNumber() {
+  if (!S.stats || S.stats.logicer || !did(S.stats) || !(await api.takeNumber())) return;
+  await refresh();
+  if (current === '') { S.quiet = true; try { render(false, true); } finally { S.quiet = false; } }
 }
 boot().catch((e) => { try { const m = $('#me'); if (m) m.replaceChildren(failScreen()); } catch (x) { /* nothing more to do */ } if (window.console) console.warn('My Logicers:', e); document.documentElement.dataset.ready = 'err'; });

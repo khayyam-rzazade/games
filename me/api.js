@@ -103,6 +103,26 @@ async function ask(server, path, body) {
   return { status: 0, b: {} };
 }
 const goneOf = (r) => r.status === 404;
+/* The Logicer number (24 Dec 2026). Only the home page gave it, so a teacher who made games and never went back there had none, and without it
+   this page offered no code. Now this page asks for it too: once, for someone who has done something, kept beside the world's marks as
+   assets/js/logicer.js keeps it. Never for a player who left their results out of the world's counts. true when a number is now kept. */
+const TO_KEY = 'turnsout:v1';
+const plainObj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : null);
+function siteStore() { try { const raw = localStorage.getItem(TO_KEY); return raw ? plainObj(JSON.parse(raw)) || {} : {}; } catch (e) { return null; } }
+export async function takeNumber() {
+  const has = (all) => { const w = plainObj(all.world); return !!(w && (w.off === true || (plainObj(w.logicer) && w.logicer.n > 0))); };
+  let all = siteStore(); if (!all || has(all)) return false;
+  const r = await ask('live', '/count/join', { v: 1 });
+  if (r.status !== 200 || !Number.isInteger(r.b.n) || r.b.n < 1) return false;
+  all = siteStore(); if (!all || has(all)) return true;                       // another tab was quicker
+  const d = new Date(), w = plainObj(all.world) || {};
+  w.off = w.off === true; w.sent = plainObj(w.sent) || {};
+  w.logicer = { n: r.b.n, d: d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') };
+  all.world = w;
+  try { localStorage.setItem(TO_KEY, JSON.stringify(all)); return true; } catch (e) { return false; }
+}
+/* something made in the Studio by a browser without a code (studio/bridge.js leaves the mark) */
+export function madeInStudio() { try { return !!localStorage.getItem('logicers-studio:made'); } catch (e) { return false; } }
 /* a made game: its plays, the day it would be deleted, how it is played (alone or only live), its title as now saved */
 async function madeInfo(it) {
   const r = await ask('live', '/kit/' + it.code + '/open', { edit: it.key });

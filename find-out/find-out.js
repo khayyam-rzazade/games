@@ -11,7 +11,7 @@ import { scoreGame, RULES_VERSION } from './scoring.js?v=fe71806751';
    language it was played in (item_version 1 = English, 10 = Italian, 20 = Turkish, 30 = Spanish, 40 = Portuguese, 50 = French). The ?v= stamps are
    written by build_pages. */
 const LANG = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
-const DATA_V = { en: '72afd7ee71', it: 'a9dfaf8488', tr: '07eb810615', es: '9da4fe7ba4', pt: '5f234ecb32', fr: '632f07fb25' };
+const DATA_V = { en: '16185cc21f', it: 'e79e579203', tr: 'e926afdbf0', es: '4d2aaea132', pt: '5d67f83566', fr: '30d7b34e98' };
 /* My Logicers (12 Nov 2026, Khayyam: "whenever an action is taken it has to sync immediately"): a phone that keeps a code loads the two
    scripts that send its record to the server, as the game pages (assets/js/turnsout.js) and the check-in (checkin/assets/core.js) do, so
    a finished find-out reaches the other phones at once. Any other phone loads nothing. start() calls loadMe() once the page is sure to
@@ -1940,6 +1940,7 @@ function roomPage() {
   const w = el('section', 'fo-screen');
   w.appendChild(el('h1', 'fo-title', R.title));
   w.appendChild(el('p', 'fo-lede', R.lede));
+  if (R.from10) w.appendChild(el('p', 'fo-from10', R.from10));     // the ten people a room needs, said before it is made (24 Dec 2026)
   const acts = el('div', 'fo-actions'); const run = el('button', 'btn solid', R.run); run.type = 'button'; acts.appendChild(run); w.appendChild(acts);
   const status = el('p', 'fo-status', ''); w.appendChild(status);
   run.addEventListener('click', async () => {

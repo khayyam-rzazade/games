@@ -492,4 +492,49 @@ async function toQuestion(H, P, rv, type) {
   [H, P].forEach((c) => c.close());
 }
 
+/* ================================================================ 13. the host saves a round's results (24 Dec 2026) */
+{
+  const ip = someIp();
+  const kit = await mkKit({}, [QN, QM, QT, QX], ip);
+  const g = await hostKit(kit.code, kit.edit, { n: 0, timer: 0, standings: false }, ip);
+  const quiet = async (c, f, ms = 700) => !(await c.wait(f, ms));
+  const H = await kHost(g.code, g.key);
+  const A = await kPlayer(g.code, "Ada"), B = await kPlayer(g.code, "Bo"), C = await kPlayer(g.code, "Cy");
+  H.send({ t: "results" }); ok(await quiet(H, (m) => m.t === "results"), "results in the lobby: nothing");
+  H.send({ t: "start", at: "lobby|" });
+  let s = await A.waitState("question");
+  A.send({ t: "ans", k: s.q.k, g: 50, n: "s" }); B.send({ t: "ans", k: s.q.k, g: 100, n: "s" });
+  await H.waitT("cnt", (m) => m.in === 2, 3000);
+  H.send({ t: "reveal", at: at(s) }); let rv = await A.waitState("reveal");
+  s = await toQuestion(H, A, rv, "mc");
+  A.send({ t: "ans", k: s.q.k, c: 1, n: "m" }); B.send({ t: "ans", k: s.q.k, c: 2, n: "m" });
+  await H.waitT("cnt", (m) => m.in === 2, 3000);
+  H.send({ t: "reveal", at: at(s) }); rv = await A.waitState("reveal");
+  s = await toQuestion(H, A, rv, "tf");
+  H.send({ t: "skip", at: at(s) });                                                 // a skipped question is in no result
+  s = await A.waitState("question", (m) => m.q.type === "tx");
+  A.send({ t: "ans", k: s.q.k, x: "Rome", n: "s" }); B.send({ t: "ans", k: s.q.k, x: "Milan", n: "s" });
+  await H.waitT("cnt", (m) => m.in === 2, 3000);
+  H.send({ t: "results" }); ok(await quiet(H, (m) => m.t === "results"), "results in the middle of a round: nothing");
+  H.send({ t: "reveal", at: at(s) });
+  let e = await A.wait((m) => m.t === "state" && (m.ph === "check" || m.ph === "reveal"), 4000);
+  if (e.ph === "check") { H.send({ t: "reveal", at: at(e) }); e = await A.waitState("reveal"); }
+  H.send({ t: "next", at: at(e) }); const end = await H.waitState("end");
+  A.send({ t: "results" }); ok(await quiet(A, (m) => m.t === "results"), "a player's results: nothing");
+  H.send({ t: "results" }); const r = await H.waitT("results");
+  eq(r.of, 3, "results: every player");
+  eq(r.qs.map((q) => q.type).join(), "num,mc,tx", "results: the questions that counted, the skipped one left out");
+  eq(r.qs.map((q) => q.i).join(), "1,2,4", "results: each with its number");
+  eq(JSON.stringify([r.qs[0].a, r.qs[1].a, r.qs[1].o[2], r.qs[2].a[0].toLowerCase()]), JSON.stringify([50, 2, "C", "rome"]), "results: the right answers");
+  eq(r.rows[0][0], "Ada", "results: by place");
+  eq(r.rows.map((x) => x[1]).join(), end.end ? [...r.rows].map((x) => x[1]).sort((a, b) => b - a).join() : r.rows.map((x) => x[1]).join(), "results: from the most points down");
+  const row = (n) => r.rows.find((x) => x[0] === n);
+  eq(JSON.stringify(row("Ada")[4]), JSON.stringify([[50, 1], [1, 0], ["Rome", 1]]), "results: Ada's answers, right or not");
+  eq(JSON.stringify(row("Bo")[4]), JSON.stringify([[100, 0], [2, 1], ["Milan", 0]]), "results: Bo's answers");
+  eq(JSON.stringify(row("Cy")[4]), "[0,0,0]", "results: no answer is 0");
+  eq([row("Ada")[3], row("Bo")[3], row("Cy")[3]].join(), "2,1,0", "results: how many were right");
+  H.send({ t: "finish", at: "end|" }); await A.waitT("over");
+  [H, A, B, C].forEach((c) => c.close());
+}
+
 process.exit(report("kit-game checks") ? 1 : 0);

@@ -1086,7 +1086,7 @@
   /* remove: the record goes from the server; with { local: true } every key of the inventory goes from this phone too */
   var LOCAL_KEYS = ["turnsout:v1", "altitude:v1", "lookalike:v1", "passport:v1", "altitude.lang", "lookalike.lang", "passport.lang",
                     "story:v1", "story:readers", "lg.findout.v1", "lg.findout.marks", "lg.findout.room.host", "lg.checkin.v1",
-                    "logicers-make:games", "logicers-room:tab", "logicers-studio:maker", "logicers-studio:games", "logicers-studio:played", PLAY, LISTS];
+                    "logicers-make:games", "logicers-room:tab", "logicers-studio:maker", "logicers-studio:games", "logicers-studio:made", "logicers-studio:played", PLAY, LISTS];
   function remove(opts) {
     var c = code();
     var p = c && apiBase() ? call("/delete", { code: c }).then(function (r) { return r.status === 200; }, function () { return false; }) : Promise.resolve(true);

@@ -111,6 +111,7 @@
  "mine.c_of": "Soru",
  "mine.c_when": "Tarih",
  "mine.no_plays": "Henüz kimse tek başına oynamadı.",
+ "mine.live_note": "Burada yalnızca tek başına oynayanlar var. Canlı oyundan sonra sonuçları son ekrandan kaydet.",
  "mine.more_in_edit": "{n} tane daha CSV dosyasında.",
  "mine.csv": "CSV indir",
  "studio.made_h": "Hazırladığın oyunlar",

@@ -1730,6 +1730,7 @@ export const COPY = {
  "room": {
   "title": "Avvia una stanza",
   "lede": "Uno schermo per la stanza, e ogni telefono per sé. Nove giochi, uno alla volta, al tuo ritmo. La stanza vede la propria curva, mai una persona sola.",
+  "from10": "I risultati del gruppo compaiono da 10 persone.",
   "run": "Avvia una stanza",
   "join_line": "Entra su logicers.com/find-out/it/room · codice {code}",
   "play_too": "Vuoi giocare anche tu? Apri il link sul tuo telefono.",

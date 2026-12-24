@@ -7,6 +7,8 @@
      hello        -> { code: true|false, mine: { maker, games } }   (mine only on a phone that keeps a My Logicers code)
      put  {maker?, games?: [...]}  written here only when a code is kept (else { kept: false })
      drop {maker, slug}            a game taken off the list here
+     made                          "something was made in this browser", on a phone without a code: only the mark logicers-studio:made (no
+                                   name, no key), so that My Logicers offers its code to a maker who never played (24 Dec 2026)
      play {g: {"<maker>/<game>": {t, by, m, d: {YYYY-MM-DD: 0..3}, last}}}   the player's own plays, on every phone (no secret)
    Written here in My Logicers' own keys (chat D, claude/studio-plan.md section 5; read by assets/js/me.js):
      logicers-studio:maker   { slug, name, key }
@@ -22,7 +24,7 @@
   function allowed(o) { return ALLOW.indexOf(o) >= 0 || (HERE_LOCAL && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o)); }
   var CODE_RE = /^[a-z]{4,7}-[a-z]{4,7}-[a-z]{4,7}-[1-9][0-9]$/;
   var SLUG = /^[a-z0-9](?:[a-z0-9-]{0,58}[a-z0-9])?$/, KEY = /^[A-Za-z0-9]{8,64}$/, DAY = /^\d{4}-\d{2}-\d{2}$/;
-  var K_MAKER = "logicers-studio:maker", K_GAMES = "logicers-studio:games", K_PLAYED = "logicers-studio:played";
+  var K_MADE = "logicers-studio:made", K_MAKER = "logicers-studio:maker", K_GAMES = "logicers-studio:games", K_PLAYED = "logicers-studio:played";
 
   function obj(v) { return v && typeof v === "object" && !Array.isArray(v) ? v : null; }
   function str(v, n) { return typeof v === "string" ? v.slice(0, n || 120) : ""; }
@@ -58,6 +60,10 @@
     var out = { lg: "studio", id: d.id, ok: true, code: hasCode() }, data = obj(d.data) || {};
     if (d.op === "hello") {
       out.mine = out.code ? { maker: cleanMaker(get(K_MAKER)), games: games().map(cleanGame).filter(Boolean) } : null;
+      return Promise.resolve(out);
+    }
+    if (d.op === "made") {
+      if (!get(K_MADE)) set(K_MADE, { t: Date.now() });
       return Promise.resolve(out);
     }
     if (d.op === "put" || d.op === "drop") {

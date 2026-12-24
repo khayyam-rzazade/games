@@ -75,7 +75,8 @@ const TOP_TYPED = 6;               // the right typed answers the reveal names, 
 /* The commands that move the game carry where the host's screen stood ("question|1.0"): one sent twice
    (a double tap, a resend) or from a screen that is behind no longer matches, and is ignored. */
 const MOVES = new Set(["start", "reveal", "next", "skip", "end", "again", "finish"]);
-const COMMANDS = new Set([...MOVES, "remove", "close", "players", "tick"]);
+const COMMANDS = new Set([...MOVES, "remove", "close", "players", "tick", "results"]);
+const RES_ROWS = 50;               // the results go to the host's screen this many players at a time
 
 function now() { return Date.now(); }
 function rid(n) {
@@ -606,9 +607,44 @@ export class Game extends DurableObject {
         await this.save();
         this.broadcast();
         return;
+      case "results":
+        return this.results(ws);
       case "players":
         this.send(ws, { t: "players", ps: [...this.ps.values()].filter((p) => !p.gone).sort((a, b) => a.joined - b.joined).map((p) => [p.id, p.name, p.host]) });
         return;
+    }
+  }
+
+  /* A round's results, for the host of a made game (24 Dec 2026): a teacher saves them on the round's last screen. They go to the one
+     screen that asked and are kept nowhere else: the answers leave this game with everything else, at the next round or a day after its
+     end, as before (the join screen tells the players that the host can save them). The first message has the questions with their right
+     answers, then the players by place, RES_ROWS in a message: [name, points, place, right answers, [an answer to each question]]; an
+     answer is [as given, 1 when right], or 0 for none. */
+  results(ws) {
+    const m = this.m;
+    if (m.ph !== "end" || !m.kit) return;
+    const t = this.score(), keys = [], qs = [];
+    for (let i = 0; i < m.order.length; i++) {
+      const k = m.round + "." + i, q = this.ans.has(k) ? this.counted(k) : null;
+      if (!q) continue;                                          // skipped, or never revealed
+      const type = typeOf(q);
+      keys.push([this.ans.get(k), q, k, type]);
+      qs.push(Object.assign({ i: i + 1, t: q.t, type }, type === "num" ? { a: q.a, u: q.u } : type === "mc" ? { a: q.r, o: q.o } : type === "tf" ? { a: q.r ? 0 : 1 } : { a: (q.ok || []).slice(0, 3) }));
+    }
+    const list = [...t.entries()].map(([id, x]) => ({ id, name: this.ps.get(id).name, pts: x.pts, ok: x.ok[0] }))
+      .sort((a, b) => b.pts - a.pts || (a.name < b.name ? -1 : 1));
+    let place = 0;
+    const rows = list.map((x, i) => {
+      if (i === 0 || x.pts < list[i - 1].pts) place = i + 1;
+      return [x.name, x.pts, place, x.ok, keys.map(([ans, q, k, type]) => {
+        const a = ans.get(x.id);
+        if (!a) return 0;
+        const hit = type === "num" ? R.caught(q, a[0], a[1]) : this.right(q, k, a[0]);
+        return [a[0], hit ? 1 : 0];
+      })];
+    });
+    for (let from = 0; from === 0 || from < rows.length; from += RES_ROWS) {
+      this.send(ws, Object.assign({ t: "results", r: m.round, from, of: rows.length, rows: rows.slice(from, from + RES_ROWS) }, from ? {} : { qs }));
     }
   }
 

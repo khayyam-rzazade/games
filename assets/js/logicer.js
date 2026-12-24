@@ -38,7 +38,20 @@
   /* has this browser finished at least one daily game, ever (practice does not count: the games' own rule),
      or at least one find-out (B3, 22 Oct 2026, Khayyam: "anyone doing anything on the website is a Logicer") */
   function played() {
-    return playedDaily() || playedFindOut() || playedCheckin();
+    return playedDaily() || playedFindOut() || playedCheckin() || made();
+  }
+  /* or made something here (24 Dec 2026): a game of their own, a live game or a room hosted, a game in the Studio (studio/bridge.js leaves
+     the mark). A teacher who only makes games is a Logicer too. Read only, never written. me/me.js did() has the same list. */
+  function made() {
+    try {
+      var g = JSON.parse(window.localStorage.getItem("logicers-make:games"));
+      if (Array.isArray(g) && g.length) return true;
+      if (window.localStorage.getItem("logicers-studio:made") || window.localStorage.getItem("lg.findout.room.host")) return true;
+      var ck = JSON.parse(window.localStorage.getItem("lg.checkin.v1"));
+      if (ck && Array.isArray(ck.hosts) && ck.hosts.length) return true;
+      for (var i = 0; i < window.localStorage.length; i++) if (/^logicers-live:host:/.test(window.localStorage.key(i) || "")) return true;
+    } catch (e) { /* nothing readable */ }
+    return false;
   }
   /* the Anonymous Check-in (4 Nov 2026, Khayyam: every check-in counts for the Logicer number): checkin/ keeps its
      check-ins under "lg.checkin.v1", one entry per finished check-in in "history". Read only, never written. */

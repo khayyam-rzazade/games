@@ -1590,6 +1590,7 @@ export const COPY = {
  "room": {
   "title": "Run a room",
   "lede": "One screen for the room, every phone its own. Nine games, one by one, at your pace. The room sees its own curve, never one person.",
+  "from10": "Group results show from 10 people.",
   "run": "Run a room",
   "join_line": "Join at logicers.com/find-out/room · code {code}",
   "play_too": "Want to play too? Open the link on your phone.",

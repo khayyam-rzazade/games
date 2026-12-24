@@ -111,6 +111,7 @@
  "mine.c_of": "Questions",
  "mine.c_when": "When",
  "mine.no_plays": "Nobody has played it alone yet.",
+ "mine.live_note": "Only people who played alone are here. After a live game, save the results on its last screen.",
  "mine.more_in_edit": "{n} more in the CSV.",
  "mine.csv": "Download CSV",
  "studio.made_h": "Games you made",

@@ -282,6 +282,7 @@
  "room.leave": "Leave the room",
  "host.title": "Check in with your group",
  "host.lede": "Everyone answers on their own phone, in about a minute. You see the group, never a person.",
+ "host.from10": "Group results show from 10 people.",
  "host.make": "Make a room",
  "host.making": "Making your room…",
  "host.make_sub": "Free. No login.",

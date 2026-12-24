@@ -662,9 +662,9 @@ dialog.dp-dlg { width: min(100% - 16px, 352px); max-width: calc(100% - 16px); ov
 /* ---- the editor on a wide screen (from 1000 px): the questions on the left, the open question in the middle, the settings
    under it (1000-1247 px) or in a column of their own (from 1248 px). A phone, a tablet in portrait: one column as ever ---- */
 @media (min-width: 62.5rem) {
-  body[data-w="edit"] .st-bar, .st-main.ed { max-width: 1080px; }
+  body[data-w="edit"] .st-bar, .st-main.ed:not(.ed-one) { max-width: 1080px; }
   body[data-w="edit"] .st-bar { padding-left: var(--pad); padding-right: var(--pad); }
-  .st-main.ed { display: grid; grid-template-columns: 20.5rem minmax(0, 1fr); column-gap: 24px; align-items: start; padding-bottom: 104px;
+  .st-main.ed:not(.ed-one) { display: grid; grid-template-columns: 20.5rem minmax(0, 1fr); column-gap: 24px; align-items: start; padding-bottom: 104px;
     grid-template-areas: "draft draft" "rail panel" "rail settings" "rail del"; grid-template-rows: auto auto auto 1fr; }
   .ed > .ed-draft { grid-area: draft; margin-top: 14px; }
   .ed-rail { display: flex; flex-direction: column; grid-area: rail; position: sticky; top: 0; min-height: 0; max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px); }
@@ -688,8 +688,8 @@ dialog.dp-dlg { width: min(100% - 16px, 352px); max-width: calc(100% - 16px); ov
   .ed-ibody { padding: 8px 0 2px; }
 }
 @media (min-width: 78rem) {
-  body[data-w="edit"] .st-bar, .st-main.ed { max-width: 1280px; }
-  .st-main.ed { grid-template-columns: 20.5rem minmax(0, 1fr) 20rem;
+  body[data-w="edit"] .st-bar, .st-main.ed:not(.ed-one) { max-width: 1280px; }
+  .st-main.ed:not(.ed-one) { grid-template-columns: 20.5rem minmax(0, 1fr) 20rem;
     grid-template-areas: "draft draft draft" "rail panel settings" "rail panel del"; grid-template-rows: auto auto 1fr; }
 }
 @media (min-width: 62.5rem) and (prefers-color-scheme: dark) {

@@ -113,6 +113,8 @@ window.LIVE_WORDS = {
     helpAccount: "No account for anyone: the host opens a game, and everyone joins with its code on their own phone.", helpPrivacy: "Your privacy",
     contact: "A question or an idea? Write to %s.", aboutGames: "No account", madeTitle: "Games people make",
     million: { one: "%s million", other: "%s million" }, billion: { one: "%s billion", other: "%s billion" }, trillion: { one: "%s trillion", other: "%s trillion" },
+    /* the host saves a round's results (24 Dec 2026) */
+    saveRes: "Save the results", saveResP: "Save them before you go on.", hostSaves: "The host can save the names and the answers.", resPlace: "Place", resPts: "Points", resRight: "Right", resOf: "Questions",
     /* the host's setup screen (30 Oct 2026): the host's own language, the site's pick; the questions of Logicers' own sets stay English */
     suPlayLive: "Play live", suTitle: "Host How Sure? | Logicers", suPick: "Pick a set", suSets: "Question sets", suPlaying: "I'm playing too",
     suTimer: "Timer", suOff: "Off", suSec: "%ds", suPractice: "Practice question first", suMore: "More settings", suQuestions: "Questions",
@@ -232,6 +234,8 @@ window.LIVE_WORDS = {
     helpAccount: "Non serve un account a nessuno: chi conduce apre una partita e tutti entrano con il suo codice, ognuno dal proprio telefono.", helpPrivacy: "La tua privacy",
     contact: "Una domanda o un'idea? Scrivi a %s.", aboutGames: "Nessun account", madeTitle: "Giochi creati dagli utenti",
     million: { one: "%s milione", other: "%s milioni" }, billion: { one: "%s miliardo", other: "%s miliardi" }, trillion: { one: "%s.000 miliardi", other: "%s mila miliardi" },
+    /* the host saves a round's results (24 Dec 2026) */
+    saveRes: "Salva i risultati", saveResP: "Salvali prima di andare avanti.", hostSaves: "Chi conduce può salvare i nomi e le risposte.", resPlace: "Posto", resPts: "Punti", resRight: "Giuste", resOf: "Domande",
     /* the host's setup screen (30 Oct 2026): the host's own language, the site's pick; the questions of Logicers' own sets stay English */
     suPlayLive: "Gioca dal vivo", suTitle: "Conduci How Sure? | Logicers", suPick: "Scegli un set", suSets: "Set di domande",
     suPlaying: "Gioco anch'io", suTimer: "Timer", suOff: "Off", suSec: "%d s", suPractice: "Prima una domanda di prova", suMore: "Altre impostazioni",
@@ -352,6 +356,8 @@ window.LIVE_WORDS = {
     helpAccount: "Kimse hesap açmaz: sunucu bir oyun açar, herkes kendi telefonundan oyunun koduyla katılır.", helpPrivacy: "Gizliliğin",
     contact: "Aklına bir soru ya da fikir mi geldi? %s adresine yaz.", aboutGames: "Hesap yok", madeTitle: "Kullanıcıların hazırladığı oyunlar",
     million: { one: "%s milyon", other: "%s milyon" }, billion: { one: "%s milyar", other: "%s milyar" }, trillion: { one: "%s trilyon", other: "%s trilyon" },
+    /* the host saves a round's results (24 Dec 2026) */
+    saveRes: "Sonuçları kaydet", saveResP: "Devam etmeden önce kaydet.", hostSaves: "Sunucu, adları ve cevapları kaydedebilir.", resPlace: "Sıra", resPts: "Puan", resRight: "Doğru", resOf: "Soru",
     /* the host's setup screen (30 Oct 2026): the host's own language, the site's pick; the questions of Logicers' own sets stay English */
     suPlayLive: "Canlı oyna", suTitle: "How Sure? başlat | Logicers", suPick: "Bir set seç", suSets: "Soru setleri", suPlaying: "Ben de oynuyorum",
     suTimer: "Süre", suOff: "Kapalı", suSec: "%d sn", suPractice: "Önce bir deneme sorusu", suMore: "Diğer ayarlar", suQuestions: "Soru sayısı",
@@ -471,6 +477,8 @@ window.LIVE_WORDS = {
     helpAccount: "Nadie necesita cuenta: quien dirige abre un juego y todos se unen con su código, cada uno desde su teléfono.", helpPrivacy: "Tu privacidad",
     contact: "¿Una pregunta o una idea? Escribe a %s.", aboutGames: "Sin cuenta", madeTitle: "Juegos que crea la gente",
     million: { one: "%s millón", other: "%s millones" }, billion: { one: "mil millones", other: "%s mil millones" }, trillion: { one: "un billón", other: "%s billones" },
+    /* the host saves a round's results (24 Dec 2026) */
+    saveRes: "Guardar los resultados", saveResP: "Guárdalos antes de seguir.", hostSaves: "Quien dirige puede guardar los nombres y las respuestas.", resPlace: "Puesto", resPts: "Puntos", resRight: "Correctas", resOf: "Preguntas",
     /* the host's setup screen (30 Oct 2026): the host's own language, the site's pick; the questions of Logicers' own sets stay English */
     suPlayLive: "Juega en vivo", suTitle: "Dirigir How Sure? | Logicers", suPick: "Elige un set", suSets: "Sets de preguntas",
     suPlaying: "Yo también juego", suTimer: "Temporizador", suOff: "No", suSec: "%d s", suPractice: "Primero una pregunta de práctica",
@@ -603,6 +611,8 @@ window.LIVE_WORDS = {
     helpAccount: "Ninguém precisa de conta: quem comanda abre um jogo, e todo mundo entra com o código dele, cada um no seu celular.", helpPrivacy: "Sua privacidade",
     contact: "Uma pergunta ou uma ideia? Escreva para %s.", aboutGames: "Sem conta", madeTitle: "Jogos que as pessoas criam",
     million: { one: "%s milhão", other: "%s milhões" }, billion: { one: "%s bilhão", other: "%s bilhões" }, trillion: { one: "%s trilhão", other: "%s trilhões" },
+    /* the host saves a round's results (24 Dec 2026) */
+    saveRes: "Salvar os resultados", saveResP: "Salve antes de continuar.", hostSaves: "Quem comanda pode salvar os nomes e as respostas.", resPlace: "Lugar", resPts: "Pontos", resRight: "Acertos", resOf: "Perguntas",
     /* the host's setup screen (30 Oct 2026): the host's own language, the site's pick; the questions of Logicers' own sets stay English */
     suPlayLive: "Jogue ao vivo", suTitle: "Abrir How Sure? | Logicers", suPick: "Escolha um set", suSets: "Sets de perguntas",
     suPlaying: "Eu também jogo", suTimer: "Cronômetro", suOff: "Não", suSec: "%d s", suPractice: "Primeiro uma pergunta de treino",
@@ -735,6 +745,8 @@ window.LIVE_WORDS = {
     helpAccount: "Personne n’a besoin de compte : la personne qui anime ouvre une partie, et chacun la rejoint avec son code, sur son propre téléphone.", helpPrivacy: "Ta vie privée",
     contact: "Une question ou une idée ? Écris à %s.", aboutGames: "Pas de compte", madeTitle: "Les jeux créés par les utilisateurs",
     million: { one: "%s million", other: "%s millions" }, billion: { one: "%s milliard", other: "%s milliards" }, trillion: { one: "%s mille milliards", other: "%s mille milliards" },
+    /* the host saves a round's results (24 Dec 2026) */
+    saveRes: "Enregistrer les résultats", saveResP: "Enregistre-les avant de continuer.", hostSaves: "La personne qui anime peut enregistrer les noms et les réponses.", resPlace: "Rang", resPts: "Points", resRight: "Justes", resOf: "Questions",
     /* the host's setup screen (30 Oct 2026): the host's own language, the site's pick; the questions of Logicers' own sets stay English */
     suPlayLive: "Joue en direct", suTitle: "Animer How Sure? | Logicers", suPick: "Choisis un set", suSets: "Sets de questions",
     suPlaying: "Je joue aussi", suTimer: "Minuteur", suOff: "Non", suSec: "%d s", suPractice: "D’abord une question d’entraînement",

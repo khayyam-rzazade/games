@@ -33,7 +33,26 @@
   var hello = null;     // what bridge.html said: { code: bool, mine }
   function askBridge() {
     if (hello) return Promise.resolve(hello);
-    return S.bridge("hello").then(function (r) { hello = obj(r) ? r : { code: false, mine: null }; return hello; });
+    return S.bridge("hello").then(function (r) { hello = obj(r) ? r : { code: false, mine: null }; handOver(); return hello; });
+  }
+  /* What was made in this browser before My Logicers had a code (24 Dec 2026) goes there as soon as it has one: the maker, when it has none, and
+     each game once ("me": one that is taken off there later stays off). Without a code, My Logicers is told only that something was made. */
+  function handOver() {
+    var m = S.mine(), at = {};
+    if (!hello.code) { if (m.games.length) S.bridge("made"); return; }
+    var b = obj(hello.mine) || {};
+    (Array.isArray(b.games) ? b.games : []).forEach(function (g) { if (obj(g)) at[g.maker + "/" + g.slug] = 1; });
+    var fresh = m.games.filter(function (g) { return g.edit && !g.me; });
+    var send = {}, list = fresh.filter(function (g) { return !at[g.maker + "/" + g.slug]; });
+    if (list.length) send.games = list.slice().reverse().map(function (g) { return { maker: g.maker, slug: g.slug, title: g.title, edit: g.edit, t: g.t }; });
+    if (m.maker && m.maker.key && !obj(b.maker)) send.maker = m.maker;
+    if (!send.games && !send.maker) { if (fresh.length) inMe(fresh); return; }
+    S.bridge("put", send).then(function (r) { if (r && r.kept) inMe(fresh); });
+  }
+  function inMe(list) {
+    var m = S.mine();
+    m.games.forEach(function (g) { if (list.some(function (x) { return x.maker === g.maker && x.slug === g.slug; })) g.me = 1; });
+    S.mineSet(m);
   }
   function known() {
     var m = S.mine(), out = { maker: m.maker, games: m.games.slice() };
@@ -60,12 +79,18 @@
   function keepGameHere(g) {
     var m = S.mine(), old = null;
     m.games = m.games.filter(function (x) { if (x.maker === g.maker && x.slug === g.slug) { old = x; return false; } return true; });
-    m.games.unshift({ maker: g.maker, slug: g.slug, title: g.title, edit: g.edit || (old && old.edit) || "", t: old && old.t ? old.t : Date.now() });
+    m.games.unshift({ maker: g.maker, slug: g.slug, title: g.title, edit: g.edit || (old && old.edit) || "", t: old && old.t ? old.t : Date.now(), me: old && old.me ? 1 : 0 });
     S.mineSet(m);
+    if (hello && !hello.code) S.bridge("made");
   }
   function keepGameMe(g) {
     if (!hello || !hello.code) return Promise.resolve(false);
-    return S.bridge("put", { games: [{ maker: g.maker, slug: g.slug, title: g.title, edit: g.edit, t: Date.now() }] }).then(function (r) { return !!(r && r.kept); });
+    var here = S.mine().games.filter(function (x) { return x.maker === g.maker && x.slug === g.slug; })[0];
+    return S.bridge("put", { games: [{ maker: g.maker, slug: g.slug, title: g.title, edit: g.edit, t: (here && here.t) || Date.now() }] }).then(function (r) {
+      var ok = !!(r && r.kept);
+      if (ok) inMe([g]);
+      return ok;
+    });
   }
   function forget(g) {
     var m = S.mine();
@@ -121,8 +146,10 @@
   }
 
   /* ================================================================ /new/ */
+  /* "ed-one": one column at every width. The editor's columns (studio.css) are for a game that is open (draw): on a laptop they pulled this
+     page's parts over one another (24 Dec 2026). */
   function newPage() {
-    var m = S.page("ed");
+    var m = S.page("ed ed-one");
     S.mount([S.bar({ studio: true, langs: true }), m]);
     /* a maker this browser already knows is drawn at once; otherwise My Logicers is asked first (it may know the maker) */
     if (S.mine().maker) { drawNew(m); askBridge(); return; }
@@ -287,7 +314,7 @@
   /* ================================================================ the editor */
   function editPage(which) {
     var key = decodeURIComponent((window.location.hash || "").replace(/^#/, "")).replace(/[^A-Za-z0-9]/g, "");
-    var m = S.page("ed");
+    var m = S.page("ed ed-one");
     S.mount([S.bar({ studio: true }), m]);
     m.appendChild(S.waitView());
     askBridge().then(function () {

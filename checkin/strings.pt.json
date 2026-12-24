@@ -283,6 +283,7 @@
  "room.leave": "Sair da sala",
  "host.title": "Faça o check-in com o seu grupo",
  "host.lede": "Cada pessoa responde pelo próprio celular, em cerca de um minuto. Você vê o grupo, nunca uma pessoa.",
+ "host.from10": "Os resultados do grupo aparecem a partir de 10 pessoas.",
  "host.make": "Criar uma sala",
  "host.making": "Criando a sua sala…",
  "host.make_sub": "Grátis. Sem login.",

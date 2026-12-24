@@ -1730,6 +1730,7 @@ export const COPY = {
  "room": {
   "title": "Crea una sala",
   "lede": "Una pantalla para la sala y un teléfono para cada persona. Nueve juegos, uno tras otro, a tu ritmo. La sala ve su propia curva, nunca a una sola persona.",
+  "from10": "Los resultados del grupo aparecen a partir de 10 personas.",
   "run": "Crear una sala",
   "join_line": "Ve a logicers.com/find-out/es/room · código {code}",
   "play_too": "¿Quieres jugar tú también? Abre el enlace en tu teléfono.",

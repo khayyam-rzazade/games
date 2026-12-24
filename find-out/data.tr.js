@@ -1721,6 +1721,7 @@ export const COPY = {
  "room": {
   "title": "Oda aç",
   "lede": "Oda için tek ekran, her telefon kendi başına. Dokuz oyun, sırayla, senin hızında. Oda kendi eğrisini görür, hiçbir zaman tek bir kişiyi değil.",
+  "from10": "Grup sonuçları 10 kişi olunca açılır.",
   "run": "Oda aç",
   "join_line": "Katılmak için: logicers.com/find-out/tr/room · kod {code}",
   "play_too": "Sen de oynamak ister misin? Bağlantıyı telefonunda aç.",

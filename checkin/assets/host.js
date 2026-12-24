@@ -46,6 +46,7 @@ function front(msg) {
   const w = el('section', 'ck-screen ck-hostscreen');
   w.appendChild(el('h1', 'ck-title', T('host.title')));
   w.appendChild(el('p', 'ck-lede', T('host.lede')));
+  w.appendChild(el('p', 'ck-from10', T('host.from10')));     // said before the room is made (24 Dec 2026): a small class learns it in time
   if (msg) { const p = el('p', 'ck-status', msg); p.setAttribute('role', 'alert'); w.appendChild(p); }
   const low = el('div', 'ck-bottom');
   const mk = el('button', 'btn solid ck-start', T('host.make')); mk.type = 'button'; mk.id = 'ck-make';
@@ -294,7 +295,8 @@ function drawAfter(body) {
     const lowest = lowestOf(state.charts);
     const g = groupNode(state.charts, { cmp: data && data.world ? { world: data.world, country: data.country || null } : null, big: true, mark: lowest });
     body.appendChild(g);
-    const lv = leverCard(lowest, n); if (lv) body.appendChild(lv);
+    /* a group that is still too small has no bars, so nothing is said about them (24 Dec 2026: "Nothing weighs on your group" stood here) */
+    const lv = norm(state.charts).few ? null : leverCard(lowest, n); if (lv) body.appendChild(lv);
     const mv = movedCard(n); if (mv) body.appendChild(mv);
     /* the reveal, once per round: the curve draws, the mean counts, the bars grow …, the lever card enters last */
     if (!once.has('reveal' + n)) { once.add('reveal' + n); groupTimeline(g, [lv, mv].filter(Boolean)); }
@@ -355,7 +357,7 @@ function movedCard(n) {
   for (const r of rounds().slice().sort((a, b) => b.n - a.n)) if (r.n < n && (r.tried || triedNow[r.n])) { prev = r; break; }
   if (!prev) return null;
   const id = triedNow[prev.n] || prev.tried;
-  const before = byIds(prev.bars, BAR_IDS)[id], now = state.charts ? norm(state.charts).bars[id] : undefined;
+  const before = byIds(prev.bars, BAR_IDS)[id], now = state.charts ? (norm(state.charts).bars || {})[id] : undefined;     /* none when this round is under ten */
   const c = el('section', 'ck-moved');
   if (!isNum(before) || !isNum(now)) { c.appendChild(el('span', '', T('host.moved_none'))); return c; }
   const d = barSigned(now) - barSigned(before);

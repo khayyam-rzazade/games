@@ -1331,6 +1331,9 @@
     /* The finish card (19 Oct 2026): a game ends with a card over the bottom of the screen, the wall of twelve and one big way on, so
        nobody has to hunt for the next game. Nothing moves on by itself. A day that is not today (practice, a friend's older link) gets
        the card with the wall as it stands, while a game of today waits (23 Dec 2026; until then no card). */
+    /* o.card === false (24 Dec 2026): a live game in a room. Its host starts the next round, so nothing may stand over the page there:
+       no card and no slim bar, only the block above, under the result. */
+    if (o.card === false) { cardOff(); return box; }
     var fin = null, lead = chainNext(twelve, otherDay ? "" : o.game);
     if (!otherDay) { try { revealScroll(o); } catch (e) { /* the page simply stays where it is */ } }
     if (!otherDay || lead) {
@@ -1399,7 +1402,14 @@
      card grows instead and holds the end of the day whole (the clock, the country, the offers, Tell Khayyam);
      put away, the card gives that end-of-day block back to the page, so nothing is ever on the page twice.
      ------------------------------------------------------------------ */
-  var finTimer = 0;
+  var finTimer = 0, finShut = null;
+  /* the card away, waiting or standing, without a word to the page (24 Dec 2026: a new round, or another screen of a live game) */
+  function cardOff() {
+    window.clearTimeout(finTimer);
+    var f = finShut;
+    finShut = null;
+    if (f) f();
+  }
   /* The world's answers arrive when its server does: watch the boxes under the game until the wanted
      piece appears (up to half a minute), hand it over once, and never break anything while looking. */
   function watchBelow(box, want, give) {
@@ -1826,6 +1836,7 @@
       try { (goOn || sheet).focus({ preventScroll: true }); } catch (e) { /* no focus */ }
     }
     finTimer = window.setTimeout(rise, wait);
+    finShut = function () { fns = []; close(false); };
     return { closed: function (fn) { if (done) fn(); else fns.push(fn); } };
   }
 
@@ -2965,6 +2976,7 @@
     todayOf: todayOf,
     playedToday: playedToday,
     onward: onward,
+    cardOff: cardOff,
     eod: { text: dayText, until: untilMidnight, rows: dayRows, picture: dayPicture }
   };
 

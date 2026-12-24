@@ -237,9 +237,17 @@ body.live-strip .live-main { padding-bottom: 104px; }
 .hs-qr { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 10px; }
 .hs-qr svg { width: 150px; height: 150px; border-radius: 8px; background: #fff; padding: 6px; flex: none; }
 .hs-qr p { color: var(--soft); font-weight: 600; line-height: 1.3; }
-.hs-send { display: flex; justify-content: center; }
+.hs-send { display: flex; justify-content: center; flex-wrap: wrap; column-gap: 8px; }
 .hs-send .btn { gap: 8px; min-height: 48px; font-size: 1rem; margin-top: 14px; }
 .hs-send svg { width: 18px; height: 18px; }
+.hs-mein { display: flex; gap: 8px; margin-top: 12px; }
+.hs-mein[hidden] { display: none; }
+.hs-mein .live-field { flex: 1; min-width: 0; margin: 0; }
+.hs-mein .btn { flex: none; min-height: 54px; }
+.hs-savecard { text-align: center; }
+.hs-savecard .btn { gap: 8px; width: 100%; }
+.hs-savecard svg { width: 20px; height: 20px; }
+.hs-savecard .live-small { margin-top: 8px; overflow-wrap: anywhere; }
 .hs-players { font-family: var(--display); font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em; }
 .hs-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
 .hs-chips span { background: var(--bg); border-radius: 999px; padding: 6px 12px; font-weight: 700; font-size: .92rem; }
