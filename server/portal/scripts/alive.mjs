@@ -365,7 +365,7 @@ export async function run(o) {
     hidden.push(Object.assign(r, { status_was: e.card.status, nightly: kinds.find((k) => k !== "check") || (kinds.length ? "check" : e.card.status),
       text: ((e.card.rows || [])[0] || {}).text || e.card.status }));
   });
-  const listedCards = hiddenCards.filter((c) => c.status === "listed");
+  const listedCards = hiddenCards.filter((c) => c.status === "listed" && (c.rows || []).some((x) => x.kind === "check"));   // not a "scam pop-up" card (23 Dec 2026): the page opens
   const prev = o.notesDir ? lastNotes(o.notesDir, day) : null;
   const cardIds = new Set(listedCards.map((c) => c.id));
   const rep = buildReport({ rows, hidden, prev, day, langs: list.langs.length, sites: sites.size, took, all: o.all, noKey: !o.key, cards: cardIds, checkCards: listedCards.length });

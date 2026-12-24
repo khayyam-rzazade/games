@@ -1150,7 +1150,7 @@ body[data-g="hundred"] .panel.revealed { background: var(--c); box-shadow: 0 12p
    vanishing (--khay-lift, set by khayLaunch; "translate" so the arrival's own animation of "transform" is untouched) */
 .khay-launch { position: fixed; right: max(12px, env(safe-area-inset-right, 0px)); bottom: max(12px, env(safe-area-inset-bottom, 0px)); z-index: 38; display: flex; align-items: flex-end; gap: 8px; max-width: calc(100vw - 24px); translate: 0 calc(-1 * var(--khay-lift, 0px)); transition: opacity .2s ease, translate .28s cubic-bezier(.2, .9, .3, 1); animation: khay-in .45s cubic-bezier(.2, 1.1, .4, 1) both; }
 .khay-launch[hidden] { display: none; }
-.khay-launch.duck { opacity: 0; pointer-events: none; }
+.khay-launch.duck { opacity: 0; visibility: hidden; pointer-events: none; }
 .khay-launch.quiet .khay-bubble-wrap, .khay-launch.aside .khay-bubble-wrap { display: none; }
 .khay-bubble-wrap { position: relative; }
 .khay-bubble { appearance: none; border: 0; max-width: 15.5rem; padding: 11px 15px; border-radius: 18px 18px 6px 18px; background: var(--card); color: var(--ink); font: inherit; font-weight: 700; font-size: 0.95rem; line-height: 1.25; text-align: left; cursor: pointer; box-shadow: 0 4px 10px rgba(21, 23, 43, .12), 0 16px 36px rgba(21, 23, 43, .24), inset 0 0 0 1.5px #C9D2F2; }
@@ -1670,3 +1670,246 @@ html.embed .lc-subject .lc-pic { height: clamp(5.5rem, calc(var(--embed-h) - var
 .fin-day .onward-count { flex: none; font-variant-numeric: tabular-nums; }
 .fin-sheet[data-g] .fin-rank { margin-top: 10px; padding: 0; border-radius: 0; background: none; color: var(--soft); font-size: 0.9rem; }
 .onward .who-wrap.who-last { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--line); }
+
+/* ==================================================================
+   The wall of twelve (chat Twelve, 23 Dec 2026; claude/logicers-wall-23dec.md; Khayyam: "i really like this wall design").
+   The nine daily games and the three word games are twelve boxes in one dark wall: dark while not played, lit in the
+   game's own colour once played. Here is what the home page and the card after a game share: the boxes, the drawn wall
+   behind them (assets/js/wall.js), the dark first screen (.hw) and the cards (.fw). The home's own part is wall.css.
+   The wall is dark in both themes; everything under it follows the device. Only transform and opacity move, nothing loops.
+   ================================================================== */
+/* on the dark a game's colour is the same by day and by night (--c), and it has a light (--c2); under the wall the page's own colours hold */
+.hw, .fw { --night: #080A15; }
+.hw, .fw-top, .fw-act, .fw-foot { --on-c: #fff; }
+:is(.bx, .hw-go, .fw .fin-next)[data-g="energy"] { --c: #A55200; --c2: #E57A00; }
+:is(.bx, .hw-go, .fw .fin-next)[data-g="hundred"] { --c: #2D4FC4; --c2: #3D6BFF; }
+:is(.bx, .hw-go, .fw .fin-next)[data-g="call"] { --c: #6A45CC; --c2: #8B5CFF; }
+:is(.bx, .hw-go, .fw .fin-next)[data-g="cousin"] { --c: #CF4327; --c2: #FF5230; }
+:is(.bx, .hw-go, .fw .fin-next)[data-g="club"] { --c: #BE3A82; --c2: #F23D9C; }
+:is(.bx, .hw-go, .fw .fin-next)[data-g="apart"] { --c: #7A5034; --c2: #C78650; }
+:is(.bx, .hw-go, .fw .fin-next)[data-g="gets"] { --c: #005E16; --c2: #14B448; }
+:is(.bx, .hw-go, .fw .fin-next)[data-g="every"] { --c: #C40045; --c2: #FF2A5C; }
+:is(.bx, .hw-go, .fw .fin-next)[data-g="o24"] { --c: #0A5666; --c2: #0FAABF; }
+:is(.bx, .hw-go, .fw .fin-next)[data-g="altitude"] { --c: #4F6B80; --c2: #8DB4CE; }
+:is(.bx, .hw-go, .fw .fin-next)[data-g="lookalike"] { --c: #007A98; --c2: #19B6E2; }
+:is(.bx, .hw-go, .fw .fin-next)[data-g="passport"] { --c: #9A3FC4; --c2: #C158F2; }
+
+/* ---- the twelve boxes: three across, four high, in the middle of their place (.tw-slot). Each one is a real link.
+        They are drawn by the page itself until the wall is there, and wherever it cannot be (no WebGL, no script). ---- */
+.tw-stage { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.tw-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; }
+.tw-live > .tw-stage canvas { opacity: 1; transition: opacity .25s linear; }
+.tw-slot { position: relative; z-index: 1; min-width: 0; min-height: 0; container-type: size; user-select: none; -webkit-user-select: none; pointer-events: none; }
+.tw-grid { --u: min(100cqh / 5.15, 100cqw / 3.95, 210px); position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, var(--u)); grid-auto-rows: var(--u); gap: calc(var(--u) * .2); place-content: center; }
+@supports not (width: 1cqw) { .tw-grid { --u: min(10vh, 22vw, 120px); } .fw-top .tw-grid { --u: min(6.5vh, 12vw, 64px); } }
+.bx { position: relative; display: grid; place-items: center; border-radius: 23.5%; color: #7A81A6; background: linear-gradient(#141830, #0D1022); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .10); text-decoration: none; pointer-events: auto; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.bx::before { content: ""; position: absolute; inset: -10%; }                    /* the finger's place reaches to the next box */
+.bx svg { width: 62%; height: 62%; }
+.bx.now { color: #fff; box-shadow: inset 0 0 0 3px var(--c2), 0 0 24px color-mix(in srgb, var(--c2) 40%, transparent); }
+.bx.lit { color: #fff; background: radial-gradient(circle at 50% 56%, var(--c2), color-mix(in srgb, var(--c2) 62%, #000)); }
+.bx:focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 23.5%; }
+/* the wall is drawn: the links lie over the drawn boxes, unseen */
+.tw-live .bx { transform-origin: 0 0; background: none; box-shadow: none; }
+.tw-live .bx svg { visibility: hidden; }
+/* the box one leaves by: it grows into its game's page (the page turn, below) */
+.bx.is-door { view-transition-name: door; background: var(--c); box-shadow: none; color: #fff; }
+.bx.is-door svg { visibility: visible; view-transition-name: door-sign; }
+
+/* ---- the dark first screen: the home page's, and the day's last card's ---- */
+.hw { position: relative; isolation: isolate; overflow: hidden; overflow: clip; display: flex; flex-direction: column; background: var(--night); color: #F3F4FF; color-scheme: dark; }
+.hw-in { position: relative; z-index: 1; flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; pointer-events: none; width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 16px; }
+.hw-in a, .hw-in button { pointer-events: auto; }
+.hw.is-late .hw-words, .hw.is-late .hw-act { opacity: 0; }
+.hw-words { padding-top: 14px; }
+.hw-eyebrow { min-height: 1.45em; color: #A3A9CB; font-weight: 600; font-size: .94rem; line-height: 1.45; }
+.hw-eyebrow b { color: #F3F4FF; font-weight: 800; font-variant-numeric: tabular-nums; }
+.hw-h { margin-top: 3px; font-family: var(--display); font-weight: 800; font-size: clamp(2.1rem, 11.1vw, 3.1rem); line-height: 1; letter-spacing: -.04em; }
+.hw-h em { font-style: normal; color: #7FA5FF; position: relative; white-space: nowrap; }
+.hw-h em::after { content: ""; position: absolute; left: 0; right: 0; bottom: .01em; height: .13em; border-radius: 99px; background: #F5C24B; z-index: -1; }
+.hw.is-all .hw-h { font-size: clamp(1.75rem, 9.6vw, 3rem); }
+.hw.is-all .hw-h em { display: inline-block; }
+.hw-h a { position: relative; display: inline-block; max-width: 100%; color: inherit; text-decoration: none; border-radius: 10px; -webkit-tap-highlight-color: transparent; }
+.hw-h a::before { content: ""; position: absolute; inset: -7px -6px; }
+@media (hover: hover) { .hw-h a:hover em { color: #A9C2FF; } }
+.hw-pitch { display: none; }
+.hw .tw-slot { min-height: min(312px, 46vh); margin: 10px 0 8px; }
+.hw-act { position: relative; z-index: 1; padding-bottom: 20px; display: grid; gap: 10px; justify-items: center; }
+.hw-go { display: flex; align-items: center; justify-content: center; gap: 11px; width: 100%; min-height: 62px; padding: 8px 20px; border-radius: 22px; background: var(--c, #2D4FC4); color: #fff; text-decoration: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .15); -webkit-tap-highlight-color: transparent; }
+.hw-go svg { width: 25px; height: 25px; flex: none; }
+.hw-go b { font-family: var(--display); font-weight: 800; font-size: 1.5rem; line-height: 1; letter-spacing: -.03em; white-space: nowrap; }
+.hw-go > span { min-width: 0; font-weight: 600; font-size: 1.06rem; line-height: 1.15; }
+.hw-go.hw-more { background: #fff; color: #10132A; box-shadow: none; }
+.hw-go.hw-more svg { width: 22px; height: 22px; }
+.hw-share { appearance: none; border: 0; background: rgba(255, 255, 255, .08); color: #E4E7FA; min-height: 48px; padding: 0 22px; border-radius: 99px; font: inherit; font-weight: 700; font-size: 1rem; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .13); -webkit-tap-highlight-color: transparent; }
+.hw-share[aria-busy="true"] { opacity: .6; }
+.hw-go:active, .hw-share:active { transform: scale(.985); }
+.hw :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.tw-swap { animation: tw-swap .32s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes tw-swap { from { opacity: 0; transform: translateY(8px); } }
+@media (max-width: 380px) { .hw-go { padding: 8px 14px; gap: 9px; } .hw-go > span { font-size: 1rem; } }
+@media (max-width: 639px) and (max-height: 600px) { .hw-words { padding-top: 8px; } .hw .tw-slot { min-height: min(296px, 46vh); margin: 4px 0; } .hw-act { padding-bottom: 14px; gap: 6px; } .hw-go { min-height: 56px; } .hw.is-all .hw-go { min-height: 52px; } .hw-share { min-height: 44px; } }
+@media (min-width: 900px), (min-width: 640px) and (max-height: 500px) {
+  .hw-in { padding: 0 40px; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; column-gap: 30px; }
+  .hw-words { grid-area: 2 / 1; padding: 0; }
+  .hw-act { grid-area: 3 / 1; justify-items: start; padding: 26px 0 0; }
+  .hw .tw-slot { grid-area: 1 / 2 / -1 / 3; margin: 0 0 18px; }
+  .hw-eyebrow { font-size: 1.05rem; }
+  .hw-h { margin-top: 12px; font-size: clamp(4rem, 7.2vw, 7.2rem); line-height: .92; }
+  .hw.is-all .hw-h { font-size: clamp(3.2rem, 5.9vw, 6rem); line-height: .98; }
+  .hw-pitch { display: block; margin-top: 26px; max-width: 25em; min-height: 2.8em; font-size: 1.24rem; line-height: 1.4; color: #C3C9E6; text-wrap: balance; }
+  .hw.is-all .hw-pitch { display: none; }
+  .hw.is-all .hw-act { padding-top: 34px; gap: 14px; }
+  .hw-go { width: auto; min-width: 330px; max-width: 100%; min-height: 70px; padding: 8px 30px; }
+  .hw-go b { font-size: 1.75rem; }
+  .hw-go > span { font-size: 1.15rem; }
+}
+@media (max-height: 500px) and (min-width: 640px) {
+  .hw-in { padding: 0 24px; }
+  .hw .tw-slot { min-height: 0; margin: 0 0 8px; }
+  .hw-h { margin-top: 4px; font-size: clamp(2.2rem, 5.6vw, 3.4rem); line-height: .98; }
+  .hw.is-all .hw-h { margin-top: 4px; font-size: clamp(1.9rem, 4.7vw, 3rem); line-height: 1; }
+  .hw-eyebrow { font-size: .95rem; }
+  .hw-pitch { margin-top: 12px; font-size: 1.05rem; min-height: 0; }
+  .hw-act, .hw.is-all .hw-act { padding-top: 16px; gap: 8px; }
+  .hw-go { min-height: 56px; min-width: 260px; padding: 6px 22px; }
+  .hw-go b { font-size: 1.45rem; }
+  .hw-share { min-height: 44px; }
+}
+@media (hover: hover) { .hw-go:hover { filter: brightness(1.12); } .hw-go.hw-more:hover { filter: none; background: #E8ECFF; } .hw-share:hover { background: rgba(255, 255, 255, .14); } }
+
+/* ---- the card after a game, one for all games: the wall on top with the result beside it, one way on under it ---- */
+.fw .fin-sheet { display: flex; flex-direction: column; bottom: 8px; width: min(100% - 16px, 41.25rem); max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); padding: 0; overflow: hidden; border-radius: 32px; background: var(--night); color: #F3F4FF; box-shadow: 0 24px 80px rgba(8, 10, 21, .5); }
+.fw .fin-sheet::after { content: ""; position: absolute; inset: 0; z-index: 4; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .11); pointer-events: none; }
+.fw .fin-scrim { background: rgba(8, 10, 21, .65); }
+.fw-scroll > .fw-top { flex: none; }
+.fw-scroll { flex: 0 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.fw-scroll:focus { outline: none; }
+.fw .fin-x { position: absolute; z-index: 5; left: 14px; top: 14px; width: 44px; height: 44px; margin: 0; padding: 0 0 2px; font-size: 1.45rem; font-weight: 500; background: #171B30; color: #F3F4FF; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .10); }
+.fw .fin-x:focus-visible { outline-color: #fff; border-radius: 99px; }
+.fw-top { position: relative; isolation: isolate; overflow: hidden; overflow: clip; display: flex; flex: 0 1 auto; min-height: 172px; height: clamp(236px, 40vh, 304px); height: clamp(236px, 40svh, 304px); background: var(--night); color: #F3F4FF; }
+.fw-top > .tw-stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #080A15 8%, rgba(8, 10, 21, 0) 48%), linear-gradient(rgba(8, 10, 21, 0) 82%, #080A15); }
+.fw-top .tw-slot { flex: 1; margin: 12px 10px 0 0; }
+.fw-res { position: relative; z-index: 1; flex: none; width: 47%; padding: 52px 0 6px 22px; display: flex; flex-direction: column; justify-content: center; gap: 5px; pointer-events: none; }
+.fw-res .fin-result-icon, .fw-res .fin-result-icon svg { width: 34px; height: 34px; }
+.fw-res .fin-result-icon { margin-left: -3px; }
+.fw-res h2 { font-family: var(--display); font-weight: 800; font-size: clamp(1.4rem, 7.2vw, 2.3rem); line-height: 1.02; letter-spacing: -.035em; overflow-wrap: normal; }          /* a word too long for its half makes the letters smaller (fitTop), it is never cut */
+.fw-res p { color: #C3C9E6; font-weight: 600; font-size: 1.03rem; line-height: 1.25; overflow-wrap: break-word; }
+.fw-act { flex: none; padding: 4px 14px 12px; display: grid; gap: 4px; }
+.fw .fw-rank { display: grid; align-content: center; min-height: 2.75em; margin: 0; padding: 0 8px; background: none; border-radius: 0; animation: none; text-align: center; text-wrap: balance; color: #C3C9E6; font-weight: 500; font-size: .97rem; line-height: 1.3; opacity: 0; transition: opacity .3s linear; }
+.fw .fw-rank.on { opacity: 1; }
+.fw .fw-rank b { color: #fff; font-weight: 800; }
+.fw .fin-next { margin: 6px 0 0; min-height: 72px; padding: 8px 20px; border-radius: 22px; background: var(--c, #2D4FC4); color: #fff; font-size: 1.62rem; line-height: 1.05; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .15); animation: none; }
+.fw .fin-next small { font-size: .96rem; line-height: 1.1; opacity: 1; }
+.fw .fin-next:focus-visible { outline: 3px solid #7FA5FF; outline-offset: 2px; border-radius: 22px; }
+.fw-act .fin-stats, .fw-foot .fin-stats { margin: 0; min-height: 48px; padding: 0 14px; border: 0; border-radius: 18px; background: none; color: #C9CEE8; font-size: 1rem; }
+.fw-act .fin-stats:focus-visible { outline: 3px solid #7FA5FF; outline-offset: -3px; }
+@media (hover: hover) { .fw .fin-next:hover { filter: brightness(1.12); } .fw-act .fin-stats:hover { color: #fff; } }
+/* tomorrow's question and the reminder: a long button in some languages takes the line under the question */
+.fw .fin-tmw { flex-wrap: wrap; gap: 8px 12px; }
+.fw .fin-tmw-t { flex: 1 1 11.5rem; }
+.fw .fin-tmw-side { flex: 1 0 auto; max-width: 100%; }
+.fw .fin-tmw-side:empty { display: none; }
+.fw .fin-tmw-b { flex: 1; min-width: 0; }
+/* on the dark card */
+.fw-act .fin-tmw { margin: 8px 0 0; background: #12152A; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .09); }
+.fw-act .fin-tmw-k { color: #9DB2FF; }
+.fw-act .fin-tmw-q, .fw-act .fin-tmw-t:not(.has-q) .fin-tmw-k { color: #F3F4FF; }
+.fw-act .fin-tmw-b-set { color: #C3C9E6; }
+/* a word game's card: its own words scroll under the wall, in the page's own colours; the way on stays at the foot */
+.fw-body { padding: 4px 18px 18px; background: var(--card); color: var(--ink); }
+.fw-foot { flex: none; position: relative; z-index: 3; padding: 0 14px 14px; background: var(--night); }
+.fw-foot .fin-next { margin-top: 12px; }
+@media (prefers-color-scheme: dark) { .fw-body { background: #12152A; } }
+/* the day's last card: the whole height, the wall as on the finished home */
+.fw-last .fin-sheet { top: 8px; height: auto; max-height: none; }
+.fw-last .fw-scroll { flex: 1; background: var(--bg); }
+.fw-last .hw { min-height: calc(100vh - 92px); min-height: calc(100dvh - 92px); }
+/* its round lower corners are painted on: a round clip in a round clip leaves dark squares at the card's corners (Chrome) */
+.fw-last .hw::after { content: ""; position: absolute; z-index: 2; left: 0; right: 0; bottom: -1px; height: 31px; pointer-events: none; background: radial-gradient(circle at 31px 0, transparent 30px, var(--under, var(--bg)) 31px) 0 100% / 31px 31px no-repeat, radial-gradient(circle at 0 0, transparent 30px, var(--under, var(--bg)) 31px) 100% 100% / 31px 31px no-repeat; }
+.fw-last .hw-words { padding-top: 66px; }
+.fw-rest { max-width: 44rem; margin: 0 auto; padding: 14px 16px 22px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; color: var(--ink); }
+.fw-rest > * { margin: 0; }
+.fw-rest .fin-result { background: var(--card); box-shadow: inset 0 0 0 1px var(--line); border-radius: 20px; padding: 13px 16px; }
+.fw-rest .fin-tmw { background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+.fw-rest .fin-world { margin: 0; }
+.fw-rest .fin-more.fin-half { background: color-mix(in srgb, #F2B21B 16%, var(--card)); }
+.fw-rest .fin-stats { margin: 0; }
+.fw-own .onward-top { position: static; margin: 0 0 2px; padding: 8px 0 4px; background: none; }
+.fw-own { background: var(--card); border-radius: 26px; box-shadow: inset 0 0 0 1px var(--line); padding: 8px 18px 18px; }
+@media (prefers-color-scheme: dark) { .fw-last .fw-scroll { --under: #080A15; background: #080A15; } }
+@media (min-width: 900px) {
+  .fw .fin-sheet { bottom: 24px; }
+  .fw-top { height: clamp(260px, 44vh, 372px); }
+  .fw-res { padding-left: 34px; }
+  .fw-res .fin-result-icon, .fw-res .fin-result-icon svg { width: 42px; height: 42px; }
+  .fw-top .tw-slot { margin: 16px 24px 0 0; }
+  .fw .fin-x { left: 26px; top: 22px; }
+  .fw-act { padding: 6px 26px 14px; }
+  .fw .fw-rank { min-height: 1.6em; }
+  .fw-foot { padding: 0 26px 22px; }
+  .fw-body { padding: 8px 34px 24px; }
+  .fw-last .fin-sheet { top: 24px; width: min(100% - 48px, 73rem); border-radius: 36px; }
+  .fw-last .hw { min-height: calc(100vh - 150px); }
+  .fw-last .hw-words { padding-top: 0; }
+  .fw-rest { padding-top: 20px; }
+}
+@media (max-height: 500px) and (min-width: 640px) {
+  .fw-top { min-height: 116px; height: clamp(140px, calc(100vh - 176px), 236px); }
+  .fw-res { padding-top: 30px; padding-left: 74px; }
+  .fw-top .tw-slot { margin: 6px 24px 0 0; }
+  .fw .fin-x { left: 14px; top: 14px; }
+  .fw .fw-rank { min-height: 1.6em; }
+  .fw-act { padding: 2px 14px 6px; gap: 0; }
+  .fw .fin-next { min-height: 58px; margin-top: 2px; font-size: 1.4rem; }
+  .fw-act .fin-stats { min-height: 44px; }
+  .fw-foot { padding: 0 14px 10px; } .fw-foot .fin-next { margin-top: 8px; }
+  .fw-last .hw { min-height: calc(100vh - 40px); }
+  .fw-last .hw-words { padding-top: 0; }
+  .fw-last .hw-in { padding-left: 74px; }
+}
+@media (max-width: 359px) {
+  .fw-res { padding-left: 16px; }
+  .fw .fw-rank { font-size: .92rem; min-height: 3.95em; }
+}
+/* the reactions stand on the page, right under the result, where "Stay and read" lands */
+.after > .rx { margin: 0 0 16px; }
+.after > .rx .rx-b { background: var(--card); min-height: 62px; border-radius: 18px; }          /* a game's page has the tint itself */
+.after:has(> .rx) { scroll-margin-top: 14px; }
+
+/* ---- the calm strip: three reactions to the day's last daily game, Tell Khayyam, the thread (and Share my day until the twelfth) ---- */
+.tw-strip { background: var(--card); border-radius: 26px; box-shadow: inset 0 0 0 1px var(--line); padding: 8px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.tw-rx { min-width: 0; }
+.tw-rx-n { margin: 5px 10px 0; color: var(--soft); font-weight: 700; font-size: .86rem; line-height: 1.3; text-align: center; }
+.tw-rx .rx { margin-top: 6px; gap: 6px; }
+.tw-rx .rx-b { min-height: 64px; border-radius: 18px; }
+.tw-say { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: 6px; }
+.tw-rx:not([hidden]) + .tw-say { border-top: 1px solid var(--line); padding-top: 6px; }
+.tw-cell { appearance: none; border: 0; background: none; color: var(--ink); min-width: 0; min-height: 60px; padding: 6px 8px; border-radius: 18px; display: flex; align-items: center; justify-content: center; gap: 9px; font: inherit; font-weight: 700; font-size: .95rem; line-height: 1.15; text-align: left; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.tw-cell img { flex: none; width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+.tw-cell svg { flex: none; width: 27px; height: 27px; fill: none; stroke: #2F73D9; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.tw-cell[aria-busy="true"] { opacity: .6; }
+.tw-cell:active { transform: scale(.98); }
+.tw-say[style*="3"] .tw-cell { flex-direction: column; gap: 5px; text-align: center; font-size: .86rem; min-height: 78px; }
+@media (prefers-color-scheme: dark) { .tw-cell svg { stroke: #7FA5FF; } .tw-rx .rx-b { background: color-mix(in srgb, var(--c2, #7FA5FF) 13%, #1B2038); } }
+@media (hover: hover) { .tw-cell:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); } }
+
+/* ---- the page turn: the box one leaves by grows until it is the page (lang.js switches it on for the home and the twelve games' pages;
+        a browser without it simply opens the page) ---- */
+::view-transition { pointer-events: none; }
+::view-transition-group(door) { z-index: 3; }
+::view-transition-group(door-sign) { z-index: 4; }
+::view-transition-image-pair(door) { animation: tw-door 300ms cubic-bezier(.55, 0, .3, 1) both; }
+::view-transition-old(door) { animation: tw-gone 150ms linear 260ms both; }
+::view-transition-image-pair(door-sign) { animation: tw-sign 260ms cubic-bezier(.4, 0, .4, 1) both; }
+::view-transition-old(door-sign) { animation: tw-gone 170ms linear 80ms both; }
+.is-door-turn::view-transition-old(root) { animation: none; opacity: 1; mix-blend-mode: normal; }
+.is-door-turn::view-transition-new(root) { animation: tw-there 1ms linear 240ms both; mix-blend-mode: normal; }
+@keyframes tw-door { to { transform: scale(32); } }
+@keyframes tw-sign { to { transform: scale(2.6); } }
+@keyframes tw-gone { to { opacity: 0; } }
+@keyframes tw-there { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tw-swap, .fw .fw-rank, .tw-live > .tw-stage canvas { animation: none; transition: none; }
+  .hw-go:active, .hw-share:active, .tw-cell:active { transform: none; }
+}

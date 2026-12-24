@@ -14,7 +14,8 @@
      games.off_at when it left the list (rejected, hidden, dead); its senders' names and emails go 90 days later
      nets         keyed hashes of (UTC day, address, what) with a count, for the caps per address; emptied nightly
      queue kinds  "blocked" (a new blocklist word hid a listed game) and "jump" (a game's day passed 100 and ten times its
-                  7-day average) beside add, report, dead, moved, check, act
+                  7-day average) beside add, report, dead, moved, check, act; "scam" (23 Dec 2026): a listed game's page names the
+                  host of a scam pop-up (check.js SCAM_HOSTS); the game stays on the list
    Chat J, 20 Nov 2026 (plan 2.20), the game of the week:
      wseen        keyed hashes of (UTC week, device id, game) for a counted play: a vote needs one; emptied once the week is past
      votes        this week's votes: d is a keyed hash of (week, device id, language), so one vote a device, language and week;

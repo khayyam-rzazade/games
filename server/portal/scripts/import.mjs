@@ -3,7 +3,7 @@
      npm run import                       every seed/*.json to https://play.logicers.com (asks for the admin key)
      npm run import -- seed/es.json       one file
      npm run import -- --to http://localhost:8787     the local run (wrangler dev)
-     npm run langs                        only the games checked since the day in package.json ("--since 2026-12-16"; chat Q6, 18 Dec
+     npm run langs                        only the games checked since the day in package.json ("--since 2026-12-23"; chat Q6, 18 Dec
                                           2026: a list of 62 files broke when it was copied); the next batch changes the day there
    Each file is an array of { name, url, lang, kind, line, maker, checked } (chats S1–S4), and since chat Beyond (3 Dec 2026)
    "daily": 1 or 0 (a new puzzle every day or not; none is 1). The games go in as listed, in parts of 200; running it again

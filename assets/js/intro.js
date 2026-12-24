@@ -164,11 +164,9 @@
   }
   var PICTURES = [null, sceneGames, sceneHundred, sceneWords, sceneWorld, sceneFindOuts, sceneTogether];
 
-  /* ---------- the target of Play: today's first game not yet played, as the Today box has it ---------- */
+  /* ---------- the target of Play: today's first game not yet played, as the button under the wall has it (none on a finished day) ---------- */
   function playTarget() {
     var a = document.getElementById("today-go");
-    if (a && !a.hidden && a.getAttribute("href")) return a.href;
-    a = document.getElementById("words-go");
     if (a && !a.hidden && a.getAttribute("href")) return a.href;
     return "";
   }

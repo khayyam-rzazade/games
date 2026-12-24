@@ -1829,7 +1829,8 @@ html:lang(he) .q-i, html:lang(yi) .q-i { transform: none; }
   color: var(--ink);
 }
 /* ---- 1. the stage, a page's first screen; what follows comes up over its edge (.under) ---- */
-.stage { position: relative; flex: none; isolation: isolate; overflow: clip; background: var(--night); color: var(--night-ink); }
+/* hidden first, here and at .td-c: Safari 15 does not know clip, and the picture of the room is wider than a phone */
+.stage { position: relative; flex: none; isolation: isolate; overflow: hidden; overflow: clip; background: var(--night); color: var(--night-ink); }
 .stage-c { position: absolute; inset: 0; z-index: -2; display: block; inline-size: 100%; block-size: 100%; opacity: 0; transition: opacity 300ms linear; }
 .stage-c.is-on { opacity: 1; }
 .stage::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }   /* the calm behind the words */
@@ -1886,7 +1887,7 @@ html:lang(he) .q-i, html:lang(yi) .q-i { transform: none; }
 .stage-room { block-size: calc(var(--box) * 3.72); }
 .stage-home::before { background: linear-gradient(to bottom, transparent calc(var(--box) * 3.72 + 60px), rgba(7, 8, 10, .74) calc(var(--box) * 3.72 + 150px), var(--night) 88%); }
 .say { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; padding: 30px var(--gut) 58px; text-align: center; }
-.claim { max-inline-size: 15.5em; font-size: clamp(25px, 7.9vw, 38px); font-weight: 600; line-height: 1.1; letter-spacing: -.022em; text-wrap: balance; }
+h1.claim { max-inline-size: 15.5em; font-size: clamp(22px, 6.95vw, 38px); font-weight: 600; line-height: 1.1; letter-spacing: -.022em; text-wrap: balance; }
 .wall-nums { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px clamp(12px, 5.6vw, 22px); margin-block-start: 18px; }
 .wall-num { display: flex; align-items: baseline; gap: 7px; font-size: 15px; color: var(--night-soft); }
 .wall-num-n { font-size: 22px; font-weight: 600; letter-spacing: -.01em; color: var(--night-ink); font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
@@ -1907,7 +1908,7 @@ html:lang(he) .q-i, html:lang(yi) .q-i { transform: none; }
   .stage-home { block-size: clamp(600px, 91svh, 880px); grid-template-rows: auto 1fr; --y: 44%; }
   .stage-room { display: none; }
   .say { align-content: center; inline-size: min(600px, 56vw); margin-inline: auto; padding: 0 0 12vh; }
-  .claim { max-inline-size: 13em; font-size: clamp(38px, 3.7vw, 54px); line-height: 1.07; }
+  h1.claim { max-inline-size: 13em; font-size: clamp(38px, 3.7vw, 48px); line-height: 1.07; }
   .wall-nums { column-gap: 28px; margin-block-start: 24px; } .wall-num { font-size: 16px; } .wall-num-n { font-size: 26px; }
   .say-a { max-inline-size: 380px; margin-block-start: 32px; }
   .stage-home::before { background: radial-gradient(ellipse 34% 44% at 50% 44%, rgba(7, 8, 10, .80), rgba(7, 8, 10, .42) 62%, transparent 100%), linear-gradient(to bottom, rgba(7, 8, 10, .94), rgba(7, 8, 10, .60) 64px, transparent 132px, transparent 84%, rgba(7, 8, 10, .85)); }
@@ -1969,7 +1970,7 @@ li.race-row .race-mv:not(.is-down) { color: inherit; }
 
 /* ---- 6. today's card (pages.js todayCard, portal.js paintToday): the big box of the game to play now, in the room lit in its colour; under it
    the day's five. --x, --y: the middle of the big box ---- */
-.td-c { --y: 168px; position: relative; isolation: isolate; overflow: clip; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; min-block-size: 564px; margin-block-start: 22px; border-radius: 30px; background: var(--night); color: var(--night-ink); }
+.td-c { --y: 168px; position: relative; isolation: isolate; overflow: hidden; overflow: clip; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; min-block-size: 564px; margin-block-start: 22px; border-radius: 30px; background: var(--night); color: var(--night-ink); }
 .td-c::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(to bottom, rgba(7, 8, 10, .55), transparent 18%, transparent 38%, rgba(7, 8, 10, .80) 56%, var(--night) 82%); }
 .td-w { position: absolute; inset: 0; z-index: -2; display: block; inline-size: 100%; block-size: 100%; opacity: 0; transition: opacity 260ms linear; }
 .td-top { padding: 22px 24px 0; }
@@ -2015,6 +2016,7 @@ li.race-row .race-mv:not(.is-down) { color: inherit; }
   .td-one .big-b { margin-block: 0 26px; }
   .td-b { justify-items: start; padding-block-end: 22px; } .td-t { min-block-size: 82px; }
   .td-n { font-size: 44px; } .td-n.is-long { font-size: 34px; } .td-l { margin-inline: 0; font-size: 18px; text-wrap: wrap; }
+  .td-n-a, .td-l { text-align: -webkit-match-parent; text-align: match-parent; }   /* a Latin name on an Arabic page (dir="auto") begins at the page's side, as the line under it */
   .td-one .td-acts { max-inline-size: 360px; margin-block-start: 28px; } .td-five .td-acts { max-inline-size: 360px; margin-block-start: 28px; }
   .td-c::before { background: linear-gradient(to bottom, rgba(7, 8, 10, .45), transparent 20%, transparent 74%, rgba(7, 8, 10, .55)), linear-gradient(to right, transparent 24%, rgba(7, 8, 10, .62) 40%, rgba(7, 8, 10, .30) 100%); }
   [dir="rtl"] .td-c:not(.is-five)::before { background: linear-gradient(to bottom, rgba(7, 8, 10, .45), transparent 20%, transparent 74%, rgba(7, 8, 10, .55)), linear-gradient(to left, transparent 24%, rgba(7, 8, 10, .62) 40%, rgba(7, 8, 10, .30) 100%); }

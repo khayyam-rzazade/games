@@ -8,7 +8,8 @@
           n, terms: [[term, n], ...] }] }: per language, the last 30 days' searches that found nothing, most first
           filter: todo (new games waiting: cards with no flags first, then oldest first, so a flood sinks below real
                   games) | left (left for Khayyam, and the "numbers jump" cards) | reports (the third browser on top)
-                  | dead (dead, moved, blocked, "check by hand") | edits (a maker's changes, live already: a look, then
+                  | dead (dead, moved, blocked, "check by hand", "scam pop-up"; what is closed here stays quiet for the same answer
+                  for 30 days, cron.js quietOf) | edits (a maker's changes, live already: a look, then
                   Done, or a fix with Save changes; chat J) | tell (admin key only: games listed in the last 7 days whose
                   sender gave an email, not claimed and not yet told, oldest first; each card carries "tell": the email,
                   a claim link, the ready email in the game's language (chat N) and a Gmail address that writes it from logicers.world@gmail.com;
@@ -114,7 +115,7 @@ async function role(env, req, b) {
   return bad("key", 403);
 }
 
-const FLAG_ORDER = ["blocklist_host", "blocklist_words", "other_site", "hp", "lang_differs", "noopen"];
+const FLAG_ORDER = ["scam", "blocklist_host", "blocklist_words", "other_site", "hp", "lang_differs", "noopen"];
 const parse = (s) => { try { return s ? JSON.parse(s) : null; } catch (x) { return null; } };
 
 /* the cards of some games, in four database reads whatever their number */
@@ -179,7 +180,7 @@ async function pick(env, filter, from) {
      GROUP BY g.id ORDER BY (COUNT(DISTINCT r.browser_hash) >= 3) DESC, first LIMIT ? OFFSET ?`, lim, from);
   if (filter === "edits") return all(env, `SELECT g.*, MIN(q.id) AS first FROM games g JOIN queue q ON q.game = g.id AND q.done = 0 AND q.kind IN ('edit', 'pic')
      AND (q."by" IS NULL OR q."by" <> 'left') GROUP BY g.id ORDER BY first LIMIT ? OFFSET ?`, lim, from);
-  if (filter === "dead") return all(env, `SELECT g.*, MIN(q.id) AS first FROM games g JOIN queue q ON q.game = g.id AND q.done = 0 AND q.kind IN ('dead', 'moved', 'blocked', 'check')
+  if (filter === "dead") return all(env, `SELECT g.*, MIN(q.id) AS first FROM games g JOIN queue q ON q.game = g.id AND q.done = 0 AND q.kind IN ('dead', 'moved', 'blocked', 'check', 'scam')
      AND (q."by" IS NULL OR q."by" <> 'left') GROUP BY g.id ORDER BY first LIMIT ? OFFSET ?`, lim, from);
   /* To do: cards with no flags first, then the oldest (a card whose look has not run yet has no flags) */
   return all(env, `SELECT g.*, MIN(q.id) AS first, (SELECT COUNT(*) FROM adds a WHERE a.game = g.id AND json_valid(a.check_json)
@@ -202,7 +203,7 @@ export async function adminQueue(env, req, b) {
     st(env, "SELECT COUNT(DISTINCT q.game) AS n FROM queue q JOIN games g ON g.id = q.game WHERE q.done = 0 AND q.kind = 'add' AND (q.\"by\" IS NULL OR q.\"by\" <> 'left') AND g.status = 'waiting'"),
     st(env, "SELECT COUNT(*) AS n FROM games g WHERE g.status = 'left' OR EXISTS (SELECT 1 FROM queue q WHERE q.game = g.id AND q.done = 0 AND q.\"by\" = 'left')"),
     st(env, "SELECT COUNT(DISTINCT game) AS n FROM queue WHERE done = 0 AND kind = 'report' AND (\"by\" IS NULL OR \"by\" <> 'left')"),
-    st(env, "SELECT COUNT(DISTINCT game) AS n FROM queue WHERE done = 0 AND kind IN ('dead', 'moved', 'blocked', 'check') AND (\"by\" IS NULL OR \"by\" <> 'left')"),
+    st(env, "SELECT COUNT(DISTINCT game) AS n FROM queue WHERE done = 0 AND kind IN ('dead', 'moved', 'blocked', 'check', 'scam') AND (\"by\" IS NULL OR \"by\" <> 'left')"),
     st(env, "SELECT COUNT(DISTINCT game) AS n FROM queue WHERE done = 0 AND kind IN ('edit', 'pic') AND (\"by\" IS NULL OR \"by\" <> 'left')"),
   ])).map((r) => (rowsOf(r)[0] || { n: 0 }).n);
   const open = { todo, left, reports, dead, edits, lists: await spaceOpen(env), comments: await commentOpen(env) };

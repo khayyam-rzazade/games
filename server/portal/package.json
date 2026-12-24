@@ -8,8 +8,9 @@
     "dev": "wrangler dev",
     "test": "node --test 'test/test_*.mjs'",
     "shots": "caffeinate -i node scripts/shots.mjs --new --send",
+    "look": "caffeinate -i node scripts/shots.mjs --look",
     "import": "node scripts/import.mjs",
-    "langs": "node scripts/import.mjs --since 2026-12-16",
+    "langs": "node scripts/import.mjs --since 2026-12-23",
     "stamp": "node scripts/stamp.mjs"
   },
   "devDependencies": {

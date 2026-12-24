@@ -4705,7 +4705,7 @@ def section_shape(b):
       plays: [...document.querySelectorAll('[data-count]:not(.today-n)')].filter((e) => /\\d/.test(e.textContent)).length }))()""")
     most = ", in the most languages" if int(pg.text_content("[data-langs]").replace(",", "")) >= 159 else ""      # chat R, 16 Dec 2026 (pages.js MOST_LANGS_FROM)
     h["h1"] = h["h1"].replace("\u00a0", " ")
-    ok(h["h1"] == "The world's biggest list of daily games" + most and h["og"].startswith(h["h1"]), "26 /: the claim in h1 and og", h)
+    ok(h["h1"] == "One of the world's biggest lists of daily games" + most and h["og"].startswith(h["h1"]), "26 /: the claim in h1 and og", h)
     ok(h["lc"] == "es" and h["go"] == "Play Español", "26 /: the browser's language on the button (chat Wall)", h)
     ok(h["top"] == 3 and h["rows"] == 10 and h["plays"] == 0, "26 /: Most played today, 3 and 10, no number of plays", h)
     # chat Small, 22 Dec 2026: Add a game ends at the head's edge (24 px short on a computer until then), on one line with the name
@@ -4854,7 +4854,7 @@ def section_langs(b):
                 pg.goto(base + "/?r=" + RUN, wait_until="networkidle"); pg.wait_for_timeout(250)
                 h = pg.evaluate("""() => ({ h1: document.querySelector('h1').textContent.replace(/\\u00a0/g, ' '), g: +document.querySelector('[data-games]').textContent.replace(/,/g, ''), l: +document.querySelector('[data-langs]').textContent,
                     d: document.querySelector('meta[name="description"]').content })""")
-                want = "The world's biggest list of daily games" + (", in the most languages" if h["l"] >= 159 else "")
+                want = "One of the world's biggest lists of daily games" + (", in the most languages" if h["l"] >= 159 else "")
                 ok(h["l"] == len(open_codes) and h["h1"] == want and h["d"].startswith(want), tag + ": the claim fits the count of languages", h)
                 bad = pg.evaluate(BOXES); ok(not bad, tag + ": boxes", bad[:3])
                 cuts = pg.evaluate(LINECUT, ["en", "h1, .race-name"]); ok(not cuts["bad"], tag + ": no word cut", cuts["bad"][:3])

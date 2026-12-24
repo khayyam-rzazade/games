@@ -9,6 +9,7 @@
      linkCheck(url, lang, opts)  the nightly look at a listed game: status, whether it ended on another site, its blocklist
                       words (in the game's language, F1); opts.gate paces it by host (F2)
      hostKey(host)    the host as the nightly look paces it: lower case, no "www." (as games.host keeps it)
+     scamsIn(text)    the hosts of scam pop-ups (SCAM_HOSTS) that a page's text names (23 Dec 2026)
    The registrable domain uses a short list of public suffixes (below), not the whole Public Suffix List: two-level country
    suffixes by rule (co.uk, com.br, com.tr, ne.jp ...) and the hosting platforms where each user has a site of their own. */
 
@@ -368,6 +369,8 @@ export async function addCheck(url, lang) {
   try { finalHost = new URL(out.final).hostname; } catch (x) { /* none */ }
   for (const f of blockFlags([at.hostname, finalHost], out.title, out.desc, lang)) out.flags.push(f);
   out.block_words = blockHits([at.hostname, finalHost], out.title, out.desc, lang);
+  out.scam = scamsIn(html + " " + out.final);                                      // a scam pop-up's host in the page (23 Dec 2026): the card's first flag names it
+  if (out.scam.length) out.flags.push("scam");
   /* may it be shown inside Play Logicers? Only a page that opened (2xx) on the game's own site tells (null: not known) */
   out.frame = w.res && w.status >= 200 && w.status < 300 && out.same_site ? framePage(w.res.headers, out.final, html) : null;   // its script too (8 Dec 2026)
   out.frame_at = out.frame === null ? null : originOf(out.final);
@@ -424,6 +427,20 @@ export function bustsFrame(html) {
   }
   return false;
 }
+/* Scam pop-ups (23 Dec 2026; the story: claude/maker-outreach-23dec.md): copies of a trending game that lay a fake "Confirm you are not a
+   robot", "Your bonus has been approved" or "(1) New Message!" over it, loaded from these hosts, or jump through one of them. THE list, the
+   only one in the code: each entry a site, every host under it counts (cdn.show-sb.com). The add check, the nightly look (cron.js) and
+   scripts/shots.mjs read it. A page that names one gets a card, "scam pop-up: <site>"; nothing is hidden by it.
+   What the checks here read is the page's own text: a pop-up that another script brings is seen only in a browser (npm run look). */
+export const SCAM_HOSTS = ["bauval.org", "mamshirt.com", "show-sb.com", "show-creative1.com", "bittenjuxtaposition.com", "mks98.com"];
+export const SCAM_CARD = "scam pop-up: ";
+const SCAM_NAMED = new RegExp("(?:(?<![a-z0-9-])|(?<=%2f)|(?<=u002f))(?:" + SCAM_HOSTS.map((h) => h.replace(/\./g, "\\.")).join("|") + ")(?![a-z0-9-]|\\.[a-z0-9])", "gi");
+/* the sites of the list that a text names (a page, an address, a list of hosts), in the list's order, once each */
+export function scamsIn(text) {
+  const seen = new Set((String(text || "").match(SCAM_NAMED) || []).map((h) => h.toLowerCase()));
+  return SCAM_HOSTS.filter((h) => seen.has(h));
+}
+
 /* the page's whole answer: its script (by its host or its text), then its headers -> { result, reason } */
 export function verdictPage(headers, url, html) {
   if (refusesHost(url)) return { result: "no", reason: "its own script refuses a frame (its site)" };
@@ -434,9 +451,10 @@ export const framePage = (headers, url, html) => (verdictPage(headers, url, html
 /* the origin of an address, "" if it has none */
 export const originOf = (u) => { try { return new URL(u).origin; } catch (x) { return ""; } };
 
-/* the nightly look at a listed game (2.12) -> { state, final?, status, words? }
+/* the nightly look at a listed game (2.12) -> { state, final?, status, words?, scam? }
      ok     it opened on its own site; words: the blocklist words in its title, description and host (chat H, 20 Nov
-            2026: the look reads the page's head, the first 128 KB, and cron.js hides a game whose words are new)
+            2026: the look reads the page's head, the first 128 KB, and cron.js hides a game whose words are new);
+            scam: the scam pop-ups' hosts it names (scamsIn): a card, never hidden
      moved  it ended on another site (hidden at once and queued)
      gone   404, 410 or the name does not resolve (dead after three nights in a row)
      check  403, 429, 5xx, a timeout or anything else (queued "check by hand", never hidden) */
@@ -459,7 +477,7 @@ export async function linkCheck(url, lang, opts) {
     } else if (w.res) { try { w.res.body && w.res.body.cancel(); } catch (x) { /* gone */ } }
     if (other) return { state: "moved", status: w.status, final: w.final };       // another site, an IP literal, localhost
     if (w.dns || w.status === 404 || w.status === 410 || w.status === 530) return { state: "gone", status: w.status, final: w.final };
-    if (ok) return { state: "ok", status: w.status, final: w.final, words, frame: framePage(w.res.headers, w.final, text), frame_at: originOf(w.final), icon: text ? iconHref(text, w.final) : null };
+    if (ok) return { state: "ok", status: w.status, final: w.final, words, scam: scamsIn(text), frame: framePage(w.res.headers, w.final, text), frame_at: originOf(w.final), icon: text ? iconHref(text, w.final) : null };
     return { state: "check", status: w.status, final: w.final, error: w.error || null };
   } finally { if (w.release) w.release(); }
 }

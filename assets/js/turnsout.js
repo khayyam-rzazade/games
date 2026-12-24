@@ -958,16 +958,13 @@
   /* ------------------------------------------------------------------
      The day's chips (17 Nov 2026, Khayyam: "it is too messy"). The row of dashes that shows how far through the day
      a player is ("pips") now carries one small sign per game, so the row itself says there are nine different
-     games; a played game shows a tick on its own colour. The same chips stand on the home page (which fills its
-     own with TurnsOut.pipFill), in the block under a game and on the finish card. Two switches for the same
-     clean-up, each one word to turn back:
+     games; a played game shows a tick on its own colour. They stand in the block under a game (until 23 Dec 2026 on
+     the home page and the finish card too, where the wall of twelve is now). One switch of the same clean-up:
        ONWARD_SLIM   after a game that is not the day's last, the block under it holds only the day, the way on
                      and "All games" (and, last, the name and "Send my day"); the reminder offers, today's thread,
                      Tell Khayyam, Share my day and the message wait for the end of the day.
-       FIN_REMIND    the reminder half beside "Stay and read" on a finish card that has "Next game" (13 Nov 2026):
-                     off, so that card has one way on and one way to stay.
      ------------------------------------------------------------------ */
-  var ONWARD_SLIM = true, FIN_REMIND = false;
+  var ONWARD_SLIM = true;
   var GLYPH = {
     energy: '<path d="M4 5.2h6M4 8.8h6"/>',
     hundred: '<circle cx="7" cy="4.6" r="2"/><path d="M3.2 11.4c.4-2.2 1.9-3.3 3.8-3.3s3.4 1.1 3.8 3.3"/>',
@@ -994,6 +991,228 @@
     return pipFill(p, key);
   }
 
+  /* ------------------------------------------------------------------
+     The wall of twelve (chat Twelve, 23 Dec 2026; claude/logicers-wall-23dec.md). The nine daily games and the three word games are one
+     chain: the first of the twelve not played yet is "next", on the home page and in every card. The cards after a game carry the wall
+     as their top (logicers.css, .fw): the game's box falls into its place, fills with its colour, and the next one steps out.
+     A game's page asks for the drawn wall (assets/js/wall.js and twelve.js) only after its reveal, while the card waits; if it is not
+     there when the card rises, or cannot be drawn at all, the card shows the same twelve boxes as the page draws them.
+     ------------------------------------------------------------------ */
+  /* the versions of the files this script asks for by itself: r/site-workshop/stamp.py writes them, never by hand */
+  var FILES = {
+    "assets/js/wall.js": "b6236fd4d0",
+    "assets/js/twelve.js": "176db89b83",
+    "assets/js/points.js": "aa9c049981",
+    "assets/js/world.js": "f6da76fc5d",
+    "assets/js/said.js": "5d6cde48e4"
+  };
+  var asked = {};
+  function ask(file) {                                // a script of the site's own, once
+    if (asked[file]) return asked[file];
+    asked[file] = new Promise(function (done, fail) {
+      var x = document.createElement("script");
+      x.src = siteRoot() + file + (FILES[file] ? "?v=" + FILES[file] : "");
+      x.async = false; x.onload = function () { done(true); }; x.onerror = function () { asked[file] = null; fail(new Error(file)); };
+      document.head.appendChild(x);
+    });
+    return asked[file];
+  }
+  function askAll(list) { return Promise.all(list.map(ask)); }
+  /* where a game of the chain is, from this page, in this phone's language (a word game's page is one for all six languages) */
+  function chainHref(g) {
+    if (!LG) return here("../" + g.href);
+    if (g.word) return here(LG.root + g.href);
+    var pick = document.documentElement.hasAttribute("data-lg-only") && LG.lang === "en" && LG.saved ? LG.saved() : "";
+    return here(pick && pick !== "en" ? LG.root + pick + "/" + g.href : LG.href(g.href));
+  }
+  function chain() {
+    return GAMES.map(function (G) {
+      return { id: G.id, key: G.key, name: G.name, pitch: G.pitch, href: G.href, word: false, done: playedToday(G) };
+    }).concat(WORDS.map(function (w) {
+      return { id: w.id, key: w.key, name: T("game." + w.key + ".name") || w.name, pitch: T("game." + w.key + ".pitch"), href: w.href, word: true, done: wordDone(w), mins: w.mins };
+    }));
+  }
+  /* the first of the twelve not played yet; `not` = the id of a game that is not to be it */
+  function chainNext(list, not) {
+    for (var i = 0; i < list.length; i++) if (!list[i].done && list[i].id !== not) return list[i];
+    return null;
+  }
+  function placeOf(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return i; return -1; }
+  var before = null, fell = {};                       // what was played already when this page opened; the boxes that fell on this page
+  function noteBefore() { try { before = {}; chain().forEach(function (g) { before[g.id] = g.done; }); } catch (e) { before = {}; } dayMark(); }
+  /* A day that is nearly or wholly played is marked for the home page's first drawing (two lines of script in its HTML read it, before any
+     file is there): the finished day's words do not show the first game for a moment, and the calm strip has its room from the start.
+     n: 12 or 9 played; h: how high the strip was, w: on how wide a page. */
+  function dayMark(h) {
+    try {
+      var list = chain(), n = !chainNext(list) ? 12 : list.every(function (g) { return g.word || g.done; }) ? 9 : 0, d = new Date().toDateString(), was = null;
+      try { was = JSON.parse(window.localStorage.getItem("lg.day")); } catch (e) { was = null; }
+      if (!n) { if (was) window.localStorage.removeItem("lg.day"); return; }
+      var m = { d: d, n: n };
+      if (h) { m.h = h; m.w = window.innerWidth; } else if (was && was.d === d && was.n === n) { m.h = was.h; m.w = was.w; }
+      window.localStorage.setItem("lg.day", JSON.stringify(m));
+    } catch (e) { /* the page draws itself a moment later */ }
+  }
+  /* a box falls once: for a game of today that was not played when the page opened */
+  function falls(id, list) {
+    var i = placeOf(list, id);
+    return i >= 0 && list[i].done && !!before && !before[id] && !fell[id];
+  }
+
+  /* the page's own twelve boxes: real links with their names, lit where played; twelve.js lays them over the drawn wall */
+  function boxes(list, now, again) {
+    var nav = el("nav", "tw-slot"), grid = el("div", "tw-grid");
+    nav.setAttribute("aria-label", T("end.today_games"));
+    list.forEach(function (g, i) {
+      var a = el("a", "bx" + (g.done ? " lit" : "") + (i === now ? " now" : ""));
+      a.href = chainHref(g);
+      a.setAttribute("data-g", g.key);
+      a.setAttribute("aria-label", g.name + ". " + (g.done ? again : T("site.play")));
+      a.innerHTML = '<svg viewBox="0 0 14 14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">' + (GLYPH[g.key] || "") + "</svg>";
+      grid.appendChild(a);
+    });
+    nav.appendChild(grid);
+    return nav;
+  }
+  /* the wall for a card. what: "card" (near, beside the result) or "last" (it opens to the whole wall). fall: the place of the box that
+     falls, or -1. Gives { root, slot, on(), off() }: on() when the card is on the screen, off() when it goes. */
+  function cardWall(root, list, next, fall, what, into, before) {
+    var stage = el("div", "tw-stage"), slot = boxes(list, next, T("site.see_again")), W = null, up = false, gone = false;
+    stage.setAttribute("aria-hidden", "true");
+    root.classList.add("tw");
+    root.insertBefore(stage, root.firstChild);
+    into.insertBefore(slot, before);
+    if (fall >= 0) slot.querySelectorAll(".bx")[fall].classList.remove("lit");
+    function make() {
+      if (up || gone || !window.LogicersTwelve) return;           // the card is up already: it keeps the page's boxes
+      try { W = window.LogicersTwelve.card({ root: root, stage: stage, slot: slot, list: list, next: next, fall: fall, what: what }); } catch (e) { W = null; stage.textContent = ""; }
+    }
+    if (window.LogicersTwelve && window.LogicersWall) make();
+    else askAll(["assets/js/wall.js", "assets/js/twelve.js"]).then(make, function () { /* the page's own boxes */ });
+    return {
+      on: function () {
+        up = true;
+        if (W) { try { W.start(); } catch (e) { try { W.release(); } catch (err) { /* gone */ } W = null; } }
+        if (fall >= 0) window.setTimeout(function () { var b = slot.querySelectorAll(".bx")[fall]; if (b) b.classList.add("lit"); }, reducedMotion() ? 0 : 420);
+      },
+      off: function () { gone = true; if (W) { try { W.release(); } catch (e) { /* gone */ } W = null; } }
+    };
+  }
+  /* the box one leaves by grows into the page it leads to: it is named as this page goes (lang.js switches the page turn on) */
+  window.addEventListener("pageswap", function (e) {
+    try {
+      var a = e.activation, u = a && a.entry ? new URL(a.entry.url) : null, door = null;
+      if (!e.viewTransition || !u || a.navigationType === "traverse") return;
+      e.viewTransition.ready.catch(function () {}); e.viewTransition.finished.catch(function () {});
+      Array.prototype.forEach.call(document.querySelectorAll(document.getElementById("fin") ? "#fin .bx" : ".bx"), function (b) {
+        if (!door && b.pathname === u.pathname && b.getClientRects().length) door = b;
+      });
+      if (!door) return;
+      door.classList.add("is-door");
+      window.sessionStorage.setItem("lg.door", u.pathname);
+    } catch (err) { /* the page simply opens */ }
+  });
+  window.addEventListener("pageshow", function () {
+    Array.prototype.forEach.call(document.querySelectorAll(".bx.is-door"), function (b) { b.classList.remove("is-door"); });
+  });
+
+  /* the button to the next game: never its name; how long it takes, as its tile says it */
+  function nextButton(next, label) {
+    var a = el("a", "fin-next"), t = el("span", "fin-next-words");
+    a.href = chainHref(next);
+    a.setAttribute("data-g", next.key);
+    a.insertAdjacentHTML("beforeend", PLAY);
+    t.appendChild(el("span", "", label || T("end.next_game")));
+    t.appendChild(el("small", "", next.word ? T(next.mins === 2 ? "site.two_min" : "site.one_min") : T("fin.about_15s")));
+    a.appendChild(t);
+    a.addEventListener("click", function () { count_("onward-sheet/" + (next.word ? "word-" : "") + next.id); });
+    return a;
+  }
+
+  /* ---- the calm strip: how the day's last daily game felt, Tell Khayyam with his photo, today's thread, and Share my day until the
+          twelfth game is played (then it stands beside the big button). On the home, right under the wall, once the nine daily games are
+          played; in the day's last card under its wall. o.share: with Share my day. o.word: the language of a word game's page. ---- */
+  function lastDaily() {
+    var e = eodStore().last, G = null;
+    GAMES.forEach(function (x) { if (e && e.g === x.id && e.d === calendarDay(new Date()) && playedToday(x)) G = x; });
+    if (!G) GAMES.forEach(function (x) { if (playedToday(x)) G = x; });
+    return G;
+  }
+  function dayStrip(o) {
+    o = o || {};
+    var box = el("section", "tw-strip"), rx = el("div", "tw-rx"), say = el("div", "tw-say"), n = 1, G = lastDaily(), row = null;
+    box.setAttribute("aria-label", T("end.today"));
+    try { if (G && typeof window.TurnsOut.reactHook === "function") row = window.TurnsOut.reactHook({ game: G.id, day: todayOf(G), today: todayOf(G) }); } catch (e) { row = null; }
+    rx.hidden = !row;
+    if (row) { rx.setAttribute("data-g", G.key); rx.appendChild(el("p", "tw-rx-n", G.name)); rx.appendChild(row); }
+    box.appendChild(rx);
+    if (khayReady()) {
+      var tell = el("button", "tw-cell"); tell.type = "button";
+      tell.appendChild(khayFace(40)); tell.appendChild(el("span", "", T("tell.title")));
+      tell.addEventListener("click", function () { if (o.word) tellIn(o.word, "strip"); else khayOpenPanel("strip"); });
+      say.appendChild(tell); n++;
+    }
+    var th = el("a", "tw-cell");
+    th.href = REDDIT; th.target = "_blank"; th.rel = "noopener noreferrer";
+    th.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6.8A2.8 2.8 0 0 1 6.8 4h10.4A2.8 2.8 0 0 1 20 6.8v6.4a2.8 2.8 0 0 1-2.8 2.8H11l-4.6 3.9V16A2.6 2.6 0 0 1 4 13.2z"/></svg>';
+    th.appendChild(el("span", "", T("eod.thread")));
+    th.addEventListener("click", function () { count_("eod/reddit"); });
+    say.appendChild(th);
+    if (o.share) {
+      var sh = el("button", "tw-cell"); sh.type = "button";
+      sh.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3.5M8 7.2l4-3.9 4 3.9M6.5 11H6a2 2 0 0 0-2 2v5.5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V13a2 2 0 0 0-2-2h-.5"/></svg>';
+      sh.appendChild(el("span", "", T("eod.share_day")));
+      sh.addEventListener("click", function () { shareDay(sh); });
+      say.appendChild(sh); n++;
+    }
+    say.style.setProperty("--n", String(n));
+    box.appendChild(say);
+    return box;
+  }
+
+  /* ---- all twelve played: the finished wall's words and buttons, the same on the home page and in the day's last card ---- */
+  var PLAY_N = 4800;                                  // Play Logicers' games on the day of the build, rounded down to the hundred (23 Dec 2026)
+  function myNumber() { try { var L = worldStore().logicer; return L && L.n > 0 ? L.n : 0; } catch (e) { return 0; } }
+  /* the headline: the player's own number; without one on this device the home's question stays */
+  function allHead(h) {
+    var n = myNumber();
+    if (n) {                                          // the number opens My Logicers, as its box does
+      var a = el("a");
+      a.href = here(siteRoot() + "me/");
+      a.appendChild(el("em", "", T("logicer.number", { n: LG ? LG.num(n) : String(n) })));
+      h.textContent = T("logicer.you_are") + " "; h.appendChild(a);
+    }
+    else h.innerHTML = T("home.h1");
+    return n;
+  }
+  /* the time to the new games, on the turn of each second; at midnight over() is called, once */
+  function allClock(p, over) {
+    var day = calendarDay(new Date()), seen = false;
+    (function paint() {
+      var now = new Date(), on = document.documentElement.contains(p);
+      if (on) seen = true; else if (seen) return;                         // the card was put away: the clock stops
+      if (calendarDay(now) !== day) { over(p); return; }
+      p.innerHTML = T("eod.new_games_in", { t: clockLeft(now) });
+      window.setTimeout(paint, 1015 - now.getMilliseconds());
+    })();
+  }
+  /* Play Logicers, in the page's language, with its number. The short line of the foot: the long one says "in Italian", and the number is all languages' */
+  function playMore() {
+    var a = el("a", "hw-go hw-more");
+    a.href = "https://play.logicers.com/" + ((LG && LG.lang) || "en") + "/";
+    a.appendChild(el("b", "", LG ? LG.num(PLAY_N) : String(PLAY_N)));
+    a.appendChild(el("span", "", T("home.play_more_short").replace(/\s*\u2192\s*$/, "")));
+    a.insertAdjacentHTML("beforeend", ARROW);
+    a.addEventListener("click", function () { count_("wall/play"); });
+    return a;
+  }
+  function shareButton() {
+    var b = el("button", "hw-share", T("eod.share_day"));
+    b.type = "button";
+    b.addEventListener("click", function () { shareDay(b); });
+    return b;
+  }
+
   function onward(o) {
     o = o || {};
     var after = document.getElementById("after");
@@ -1002,6 +1221,7 @@
     if (EMBED) {                          // in a frame: the world box and the height, no way on, no reminders
       try { return embedOnward(o, after); } catch (e) { return null; }
     }
+    window.clearTimeout(finTimer);        // a card that still waits belongs to the result before this one
     try { afterPlay(); } catch (e) { /* a reminder must never break a game */ }
     var old = document.getElementById("onward"), oldBar = document.getElementById("onbar");
     if (old && old.parentNode) old.parentNode.removeChild(old);
@@ -1011,19 +1231,18 @@
     GAMES.forEach(function (G, i) { if (G.id === o.game) mine = i; });
     var played = GAMES.map(playedToday);
     var count = played.filter(Boolean).length;
+    var twelve = chain(), nineDone = count === GAMES.length;
 
-    // where to go: back to this game's own puzzle of today when the page showed another day, otherwise the next game not played today
-    var next = null, kicker = T("end.next_game");
+    /* where to go: the first of the twelve not played yet (23 Dec 2026: one chain, the same on the home, here and in the card); on a page
+       that showed another day, back to this game's own puzzle of today first. Once the nine daily games are played this block ends the
+       day (17 Oct 2026), and the card, the bar and the home lead on to the word games. */
     var otherDay = !!o.practice || (num(o.day) && num(o.today) && o.day !== o.today);
-    if (mine >= 0 && otherDay && !played[mine]) {
-      next = GAMES[mine]; kicker = T("end.not_played_today");
-    } else {
-      for (var k = 1; k <= GAMES.length && !next; k++) {
-        var j = (Math.max(mine, 0) + k) % GAMES.length;
-        if (j !== mine && !played[j]) next = GAMES[j];
-      }
-    }
-    var href = next ? here("../" + next.href) : "";
+    var go1 = chainNext(twelve, otherDay ? "" : o.game), kicker = T("end.next_game");
+    if (mine >= 0 && otherDay && !played[mine]) { go1 = twelve[mine]; kicker = T("end.not_played_today"); }
+    var next = nineDone ? null : go1;
+    var href = go1 ? chainHref(go1) : "";
+    var fall = !otherDay && mine >= 0 && falls(o.game, twelve) ? mine : -1;
+    if (fall >= 0) { try { eodUpdate(function (x) { x.last = { d: calendarDay(new Date()), g: o.game }; }); } catch (e) { /* the strip takes the last of the row */ } }
 
     var below = document.getElementById("below");
     if (below && below.parentNode) below.parentNode.removeChild(below);
@@ -1050,7 +1269,6 @@
       pips.appendChild(pip(G.key, played[i]));
     });
     box.appendChild(pips);
-    var eodEl = null;                     // the end-of-day card, when today is done: it may spend a while in the finish card
     if (next) {
       var a = el("a", "onward-next");
       a.href = href;
@@ -1077,7 +1295,7 @@
         try { doneEl = window.TurnsOut.allDoneHook(); } catch (e) { /* the sentence stands */ }
       }
       box.appendChild(doneEl || el("p", "onward-done", T("end.all_done")));
-      try { eodEl = endOfDay(true); box.appendChild(eodEl); } catch (e) { eodEl = null; /* the end of the day must never break a game */ }
+      try { box.appendChild(endOfDay(true)); } catch (e) { /* the end of the day must never break a game */ }
     }
     var all = el("a", "onward-all");
     all.href = here(LG ? LG.href("") : "../");
@@ -1101,16 +1319,25 @@
     below.insertBefore(box, below.firstChild);
     after.appendChild(below);
 
-    /* The finish card (19 Oct 2026): a real play of today's own puzzle ends with a card over the bottom of the
-       screen — how far through the day you are and one big way on — so nobody has to hunt for the next game.
-       Practice and old days get none, and nothing moves on by itself. */
-    var fin = null;
-    if (!otherDay) {
-      try { revealScroll(o); } catch (e) { /* the page simply stays where it is */ }
-      try { fin = finCard(o, next, played, count, href, box, eodEl); } catch (e) { fin = null; /* the card must never break a game */ }
+    /* the three taps ("Surprised", "Knew it", "Made me think") stand on the page right under the result, where "Stay and read" lands
+       (23 Dec 2026; until then on the card) */
+    try {
+      var oldRx = after.querySelector(":scope > .rx"), rx = null;
+      if (oldRx) after.removeChild(oldRx);
+      if (typeof window.TurnsOut.reactHook === "function") rx = window.TurnsOut.reactHook(o);
+      if (rx) after.insertBefore(rx, after.firstChild);
+    } catch (e) { /* a reaction must never break a game */ }
+
+    /* The finish card (19 Oct 2026): a game ends with a card over the bottom of the screen, the wall of twelve and one big way on, so
+       nobody has to hunt for the next game. Nothing moves on by itself. A day that is not today (practice, a friend's older link) gets
+       the card with the wall as it stands, while a game of today waits (23 Dec 2026; until then no card). */
+    var fin = null, lead = chainNext(twelve, otherDay ? "" : o.game);
+    if (!otherDay) { try { revealScroll(o); } catch (e) { /* the page simply stays where it is */ } }
+    if (!otherDay || lead) {
+      try { fin = finCard(o, twelve, lead, fall, box, otherDay); } catch (e) { fin = null; if (window.console) window.console.error(e); /* the card must never break a game */ }
     }
 
-    if (!next || !("IntersectionObserver" in window)) return box;      // nothing to go to, or an old browser: the block is enough
+    if (!go1 || !("IntersectionObserver" in window)) return box;      // nothing to go to, or an old browser: the block is enough
 
     var bar = el("nav", "onbar");
     bar.id = "onbar";
@@ -1118,12 +1345,12 @@
     bar.hidden = true;
     var go = el("a", "onbar-next");
     go.href = href;
-    go.setAttribute("data-g", next.key);
+    go.setAttribute("data-g", go1.key);
     go.insertAdjacentHTML("beforeend", PLAY);
     var words = el("span", "");
-    words.appendChild(el("b", "", next === GAMES[mine] ? T("end.todays_puzzle") : T("end.next_game")));
+    words.appendChild(el("b", "", go1 === twelve[mine] ? T("end.todays_puzzle") : T("end.next_game")));
     go.appendChild(words);
-    go.addEventListener("click", function () { count_("onward-bar/" + next.id); });
+    go.addEventListener("click", function () { count_("onward-bar/" + go1.id); });
     var stay = el("button", "onbar-stay", T("end.stay"));
     stay.type = "button";
     bar.appendChild(go);
@@ -1193,53 +1420,6 @@
     function stop() { try { mo.disconnect(); } catch (e) { /* done */ } window.clearTimeout(t); }
     return stop;
   }
-  /* the three taps (surprised / knew it / made me think) that world.js builds; an empty span when it has none to give */
-  function feelRow(o) {
-    var r = null;
-    try { if (typeof window.TurnsOut.reactHook === "function") r = window.TurnsOut.reactHook(o); } catch (e) { r = null; }
-    return r || el("span", "rx-none");
-  }
-  /* The last card opens on the day's stats; about two seconds later, once, it slides down by itself to the
-     "More to play" button (19 Oct 2026, Khayyam). It never fights a hand: any touch, wheel, key or click on the
-     card within that time cancels it, it only moves when the button is not already in view, and it stays
-     still for anyone who asked for less motion. Coming back up to the stats is the player's own choice. */
-  function autoDown(sheet, wrap) {
-    if (reducedMotion()) return;
-    var cancelled = false, born = Date.now(), seen = 0, timer = 0;
-    function stop() { cancelled = true; window.clearTimeout(timer); }
-    /* A trackpad's momentum from the page scroll before the card opened still sends wheel events over it
-       (Safari on a Mac): those first moments don't count; a hand on the card afterwards does. */
-    ["touchstart", "pointerdown", "keydown", "mousedown"].forEach(function (n) { sheet.addEventListener(n, stop, { passive: true, once: true }); });
-    sheet.addEventListener("wheel", function (e) { if (Date.now() - born > 700 && e.deltaY) stop(); }, { passive: true });
-    function slide(to) {                 // our own easing: the same in every browser, no reliance on smooth scrolling
-      var from = sheet.scrollTop, t0 = Date.now(), len = 650;
-      (function step() {
-        if (cancelled || !wrap.parentNode) return;
-        var k = Math.min(1, (Date.now() - t0) / len), e = 1 - Math.pow(1 - k, 3);
-        sheet.scrollTop = from + (to - from) * e;
-        if (k < 1) window.requestAnimationFrame(step);
-      })();
-    }
-    function look() {
-      if (cancelled || !wrap.parentNode) return;
-      var more = sheet.querySelector(".fin-more"), seat = sheet.querySelector(".fin-world");
-      if (!more) return;
-      var age = Date.now() - born;
-      /* the world's box may arrive after the card: give it a moment to be read before the card moves on */
-      if (seat && seat.firstChild && !seen) seen = Date.now();
-      var ready = age >= 2000 && ((seat && seat.firstChild && Date.now() - seen >= 1500) || age >= 9000 || !seat);
-      if (!ready) { timer = window.setTimeout(look, 250); return; }
-      try {
-        var sr = sheet.getBoundingClientRect(), mr = more.getBoundingClientRect();
-        if (mr.bottom <= sr.bottom - 8) return;                       // already in view: nothing to show
-        /* the button lands just under the card's top, which stays in view (it grew with the countdown, 7 Nov 2026) */
-        var hd = sheet.querySelector(".onward-top"), gap = Math.max(70, (hd ? hd.offsetHeight : 0) + 16);
-        var to = Math.min(sheet.scrollTop + mr.top - sr.top - gap, sheet.scrollHeight - sheet.clientHeight);
-        if (to > sheet.scrollTop) slide(to);
-      } catch (e) { /* the card just stays where it is */ }
-    }
-    timer = window.setTimeout(look, 2000);
-  }
   /* has this phone finished all nine find-outs (find-out/find-out.js keeps them under "lg.findout.v1": a game is
      done when it has a result that did not fail to score)? Read only; anything unreadable counts as not done. */
   function findOutsDone() {
@@ -1255,16 +1435,6 @@
   }
   var FIN_WAIT = 3000;                     // the reveal's moment before the finish card (24 Oct 2026: 5 s; 13 Nov 2026, Khayyam: "too long to pop up", now 3 s)
   var FIN_HOLD = 1000;                     // the most a reading finger can add to it: the card is up by about 4 s (29 Oct 2026: 2 s, so 7 s in all)
-  /* the words of the last card's "Play word games" button. They are not in the string docs yet: once fin.words and
-     fin.words_sub are added there and the dictionaries rebuilt, the dictionary's words are used and these are not. */
-  var WORDS_BTN = {
-    en: ["Play word games →", "Altitude · how high can you get?"],
-    it: ["Gioca con le parole →", "Altitude · fin dove arrivi?"],
-    tr: ["Kelime oyunları oyna →", "Altitude · ne kadar yükselebilirsin?"],
-    es: ["Juega con las palabras →", "Altitude · ¿hasta dónde llegas?"],
-    pt: ["Jogue com as palavras →", "Altitude · até onde você chega?"],
-    fr: ["Joue avec les mots →", "Altitude · jusqu’où iras-tu ?"]
-  };
   /* the check-in's button words: the dictionary's once they are in the strings docs, else these (the five other
      languages come with the check-in's translations) */
   var CHECKIN_BTN = { en: ["Anonymous Check-in →", "20 taps · about a minute"], it: ["Check-in anonimo →", "20 tocchi · circa un minuto"],
@@ -1281,11 +1451,6 @@
       if (Array.isArray(h)) for (var i = 0; i < h.length; i++) if (h[i] && typeof h[i].at === "number" && h[i].at > last) last = h[i].at;
       return Date.now() - last >= 14 * 864e5;
     } catch (e) { return true; }
-  }
-  function wordsLine(key) {
-    try { if (T.has && T.has(key)) return T(key); } catch (e) { /* the words below */ }
-    var w = WORDS_BTN[(LG && LG.lang) || "en"] || WORDS_BTN.en;
-    return key === "fin.words" ? w[0] : w[1];
   }
   /* ------------------------------------------------------------------
      The way back (13 Nov 2026, Khayyam: "bring players back"; the stats showed most players never return). The two
@@ -1420,7 +1585,7 @@
     GAMES.forEach(function (x) { if (x.id === o.game) G = x; });
     if (!G || !num(o.day)) return null;
     var r = null;
-    try { r = game(G.id).results[o.day]; } catch (e) { r = null; }
+    try { r = game(G.id)[o.practice ? "practice" : "results"][o.day]; } catch (e) { r = null; }
     if (!r || !G.done(r)) return null;
     var st = stampFor(G, r), says = "";
     try { says = typeof G.says === "function" ? G.says(r) : ""; } catch (e) { says = ""; }
@@ -1436,213 +1601,193 @@
     if (says && (!st || says !== st.words)) line.appendChild(el("span", "", (st ? " · " : "") + says));
     return line;
   }
-  function finCard(o, next, played, count, href, box, eodEl) {
+  /* a result, or a word game's own headline, beside the wall: made to fit its half of the card, never cut */
+  function fitTop(res) {
+    try {
+      var h = res.querySelector("h2");
+      if (!h || !res.clientHeight) return;
+      h.style.fontSize = "";
+      for (var s = parseFloat(window.getComputedStyle(h).fontSize); s > 17 && (h.scrollWidth > h.clientWidth + 1 || res.scrollHeight > res.clientHeight + 1); s -= 1) h.style.fontSize = (s - 1) + "px";
+    } catch (e) { /* as the style sheet has it */ }
+  }
+  /* the country's line has its room before it comes: a long one takes a smaller letter, nothing under it moves */
+  function fitRank(p) {
+    try {
+      p.style.fontSize = "";
+      var room = parseFloat(window.getComputedStyle(p).minHeight);
+      p.style.minHeight = room + "px";
+      for (var s = parseFloat(window.getComputedStyle(p).fontSize); s > 12 && p.scrollHeight > room + 1 && p.offsetHeight > room + 1; s -= .5) p.style.fontSize = (s - .5) + "px";
+    } catch (e) { /* as the style sheet has it */ }
+  }
+  /* the Tomorrow strip (13 Nov 2026): tomorrow's real question as the hook, the reminder beside it. Its question arrives a moment later
+     (the card waits a few seconds); a phone that can be offered nothing and has no question gets no strip at all. */
+  function tomorrowStrip() {
+    var tmw = el("div", "fin-tmw"), tmt = el("div", "fin-tmw-t"), tmq = el("div", "fin-tmw-q"), tms = el("div", "fin-tmw-side");
+    tmw.setAttribute("data-comeback", "");
+    tmt.appendChild(el("div", "fin-tmw-k", comeback("tomorrow")));
+    tmq.hidden = true;
+    tmt.appendChild(tmq);
+    tmw.appendChild(tmt);
+    tmw.appendChild(tms);
+    tmw.__render = function () {
+      var ask = comebackButton(tms, "fin-tmw-b", false);
+      tmw.hidden = !ask && tmq.hidden;
+      tmt.classList.toggle("has-q", !tmq.hidden);
+    };
+    tmw.__render();
+    tomorrowQuestion(function (text) {
+      if (!text) return;
+      tmq.textContent = text; tmq.hidden = false;
+      tmw.__render();
+    });
+    return tmw;
+  }
+  /* "Find out who you are" (22 Oct 2026), only while this phone has not finished all nine, and the Anonymous Check-in (4 Nov 2026), while it has
+     not checked in for two weeks: two slim halves. Their stores are read here and never written. */
+  function finHalves() {
+    var halves = el("div", "fin-pair"), n = 0;
+    if (!findOutsDone()) {
+      var fo = el("a", "fin-more fin-half fin-findout");
+      fo.href = here(LG ? LG.href("find-out/") : "../find-out/");
+      fo.appendChild(halfWords(T("fin.findout")));
+      fo.addEventListener("click", function () { count_("onward-sheet/find-out"); });
+      halves.appendChild(fo); n++;
+    }
+    if (checkinDue()) {
+      var ci = el("a", "fin-more fin-half fin-checkin");
+      ci.href = here(LG ? LG.href("checkin/") : "../checkin/");
+      ci.appendChild(halfWords(checkinLine("fin.checkin")));
+      ci.addEventListener("click", function () { count_("onward-sheet/checkin"); });
+      halves.appendChild(ci); n++;
+    }
+    if (!n) return null;
+    halves.style.setProperty("--n", String(n));
+    return halves;
+  }
+  /* The day's last card (23 Dec 2026): whichever game is the twelfth. Its first screen is the finished home: the clock, the player's number,
+     Play Logicers, Share my day, and the wall, which opens. Under it, in the same scroll: the calm strip, the game's own result (own), then
+     what the day's last card always held. word: the language, on a word game's page. */
+  function lastCard(sheet, list, fall, own, word) {
+    var scroll = el("div", "fw-scroll"), hero = el("div", "hw is-all"), inn = el("div", "hw-in"), words = el("div", "hw-words"), act = el("div", "hw-act");
+    var clock = el("p", "hw-eyebrow"), h = el("h2", "hw-h");
+    scroll.setAttribute("tabindex", "-1");
+    clock.setAttribute("role", "timer");
+    allClock(clock, function (p) {                    // midnight: the new day is open
+      var a = el("a", "", T("end.next_game") + " \u2192");
+      a.href = chainHref(chain()[0]);
+      a.addEventListener("click", function () { count_("onward-sheet/new-day"); });
+      p.removeAttribute("role"); p.textContent = ""; p.appendChild(a);
+    });
+    allHead(h);
+    words.appendChild(clock); words.appendChild(h);
+    act.appendChild(playMore()); act.appendChild(shareButton());
+    inn.appendChild(words); inn.appendChild(act);
+    hero.appendChild(inn);
+    var wall = cardWall(hero, list, -1, fall, "last", inn, act);
+    scroll.appendChild(hero);
+    var rest = el("div", "fw-rest");
+    try { rest.appendChild(dayStrip({ word: word })); } catch (e) { /* the strip is optional */ }
+    own.forEach(function (x) { if (x) rest.appendChild(x); });
+    try { rest.appendChild(tomorrowStrip()); } catch (e) { /* the way back is optional */ }
+    if (typeof window.TurnsOut.saidHook === "function") {        // one line from the player, read by Khayyam before it shows (said.js, 19 Oct 2026)
+      var ask = el("div", "fin-said");
+      rest.appendChild(ask);
+      try { window.TurnsOut.saidHook(ask); } catch (e) { /* the question is optional */ }
+    }
+    try { var pair = finHalves(); if (pair) rest.appendChild(pair); } catch (e) { /* optional */ }
+    var me = el("div", "fw-me");
+    try { var line = meKeepLine(); if (line) me.appendChild(line); meCardLine(me); } catch (e) { /* optional */ }
+    rest.appendChild(me);
+    scroll.appendChild(rest);
+    sheet.appendChild(scroll);
+    return { wall: wall, rest: rest, scroll: scroll };
+  }
+  function crossButton(label) {
+    var x = el("button", "chip round close fin-x", "×");
+    x.type = "button";
+    x.setAttribute("aria-label", label || T("site.close"));
+    return x;
+  }
+
+  /* The card after a daily game. list: the twelve; next: the one the button leads to, or null (the day's last card); fall: the place of the
+     box that falls, or -1; other: a day that is not today (practice, a friend's older link), where the wall just stands. */
+  function finCard(o, list, next, fall, box, other) {
     var old = document.getElementById("fin");
     if (old && old.parentNode) old.parentNode.removeChild(old);
     window.clearTimeout(finTimer);
 
-    var wrap = el("div", "fin");
+    var wrap = el("div", "fin fw" + (next ? "" : " fw-last"));
     wrap.id = "fin";
     var comebackSeen = "";                  // what the way back offered when the card was built ("remind", "ics", "set" or "")
     var scrim = el("div", "fin-scrim");
     wrap.appendChild(scrim);
-    var sheet = el("section", "fin-sheet" + (next ? "" : " fin-full"));
+    var sheet = el("section", "fin-sheet");
     sheet.setAttribute("role", "dialog");
     sheet.setAttribute("aria-label", next ? T("fin.aria_next") : T("fin.aria_done"));
     sheet.setAttribute("tabindex", "-1");
-    if (next) sheet.setAttribute("data-g", next.key);
-    /* 17 Nov 2026: on a card that has "Next game" the result itself is the headline ("So close!" over "Off by 3"), where
-       "Played!" and the count stood with the result in a box under them; the count moves beside the chips, as "1/9".
-       A result the card cannot say (rare) keeps the old top. The last card of the day is as it was. */
+    var x = crossButton();
+    sheet.appendChild(x);
+    /* the result as the stamp and the home say it: "Not far" over "Off by 106 years"; How Sure has none and says "Played!" */
     var rl = null;
     try { rl = resultLine(o); } catch (e) { rl = null; }
-    var lead = !!(next && rl);
-    var top = el("div", "onward-top" + (lead ? " fin-lead" : ""));
-    var c = el("span", "onward-count");
-    if (lead) {
-      try { var rs = rl.querySelector("span"); if (rs) rs.textContent = rs.textContent.replace(/^\s*\u00B7\s*/, ""); } catch (e) { /* the line reads the same */ }
-      top.appendChild(rl);
-      c.innerHTML = "<b>" + count + "</b>/" + GAMES.length;
-    } else {
-      top.appendChild(el("h2", "fin-h", next ? T("fin.played") : T("fin.all_done")));
-      c.innerHTML = T("end.of_played", { n: count, of: GAMES.length });
-      top.appendChild(c);
-    }
-    var x = el("button", "chip round close fin-x", "×");
-    x.type = "button";
-    x.setAttribute("aria-label", T("site.close"));
-    top.appendChild(x);
-    /* the last card: the time to the new games, in the top that stays in view (7 Nov 2026); at midnight the first game */
-    if (!next) {
-      try { newIn(top, { href: function () { return here("../" + GAMES[0].href); } }); } catch (e) { /* the card can live without it */ }
-    }
-    sheet.appendChild(top);
-    /* 24 Oct 2026, Khayyam: the card came too fast and said nothing of the result. Its first line is now the result,
-       as the stamp and the home tile say it ("Now you know · Off by 39 years"), so nobody has to look under the card. */
-    if (rl && !lead) sheet.appendChild(rl);
-    var pips = el("div", "pips chips");
-    pips.setAttribute("aria-hidden", "true");
-    GAMES.forEach(function (G, i) {
-      pips.appendChild(pip(G.key, played[i]));
-    });
-    if (lead) {
-      var dayRow = el("div", "fin-day");
-      dayRow.appendChild(pips);
-      dayRow.appendChild(c);
-      sheet.appendChild(dayRow);
-    } else sheet.appendChild(pips);
-    /* how the day is going: spot-on count (19 Oct 2026, Khayyam: option C) */
-    var spot = 0;
-    try { dayRows().forEach(function (x) { if (x.tier === 3) spot++; }); } catch (e) { spot = 0; }
-    if (spot > 0 && count > 0) {
-      sheet.appendChild(el("p", "fin-spot", T("fin.spot_on", { n: spot, of: count })));
-    }
-    var watching = null;                   // the country line and the world box arrive when the server answers
-    if (next) {
-      /* the country's place in this game (option A): the line the world block works out, mirrored here
-         the moment it arrives, so the push to the next game carries the team with it */
-      var rank = el("p", "fin-rank");
-      rank.hidden = true;
-      sheet.appendChild(rank);
-      watching = watchBelow(box, "#world .wd-place", function (p) {
-        rank.textContent = p.textContent;
-        rank.hidden = false;
-      });
-      sheet.appendChild(feelRow(o));
-      var a = el("a", "fin-next");
-      a.href = href;
-      a.insertAdjacentHTML("beforeend", PLAY);
-      var at = el("span", "fin-next-words");
-      at.appendChild(el("span", "", T("end.next_game")));
-      at.appendChild(el("small", "", T("fin.about_15s")));
-      a.appendChild(at);
-      a.addEventListener("click", function () { count_("onward-sheet/" + next.id); });
-      sheet.appendChild(a);
-    } else {
-      /* The last game of the day (19 Oct 2026, Khayyam: "it feels like end of Logicers, but it is not"). The
-         card goes up almost the whole screen: the world's scores of the day first, in plain view (they come
-         along once the server has them), then one big way on to the games that never run out, then the end
-         of the day (the country, the cells; its small clock gives way to the big one in the card's top, 7 Nov 2026). */
-      var seat = el("div", "fin-world");
-      sheet.appendChild(seat);
-      watching = watchBelow(box, "#world", function (w) { seat.appendChild(w); });
-      sheet.appendChild(feelRow(o));
-      /* "Play word games" (29 Oct 2026, Khayyam), where "More to play" was: straight to Altitude, in the same
-         yellow, pulsing style. Altitude is one page for all six languages at /altitude/ and takes the site's
-         language from the phone's pick, so every language page links to the same place, as the home pages do.
-         13 Nov 2026: it is first now, the one big yellow way on; the way back (the Tomorrow strip) comes right under it, and
-         the find-out and the check-in are two slim halves under that (they were two more big yellow buttons). */
-      var more = el("a", "fin-more fin-words");
-      more.href = here(LG ? LG.href("altitude/") : "../altitude/");
-      var mw = el("span", "fin-next-words");
-      mw.appendChild(el("span", "", wordsLine("fin.words")));
-      mw.appendChild(el("small", "", wordsLine("fin.words_sub")));
-      more.appendChild(mw);
-      more.addEventListener("click", function () { count_("onward-sheet/words"); });
-      sheet.appendChild(more);
-      /* The Tomorrow strip (13 Nov 2026): tomorrow's real question as the hook, the reminder beside it. Its question
-         arrives a moment later (the card waits a few seconds); a phone that can be offered nothing and has no
-         question gets no strip at all. */
-      try {
-        var tmw = el("div", "fin-tmw"), tmt = el("div", "fin-tmw-t"), tmq = el("div", "fin-tmw-q"), tms = el("div", "fin-tmw-side");
-        tmw.setAttribute("data-comeback", "");
-        tmt.appendChild(el("div", "fin-tmw-k", comeback("tomorrow")));
-        tmq.hidden = true;
-        tmt.appendChild(tmq);
-        tmw.appendChild(tmt);
-        tmw.appendChild(tms);
-        tmw.__render = function () {
-          var ask = comebackButton(tms, "fin-tmw-b", false);
-          tmw.hidden = !ask && tmq.hidden;
-          tmt.classList.toggle("has-q", !tmq.hidden);
-        };
-        tmw.__render();
-        tomorrowQuestion(function (text) {
-          if (!text) return;
-          tmq.textContent = text; tmq.hidden = false;
-          tmw.__render();
-        });
-        sheet.appendChild(tmw);
-        comebackSeen = comebackAsk();
-      } catch (e) { /* the way back is optional */ }
-      /* "Find out who you are" (B3, 22 Oct 2026, Khayyam): the find-outs, only while this phone has not finished all nine.
-         Their own store is read here and never written. */
-      var halves = el("div", "fin-pair"), nHalf = 0;
-      if (!findOutsDone()) {
-        var fo = el("a", "fin-more fin-half fin-findout");
-        fo.href = here(LG ? LG.href("find-out/") : "../find-out/");
-        fo.appendChild(halfWords(T("fin.findout")));
-        fo.addEventListener("click", function () { count_("onward-sheet/find-out"); });
-        halves.appendChild(fo); nHalf++;
-      }
-      /* The Anonymous Check-in (4 Nov 2026, Khayyam): in the same place and style, while this phone has not checked in
-         for two weeks (the check-in asks about the last two weeks). Its store is read here and never written. */
-      if (checkinDue()) {
-        var ci = el("a", "fin-more fin-half fin-checkin");
-        ci.href = here(LG ? LG.href("checkin/") : "../checkin/");
-        ci.appendChild(halfWords(checkinLine("fin.checkin")));
-        ci.addEventListener("click", function () { count_("onward-sheet/checkin"); });
-        halves.appendChild(ci); nHalf++;
-      }
-      if (nHalf) { halves.style.setProperty("--n", String(nHalf)); sheet.appendChild(halves); }
-      /* one line from the player, read by Khayyam before it shows (assets/js/said.js, 19 Oct 2026): right under
-         the way on, so the card's own scroll ends with the question in view */
-      if (typeof window.TurnsOut.saidHook === "function") {
-        var ask = el("div", "fin-said");
-        sheet.appendChild(ask);
-        try { window.TurnsOut.saidHook(ask); } catch (e) { /* the question is optional */ }
-      }
-      if (eodEl) sheet.appendChild(eodEl);   // borrowed from the page; given back when the card is put away
-    }
-    var stats = el("button", "fin-stats");
+    var watching = [], wall, goOn = null, res = null, stats = el("button", "fin-stats", comeback("stay"));
     stats.type = "button";
-    stats.appendChild(document.createTextNode(next ? T("fin.stats") : T("fin.explanation")));
-    /* 13 Nov 2026: on a card that has "Next game", the one bar splits in two halves, "Stay and read" and the reminder for
-       tomorrow, when this phone can be offered one; with nothing to offer it stays the one full bar, as before. */
-    var stay = stats;
-    try {
-      if (next) stats.textContent = comeback("stay");      // 17 Nov 2026: the short words on the one bar too
-      if (FIN_REMIND && next && comebackAsk() !== "" && comebackAsk() !== "set") {
-        var duo = el("div", "fin-pair fin-duo"), rem = el("div", "fin-remind-host");
-        duo.style.setProperty("--n", "2");
-        rem.setAttribute("data-comeback", "");
-        stats.textContent = comeback("stay");
-        stats.className = "fin-stats fin-stats-half";
-        rem.__render = function () { comebackButton(rem, "fin-remind-half", true); };
-        rem.__render();
-        duo.appendChild(stats);
-        duo.appendChild(rem);
-        sheet.appendChild(duo);
-        comebackSeen = comebackAsk();
-        stay = null;
+    if (next) {
+      var top = el("div", "fw-top"), act = el("div", "fw-act");
+      res = el("div", "fw-res");
+      if (rl) {
+        var ic = rl.querySelector(".fin-result-icon"), b = rl.querySelector("b"), sp = rl.querySelector("span"), sub = sp ? sp.textContent.replace(/^\s*\u00B7\s*/, "") : "";
+        if (ic) res.appendChild(ic);
+        res.appendChild(el("h2", "", b ? b.textContent : sub));
+        if (b && sub && sub !== b.textContent.replace(/\s*!\s*$/, "")) res.appendChild(el("p", "", sub));      // "Same call!" needs no "Same call" under it
+      } else res.appendChild(el("h2", "", T("fin.played")));
+      top.appendChild(res);
+      wall = cardWall(top, list, placeOf(list, next.id), fall, "card", top, null);
+      sheet.appendChild(top);
+      if (!other && rl) {
+        /* the country's place in this game: the line the world block works out, mirrored here the moment it arrives, so the push to the next
+           game carries the team with it. Its room is there from the start: nothing jumps when it comes, late or not at all. */
+        var rank = el("p", "fin-rank fw-rank");
+        act.appendChild(rank);
+        watching.push(watchBelow(box, "#world .wd-place", function (p) {
+          var s = el("span", "");
+          Array.prototype.forEach.call(p.childNodes, function (n) { s.appendChild(n.cloneNode(true)); });
+          rank.textContent = ""; rank.appendChild(s);
+          fitRank(rank); rank.classList.add("on");
+        }));
       }
-    } catch (e) { /* the one full bar below */ }
-    if (stay) sheet.appendChild(stay);
-    /* 12 Nov 2026: the Embed button is for people who run a site or a class, so it waits for the last card of the day
-       (and, as before, never shows on a phone: CSS). Under "Next game" it was a third action on the card that matters most. */
-    if (!next) {
-      try { sheet.appendChild(embedButton(o)); } catch (e) { /* the Embed button is optional */ }
+      goOn = nextButton(next);
+      act.appendChild(goOn);
+      /* the nine daily games are played and the word games wait: many stop here, so the card has tomorrow's question and the reminder too */
+      if (next.word && !other && list.every(function (g) { return g.word || g.done; })) {
+        try { act.appendChild(tomorrowStrip()); comebackSeen = comebackAsk(); } catch (e) { /* the way back is optional */ }
+      }
+      act.appendChild(stats);
+      sheet.appendChild(act);
+    } else {
+      var seat = el("div", "fin-world");
+      var L = lastCard(sheet, list, fall, [rl, seat], "");
+      wall = L.wall;
+      watching.push(watchBelow(box, "#world", function (w) { seat.appendChild(w); }));
+      L.rest.appendChild(stats);
+      /* the Embed button is for people who run a site or a class, so it waits for the last card of the day (12 Nov 2026; never on a phone: CSS) */
+      try { L.rest.appendChild(embedButton(o)); } catch (e) { /* the Embed button is optional */ }
+      comebackSeen = comebackAsk();
     }
     wrap.appendChild(sheet);
 
     var fns = [], done = false;
-    function onKey(e) { if (e.key === "Escape") close(false); }
+    function onKey(e) { if (e.key === "Escape" && !document.querySelector("dialog[open]")) close(false); }
     function close(toStats) {
       if (done) return;
       done = true;
       document.removeEventListener("keydown", onKey);
-      if (watching) { try { watching(); } catch (e) { /* nothing to stop */ } }
-      if (eodEl && !next && box) {         // the end of the day goes back to its place on the page
-        try {
-          var allA = box.querySelector(".onward-all");
-          if (allA) box.insertBefore(eodEl, allA); else box.appendChild(eodEl);
-        } catch (e) { /* the card simply keeps it */ }
-      }
+      watching.forEach(function (f) { try { if (f) f(); } catch (e) { /* nothing to stop */ } });
       try {                                // the borrowed world box goes back under the game
         var wb = wrap.querySelector("#world");
         if (wb && box && box.parentNode) box.parentNode.appendChild(wb);
       } catch (e) { /* the card simply keeps it */ }
-      function away() { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }
+      function away() { wall.off(); if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }
       if (reducedMotion()) away();
       else { wrap.classList.add("fin-out"); window.setTimeout(away, 200); }
       if (toStats) {
@@ -1658,33 +1803,98 @@
     x.addEventListener("click", function () { count_("onward-sheet/away"); close(false); });
     stats.addEventListener("click", function () { count_("onward-sheet/stats"); close(true); });
 
-    /* 24 Oct 2026, Khayyam: "it pops up too fast, people can't really see the results". The card now waits about
-       five seconds after the reveal, and while the player is scrolling or touching the page it waits until they
-       have been still for two seconds: it never rises under a reading finger.
-       29 Oct 2026, Khayyam: that second wait could start again and again, so a player who kept scrolling never got
-       the card. It may now hold the card back by at most FIN_HOLD in all: about seven seconds after the reveal the
-       card is up, finger or not. */
+    /* 24 Oct 2026, Khayyam: "it pops up too fast, people can't really see the results". The card waits after the reveal, and while the
+       player is scrolling or touching the page it waits until they have been still for two seconds: it never rises under a reading finger.
+       29 Oct 2026, Khayyam: that second wait could start again and again, so a player who kept scrolling never got the card. It may now
+       hold the card back by at most FIN_HOLD in all: after that the card is up, finger or not. */
     var wait = Math.max(num(o.wait) ? o.wait : 0, FIN_WAIT), born = Date.now(), latest = born + wait + FIN_HOLD;
     function rise() {
       if (done) return;
       var now = Date.now(), idle = now - lastTouch();
       if (idle < 2000 && now < latest - 50) { finTimer = window.setTimeout(rise, Math.min(2000 - idle + 50, latest - now)); return; }
       document.body.appendChild(wrap);
+      if (res) fitTop(res);
+      wall.on();
+      if (fall >= 0) fell[o.game] = true;
       document.addEventListener("keydown", onKey);
       count_(next ? "onward-sheet/seen" : "onward-sheet/day-done");
+      dayMark();
       /* how often the way back is on the card the player sees, to set against the taps ("remind/first", "remind/card") */
-      if (comebackSeen === "remind" || comebackSeen === "ics") count_(next ? "remind/first-seen" : "remind/card-seen");
-      /* 12 Nov 2026: on a card that has "Next game", the focus lands on that link, so Enter goes on to the next game
-         (it landed on the card itself, and Enter did nothing until the player pressed Tab). The last card keeps it
+      if (comebackSeen === "remind" || comebackSeen === "ics") count_("remind/card-seen");
+      /* 12 Nov 2026: on a card that has "Next game", the focus lands on that link, so Enter goes on to the next game. The last card keeps it
          on the card, which has no single way on. */
-      try {
-        var goOn = next ? sheet.querySelector(".fin-next") : null;
-        (goOn || sheet).focus({ preventScroll: true });
-      } catch (e) { /* no focus */ }
-      if (!next) autoDown(sheet, wrap);
+      try { (goOn || sheet).focus({ preventScroll: true }); } catch (e) { /* no focus */ }
     }
     finTimer = window.setTimeout(rise, wait);
     return { closed: function (fn) { if (done) fn(); else fns.push(fn); } };
+  }
+
+  /* ------------------------------------------------------------------
+     The word games' cards (Altitude, Lookalike, Passport build them themselves, in the language they are played in). wordWall() gives such a
+     card the wall as its top, with the card's own headline beside it; its own words scroll under it, and Next game stays at the foot, always in
+     view. When it was the day's twelfth game, the card is the day's last one. The game says when its answer is out (wordReady): only then are
+     the wall and the words of the site in that language asked for, and wordHold() lets the card wait for them for a moment.
+     ------------------------------------------------------------------ */
+  var spoken = null, spokenIn = "";
+  function wordReady(lang) {
+    if (EMBED) return Promise.resolve();
+    if (spoken && spokenIn === lang) return spoken;
+    var again = !!spoken && spokenIn !== lang;
+    spokenIn = lang;
+    var speak = LG && LG.speak ? LG.speak(lang) : Promise.resolve(true), wall = askAll(["assets/js/wall.js", "assets/js/twelve.js"]).catch(function () { /* the page's own boxes */ });
+    spoken = Promise.all([wall, speak.then(function () {
+      if (chainNext(chain())) return null;
+      /* the day's last card needs the reactions and the question too; they take their words as they load, so they come after the language */
+      if (again) { asked["assets/js/world.js"] = null; asked["assets/js/said.js"] = null; }
+      return askAll(["assets/js/points.js", "assets/js/world.js", "assets/js/said.js"]).catch(function () { /* the card without them */ });
+    })]);
+    return spoken;
+  }
+  var held = "";
+  function wordHold(lang, open) {                     // true: the card comes in a moment, by itself (once for each language)
+    if (EMBED || held === lang) return false;
+    held = lang;
+    var gone = false, go = function () { if (gone) return; gone = true; if (!document.getElementById("fin")) open(); };
+    wordReady(lang).then(go, go);
+    window.setTimeout(go, chainNext(chain()) ? 900 : 2200);
+    return true;
+  }
+  /* c: { wrap, sheet, top, game, lang, label }; the card is on the page already. Gives what is to be done when it closes. */
+  function wordWall(c) {
+    var list = chain(), next = chainNext(list, c.game), fall = falls(c.game, list) ? placeOf(list, c.game) : -1;
+    var h = c.top.querySelector("h2"), x = c.top.querySelector(".fin-x"), kids = [], wall;
+    Array.prototype.forEach.call(c.sheet.children, function (k) { if (k !== c.top) kids.push(k); });
+    c.sheet.textContent = "";
+    c.sheet.classList.remove("fin-full");
+    c.sheet.appendChild(x);
+    c.wrap.classList.add("fw");
+    if (next) {
+      var top = el("div", "fw-top"), res = el("div", "fw-res"), scroll = el("div", "fw-scroll"), body = el("div", "fw-body"), foot = el("div", "fw-foot");
+      body.setAttribute("data-g", c.game);
+      res.appendChild(h);
+      top.appendChild(res);
+      kids.forEach(function (k) { body.appendChild(k); });
+      scroll.setAttribute("tabindex", "-1");
+      scroll.appendChild(top); scroll.appendChild(body);
+      foot.appendChild(nextButton(next, c.label));
+      c.sheet.appendChild(scroll); c.sheet.appendChild(foot);
+      wall = cardWall(top, list, placeOf(list, next.id), fall, "card", top, null);
+      fitTop(res);
+    } else {
+      var own = el("section", "fw-own");
+      c.wrap.classList.add("fw-last");
+      own.setAttribute("data-g", c.game);
+      own.appendChild(c.top);
+      kids.forEach(function (k) { own.appendChild(k); });
+      var L = lastCard(c.sheet, list, fall, [own], c.lang);
+      wall = L.wall;
+      try { L.rest.appendChild(embedButton({ game: c.game })); } catch (e) { /* the Embed button is optional */ }
+      if (fall >= 0) count_("onward-sheet/day-done");
+    }
+    wall.on();
+    if (fall >= 0) fell[c.game] = true;
+    dayMark();
+    return function () { wall.off(); };
   }
 
   /* ------------------------------------------------------------------
@@ -1725,58 +1935,14 @@
     return h ? T("eod.h", { h: h }) + (r ? " " + T("eod.min", { m: r }) : "") : T("eod.min", { m: r });
   }
 
-  /* ---- The countdown on the last card (7 Nov 2026, Khayyam: "telling people how much time left until the next
-     round"). It sits in the card's sticky top, under the title, so it stays in view while the card scrolls or slides
-     down by itself; the ways on (find-outs, check-in, word games) stay where they are, under it. It counts every second
-     to the player's own midnight, the moment their games change, and at midnight it becomes the way into the new day.
-     The words are the end-of-day clock's, already in the six dictionaries; the word games' pages carry the English
-     dictionary only, so for them the same six lines are copied here, by the language the game is played in. ---- */
-  var NEW_IN = {
-    en: "New games in <b>{t}</b>", it: "Nuovi giochi tra <b>{t}</b>", tr: "Yeni oyunlara kalan süre: <b>{t}</b>",
-    es: "Juegos nuevos en <b>{t}</b>", pt: "Jogos novos em <b>{t}</b>", fr: "Nouveaux jeux dans <b>{t}</b>"
-  };
+  /* the countdown of the finished wall (7 Nov 2026, Khayyam: "telling people how much time left until the next round"): every second, to the
+     player's own midnight, the moment their games change (allClock, above) */
   function two(n) { return (n < 10 ? "0" : "") + n; }
   function clockLeft(now) {                // "05:12:43" to the player's next midnight
     var n = now || new Date(), m = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1, 0, 0, 0, 0);
     var s = Math.max(0, Math.ceil((m.getTime() - n.getTime()) / 1000));
     return two(Math.floor(s / 3600)) + ":" + two(Math.floor(s % 3600 / 60)) + ":" + two(s % 60);
   }
-  /* top: the card's top row. o.lang: the word game's language (none for the daily games: the page's dictionary
-     speaks). o.go: the words of the button at midnight. o.href: where it leads, worked out at that moment. */
-  function newIn(top, o) {
-    o = o || {};
-    if (!top) return null;
-    var tmpl = o.lang ? (NEW_IN[o.lang] || NEW_IN.en) : null;
-    var line = el("p", "fin-clock");
-    line.setAttribute("role", "timer");
-    var day = calendarDay(new Date()), seen = false, born = Date.now();
-    function paint() {
-      var on = document.documentElement.contains(line);
-      if (on) seen = true;
-      /* the card was put away, or another card took its place before it rose: the clock stops */
-      if (!on && (seen || document.querySelector(".fin-clock") || Date.now() - born > 600000)) return;
-      var now = new Date();
-      if (calendarDay(now) !== day) {                                      // midnight: the new day is open
-        var a = el("a", "fin-clock-go");
-        try { a.href = typeof o.href === "function" ? o.href() : (o.href || here(siteRoot())); } catch (e) { a.href = here(siteRoot()); }
-        a.insertAdjacentHTML("beforeend", PLAY);
-        a.appendChild(el("span", "", o.go || T("end.next_game")));
-        a.addEventListener("click", function () { count_("onward-sheet/new-day"); });
-        line.textContent = "";
-        line.className = "fin-clock fin-clock-now";
-        line.removeAttribute("role");
-        line.appendChild(a);
-        return;
-      }
-      var t = clockLeft(now);
-      line.innerHTML = tmpl ? tmpl.replace("{t}", t) : T("eod.new_games_in", { t: t });
-      window.setTimeout(paint, 1015 - now.getMilliseconds());             // on the turn of each second
-    }
-    paint();
-    top.appendChild(line);
-    return line;
-  }
-
   /* ---- the result grid: one square per game, in the order of the shelf ---- */
   var SQUARES = [String.fromCodePoint(0x2B1C), String.fromCodePoint(0x1F7E6), String.fromCodePoint(0x1F7EA), String.fromCodePoint(0x1F7E7)];
   var NOT_PLAYED = String.fromCodePoint(0x2B1B);
@@ -2401,11 +2567,11 @@
   }
   /* The two cells every word game's end card carries (30 Oct 2026, Khayyam: "Tell Khayyam" on the word games, and the
      way to the World table's word side). Same cells and look as the daily games' end-of-day strip. */
-  function wordStrip(code, siteCode) {
+  function wordStrip(code, siteCode, tableOnly) {
     var f = tellWords(code);
     if (!f) return null;
     var strip = el("div", "eod-strip word-strip"), n = 0;
-    if (khayReady()) {
+    if (khayReady() && !tableOnly) {
       var tell = el("button", "eod-cell"); tell.type = "button";
       tell.appendChild(icon("\u2709\ufe0f")); tell.appendChild(el("span", "", f("tell.title")));
       tell.addEventListener("click", function () { tellIn(code, "word"); });
@@ -2458,8 +2624,7 @@
          chips and the text boxes do not) and the card's own scroll moves them. If nowhere above is free, it stays in its corner, in plain view. It is away only
          while one of the site's windows is open. */
       var avoid = "#share, .eod-strip, .eod-pride, .onward-all, #after .actions";
-      var onCard = ".fin-sheet .fin-next, .fin-sheet .fin-more, .fin-sheet .fin-stats, .fin-sheet .fin-tmw, .fin-sheet .fin-remind-half, .fin-sheet .said-send, .fin-sheet .eod-strip, .fin-sheet .eod-pride, .fin-sheet .keep" +
-        ", .fin-sheet .fin-clock";       // the countdown in the card's top (7 Nov 2026): the face never sits on it
+      var onCard = ".fin-sheet .bx, .fin-sheet .fin-x, .fin-sheet .fw-act, .fin-sheet .hw-act, .fin-sheet .fw-rest";       // the wall's boxes too (23 Dec 2026)
       var raf = 0, beat = 0;
       function duck() {
         raf = 0;
@@ -2491,7 +2656,9 @@
             lift = Math.max(lift + 1, base - (Math.min.apply(null, h.map(function (r) { return r.top; })) - 10));
           }
           var b = at(lift);
-          if (b.top < 72 || hit(b).length) lift = 0;           // nowhere above is free: the corner, in plain view
+          /* nowhere above is free: on the page the corner, in plain view; over a card it is away, a button is never under it (23 Dec 2026;
+             the day's last card has his photo in its strip) */
+          if (b.top < 12 || hit(b).length) { lift = 0; if (sheet) { box.classList.add("duck"); return; } }
         }
         box.style.setProperty("--khay-lift", Math.round(lift) + "px");
       }
@@ -2569,7 +2736,7 @@
     words = words || ME_KEEP[(LG && LG.lang) || "en"] || ME_KEEP.en;
     var a = el("a", "eod-me", words);
     a.href = here(siteRoot() + "me/");
-    a.style.cssText = "display:flex;align-items:center;min-height:40px;margin-top:6px;font-weight:800;font-size:.9rem;line-height:1.3;color:var(--c,#2D4FC4);text-decoration:none;-webkit-tap-highlight-color:transparent";
+    a.style.cssText = "display:flex;align-items:center;min-height:44px;margin-top:6px;font-weight:800;font-size:.9rem;line-height:1.3;color:var(--c,#2D4FC4);text-decoration:none;-webkit-tap-highlight-color:transparent";
     a.addEventListener("click", function () { count_("eod/me"); });
     if (!meKeepLine.seen) { meKeepLine.seen = 1; count_("eod/me-seen"); }
     return a;
@@ -2591,7 +2758,7 @@
         var c = cards[0];
         var a = el("a", "eod-me eod-card", Y.label(c, (LG && LG.lang) || "en"));
         a.href = here(siteRoot() + "me/year/" + c.query);
-        a.style.cssText = "display:flex;align-items:center;min-height:40px;margin-top:2px;font-weight:800;font-size:.9rem;line-height:1.3;color:var(--c,#2D4FC4);text-decoration:none;-webkit-tap-highlight-color:transparent";
+        a.style.cssText = "display:flex;align-items:center;min-height:44px;margin-top:2px;font-weight:800;font-size:.9rem;line-height:1.3;color:var(--c,#2D4FC4);text-decoration:none;-webkit-tap-highlight-color:transparent";
         a.addEventListener("click", function () {
           seen[c.id] = 1;
           try { window.localStorage.setItem("lg.me.cards", JSON.stringify(seen)); } catch (e) { /* then the line shows again */ }
@@ -2734,9 +2901,9 @@
      leads to the next one not played yet. The first day of each is the START of its script (altitude.js, lookalike.js,
      passport.js); a game keeps the day it was finished in `main` (the first language played that day). */
   var WORDS = [
-    { id: "altitude", key: "altitude", store: "altitude:v1", start: "2026-10-28", name: "Altitude", href: "altitude/" },
-    { id: "lookalike", key: "lookalike", store: "lookalike:v1", start: "2026-10-29", name: "Lookalike", href: "lookalike/" },
-    { id: "passport", key: "passport", store: "passport:v1", start: "2026-10-29", name: "Passport", href: "passport/" }
+    { id: "altitude", key: "altitude", store: "altitude:v1", start: "2026-10-28", name: "Altitude", href: "altitude/", mins: 2 },
+    { id: "lookalike", key: "lookalike", store: "lookalike:v1", start: "2026-10-29", name: "Lookalike", href: "lookalike/", mins: 1 },
+    { id: "passport", key: "passport", store: "passport:v1", start: "2026-10-29", name: "Passport", href: "passport/", mins: 1 }
   ];
   function wordDone(w) {
     try {
@@ -2744,32 +2911,7 @@
       return !!(s && s.main && (s.main[d] || s.main[String(d)]));
     } catch (e) { return false; }
   }
-  /* the link for the end card of word game `from`: the next word game, in the order above and round, that today's player has not
-     finished; null when the other two are done. `label` is the words of the big line, "Next game", in the game's own language. */
-  function wordNext(from, label) {
-    var at = -1, next = null;
-    WORDS.forEach(function (w, i) { if (w.id === from) at = i; });
-    for (var k = 1; k < WORDS.length && !next; k++) {
-      var w = WORDS[(Math.max(at, 0) + k) % WORDS.length];
-      if (w.id !== from && dayNumber(w.start) >= 1 && !wordDone(w)) next = w;
-    }
-    if (!next) return null;
-    var a = el("a", "fin-next fin-wordnext");
-    a.href = here("../" + next.href);
-    a.setAttribute("data-g", next.key);
-    a.insertAdjacentHTML("beforeend", PLAY);
-    var t = el("span", "fin-next-words");
-    t.appendChild(el("span", "", label || "Next game"));
-    t.appendChild(el("small", "", next.name));
-    a.appendChild(t);
-    a.addEventListener("click", function () { count_("onward-sheet/word-" + next.id); });
-    return a;
-  }
-  /* the countdown for a word game's end card once all three are played (7 Nov 2026): in the card's top, in the
-     game's own language; at midnight it leads to the first word game, which takes the phone's language by itself */
-  function wordClock(top, lang, go) {
-    return newIn(top, { lang: lang || "en", go: go, href: function () { return here("../" + WORDS[0].href); } });
-  }
+  noteBefore();                                      // what was played already when this page opened
 
   window.TurnsOut = {
     relabel: relabel,
@@ -2800,9 +2942,14 @@
     pipFill: pipFill,
     WORDS: WORDS,
     wordDone: wordDone,
-    wordNext: wordNext,
+    chain: chain,                      // the twelve games of the day in their order, with what is played (23 Dec 2026)
+    chainNext: chainNext,
+    chainHref: chainHref,
+    dayMark: dayMark,
+    strip: dayStrip,                   // the calm strip of a day whose nine daily games are played
+    allDay: { head: allHead, clock: allClock, play: playMore, share: shareButton, number: myNumber },
+    wordReady: wordReady, wordHold: wordHold, wordWall: wordWall,        // a word game's card with the wall as its top
     wordStrip: wordStrip,              // Tell Khayyam + the World table's word side, for a word game's end card (30 Oct 2026)
-    wordClock: wordClock,              // the time to the new games, on the card once all three word games are played (7 Nov 2026)
     embedButton: embedButton,          // the Embed button and its sheet, for a word game's end card (11 Nov 2026)
     tellIn: tellIn,
     GROUP: GROUP,
@@ -2872,7 +3019,7 @@
     } catch (e) { /* the chip is optional */ }
   }
   if (EMBED) { /* the header is not shown in a frame */ }
-  else if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", meChip); else meChip();
+  else if (document.readyState === "loading" && !document.querySelector(".tools .chip.streak")) document.addEventListener("DOMContentLoaded", meChip); else meChip();       // at once where the bar is there: nothing in it moves later
 
   /* My Logicers (joint check, 7 Nov 2026): a phone that keeps a code loads the two scripts that send its record to the
      server after every finish (assets/js/me.js wraps TurnsOut.count, so no game changes). Any other phone loads nothing. */

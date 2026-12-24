@@ -399,10 +399,19 @@ void main(){                                                   // the floor: a d
       this.raf = requestAnimationFrame(step);
     }
 
-    /* a device that cannot keep up gets fewer pixels, twice at most; the movement stays smooth */
+    /* a device that cannot keep up gets fewer pixels, twice at most; the movement stays smooth. Where that did not make it quicker (a phone
+       or a browser that saves power draws 30 times a second, whatever is drawn), it gets all of them back, for good */
     pace(ms) {
-      this.slow = (this.slow || 0) * .9 + (ms > 22 ? 1 : 0); if (this.slow < 5 || (this.less || 1) < .6) return;
-      this.less = (this.less || 1) * .75; this.slow = 0; this.size();
+      if (this.steady) return; this.mean = (this.mean || ms) * .8 + ms * .2;
+      this.slow = (this.slow || 0) * .9 + (ms > 22 ? 1 : 0); if (this.slow < 5) return;
+      if (this.before && this.mean > this.before * .85) { this.steady = true; this.less = 1; } else if ((this.less || 1) < .6) return; else { this.before = this.mean; this.less = (this.less || 1) * .75; }
+      this.slow = this.mean = 0; this.size();
+    }
+    /* the graphics chip took its memory back (a phone's page in the background, a driver that fell): the place goes dark and takes no hand,
+       lost() shows the still picture; when the chip is there again all is made anew, lit, and back() is told */
+    guard(lost, back) {
+      this.el.addEventListener("webglcontextlost", (e) => { e.preventDefault(); this.live = this.held = false; this.active = this.go = null; lost(); });
+      this.el.addEventListener("webglcontextrestored", () => { this.live = true; this.make(); this.signs = false; this.key = ""; this.size(); back(); this.load(this.slice); });
     }
 
     /* the lights go on: from the outer boxes to the middle, all within 1.1 s */
@@ -527,7 +536,8 @@ void main(){                                                   // the floor: a d
       for (const k of ["pointerup", "pointercancel"]) root.addEventListener(k, (e) => this.up(e, k === "pointercancel"));
       root.addEventListener("pointerleave", (e) => { if (e.pointerType === "touch" || this.hand) return; w.look(null, null); w.torch(null); this.later(() => this.front(), 700); });
       root.addEventListener("click", (e) => this.click(e)); this.pick.addEventListener("keydown", (e) => this.key(e)); this.pick.addEventListener("dragstart", (e) => e.preventDefault());
-      this.c.addEventListener("webglcontextlost", (e) => e.preventDefault()); this.c.addEventListener("webglcontextrestored", () => { w.make(); w.signs = false; w.key = ""; w.size(); w.load(); });
+      w.guard(() => { clearTimeout(this.wait); root.classList.remove("is-alive"); this.c.classList.remove("is-on"); this.pick.hidden = this.name.hidden = true; this.on = this.hand = null; },
+        () => { root.classList.add("is-alive"); this.c.classList.add("is-on"); this.later(() => this.front(), 900); });
       if (!still) addEventListener("scroll", () => { const y = scrollY / Math.max(1, root.offsetHeight); if (y < 1.1 && root.offsetHeight) w.look(this.lookX || 0, clamp(y * 1.5, 0, 1) + (this.lookY || 0)); }, { passive: true });
     }
     shape(w, h) {
@@ -567,7 +577,7 @@ void main(){                                                   // the floor: a d
     }
     spot(e) { const r = this.root.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top, r]; }
     move(e) {
-      const w = this.wall, [x, y, r] = this.spot(e), h = this.hand;
+      if (!this.wall.live) return; const w = this.wall, [x, y, r] = this.spot(e), h = this.hand;
       if (h && h.id === e.pointerId) {
         const dx = e.clientX - h.x; if (!h.moved && Math.abs(e.clientX - h.x0) > 7) { h.moved = true; w.choose(null); try { this.root.setPointerCapture(e.pointerId); } catch { /* the finger is gone */ } }
         if (h.moved) { const t = e.timeStamp, dt = Math.max(1, t - h.t); w.drag(dx); h.v = h.v * .6 + dx / dt * 1000 * .4; h.t = t; h.x = e.clientX; }
@@ -580,7 +590,7 @@ void main(){                                                   // the floor: a d
       else { this.root.classList.remove("is-over"); if (w.active) this.later(() => w.choose(null), 160); }
     }
     down(e) {
-      if (e.button || e.target.closest(TAKEN)) return; const w = this.wall, [x, y] = this.spot(e), ran = !!w.spin || !!w.go; w.spin = 0; w.go = null; w.held = true; clearTimeout(this.wait);
+      if (e.button || !this.wall.live || e.target.closest(TAKEN)) return; const w = this.wall, [x, y] = this.spot(e), ran = !!w.spin || !!w.go; w.spin = 0; w.go = null; w.held = true; clearTimeout(this.wait);
       this.hand = { id: e.pointerId, x0: e.clientX, x: e.clientX, t: e.timeStamp, v: 0, moved: false, ran }; w.lean[0] = w.lean[1] = 0;
       if (e.pointerType === "touch") { const b = ran ? null : w.find(x, y, .68); if (b) w.choose(b); }
     }
@@ -590,7 +600,7 @@ void main(){                                                   // the floor: a d
       setTimeout(() => { this.dragged = false; }, 60);
     }
     click(e) {
-      if (e.target.closest(TAKEN)) return;
+      if (!this.wall.live || e.target.closest(TAKEN)) return;
       const own = e.target.closest(".pick"); if (own) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); }
       if (this.dragged) return; const [x, y] = this.spot(e), b = own && e.detail === 0 ? this.wall.active : this.wall.find(x, y, .7); if (b) this.go(b);
     }
@@ -618,7 +628,7 @@ void main(){                                                   // the floor: a d
       const small = W < 700, box = small ? Math.min(66, W * .15) : Math.max(56, W * .056), s = Wall.room(W, H, { box, horizon: H * .44, floor: H * .80, calm: small ? 10 : 210, edge: small ? 90 : 190, eyeZ: small ? 3 : 4.8 }), was = s.light;
       s.light = (a, r) => .35 + .65 * was(a, r); s.fade = (a) => .5 + .5 * was(a, 0); s.game = arrange(G, s.cols, s.rows, (c) => { const a = Math.abs(c - (s.cols - 1) / 2) * s.step; return a < s.sight ? a : -a; }); return s;       // the first of them (those with a picture) at the bright sides, as far as one sees
     } });
-    if (w.live) { for (const b of w.boxes) b.amp = 0; new ResizeObserver(() => w.size()).observe(canvas); }
+    if (w.live) { for (const b of w.boxes) b.amp = 0; new ResizeObserver(() => w.size()).observe(canvas); const card = canvas.parentNode.classList; let was = false; w.guard(() => { was = card.contains("is-room"); card.remove("is-room"); }, () => { if (was) card.add("is-room"); }); }
     return w;
   }
   window.WallUI = { Stage, arrange, day, still };

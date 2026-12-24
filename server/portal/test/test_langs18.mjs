@@ -38,6 +38,7 @@ test("1. npm run langs sends every game checked since the day in package.json, a
   for (const f of fs.readdirSync(path.join(ROOT, "seed")).filter((x) => x.endsWith(".json") && !/^(tags|how)-/.test(x)))
     for (const g of JSON.parse(fs.readFileSync(path.join(ROOT, "seed", f), "utf8"))) if ((g.checked || "") >= day) want.push(g.lang + " " + g.url);
   const r = await run(["--since", day]);
+  if (!want.length) { assert.equal(r.code, 1); assert.match(r.out, /No game checked since/); return; }      // the day is set before the batch's files come (chat Guard, 23 Dec 2026)
   assert.equal(r.code, 0, r.out);
   assert.deepEqual(r.games.map((g) => g.lang + " " + g.url).sort(), want.sort());
   assert.deepEqual(r.keys, ["k"]);

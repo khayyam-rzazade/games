@@ -8,6 +8,14 @@
    another site, and a near-blank one (one colour over 98.5% of it). Four games at a time, one site at a time, 1 s between two of a site.
    It keeps what was refused, and why, in notes/shots-<day>.json (no pictures in it). Without internet it waits, and goes on by itself.
 
+   Scam pop-ups (23 Dec 2026; claude/maker-outreach-23dec.md): every address a page asks for is noted, its frames' and its pop-ups' too, so a
+   pop-up that another script brings is seen here, which the Worker's own look cannot (src/check.js SCAM_HOSTS, the one list of hosts). No
+   picture is kept of such a page, and the run's end names it.
+   --look  only looks, for all listed games: takes no picture, asks for no key, sends nothing. Pictures, films and fonts are not loaded, six
+           games at a time, 5 seconds each after the page's load: about two hours for 4,800 games. At the end it prints three lists: a scam
+           host asked for; a page or pop-up that says a scam's words, its host not in the list yet; gone to another site by itself. The
+           lists and every host asked for are in notes/look-<day>.json. One that stops goes on when it is started again (within two days).
+
    Once, on the Mac:  cd ~/games/server/portal && npm i
    The browser: Playwright's own Chromium where it is there (npx playwright install chromium), else the Google Chrome of this computer:
    Playwright has none for an older macOS (13: "does not support chromium on mac13", Khayyam's Mac, 17 Dec 2026). Chrome runs hidden, in a new
@@ -15,6 +23,7 @@
    The first fill, about an hour and a half (caffeinate keeps the Mac awake; it asks for the admin key first, unless ADMIN_KEY is set):
                       caffeinate -i node scripts/shots.mjs --send
    Each week:         npm run shots   (caffeinate -i node scripts/shots.mjs --new --send)
+   The look:          npm run look    (caffeinate -i node scripts/shots.mjs --look)
    --send  the pictures go to the site as they are taken (POST /admin/shots, 40 a call), so a run that stops loses nothing: start it again
            with --new. Without --send nothing is sent: it only says how many it would keep and how much they weigh
    --new   only the games without a picture, and not those refused in the last 28 days (notes/shots-*.json); one that only did not
@@ -28,11 +37,11 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { SHOT, SHOTS_MAX } from "../src/shots.js";
 import { LOGICERS, LG_LANGS, lgEmbed } from "../src/logicers.js";
 import { htmlLang } from "../src/langs.js";
-import { site } from "../src/check.js";
+import { site, scamsIn, SCAM_CARD } from "../src/check.js";
 
 export const VIEW = { width: SHOT.w * 2, height: SHOT.h * 2 };
 export const AGAIN_DAYS = 28, BLANK = 0.985;
-const PARALLEL = 4, GAP_MS = 1000, SETTLE_MS = 3000, OPEN_MS = 20000, LOAD_MS = 15000, FONTS_MS = 5000, GAME_MS = 60000;
+const PARALLEL = 4, LOOKS = 6, GAP_MS = 1000, SETTLE_MS = 3000, LOOK_MS = 5000, SAVE_AT = 50, OPEN_MS = 20000, LOAD_MS = 15000, FONTS_MS = 5000, GAME_MS = 60000;
 const NET = /^(timeout|no answer|ERR_)/;                                   // it may be the line, not the game: tried once more, another day
 const NOTES = fileURLToPath(new URL("../notes/", import.meta.url));
 
@@ -43,7 +52,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
    embed mode): their full pages ask a first visitor for the language, over the game */
 export async function listedGames(get) {
   const langs = (await get("/api/langs")).langs.map((l) => l.code), out = [], seen = new Set();
-  const take = (lang, games, at) => { for (const g of games || []) if (g.url && /^https?:\/\//.test(g.url) && !seen.has(g.id)) { seen.add(g.id); out.push({ id: g.id, lang, name: g.name, url: at ? at(g.url) : g.url, shot: g.shot || null }); } };
+  const take = (lang, games, at) => { for (const g of games || []) if (g.url && /^https?:\/\//.test(g.url) && !seen.has(g.id)) { seen.add(g.id); out.push({ id: g.id, lang, name: g.name, url: at ? at(g.url) : g.url, shot: g.shot || null, page: g.page || null }); } };
   for (const lang of langs) {
     if (LG_LANGS.includes(lang)) take(lang, (await get(`/api/${lang}/games?ids=${LOGICERS.filter((g) => g.lang === lang).map((g) => g.id).join(",")}`)).games, lgEmbed);
     for (let from = 0, page = 0; from !== null && page < 300; page++) {
@@ -127,20 +136,70 @@ export async function shrink({ b64, w, h, max, blank }) {
   return { big: true };
 }
 
+/* every host a page asks for: its own requests, its frames' and those of the windows it opens (each closed at once) -> a set, filled as they come */
+export function hostsOf(ctx, page) {
+  const out = new Set(), note = (u) => { const h = host(u); if (h) out.add(h); };
+  ctx.on("request", (r) => note(r.url()));
+  ctx.on("page", (p) => { if (p !== page) { note(p.url()); p.close().catch(() => {}); } });
+  return out;
+}
+/* what the fake boxes say, for a host the list does not have yet. In the page: its title and the words one can read in it */
+export const SAYS = /confirm (?:that )?you(?:'|’)?(?:re| are) (?:not a robot|human)|your bonus (?:has been|is|was) approved|\(\d\) new message|(?:click|press|tap) .{0,3}allow.{0,3} (?:to|if you)/i;
+export const wordsIn = () => document.title + "\n" + (document.body ? document.body.innerText.slice(0, 100000) : "");
+
+/* the look alone at one game (--look) -> { id, ok: true, hosts, scams: [sites of the list], says: the words | "", moved: a site | "" }
+   | { id, ok: false, url, e, hosts, scams } */
+export async function lookAt(browser, g) {
+  let ctx = null, hosts = new Set();
+  const no = (e) => ({ id: g.id, ok: false, url: g.url, e, hosts: [...hosts], scams: scamsIn([...hosts].join(" ")) });
+  try {
+    ctx = await browser.newContext({ viewport: VIEW, deviceScaleFactor: 1, colorScheme: "light", locale: htmlLang(g.lang), acceptDownloads: false, serviceWorkers: "block" });
+    await ctx.route("**/*", (r) => (/^(image|media|font)$/.test(r.request().resourceType()) ? r.abort() : r.continue()).catch(() => {}));
+    const page = await ctx.newPage();
+    hosts = hostsOf(ctx, page);
+    page.on("dialog", (d) => d.dismiss().catch(() => {}));
+    const work = (async () => {
+      const res = await page.goto(g.url, { waitUntil: "domcontentloaded", timeout: OPEN_MS });
+      if (!res || res.status() >= 400) return no("page " + (res ? res.status() : "none"));
+      await page.waitForLoadState("load", { timeout: LOAD_MS }).catch(() => {});
+      await page.waitForTimeout(LOOK_MS);
+      const texts = await Promise.all(page.frames().map((f) => Promise.race([f.evaluate(wordsIn).catch(() => ""), sleep(FONTS_MS).then(() => "")])));
+      const to = site(host(page.url())), own = site(host(g.url));
+      return { id: g.id, ok: true, hosts: [...hosts], scams: scamsIn([...hosts].join(" ")), says: ((SAYS.exec(texts.join("\n")) || [])[0] || "").replace(/\s+/g, " "), moved: to && to !== own ? to : "" };
+    })();
+    work.catch(() => {});
+    return await Promise.race([work, sleep(GAME_MS).then(() => no("timeout"))]);
+  } catch (e) {
+    const m = String(e && e.message || e);
+    return no(/Timeout/i.test(m) ? "timeout opening" : (/net::(ERR_[A-Z_]+)/.exec(m) || [])[1] || "no answer");
+  } finally { if (ctx) await Promise.race([ctx.close().catch(() => {}), sleep(5000)]); }
+}
+/* the three lists, as lines to read: rows [{ g, r }], one game in the first list it belongs to */
+export function lookLines(rows) {
+  const out = [], line = (what, g) => `  ${what} · ${g.name} (${g.lang}) · ${g.url}${g.page ? " · " + g.page : ""}`;
+  const part = (title, list, what) => { out.push(`${title}: ${list.length || "none"}`); for (const { g, r } of list) out.push(line(what(r), g)); };
+  const scam = rows.filter(({ r }) => r.scams.length), says = rows.filter(({ r }) => !r.scams.length && r.says), moved = rows.filter(({ r }) => !r.scams.length && !r.says && r.moved);
+  part("Scam pop-ups", scam, (r) => r.scams.join(", "));
+  part("A scam's words, its host not in the list yet", says, (r) => `"${r.says}"`);
+  part("Gone to another site by itself", moved, (r) => r.moved);
+  return out;
+}
+
 /* one game -> { id, ok: true, data, bytes } | { id, ok: false, url, e } */
 export async function takeShot(browser, helper, g) {
   const no = (e) => ({ id: g.id, ok: false, url: g.url, e });
   let ctx = null;
   try {
     ctx = await browser.newContext({ viewport: VIEW, deviceScaleFactor: 1, colorScheme: "light", locale: htmlLang(g.lang), acceptDownloads: false, serviceWorkers: "block" });
-    const page = await ctx.newPage();
-    ctx.on("page", (p) => { if (p !== page) p.close().catch(() => {}); });      // a window it opens by itself
+    const page = await ctx.newPage(), hosts = hostsOf(ctx, page);               // a window it opens by itself is closed
     page.on("dialog", (d) => d.dismiss().catch(() => {}));
     const work = (async () => {
       const res = await page.goto(g.url, { waitUntil: "domcontentloaded", timeout: OPEN_MS });
       if (!res || res.status() >= 400) return no("page " + (res ? res.status() : "none"));
       await page.waitForLoadState("load", { timeout: LOAD_MS }).catch(() => {});     // a page that never ends loading is taken as it stands
       await page.waitForTimeout(SETTLE_MS);
+      const scams = scamsIn([...hosts].join(" "));
+      if (scams.length) return no(SCAM_CARD + scams.join(", "));
       if (site(host(page.url())) !== site(host(g.url))) return no("moved");
       await Promise.race([page.evaluate(() => document.fonts.ready.then(() => 1)).catch(() => 0), sleep(FONTS_MS)]);   // a font that never comes
       if (await page.evaluate(hideOver).catch(() => 0)) await page.waitForTimeout(200);
@@ -203,8 +262,71 @@ export function lineOf(base, o) {
   })().finally(() => { waiting = null; }));
 }
 
+/* the games by site, the biggest sites first: one site is always one worker's, so never two pages of it at once */
+export function bySite(games) {
+  const m = new Map();
+  for (const g of games) { const h = site(host(g.url)); if (!m.has(h)) m.set(h, []); m.get(h).push(g); }
+  return [...m.values()].sort((a, b) => b.length - a.length);
+}
+/* the notes of a look, as short as they can be: { when, base, of, left: the ids still to look at (a run that stopped), rows: what was found
+   or did not open, hosts: { host: [how many games asked for it, the first five] } } */
+export const lookNotes = (o) => ({ when: new Date().toISOString(), base: o.base, of: o.of, seen: o.seen, left: o.left, rows: o.rows, hosts: Object.fromEntries([...o.hosts.entries()].sort((a, b) => b[1][0] - a[1][0])) });
+
+/* --look: every listed game but Logicers' own, looked at once */
+async function look(BASE) {
+  let chromium;
+  try { ({ chromium } = await import("playwright")); } catch { throw new Error("Playwright is not here yet. Once: npm i"); }
+  let up = launch(chromium, process.env.SHOTS_CHROME);
+  console.log("Browser: " + (await up).version());
+  const line = lineOf(BASE);
+  await line();
+  const all = await listedGames(async (path) => (await fetch(BASE.replace(/\/+$/, "") + path)).json());
+  const sites = argOf("--site") ? argOf("--site").split(",").map((s) => site(s.trim().toLowerCase())) : null;
+  const games = pick(all.games.filter((g) => !g.id.startsWith("lg-")), { refused: new Set(), max: +argOf("--max") || 0, sites });
+  const day = (n) => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10), known = new Map(games.map((g) => [g.id, g]));
+  let file = NOTES + "look-" + day(0) + ".json", was = null;
+  if (!sites && !argOf("--max")) for (const n of [0, 1, 2]) {              // a run that stopped goes on
+    try { const d = JSON.parse(fs.readFileSync(NOTES + "look-" + day(n) + ".json", "utf8")); if (d.base === BASE && d.left && d.left.length) { was = d; file = NOTES + "look-" + day(n) + ".json"; } } catch { /* none that day */ }
+    if (was) break;
+  }
+  const rows = was ? was.rows.filter((r) => known.has(r.id)) : [], hosts = new Map(was ? Object.entries(was.hosts) : []), left = new Set(was ? games.map((g) => g.id).filter((id) => was.left.includes(id)) : known.keys());
+  const queue = bySite(games.filter((g) => left.has(g.id))), of = left.size, before = was ? was.seen : 0, t0 = Date.now();
+  console.log(`${games.length} listed games in ${all.langs.length} languages; ${was ? "going on with the look of " + was.when.slice(0, 10) + ": " : ""}to look at: ${of}.`);
+  let done = 0, failed = null;
+  const save = () => fs.writeFileSync(file, JSON.stringify(lookNotes({ base: BASE, of: games.length, seen: before + done, left: [...left], rows, hosts }), null, 1));
+  const browser = async () => {                                           // one browser for all; a new one if it fell
+    const old = up, b = old && await old.catch(() => null);
+    if ((!b || !b.isConnected()) && up === old) up = launch(chromium, process.env.SHOTS_CHROME);
+    return up;
+  };
+  const worker = async () => {
+    while (queue.length && !failed) for (const g of queue.shift()) {
+      if (failed) return;
+      let r;
+      for (let n = 0; n < 3; n++) {                                        // the line was away: the same game again
+        r = await lookAt(await browser(), g);
+        if (r.ok || !NET.test(r.e) || !(await line().catch((e) => { failed = failed || e; return false; }))) break;
+      }
+      if (failed) return;
+      left.delete(g.id); done++;
+      for (const h of r.hosts) { const x = hosts.get(h) || [0]; x[0]++; if (x.length < 6) x.push(g.id); hosts.set(h, x); }
+      if (!r.ok || r.scams.length || r.says || r.moved) rows.push({ id: g.id, e: r.e, scams: r.scams.length ? r.scams : undefined, says: r.says || undefined, moved: r.moved || undefined });
+      if (done % SAVE_AT === 0) save();
+      if (done % 100 === 0) console.log(`  ${done} of ${of}, ${Math.round((Date.now() - t0) / 60000)} min`);
+      await sleep(GAP_MS);
+    }
+  };
+  try { await Promise.all(Array.from({ length: LOOKS }, worker)); } finally { save(); if (up) await (await up).close().catch(() => {}); }
+  if (failed) throw new Error(`stopped: ${failed.message}. Go on with: npm run look`);
+  const found = rows.map((r) => ({ g: known.get(r.id), r: { scams: r.scams || [], says: r.says || "", moved: r.moved || "" } }));
+  console.log(`\nLooked at ${before + done} games in ${Math.round((Date.now() - t0) / 60000)} min; ${rows.filter((r) => r.e).length} did not open.\n`);
+  for (const l of lookLines(found)) console.log(l);
+  console.log(`\nEverything: ${file}`);
+}
+
 async function main() {
   const BASE = argOf("--to") || process.env.PLAY_BASE || "https://play.logicers.com", sending = args.includes("--send"), out = argOf("--out");
+  if (args.includes("--look")) return look(BASE);
   let chromium;
   try { ({ chromium } = await import("playwright")); } catch { throw new Error("Playwright is not here yet. Once: npm i"); }
   let up = launch(chromium, process.env.SHOTS_CHROME);                    // first of all: without a browser there is nothing to ask a key for
@@ -224,9 +346,7 @@ async function main() {
   if (!games.length) { await (await up).close(); return; }
   if (out) fs.mkdirSync(out, { recursive: true });
 
-  const byHost = new Map();
-  for (const g of games) { const h = site(host(g.url)); if (!byHost.has(h)) byHost.set(h, []); byHost.get(h).push(g); }
-  const queue = [...byHost.values()].sort((a, b) => b.length - a.length);    // the biggest sites start first
+  const queue = bySite(games);
   const browser = async () => {                                           // one browser for all; a new one if it fell
     const was = up, b = was && await was.catch(() => null);
     if ((!b || !b.isConnected()) && up === was) up = launch(chromium, process.env.SHOTS_CHROME);
@@ -282,6 +402,8 @@ async function main() {
   const why = new Map();
   for (const r of refused) { const k = String(r.e); why.set(k, (why.get(k) || 0) + 1); }
   console.log("Not kept: " + ([...why.entries()].sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join(", ") || "none") + `. Details: ${file}`);
+  const scam = refused.filter((r) => String(r.e).startsWith(SCAM_CARD));
+  if (scam.length) console.log("Scam pop-ups, look at these: " + scam.map((r) => `${r.url} (${r.e.slice(SCAM_CARD.length)})`).join(", "));
   if (sending) console.log(`Written on the site: ${set}.`);
   if (failed) throw new Error(`stopped: ${failed.message}. What was sent is kept; go on with: npm run shots`);
 }

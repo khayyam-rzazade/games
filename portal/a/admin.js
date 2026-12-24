@@ -185,7 +185,7 @@
   var FLAG = { blocklist_host: "Blocklist: address", blocklist_words: "Blocklist: words", other_site: "Moved to another site", hp: "Hidden field filled",
     lang_differs: "Page in another language", noopen: "Did not open" };
   /* the queue rows of a card, by kind (chat H, 20 Nov 2026: "blocked" and "jump" added) */
-  var ROW = { add: "Queue", report: "Report", dead: "Dead link", moved: "Moved", blocked: "Blocklist", check: "Check by hand", jump: "Numbers jump",
+  var ROW = { add: "Queue", report: "Report", dead: "Dead link", moved: "Moved", blocked: "Blocklist", check: "Check by hand", scam: "Scam", jump: "Numbers jump",
     gotw: "Game of the week", edit: "Maker's change", pic: "New logo" };
   function link(href, text, cls) {
     var a = el("a", cls, text);
@@ -365,7 +365,7 @@
     var lg = c.source === "logicers";
 
     var flags = el("div", "card-flags");
-    (c.flags || []).forEach(function (f) { flags.appendChild(el("span", "card-flag", FLAG[f] || f)); });
+    (c.flags || []).forEach(function (f) { flags.appendChild(el("span", "card-flag", f === "scam" ? "Scam pop-up: " + (c.check && c.check.scam || []).join(", ") : FLAG[f] || f)); });
     if (c.left) flags.appendChild(el("span", "card-flag is-soft", "Left for Khayyam"));
     if (c.crown) flags.appendChild(el("span", "card-flag is-soft", "Game of the week"));
     if (c.reports && c.reports.browsers >= 3) flags.appendChild(el("span", "card-flag", c.reports.browsers + " browsers reported it"));

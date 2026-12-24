@@ -121,6 +121,7 @@
   var filmTok = 0, filmTimers = [], playing = false;
   var srv = { views: {}, cc: null };
   var cardOpen = false, cardAuto = 0;
+  var wallOff = null;                       // lets the card's wall go when the card closes (turnsout.js, wordWall)
 
   function T(k, v) {
     var s = null, k1 = k + "_1", c = v && v.cnt !== undefined ? v.cnt : v && v.n;       // cnt: the number itself, where n is already written out ("1.234")
@@ -844,7 +845,10 @@
     ask.textContent = verdictText();
     paintStreak();
     paintCount();
-    filmTimers.push(later(function () { reveal("film"); }, reduced() ? 0 : 650));
+    filmTimers.push(later(function () {
+      reveal("film");
+      if (TO && TO.wordReady) TO.wordReady(lang);                      // the answer is out: the card's wall is asked for while the film runs
+    }, reduced() ? 0 : 650));
     syncServer(lang);
   }
 
@@ -948,18 +952,20 @@
   /* ------------------------------------------------------------------ the end sheet */
   function closeCard(quick) {
     window.clearTimeout(cardAuto);
-    var old = $("fin");
+    var old = $("fin"), off = wallOff;
+    wallOff = null;
     if (old && old.parentNode) {
-      if (quick || reduced()) old.parentNode.removeChild(old);
-      else { old.classList.add("fin-out"); later(function () { if (old.parentNode) old.parentNode.removeChild(old); }, 200); }
+      if (quick || reduced()) { old.parentNode.removeChild(old); if (off) off(); }
+      else { old.classList.add("fin-out"); later(function () { if (old.parentNode) old.parentNode.removeChild(old); if (off) off(); }, 200); }
     }
     cardOpen = false;
     document.removeEventListener("keydown", onCardKey);
   }
-  function onCardKey(e) { if (e.key === "Escape") closeCard(false); }
+  function onCardKey(e) { if (e.key === "Escape" && !document.querySelector("dialog[open]")) closeCard(false); }
   function openCard() {
     if (LG && LG.embed) return;                              /* in a frame the finished game stays as it is: no sheet, nothing that leads away (11 Nov 2026) */
     if (!run || !entry) return;
+    if (TO && TO.wordHold && TO.wordHold(lang, openCard)) return;      // the wall and the site's words in this language are on their way: in a moment
     closeCard(true);
     var wrap = el("div", "fin");
     wrap.id = "fin";
@@ -1008,32 +1014,21 @@
     }
     sheet.appendChild(acts);
 
-    var ws = TO && TO.wordStrip ? TO.wordStrip(lang, siteLang()) : null;       /* Tell Khayyam and the World table's word side (30 Oct 2026, Khayyam) */
+    /* Tell Khayyam and the World table's word side (30 Oct 2026, Khayyam); on the day's last card his strip stands under the wall already */
+    var ws = TO && TO.wordStrip ? TO.wordStrip(lang, siteLang(), !!(TO.chainNext && !TO.chainNext(TO.chain(), "passport"))) : null;
     if (ws) sheet.appendChild(ws);
 
-    /* the next word game not played yet leads on (30 Oct 2026); with the three played, "More to play" is the way on */
-    var nextWord = TO && TO.wordNext ? TO.wordNext("passport", T("next_game")) : null;
-    if (nextWord) sheet.appendChild(nextWord);
-    /* all three played: the time to the new games, in the card's top (7 Nov 2026, Khayyam) */
-    else if (TO && TO.wordClock) { try { TO.wordClock(top, lang, T("next_game")); } catch (e) { /* the card can live without it */ } }
-
-    var more = el("a", "fin-more pp-more");
-    var siteL = siteLang();
-    var home = siteL && siteL !== "en" ? "../" + siteL + "/" : "../";       /* any of the six languages' own home (it, tr, es, pt, fr) */
-    more.href = TO && TO.here ? TO.here(home + "#more-to-play") : home + "#more-to-play";
-    more.appendChild(el("span", "", T("more")));
-    sheet.appendChild(more);
-
-    /* the Embed button last, as on the nine games' end cards (11 Nov 2026): this game on someone else's page */
-    if (TO && TO.embedButton) { try { sheet.appendChild(TO.embedButton({ game: "passport" })); } catch (e) { /* the Embed button is optional */ } }
     wrap.appendChild(sheet);
     document.body.appendChild(wrap);
+    /* 23 Dec 2026 (claude/logicers-wall-23dec.md): the wall of twelve is the card's top, with the headline beside it; what stands above scrolls
+       under it, and Next game, the first of the twelve not played yet, stays at its foot. After the twelfth game it is the day's last card. */
+    try { wallOff = TO && TO.wordWall ? TO.wordWall({ wrap: wrap, sheet: sheet, top: top, game: "passport", lang: lang, label: T("next_game") }) : null; } catch (e) { wallOff = null; if (window.console) window.console.error(e); }
     cardOpen = true;
     document.addEventListener("keydown", onCardKey);
     scrim.addEventListener("click", function () { closeCard(false); });
     x.addEventListener("click", function () { closeCard(false); });
     renderLive();
-    try { sheet.focus({ preventScroll: true }); } catch (e) { /* no focus */ }
+    try { (sheet.querySelector(".fw-foot .fin-next") || sheet).focus({ preventScroll: true }); } catch (e) { /* no focus */ }
   }
   function liveUpdate() { if (cardOpen) renderLive(); }
   function renderLive() {

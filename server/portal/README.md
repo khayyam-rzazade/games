@@ -86,7 +86,7 @@ The blocklist reads a page in the game's own language: an everyday word there is
 Running it again changes nothing that is already there except a starting game's name, kind, line and maker. One file:
 `npm run import -- seed/es.json`.
 A new batch is one short command (chat Q6, 18 Dec 2026: a list of 62 files broke when it was copied): `npm run langs` sends only the games
-checked since the day written in `package.json` (`import.mjs --since 2026-12-16`). The chat that closes the next batch changes that day.
+checked since the day written in `package.json` (`import.mjs --since 2026-12-23`). The chat that closes the next batch changes that day.
 If it stops half-way, the same command again goes on: what is already there is not added twice.
 
 **6. Once, in the Cloudflare dashboard**
@@ -714,8 +714,10 @@ minutes; pictures in `/tmp/wall-shots`). The dark stage is dark in both themes; 
   box; leaving by a card, the card and its icon take the two names (`pageswap`), coming back the card of the page left behind (`pagereveal`). It
   needs the style sheet at hand, so it starts with the second page of a visit; where a browser does not know it (Firefox) pages open as ever.
 - **Rules**: only transform and opacity move, nothing loops, nothing takes longer than 1.2 s, a tap works at any moment; with motion off every light
-  is on and nothing moves; without WebGL 2 the picture of the room stays. The claim is the home's largest paint, the grey room is a border picture so
-  that it does not count as one. `wall.js` is on the home only (17 KB on the way), `defer`.
+  is on and nothing moves; without WebGL 2 the picture of the room stays, and when the graphics chip takes its memory back (a page long in the
+  background) that picture is there until the room is lit again (`guard`). A slow device gets fewer pixels, and all of them back where that
+  changed nothing: a phone that saves power draws 30 times a second whatever is drawn (`pace`). The claim is the home's largest paint, the
+  grey room is a border picture so that it does not count as one. `wall.js` is on the home only (17 KB on the way), `defer`.
 - **The dark room again**: `node scripts/wall-dark.mjs` draws it (every light out, one white lamp, Logicers' drawings and the kinds' signs) into
   `/tmp/wall-dark.webp`; to use a new one give it the next version in its name (the head of the script says how).
 
@@ -960,7 +962,10 @@ lang kind name line maker here twice claimed` (a claimed seed keeps its maker's 
   ONE card for the host, "check by hand: the host … answered 503 on 3 nights in a row (n games)", on the host's first game looked
   at; it is not one per game, nothing is ever hidden on a 429 or 503, and the card closes by itself when the host answers a page.
   A night the host answers something else, or is not looked at, starts the count again. A 403, a 500, a time-out and the rest
-  are still the game's own card, as before. **The night starts no look after 12 minutes** (`NIGHT.budget`), so the one batch of
+  are still the game's own card, as before. **What a person has cleared stays quiet** (23 Dec 2026: of 12 dead links, 10 were working
+  games): a card closed on the queue page does not come back for the same answer for 30 days (`cron.js` `QUIET_DAYS`, `quietOf`): the same
+  403, a page that works in a browser but says 404, the same other site, a host's 429. A new answer still does, and the card's own text
+  is the memory: nothing more is kept. **The night starts no look after 12 minutes** (`NIGHT.budget`), so the one batch of
   writes at the end is never cut by the 15 minutes. **What a night takes**: 60 games of one host with 0.3 s answers take
   60 × 0.3 s + 59 × 2 s = 136 s (2 min 16 s); with 1 s answers 3 min; if every page runs to the 8 s time-out, just under 10 min.
   300 games of one host with 1 s answers do not fit: 240 looks fit the 12 minutes and the rest wait for the next night. Games of
@@ -968,6 +973,12 @@ lang kind name line maker here twice claimed` (a claimed seed keeps its maker's 
   look reads the first 128 KB of a page.
   With 2,000 games each is seen about once a week; with more, the cadence stretches by itself. The writes go in one batch
   (D1 allows 1,000 queries a run).
+- **Scam pop-ups** (23 Dec 2026; the story: claude/maker-outreach-23dec.md): `SCAM_HOSTS` in `src/check.js` is the one list of their
+  hosts. A sent game whose page names one has "Scam pop-up: <host>" first on its card; for a listed one the nightly look puts a card
+  "scam pop-up: <host>" under Dead links. Neither hides a game. They read the page's own text only; what another script brings is seen in a
+  browser: `npm run look` on the Mac opens every listed game once, hidden, takes nothing and sends nothing (about two hours), and prints
+  the games that ask for such a host, those with a fake "Confirm you are not a robot" from a host not in the list yet (add it there), and
+  those that go to another site by themselves; `npm run shots` notes the hosts too and keeps no picture of such a page.
 - **The add check** runs after the answer (`ctx.waitUntil`, which may run 30 s past the answer): one GET, 8 s, 5 redirects,
   the first 512 KB read.
 - **Brakes per address** (in memory, never stored; `BRAKE` in `src/util.js`): 600 hits and 600 views in ten minutes, 30

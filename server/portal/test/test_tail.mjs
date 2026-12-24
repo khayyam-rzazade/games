@@ -282,7 +282,7 @@ test("4. the wall: the claim, then the two numbers (games, languages), both live
   const w1 = (await get(e, "/")).text;
   assert.deepEqual(nums(w1), ["1,404", "games", "3", "languages"], "Spanish (1,400), Icelandic (3), Guarani (1); English grouping; Logicers' other five have none of the makers' here");
   assert.ok(w1.includes(`href="/langs/"`), "a link to the race");
-  assert.match(w1, /<h1 class="claim">The world&#39;s biggest list of daily games<\/h1>\n<div class="wall-nums"/, "the claim, then the numbers");
+  assert.match(w1, /<h1 class="claim">One of the world&#39;s biggest lists of daily games<\/h1>\n<div class="wall-nums"/, "the claim, then the numbers");
   assert.match(flat(w1), /<p class="brand"><a class="brand-a" href="\/" aria-current="page"><span class="brand-play">Play<\/span> <span class="brand-lang">Logicers<\/span><\/a><\/p>/, "Play in its look, small in the head");
   assert.equal((await get(e, "/es/")).text.includes('class="wall-nums"'), false, "only on the wall");
   /* hidden numbers hide players, never games */

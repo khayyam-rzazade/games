@@ -19,6 +19,11 @@
           moved   another site (or an unsafe hop): hidden at once, a "moved" card
           gone    404, 410, a name that does not resolve: fails + 1; the third night in a row: dead (hidden), a "dead" card
           check   403, 5xx, a timeout, anything else: a "check" card (one open at a time), never hidden
+        A page that opened and names a host of a scam pop-up (check.js SCAM_HOSTS) gets a "scam" card, "scam pop-up: <host>" (one open
+        at a time), under Dead links; the game is not hidden, and only a person closes the card (23 Dec 2026).
+        What a person has just looked at stays quiet (23 Dec 2026: of 12 dead links, 10 were working games): a card closed on the queue
+        page (Done, Show again ...) does not come back for the same answer for QUIET_DAYS (quietOf below): the same 403, the same 404 of
+        a page that works in a browser, the same other site, the same scam host, a host's same 429. Another answer still does.
           held    429, 503: nothing changes for the game (no card, no fail, no new last_check); the host's turn is over tonight
         Logicers' own games are checked by test/test_logicers.mjs, not here; nor are the games made in the Studio (source "studio",
         chat Own, 7 Dec 2026): the Studio's list says whether they live (studio_in.js, the part "studio" below), and their
@@ -55,7 +60,7 @@ import { clock, utcDay, dayAdd, weekOf } from "./util.js";
 import { all, one, st, queueRow, openLangs, keepPlaces } from "./db.js";
 import { studioNight } from "./studio_in.js";
 import { spacesTidy } from "./spaces.js";
-import { linkCheck } from "./check.js";
+import { linkCheck, site, SCAM_CARD } from "./check.js";
 import { wantsIcon, fetchIcon, iconStmts } from "./icons.js";
 import { MISS } from "./search.js";
 import { backNight } from "./back.js";
@@ -111,6 +116,32 @@ export class Gate {
 /* the card that says a whole host needs a hand: its text starts so (it sits on the host's first game), and it is found by it */
 export const HOST_CARD = "check by hand: the host ";
 
+/* The answers a person has seen and cleared in the last QUIET_DAYS (23 Dec 2026) -> a set of "<game> <answer>" and "<host> <answer>",
+   read from the cards the two keys closed (queue."by"; the nightly job's own closing does not count, nor a card still open). The cards'
+   texts are the memory, so nothing more is kept (they stay 90 days, NIGHT.keepDone):
+     check  "check by hand: 403"             -> "<game> check 403"         a host's card -> "<host> held 429"
+     dead   "3 nights: 404"                  -> "<game> gone 404"
+     moved  "now at https://b.com/x (200)"   -> "<game> moved b.com"
+     scam   "scam pop-up: a.com, b.com"      -> "<game> scam a.com", "<game> scam b.com" */
+export const QUIET_DAYS = 30;
+const siteOfUrl = (u) => { try { return site(new URL(u).hostname); } catch (e) { return String(u); } };
+export const saidOf = (kind, text) => {
+  const t = String(text || "");
+  if (kind === "check") return [t.replace(/^check by hand: /, "check ")];
+  if (kind === "dead") return [t.replace(/^\d+ nights: /, "gone ")];
+  if (kind === "moved") return ["moved " + siteOfUrl(t.replace(/^now at /, "").replace(/ \(\d+\)$/, ""))];
+  return kind === "scam" ? t.replace(SCAM_CARD, "").split(", ").map((h) => "scam " + h) : [];
+};
+export async function quietOf(env, now, game) {
+  const out = new Set();
+  for (const r of await all(env, `SELECT game, kind, text FROM queue WHERE done > ? AND "by" IN ('admin', 'review') AND kind IN ('check', 'dead', 'moved', 'scam')` + (game ? " AND game = ?" : ""),
+    now - QUIET_DAYS * 864e5, ...(game ? [game] : []))) {
+    const h = r.kind === "check" && String(r.text).startsWith(HOST_CARD) ? /^(\S+) answered (\d+)/.exec(r.text.slice(HOST_CARD.length)) : null;
+    if (h) out.add(h[1] + " held " + h[2]); else for (const a of saidOf(r.kind, r.text)) out.add(r.game + " " + a);
+  }
+  return out;
+}
+
 /* the smallest win (plan 2.20; tuned by chat J from "3 votes from 2 addresses"): 3 votes from 3 addresses. With 2 addresses
    every win would be "nearly all from one or two addresses", so the suspicious card would fire on every win and mean
    nothing; a third address costs a forger more than a phone and a home router. Suspicious: the two busiest addresses hold
@@ -154,9 +185,10 @@ const DAY = 864e5;
 
 const wordsOf = (s) => String(s || "").split(",").filter(Boolean);
 
-/* what one look means for a game -> { stmts, kind: ok|moved|blocked|gone|dead|check } (night: false for a report's look) */
+/* what one look means for a game -> { stmts, kind: ok|moved|blocked|gone|dead|check|quiet } (night: false for a report's look;
+   o.quiet: what a person has just cleared, quietOf; o.scams: the games with an open scam card) */
 function apply(env, g, r, at, o) {
-  const stmts = [];
+  const stmts = [], quiet = (kind, text) => o.quiet.has(g.id + " " + saidOf(kind, text)[0]);
   if (r.state === "ok") {
     const seen = wordsOf(g.block), fresh = (r.words || []).filter((w) => !seen.includes(w));
     const words = (r.words || []).join(",");
@@ -173,27 +205,35 @@ function apply(env, g, r, at, o) {
     /* it opens again: its "check by hand" card closes by itself (one bad night would otherwise leave up to 300 cards
        for a hand to close); a card left for Khayyam stays (general check, 19 Nov 2026) */
     if (o.open && o.open.has(g.id)) stmts.push(st(env, `UPDATE queue SET done = ?, "by" = 'cron' WHERE game = ? AND done = 0 AND kind = 'check' AND text NOT LIKE 'check by hand: the host %' AND ("by" IS NULL OR "by" <> 'left')`, at, g.id));
+    const scam = (r.scam || []).filter((h) => !quiet("scam", SCAM_CARD + h));
+    if (scam.length && !o.scams.has(g.id)) { stmts.push(queueRow(env, "scam", g.id, SCAM_CARD + scam.join(", "))); return { stmts, kind: "ok", scam: true }; }
     return { stmts, kind: "ok" };
   }
   if (r.state === "moved") {
+    const text = "now at " + String(r.final).slice(0, 300) + " (" + r.status + ")";
+    if (quiet("moved", text)) return { stmts: [st(env, "UPDATE games SET last_check = ?, check_state = 'moved' WHERE id = ?", at, g.id)], kind: "quiet" };
     stmts.push(st(env, "UPDATE games SET last_check = ?, check_state = 'moved', status = 'hidden', off_at = ? WHERE id = ? AND status = 'listed'", at, at, g.id));
-    stmts.push(queueRow(env, "moved", g.id, "now at " + String(r.final).slice(0, 300) + " (" + r.status + ")"));
+    stmts.push(queueRow(env, "moved", g.id, text));
     return { stmts, kind: "moved" };
   }
   if (!o.night) return { stmts, kind: r.state };                         // a report's look: only a move or a new word hides
   if (r.state === "check" && (r.status === 429 || r.status === 503)) return { stmts, kind: "throttled" };   // too many requests, or busy: the host's matter (see nightly), not the game's
   if (r.state === "gone") {
+    const answer = " nights: " + (r.status || "no answer");
+    if (quiet("dead", 1 + answer)) return { stmts: [st(env, "UPDATE games SET last_check = ?, check_state = 'gone', fails = 0 WHERE id = ?", at, g.id)], kind: "quiet" };   // no night counts toward dead
     const fails = (g.fails || 0) + 1;
     if (fails >= NIGHT.deadAfter) {
       stmts.push(st(env, "UPDATE games SET last_check = ?, check_state = 'dead', fails = ?, status = 'dead', off_at = ? WHERE id = ?", at, fails, at, g.id));
-      stmts.push(queueRow(env, "dead", g.id, fails + " nights: " + (r.status || "no answer")));
+      stmts.push(queueRow(env, "dead", g.id, fails + answer));
       return { stmts, kind: "dead" };
     }
     stmts.push(st(env, "UPDATE games SET last_check = ?, check_state = 'gone', fails = ? WHERE id = ?", at, fails, g.id));
     return { stmts, kind: "gone" };
   }
   stmts.push(st(env, "UPDATE games SET last_check = ?, check_state = 'check' WHERE id = ?", at, g.id));
-  if (!o.open || !o.open.has(g.id)) stmts.push(queueRow(env, "check", g.id, "check by hand: " + (r.status || r.error || "no answer")));
+  const text = "check by hand: " + (r.status || r.error || "no answer");
+  if (quiet("check", text)) return { stmts, kind: "quiet" };
+  if (!o.open || !o.open.has(g.id)) stmts.push(queueRow(env, "check", g.id, text));
   return { stmts, kind: "check" };
 }
 
@@ -203,14 +243,15 @@ export async function lookNow(env, id) {
   if (!g) return null;
   let r;
   try { r = await linkCheck(g.url, g.lang); } catch (e) { r = { state: "check", status: 0, error: "throw" }; }
-  const a = apply(env, g, r, clock(), { night: false });
+  const now = clock(), scams = new Set((await all(env, "SELECT game FROM queue WHERE done = 0 AND kind = 'scam' AND game = ?", g.id)).map((x) => x.game));
+  const a = apply(env, g, r, now, { night: false, quiet: await quietOf(env, now, g.id), scams });
   if (a.stmts.length) await env.DB.batch(a.stmts);
   return a.kind;
 }
 
 export async function nightly(env, o) {
   o = o || {};
-  const now = clock(), today = utcDay(now), out = { seen: 0, checked: 0, moved: 0, blocked: 0, dead: 0, check: 0, throttled: 0, jump: 0, senders: 0, opened: [] };
+  const now = clock(), today = utcDay(now), out = { seen: 0, checked: 0, moved: 0, blocked: 0, dead: 0, check: 0, throttled: 0, quiet: 0, scam: 0, jump: 0, senders: 0, opened: [] };
   const part = async (name, fn) => { try { await fn(); } catch (e) { out["err_" + name] = String(e && e.message || e); if (env.PORTAL_DEBUG) console.error("nightly " + name, e && e.stack || e); } };
 
   await part("seen", async () => {
@@ -229,7 +270,8 @@ export async function nightly(env, o) {
        WHERE g.status = 'listed' AND g.source NOT IN ('logicers', 'studio')
        ORDER BY (g.host IN (SELECT host FROM throttled)) DESC, top DESC, (g.fails > 0) DESC, COALESCE(g.last_check, 0), g.id LIMIT ?`,
       dayAdd(today, -7), NIGHT.top, limit + NIGHT.spare) : [];
-    const open = new Set((await all(env, "SELECT DISTINCT game FROM queue WHERE done = 0 AND kind = 'check'")).map((r) => r.game));
+    const open = new Set(), scams = new Set(), quiet = await quietOf(env, now);
+    for (const r of await all(env, "SELECT DISTINCT game, kind FROM queue WHERE done = 0 AND kind IN ('check', 'scam')")) (r.kind === "scam" ? scams : open).add(r.game);
     const results = new Array(games.length).fill(null);
     const gate = new Gate(io, gap), pending = games.map((g, i) => i), deadline = io.now() + budget;
     let claimed = 0, icons = 0;
@@ -276,10 +318,11 @@ export async function nightly(env, o) {
     games.forEach((g, i) => {
       const r = results[i];
       if (!r) return;
-      const a = apply(env, g, r, at, { night: true, open });
+      const a = apply(env, g, r, at, { night: true, open, quiet, scams });
       if (a.kind === "ok" && r.iconS) a.stmts.push(...r.iconS);
       out.checked++;
       if (out[a.kind] !== undefined) out[a.kind]++;
+      if (a.scam) out.scam++;
       stmts.push(...a.stmts);
       const h = hosts.get(g.host) || { first: g.id, ok: false, other: false };
       if (a.kind === "ok") h.ok = true;
@@ -299,7 +342,7 @@ export async function nightly(env, o) {
         out.stopped.push(host);
         stmts.push(st(env, `INSERT INTO throttled (host, nights, day, status) VALUES (?, ?, ?, ?)
           ON CONFLICT(host) DO UPDATE SET nights = excluded.nights, day = excluded.day, status = excluded.status`, host, nights, today, status));
-        if (nights >= NIGHT.hostNights && !cards.has(host)) {
+        if (nights >= NIGHT.hostNights && !cards.has(host) && !quiet.has(host + " held " + status)) {
           const n = (await one(env, "SELECT COUNT(*) AS n FROM games WHERE host = ? AND status = 'listed' AND source <> 'logicers'", host)).n;
           stmts.push(queueRow(env, "check", h.first, HOST_CARD + host + " answered " + status + " on " + nights + " nights in a row (" + n + " games); check by hand"));
           out.hostcards = (out.hostcards || 0) + 1;

@@ -1,0 +1,105 @@
+/* Logicers: the home page as a wall of twelve (chat Twelve, 23 Dec 2026; claude/logicers-wall-23dec.md). Only the home loads this file. The boxes,
+   the dark first screen (.hw) and the cards after a game are in logicers.css, because the game pages have them too.
+   From top to bottom: the bar on the wall, the calm part under it (the strip of a played day, Find out, Check-in, Explore together, the story's
+   line, the World table with the Logicer number beside it), the foot. The wall is dark in both themes; the rest follows the device. */
+html { background: #080A15; }                                          /* what a pull at the top of the page shows is the wall's own dark */
+body.home { padding-top: 0; }
+body.home .page { max-width: 1240px; padding: 0 16px 40px; }
+body.home > .hw { padding-top: env(safe-area-inset-top, 0px); border-radius: 0 0 34px 34px; }
+@media (max-width: 899px) { body.home > .hw { min-height: min(calc(100vh - 62px), 860px); min-height: min(calc(100svh - 62px), 860px); } }
+
+/* ---- the bar, on the wall ---- */
+.hw .site-bar { position: relative; z-index: 2; width: 100%; max-width: 1240px; margin: 0 auto; padding: 14px 16px 0; gap: 8px; pointer-events: none; }
+.hw .site-bar > * , .hw .site-bar .tools > * { pointer-events: auto; }
+.hw .site-bar .tools { pointer-events: none; gap: 5px; }
+.hw .logo { min-width: 44px; min-height: 44px; color: #F3F4FF; }
+.hw .logo .mark { filter: none; }
+.hw .logo .mark circle:nth-child(1) { fill: #5B86FF; }
+.hw .logo .mark circle:nth-child(2) { fill: #FF6A4B; }
+.hw .logo .mark circle:nth-child(3) { fill: #22BDA6; }
+.hw .site-bar .chip { height: 44px; background: rgba(23, 27, 48, .88); color: #F3F4FF; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .09); }
+.hw .site-bar .chip.round { width: 44px; }
+.hw .site-bar .chip.me-chip { --mc: #F3F4FF; }
+.hw .site-bar .chip.me-chip.on { --mc: #B7A4FF; background: #B7A4FF; color: #15102E; }
+.hw .flame { fill: #FFB23F; filter: none; }
+@media (hover: hover) { .hw .site-bar .chip:hover { background: #262B47; } .hw .site-bar .chip.me-chip.on:hover { background: #C9BBFF; } }
+/* a phone: the streak is its flame and its number (its name stays for a screen reader); the wordmark keeps its place */
+@media (max-width: 460px) { .hw .site-bar .chip.lg-chip { width: 44px; } .hw .streak > span { font-size: 0; } .hw .streak b { font-size: .95rem; } .hw .site-bar .chip.streak { gap: 5px; padding: 0 12px; } }
+@media (min-width: 900px), (min-width: 640px) and (max-height: 500px) {
+  .hw .site-bar { padding: 20px 40px 0; }
+  .hw .site-bar .tools { gap: 9px; }
+  .hw .site-bar .chip:not(.round) { padding: 0 17px; }
+  body.home .page { padding: 0 40px 48px; }
+}
+@media (min-width: 900px) {
+  body.home > .hw { min-height: clamp(560px, calc(100vh - 96px), 1060px); border-radius: 0 0 44px 44px; }
+}
+@media (max-height: 500px) and (min-width: 640px) {
+  .hw .site-bar { padding: 10px 24px 0; }
+  body.home > .hw { min-height: calc(100vh - 26px); }
+  body.home .page { padding: 0 24px 40px; }
+}
+
+/* ---- the calm part ---- */
+.calm { padding-top: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.calm > * { min-width: 0; margin: 0; }
+.calm > .tw-after, .calm > .cb-teal, .calm > .story-line { grid-column: 1 / -1; }
+.cb { appearance: none; border: 0; width: 100%; min-height: 146px; padding: 17px 18px 16px; border-radius: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; font: inherit; text-align: left; text-decoration: none; color: #fff; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); -webkit-tap-highlight-color: transparent; }
+.cb[hidden] { display: none; }
+.cb-l { font-weight: 700; font-size: .95rem; line-height: 1.2; }
+.cb-b { display: block; }
+.cb-b b { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(1.3rem, 6.2vw, 1.7rem); line-height: 1.02; letter-spacing: -.035em; overflow-wrap: break-word; text-wrap: balance; }
+.cb-b small { display: block; min-height: 1.25em; margin-top: 5px; font-weight: 600; font-size: .88rem; line-height: 1.25; opacity: .9; }
+.cb-green { background: linear-gradient(135deg, #2E6B22, #3F7A2A 55%, #4C8433); }
+.cb-gold { background: linear-gradient(135deg, #E59A0B, #F2B01E 55%, #FFD25E); color: #15172B; }
+.cb-teal { background: linear-gradient(135deg, #0D5566, #137385 55%, #18808D); min-height: 118px; }
+.cb:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 28px; }
+.cb:active { transform: scale(.985); }
+@media (hover: hover) { .cb-green:hover, .cb-gold:hover, .cb-teal:hover { filter: brightness(1.06); } }
+/* the World table, and the player's number beside it until the number is the headline: its place is kept from the start */
+.cb-row { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.cb-row.alone, body.has-number .cb-row { grid-template-columns: minmax(0, 1fr); }
+body.has-number #logicer { display: none; }
+.cb-row > .worldbox, .cb-row > .logicer { margin: 0; width: auto; min-height: 92px; padding: 13px 14px; border: 0; border-radius: 26px; background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); text-decoration: none; display: flex; align-items: center; gap: 13px; text-align: left; }
+.cb-row > .worldbox[hidden], .cb-row > .logicer[hidden] { display: none; }
+.cb-row > .worldbox .gameroom-art { width: 40px; height: 40px; flex: none; margin: 0; }
+.cb-row > .worldbox .gameroom-text { min-width: 0; }
+.cb-row > .worldbox .gameroom-h { font-size: 1.08rem; line-height: 1.15; overflow-wrap: break-word; hyphens: auto; }
+.cb-row > .worldbox .gameroom-sub { margin-top: 4px; font-size: .88rem; line-height: 1.3; }
+.cb-row > .logicer { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; justify-content: center; gap: 3px; animation: none; }
+.cb-row > .logicer .logicer-label { flex-basis: auto; margin: 0; font-family: var(--text); font-weight: 600; font-size: .88rem; letter-spacing: 0; text-transform: none; white-space: normal; line-height: 1.2; color: var(--soft); }
+.cb-row > .logicer .logicer-label:empty, .cb-row > .logicer .logicer-small:empty { display: none; }
+.cb-row > .logicer .logicer-big { font-size: 1.18rem; line-height: 1.12; letter-spacing: -.03em; white-space: normal; color: #2D4FC4; }
+.cb-row > .logicer .logicer-small { font-size: .85rem; font-weight: 600; color: var(--soft); }
+@media (prefers-color-scheme: dark) { .cb-row > .logicer .logicer-big { color: #9DB2FF; } }
+@media (max-width: 599px) {
+  .cb-row:not(.alone) > .worldbox { flex-direction: column; align-items: flex-start; justify-content: center; gap: 8px; }
+  .cb-row:not(.alone) > .worldbox .gameroom-art { width: 30px; height: 30px; }
+  body:not(.has-number) .cb-row:not(.alone) > .worldbox .gameroom-sub { display: none; }
+  body.has-number .cb-row > .worldbox { flex-direction: row; align-items: center; justify-content: flex-start; gap: 13px; }
+  body.has-number .cb-row > .worldbox .gameroom-art { width: 40px; height: 40px; }
+}
+@media (max-width: 359px) { .cb-row > .logicer .logicer-big { font-size: 1.02rem; } .foot-phone .foot-dot { display: none; } .cb { padding: 15px 14px 14px; } .cb-row > .worldbox, .cb-row > .logicer { padding: 12px; } }
+@media (min-width: 600px) {
+  .calm { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .calm > .cb, .calm > .cb-teal { grid-column: span 2; min-height: 176px; padding: 20px 22px; }
+  .cb-b b { font-size: clamp(1.4rem, 2.6vw, 2.1rem); }
+  .cb-row { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .cb-row > .worldbox, .cb-row > .logicer { padding: 18px 22px; }
+  .cb-row > .worldbox .gameroom-art { width: 46px; height: 46px; }
+  .cb-row > .worldbox .gameroom-h { font-size: 1.25rem; }
+}
+@media (min-width: 900px) {
+  .calm { padding-top: 20px; gap: 16px; } .cb-row { gap: 16px; }
+  .calm > .cb, .calm > .cb-teal { min-height: 196px; padding: 24px 26px; }
+  .cb-l { font-size: 1.05rem; }
+  .tw-after .tw-strip { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: stretch; }
+  .tw-after .tw-rx[hidden] + .tw-say { grid-column: 1 / -1; }
+  .tw-after .tw-rx:not([hidden]) + .tw-say { border-top: 0; padding-top: 0; border-left: 1px solid var(--line); padding-left: 6px; }
+}
+/* the story's line, larger as the boxes round it */
+.calm .story-line { min-height: 54px; border-radius: 20px; }
+
+/* ---- the foot ---- */
+.home .foot-games { appearance: none; border: 0; min-height: 44px; padding: 0 20px; border-radius: 99px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); font: inherit; font-weight: 800; cursor: pointer; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+@media (prefers-reduced-motion: reduce) { .cb:active { transform: none; } }

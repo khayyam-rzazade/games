@@ -239,10 +239,10 @@ test("L5. the home: the claim (h1, meta and og), the two numbers, the button to 
   await importGames(e, seedGames("en", 8).concat(seedGames("es", 4), seedGames("fr", 2)));
   await frame(e, "source = 'seed'");
   const w = (await get(e, "/")).text;
-  assert.equal(CLAIM, "The world's biggest list of daily games");
-  assert.match(w, /<h1 class="claim">The world&#39;s biggest list of daily games<\/h1>/);
-  assert.match(w, /<meta name="description" content="The world&#39;s biggest list of daily games: /);
-  assert.match(w, /<meta property="og:description" content="The world&#39;s biggest list of daily games: /);
+  assert.equal(CLAIM, "One of the world's biggest lists of daily games");
+  assert.match(w, /<h1 class="claim">One of the world&#39;s biggest lists of daily games<\/h1>/);
+  assert.match(w, /<meta name="description" content="One of the world&#39;s biggest lists of daily games: /);
+  assert.match(w, /<meta property="og:description" content="One of the world&#39;s biggest lists of daily games: /);
   assert.doesNotMatch(w, /most languages/i, "never \"most languages\"");
   assert.match(w, /<a class="go" id="wall-go" href="\/en\/" data-lang="en" lang="en" dir="ltr"><span class="go-t">Play English<\/span>/, "English until the script knows the visitor's language");
   assert.match(w, /<button class="rnd" id="wall-dice" type="button" aria-label="Random game" title="Random game">/);

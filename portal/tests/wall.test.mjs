@@ -6,6 +6,7 @@
        down still moves the page; a tap opens the game, back brings the wall again; the dice opens a game that plays inside, counted once;
        at most 22 pictures before the first touch; nothing moves the page (CLS), the claim is the largest paint;
      - on a computer: the box under the mouse comes forward with its name, the arrows walk from box to box, Enter opens it;
+     - the graphics chip's memory lost: the picture of the room is back, then the room again;
      - without WebGL 2 the picture of the room stays and the dice opens a game; with motion off all lights are on and nothing moves;
      - today's card: each game played drops into the line and lights up, the next one comes; the fifth lights the room, once a day; a game
        that opens in a tab of its own too;
@@ -177,6 +178,15 @@ try {
     for (const p of pages[lang]) { await page.goto(PLAY + p); await wait(page, 700); let r = await page.evaluate(LOOK); if (!fine(r)) bad.push([p, r]); if (w === 320 || w === 1280) await shot(page, `${lang}-${w}-${p.split("/").filter(Boolean).slice(0, 2).join("-") || "home"}`);
       if (/^\/[a-z]+\/$/.test(p)) { await setDay(page, 5, true); await page.reload(); await wait(page, 700); r = await page.evaluate(LOOK); if (!fine(r)) bad.push([p + " five", r]); } }
     check(`${w}, ${scheme}, ${lang}: whole`, !bad.length && !errors.length, [bad, errors]); await ctx.close();
+  }
+  /* ---------------------------------------------------------------- the graphics chip takes its memory back (chat Guard, 23 Dec 2026) */
+  console.log("The room lost and lit again");
+  {
+    const { ctx, page, errors } = await device(phone(390, 664)); await page.goto(PLAY + "/"); await wait(page, 2600);
+    const s = () => page.evaluate(() => ({ alive: document.querySelector("#stage").classList.contains("is-alive"), pick: !document.querySelector(".pick").hidden, name: !document.querySelector(".pick-n").hidden, room: getComputedStyle(document.querySelector("#stage"), "::after").visibility }));
+    await page.evaluate(() => { window.lost = document.querySelector(".stage-c").getContext("webgl2").getExtension("WEBGL_lose_context"); window.lost.loseContext(); }); await wait(page, 700); const a = await s();
+    check("lost: the still picture, no box and no name", !a.alive && !a.pick && !a.name && a.room === "visible", a); await page.touchscreen.tap(195, 200); await wait(page, 500); check("a tap on it opens nothing", new URL(page.url()).pathname === "/");
+    await page.evaluate(() => window.lost.restoreContext()); await wait(page, 2200); const b = await s(); check("there again: lit, a box in front with its name", b.alive && b.pick && b.name, b); check("no error", !errors.length, errors); await ctx.close();
   }
   /* ---------------------------------------------------------------- no WebGL 2 */
   console.log("Without WebGL 2");

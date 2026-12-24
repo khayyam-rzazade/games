@@ -30,18 +30,19 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="tr_TR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F3F4F9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#080A15" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#080A15">
 <link rel="icon" href="../favicon.ico?v=30ea955f6d" sizes="32x32">
 <link rel="icon" href="../assets/img/favicon.svg?v=a45c4bc09b" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=8975c19930">
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Logicers">
-<link rel="stylesheet" href="../assets/css/logicers.css?v=2e91ec699c">
-<script src="../assets/lang/tr.js?v=1b82ad54fc"></script>
-<script src="../assets/js/lang.js?v=4e906bded0"></script>
+<link rel="stylesheet" href="../assets/css/logicers.css?v=5f59b11a33">
+<link rel="stylesheet" href="../assets/css/wall.css?v=1ad35f3986">
+<script src="../assets/lang/tr.js?v=b8f648d6e3"></script>
+<script src="../assets/js/lang.js?v=c578efb5f2"></script>
 <style>
-/* Find out about yourself (B2, 22 Oct 2026): the box and the row. Kept here, not in logicers.css, so no shared file needs re-stamping. */
+/* The home's first screen and the calm part under it are in assets/css/wall.css and logicers.css since 23 Dec 2026 (the wall of twelve).
+   Find out about yourself (B2, 22 Oct 2026): the row's colour. Kept here, not in logicers.css, so no shared file needs re-stamping. */
 [data-g="findout"] { --c: #3F7A2A; --tint: #E3F2DA; }
 @media (prefers-color-scheme: dark) { [data-g="findout"] { --c: #9EDB6A; --tint: #0F1F0A; } }
 /* Word games (28 Oct 2026): Altitude's colour, glacier granite, and the row made to look exactly like the
@@ -85,37 +86,7 @@
 @media (prefers-color-scheme: dark) {
   .story-line { background: linear-gradient(100deg, #161C3A 0%, #222D57 58%, #2F407A 100%); box-shadow: inset 0 0 0 1px rgba(185, 195, 238, .22); }
 }
-/* where it stands: on a computer in the right-hand column, 8px under Today; on a phone right under Today, above the
-   Logicer and Find out boxes (the Today card's own place since 29 Oct 2026) */
-.hero > .story-line { grid-column: -2 / -1; align-self: start; margin-top: -6px; }
-.hero:has(> .story-line:not([hidden])) > .hero-text { grid-row: 1 / span 5; }
-@media (max-width: 1000px) {
-  .hero > .story-line { grid-column: auto; order: 1; margin-top: 8px; }
-  .hero:has(> .story-line:not([hidden])) > .hero-text { grid-row: auto; }
-}
-/* room for the whole name: the right-hand column on a computer is 340px, and many phones are 360px wide */
-@media (min-width: 1001px) { .sl-name { font-size: .96rem; } }
 @media (max-width: 380px) { .story-line { padding-left: 12px; } .sl-name { font-size: .94rem; } }
-.word-games { margin-top: 34px; }   /* the same air above it as "Pass the phone" has (28 Oct 2026, Khayyam) */
-@media (max-width: 700px) { .word-games { margin-top: 24px; } }   /* ...on a phone too, where that row drops to 24 */
-/* The Today card (29 Oct 2026, Khayyam): a second, slim row of dashes for today's word games under the daily
-   games' row, and the count of both; the card opens the first game of the day not yet played, daily first. */
-.today .pips-words { margin-top: 6px; }
-/* On a phone and a narrow window the card sits right under the language line again, above the Logicer and Find
-   out boxes (Khayyam, 29 Oct 2026: "it was supposed to be on top, right under the languages"). The text block is
-   opened up (display: contents) so the card can stand between its lines; the gaps are kept as margins. */
-@media (max-width: 1000px) {
-  .hero { row-gap: 0; }
-  .hero-text { display: contents; }
-  .hero h1 { position: relative; z-index: 0; }
-  .hero > .today { order: 1; margin-top: 18px; }
-  .hero-text > .hero-boxes { order: 2; }
-  .hero > .livebox, .hero > .pairbox, .hero > .worldbox { order: 3; margin-top: 14px; }
-}
-@media (max-width: 700px) {
-  .hero > .today { margin-top: 14px; }
-  .hero > .livebox, .hero > .pairbox, .hero > .worldbox { margin-top: 12px; }
-}
 #shelf3 .art { aspect-ratio: 1.8 / 1; border-radius: 14px; }
 #shelf3 .tile { padding: 8px; }
 #shelf3 .tile .body { padding: 10px 6px 4px; }
@@ -123,38 +94,17 @@
 #shelf3 .pitch, #shelf3 .mins { display: none; }
 #shelf3 .foot { margin-top: 8px; min-height: 38px; }
 #shelf3 .go { height: 38px; padding: 0 14px 0 15px; font-size: 0.92rem; }
-.logicer.findout { background: linear-gradient(135deg, #2E6B22 0%, #3F7A2A 55%, #6BA84A 100%); box-shadow: 0 8px 20px rgba(63, 122, 42, .28), inset 0 0 0 1px rgba(255, 255, 255, .16); text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.logicer.findout:active { transform: scale(.99); }
-/* One light per pass (5 Nov 2026, Khayyam: on the computer the light ran a second time and stopped in the middle of "Check-in"): the
-   gradient is 2.4 words wide and used to repeat, so the next copy's light followed the first one in and parked at 48% of the word
-   when the sweep ended; no-repeat leaves one light, and the plain colour under it fills the word where the gradient has moved away. */
-.logicer.findout .logicer-big { color: #fff; background: linear-gradient(90deg, #fff 0%, #fff 40%, #FFD45E 50%, #fff 60%, #fff 100%); background-size: 240% 100%; background-repeat: no-repeat; background-color: #fff; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: findout-shine 4.5s ease-in-out infinite; }
-@keyframes findout-shine { 0%, 55% { background-position: 120% 0; } 85%, 100% { background-position: -120% 0; } }
-@media (prefers-reduced-motion: reduce) { .logicer.findout .logicer-big { animation: none; -webkit-text-fill-color: #fff; background: none; } }
+@keyframes findout-shine { 0%, 55% { background-position: 120% 0; } 85%, 100% { background-position: -120% 0; } }   /* the story line's light */
 .findout-games .mins { white-space: nowrap; }
 .findout-games { scroll-margin-top: 14px; }
-.hero-boxes { display: inline-grid; grid-template-columns: minmax(0, max-content); max-width: 100%; vertical-align: top; }
-.hero-boxes .logicer { width: 100%; }
-@media (max-width: 700px) { .hero-boxes { display: block; } }
 /* the language line (26 Oct 2026): small, quiet, inside the page; wraps only between names; the current language is bold, not bigger */
-.lg-line { display: flex; flex-wrap: wrap; align-items: center; margin: 4px 0 0 -4px; max-width: 100%; font-size: .85rem; line-height: 1.2; color: var(--soft); }
+.lg-line { display: none; flex-wrap: wrap; justify-content: center; align-items: center; margin: 4px 0 0 -4px; max-width: 100%; font-size: .85rem; line-height: 1.2; color: var(--soft); }
 .lg-line a { position: relative; display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 4px; color: var(--soft); text-decoration: none; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
 .lg-line a:not(:last-child)::after { content: "·"; position: absolute; right: -2px; top: 50%; transform: translateY(-50%); color: var(--soft); font-weight: 400; }
 .lg-line a:hover .lg-name { text-decoration: underline; }
 .lg-line .lg-flag { font-size: 1.05em; line-height: 1; }
 @media (max-width: 339px) { .lg-line { font-size: .8rem; } }
 html[lang="en"] .lg-line a[hreflang="en"], html[lang="it"] .lg-line a[hreflang="it"], html[lang="tr"] .lg-line a[hreflang="tr"], html[lang="es"] .lg-line a[hreflang="es"], html[lang|="pt"] .lg-line a[hreflang="pt"], html[lang="fr"] .lg-line a[hreflang="fr"] { color: var(--ink); font-weight: 800; }
-.logicer.findout .logicer-small:empty { display: none; }
-/* the Anonymous Check-in box (4 Nov 2026): the Find out box's shape in the check-in's sunshine yellow, the name only */
-.logicer.checkin { background: linear-gradient(135deg, #E59A0B 0%, #F2B01E 55%, #FFD25E 100%); color: #15172B; box-shadow: 0 8px 20px rgba(242, 176, 30, .32), inset 0 0 0 1px rgba(255, 255, 255, .25); text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.logicer.checkin:active { transform: scale(.99); }
-.logicer.checkin .logicer-label { color: rgba(21, 23, 43, .72); }
-.logicer.checkin .logicer-big { color: #15172B; }
-/* its light (5 Nov 2026, Khayyam: "like in the Find out box"): the same sweep, white through the dark word, 0.6 s after the green one, so the light runs down the two boxes */
-.logicer.checkin .logicer-big { background: linear-gradient(90deg, #15172B 0%, #15172B 40%, #fff 50%, #15172B 60%, #15172B 100%); background-size: 240% 100%; background-repeat: no-repeat; background-color: #15172B; background-position: 120% 0; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: findout-shine 4.5s ease-in-out .6s infinite both; }
-@media (prefers-reduced-motion: reduce) { .logicer.checkin .logicer-big { animation: none; -webkit-text-fill-color: #15172B; background: none; } }
-.logicer.checkin .logicer-small { color: rgba(21, 23, 43, .8); }   /* its count, as the Find out box (5 Nov 2026) */
-.logicer.checkin .logicer-small:empty { display: none; }
 /* the Logicer number opens My Logicers (7 Nov 2026) */
 #logicer[href] { text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 #logicer[href]:active { transform: scale(.99); }
@@ -193,98 +143,6 @@ html[lang="en"] .bo-list .bo-en { display: none; }
 @media (prefers-reduced-motion: reduce) { .bo-list .rooms-item, .bo-list .rooms-item:active { transition: none; transform: none; } }
 html.bo-flat #dlg-build { display: block; position: static; width: auto; max-width: 440px; max-height: none; margin: 28px auto 0; box-shadow: inset 0 0 0 1.5px var(--line); }
 html.bo-flat #dlg-build .close { display: none; }
-/* ------------------------------------------------------------------
-   The clean-up of 17 Nov 2026 (Khayyam: "it is too messy, a lot is going on in the screens"). The home is six
-   things on one screen: today's daily games in ONE box (its chips, one Play button that opens the first game not
-   yet played, and a button that opens the list of all of them), today's word games in one slim box, the story's
-   line, Find out and the Check-in, two half tiles (the Logicer number, which opens My Logicers, and "Play
-   together": the rooms, a code, Build your own and the Pass the phone games, in one sheet), and the World table's
-   line. The three shelves live in the two sheets (#dlg-games, #dlg-together) with every id they had. "Players
-   said" stands on the World table page. The language line gives way to the header's chip. Kept here, not in
-   logicers.css, like the rest of the home's own styles.
-   ------------------------------------------------------------------ */
-.hero.hb > .hero-text { grid-row: auto; }
-.hero.hb .lg-line { display: none; }
-.hb-col { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; align-self: center; }
-.hb-col > * { margin: 0; }
-.hb-h { flex: 1; min-width: 0; margin: 0; font-family: var(--display); font-weight: 700; font-size: 1.18rem; letter-spacing: -0.02em; line-height: 1.15; }
-.hb-day .pips, .hb-words .pips { cursor: pointer; }
-.hb-go { display: flex; align-items: stretch; gap: 8px; margin-top: 12px; }
-.hb-play { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 54px; padding: 0 16px; border-radius: 18px; background: var(--c, #2D4FC4); color: var(--on-c, #fff); text-decoration: none; box-shadow: 0 8px 18px rgba(21, 23, 43, .16); -webkit-tap-highlight-color: transparent; transition: transform .15s; }
-.hb-play[hidden] { display: none; }
-.hb-play svg { width: 16px; height: 16px; flex: none; }
-.hb-play b { font-family: var(--display); font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em; line-height: 1; white-space: nowrap; }
-.hb-next { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; font-size: .9rem; line-height: 1.2; opacity: .9; }
-.hb-next:empty { display: none; }
-.hb-play:active { transform: scale(.985); }
-.hb-play:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-.hb-done { flex: 1; min-width: 0; align-self: center; margin: 0; color: var(--soft); font-size: .92rem; font-weight: 600; line-height: 1.3; }
-.hb-done[hidden] { display: none; }
-.hb-all { appearance: none; flex: none; width: 54px; min-height: 54px; margin: 0; padding: 0; border: 0; border-radius: 18px; background: var(--bg); color: var(--ink); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: inset 0 0 0 1.5px var(--line); -webkit-tap-highlight-color: transparent; transition: transform .15s; }
-.hb-all svg { width: 20px; height: 20px; }
-.hb-all:active { transform: scale(.96); }
-.hb-all:focus-visible { outline: 3px solid #2D4FC4; outline-offset: 2px; }
-.today.hb-words { display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 20px; }
-.hb-words-l { flex: 1; min-width: 0; }
-.hb-words-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
-.today.hb-words .pips { margin-top: 0; grid-auto-columns: 34px; justify-content: start; }
-.hb-words .hb-play { flex: none; min-height: 52px; padding: 0 20px; }
-@media (prefers-reduced-motion: no-preference) { .hb-day .hb-play svg { animation: fin-pulse 2.4s ease-in-out 1.2s infinite; } }
-.hb-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.hb-tiles > [hidden] ~ .hb-tile { grid-column: 1 / -1; }
-.hb-tile { appearance: none; display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 68px; margin: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); color: var(--ink); font: inherit; text-align: left; text-decoration: none; cursor: pointer; box-shadow: 0 8px 20px rgba(21, 23, 43, .08); -webkit-tap-highlight-color: transparent; transition: transform .15s; }
-.hb-tile:active { transform: scale(.985); }
-.hb-tile:focus-visible { outline: 3px solid #1E7A4C; outline-offset: 2px; }
-.hb-ico { flex: none; width: 36px; height: 36px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: #D6F2E3; color: #1E7A4C; }
-.hb-ico svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.hb-tile b { min-width: 0; font-family: var(--display); font-weight: 800; font-size: 1rem; letter-spacing: -0.02em; line-height: 1.15; overflow-wrap: anywhere; }
-/* the Logicer number as the left tile: the same words logicer.js writes, on a plain card; a link to My Logicers only while it shows the player's own number, as before */
-.hb-tiles .logicer.hb-me { display: grid; grid-template-columns: 32px minmax(0, 1fr); align-content: center; align-items: center; gap: 1px 9px; min-width: 0; min-height: 68px; margin: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); color: var(--ink); box-shadow: 0 8px 20px rgba(21, 23, 43, .08); }
-.hb-tiles .logicer.hb-me[hidden] { display: none; }
-.hb-tiles .hb-me::before { content: ""; grid-row: 1 / span 2; width: 32px; height: 32px; border-radius: 11px; background: #ECE6FD url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B3FC4' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='3.6'/%3E%3Cpath d='M4.8 20.2c.6-3.9 3.6-6.2 7.2-6.2s6.6 2.3 7.2 6.2'/%3E%3C/svg%3E") center / 19px 19px no-repeat; }
-.hb-tiles .hb-me .logicer-label { grid-column: 2; align-self: end; font-size: .6rem; letter-spacing: .08em; line-height: 1.25; color: var(--soft); }
-.hb-tiles .hb-me .logicer-label:empty { display: none; }
-.hb-tiles .hb-me .logicer-big { grid-column: 2; align-self: start; min-width: 0; font-size: .95rem; line-height: 1.15; letter-spacing: -0.025em; white-space: normal; overflow-wrap: anywhere; color: var(--ink); }
-.hb-tiles .hb-me .logicer-small { display: none; }
-.hb-col > .worldbox { margin-top: 0; padding: 9px 14px; gap: 12px; border-radius: 18px; }
-.hb-col > .worldbox .gameroom-art { width: 34px; height: 34px; }
-.hb-col > .worldbox .gameroom-h { font-size: 1rem; }
-.hb-col > .worldbox .gameroom-sub { margin-top: 1px; font-size: .8rem; line-height: 1.25; }
-@media (max-width: 1000px) {
-  .hb-col { display: contents; }
-  .hb-col > * { order: 1; margin-top: 10px; }
-  .hb-col > .hb-day { margin-top: 16px; }
-  .hb-col > .hb-tiles, .hb-col > .worldbox { order: 3; }
-  .hb-col > .worldbox { margin-top: 10px; }
-  .hero.hb .hero-boxes .logicer { margin-top: 10px; }
-}
-@media (max-width: 700px) {
-  .today.hb-words { padding: 11px 11px 11px 16px; }
-  .hb-day .today-top { align-items: baseline; }
-}
-@media (max-width: 359px) {
-  .hb-h { font-size: 1.06rem; }
-  .hb-play { padding: 0 12px; gap: 7px; }
-  .hb-play b { font-size: 1.12rem; }
-  .hb-all { width: 48px; }
-  .hb-words .hb-play { padding: 0 14px; }
-  .today.hb-words .pips { grid-auto-columns: 28px; }
-  .hb-tile, .hb-tiles .logicer.hb-me { padding: 9px 9px; gap: 1px 8px; }
-  .hb-tile { gap: 8px; }
-  .hb-ico, .hb-tiles .hb-me::before { width: 30px; height: 30px; border-radius: 10px; }
-  .hb-tiles .logicer.hb-me { grid-template-columns: 30px minmax(0, 1fr); }
-  .hb-tile b, .hb-tiles .hb-me .logicer-big { font-size: .92rem; }
-}
-@media (prefers-reduced-motion: reduce) { .hb-play, .hb-all, .hb-tile { transition: none; } .hb-play:active, .hb-all:active, .hb-tile:active { transform: none; } }
-@media (prefers-color-scheme: dark) {
-  .hb-play { box-shadow: 0 0 26px color-mix(in srgb, var(--c, #7FA5FF) 34%, transparent); }
-  .hb-all { background: rgba(255, 255, 255, .06); }
-  .hb-tile, .hb-tiles .logicer.hb-me { background: rgba(255, 255, 255, .055); box-shadow: inset 0 0 0 1px var(--line); border-color: transparent; }
-  .hb-ico { background: rgba(143, 227, 181, .16); color: #8FE3B5; }
-  .hb-tiles .hb-me::before { background-color: rgba(199, 184, 255, .18); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C7B8FF' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='3.6'/%3E%3Cpath d='M4.8 20.2c.6-3.9 3.6-6.2 7.2-6.2s6.6 2.3 7.2 6.2'/%3E%3C/svg%3E"); }
-  .hb-all:focus-visible { outline-color: #9DB2FF; }
-  .hb-tile:focus-visible { outline-color: #8FE3B5; }
-}
 /* the two sheets: the shelves as they were, inside */
 #dlg-games, #dlg-together { width: min(100% - 24px, 46rem); }
 .hb-sheet .close { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
@@ -295,64 +153,14 @@ html.bo-flat #dlg-build .close { display: none; }
 .hb-sheet .gameroom { margin-top: 10px; }
 .hb-sheet .group-games { margin-top: 28px; }
 .hb-sheet .group-games h2 { padding-right: 0; }
-/* ------------------------------------------------------------------
-   Round 2 of the clean-up (17 Nov 2026, Khayyam: "in computer the homepage is naked"). Computer: the left column holds
-   the Logicer number in its own purple (as before the clean-up), Find out, the Check-in and "Explore together", all as
-   wide as the title. Phone: those bars under the story, then the Logicer number and the World table as two halves.
-   "Explore together" opens one window with four panels (#dlg-together). The foot is one row on a computer and one line
-   on a phone; the privacy words are in the About window.
-   ------------------------------------------------------------------ */
-@media (min-width: 1001px) {
-  .hero.hb > .hero-text { justify-self: start; display: grid; grid-template-columns: minmax(0, max-content); }
-  .hero.hb .hero-boxes { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; }
-}
-.logicer.explore { appearance: none; border: 0; width: 100%; font: inherit; line-height: inherit; text-align: left; cursor: pointer; color: #fff; background: linear-gradient(135deg, #0D5566 0%, #137385 55%, #2A9FA6 100%); box-shadow: 0 8px 20px rgba(19, 115, 133, .28), inset 0 0 0 1px rgba(255, 255, 255, .16); -webkit-tap-highlight-color: transparent; }
-.logicer.explore:active { transform: scale(.99); }
-.logicer.explore:focus-visible { outline: 3px solid #137385; outline-offset: 3px; }
-.logicer.explore .logicer-big { color: #fff; }
-.xb-ics { margin-left: auto; align-self: center; display: inline-flex; gap: 6px; padding-left: 8px; }
-.xb-ics span { width: 28px; height: 28px; border-radius: 99px; background: rgba(255, 255, 255, .18); display: flex; align-items: center; justify-content: center; }
-.xb-ics svg { width: 15px; height: 15px; fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-@media (max-width: 700px) { .xb-ics { display: none; } }
-@media (prefers-reduced-motion: reduce) { .logicer.explore:active { transform: none; } }
-@media (max-width: 1000px) {
-  .hero.hb { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 10px; }
-  .hero.hb > *, .hero.hb .hero-text > *, .hero.hb .hb-col > *, .hero.hb .hero-boxes > * { grid-column: 1 / -1; }
-  .hero.hb .hero-boxes { display: contents; }
-  .hero.hb .hero-boxes > * { order: 2; margin-top: 10px; }
-  .hero.hb .hero-boxes > #logicer { order: 3; grid-column: 1; }
-  .hero.hb .hb-col > .worldbox { order: 3; grid-column: 2; }
-  .hero.hb:has(#logicer[hidden]) .hb-col > .worldbox, .hero.hb:has(#worldbox[hidden]) .hero-boxes > #logicer { grid-column: 1 / -1; }
-  /* the Logicer number as a half tile: the same words logicer.js writes, on a plain card; a link to My Logicers only while it shows the player's own number, as before */
-  .hero.hb #logicer { display: grid; grid-template-columns: 32px minmax(0, 1fr); align-content: center; align-items: center; gap: 1px 9px; min-width: 0; width: auto; min-height: 66px; margin-top: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); color: var(--ink); box-shadow: 0 8px 20px rgba(21, 23, 43, .08); }
-  .hero.hb #logicer[hidden] { display: none; }
-  .hero.hb #logicer::before { content: ""; grid-row: 1 / span 2; width: 32px; height: 32px; border-radius: 11px; background: #ECE6FD url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B3FC4' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='3.6'/%3E%3Cpath d='M4.8 20.2c.6-3.9 3.6-6.2 7.2-6.2s6.6 2.3 7.2 6.2'/%3E%3C/svg%3E") center / 19px 19px no-repeat; }
-  .hero.hb #logicer .logicer-label { grid-column: 2; align-self: end; font-size: .6rem; letter-spacing: .08em; line-height: 1.25; color: var(--soft); }
-  .hero.hb #logicer .logicer-label:empty { display: none; }
-  .hero.hb #logicer .logicer-big { grid-column: 2; align-self: start; min-width: 0; font-size: .95rem; line-height: 1.15; letter-spacing: -0.025em; white-space: normal; overflow-wrap: anywhere; color: var(--ink); }
-  .hero.hb #logicer .logicer-small { display: none; }
-  /* the World table beside it: its line only, the count of games under it waits for a wider screen */
-  .hero.hb:has(#logicer:not([hidden])) .hb-col > .worldbox { min-height: 66px; padding: 10px 12px; gap: 9px; }
-  .hero.hb:has(#logicer:not([hidden])) .hb-col > .worldbox .gameroom-art { width: 32px; height: 32px; }
-  .hero.hb:has(#logicer:not([hidden])) .hb-col > .worldbox .gameroom-h { font-size: .95rem; line-height: 1.2; overflow-wrap: break-word; hyphens: auto; }
-  .hero.hb:has(#logicer:not([hidden])) .hb-col > .worldbox .gameroom-sub { display: none; }
-}
-@media (max-width: 1000px) and (prefers-color-scheme: dark) {
-  .hero.hb #logicer { background: rgba(255, 255, 255, .055); box-shadow: inset 0 0 0 1px var(--line); border-color: transparent; }
-  .hero.hb #logicer::before { background-color: rgba(199, 184, 255, .18); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C7B8FF' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='3.6'/%3E%3Cpath d='M4.8 20.2c.6-3.9 3.6-6.2 7.2-6.2s6.6 2.3 7.2 6.2'/%3E%3C/svg%3E"); }
-}
-@media (max-width: 359px) {
-  .hero.hb #logicer { grid-template-columns: 28px minmax(0, 1fr); gap: 1px 7px; padding: 9px 9px; }
-  .hero.hb #logicer::before { width: 28px; height: 28px; border-radius: 9px; background-size: 17px 17px; }
-  .hero.hb #logicer .logicer-big, .hero.hb:has(#logicer:not([hidden])) .hb-col > .worldbox .gameroom-h { font-size: .88rem; }
-  .hero.hb:has(#logicer:not([hidden])) .hb-col > .worldbox { padding: 9px 9px; gap: 7px; }
-  .hero.hb:has(#logicer:not([hidden])) .hb-col > .worldbox .gameroom-art { display: none; }   /* room for a long country name on the smallest phones */
-}
-/* the foot: one row on a computer, one line on a phone (the words in full are in the About window) */
+/* the foot: one row on a computer, a few short lines on a phone (the words in full are in the About window). Every one of them is 44 pixels high. */
 .foot-note .foot-phone { display: none; }
-.foot-phone a { color: var(--ink); font-weight: 800; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.foot-note a, .foot-note button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
+.foot-phone a, .foot-phone .msg-link { color: var(--ink); font-weight: 800; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .foot-phone .foot-dot { color: var(--soft); }
-.foot-phone .foot-about { padding: 0; color: var(--ink); font-weight: 800; text-decoration-thickness: 2px; text-underline-offset: 4px; }   /* 12 Dec 2026: the "?" opens the intro now, so About has its own way on a phone too */
+.foot-phone .foot-about { color: var(--ink); font-weight: 800; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+body.home .foot-note .foot-top { margin: 0 0 10px; flex: 1 0 100%; }
+body.home .foot-note .foot-games { padding: 0 22px; text-decoration: none; color: var(--ink); font-size: 1rem; }
 @media (min-width: 701px) {
   body.home .foot-note { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 26px; }
   body.home .foot-note > p { margin: 0; }
@@ -360,10 +168,10 @@ html.bo-flat #dlg-build .close { display: none; }
 }
 @media (max-width: 700px) {
   body.home .foot-note > .made-by, body.home .foot-note > .msg-line, body.home .foot-note > .mail, body.home .foot-note > [data-open="dlg-about"] { display: none; }
-  body.home .foot-note .foot-phone { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 8px; margin: 0; font-size: .92rem; line-height: 1.35; }
+  body.home .foot-note .foot-phone { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 8px; margin: 0; font-size: .92rem; line-height: 1.35; }
   body.home .foot-phone .msg-link { font-size: inherit; }
 }
-/* the "Explore together" window: four panels, two by two on a computer, one under the other on a phone */
+/* the "Explore together" window (17 Nov 2026): four panels, two by two on a computer, one under the other on a phone */
 #dlg-together { width: min(100% - 24px, 60rem); }
 .xp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; margin-top: 16px; }
 @media (max-width: 760px) { .xp-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
@@ -428,97 +236,78 @@ html[lang="en"] .xp-t .bo-en { display: none; }
   .xp-kind[aria-pressed="true"], .xp-go { color: #0A0C1A; }
 }
 </style>
-<noscript><style>.hero.hb .lg-line { display: flex; } #dlg-games, #dlg-together { display: block; position: static; width: auto; max-width: 46rem; max-height: none; margin: 28px auto 0; box-shadow: inset 0 0 0 1.5px var(--line); } #dlg-games .close, #dlg-together .close { display: none; } #dlg-build { display: block; position: static; width: auto; max-width: 440px; max-height: none; margin: 28px auto 0; box-shadow: inset 0 0 0 1.5px var(--line); } #dlg-build .close { display: none; }</style></noscript>
+<noscript><style>.lg-line { display: flex; } #lg-line { display: flex; } #dlg-games, #dlg-together { display: block; position: static; width: auto; max-width: 46rem; max-height: none; margin: 28px auto 0; box-shadow: inset 0 0 0 1.5px var(--line); } #dlg-games .close, #dlg-together .close { display: none; } #dlg-build { display: block; position: static; width: auto; max-width: 440px; max-height: none; margin: 28px auto 0; box-shadow: inset 0 0 0 1.5px var(--line); } #dlg-build .close { display: none; }</style></noscript>
 </head>
 <body class="home">
 
-<div class="page">
-<header class="site-bar">
+<!-- The wall of twelve (chat Twelve, 23 Dec 2026; claude/logicers-wall-23dec.md; Khayyam: "i really like this wall design"). The day's nine daily games
+     and three word games are twelve boxes, real links with their names. assets/js/twelve.js lights the played ones, brings the next one to the front,
+     and draws the wall behind them (assets/js/wall.js); without it the page draws the boxes itself. When all twelve are played the question gives way
+     to the player's own number and the wall opens to the whole wall of Play Logicers. -->
+<header class="hw" id="hw">
+<script>/* a day already played to the end: its words come with the wall, not the first game for a moment (turnsout.js, dayMark) */ try { var lgAll = JSON.parse(localStorage.getItem("lg.day")); if (lgAll && lgAll.n === 12 && lgAll.d === new Date().toDateString()) (function (h) { h.classList.add("is-all", "is-late"); setTimeout(function () { h.classList.remove("is-late"); }, 3000); })(document.getElementById("hw")); } catch (e) {}</script>
+<div class="tw-stage" id="hw-stage" aria-hidden="true"></div>
+<div class="site-bar">
   <a class="logo" href="../tr/" aria-label="Logicers, ana sayfa" data-s-aria-label="site.home_aria"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6.2" r="4.1"/><circle cx="5.3" cy="17.8" r="4.1"/><circle cx="18.7" cy="17.8" r="4.1"/></svg><span class="word">Logicers</span></a>
   <div class="tools">
     <button class="chip streak" type="button" data-open="dlg-streak" aria-label="Serin" data-s-aria-label="site.streak_aria"><svg class="flame" viewBox="0 0 20 20" aria-hidden="true"><path d="M10.4 1.6c.5 3-1.2 4.3-2.6 5.9C6.3 9.2 5 10.8 5 13a5 5 0 0 0 10 0c0-1.7-.7-3.2-1.5-4.3-.3 1-.9 1.7-1.7 2.1.5-3.4-.2-6.8-1.4-9.2z"/></svg><span data-s="site.streak_0b">Seri <b id="streak-n">0</b></span></button>
     <button class="chip lg-chip" type="button" id="lg-chip" hidden>EN</button>
     <button class="chip round" type="button" id="intro-q" aria-haspopup="dialog" aria-label="Bana Logicers'ı göster" data-s-aria-label="intro.show_me">?</button>
   </div>
+</div>
+<div class="hw-in">
+  <div class="hw-words" id="hw-words">
+    <p class="hw-eyebrow" id="eyebrow"></p>
+    <h1 class="hw-h" id="hw-h" data-s="home.h1">Sen bir <em>Logicer</em> misin?</h1>
+    <p class="hw-pitch" id="hw-pitch" data-s="game.energy.pitch">Gerçek bir yiyecek ya da içecek. Başka birinden kaç tanesi aynı enerjiyi taşır?</p>
+  </div>
+  <nav class="tw-slot" id="hw-slot" aria-label="Bugünün oyunları" data-s-aria-label="end.today_games"><div class="tw-grid">
+      <a class="bx now" data-g="energy" href="../tr/same-energy/"><svg viewBox="8.5 6.5 89 89" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="13" y="24" width="23" height="19" rx="3.5"/><rect x="13" y="53" width="23" height="21" rx="3.5"/><rect x="42" y="43" width="13" height="4.6" rx="2.3"/><rect x="42" y="51.4" width="13" height="4.6" rx="2.3"/><ellipse cx="73" cy="73" rx="20" ry="4.6" opacity=".35"/><circle cx="73" cy="43" r="9.5"/><circle cx="63.5" cy="60" r="9.5"/><circle cx="82.5" cy="60" r="9.5"/><path d="M73 33.5q.5-5 4.5-6.5M63.5 50.5q.5-5 4.5-6.5M82.5 50.5q.5-5 4.5-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></g></svg><span class="sr-only" data-s="game.energy.name">Aynı Enerji</span></a>
+      <a class="bx" data-g="hundred" href="../tr/100-of-us/"><svg viewBox="7.5 11 85 85" aria-hidden="true" focusable="false"><g fill="currentColor"><circle cx="18" cy="23.4" r="3.6"/><path d="M12.4 33a5.6 5.6 0 0 1 11.2 0z"/><circle cx="34" cy="23.4" r="3.6"/><path d="M28.4 33a5.6 5.6 0 0 1 11.2 0z"/><circle cx="50" cy="23.4" r="3.6"/><path d="M44.4 33a5.6 5.6 0 0 1 11.2 0z"/><circle cx="66" cy="23.4" r="3.6"/><path d="M60.4 33a5.6 5.6 0 0 1 11.2 0z"/><circle cx="82" cy="23.4" r="3.6"/><path d="M76.4 33a5.6 5.6 0 0 1 11.2 0z"/><circle cx="18" cy="41.4" r="3.6"/><path d="M12.4 51a5.6 5.6 0 0 1 11.2 0z"/><circle cx="34" cy="41.4" r="3.6"/><path d="M28.4 51a5.6 5.6 0 0 1 11.2 0z"/><g opacity=".35"><circle cx="50" cy="41.4" r="3.6"/><path d="M44.4 51a5.6 5.6 0 0 1 11.2 0z"/></g><g opacity=".35"><circle cx="66" cy="41.4" r="3.6"/><path d="M60.4 51a5.6 5.6 0 0 1 11.2 0z"/></g><g opacity=".35"><circle cx="82" cy="41.4" r="3.6"/><path d="M76.4 51a5.6 5.6 0 0 1 11.2 0z"/></g><g opacity=".35"><circle cx="18" cy="59.4" r="3.6"/><path d="M12.4 69a5.6 5.6 0 0 1 11.2 0z"/></g><g opacity=".35"><circle cx="34" cy="59.4" r="3.6"/><path d="M28.4 69a5.6 5.6 0 0 1 11.2 0z"/></g><g opacity=".35"><circle cx="50" cy="59.4" r="3.6"/><path d="M44.4 69a5.6 5.6 0 0 1 11.2 0z"/></g><g opacity=".35"><circle cx="66" cy="59.4" r="3.6"/><path d="M60.4 69a5.6 5.6 0 0 1 11.2 0z"/></g><g opacity=".35"><circle cx="82" cy="59.4" r="3.6"/><path d="M76.4 69a5.6 5.6 0 0 1 11.2 0z"/></g><g opacity=".35"><circle cx="18" cy="77.4" r="3.6"/><path d="M12.4 87a5.6 5.6 0 0 1 11.2 0z"/></g><g opacity=".35"><circle cx="34" cy="77.4" r="3.6"/><path d="M28.4 87a5.6 5.6 0 0 1 11.2 0z"/></g><g opacity=".35"><circle cx="50" cy="77.4" r="3.6"/><path d="M44.4 87a5.6 5.6 0 0 1 11.2 0z"/></g><g opacity=".35"><circle cx="66" cy="77.4" r="3.6"/><path d="M60.4 87a5.6 5.6 0 0 1 11.2 0z"/></g><g opacity=".35"><circle cx="82" cy="77.4" r="3.6"/><path d="M76.4 87a5.6 5.6 0 0 1 11.2 0z"/></g></g></svg><span class="sr-only" data-s="game.hundred.name">100 Kişi</span></a>
+      <a class="bx" data-g="call" href="../tr/your-call/"><svg viewBox="8.5 8.5 83 83" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M22.5 14h55.0a9.5 9.5 0 0 1 0 19h-55.0a9.5 9.5 0 0 1 0 -19z" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".35"/><g opacity=".35"><circle cx="25" cy="23.5" r="3.6"/><rect x="33" y="21.5" width="34" height="4" rx="2"/></g><path fill-rule="evenodd" d="M22.5 40.5h55.0a9.5 9.5 0 0 1 0 19h-55.0a9.5 9.5 0 0 1 0 -19zM20.4 50a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0zM35.0 48h38.0a2.0 2.0 0 0 1 0 4h-38.0a2.0 2.0 0 0 1 0 -4z"/><path d="M22.5 67h55.0a9.5 9.5 0 0 1 0 19h-55.0a9.5 9.5 0 0 1 0 -19z" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".35"/><g opacity=".35"><circle cx="25" cy="76.5" r="3.6"/><rect x="33" y="74.5" width="26" height="4" rx="2"/></g></g></svg><span class="sr-only" data-s="game.call.name">Karar Senin</span></a>
+      <a class="bx" data-g="cousin" href="../tr/long-lost-cousin/"><svg viewBox="11.5 5 77 77" aria-hidden="true" focusable="false"><g fill="currentColor"><circle cx="50" cy="22" r="9.5"/><path d="M50 31.5v9M27 40.5h46M27 40.5v10M73 40.5v10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="63" r="11"/><circle cx="73" cy="63" r="11" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="4.5 3.6"/><path d="M69 60.2a4 4 0 1 1 5.6 3.7c-1.2.6-1.6 1.4-1.6 2.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="73" cy="70.6" r="1.8"/></g></svg><span class="sr-only" data-s="game.cousin.name">Kayıp Kuzen</span></a>
+      <a class="bx" data-g="club" href="../tr/the-club/"><svg viewBox="3.5 4 93 93" aria-hidden="true" focusable="false"><g fill="currentColor"><circle cx="50" cy="50" r="27" fill="none" stroke="currentColor" stroke-width="3" opacity=".6"/><circle cx="42" cy="41" r="5.2"/><circle cx="57" cy="39" r="5.2"/><circle cx="45" cy="56" r="5.2"/><circle cx="60" cy="54" r="5.2"/><circle cx="51" cy="67" r="5.2"/><g opacity=".35"><circle cx="13" cy="28" r="4.8"/><circle cx="87" cy="32" r="4.8"/><circle cx="15" cy="73" r="4.8"/><circle cx="85" cy="70" r="4.8"/></g></g></svg><span class="sr-only" data-s="game.club.name">Kulüp</span></a>
+      <a class="bx" data-g="apart" href="../tr/years-apart/"><svg viewBox="2.5 10.5 95 95" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="12" y="40" width="76" height="17" rx="2" opacity=".35"/><path d="M17 40v6M21 40v3.5M25 40v3.5M29 40v3.5M33 40v6M37 40v3.5M41 40v3.5M45 40v3.5M49 40v6M53 40v3.5M57 40v3.5M61 40v3.5M65 40v6M69 40v3.5M73 40v3.5M77 40v3.5M81 40v6" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".7"/><rect x="7" y="37" width="7" height="23" rx="2.2"/><rect x="86" y="37" width="7" height="23" rx="2.2"/><rect x="51" y="29" width="10" height="39" rx="3"/><path d="M56 68v6" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="38" y="74" width="36" height="13" rx="3.5" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="44.5" y="79" width="23" height="3.4" rx="1.7" opacity=".35"/></g></svg><span class="sr-only" data-s="game.apart.name">Kaç Yıl Arayla</span></a>
+      <a class="bx" data-g="gets" href="../tr/who-gets-what/"><svg viewBox="7.5 2 85 85" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="12" y="17" width="30" height="5.5" rx="2.75" opacity=".35"/><rect x="66" y="14" width="22" height="10" rx="3.5"/><path d="M16 32h26v20h-26a4 4 0 0 1 -4 -4v-12a4 4 0 0 1 4 -4z"/><rect x="42" y="32" width="23" height="20" opacity=".62"/><path d="M65 32h19a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-19z" opacity=".35"/><path d="M16 60h7v15h-7a4 4 0 0 1 -4 -4v-7a4 4 0 0 1 4 -4z"/><rect x="23" y="60" width="26" height="15" opacity=".62"/><path d="M49 60h35a4 4 0 0 1 4 4v7a4 4 0 0 1 -4 4h-35z" opacity=".35"/></g></svg><span class="sr-only" data-s="game.gets.name">Kim Ne Alıyor</span></a>
+      <a class="bx" data-g="every" href="../tr/every-beat/"><svg viewBox="5.5 9 89 89" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M50 68C30 54 21 46 21 35a13 13 0 0 1 29-7.5A13 13 0 0 1 79 35c0 11-9 19-29 33z"/><path d="M10 83h25l5-9 6 17 6-14 4 6h34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/></g></svg><span class="sr-only" data-s="game.every.name">Kalp Atışı</span></a>
+      <a class="bx" data-g="o24" href="../tr/out-of-24/"><svg viewBox="10.5 10.5 79 79" aria-hidden="true" focusable="false"><g fill="currentColor"><circle cx="50" cy="50" r="31" fill="none" stroke="currentColor" stroke-width="11" stroke-dasharray="6.3 1.554" opacity=".35" transform="rotate(-90.4 50 50)"/><circle cx="50" cy="50" r="31" fill="none" stroke="currentColor" stroke-width="11" stroke-dasharray="6.3 1.554 6.3 1.554 6.3 1.554 6.3 1.554 6.3 1.554 6.3 1.554 6.3 1.554 6.3 1.554 6.3 1.554 6.3 1.554 6.3 1.554 6.3 1.554 0 94.25" transform="rotate(-90.4 50 50)"/><path d="M51 38.5a12 12 0 1 0 12.5 15.5a10 10 0 1 1 -12.5 -15.5z"/></g></svg><span class="sr-only" data-s="game.o24.name">24 Saatte</span></a>
+      <a class="bx" data-g="altitude" href="../altitude/"><svg viewBox="5.5 5 90 90" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M41 10v17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M42.5 10.5l11 4-11 4z"/><rect x="37.0" y="28.0" width="26" height="7.5" rx="1.5" opacity=".35"/><rect x="31.5" y="37.5" width="37" height="7.5" rx="1.5" opacity=".35"/><rect x="26.0" y="47.0" width="48" height="7.5" rx="1.5"/><rect x="20.5" y="56.5" width="59" height="7.5" rx="1.5"/><rect x="15.0" y="66.0" width="70" height="7.5" rx="1.5"/><rect x="9.5" y="75.5" width="81" height="7.5" rx="1.5"/><rect x="12" y="87" width="76" height="2.6" rx="1.3" opacity=".5"/></g></svg><span class="sr-only" data-s="game.altitude.name">Altitude</span></a>
+      <a class="bx" data-g="lookalike" href="../lookalike/"><svg viewBox="4.5 4.5 91 91" aria-hidden="true" focusable="false"><g fill="currentColor"><g opacity=".35"><path d="M17 46h28a8 8 0 0 1 8 8v11a8 8 0 0 1 -8 8h-28a8 8 0 0 1 -8 -8v-11a8 8 0 0 1 8 -8z"/><path d="M17 72v11l11-11z"/></g><rect x="17" y="54" width="22" height="4.2" rx="2.1"/><rect x="17" y="61.6" width="15" height="4.2" rx="2.1"/><path fill-rule="evenodd" d="M53 17h30a8 8 0 0 1 8 8v14a8 8 0 0 1 -8 8h-30a8 8 0 0 1 -8 -8v-14a8 8 0 0 1 8 -8zM55.8 25.5h21.4a2.3 2.3 0 0 1 0 4.6h-21.4a2.3 2.3 0 0 1 0 -4.6zM55.8 34.5h12.4a2.3 2.3 0 0 1 0 4.6h-12.4a2.3 2.3 0 0 1 0 -4.6z"/><path d="M76 46l10 11v-11z"/></g></svg><span class="sr-only" data-s="game.lookalike.name">Lookalike</span></a>
+      <a class="bx" data-g="passport" href="../passport/"><svg viewBox="1.5 -2.5 98 98" aria-hidden="true" focusable="false"><g fill="currentColor"><g opacity=".35"><ellipse cx="31" cy="64" rx="22" ry="14" transform="rotate(-14 31 64)"/><ellipse cx="66" cy="38" rx="23" ry="13" transform="rotate(-8 66 38)"/></g><path d="M27 68C33 55 45 52 52 48S64 37 71 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-dasharray=".1 5.2"/><circle cx="27" cy="68" r="5.4"/><circle cx="53" cy="47.5" r="4.8"/><path d="M70 26.5l9.5 3.5-8 6.5z"/><rect x="79" y="20" width="16" height="11" rx="5.5"/></g></svg><span class="sr-only" data-s="game.passport.name">Passport</span></a>
+  </div></nav>
+  <div class="hw-act" id="hw-act">
+    <a class="hw-go" id="today-go" data-g="energy" href="../tr/same-energy/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.6v12.8c0 .9 1 1.5 1.8 1L19 13c.8-.5.8-1.6 0-2.1L9.8 4.6c-.8-.5-1.8.1-1.8 1z" fill="currentColor"/></svg><b id="today-go-b" data-s="site.play">Oyna</b><span id="today-next" data-s="game.energy.name">Aynı Enerji</span></a>
+  </div>
+</div>
 </header>
 
-<main>
-<section class="hero hb">
-  <div class="hero-text">
-    <p class="eyebrow" id="eyebrow"></p>
-    <h1 data-s="home.h1">Sen bir <em>Logicer</em> misin?</h1>
-    <!-- the language line (Khayyam, 26 Oct 2026; six names since 28 Oct): names in their own language, never translated, the same on all six homes. Each is a plain link to the home in that language (works without JavaScript); assets/js/lang.js adds the remembered pick and the count. The six hrefs are root links: build_lang.py leaves them alone. -->
-    <nav class="lg-line" id="lg-line" aria-label="Dili değiştir" data-s-aria-label="lang.change">
-      <a href="/" lang="en" hreflang="en"><span class="lg-flag" aria-hidden="true">🇬🇧</span><span class="lg-name">English</span></a>
-      <a href="/it/" lang="it" hreflang="it"><span class="lg-flag" aria-hidden="true">🇮🇹</span><span class="lg-name">Italiano</span></a>
-      <a href="/tr/" lang="tr" hreflang="tr"><span class="lg-flag" aria-hidden="true">🇹🇷</span><span class="lg-name">Türkçe</span></a>
-      <a href="/es/" lang="es" hreflang="es"><span class="lg-flag" aria-hidden="true">🇪🇸</span><span class="lg-name">Español</span></a>
-      <a href="/pt/" lang="pt" hreflang="pt"><span class="lg-flag" aria-hidden="true">🇧🇷</span><span class="lg-name">Português</span></a>
-      <a href="/fr/" lang="fr" hreflang="fr"><span class="lg-flag" aria-hidden="true">🇫🇷</span><span class="lg-name">Français</span></a>
-    </nav>
-    <!-- "You are Logicer №2,354" (20 Oct 2026): assets/js/logicer.js gives it its words; hidden until it has them -->
-    <!-- the two boxes stop where the longer text stops, both the same width (Khayyam, 22 Oct 2026); on the phone they fill the line as before -->
-    <div class="hero-boxes">
-    <!-- 17 Nov 2026 (round 2): the Logicer number is back in its place above Find out, in its own purple, on a computer; on a phone
-         it stands beside the World table as a half tile (see the styles) -->
-    <a class="logicer" id="logicer" hidden></a>
-    <script>/* the number opens My Logicers (7 Nov 2026): the box is a link only while it shows the player's own number */
-    (function () { var b = document.getElementById("logicer"); if (!b) return;
-      function own() { try { var l = JSON.parse(window.localStorage.getItem("turnsout:v1")).world.logicer; return !!(l && l.n > 0); } catch (e) { return false; } }
-      function set() { if (!b.hidden && own()) b.setAttribute("href", "../me/"); else b.removeAttribute("href"); }
-      if (window.MutationObserver) new MutationObserver(set).observe(b, { childList: true, attributes: true, attributeFilter: ["hidden"] }); set(); })();</script>
-    <!-- Find out about yourself (B2, 22 Oct 2026): the same style as the counter, right under it (Khayyam, 20 Oct) -->
-    <a class="logicer findout" id="findout-box" href="../find-out/tr/">
-      <span class="logicer-label" data-s="home.findout_label">Öğren</span>
-      <span class="logicer-big findout-big" data-s="home.findout_big">kim olduğunu</span>
-      <span class="logicer-small" id="findout-count"></span>
-    </a>
-    <!-- Anonymous Check-in (4 Nov 2026, Khayyam): right under the Find out box, in its style, and the name only ("it has to be
-         just 'anonymous check-in', that is all": the rule of minimum words). The whole box is the link.
-         5 Nov 2026: with its count under the name, as the Find out box (Khayyam). -->
-    <a class="logicer checkin" id="checkin-box" href="../checkin/">
-      <span class="logicer-label" data-s="home.checkin_label">Anonim</span>
-      <span class="logicer-big checkin-big" data-s="home.checkin_big">Check-in</span>
-      <span class="logicer-small" id="checkin-count" data-t="{n} kişi katıldı"></span>
-    </a>
-    <!-- Explore together (17 Nov 2026, round 2; Khayyam: "play together sort of undersells what are inside"): opens the window with
-         the four ways to play with others. The small signs show on a computer only. -->
-    <button class="logicer explore" type="button" id="explore-box" data-open="dlg-together" aria-haspopup="dialog" aria-controls="dlg-together">
-      <span class="logicer-label" data-s="home.explore_label">Arkadaşlarla</span>
-      <span class="logicer-big" data-s="home.explore">Birlikte keşfet</span>
-      <span class="xb-ics" aria-hidden="true"><span><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 3h3.4v3.4H3zM7.6 3H11v3.4H7.6zM3 7.6h3.4V11H3zM7.6 7.6H11V11H7.6z"/></svg></span><span><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4.8 1.8h4.4a1.2 1.2 0 0 1 1.2 1.2v8a1.2 1.2 0 0 1-1.2 1.2H4.8a1.2 1.2 0 0 1-1.2-1.2V3a1.2 1.2 0 0 1 1.2-1.2zM6.3 10.2h1.4"/></svg></span><span><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M7 3v8M3 7h8"/></svg></span><span><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.8 7a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0M7.2 7h4.2v1.8M9.6 7v1.4"/></svg></span></span>
-    </button>
-    </div>
-  </div>
-  <!-- The clean-up of 17 Nov 2026 (Khayyam: "it is too messy"): the right-hand column (on a phone, the boxes in the order
-       they are written, with Find out and the Check-in between the story and the two tiles). The daily games are ONE box:
-       the count, nine chips (one small sign per game, a tick once played), one Play button for the first game not yet
-       played, and a button that opens the sheet with all of them (#dlg-games). The word games are one slim box. The script
-       below gives each Play button its address; a row with everything played has none. -->
-  <div class="hb-col">
-  <div class="today hb-day" id="today-card">
-    <div class="today-top"><h2 class="hb-h" data-s="home.daily_games_h">Bugünün günlük oyunları</h2><span class="today-count" id="today-count" data-s="home.today_count"><b>0</b>/9 oynandı</span></div>
-    <div class="pips chips" aria-hidden="true" data-open="dlg-games"><i id="pip-energy" data-g="energy"></i><i id="pip-hundred" data-g="hundred"></i><i id="pip-call" data-g="call"></i><i id="pip-cousin" data-g="cousin"></i><i id="pip-club" data-g="club"></i><i id="pip-apart" data-g="apart"></i><i id="pip-gets" data-g="gets"></i><i id="pip-every" data-g="every"></i><i id="pip-o24" data-g="o24"></i></div>
-    <div class="hb-go">
-      <a class="hb-play" id="today-go" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.6v12.8c0 .9 1 1.5 1.8 1L19 13c.8-.5.8-1.6 0-2.1L9.8 4.6c-.8-.5-1.8.1-1.8 1z" fill="currentColor"/></svg><b data-s="site.play">Oyna</b><span class="hb-next" id="today-next"></span></a>
-      <p class="hb-done" id="today-note" data-s="home.new_at_midnight" hidden>Yeni oyunlar gece yarısı.</p>
-      <button class="hb-all" type="button" id="today-all" data-open="dlg-games" aria-label="Tüm oyunlar" data-s-aria-label="end.all_games"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="6.5" height="6.5" rx="2" fill="currentColor"/><rect x="11" y="2.5" width="6.5" height="6.5" rx="2" fill="currentColor"/><rect x="2.5" y="11" width="6.5" height="6.5" rx="2" fill="currentColor"/><rect x="11" y="11" width="6.5" height="6.5" rx="2" fill="currentColor"/></svg></button>
-    </div>
-  </div>
-  <div class="today hb-words" id="words-card">
-    <div class="hb-words-l">
-      <h2 class="hb-h" data-s="home.word_games_h">Bugünün kelime oyunları</h2>
-      <div class="hb-words-row"><div class="pips chips pips-words" aria-hidden="true" data-open="dlg-games"><i id="pip-altitude" data-g="altitude"></i><i id="pip-lookalike" data-g="lookalike"></i><i id="pip-passport" data-g="passport"></i></div><span class="today-count" id="words-count"></span></div>
-    </div>
-    <a class="hb-play" id="words-go" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.6v12.8c0 .9 1 1.5 1.8 1L19 13c.8-.5.8-1.6 0-2.1L9.8 4.6c-.8-.5-1.8.1-1.8 1z" fill="currentColor"/></svg><b data-s="site.play">Oyna</b></a>
-  </div>
+<div class="page">
+<main class="calm">
+  <!-- the calm strip: the reactions, Tell Khayyam, today's thread; it comes when the nine daily games are played (twelve.js) -->
+  <div class="tw-after" id="tw-after" hidden></div>
+  <script>/* its room is there from the start (turnsout.js, dayMark) */ try { var lgDay = JSON.parse(localStorage.getItem("lg.day")); if (lgDay && lgDay.d === new Date().toDateString() && lgDay.h && lgDay.w === innerWidth) (function (s) { s.hidden = false; s.style.minHeight = lgDay.h + "px"; })(document.getElementById("tw-after")); } catch (e) {}</script>
+  <!-- Find out about yourself (22 Oct 2026), the Anonymous Check-in (4 Nov 2026) and Explore together (17 Nov 2026): the name, and how many already did -->
+  <a class="cb cb-green" id="findout-box" href="../find-out/tr/">
+    <span class="cb-l" data-s="home.findout_label">Öğren</span>
+    <span class="cb-b"><b data-s="home.findout_big">kim olduğunu</b><small id="findout-count"></small></span>
+  </a>
+  <a class="cb cb-gold" id="checkin-box" href="../checkin/">
+    <span class="cb-l" data-s="home.checkin_label">Anonim</span>
+    <span class="cb-b"><b data-s="home.checkin_big">Check-in</b><small id="checkin-count" data-t="{n} kişi katıldı"></small></span>
+  </a>
+  <button class="cb cb-teal" type="button" id="explore-box" data-open="dlg-together" aria-haspopup="dialog" aria-controls="dlg-together">
+    <span class="cb-l" data-s="home.explore_label">Arkadaşlarla</span>
+    <span class="cb-b"><b data-s="home.explore">Birlikte keşfet</b><small></small></span>
+  </button>
   <!-- This week's story (4 Nov 2026): one thin line, the whole line a link into story/; story/tile.js shows it (English only for now) -->
   <a class="story-line" id="story-line" data-g="story" href="../story/" hidden>
     <b class="sl-name">This week's story</b>
     <span class="sl-count" hidden></span>
     <span class="sl-sign"></span>
   </a>
-  <!-- The World table box (16 Oct 2026), last. It waits hidden until the world's counts are switched on (assets/js/world.js). -->
+  <!-- The World table (16 Oct 2026; hidden until assets/js/world.js knows the world's counts are on) and beside it "You are Logicer №2,354"
+       (20 Oct 2026: assets/js/logicer.js gives it its words); once the number is the headline, the World table has the line to itself -->
+  <div class="cb-row" id="world-row">
   <a class="gameroom worldbox" id="worldbox" href="../tr/world/" hidden>
     <span class="gameroom-art" aria-hidden="true"><svg viewBox="0 0 44 44" fill="none">
       <circle cx="22" cy="22" r="17" fill="#2D4FC4"/>
@@ -531,10 +320,15 @@ html[lang="en"] .xp-t .bo-en { display: none; }
       <span class="gameroom-sub" id="worldbox-sub" data-s="world.counts_for_country">Bitirdiğin her oyun ülken için sayılır.</span>
     </span>
   </a>
+  <a class="logicer" id="logicer" hidden></a>
   </div>
-</section>
+<script>/* the number opens My Logicers (7 Nov 2026): the box is a link only while it shows the player's own number */
+    (function () { var b = document.getElementById("logicer"); if (!b) return;
+      function own() { try { var l = JSON.parse(window.localStorage.getItem("turnsout:v1")).world.logicer; return !!(l && l.n > 0); } catch (e) { return false; } }
+      function set() { if (!b.hidden && own()) b.setAttribute("href", "../me/"); else b.removeAttribute("href"); }
+      if (window.MutationObserver) new MutationObserver(set).observe(b, { childList: true, attributes: true, attributeFilter: ["hidden"] }); set(); })();</script>
 
-<!-- The two sheets of the clean-up (17 Nov 2026). "All games": today's daily games and today's word games, the shelves exactly as
+<!-- The two sheets of the clean-up (17 Nov 2026). "All games" (opened from the foot since 23 Dec 2026; Google reads it, and My Logicers takes the pictures from it): today's daily games and today's word games, the shelves exactly as
      they stood on the page (every tile, id and state kept, so the script below fills them as before). "Play together": Build your
      own and Join with a code, the Game rooms hub, and the Pass the phone row. Without a script the two sheets are simply shown at
      the foot of the page (see the styles). -->
@@ -762,6 +556,7 @@ html[lang="en"] .xp-t .bo-en { display: none; }
 </main>
 
 <footer class="foot-note">
+  <p class="foot-top"><button class="foot-games" type="button" data-open="dlg-games" data-s="end.all_games">Tüm oyunlar</button></p>
   <p class="made-by"><a href="https://thekhayyam.com" target="_blank" rel="noopener noreferrer" data-s="home.made_by">Khayyam yaptı. Benim hakkımda daha fazlası →</a></p>
   <p class="msg-line"><button class="msg-link" type="button" data-msg="home" data-s="msg.read">Sana yazdığım mesajı oku →</button></p>
   <p class="msg-line"><a class="msg-link" href="https://play.logicers.com/tr/" data-s="home.play_more">Türkçe günlük oyunlar →</a></p>
@@ -769,6 +564,15 @@ html[lang="en"] .xp-t .bo-en { display: none; }
   <button type="button" data-open="dlg-about" data-s="home.about_privacy">Hakkında, kaynaklar ve gizlilik</button>
   <p class="foot-phone"><a href="https://thekhayyam.com" target="_blank" rel="noopener noreferrer" data-s="home.foot_made">Khayyam yaptı</a><span class="foot-dot" aria-hidden="true">·</span><button class="msg-link" type="button" data-msg="home" data-s="home.foot_msg">Mesajını oku →</button></p>
   <p class="foot-phone"><a href="https://play.logicers.com/tr/" data-s="home.play_more_short">Günlük oyunlar →</a><span class="foot-dot" aria-hidden="true">·</span><button class="foot-about" type="button" data-open="dlg-about" data-s="home.about_privacy">Hakkında, kaynaklar ve gizlilik</button></p>
+    <!-- the language line (Khayyam, 26 Oct 2026; six names since 28 Oct): names in their own language, never translated, the same on all six homes. Each is a plain link to the home in that language (works without JavaScript); assets/js/lang.js adds the remembered pick and the count. The six hrefs are root links: build_lang.py leaves them alone. -->
+    <nav class="lg-line" id="lg-line" aria-label="Dili değiştir" data-s-aria-label="lang.change">
+      <a href="/" lang="en" hreflang="en"><span class="lg-flag" aria-hidden="true">🇬🇧</span><span class="lg-name">English</span></a>
+      <a href="/it/" lang="it" hreflang="it"><span class="lg-flag" aria-hidden="true">🇮🇹</span><span class="lg-name">Italiano</span></a>
+      <a href="/tr/" lang="tr" hreflang="tr"><span class="lg-flag" aria-hidden="true">🇹🇷</span><span class="lg-name">Türkçe</span></a>
+      <a href="/es/" lang="es" hreflang="es"><span class="lg-flag" aria-hidden="true">🇪🇸</span><span class="lg-name">Español</span></a>
+      <a href="/pt/" lang="pt" hreflang="pt"><span class="lg-flag" aria-hidden="true">🇧🇷</span><span class="lg-name">Português</span></a>
+      <a href="/fr/" lang="fr" hreflang="fr"><span class="lg-flag" aria-hidden="true">🇫🇷</span><span class="lg-name">Français</span></a>
+    </nav>
 </footer>
 </div>
 
@@ -822,6 +626,18 @@ html[lang="en"] .xp-t .bo-en { display: none; }
   </div>
 </dialog>
 
+<script src="../assets/js/turnsout.js?v=a51107aa61"></script>
+<script src="../assets/js/wall.js?v=b6236fd4d0"></script>
+<script src="../assets/js/twelve.js?v=176db89b83"></script>
+<script>
+/* the wall first: what is played today is kept in this browser, so it need not wait for the puzzles below */
+(function () {
+  var LG = window.LG, now = new Date();
+  try { if (LG && LG.chip) LG.chip(); } catch (e) { /* lang.js draws it a moment later */ }
+  try { document.getElementById("eyebrow").textContent = LG ? LG.date(now, { weekday: "long", day: "numeric", month: "long" }) : now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }); } catch (e) { /* no date line then */ }
+  try { if (window.LogicersTwelve) window.LogicersTwelve.home(); } catch (e) { if (window.console) window.console.error(e); /* the page's own boxes are links all the same */ }
+})();
+</script>
 <script src="../data/100-of-us.js"></script>
 <script src="../your-call/puzzles.js"></script>
 <script src="../same-street/puzzles.js"></script>
@@ -832,7 +648,6 @@ html[lang="en"] .xp-t .bo-en { display: none; }
 <script src="../every-beat/puzzles.js"></script>
 <script src="../out-of-24/puzzles.js"></script>
 <script src="../same-energy/puzzles.js"></script>
-<script src="../assets/js/turnsout.js?v=2d1fafdad8"></script>
 <script src="../assets/js/duel.js?v=c4e6a61b81"></script>
 <script src="../assets/js/rooms.js?v=ff958273b2"></script>
 <script src="../assets/js/points.js?v=aa9c049981"></script>
@@ -854,10 +669,6 @@ html[lang="en"] .xp-t .bo-en { display: none; }
   var now = new Date();
   var DAY = 86400000;
 
-  try {
-    document.getElementById("eyebrow").textContent = LG ? LG.date(now, { weekday: "long", day: "numeric", month: "long" }) : now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
-  } catch (e) { /* no date line then */ }
-
   var GAMES = TO.GAMES;       // the one list of games, kept in assets/js/turnsout.js
 
   /* which calendar days had any game played: that is the streak of the whole site */
@@ -866,12 +677,11 @@ html[lang="en"] .xp-t .bo-en { display: none; }
     var p = String(startISO).split("-");
     return Math.min(todayIndex, Math.round(Date.UTC(+p[0], +p[1] - 1, +p[2]) / DAY) + (n - 1));
   }
-  var playedOn = {}, live = 0, doneToday = 0, firstOpen = null;
+  var playedOn = {};
 
   GAMES.forEach(function (G) {
     var tile = document.getElementById("tile-" + G.key);
     if (!tile) return;
-    live++;
     var data = D[G.id];
     G.stats = { current: 0, best: 0, played: 0 };
     if (!data || !data.start) return;                      // the game's file did not load: the tile still opens the game
@@ -887,32 +697,23 @@ html[lang="en"] .xp-t .bo-en { display: none; }
     G.stats = TO.streak(results, today);
     var r = results[today];
     if (G.done(r)) {
-      doneToday++;
       tile.classList.add("done");
       tile.querySelector(".result b").textContent = G.says(r);
       tile.querySelector(".result").hidden = false;
       tile.querySelector(".again").hidden = false;
       tile.querySelector(".go").hidden = true;
       tile.querySelector(".mins").hidden = true;
-      var pip = document.getElementById("pip-" + G.key);
-      if (pip) pip.classList.add("on");
-    } else if (!firstOpen) {
-      firstOpen = G;
     }
   });
 
   /* today's word games (29 Oct 2026): each keeps its own storage, and marks the day it was finished in "main" (the
      first language played that day). Their first days are the START of altitude.js, lookalike.js, passport.js. */
   var WORDS = TO.WORDS;       // the word games' list, kept in assets/js/turnsout.js (30 Oct 2026: the end cards lead from one to the next with it)
-  var wordsLive = 0, wordsDone = 0, firstWord = null;
   WORDS.forEach(function (w) {
     var tile = document.getElementById("tile-" + w.id);
     if (!tile || TO.dayNumber(w.start) < 1) return;
-    wordsLive++;
     var done = TO.wordDone(w);
-    var pip = document.getElementById("pip-" + w.id);
     if (done) {
-      wordsDone++; if (pip) pip.classList.add("on");
       /* the tile says it is played, as the daily games' tiles do (30 Oct 2026) */
       tile.classList.add("done");
       var res = tile.querySelector(".result"), again = tile.querySelector(".again"), go = tile.querySelector(".go"), mins = tile.querySelector(".mins");
@@ -921,38 +722,20 @@ html[lang="en"] .xp-t .bo-en { display: none; }
       if (go) go.hidden = true;
       if (mins) mins.hidden = true;
     }
-    else if (!firstWord) firstWord = { id: w.id, key: w.key, href: tile.getAttribute("href") };
   });
-  /* 17 Nov 2026 (Khayyam: "we can fit the daily games into just 1 box"): two boxes, the daily games and the word games.
-     Each has its own count (written "2/9", the same in every language), its chips (one small sign per game, a tick
-     once played: TurnsOut.pipFill) and one Play button that opens the first game of its row not yet played today;
-     from there every finished game hands the player to the next, as before. A row with everything played has no
-     button; the daily box then says the day is done. The counts of the taps keep their names ("today-card/<game>"). */
+  /* the two sheets: a shelf measures itself when the window changes size, and it could not while its sheet was shut */
+  document.addEventListener("click", function (e) {
+    var o = e.target && e.target.closest ? e.target.closest('[data-open="dlg-games"], [data-open="dlg-together"]') : null;
+    if (!o) return;
+    TO.count(o.getAttribute("data-open") === "dlg-games" ? "home/games-open" : "home/together-open");
+    window.setTimeout(function () { try { window.dispatchEvent(new Event("resize")); } catch (err) { /* the row still scrolls */ } }, 0);
+  });
+  /* the Logicer number has its place beside the World table from the start; where none comes, the table takes the line */
   (function () {
-    function box(countId, goId, n, of, next, name) {
-      var c = document.getElementById(countId), go = document.getElementById(goId);
-      if (c && of > 0) c.innerHTML = "<b>" + n + "</b>/" + of;
-      if (!go || !next) return;
-      go.href = next.href;
-      if (next.key) go.setAttribute("data-g", next.key);
-      var nm = document.getElementById(goId.replace("-go", "-next"));
-      if (nm && name) nm.textContent = name;
-      go.hidden = false;
-      go.addEventListener("click", function () { TO.count("today-card/" + next.id); });
-    }
-    box("today-count", "today-go", doneToday, live, firstOpen, firstOpen && firstOpen.name);
-    box("words-count", "words-go", wordsDone, wordsLive, firstWord, "");
-    var note = document.getElementById("today-note");
-    if (note && live > 0 && doneToday === live) { note.textContent = T("end.all_done"); note.hidden = false; }
-    var chips = document.querySelectorAll("#today-card .pips i, #words-card .pips i");
-    if (typeof TO.pipFill === "function") for (var i = 0; i < chips.length; i++) TO.pipFill(chips[i], chips[i].getAttribute("data-g"));
-    /* the two sheets: a shelf measures itself when the window changes size, and it could not while its sheet was shut */
-    document.addEventListener("click", function (e) {
-      var o = e.target && e.target.closest ? e.target.closest('[data-open="dlg-games"], [data-open="dlg-together"]') : null;
-      if (!o) return;
-      TO.count(o.getAttribute("data-open") === "dlg-games" ? "home/games-open" : "home/together-open");
-      window.setTimeout(function () { try { window.dispatchEvent(new Event("resize")); } catch (err) { /* the row still scrolls */ } }, 0);
-    });
+    var row = document.getElementById("world-row"), box = document.getElementById("logicer"), w = document.getElementById("worldbox");
+    if (!row || !box || !w) return;
+    function look() { row.classList.toggle("alone", box.hidden || w.hidden); }
+    window.setTimeout(function () { look(); if (window.MutationObserver) new MutationObserver(look).observe(box, { attributes: true, attributeFilter: ["hidden"] }); }, 9000);
   })();
   /* "More to play" (19 Oct 2026): the last game's card sends people here, to the games that never run out. The
      line that stood above them ("Done with today's games? …") was dropped on 22 Oct 2026 (Khayyam); the anchor
@@ -966,24 +749,6 @@ html[lang="en"] .xp-t .bo-en { display: none; }
       try { if (sheet.showModal) { if (!sheet.open) sheet.showModal(); } else sheet.setAttribute("open", ""); window.dispatchEvent(new Event("resize")); } catch (e) { /* the page is there all the same */ }
       try { var p = document.getElementById("more-to-play"); if (p && window.matchMedia("(max-width: 760px)").matches) p.scrollIntoView({ block: "start" }); } catch (e) { /* the panel is in the window all the same */ }
     }, 0);
-  })();
-
-  /* The Today card opens the first game not yet played today (19 Oct 2026); from there every finished
-     game hands the player to the next. A day with everything played leaves the card a plain card. */
-  /* (the Today card as one link, 19 Oct 2026, gave way to the two boxes above on 17 Nov 2026) */
-
-  /* The Today line (30 Oct 2026): title, count and Play on one line; when they do not fit (French: "Jeux joués : 0 sur 12"
-     at 320px made four lines), the count goes under the title and Play stays on the right. Measured, not guessed. */
-  (function () {
-    var top = document.querySelector("#today-card .today-top");
-    if (!top) return;
-    function fit() {
-      top.classList.remove("stack");
-      if (top.scrollWidth > top.clientWidth + 1) top.classList.add("stack");
-    }
-    fit();
-    window.addEventListener("resize", fit);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   })();
 
   /* Who Was Closer: the example card in the About sheet. (Until 15 Oct 2026 a line under the Today card also
@@ -1189,15 +954,14 @@ html[lang="en"] .xp-t .bo-en { display: none; }
   })();
 })();
 </script>
-<!-- The intro (12 Dec 2026, claude/intro-12dec.md): the "?" above opens a short animated introduction to Logicers, and on a
-     first visit a small card offers it once, after the language sheet closes (or at once where no sheet shows). Its two files
-     are named here, stamped like every other file, and loaded only when the intro is wanted: a returning player's home page
-     loads nothing new. A device that has played before is not on its first visit: it gets the mark and no card. -->
-<template id="intro-files"><link rel="stylesheet" href="../assets/css/intro.css?v=9299372463"><script src="../assets/js/intro.js?v=94131eae79"></script></template>
+<!-- The intro (12 Dec 2026, claude/intro-12dec.md): the "?" above opens a short animated introduction to Logicers. It does not offer itself any
+     more (23 Dec 2026: the wall is the first thing a new visitor sees). Its two files are named here, stamped like every other file, and loaded
+     only when the intro is wanted. -->
+<template id="intro-files"><link rel="stylesheet" href="../assets/css/intro.css?v=9299372463"><script src="../assets/js/intro.js?v=4db434249a"></script></template>
 <script>
 (function () {
   "use strict";
-  var KEY = "lg.intro.v1", TO = window.TurnsOut, LG = window.LG;
+  var TO = window.TurnsOut;
   var q = document.getElementById("intro-q"), files = document.getElementById("intro-files");
   if (!q || !files || !TO) return;
   var loading = null;
@@ -1214,32 +978,9 @@ html[lang="en"] .xp-t .bo-en { display: none; }
     loading.catch(function () { loading = null; });
     return loading;
   }
-  function seen() { try { return !!window.localStorage.getItem(KEY); } catch (e) { return true; } }   /* no storage: never offered, or it would come every time */
-  function mark() { try { window.localStorage.setItem(KEY, "1"); } catch (e) { /* the card simply comes once per visit */ } }
-  /* has this device played before: a daily game, a word game, a find-out, a check-in or a code kept */
-  function before() {
-    try {
-      var ls = window.localStorage;
-      if (ls.getItem("lg.findout.v1") || ls.getItem("lg.checkin.v1") || ls.getItem("lg.me.v1")) return true;
-      if ((TO.WORDS || []).some(function (w) { return !!ls.getItem(w.store); })) return true;
-      return (TO.GAMES || []).some(function (G) { var r = TO.game(G.id); return Object.keys(r.results).length > 0 || Object.keys(r.practice).length > 0; });
-    } catch (e) { return false; }
-  }
   q.addEventListener("click", function () {
-    mark();
     load().then(function (I) { I.open("q"); }, function () { TO.openDialog(document.getElementById("dlg-about")); });
   });
-  if (seen() || (LG && LG.embed)) return;
-  if (before()) { mark(); return; }
-  function offer() {
-    if (seen()) return;
-    var busy = document.querySelector("dialog[open]");                 /* the language sheet, or any other window: after it */
-    if (busy) { busy.addEventListener("close", function () { window.setTimeout(offer, 450); }, { once: true }); return; }
-    mark();
-    load().then(function (I) { I.offer(); }, function () { /* no card then */ });
-  }
-  function start() { window.setTimeout(offer, 600); }                  /* a breath after the page is there (the language sheet rises at that moment too) */
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
 </script>
 </body>

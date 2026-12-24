@@ -269,7 +269,8 @@
   }
   function chip() {
     var c = document.getElementById("lg-chip");
-    if (!c) return;
+    if (!c || c.__drawn || only || embed) return;          // the home draws it as soon as its bar is there (LG.chip), the other pages at the end
+    c.__drawn = true;
     var pick = known(saved()) || me;
     c.textContent = "";
     c.appendChild(el("span", "lg-flag", pick[2]));
@@ -335,11 +336,36 @@
   window.LG = { lang: lang, locale: locale, base: lang === "en" ? "" : lang + "/", root: root, path: path, LANGS: LANGS,
                 t: T, num: num, date: date, nth: nth, one: one, colon: colon, dec: dec, pct: pct, lower: lower, upper: upper, lowerFirst: lowerFirst, upperFirst: upperFirst, country: country, href: href, hrefIn: hrefIn, saved: saved, remember: remember,
                 sheet: sheet, puzzle: puzzle, puzzleAll: puzzleAll, puzzleHas: puzzleHas, puzzleNote: puzzleNote, findout: FINDOUT[lang] || "", KEY: KEY,
-                speak: speak, embed: embed };
+                speak: speak, chip: chip, embed: embed };
   window.T = T;
 
   /* the remembered pick, before anything is drawn */
   var want = saved();
   if (!only && !embed && want && want !== lang) { window.location.replace(hrefIn(want)); return; }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+
+  /* ---- the page turn (23 Dec 2026, claude/logicers-wall-23dec.md) ----
+     From the wall into a game, and from the card after a game into the next one, the box one leaves by grows until it is the page.
+     The browser does it (a view transition between two pages of a site); both pages have to say yes before they are drawn, so it is
+     switched on here, on the home and the twelve games' pages only. turnsout.js names the box as its page goes ("lg.door" says so to
+     the next page); every other way between two pages opens as it always did, and so does a browser that cannot do it. */
+  var TURNS = /^(?:|same-energy\/|100-of-us\/|your-call\/|long-lost-cousin\/|the-club\/|years-apart\/|who-gets-what\/|every-beat\/|out-of-24\/|altitude\/|lookalike\/|passport\/)$/;
+  if (!embed && TURNS.test(path)) (function () {
+    try {
+      var st = document.createElement("style");
+      st.textContent = "@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }";
+      document.head.appendChild(st);
+      window.addEventListener("pagereveal", function (e) {
+        var door = false;
+        try { door = window.sessionStorage.getItem("lg.door") === window.location.pathname; window.sessionStorage.removeItem("lg.door"); } catch (err) { door = false; }
+        var v = e.viewTransition;
+        if (!v) return;
+        var none = function () {}, end = function () { html.classList.remove("is-door-turn"); };
+        v.ready.catch(none);
+        if (!door) { v.finished.catch(none); v.skipTransition(); return; }
+        html.classList.add("is-door-turn");
+        v.finished.then(end, end);
+      });
+    } catch (err) { /* the page simply opens */ }
+  })();
 })();

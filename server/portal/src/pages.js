@@ -131,7 +131,7 @@ import { SHOT, shotUrl } from "./shots.js";
 import { descOf } from "./how.js";
 
 /* the static files under /a/, with the start of their SHA-256 as a stamp (npm run stamp writes this line; a test checks it) */
-export const ASSET = { css: "/a/portal.css?v=0c28972808", js: "/a/portal.js?v=1405353181", admin: "/a/admin.js?v=82d554b49f", icons: "/a/icons.svg?v=ebdcc8a7cb", icon: "/a/icon.svg?v=adb3f8129b", maker: "/a/maker.js?v=4461855858", space: "/a/space.js?v=f712eb6dc1", spaceCss: "/a/space.css?v=303febdbe5", day: "/a/day.js?v=9ef5412101", intro: "/a/intro.js?v=d9bee29c5a", introCss: "/a/intro.css?v=b6ae36b449", share: "/a/share.jpg?v=4b46e4f478", wall: "/a/wall.js?v=b99ce70f7b" };
+export const ASSET = { css: "/a/portal.css?v=2174103547", js: "/a/portal.js?v=1405353181", admin: "/a/admin.js?v=45a9d4ecc1", icons: "/a/icons.svg?v=ebdcc8a7cb", icon: "/a/icon.svg?v=adb3f8129b", maker: "/a/maker.js?v=4461855858", space: "/a/space.js?v=f712eb6dc1", spaceCss: "/a/space.css?v=303febdbe5", day: "/a/day.js?v=9ef5412101", intro: "/a/intro.js?v=d9bee29c5a", introCss: "/a/intro.css?v=b6ae36b449", share: "/a/share.jpg?v=4b46e4f478", wall: "/a/wall.js?v=c05eb99692" };
 /* how many tiles a row shows before More (the rest is on the kind page) */
 export const ROW_MAX = 12;
 /* how many tiles a kind page shows before its More button (portal.js asks /api/<lang>/games for the rest): full lines at
@@ -400,10 +400,10 @@ export function wallLine(langs, tag, href) {
   return `<${t} class="brand-n" id="brand-n">${href ? `<a class="brand-n-a" href="${href}">${inner}</a>` : inner}</${t}>\n`;
 }
 /* the claim (Khayyam, 11 Dec 2026: if it is the biggest, the home page must say so; claude/play-shape-11dec.md, Decided 3). Checked on
-   11 Dec 2026: Play 4,482 games, Alldle 3,618, Today's Dailies 2,559, DLES.gg 1,302. The numbers routine checks it each week against
-   Alldle; if a list passes Play, it becomes "One of the world's biggest lists of daily games". English, on the wall, in its description
-   and in its og description. */
-export const CLAIM = "The world's biggest list of daily games";
+   11 Dec 2026: Play 4,482 games, Alldle 3,618, Today's Dailies 2,559, DLES.gg 1,302. By the same rule it is "One of ..." while a list is
+   ahead: on 23 Dec 2026 Wordleverse showed 4,975, Play 4,800 (Khayyam's yes). It may say "The world's biggest list of daily games"
+   again when Play leads by the weekly check. English, on the wall, in its description and in its og description. */
+export const CLAIM = "One of the world's biggest lists of daily games";
 /* "in the most languages" (Khayyam, 16 Dec 2026; claude/play-langs-16dec.md, R2): only from this many open languages, the number under
    the claim. Wordles of the World, the list with the most, had 158 on 16 Dec 2026 (its page: rwmpelstilzchen.gitlab.io/wordles); the
    weekly check reads its number too, and if it grows this becomes its number + 1. */

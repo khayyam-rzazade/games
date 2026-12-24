@@ -88,7 +88,7 @@ test("4. the home's claim says \"in the most languages\" from 159 open languages
   const { CLAIM, MOST_LANGS_FROM, claimOf } = pages;
   assert.equal(MOST_LANGS_FROM, 159, "one more than Wordles of the World (158 on 16 Dec 2026)");
   assert.equal(claimOf(0), CLAIM); assert.equal(claimOf(158), CLAIM);
-  assert.equal(claimOf(159), "The world's biggest list of daily games, in the most languages"); assert.equal(claimOf(222), claimOf(159));
+  assert.equal(claimOf(159), "One of the world's biggest lists of daily games, in the most languages"); assert.equal(claimOf(222), claimOf(159));
   resetBrakes();
   const e = env(), codes = LANGS.map((l) => l.code);
   assert.ok(codes.length >= 159, "enough languages to get there: " + codes.length);
