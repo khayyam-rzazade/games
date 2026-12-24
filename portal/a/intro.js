@@ -68,29 +68,29 @@
     codes.concat(all.map(function (l) { return l.c; })).forEach(function (c) { if (by[c] && out.length < n) { out.push(by[c]); by[c] = null; } });
     return out;
   }
-  /* five coins: the Today card's game and its run (on the home page the first five on its wall), as they are drawn there; a language with
-     fewer shows the kinds' own drawings in their place */
+  /* today's five: the Today card's (on the home page the first five on its wall), in the lit boxes of the page itself (portal.css part 2,
+     .coin), each with its name and line; a language with fewer shows the kinds' own drawings in their place */
   var KIND = [["k-words", "t3"], ["k-maps", "t1"], ["k-numbers", "t2"], ["k-music", "t4"], ["k-knowledge", "t5"]];
   function coins() {
     var from = WALL ? [] : P.$$("#td-coins li.tile");
-    var out = WALL ? P.wall().slice(0, 5).map(function (x) { return { ring: "t" + x.c, l: P.letters(x.name), pic: x.src, logo: x.own ? "lg-" + x.own : "" }; }) : from.slice(0, 5).map(function (e) {
+    var out = WALL ? P.wall().slice(0, 5).map(function (x) { return { ring: "t" + x.c, l: P.letters(x.name), pic: x.src, logo: x.own ? "lg-" + x.own : "", name: x.name || "", line: "" }; }) : from.slice(0, 5).map(function (e) {
       var img = P.$("img.tile-logo", e), use = P.$("svg.tile-logo use", e), ring = /\bt\d{1,2}\b/.exec(String(e.className || ""));
       return { ring: ring ? ring[0] : "t8", l: text(P.$(".tile-l", e)), pic: img && !img.classList.contains("ov-out") ? img.getAttribute("src") || "" : "",
-        logo: use ? String(use.getAttribute("href") || "").split("#")[1] || "" : "" };
+        logo: use ? String(use.getAttribute("href") || "").split("#")[1] || "" : "", name: text(P.$(".tile-name", e)), line: e.getAttribute("data-line") || "" };
     });
     KIND.forEach(function (k) { if (out.length < 5) out.push({ ring: k[1], kind: k[0] }); });
     return out;
   }
   function coin(c, cls) {
-    var s = el("span", "it-coin " + c.ring + (c.logo ? " is-lg" : "") + (cls ? " " + cls : ""));
-    if (c.kind || c.logo) return add(s, P.icon(c.kind || c.logo, "it-coin-d"));
-    var l = el("b", "it-coin-l", c.l);
+    var s = el("span", "coin on-night " + c.ring + (cls ? " " + cls : ""));
+    if (c.kind || c.logo) return add(s, P.icon(c.kind || c.logo, "tile-logo" + (c.logo ? " it-lg" : "")));
+    var l = el("b", "tile-l", c.l);
     l.setAttribute("dir", "auto");
     s.appendChild(l);
     if (c.pic) {
-      var img = el("img", "it-coin-p");
+      var img = el("img");
       img.alt = "";
-      img.addEventListener("load", function () { s.classList.add("is-pic"); });                        // its ground and letters go, so no edge of them shows
+      img.addEventListener("load", function () { s.classList.add("is-pic"); });                        // its letters go, so no edge of them shows
       img.addEventListener("error", function () { if (img.parentNode) img.parentNode.removeChild(img); });   // the letters stay
       img.src = c.pic; s.appendChild(img);
     }
@@ -115,15 +115,14 @@
     return add(box, s, nums);
   }
   function picToday() {
-    var box = el("div", "it-pic it-p2"), card = el("div", "it-card"), list = coins(), g = P.$("#td-c"), name = g && text(P.$(".td-n", g)), line = g && text(P.$(".td-l", g));
-    var head = el("div", "it-card-g"), b = el("div", "it-card-b"), run = el("div", "it-card-r");
-    if (name) {
-      var nm = el("b", "it-card-n", name); nm.setAttribute("dir", "auto"); add(b, at(nm, 750, "enter"));
-      if (line) { var ln = el("span", "it-card-l", line); ln.setAttribute("dir", "auto"); add(b, at(ln, 850, "enter")); }
-    } else add(b, at(el("i", "it-card-x"), 750, "enter"), at(el("i", "it-card-y"), 850, "enter"));
-    add(head, at(coin(list[0], "it-coin-xl"), 550, "pop"), b);
-    list.forEach(function (c, i) { run.appendChild(at(coin(c), 1600 + i * 250, "pop")); });
-    add(card, el("i", "it-strip"), head, at(add(el("span", "it-card-p"), P.icon("i-play", "it-fill"), el("span", "", W.play || "Play")), 1100, "enter"), run);
+    /* the card as it stands on a language's page since the wall (24 Dec 2026): the dark room in the game's colour, the big box on its floor */
+    var list = coins(), g = list[0], box = el("div", "it-pic it-p2"), card = el("div", "it-card lit on-night " + g.ring), b = el("div", "it-card-b"), run = el("div", "it-card-r");
+    var big = add(el("div", "big-b"), add(coin(g, "big"), el("span", "big-gl")), add(el("span", "big-m"), coin(g)));
+    if (g.name) { var nm = el("b", "it-card-n" + (g.name.length > 18 ? " is-long" : ""), g.name); nm.setAttribute("dir", "auto"); add(b, at(nm, 750, "enter")); }
+    if (g.line) { var ln = el("span", "it-card-l", g.line); ln.setAttribute("dir", "auto"); add(b, at(ln, 850, "enter")); }
+    list.forEach(function (c, i) { run.appendChild(at(add(el("span", "it-box"), coin(c, i ? "is-off" : "is-off is-now")), 1600 + i * 250, "pop")); });
+    var play = add(el("span", "it-card-p"), P.icon("i-play", "it-fill"), el("span", "", W.play || "Play"));
+    add(card, at(big, 550, "pop"), b, at(add(el("div", "it-card-a"), play, add(el("span", "it-card-s"), P.icon("i-star"))), 1100, "enter"), run);
     return add(box, at(card, 100, "rise"));
   }
   function tile(cls, ms, on, off) {                         // a square that turns over (off: what it says before, on: after)
@@ -144,8 +143,8 @@
     win.appendChild(strip);
     var q = el("div", "it-q");
     coins().forEach(function (c, n) {
-      var s = coin(c);
-      if (n < 3) s.appendChild(at(add(el("i", "it-tick"), P.icon("i-check")), [1650, 2800, 3800][n], "pop"));
+      var s = add(el("span", "it-box"), coin(c, "is-off")), ms = [1650, 2800, 3800][n];                 // dark until it is played, as on the card
+      if (ms) add(s, at(coin(c), ms, "light"), at(add(el("i", "it-tick"), P.icon("i-check")), ms, "pop"));
       q.appendChild(s);
     });
     return add(box, win, q);

@@ -230,7 +230,7 @@ try {
     if (line) inside(line, line.getBoundingClientRect(), D, 0);
     if (t) { const g = document.createRange(); g.selectNodeContents(t); if (!t.textContent.trim()) bad.push("no line"); for (const r of g.getClientRects()) inside(t, r, { left: D.left + 8, right: D.right - 8, top: D.top, bottom: D.bottom }, 0); }
     for (const e of d.querySelectorAll(".it-roll, .it-stamp-n, .it-end-h, .it-go, .it-num, .it-card-b")) if (e.scrollWidth > e.clientWidth + 1) bad.push("cut " + e.textContent);
-    if (stage) { const S = stage.getBoundingClientRect(); for (const e of stage.querySelectorAll(".it-pic > *, .it-pic .it-coin, .it-stamp")) if (!e.closest(".it-win") || e.matches(".it-win")) inside(e, e.getBoundingClientRect(), S, 8);
+    if (stage) { const S = stage.getBoundingClientRect(); for (const e of stage.querySelectorAll(".it-pic > *, .it-pic .it-box, .it-card .big, .it-card-a, .it-card-r, .it-stamp")) if (!e.closest(".it-win") || e.matches(".it-win")) inside(e, e.getBoundingClientRect(), S, 8);
       if (line && S.bottom > line.getBoundingClientRect().top) bad.push("the picture runs into the line"); }
     if (end) for (const e of end.querySelectorAll(".it-end-h, .it-go, .it-again, .it-about")) inside(e, e.getBoundingClientRect(), D, 0);
     for (const e of d.querySelectorAll("button:not([hidden]), a")) { const r = e.getBoundingClientRect(); if (r.width < 44 || r.height < 44) bad.push("small " + e.className); if (!(e.getAttribute("aria-label") || e.textContent).trim()) bad.push("no name " + e.className); }

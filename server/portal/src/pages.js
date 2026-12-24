@@ -131,7 +131,7 @@ import { SHOT, shotUrl } from "./shots.js";
 import { descOf } from "./how.js";
 
 /* the static files under /a/, with the start of their SHA-256 as a stamp (npm run stamp writes this line; a test checks it) */
-export const ASSET = { css: "/a/portal.css?v=2174103547", js: "/a/portal.js?v=1405353181", admin: "/a/admin.js?v=45a9d4ecc1", icons: "/a/icons.svg?v=ebdcc8a7cb", icon: "/a/icon.svg?v=adb3f8129b", maker: "/a/maker.js?v=4461855858", space: "/a/space.js?v=f712eb6dc1", spaceCss: "/a/space.css?v=303febdbe5", day: "/a/day.js?v=9ef5412101", intro: "/a/intro.js?v=d9bee29c5a", introCss: "/a/intro.css?v=b6ae36b449", share: "/a/share.jpg?v=4b46e4f478", wall: "/a/wall.js?v=c05eb99692" };
+export const ASSET = { css: "/a/portal.css?v=2174103547", js: "/a/portal.js?v=1405353181", admin: "/a/admin.js?v=45a9d4ecc1", icons: "/a/icons.svg?v=ebdcc8a7cb", icon: "/a/icon.svg?v=adb3f8129b", maker: "/a/maker.js?v=4461855858", space: "/a/space.js?v=f712eb6dc1", spaceCss: "/a/space.css?v=303febdbe5", day: "/a/day.js?v=9ef5412101", intro: "/a/intro.js?v=b0f92122fa", introCss: "/a/intro.css?v=7c14d999f1", share: "/a/share.jpg?v=4b46e4f478", wall: "/a/wall.js?v=c05eb99692" };
 /* how many tiles a row shows before More (the rest is on the kind page) */
 export const ROW_MAX = 12;
 /* how many tiles a kind page shows before its More button (portal.js asks /api/<lang>/games for the rest): full lines at

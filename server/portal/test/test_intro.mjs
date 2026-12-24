@@ -117,3 +117,17 @@ test("its look: one pace, the motion spec's three durations and curves, only tra
   /* the moments it uses all have their class */
   for (let i = 0; i < 8; i++) assert.ok(css.includes(`.it-a${i} { --a: ${i}; }`)); for (let i = 0; i < 10; i++) assert.ok(css.includes(`.it-b${i} { --b: ${i}; }`));
 });
+
+test("scene 2 is the Today card as it stands since the wall, from the page's own boxes; scene 3 lights a box as its game is played (24 Dec 2026)", async () => {
+  const e = await all(), js = code(INTRO), css = code(LOOK), t = (await get(e, "/en/")).text;
+  /* the room, the big box and the small ones are portal.css's: no second look of them here */
+  for (const c of [".lit::after", ".coin", ".big-b", ".big", ".big-gl", ".big-m"]) assert.ok(new RegExp("\\n\\" + c + " \\{").test(CSS), c);
+  assert.match(js, /el\("div", "it-card lit on-night " \+ g\.ring\)/); assert.match(js, /coin\(g, "big"\), el\("span", "big-gl"\)/); assert.match(js, /el\("span", "coin on-night " \+ c\.ring/);
+  assert.doesNotMatch(js + css, /it-coin|it-strip|linear-gradient\(90deg/, "the old card is gone"); assert.doesNotMatch(css, /wall-dark/, "one picture of the room");
+  /* the first of the day's five, with its own name and line, whichever game the card stands at */
+  const five = /<ol class="td-coins"[\s\S]*?<\/ol>|<ul class="td-coins"[\s\S]*?<\/ul>/.exec(t)[0], first = /<li class="tile td-coin[^>]*data-line="([^"]*)"[\s\S]*?<span class="tile-name" hidden>([^<]+)</.exec(five);
+  assert.ok(first[1] && first[2]); assert.equal(first[2], /<a class="td-n-a"[^>]*>([^<]+)</.exec(t)[1], "the day's game first");
+  assert.match(js, /name: text\(P\.\$\("\.tile-name", e\)\), line: e\.getAttribute\("data-line"\) \|\| ""/);
+  assert.match(js, /coin\(c, i \? "is-off" : "is-off is-now"\)/); assert.match(js, /at\(coin\(c\), ms, "light"\)/);
+  assert.match(css, /\.it \*, \.it \*::before, \.it \*::after \{ animation: none !important;/, "still where motion is off, the room too");
+});

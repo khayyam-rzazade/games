@@ -213,7 +213,7 @@ test("F7. Logicers' own: their one line, as each language's home says it; their 
     for (const l of LG_LANGS) {
       const home = read((l === "en" ? "" : l + "/") + "index.html");
       for (const g of LG_GAMES) {
-        const card = new RegExp(`<a[^>]*href="[^"]*/?${g.path}[^"]*"[^>]*>[\\s\\S]*?</a>`).exec(home);
+        const card = new RegExp(`<a class="tile"[^>]*href="[^"]*/?${g.path}[^"]*"[^>]*>[\\s\\S]*?</a>`).exec(home);      // the sheet of all games: the box on its wall (24 Dec 2026) has the name alone
         const said = /<span class="short"[^>]*>([^<]*)</.exec(card[0])[1].replace(/&nbsp;/g, " ").replace(/&#39;|&#x27;/g, "'").replace(/&amp;/g, "&").trim();
         assert.equal(LG_LINES[l][g.key], said, l + " " + g.key);
       }

@@ -678,6 +678,8 @@ Tests: `test/test_intro.mjs`; in Chrome: `node portal/tests/intro.test.mjs` (two
 - **What**: six scenes of 4.2 seconds and an end, about 25 seconds: the languages, Today, Next game, a result, the passport, the streak, then
   Play. Every line is a word of the page's (no new word; an English one is marked `lang="en"`); its coins, its game, its languages and its
   numbers of languages and games are the page's own (`langData`'s `play`: as the wall counts them, from the race's query, no query more).
+  Today is the card as it stands since the wall (24 Dec 2026): the room, the big box on its floor and the small boxes are `portal.css`'s own
+  (`.lit`, `.coin`, `.big-b`), so a change there shows here too; in Next game a box lights up as its game is played.
 - **Where**: the "?" (`pages.js qBtn`, `data-intro`, named `about`) on the home page and on a language's page, on no other, and it never opens
   by itself. On a computer it is the first of the head's buttons. On a phone a language's head has no room for a fourth: there it is a small
   ring after "by Logicers" and the place (its tap 44 px), out of the line's flow, so nothing else in the head moves; where that line is
