@@ -38,10 +38,10 @@
 <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png?v=8975c19930">
 <link rel="manifest" href="../../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Logicers">
-<link rel="stylesheet" href="../../assets/css/logicers.css?v=5f59b11a33">
-<script src="../../assets/lang/it.js?v=f4befc2daa"></script>
+<link rel="stylesheet" href="../../assets/css/logicers.css?v=a4fe7eec46">
+<script src="../../assets/lang/it.js?v=84eeb268bc"></script>
 <script src="../../assets/js/lang.js?v=c578efb5f2"></script>
-<link rel="stylesheet" href="../../room/room.css?v=bd9537a1ed">
+<link rel="stylesheet" href="../../room/room.css?v=eb7c9e2cef">
 </head>
 <body class="game d-page" data-g="room">
 
@@ -56,8 +56,8 @@
 <main class="wrap d-wrap rm-wrap" id="app">
   <p class="meta"><b data-s="rm.rooms">Stanze</b> <span id="rm-date"></span></p>
 
-  <h1 class="d-h1" id="rm-head" data-s="rm.play_with_friends">Gioca con i tuoi amici</h1>
-  <p class="d-lede" id="rm-lede" data-s="rm.lede">Una stanza è fatta da 2 a 50 amici che giocano agli stessi giochi quotidiani, con una classifica per il giorno, la settimana e il mese.</p>
+  <h1 class="d-h1" id="rm-head" data-s="rm.play_with_friends">Gioca insieme</h1>
+  <p class="d-lede" id="rm-lede" data-s="rm.lede">Da 2 a 50 persone: amici, una classe, un team. Gli stessi giochi quotidiani, con una classifica per il giorno, la settimana e il mese.</p>
 
   <!-- the promise, high up, where a careful person lands: one line, with the full words one tap
        away under "?" and in the About sheet (the second round cut the paragraphs off the page) -->
@@ -102,11 +102,11 @@
 
 <dialog id="dlg-help" class="sheet" aria-labelledby="help-h">
   <div class="sheet-in">
-    <button class="sheet-x" type="button" data-close aria-label="Chiudi" data-s-aria-label="site.close">×</button>
+    <button class="chip round close" type="button" data-close aria-label="Chiudi" data-s-aria-label="site.close">×</button>
     <h2 id="help-h" data-s="rm.rooms">Stanze</h2>
-    <p data-s="rm.help_lede">Una stanza è fatta da 2 a 50 amici che giocano agli stessi piccoli giochi quotidiani. Un link ti fa entrare; ogni gioco quotidiano che finisci entra poi da solo nella classifica della stanza.</p>
+    <p data-s="rm.help_lede">Una stanza è fatta da 2 a 50 persone che giocano agli stessi piccoli giochi quotidiani. Un link ti fa entrare; ogni gioco quotidiano che finisci entra poi da solo nella classifica della stanza.</p>
     <h3 data-s="rm.help_key_h">Il link è la chiave</h3>
-    <p class="quiet" data-s="rm.help_key">Niente login, niente password: il codice della stanza è scelto a caso — troppi per essere indovinati, e il server rallenta chi ci prova — e viaggia dopo il <b>#</b>, che i browser non mandano mai ad altri siti. Chi ha il link è dentro, quindi mandalo solo agli amici che vuoi.</p>
+    <p class="quiet" data-s="rm.help_key">Niente login, niente password: il codice della stanza è scelto a caso — troppi per essere indovinati, e il server rallenta chi ci prova — e viaggia dopo il <b>#</b>, che i browser non mandano mai ad altri siti. Chi ha il link è dentro, quindi mandalo solo a chi vuoi.</p>
     <h3 data-s="rm.help_name_h">Il tuo nome e la tua faccia</h3>
     <p class="quiet" data-s="rm.help_name">Nessuno riceve un nome. La prima volta che serve, una finestra ti chiede come ti chiamano i tuoi amici; resta in questo browser e viene mandato con i tuoi punteggi. La tua faccia è un cerchio colorato disegnato a partire dal tuo nome — non si carica niente. Due membri di una stanza non possono avere lo stesso nome.</p>
     <h3 data-s="rm.help_crowns_h">Corone, giorno, settimana e mese</h3>
@@ -120,7 +120,7 @@
 
 <dialog id="dlg-sure" class="sheet rm-sure" aria-labelledby="sure-h">
   <div class="sheet-in">
-    <button class="sheet-x" type="button" data-close aria-label="Chiudi" data-s-aria-label="site.close">×</button>
+    <button class="chip round close" type="button" data-close aria-label="Chiudi" data-s-aria-label="site.close">×</button>
     <h2 id="sure-h" data-s="rm.sure_h">Confermi?</h2>
     <p id="sure-words"></p>
     <button class="rm-big rm-danger" id="sure-go" type="button" data-s="rm.yes">Sì</button>
@@ -128,9 +128,9 @@
   </div>
 </dialog>
 
-<script src="../../assets/js/turnsout.js?v=fcce2776e6"></script>
+<script src="../../assets/js/turnsout.js?v=e2f010a01d"></script>
 <script src="../../assets/js/duel.js?v=c4e6a61b81"></script>
-<script src="../../assets/js/rooms.js?v=ff958273b2"></script>
-<script src="../../room/room.js?v=a676065984"></script>
+<script src="../../assets/js/rooms.js?v=3b25a23a77"></script>
+<script src="../../room/room.js?v=99bd6ae88c"></script>
 </body>
 </html>

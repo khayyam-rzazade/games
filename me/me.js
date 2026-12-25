@@ -4,7 +4,7 @@
    A screen change slides (a still copy of the old screen leaves while the new one arrives; taps always reach the new one). Nothing
    here writes to a game's keys: restoring is A's apply(); the page only asks. The page never shows a score of the check-in anywhere
    but here, on the phone that holds it. */
-import { T, TD, initWords, setLang, LANGS, LANG, LOCALE, fmtN, fmtDay, monthName, whenDate, whenIso, fmtWhen } from './words.js';
+import { T, TD, initWords, setLang, LANGS, LANG, LOCALE, fmtN, fmtDay, fmtDate, monthName, whenDate, whenIso, fmtWhen } from './words.js';
 import * as api from './api.js';
 
 /* F, 8 Nov 2026: My Logicers is never shown inside another site's frame (its Delete for good and rename could be clicked
@@ -162,12 +162,13 @@ function infoLine(it, v) {
   if (v.stopped) return T('mine.stopped');
   if (!v.ok) return '';
   const bits = [];
-  if (it.kind === 'made') { bits.push(plural(v.plays, 'mine.plays1', 'mine.plays')); if (v.until) bits.push(T('mine.until', { date: fmtDay(String(v.until).slice(0, 10)) })); }
+  const until = fmtDate(v.until), kept = () => { if (until) bits.push(T('mine.until', { date: until })); };       // milliseconds from the live Worker, ISO text from the check-in's
+  if (it.kind === 'made') { bits.push(plural(v.plays, 'mine.plays1', 'mine.plays')); kept(); }
   if (it.kind === 'checkin') {
     if (v.live) bits.push(T('mine.live'));
     bits.push(plural(v.rounds, 'mine.rounds1', 'mine.rounds'));
     if (v.total) bits.push(plural(v.total, 'mine.people1', 'mine.people'));
-    if (v.until) bits.push(T('mine.until', { date: fmtDay(String(v.until).slice(0, 10)) }));
+    kept();
   }
   if (it.kind === 'howsure' || it.kind === 'findout') bits.push(v.live ? T('mine.live') + ' · ' + plural(v.players, 'mine.players1', 'mine.players') : T('mine.ended'));
   return bits.join(' · ');
@@ -228,6 +229,8 @@ function paintInfo(it, v) {
   card.classList.toggle('off', !!(v && (v.gone || v.stopped)));
   const acts = card.querySelector('.me-iacts'); if (acts) drawActs(it, acts, v);
 }
+/* a number with its word under it: one play is "Play" */
+const wordOf = (k, n) => T(n === 1 && (k === 'mine.n_games' || k === 'mine.n_plays' || k === 'mine.n_people') ? k + '1' : k);
 /* the three numbers on top: how many made games and groups, how many plays they had, how many check-ins they took */
 function totals(list) {
   let plays = 0, people = 0, known = false;
@@ -238,32 +241,40 @@ function paintTotals(list) {
   const box = document.querySelector('.me-mine .me-nums'); if (!box) return;
   const t = totals(list); if (!t.known) return;
   box.hidden = false;
-  const set = (i, v) => { const b = box.children[i] && box.children[i].querySelector('b'); if (b) b.textContent = fmtN(v); };
-  set(1, t.plays); set(2, t.people);
+  const set = (i, v, k) => { const b = box.children[i] && box.children[i].querySelector('b'); if (b) { b.textContent = fmtN(v); b.nextSibling.textContent = wordOf(k, v); } };
+  set(1, t.plays, 'mine.n_plays'); set(2, t.people, 'mine.n_people');
 }
 function mineCard(list, rooms) {
   const s = section(T('mine.h')); s.classList.add('me-mine', 'full');
   const made = list.filter((x) => x.kind === 'made').length, groups = list.filter((x) => x.kind === 'checkin').length;
   if (made || groups) {
     const t = totals(list), n = el('div', 'me-nums me-card me-tot'); n.hidden = !t.known;
-    [[made + groups, 'mine.n_games'], [t.plays, 'mine.n_plays'], [t.people, 'mine.n_people']].forEach(([v, k]) => { const d = el('div', 'me-num'); d.appendChild(el('b', null, fmtN(v || 0))); d.appendChild(el('span', null, T(k))); n.appendChild(d); });
+    [[made + groups, 'mine.n_games'], [t.plays, 'mine.n_plays'], [t.people, 'mine.n_people']].forEach(([v, k]) => { const d = el('div', 'me-num'); d.appendChild(el('b', null, fmtN(v || 0))); d.appendChild(el('span', null, wordOf(k, v))); n.appendChild(d); });
     s.appendChild(n);
   }
   if (list.length) { const ul = el('ul', 'me-items'); list.forEach((it) => ul.appendChild(mineItem(it))); s.appendChild(ul); }
   if (rooms.length) {
     const h = el('h3', 'me-h3', T('mine.rooms')); s.appendChild(h);
-    const c = el('div', 'me-card'), ul = el('ul', 'me-rows');
+    const c = el('div', 'me-card me-frooms'), ul = el('ul', 'me-rows');
     rooms.forEach((r) => {
       const li = el('li', 'me-row'), w = el('div', 'what');
       const ti = el('div', 'ti', r.label || T('mine.kind.room')); ti.dir = 'auto'; w.appendChild(ti);
       const m = el('div', 'meta'); m.appendChild(el('span', 'kind', T('mine.kind.room'))); w.appendChild(m); li.appendChild(w);
       const a = el('a', 'btn tint small', T('mine.open')); a.href = '../room/#r=' + r.code; li.appendChild(a);
-      ul.appendChild(li);
+      li.dataset.r = r.code; ul.appendChild(li);
     });
     c.appendChild(ul); s.appendChild(c);
+    setTimeout(() => checkRooms(rooms), 0);
   }
   if (list.length) setTimeout(() => loadInfo(list), 0);
   return s;
+}
+/* a room its maker deleted, or that nobody played in for 60 days, leaves the list by itself (24 Dec 2026: it stood there with "Open") */
+async function checkRooms(rooms) {
+  const gone = await api.goneRooms(rooms); if (!gone.length) return;
+  const box = document.querySelector('.me-frooms'); if (!box) return;
+  gone.forEach((c) => { const li = box.querySelector('[data-r="' + CSS.escape(c) + '"]'); if (li) li.remove(); });
+  if (!box.querySelector('.me-row')) { const h = box.previousElementSibling; if (h && h.classList.contains('me-h3')) h.remove(); box.remove(); }
 }
 function removeItem(it, close) {
   api.forget(it.kind, it.code); INFO.delete(mineKey(it));
@@ -360,12 +371,13 @@ function openResults(it) {
 /* ---------- Logicer Studio (8 Nov 2026, claude/studio-plan.md): "Games you made" and "Games by others" ----------
    The games this player made on by.logicers.com ride in the record as kind "studio" (id "<maker>/<game>", the edit key in the box); the maker's
    name and key come with the stats as `maker`. Each game is a card like the kits': its numbers from the Studio's Worker, Edit, Results (when the
-   maker keeps the answers), Share, and "…" for Remove and Delete for good. The status is "Listed" or "Not listed yet", and "Hidden by Logicers"
+   maker keeps the answers), Share, and "…" for Remove and Delete for good. The status is "Listed", "Not listed yet" (its maker asked for the list) or "Link only" (its maker did not), and "Hidden by Logicers"
    when the site hid it: the words approved and checked are never used. The games of others are small tiles with the player's streak in each. ---------- */
 const SINFO = new Map();          // kind:code -> { at, v }, asked at most once a minute
 let SRUN = 0;
 const studioOf = (s) => (Array.isArray(s.mine) ? s.mine : []).filter((x) => x.kind === 'studio');
-function studioBadge(v) { return v && v.gone ? 'mine.gone_s' : !v || !v.ok ? 'mine.kind.made' : v.hidden ? 'studio.hidden' : v.listed ? 'studio.listed' : 'studio.unlisted'; }
+function studioBadge(v) { return v && v.gone ? 'mine.gone_s' : !v || !v.ok ? 'mine.kind.made' : v.hidden ? 'studio.hidden' : v.listed ? 'studio.listed' : v.asked ? 'studio.unlisted' : 'studio.private'; }
+const studioMark = (v) => (v && v.ok ? (v.hidden ? 'hidden' : v.listed ? 'listed' : 'unlisted') : '');
 function studioLine(v) {
   if (!v) return '';
   if (v.gone) return T('mine.gone');
@@ -382,8 +394,13 @@ function studioTotals(list) {
 function paintStudioTotals(list) {
   const pl = document.querySelector('.me-studio .me-maker .pl'); if (!pl) return;
   const t = studioTotals(list); if (!t.known) return;
-  pl.hidden = false;
-  const b = pl.querySelector('b'); if (b) b.textContent = fmtN(t.plays);
+  pl.hidden = false; playsInto(pl, t.plays);
+}
+/* "12 plays", the number bold, as the language says it */
+function playsInto(node, n) {
+  const say = plural(n, 'mine.plays1', 'mine.plays'), num = fmtN(n), i = say.indexOf(num); node.replaceChildren();
+  if (i < 0) { node.textContent = say; return; }
+  node.append(say.slice(0, i), el('b', null, num), say.slice(i + num.length));
 }
 function makerRow(m, list) {
   /* F, 8 Nov 2026: one header row across the grid: the maker, the totals as quiet text, Edit (no stack of cards first) */
@@ -392,8 +409,8 @@ function makerRow(m, list) {
   const a = el('a', 'mk', m ? (m.name || m.slug) : ''); if (m) { a.href = api.studioMakerLink(m.slug); a.dir = 'auto'; w.appendChild(a); }
   if (list && list.length) {
     const t = studioTotals(list), line = el('p', 'tot');
-    line.appendChild(el('span', null, fmtN(list.length) + ' ' + T('studio.n_games').toLowerCase()));
-    const pl = el('span', 'pl'); pl.hidden = !t.known; pl.appendChild(el('b', null, fmtN(t.plays))); pl.appendChild(document.createTextNode(' ' + T('studio.n_plays').toLowerCase()));
+    line.appendChild(el('span', null, plural(list.length, 'studio.games1', 'studio.games')));
+    const pl = el('span', 'pl'); pl.hidden = !t.known; playsInto(pl, t.plays);
     line.appendChild(pl); w.appendChild(line);
   }
   row.appendChild(w);
@@ -404,7 +421,7 @@ function studioItem(it) {
   const k = mineKey(it), card = el('li', 'me-card me-item'); card.dataset.k = k;
   const cached = SINFO.get(k), v = cached && cached.v;
   const top = el('div', 'me-itop');
-  const badge = el('span', 'kind st'); badge.dataset.st = v && v.ok ? (v.hidden ? 'hidden' : v.listed ? 'listed' : 'unlisted') : ''; badge.textContent = T(studioBadge(v)); top.appendChild(badge);
+  const badge = el('span', 'kind st'); badge.dataset.st = studioMark(v); badge.textContent = T(studioBadge(v)); top.appendChild(badge);
   const more = el('button', 'chip round me-more'); more.type = 'button'; more.setAttribute('aria-label', T('mine.more'));
   more.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4.5" cy="10" r="1.7"/><circle cx="10" cy="10" r="1.7"/><circle cx="15.5" cy="10" r="1.7"/></svg>';
   more.addEventListener('click', () => openStudioMore(it));
@@ -429,7 +446,7 @@ function drawStudioActs(it, acts, v) {
 }
 function paintStudio(it, v) {
   const card = document.querySelector('.me-item[data-k="' + CSS.escape(mineKey(it)) + '"]'); if (!card) return;
-  const b = card.querySelector('.kind'); if (b) { b.textContent = T(studioBadge(v)); b.dataset.st = v && v.ok ? (v.hidden ? 'hidden' : v.listed ? 'listed' : 'unlisted') : ''; }
+  const b = card.querySelector('.kind'); if (b) { b.textContent = T(studioBadge(v)); b.dataset.st = studioMark(v); }
   const n = card.querySelector('.me-inum'); if (n) { n.textContent = studioLine(v); n.hidden = !n.textContent; }
   if (v && v.ok && v.title && !it.title) { const ti = card.querySelector('.ti'); if (ti) ti.textContent = v.title; }
   card.classList.toggle('off', !!(v && v.gone));

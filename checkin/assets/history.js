@@ -2,14 +2,13 @@
    Every round of one room, newest first: the group score by round, and for each round the same pictures as the reveal
    (only from 10 people), the sides, and the lever the host chose. Group totals only; the server keeps nothing per person.
    Motion (5 Nov 2026): the page enters, the rounds' columns rise, the rounds enter one after another, one --m-step apart. */
-import { el, T, fmt, api, gone, wrongKey, hostKeyOf, initStrings, langChip, howSheet, smallPrint, wireDialogs, ROOT, locale } from './core.js';
+import { el, T, fmt, api, gone, wrongKey, hideHostKey, hostKeyHere, keyLink, hostKeyOf, initStrings, langChip, howSheet, smallPrint, wireDialogs, ROOT, locale } from './core.js';
 import { trend } from './charts.js';
 import { groupNode } from './group.js';
 import { screenIn, show, ms } from './motion.js';
 
 const root = document.getElementById('ck');
 const keyFromHash = () => hostKeyOf(location.hash.slice(1));
-const hostUrl = (k) => new URL('host/#' + k, ROOT).href;
 
 function mount(node) { root.textContent = ''; root.appendChild(node); wireDialogs(node); window.scrollTo({ top: 0, behavior: 'instant' }); screenIn(node); }
 function msg(text, k) {
@@ -25,7 +24,7 @@ async function load(k) {
   if (!r.ok) return gone(r) || wrongKey(r) ? msg(T('host.not_found')) : msg(T('host.error'), k);
   const list = (r.rounds || []).slice().sort((a, b) => a.n - b.n);
   const w = el('section', 'ck-screen ck-hostscreen');
-  const back = el('a', 'ck-link ck-toplink', '‹ ' + T('history.back')); back.href = hostUrl(k); w.appendChild(back);
+  const back = el('a', 'ck-link ck-toplink', '‹ ' + T('history.back')); keyLink(back, new URL('host/', ROOT).href, k); w.appendChild(back);
   w.appendChild(el('h1', 'ck-title', T('history.title')));
   if (!list.length) { w.appendChild(el('p', 'ck-lede', T('history.empty'))); mount(w); return; }
   const c0 = el('section', 'ck-card');
@@ -56,7 +55,7 @@ async function load(k) {
   document.getElementById('ck-namechip').textContent = T('app.chip');
   document.body.classList.add('ck-wide');
   langChip(); howSheet(); smallPrint(); wireDialogs(document);
-  const k = keyFromHash();
-  if (k) load(k); else msg(T('host.not_found'));
+  const k = hostKeyHere();
+  if (k) { hideHostKey(k); load(k); } else msg(T('host.not_found'));
   window.addEventListener('hashchange', () => { const k2 = keyFromHash(); if (k2) load(k2); });
 })().catch((e) => { root.textContent = ''; root.appendChild(el('p', 'ck-lede', 'Could not start. ' + (e && e.message ? e.message : ''))); });

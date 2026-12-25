@@ -729,7 +729,7 @@
       var room = window.innerHeight - 76;                     // the bar to the next game and its shadow: the last 76 pixels (as t_energy.py measures)
       var over = lowest() - room;
       if (over <= 0) return;
-      if (G.tuck === false) { row.classList.add("tight"); row.style.marginTop = "6px"; return; }
+      if (G.tuck === false) { row.classList.add("tight"); row.style.marginTop = "12px"; return; }
       var base = parseFloat(window.getComputedStyle(row).marginTop) || 0;
       var tuck = Math.min(over, base + Math.round(row.offsetHeight * (G.tuckMax || 0)));
       row.style.marginTop = (base - tuck) + "px";

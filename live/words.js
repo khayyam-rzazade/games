@@ -238,7 +238,7 @@ window.LIVE_WORDS = {
     saveRes: "Salva i risultati", saveResP: "Salvali prima di andare avanti.", hostSaves: "Chi conduce può salvare i nomi e le risposte.", resPlace: "Posto", resPts: "Punti", resRight: "Giuste", resOf: "Domande",
     /* the host's setup screen (30 Oct 2026): the host's own language, the site's pick; the questions of Logicers' own sets stay English */
     suPlayLive: "Gioca dal vivo", suTitle: "Conduci How Sure? | Logicers", suPick: "Scegli un set", suSets: "Set di domande",
-    suPlaying: "Gioco anch'io", suTimer: "Timer", suOff: "Off", suSec: "%d s", suPractice: "Prima una domanda di prova", suMore: "Altre impostazioni",
+    suPlaying: "Gioco anch'io", suTimer: "Timer", suOff: "No", suSec: "%d s", suPractice: "Prima una domanda di prova", suMore: "Altre impostazioni",
     suQuestions: "Domande", suOrder: "Ordine", suAsSet: "Come nel set", suShuffled: "Mescolate", suNames: "Nomi", suTyped: "Scritti",
     suPicked: "Scelti", suWho: "Chi gioca", suPlayers: "Giocatori", suTeams: "Squadre", suStandings: "Classifica dopo ogni domanda",
     suAwards: "Premi alla fine",

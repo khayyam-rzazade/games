@@ -35,9 +35,9 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=8975c19930">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Logicers">
-<link rel="stylesheet" href="assets/css/logicers.css?v=5f59b11a33">
+<link rel="stylesheet" href="assets/css/logicers.css?v=a4fe7eec46">
 <link rel="stylesheet" href="assets/css/wall.css?v=1ad35f3986">
-<script src="assets/lang/en.js?v=5adf63d45e"></script>
+<script src="assets/lang/en.js?v=16ae3764c9"></script>
 <script src="assets/js/lang.js?v=c578efb5f2"></script>
 <style>
 /* The home's first screen and the calm part under it are in assets/css/wall.css and logicers.css since 23 Dec 2026 (the wall of twelve).
@@ -135,8 +135,6 @@ html[lang="en"] .lg-line a[hreflang="en"], html[lang="it"] .lg-line a[hreflang="
 .bo-list .rooms-item:focus-visible { outline: 3px solid #2D4FC4; outline-offset: 2px; }
 .bo-list .rooms-item:active { transform: scale(.99); }
 .bo-list .rooms-text { flex: 1; }
-.bo-list .rooms-text span.bo-en { margin-top: 5px; font-size: 0.8rem; font-weight: 500; }
-html[lang="en"] .bo-list .bo-en { display: none; }
 #dlg-build .close { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
 @media (prefers-color-scheme: dark) { .bo-list .rooms-item:focus-visible { outline-color: #9DB2FF; } }
 @media (prefers-reduced-motion: reduce) { .bo-list .rooms-item, .bo-list .rooms-item:active { transition: none; transform: none; } }
@@ -197,8 +195,6 @@ body.home .foot-note .foot-games { padding: 0 22px; text-decoration: none; color
 .xp-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .xp-t b { font-weight: 700; font-size: .98rem; line-height: 1.2; overflow-wrap: anywhere; }
 .xp-t span { color: var(--soft); font-size: .84rem; line-height: 1.3; }
-.xp-t .bo-en { margin-top: 2px; font-size: .78rem; }
-html[lang="en"] .xp-t .bo-en { display: none; }
 .xp-t .xp-n { margin-top: 1px; font-size: .8rem; font-weight: 700; }
 .xp-chev { flex: none; width: 12px; height: 12px; fill: none; stroke: var(--soft); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .xp-rooms .gameroom { margin: 0; padding: 10px 12px; border-radius: 14px; box-shadow: none; }
@@ -542,7 +538,7 @@ html[lang="en"] .xp-t .bo-en { display: none; }
       <div class="xp-head"><span class="xp-ic" aria-hidden="true"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M7 3v8M3 7h8"/></svg></span><span><h3 id="xp-build-h"><span data-s="home.build_own">Build your own</span><span class="xp-new" data-s="site.new">New</span></h3><span class="xp-line" data-s="home.build_line">Make your own questions.</span></span></div>
       <div class="xp-rows">
       <a class="xp-row" data-row="daily" href="https://by.logicers.com/new/?lang=en" data-s-href="home.build_daily_href"><span class="xp-ri" aria-hidden="true"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 3.4h8a1 1 0 0 1 1 1v6.6a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4.4a1 1 0 0 1 1-1zM2 6.2h10M4.8 2v2.4M9.2 2v2.4"/></svg></span><span class="xp-t"><b data-s="home.build_daily">Daily questions</b><span data-s="home.build_daily_sub">One a day, for your class or team</span></span><svg class="xp-chev" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-      <a class="xp-row" data-row="live" href="live/build/"><span class="xp-ri" aria-hidden="true"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4.6 3v8l6.4-4z"/></svg></span><span class="xp-t"><b data-s="home.build_live">Live quiz</b><span data-s="home.build_live_sub">Everyone answers together</span><span class="bo-en" data-s="lang.english_only">This page is in English only for now.</span></span><svg class="xp-chev" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <a class="xp-row" data-row="live" href="live/build/"><span class="xp-ri" aria-hidden="true"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4.6 3v8l6.4-4z"/></svg></span><span class="xp-t"><b data-s="home.build_live">Live quiz</b><span data-s="home.build_live_sub">Everyone answers together</span></span><svg class="xp-chev" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
     </section>
     <section class="xp-pan xp-join" id="xp-join" aria-labelledby="xp-join-h">
@@ -633,7 +629,7 @@ html[lang="en"] .xp-t .bo-en { display: none; }
     <figure class="about-duel"><div id="about-duel-card"></div><figcaption class="duel-say" data-s="home.duel_caption">This is what your friend sees.</figcaption></figure>
     <div id="about-rooms" hidden>
     <h3 data-s="home.rooms_h">Rooms</h3>
-    <p class="quiet" data-s="home.rooms_lede">A room is 2 to 50 friends with a shared table. When a member finishes a daily game, their phone sends the game, score, guess, day and chosen name to our small server. Nothing at all for anyone in no room. We keep this month and the last. A room nobody plays in for 60 days is deleted. Leaving deletes everything of yours, and the room's maker can delete the room. <a href="room/">Make or join a room</a>.</p>
+    <p class="quiet" data-s="home.rooms_lede">A room is 2 to 50 people with a shared table. When a member finishes a daily game, their phone sends the game, score, guess, day and chosen name to our small server. Nothing at all for anyone in no room. We keep this month and the last. A room nobody plays in for 60 days is deleted. Leaving deletes everything of yours, and the room's maker can delete the room. <a href="room/">Make or join a room</a>.</p>
     </div>
     <h3 data-s="home.world_h">The world's counts</h3>
     <p class="quiet" data-s="home.world_lede">"The world today" compares you with your continent and country, and the <a href="world/">World table</a> ranks countries. Each finished daily game sends the game, how far off you were and, for one-number games, your guess to our small server. It reads your country from your connection and keeps only counts: no address, nothing that identifies you, a guess only as an average of two or more. Counts are deleted after 75 days. You can leave your results out under the <b>?</b> on the World table page.</p>
@@ -647,7 +643,7 @@ html[lang="en"] .xp-t .bo-en { display: none; }
   </div>
 </dialog>
 
-<script src="assets/js/turnsout.js?v=fcce2776e6"></script>
+<script src="assets/js/turnsout.js?v=e2f010a01d"></script>
 <script src="assets/js/wall.js?v=b6236fd4d0"></script>
 <script src="assets/js/twelve.js?v=176db89b83"></script>
 <script>
@@ -684,7 +680,7 @@ html[lang="en"] .xp-t .bo-en { display: none; }
 <script src="out-of-24/puzzles.js"></script>
 <script src="same-energy/puzzles.js"></script>
 <script src="assets/js/duel.js?v=c4e6a61b81"></script>
-<script src="assets/js/rooms.js?v=ff958273b2"></script>
+<script src="assets/js/rooms.js?v=3b25a23a77"></script>
 <script src="assets/js/points.js?v=aa9c049981"></script>
 <script src="assets/js/world.js?v=f6da76fc5d"></script>
 <script src="assets/js/said.js?v=5d6cde48e4"></script>

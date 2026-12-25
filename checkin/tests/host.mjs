@@ -19,8 +19,12 @@ for (const view of VIEWS) for (const scheme of ['light', 'dark']) {
   await shot(page, `${tag}-front`);
   await page.click('#ck-make');
   await page.waitForSelector('.ck-joincard');
-  const hash = await page.evaluate(() => location.hash.slice(1));
-  ok(/^[BCDFGHJKMNPQRSTVWXZ]{6}[0-9a-f]{32}$/.test(hash), `${tag} host key in the address: ${hash}`);
+  const hash = await page.evaluate(() => JSON.parse(localStorage.getItem('lg.checkin.v1')).hosts.slice(-1)[0].key);
+  ok(/^[BCDFGHJKMNPQRSTVWXZ]{6}[0-9a-f]{32}$/.test(hash), `${tag} host key kept: ${hash}`);
+  /* the page stands on a projector: the key is neither in the address nor on the page (24 Dec 2026) */
+  const secret = async (at) => ok(await page.evaluate((k) => !location.href.includes(k) && !document.documentElement.outerHTML.includes(k.slice(6)), hash), `${tag} the host key is not to be seen: ${at}`);
+  await secret('lobby');
+  await page.reload(); await page.waitForSelector('.ck-joincard'); ok(true, `${tag} a reload opens the room again`); await secret('after a reload');
   const code = (await page.$$eval('.ck-codeshow i', (n) => n.map((x) => x.textContent).join('')));
   ok(/^[A-Z]{6}$/.test(code), `${tag} code shown: ${code}`);
   ok(!!(await page.$('.ck-qr')), `${tag} qr drawn`);
@@ -32,6 +36,10 @@ for (const view of VIEWS) for (const scheme of ['light', 'dark']) {
   await page.click('.ck-linkrow .chip >> nth=0'); await sleep(250);
   ok((await page.textContent('.ck-linkrow .chip >> nth=0')) === W('host.copied'), `${tag} copied label`);
   ok((await page.evaluate(() => navigator.clipboard.readText())).includes('/room/#' + code), `${tag} clipboard has join link`);
+
+  await page.click('#ck-copy-host'); await sleep(250);
+  ok((await page.textContent('#ck-copy-host')) === W('host.copied') && (await page.evaluate(() => navigator.clipboard.readText())).endsWith('/checkin/host/#' + hash), `${tag} the host link is copied`);
+  await secret('copied');
 
   /* split by a preset (the split sits behind its link) */
   ok(!(await page.$('.ck-presets')), `${tag} split closed until asked`);
@@ -49,6 +57,8 @@ for (const view of VIEWS) for (const scheme of ['light', 'dark']) {
   await page.click('#ck-live');
   await page.waitForSelector('#ck-reveal');
   ok(await page.locator('.ck-ring').count() === 1, `${tag} ring in play`);
+  ok((await page.$('.ck-joincard .ck-qr')) && (await page.$$eval('.ck-joincard .ck-codeshow i', (n) => n.map((x) => x.textContent).join(''))) === code, `${tag} code and QR stay for whoever comes late`);
+  { const o = await overflowX(page); ok(!o.length, `${tag} play overflow ${JSON.stringify(o)}`); }
   await post('/__fill', { code, n: 6, sides: true, lean: 0 });
   await page.waitForFunction(() => document.querySelector('.ck-ring-n b')?.textContent === '6', null, { timeout: 8000 });
   ok(!(await page.locator('.ck-start + .ck-small').isHidden()), `${tag} under-10 note visible`);
@@ -62,7 +72,9 @@ for (const view of VIEWS) for (const scheme of ['light', 'dark']) {
   ok((await page.$$('.ck-hostacts .btn')).length >= 2, `${tag} actions after reveal`);
 
   /* round 2: open, 24 phones in two sides (the release rule wants 10 on each) */
-  await page.click('#ck-next'); await page.waitForSelector('#next-yes'); await page.click('#next-yes');
+  await page.click('#ck-next'); await page.waitForSelector('#next-yes');
+  ok((await page.textContent('#dlg-next .actions [data-close]')) === W('host.next_no') && (await page.textContent('#dlg-next .close')) === '×', `${tag} the sure-sheet's two buttons and its x`);
+  await page.click('#next-yes');
   await page.waitForSelector('#ck-open');
   await page.click('#ck-open');
   await page.waitForSelector('#ck-reveal');
@@ -108,12 +120,14 @@ for (const view of VIEWS) for (const scheme of ['light', 'dark']) {
   const o3 = await overflowX(page); ok(!o3.length, `${tag} history overflow ${JSON.stringify(o3)}`);
   await shot(page, `${tag}-history`, { full: true });
   { const holes = await noHoles(page); ok(!holes.length, `${tag} words with holes: ${holes}`); }
+  await secret('the rounds'); await page.reload(); await page.waitForSelector('.ck-hround');
   await page.click('.ck-toplink');
-  await page.waitForSelector('.ck-hostscreen');
+  await page.waitForSelector('.ck-hostscreen .ck-hostacts'); await secret('back from the rounds');
+  await page.goBack(); await page.waitForSelector('.ck-hround'); await page.goForward(); await page.waitForSelector('.ck-hostscreen .ck-hostacts');
 
   /* the host link survives a reload and the room can be found again from the front */
   await page.reload(); await page.waitForSelector('.ck-hostscreen .ck-hostacts, .ck-hostscreen .ck-grid', { timeout: 8000 });
-  await page.goto('http://127.0.0.1:4180/checkin/host/'); await page.waitForSelector('.ck-mode');
+  await page.goto('http://127.0.0.1:4180/checkin/'); await page.goto('http://127.0.0.1:4180/checkin/host/'); await page.waitForSelector('.ck-mode');
   ok((await page.textContent('.ck-mode b')) === code, `${tag} saved room listed on the front`);
   await shot(page, `${tag}-front-saved`);
 
@@ -121,9 +135,13 @@ for (const view of VIEWS) for (const scheme of ['light', 'dark']) {
   await page.click('.ck-mode'); await page.waitForSelector('#ck-close');
   await page.click('#ck-close'); await page.waitForSelector('#close-yes');
   await shot(page, `${tag}-close-sheet`);
+  ok((await page.textContent('#dlg-close .actions [data-close]')) === W('host.close_no') && (await page.textContent('#dlg-close .close')) === '×', `${tag} "Keep open" is on its button, the x is an x`);
+  await page.click('#dlg-close .actions [data-close]'); await sleep(400); ok(!(await page.$('#dlg-close[open]')), `${tag} "Keep open" keeps it open`);
+  await page.click('#ck-close'); await page.waitForSelector('#close-yes');
   await page.click('#close-yes');
   await page.waitForFunction((t) => document.body.innerText.includes(t), W('host.closed'), { timeout: 8000 });
   ok(!(await page.$('#ck-next')), `${tag} no next round when closed`);
+  ok(!(await page.$('.ck-hostbar .ck-badge')), `${tag} a closed room is not "Live", nobody is "here"`); ok(await page.$('#ck-copy-host'), `${tag} its link can still be copied`);
   await shot(page, `${tag}-closed`);
 
   /* an unknown host link */

@@ -718,7 +718,9 @@ body.game { background: var(--tint); }
 
 /* ---- the result stamp at every reveal (11 Oct 2026; drawn by TO.stamp in turnsout.js) ----
    White, in the game's own colour, slightly turned like a rubber stamp; never red or green. */
-.vstamp-row { flex-basis: 100%; width: 100%; margin: 12px 0 12px; max-width: 100%; overflow: clip; }   /* the top margin is the room the turned stamp's right end rises into; the clip keeps the landing stamp from widening the page for a moment on Android (19 Oct 2026) */
+/* the top margin is the room the turned stamp's right end rises into; the clip keeps the landing stamp from widening the page for a moment on Android
+   (19 Oct 2026). Sideways only, and with 14 px on the left: clipped all round, every game's stamp lost its upper edge and its round left end (24 Dec 2026) */
+.vstamp-row { --vl: 14px; box-sizing: border-box; flex: none; width: calc(100% + var(--vl)); max-width: none; margin: 12px 0 12px calc(-1 * var(--vl)); padding-left: var(--vl); overflow-x: clip; overflow-y: visible; }
 .vstamp { appearance: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 13px; max-width: 100%;
   margin-left: -2px; padding: 8px 22px 8px 8px; background: #fff; color: var(--c); border-radius: 999px; text-align: left;
   transform: rotate(-3deg); transform-origin: left center; box-shadow: 0 10px 24px rgba(10, 12, 30, .24);
@@ -740,7 +742,8 @@ body.game { background: var(--tint); }
 /* a game whose picture scales gives the stamp its room (100 of Us's crowd, Long Lost Cousin's animal) */
 body.stamped { --stamp-room: 4.4rem; }
 /* the smaller stamp, for the shortest screens (TO.stamp measures and chooses it) */
-.vstamp-row.tight { margin: 8px 0 2px; }
+body[data-g="call"] .vstamp-row { margin-top: 20px; }   /* Your Call's white choice stands right above: the white stamp keeps clear of it (24 Dec 2026) */
+.vstamp-row.tight { margin: 8px 0 2px calc(-1 * var(--vl)); }
 .vstamp-row.tight .vstamp { gap: 8px; padding: 3px 13px 3px 3px; }
 .vstamp-row.tight .vstamp-icon { width: 34px; height: 34px; }
 .vstamp-row.tight .vstamp-icon svg { width: 20px; height: 20px; }
@@ -752,7 +755,7 @@ body.stamped { --stamp-room: 4.4rem; }
   .vstamp-icon svg { width: 26px; height: 26px; }
   .vstamp-word { font-size: 1.6rem; }
   .vstamp-note { font-size: 0.72rem; margin-top: 3px; }
-  .vstamp-row { margin: 9px 0 8px; }
+  .vstamp-row { margin: 9px 0 8px calc(-1 * var(--vl)); }
 }
 @media (prefers-color-scheme: dark) {
   /* at night the panel is dark and the game colours are bright: the stamp turns over, the game's

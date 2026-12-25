@@ -171,6 +171,7 @@
     code: function (c) { return get("/code/" + seg(c)); },
     makerNew: function (o) { return post("/maker/new", o); },
     makerGet: function (key) { return post("/maker/get", { key: key }); },
+    makerDelete: function (key) { return post("/maker/delete", { key: key }); },
     gameNew: function (o) { return post("/game/new", o); },
     gameSave: function (o) { return post("/game/save", o); },
     /* the editor's key: the game's edit key (a string), or { maker_key, game } when only the maker key is kept in this

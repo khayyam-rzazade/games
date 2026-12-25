@@ -485,6 +485,11 @@ html:has(body.st-embed) { background: var(--bg); }
 
 /* ---------- F, 8 Nov 2026: the editor ---------- */
 .ed-dock .btn.is-clean { background: transparent; color: var(--soft); box-shadow: inset 0 0 0 1.5px var(--line); }
+.ed-delname[hidden] { display: none !important; }
+/* the front page while the list has no game: the six templates */
+.st-front { margin-top: 26px; }
+.st-front .ed-tpls { margin-top: 10px; }
+.st-front .ed-tpl { text-decoration: none; }
 .st-danger-ghost, .ed-del.st-danger-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px;
   border-radius: 999px; background: transparent; color: var(--bad, #B3261E); font-weight: 700; text-decoration: none;
   box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--bad, #B3261E) 32%, transparent); }

@@ -436,6 +436,8 @@ body[data-g="findout"] > :is(.bar, .fo-main, noscript) { width: 100%; }   /* as 
 .fo-roomjoin b { display: block; font-family: var(--display); font-weight: 800; font-size: 1.1rem; margin-bottom: 8px; }
 .fo-roomjoin .fo-codeform { display: flex; gap: 8px; }
 .fo-roomjoin .fo-search { flex: 1; text-transform: uppercase; letter-spacing: .12em; font-weight: 800; }
+.fo-roomjoin .fo-codeform .btn { flex: none; min-width: 0; padding-inline: 22px; }
+.fo-codeform .fo-search::placeholder { text-transform: none; letter-spacing: 0; font-weight: 600; font-size: 1rem; }
 .onward-next.held { opacity: .55; pointer-events: none; }
 .fo-host .fo-host-top { text-align: center; }
 .fo-codeshow { display: flex; justify-content: center; gap: 8px; margin: 10px 0; }
@@ -447,6 +449,12 @@ body[data-g="findout"] > :is(.bar, .fo-main, noscript) { width: 100%; }   /* as 
 .fo-qr { display: block; width: min(60vw, 320px); margin: 0 auto; border-radius: 16px; box-shadow: var(--shadow); }
 .fo-host-count { font-family: var(--display); font-weight: 800; font-size: clamp(1.6rem, 5vw, 2.6rem); letter-spacing: -0.03em; margin: 0; text-align: center; }
 .fo-host .fo-actions { margin-top: 14px; }
+.fo-linkrow { min-width: 0; display: flex; gap: 8px; align-items: center; margin-top: 10px; }
+.fo-linkrow code { flex: 1; min-width: 0; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--ink) 7%, var(--card)); font: 600 0.82rem/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fo-linkrow .chip { flex: none; height: 40px; }
+.fo-late { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 24px; margin-top: 22px; }
+.fo-late .fo-qr { flex: none; width: 180px; margin: 0; }
+.fo-late > div { flex: 1 1 240px; min-width: 0; }
 .fo-roompic { margin-top: 14px; }
 .fo-roompic .fo-curve { margin-top: 0; }
 .fo-roomcurve { width: 100%; height: 160px; display: block; }
@@ -457,6 +465,7 @@ body[data-g="findout"] > :is(.bar, .fo-main, noscript) { width: 100%; }   /* as 
 @media (min-width: 960px) {
   .fo-host-two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .fo-host .fo-title { font-size: 2.6rem; }
+  .fo-host .fo-late .fo-codeshow.small i { font-size: 2.4rem; padding: 8px 12px; }
   .fo-roomcurve { height: 260px; }
   .fo-bandbar { height: 44px; }
   .fo-bandbar span { font-size: 1.1rem; }

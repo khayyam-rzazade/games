@@ -141,6 +141,7 @@ function head(ph) {
   const top = el('div', 'ck-roomhead');
   const meta = el('p', 'meta'); meta.appendChild(el('b', '', T('app.chip'))); meta.appendChild(document.createTextNode(T('room.round', { n: rno() })));
   top.appendChild(meta);
+  if (ph === 'closed') return top;                           /* nobody is in a closed room */
   const here = el('span', 'ck-badge', ''); hereTo(here, state.joined || 0); parts.here = here; top.appendChild(here);
   pulse(here, ph === 'lobby');                               /* waiting for the host: a soft pulse until the round starts */
   return top;

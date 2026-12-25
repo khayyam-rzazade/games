@@ -436,6 +436,14 @@ body[data-g="checkin"] > :is(.bar, .ck-main, .ck-foot, noscript) { width: 100%; 
 .ck-linkrow { min-width: 0; display: flex; gap: 8px; align-items: center; margin-top: 8px; }
 .ck-linkrow code { flex: 1; min-width: 0; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--ink) 7%, var(--card)); font: 600 0.82rem/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ck-linkrow .chip { flex: none; height: 40px; }
+.ck-hostrow { flex-wrap: wrap; }
+.ck-wait .ck-sideNow { margin-bottom: 14px; }
+.ck-wait .ck-start ~ #ck-close { margin-top: 12px; }
+.ck-hostrow code { flex: 1 1 100%; white-space: normal; overflow-wrap: anywhere; }
+/* the code and the QR of a round that runs: for whoever comes late */
+.ck-host-late { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 24px; }
+.ck-host-late .ck-qr { flex: none; width: 200px; margin: 0; }
+.ck-host-late > div { flex: 1 1 260px; min-width: 0; }
 .ck-modes { display: grid; gap: 10px; margin-top: 14px; }
 .ck-mode { appearance: none; border: 0; text-align: left; padding: 16px 18px; border-radius: 22px; background: var(--card); box-shadow: var(--shadow); color: var(--ink); cursor: pointer; display: block; width: 100%; -webkit-tap-highlight-color: transparent; }
 .ck-mode b { display: block; font-family: var(--display); font-weight: 800; font-size: 1.3rem; letter-spacing: -0.03em; }

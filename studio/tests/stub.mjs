@@ -141,6 +141,10 @@ export function startStudio({ root, port = 0, today }) {
           const mk = Object.values(db.makers).find((x) => x.key === b.key); if (!mk) return send(res, 403, { e: "bad_key" });
           return send(res, 200, { ok: true, maker: { slug: mk.slug, name: mk.name }, games: mk.games.map((s) => db.games[mk.slug + "/" + s]).filter(Boolean).map((g) => metaOf(db, g)) });
         }
+        if (p === "/maker/delete") {
+          const mk = Object.values(db.makers).find((x) => x.key === b.key); if (!mk) return send(res, 403, { e: "key" });
+          mk.games.forEach((x) => { delete db.games[mk.slug + "/" + x]; }); delete db.makers[mk.slug]; return send(res, 200, { ok: true });
+        }
         if (p === "/game/new") {
           const mk = Object.values(db.makers).find((x) => x.key === b.maker_key); if (!mk) return send(res, 403, { e: "bad_key" });
           if (mk.blocked) return send(res, 403, { e: "blocked" });

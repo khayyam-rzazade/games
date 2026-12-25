@@ -37,10 +37,10 @@
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=8975c19930">
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Logicers">
-<link rel="stylesheet" href="../assets/css/logicers.css?v=5f59b11a33">
-<script src="../assets/lang/en.js?v=5adf63d45e"></script>
+<link rel="stylesheet" href="../assets/css/logicers.css?v=a4fe7eec46">
+<script src="../assets/lang/en.js?v=16ae3764c9"></script>
 <script src="../assets/js/lang.js?v=c578efb5f2"></script>
-<link rel="stylesheet" href="room.css?v=bd9537a1ed">
+<link rel="stylesheet" href="room.css?v=eb7c9e2cef">
 </head>
 <body class="game d-page" data-g="room">
 
@@ -55,8 +55,8 @@
 <main class="wrap d-wrap rm-wrap" id="app">
   <p class="meta"><b data-s="rm.rooms">Rooms</b> <span id="rm-date"></span></p>
 
-  <h1 class="d-h1" id="rm-head" data-s="rm.play_with_friends">Play with your friends</h1>
-  <p class="d-lede" id="rm-lede" data-s="rm.lede">A room is 2 to 50 friends playing the same daily games, with a table for the day, the week and the month.</p>
+  <h1 class="d-h1" id="rm-head" data-s="rm.play_with_friends">Play together</h1>
+  <p class="d-lede" id="rm-lede" data-s="rm.lede">2 to 50 people: friends, a class, a team. The same daily games, with a table for the day, the week and the month.</p>
 
   <!-- the promise, high up, where a careful person lands: one line, with the full words one tap
        away under "?" and in the About sheet (the second round cut the paragraphs off the page) -->
@@ -101,11 +101,11 @@
 
 <dialog id="dlg-help" class="sheet" aria-labelledby="help-h">
   <div class="sheet-in">
-    <button class="sheet-x" type="button" data-close aria-label="Close" data-s-aria-label="site.close">×</button>
+    <button class="chip round close" type="button" data-close aria-label="Close" data-s-aria-label="site.close">×</button>
     <h2 id="help-h" data-s="rm.rooms">Rooms</h2>
-    <p data-s="rm.help_lede">A room is 2 to 50 friends playing the same small daily games. One link makes you a member; every daily game you finish then joins the room's board by itself.</p>
+    <p data-s="rm.help_lede">A room is 2 to 50 people playing the same small daily games. One link makes you a member; every daily game you finish then joins the room's board by itself.</p>
     <h3 data-s="rm.help_key_h">The link is the key</h3>
-    <p class="quiet" data-s="rm.help_key">No login, no password: the room's code is drawn at random — far too many to guess, and the server slows anyone who tries — and rides after the <b>#</b>, which browsers never send to other sites. Whoever has the link is in, so share it only with the friends you mean.</p>
+    <p class="quiet" data-s="rm.help_key">No login, no password: the room's code is drawn at random — far too many to guess, and the server slows anyone who tries — and rides after the <b>#</b>, which browsers never send to other sites. Whoever has the link is in, so share it only with the people you want in.</p>
     <h3 data-s="rm.help_name_h">Your name and your face</h3>
     <p class="quiet" data-s="rm.help_name">Nobody is given a name. The first time one is needed a window asks what your friends call you; it is kept in this browser and sent with your scores. Your face is a coloured circle drawn from your name — nothing is uploaded. Two members of one room cannot share a name.</p>
     <h3 data-s="rm.help_crowns_h">Crowns, the day, the week and the month</h3>
@@ -119,7 +119,7 @@
 
 <dialog id="dlg-sure" class="sheet rm-sure" aria-labelledby="sure-h">
   <div class="sheet-in">
-    <button class="sheet-x" type="button" data-close aria-label="Close" data-s-aria-label="site.close">×</button>
+    <button class="chip round close" type="button" data-close aria-label="Close" data-s-aria-label="site.close">×</button>
     <h2 id="sure-h" data-s="rm.sure_h">Are you sure?</h2>
     <p id="sure-words"></p>
     <button class="rm-big rm-danger" id="sure-go" type="button" data-s="rm.yes">Yes</button>
@@ -127,9 +127,9 @@
   </div>
 </dialog>
 
-<script src="../assets/js/turnsout.js?v=fcce2776e6"></script>
+<script src="../assets/js/turnsout.js?v=e2f010a01d"></script>
 <script src="../assets/js/duel.js?v=c4e6a61b81"></script>
-<script src="../assets/js/rooms.js?v=ff958273b2"></script>
-<script src="room.js?v=a676065984"></script>
+<script src="../assets/js/rooms.js?v=3b25a23a77"></script>
+<script src="room.js?v=99bd6ae88c"></script>
 </body>
 </html>

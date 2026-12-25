@@ -53,5 +53,38 @@ console.log("2. games made before the code reach My Logicers with it");
   check(!p.__errors.length, "no errors " + p.__errors.join(" | "));
   await ctx.close();
 }
+console.log("3. the front page with no game on the list, the last question, the share sheet, a maker with no game left (24 Dec 2026)");
+{
+  for (const lang of ["en", "it", "es", "pt", "fr", "tr"]) for (const w of [375, 1366]) {
+    const ctx = await context(B, S, { viewport: { width: w, height: 768 }, mobile: w < 600, dpr: 1 });
+    await ctx.addInitScript((l) => { try { localStorage.setItem("lg.studio.lang", l); localStorage.setItem("lg.findout.lang", l); } catch (e) { /* none */ } }, lang);
+    const p = await page(ctx), was = Object.values(db.games).map((g) => [g, g.listed]);
+    was.forEach(([g]) => { g.listed = false; });
+    await p.goto(S.base + "/?lang=" + lang); await p.waitForSelector(".st-front");
+    const top = await p.textContent(".st-main"); check(!(await p.locator(".st-empty").count()), lang + " " + w + ": no page that says it is empty"); check(await p.locator(".st-front a.ed-tpl").count() === 6 && await p.locator(".st-codebox").count() === 1, lang + " " + w + ": the six templates, and the code field");
+    check(!/dir\.|ed\.|site\./.test(top) && await noOverflow(p), lang + " " + w + ": words there, no sideways scroll"); await p.screenshot({ path: path.join(SHOTS, "front-" + lang + "-" + w + ".png") });
+    was.forEach(([g, l]) => { g.listed = l; });
+    if (w === 375) { await p.click(".st-front [data-t=rank]"); await p.waitForSelector(".ed-tpls [role=radio]"); check((await p.getAttribute(".ed-tpls [data-v=rank]", "aria-checked")) === "true" && await p.locator('.ed-tpls [aria-checked="true"]').count() === 1, lang + ": a template chosen there is chosen on the next page"); }
+    check(!p.__errors.length, lang + " " + w + ": no errors " + p.__errors.join(" | ")); await ctx.close();
+  }
+  /* the last question of a daily game: nothing is promised for tomorrow; the one before it: "A new one tomorrow." */
+  for (const [left, says] of [[1, true], [0, false]]) {
+    const ctx = await context(B, S), p = await page(ctx), all = hist.items, day = Math.round((Date.parse(hist.start_day) - Date.parse(S.today || new Date().toISOString().slice(0, 10))) / -864e5);
+    hist.items = all.concat(all.map((x, i) => ({ ...x, id: "more" + i }))).slice(0, day + 1 + left); const n = hist.items.length === day + 1 + left;
+    await p.goto(S.base + "/anna-rossi/history-a-day/"); await p.waitForSelector(".st-main button"); await p.locator(".st-main [role=radio], .st-choice, .st-opt").first().click().catch(() => {}); await wait(300);
+    const lock = p.locator(".st-main .btn.solid").first(); if (await lock.count()) await lock.click().catch(() => {}); await wait(1500);
+    check(n, "the stand-in has " + left + " after today's"); check((await p.locator(".st-links").count()) > 0, "answered"); check((await p.locator(".st-tomorrow").count() > 0) === says, left ? "more to come: said" : "the last question: nothing about tomorrow");
+    hist.items = all; await ctx.close();
+  }
+  /* a maker whose games are all deleted: the name is there, and can be deleted */
+  const ctx = await context(B, S, { viewport: { width: 1366, height: 768 }, dpr: 1 }), r = await (await fetch(S.base + "/maker/new", { method: "POST", body: JSON.stringify({ name: "Ms Hartley" }) })).json();
+  await ctx.addInitScript((m) => { if (location.port && !localStorage.getItem("lg.studio.mine")) localStorage.setItem("lg.studio.mine", m); }, JSON.stringify({ v: 1, maker: { slug: r.slug, name: "Ms Hartley", key: r.key, t: 1 }, games: [] }));
+  const p = await page(ctx); await p.goto(S.base + "/new/"); await p.waitForSelector(".ed-delname:not([hidden])");
+  check(/Ms Hartley/.test(await p.textContent(".st-main")), "a maker with no game left sees the name"); await p.screenshot({ path: path.join(SHOTS, "no-games.png"), fullPage: true });
+  await p.click(".ed-delname"); await p.waitForSelector("dialog[open], .st-sheet"); await p.locator("dialog[open] .btn.solid, .st-sheet .btn.solid").first().click(); await p.waitForSelector("#f-name");
+  check(!db.makers[r.slug], "and deletes it, on the server"); check(!JSON.parse(await p.evaluate(() => localStorage.getItem("lg.studio.mine"))).maker, "and here"); check(!p.__errors.length, "no errors " + p.__errors.join(" | ")); await ctx.close();
+  const c2 = await context(B, S, { viewport: { width: 1366, height: 768 }, dpr: 1 }); await c2.addInitScript((m) => { if (location.port && !localStorage.getItem("lg.studio.mine")) localStorage.setItem("lg.studio.mine", m); }, mine(one));
+  const p2 = await page(c2); await p2.goto(S.base + "/new/"); await p2.waitForSelector(".ed-mine-row"); await wait(600); check(!(await p2.locator(".ed-delname").isVisible()), "a maker with games does not meet that button"); await c2.close();
+}
 await B.close(); S.close();
 process.exit(report() ? 1 : 0);

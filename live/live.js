@@ -220,8 +220,11 @@
     return n + (s[(v - 20) % 10] || s[v] || s[0]);
   }
   function placeText(y) { return (y.tied ? "=" : "") + ord(y.place); }
+  /* a day of another year says its year: a saved game is kept for a year, and "until 23 Dec" on 24 Dec read as yesterday (24 Dec 2026) */
   function dateShort(t) {
-    try { return new Date(t).toLocaleDateString(loc(), { day: "numeric", month: "short" }); } catch (e) { return ""; }
+    var d = new Date(t), o = { day: "numeric", month: "short" };
+    if (d.getFullYear() !== new Date().getFullYear()) o.year = "numeric";
+    try { return d.toLocaleDateString(loc(), o); } catch (e) { return ""; }
   }
 
   /* ---- the pictures ---- */
@@ -1785,7 +1788,7 @@
     var e = s.end;
     var left = '<div class="live-card">' + podium(e) + awardsHtml(e, null) + "</div>" + saveCard();
     var right = e.plain ? '<div class="live-card"><h2 class="live-h">' + esc(W("rightCofT", e.ok ? e.ok[0] : 0, e.ok ? e.ok[1] : 0)) + "</h2></div>"
-      : '<div class="live-card"><h2 class="live-h">' + esc(mixed() ? W("howSureWere") : W("roomMeter")) + "</h2>" + (mixed() ? levelRows(e.room, true) : meterRows(e.room, true)) + '<p style="margin-top:14px;font-weight:700">' + esc(roomLine(e.room)) + "</p></div>";
+      : '<div class="live-card"><h2 class="live-h">' + esc(mixed() ? W("howSureWere") : W("roomMeter")) + "</h2>" + (mixed() ? levelRows(e.room, true) : meterRows(e.room, true)) + (s.np > 2 ? '<p style="margin-top:14px;font-weight:700">' + esc(roomLine(e.room)) + "</p>" : "") + "</div>";
     var tail = made ? madeLine(false) : "";
     if (isBig()) return topLine(s, esc(W("theEnd")) + (made ? "" : " · " + esc(s.g.title))) + '<div class="hs-bigrow" style="grid-template-columns:1fr 1fr"><div>' + left + "</div>" + right + "</div>" + tail;
     return topLine(s, esc(W("theEnd")) + (made ? "" : " · " + esc(s.g.title))) + left + right + tail;
@@ -2007,7 +2010,6 @@
   });
   $("hs-more").addEventListener("click", function () { hostMenu("menu"); });
 
-  var endArm = 0;
   function hostMenu(what) {
     var s = app.state, box = $("hostmenu");
     if (!s) return;
@@ -2039,8 +2041,11 @@
         if (d === "close") { send({ t: "close", on: !s.g.closed }); TO.closeDialog($("dlg-host")); return; }
         if (d === "skip") { send({ t: "skip", at: atOf(s) }); TO.closeDialog($("dlg-host")); return; }    // the question shown when the menu opened, none other
         if (d === "end" || d === "new") {
-          if (now() - endArm > 4000) { endArm = now(); b.textContent = W("tapAgain"); return; }
-          endArm = 0;
+          /* the second tap counts as long as the words ask for it (24 Dec 2026: it had to come within four seconds, which nothing said);
+             a double tap is one tap */
+          var asked = +b.getAttribute("data-armed") || 0;
+          if (!asked) { b.setAttribute("data-armed", String(now())); b.textContent = W("tapAgain"); return; }
+          if (now() - asked < 400) return;
           /* "End the game now" ends the round, and Play again stays; "Close this game" (the lobby) and
              "New game" (the end) finish the whole game */
           var fin = d === "new" || s.ph === "lobby";

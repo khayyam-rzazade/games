@@ -157,10 +157,13 @@
     askBridge().then(function () { drawNew(m); });
   }
   var STATUS = { listed: ["on", "ed.st_listed"], waiting: ["", "ed.st_notyet"], hidden: ["off", "ed.st_hidden"] };
-  /* the maker's games: this browser's list at once, then the Worker's (it knows every game of the maker key) */
+  /* the maker's games: this browser's list at once, then the Worker's (it knows every game of the maker key). With none left the name stands
+     alone, and can be deleted here too (24 Dec 2026: the section was hidden, and the empty public page could not be taken away) */
   function mineList(sec, k) {
-    var ul = el("ul", "ed-mine");
+    var ul = el("ul", "ed-mine"), told = false;
     sec.appendChild(ul);
+    var rid = k.maker && k.maker.key ? btn("ed-del st-danger-ghost ed-delname", t("ed.del_name"), function () { delName(k.maker); }) : null;
+    if (rid) { rid.hidden = true; sec.appendChild(rid); }
     function draw(list) {
       ul.textContent = "";
       list.forEach(function (g) {
@@ -175,7 +178,8 @@
         li.appendChild(a);
         ul.appendChild(li);
       });
-      sec.hidden = !list.length;
+      sec.hidden = !list.length && !rid;
+      if (rid) rid.hidden = !told || !!list.length;          // only when the Worker itself says that no game is left
     }
     draw(k.games.filter(function (g) { return !k.maker || g.maker === k.maker.slug; }));
     if (!k.maker || !k.maker.key) return;
@@ -197,7 +201,29 @@
         mm.games = mm.games.filter(function (g) { return g.maker !== mm.maker.slug || have[g.maker + "/" + g.slug]; });
         S.mineSet(mm);
       }
+      told = true;
       draw(list);
+    });
+  }
+  function delName(mk) {
+    S.sheet(t("ed.del_name"), function (s, close) {
+      s.appendChild(el("p", null, t("ed.del_name_sure")));
+      var acts = el("div", "actions");
+      var yes = btn("btn solid", t("ed.del_yes"), function () {
+        yes.disabled = true;
+        API.makerDelete(mk.key).then(function (r) {
+          var gone = r.status === 403 && r.b && (r.b.e === "key" || r.b.e === "bad_key");
+          if (!r.ok && !gone) { yes.disabled = false; S.toast(t(API.errKey(r))); return; }
+          forgetMaker(mk.key);
+          close();
+          S.toast(t("ed.deleted"));
+          newPage();
+        });
+      });
+      yes.style.background = "#B3261E"; yes.style.color = "#fff";
+      acts.appendChild(yes);
+      acts.appendChild(btn("btn ghost", t("site.cancel"), close));
+      s.appendChild(acts);
     });
   }
   function drawNew(m) {
@@ -233,6 +259,8 @@
       tiles.appendChild(b);
     });
     s2.appendChild(tiles);
+    var want = /[?&]t=([a-z]+)/.exec(window.location.search);                       // chosen on the front page
+    if (want && TEMPLATES.indexOf(want[1]) >= 0) { f.template = want[1]; tiles.querySelector('[data-v="' + want[1] + '"]').setAttribute("aria-checked", "true"); }
     s2.appendChild(errSlot("template"));
     s2.appendChild(label(t("ed.title"), "f-title"));
     var titleIn = attr(el("input", "st-in"), { id: "f-title", type: "text", maxlength: String(MAX.title), placeholder: t("ed.title_ph"), dir: "auto", autocomplete: "off" });
@@ -293,11 +321,11 @@
         var lang = S.uiLang(), start = S.today();
         return API.gameNew({
           maker_key: maker.key, template: f.template, title: title, lang: lang, mode: "daily",
-          start_day: start, keep_answers: false, want_listed: true, terms_version: S.TERMS_VERSION
+          start_day: start, keep_answers: false, want_listed: false, terms_version: S.TERMS_VERSION
         }).then(function (r) {
           if (!r.ok || !r.b.edit_key || !r.b.slug) throw r;
           var meta = API.meta({ maker: maker.slug, maker_name: maker.name, slug: r.b.slug, title: title, template: f.template, lang: lang, mode: "daily",
-            start_day: start, keep_answers: false, want_listed: true, code: r.b.code });
+            start_day: start, keep_answers: false, want_listed: false, code: r.b.code });
           var key = String(r.b.edit_key);
           keepGameHere({ maker: maker.slug, slug: meta.slug, title: title, edit: key });     // this browser keeps every game it made
           window.history.replaceState(null, "", "/" + maker.slug + "/" + meta.slug + "/edit/#" + key);

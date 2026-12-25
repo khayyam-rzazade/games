@@ -2,11 +2,13 @@
    Make a room, show the code and QR, start a live or an open round, split the group in two (optional), watch the count, reveal,
    read the lever, tap "We'll try this", start the next round. The host sees the group only: pictures from 10 phones, a split side
    from 10 each. The page is built to be put on a projector (wide layout from 960 px) and used on a phone.
-   The private host link is the key in the address after #; it is kept on this device so the room can be found again.
+   The private host link is the key in the address after #; it is kept on this device so the room can be found again. The page may stand on a
+   projector, so neither the address bar nor the page shows it: a button copies it (24 Dec 2026). The join code and its QR stay in view in
+   every step, for whoever comes late.
    Motion (5 Nov 2026, claude/motion-spec.md 4): a new screen enters, a redraw of the same one stays still and keeps its place;
    the room-ready card enters and its QR pops 100 ms later; "{n} here" counts and pulses while people join; the reveal draws
    the curve, counts the mean, grows the bars, and the lever card enters last (group.js groupTimeline); "Marked." pops. */
-import { el, T, raw, fmt, load, save, api, gone, wrongKey, hostKeyOf, initStrings, langChip, howSheet, smallPrint, wireDialogs, sheet, copyText, qrSvg, lang, barSigned, BAR_IDS, relTime, dayMonth, researchersUrl, closeSheet } from './core.js';
+import { el, T, raw, fmt, load, save, api, gone, wrongKey, hideHostKey, hostKeyHere, keyLink, hostKeyOf, initStrings, langChip, howSheet, smallPrint, wireDialogs, sheet, copyText, qrSvg, lang, barSigned, BAR_IDS, relTime, dayMonth, researchersUrl, closeSheet } from './core.js';
 import { countRing, countTo } from './charts.js';
 import { groupNode, lowestOf, byIds, norm, groupTimeline } from './group.js';
 import { pageUrl } from './result.js';
@@ -23,7 +25,6 @@ const isNum = (v) => typeof v === 'number' && isFinite(v);
 const keyFromHash = () => hostKeyOf(location.hash.slice(1));
 const sidesOf = (s) => (s && Array.isArray(s.sides) && s.sides.length === 2 && s.sides.every((x) => typeof x === 'string' && x) ? s.sides : null);
 const hostLink = () => pageUrl('host/') + '#' + key;
-const historyLink = () => pageUrl('host/history/') + '#' + key;
 /* screen: what this screen is; the same screen drawn again keeps the scroll and stays still, a new one enters */
 function mount(node, screen) {
   const same = !!screen && screen === lastScreen, y = window.scrollY;
@@ -43,6 +44,7 @@ function stop() { clearTimeout(timer); timer = null; }
 /* ------------------------------------------------------------------ the front: make a room ------ */
 function front(msg) {
   stop(); shown = 'front'; key = null; code = null;
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* the address stays */ }
   const w = el('section', 'ck-screen ck-hostscreen');
   w.appendChild(el('h1', 'ck-title', T('host.title')));
   w.appendChild(el('p', 'ck-lede', T('host.lede')));
@@ -55,7 +57,6 @@ function front(msg) {
     const r = await api('/room/new', { lang: lang() });
     if (!r.ok || !r.code || !r.host_key) { mk.disabled = false; mk.textContent = T('host.make'); return front(T('site.error')); }
     remember(r.host_key, r.code);
-    try { history.replaceState(null, '', location.pathname + '#' + r.host_key); } catch (e) { location.hash = r.host_key; }
     openRoom(r.host_key, r);
   });
   low.appendChild(mk);
@@ -65,9 +66,9 @@ function front(msg) {
     const c = el('section', 'ck-card');
     const list = el('div', 'ck-modes');
     for (const hh of mine) {
-      const b = el('a', 'ck-mode'); b.href = '#' + hh.key;
+      const b = el('button', 'ck-mode'); b.type = 'button';
       b.appendChild(el('b', '', hh.code)); b.appendChild(el('span', '', relTime(hh.at)));
-      b.addEventListener('click', (e) => { e.preventDefault(); history.replaceState(null, '', location.pathname + '#' + hh.key); openRoom(hh.key); });
+      b.addEventListener('click', () => openRoom(hh.key));
       list.appendChild(b);
     }
     c.appendChild(list); low.appendChild(c);
@@ -85,7 +86,7 @@ function remember(k, c) {
 
 /* ------------------------------------------------------------------ opening a room, polling ------ */
 async function openRoom(k, made) {
-  key = k; state = null; data = null; shown = ''; failures = 0; stop();
+  key = k; state = null; data = null; shown = ''; failures = 0; stop(); hideHostKey(k);
   const w = el('section', 'ck-screen ck-wait'); w.appendChild(el('p', 'ck-lede', T('host.making'))); mount(w, 'opening');
   const r = await api('/host/' + key);
   if (!r.ok) {
@@ -118,7 +119,7 @@ async function poll() {
 }
 async function refreshData() { const r = await api('/host/' + key); if (r.ok) data = r; }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && key && timer) { stop(); poll(); } });
-window.addEventListener('hashchange', () => { const k = keyFromHash(); if (k && k !== key) openRoom(k); else if (!k) front(); });
+window.addEventListener('hashchange', () => { const k = keyFromHash(); if (k && k !== key) openRoom(k); else if (k) hideHostKey(k); else if (location.hash.length > 1) front(T('host.not_found')); });
 function banner(on) {
   let b = document.getElementById('ck-net');
   if (!on) { if (b) b.remove(); return; }
@@ -166,9 +167,12 @@ function bar() {
   const top = el('div', 'ck-hostbar');
   const meta = el('p', 'meta'); meta.appendChild(el('b', '', T('app.chip'))); meta.appendChild(document.createTextNode(T('host.round', { n: state.step === 'lobby' ? state.round + 1 : state.round })));       /* in the lobby: the round about to start */ top.appendChild(meta);
   const right = el('div', 'ck-hostbar-r'); right.style.cssText = 'display:flex;gap:8px;align-items:center';
-  if (state.mode) right.appendChild(el('span', 'ck-badge', state.mode === 'live' ? T('host.mode_live') : T('host.mode_open')));
-  const here = el('span', 'ck-badge', ''); hereTo(here, state.joined || 0); parts.here = here; right.appendChild(here);
-  pulse(here, state.step === 'lobby');                       /* people are joining: a soft pulse until the round starts */
+  const closed = state.step === 'closed';                    /* "Live" only while a round runs; nobody is in a closed room */
+  if (state.mode && state.step === 'play') right.appendChild(el('span', 'ck-badge', state.mode === 'live' ? T('host.mode_live') : T('host.mode_open')));
+  if (!closed) {
+    const here = el('span', 'ck-badge', ''); hereTo(here, state.joined || 0); parts.here = here; right.appendChild(here);
+    pulse(here, state.step === 'lobby');                     /* people are joining: a soft pulse until the round starts */
+  }
   top.appendChild(right);
   return top;
 }
@@ -181,6 +185,17 @@ function linkRow(url, label) {
 }
 /* "logicers.com/checkin": where the people type the code */
 function siteLine() { try { const u = new URL(pageUrl('')); return (u.host + u.pathname).replace(/\/$/, ''); } catch (e) { return 'logicers.com/checkin'; } }
+/* the host's own link: copied, never shown (it opens the group's results); only where copying is refused it appears, to be copied by hand */
+function hostRow() {
+  const r = el('div', 'ck-linkrow ck-hostrow');
+  const b = el('button', 'chip', T('host.copy_host')); b.type = 'button'; b.id = 'ck-copy-host';
+  b.addEventListener('click', async () => {
+    const ok = await copyText(hostLink());
+    if (ok) { b.textContent = T('host.copied'); setTimeout(() => { b.textContent = T('host.copy_host'); }, 1600); }
+    else if (!r.querySelector('code')) r.insertBefore(el('code', '', hostLink()), b);
+  });
+  r.appendChild(b); return r;
+}
 function joinCard(full) {
   const c = el('section', 'ck-card ck-joincard');
   const line = () => el('p', 'ck-quiet', T('host.code_line', { site: siteLine() }));
@@ -190,9 +205,13 @@ function joinCard(full) {
     const right = el('div'); right.appendChild(line()); right.appendChild(codeShow(code)); right.appendChild(linkRow(join, 'host.copy_join'));
     two.appendChild(left); two.appendChild(right); c.appendChild(two);
   } else {
-    c.appendChild(line()); c.appendChild(codeShow(code, true)); c.appendChild(linkRow(join, 'host.copy_join'));
+    /* the round runs, or is over and the next one comes: the code and the QR are still there for whoever comes late */
+    const two = el('div', 'ck-host-late');
+    const qr = qrSvg(join, T('host.qr_label', { code })); if (qr) two.appendChild(qr);
+    const right = el('div'); right.appendChild(line()); right.appendChild(codeShow(code, true)); two.appendChild(right);
+    c.appendChild(two); c.appendChild(linkRow(join, 'host.copy_join'));
   }
-  c.appendChild(el('p', 'ck-small ck-hostlink-h', T('host.host_link'))); c.appendChild(linkRow(hostLink(), 'host.copy_host'));
+  c.appendChild(el('p', 'ck-small ck-hostlink-h', T('host.host_link'))); c.appendChild(hostRow());
   c.appendChild(el('p', 'ck-small', T('host.links_live')));
   if (full) c.appendChild(el('p', 'ck-small', T('host.check_too')));
   return c;
@@ -306,24 +325,25 @@ function drawAfter(body) {
     const next = el('button', 'btn solid', T('host.new_round')); next.type = 'button'; next.id = 'ck-next';
     next.addEventListener('click', () => {
       const d = sheet('dlg-next', T('host.new_round'), `<p></p><div class="actions"><button class="btn solid" id="next-yes" type="button"></button><button class="btn ghost" type="button" data-close></button></div>`);
-      d.querySelector('p').textContent = T('host.next_sure'); d.querySelector('#next-yes').textContent = T('host.next_yes', { n: state.round + 1 }); d.querySelector('[data-close]').textContent = T('host.next_no');
+      d.querySelector('p').textContent = T('host.next_sure'); d.querySelector('#next-yes').textContent = T('host.next_yes', { n: state.round + 1 }); d.querySelector('.actions [data-close]').textContent = T('host.next_no');
       d.querySelector('#next-yes').addEventListener('click', async () => { closeSheet(d); next.disabled = true; const ok = await act('next'); if (!ok) next.disabled = false; }, { once: true });
       wireDialogs(d); d.showModal();
     });
     acts.appendChild(next);
   }
-  const hist = el('a', 'btn ghost', T('host.history')); hist.href = historyLink(); acts.appendChild(hist);
+  const hist = el('a', 'btn ghost', T('host.history')); keyLink(hist, pageUrl('host/history/'), key); acts.appendChild(hist);
   if (!closed) acts.appendChild(closeButton(T('host.close')));
   body.appendChild(acts);
   body.appendChild(el('p', 'ck-small', T('host.keep')));
   if (!closed) body.appendChild(joinCard(false));
+  else { const c = el('section', 'ck-card'); c.appendChild(el('p', 'ck-small', T('host.host_link'))); c.appendChild(hostRow()); body.appendChild(c); }     /* the results stay on that link: here is where it is taken */
 }
 /* "Close the room" (and "Close now" on an open round), with the sure-sheet */
 function closeButton(label) {
   const cl = el('button', 'btn ghost', label); cl.type = 'button'; cl.id = 'ck-close';
   cl.addEventListener('click', () => {
     const d = sheet('dlg-close', T('host.close'), `<p></p><div class="actions"><button class="btn solid" id="close-yes" type="button"></button><button class="btn ghost" type="button" data-close></button></div>`);
-    d.querySelector('p').textContent = T('host.close_sure'); d.querySelector('#close-yes').textContent = T('host.close_yes'); d.querySelector('[data-close]').textContent = T('host.close_no');
+    d.querySelector('p').textContent = T('host.close_sure'); d.querySelector('#close-yes').textContent = T('host.close_yes'); d.querySelector('.actions [data-close]').textContent = T('host.close_no');
     d.querySelector('#close-yes').addEventListener('click', async () => { closeSheet(d); await act('close'); }, { once: true });
     wireDialogs(d); d.showModal();
   });
@@ -374,6 +394,6 @@ function movedCard(n) {
   document.title = T('host.title') + ' | Logicers';
   document.getElementById('ck-namechip').textContent = T('app.chip');
   langChip(); howSheet(); smallPrint(); wireDialogs(document);
-  const k = keyFromHash();
+  const k = hostKeyHere();
   if (k) openRoom(k); else front(location.hash.length > 1 ? T('host.not_found') : undefined);
 })().catch((e) => { root.textContent = ''; root.appendChild(el('p', 'ck-lede', 'Could not start. ' + (e && e.message ? e.message : ''))); });

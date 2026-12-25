@@ -315,9 +315,9 @@
       if (/^\d{8}$/.test(String(L.d))) firsts.push(D(L.d.slice(0, 4) + "-" + L.d.slice(4, 6) + "-" + L.d.slice(6, 8)));
     }
     var rooms = obj(all.rooms), duels = obj(all.duels);
-    if (rooms && typeof rooms.tok === "string" && rooms.tok && Array.isArray(rooms.list) && rooms.list.length) {
-      open.rooms = { tok: rooms.tok, list: rooms.list.filter(function (x) { return x && typeof x.code === "string"; }).slice(0, 30),
-                     me: duels && typeof duels.me === "string" ? duels.me : "" };
+    if (rooms && typeof rooms.tok === "string" && rooms.tok) {
+      var here = rmMerge(null, { tok: rooms.tok, list: rooms.list, me: duels && typeof duels.me === "string" ? duels.me : "", gone: rooms.gone });
+      if (here.list.length || here.gone) open.rooms = here;
     }
 
     /* the word games */
@@ -834,12 +834,29 @@
     });
     if (ch) put(STUDIO_PLAYED, pl);
   }
+  /* the rooms of friends in two boxes, b being this phone's: a phone already in rooms of its own keeps them. gone { code: when } says which were
+     left or deleted, on any phone, and those stay away unless joined again later. (24 Dec 2026: the last room, deleted, came back from the
+     record, since an empty list looked like a phone with no rooms yet, and stood in My Logicers with "Open".) */
+  function rmMerge(a, b) {
+    a = obj(a); b = obj(b); if (!a && !b) return null;
+    var gone = {}, n = 0;
+    [a, b].forEach(function (x) { var g = (x && obj(x.gone)) || {}; Object.keys(g).forEach(function (c) { if (num(g[c]) && !(gone[c] >= g[c])) gone[c] = g[c]; }); });
+    var rows = function (x) { return x && Array.isArray(x.list) ? x.list.filter(function (r) { return r && typeof r.code === "string" && !(gone[r.code] > (num(r.at) ? r.at : 0)); }) : []; };
+    var mine = rows(b), theirs = rows(a), from = mine.length || !theirs.length ? b || a : a, out = { tok: from.tok, list: (mine.length ? mine : theirs).slice(0, 30), me: from.me || "" };
+    out.list.forEach(function (r) { delete gone[r.code]; });          // joined again
+    var keep = {}; Object.keys(gone).sort(function (x, y) { return gone[y] - gone[x] || (x < y ? -1 : 1); }).slice(0, 40).forEach(function (c) { keep[c] = gone[c]; n++; });
+    if (n) out.gone = keep;
+    return out;
+  }
   function writeRooms(rooms) {
-    if (!obj(rooms) || typeof rooms.tok !== "string" || !Array.isArray(rooms.list) || !rooms.list.length) return;
+    if (!obj(rooms) || typeof rooms.tok !== "string") return;
     var all = obj(get("turnsout:v1")) || {};
-    var r = obj(all.rooms) || {};
-    if (Array.isArray(r.list) && r.list.length) return;               // a phone already in rooms of its own keeps them
-    all.rooms = { tok: rooms.tok, list: rooms.list, out: {} };
+    var r = obj(all.rooms) || {}, was = JSON.stringify(r);
+    var m = rmMerge(rooms, { tok: typeof r.tok === "string" && r.tok ? r.tok : rooms.tok, list: r.list, gone: r.gone });
+    if (!m.list.length && !m.gone) return;
+    all.rooms = { tok: m.tok, list: m.list, out: obj(r.out) || {} };
+    if (m.gone) all.rooms.gone = m.gone;
+    if (JSON.stringify(all.rooms) === was) return;
     all.duels = obj(all.duels) || {};
     if (!all.duels.me && typeof rooms.me === "string") all.duels.me = rooms.me;
     all.duels.days = obj(all.duels.days) || {};
@@ -931,7 +948,7 @@
   /* two boxes' contents as one: check-ins by their time, games by kind and code, votes by chapter, recent by game and day */
   function mergeOpen(a, b) {
     a = a || {}; b = b || {};
-    var ci = {}, out = { ci: [], mine: {}, rooms: b.rooms || a.rooms || null, st: {}, recent: {}, fo: b.fo || a.fo || null, maker: b.maker || a.maker || null,
+    var ci = {}, out = { ci: [], mine: {}, rooms: a.rooms || b.rooms ? rmMerge(a.rooms, b.rooms) : null, st: {}, recent: {}, fo: b.fo || a.fo || null, maker: b.maker || a.maker || null,
                          play: a.play || b.play ? pmMerge(a.play, b.play) : null, lists: a.lists || b.lists ? lmMerge(a.lists, b.lists) : null };
     (a.ci || []).concat(b.ci || []).forEach(function (e) {
       if (!obj(e) || !num(e.at)) return;

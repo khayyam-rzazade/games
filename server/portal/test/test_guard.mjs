@@ -7,7 +7,7 @@ import vm from "node:vm";
 import { env, get, call, importGames, admin, A, R, one, rows, WEB, page, device, setNow, NOW, _test, freshIp } from "./lib.mjs";
 import { SCAM_HOSTS, scamsIn, addCheck, linkCheck } from "../src/check.js";
 import { QUIET_DAYS, saidOf } from "../src/cron.js";
-import { SAYS, bySite, hostsOf, lookAt, lookLines, lookNotes, takeShot, listedGames } from "../scripts/shots.mjs";
+import { SAYS, STUCK, browsers, bySite, hostsOf, lookAt, lookLines, lookNotes, takeShot, listedGames } from "../scripts/shots.mjs";
 
 const DAY = 864e5, START = NOW;
 const nightly = (e) => _test.nightly(e);
@@ -166,6 +166,27 @@ test("the look: the hosts asked for, a scam's words in the page or a frame, anot
   assert.equal(lookLines([])[0], "Scam pop-ups: none");
   for (const t of ["Confirm that you're not a robot", "Your bonus has been approved!", "Click \"Allow\" to continue", "Press Allow if you are 18"]) assert.match(t, SAYS);
   for (const t of ["I'm not a robot", "Verify you are human", "Messages (1)", "Allow 3 guesses", "Tap to play"]) assert.doesNotMatch(t, SAYS, t);
+});
+
+test("a browser that stands still, falls or is old: the game is not lost, a new browser goes on (24 Dec 2026)", async () => {
+  const never = () => new Promise(() => {});
+  assert.equal((await lookAt({ newContext: never }, G, 20)).e, STUCK); assert.equal((await takeShot({ newContext: never }, {}, G, 20)).e, STUCK);
+  const f = fake({}), ctx = await f.browser.newContext();
+  assert.equal((await lookAt({ newContext: async () => Object.assign({}, ctx, { newPage: never }) }, G, 20)).e, STUCK, "nor a page");
+  let shut = 0; const late = lookAt({ newContext: () => new Promise((ok) => setTimeout(() => ok({ close: async () => { shut++; } }), 60)) }, G, 20);
+  assert.equal((await late).e, STUCK); await new Promise((ok) => setTimeout(ok, 80)); assert.equal(shut, 1, "a window that opens too late is closed");
+
+  const made = [], said = [], start = async () => { const b = { n: made.length, up: true, isConnected: () => b.up, close: async () => { b.up = false; }, newContext: async () => ({ close: async () => {} }) }; made.push(b); return b; };
+  const p = browsers(start, { fresh: 3, say: (s) => said.push(s) }), soon = () => new Promise((ok) => setTimeout(ok, 5));
+  const [a, b] = [await p.take(), await p.take()]; assert.equal(a, b, "one for all");
+  assert.equal(await p.good(a, "page 404"), true); assert.equal(await p.good(a, "timeout"), true, "it answers: the page was slow");
+  assert.equal(await p.good(a, STUCK), false); assert.equal(await p.good(b, "no answer"), false, "what the others heard from it does not count"); assert.equal(said.length, 1);
+  p.give(a); p.give(b); const c = await p.take(); assert.equal(c.n, 1);
+  c.up = false; assert.equal(await p.good(c, "no answer"), false, "it fell"); p.give(c);
+  const d = [await p.take(), await p.take(), await p.take()]; assert.deepEqual(d.map((x) => x.n), [2, 2, 2]);
+  const e = await p.take(); assert.equal(e.n, 3, "after three games a new one"); assert.equal(d[0].up, true, "the old one ends its games first");
+  d.forEach((x) => p.give(x)); await soon(); assert.equal(d[0].up, false); assert.equal(e.up, true);
+  p.give(e); await p.end(); assert.ok(made.every((x) => !x.up)); assert.equal(said.length, 1);
 });
 
 test("the look's notes and its order: one site is one worker's; every host with how many asked for it", () => {

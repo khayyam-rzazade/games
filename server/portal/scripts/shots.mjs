@@ -14,7 +14,7 @@
    --look  only looks, for all listed games: takes no picture, asks for no key, sends nothing. Pictures, films and fonts are not loaded, six
            games at a time, 5 seconds each after the page's load: about two hours for 4,800 games. At the end it prints three lists: a scam
            host asked for; a page or pop-up that says a scam's words, its host not in the list yet; gone to another site by itself. The
-           lists and every host asked for are in notes/look-<day>.json. One that stops goes on when it is started again (within two days).
+           lists and every host asked for are in notes/look-<day>.json. Ctrl+C stops it; it goes on when it is started again (within two days).
 
    Once, on the Mac:  cd ~/games/server/portal && npm i
    The browser: Playwright's own Chromium where it is there (npx playwright install chromium), else the Google Chrome of this computer:
@@ -41,12 +41,15 @@ import { site, scamsIn, SCAM_CARD } from "../src/check.js";
 
 export const VIEW = { width: SHOT.w * 2, height: SHOT.h * 2 };
 export const AGAIN_DAYS = 28, BLANK = 0.985;
-const PARALLEL = 4, LOOKS = 6, GAP_MS = 1000, SETTLE_MS = 3000, LOOK_MS = 5000, SAVE_AT = 50, OPEN_MS = 20000, LOAD_MS = 15000, FONTS_MS = 5000, GAME_MS = 60000;
+const PARALLEL = 4, LOOKS = 6, GAP_MS = 1000, SETTLE_MS = 3000, LOOK_MS = 5000, SAVE_AT = 50, OPEN_MS = 20000, LOAD_MS = 15000, FONTS_MS = 5000, GAME_MS = 60000, SHUT_MS = 5000, FRESH_AT = 300;
+export const STUCK = "the browser stood still";
 const NET = /^(timeout|no answer|ERR_)/;                                   // it may be the line, not the game: tried once more, another day
 const NOTES = fileURLToPath(new URL("../notes/", import.meta.url));
 
 const host = (u) => { try { return new URL(u).hostname.toLowerCase(); } catch { return ""; } };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const shut = (x) => Promise.race([Promise.resolve(x.close()).catch(() => {}), sleep(SHUT_MS)]);
+const alive = (b) => Promise.race([b.newContext().then((c) => { shut(c); return true; }, () => false), sleep(SHUT_MS * 2).then(() => false)]);
 
 /* every listed game, once, the makers' and Logicers' own -> [{ id, lang, name, url, shot }]; Logicers' own at the address Play frames (the
    embed mode): their full pages ask a first visitor for the language, over the game */
@@ -149,16 +152,18 @@ export const wordsIn = () => document.title + "\n" + (document.body ? document.b
 
 /* the look alone at one game (--look) -> { id, ok: true, hosts, scams: [sites of the list], says: the words | "", moved: a site | "" }
    | { id, ok: false, url, e, hosts, scams } */
-export async function lookAt(browser, g) {
-  let ctx = null, hosts = new Set();
+export async function lookAt(browser, g, most = GAME_MS) {
+  let ctx = null, page = null, over = false, hosts = new Set();
   const no = (e) => ({ id: g.id, ok: false, url: g.url, e, hosts: [...hosts], scams: scamsIn([...hosts].join(" ")) });
   try {
-    ctx = await browser.newContext({ viewport: VIEW, deviceScaleFactor: 1, colorScheme: "light", locale: htmlLang(g.lang), acceptDownloads: false, serviceWorkers: "block" });
-    await ctx.route("**/*", (r) => (/^(image|media|font)$/.test(r.request().resourceType()) ? r.abort() : r.continue()).catch(() => {}));
-    const page = await ctx.newPage();
-    hosts = hostsOf(ctx, page);
-    page.on("dialog", (d) => d.dismiss().catch(() => {}));
-    const work = (async () => {
+    const work = (async () => {                                            // the window too: a browser that stands still never opens one (24 Dec 2026)
+      const c = await browser.newContext({ viewport: VIEW, deviceScaleFactor: 1, colorScheme: "light", locale: htmlLang(g.lang), acceptDownloads: false, serviceWorkers: "block" });
+      if (over) { shut(c); return null; }
+      ctx = c;
+      await ctx.route("**/*", (r) => (/^(image|media|font)$/.test(r.request().resourceType()) ? r.abort() : r.continue()).catch(() => {}));
+      page = await ctx.newPage();
+      hosts = hostsOf(ctx, page);
+      page.on("dialog", (d) => d.dismiss().catch(() => {}));
       const res = await page.goto(g.url, { waitUntil: "domcontentloaded", timeout: OPEN_MS });
       if (!res || res.status() >= 400) return no("page " + (res ? res.status() : "none"));
       await page.waitForLoadState("load", { timeout: LOAD_MS }).catch(() => {});
@@ -168,11 +173,11 @@ export async function lookAt(browser, g) {
       return { id: g.id, ok: true, hosts: [...hosts], scams: scamsIn([...hosts].join(" ")), says: ((SAYS.exec(texts.join("\n")) || [])[0] || "").replace(/\s+/g, " "), moved: to && to !== own ? to : "" };
     })();
     work.catch(() => {});
-    return await Promise.race([work, sleep(GAME_MS).then(() => no("timeout"))]);
+    return await Promise.race([work, sleep(most).then(() => { over = true; return no(page ? "timeout" : STUCK); })]);
   } catch (e) {
     const m = String(e && e.message || e);
     return no(/Timeout/i.test(m) ? "timeout opening" : (/net::(ERR_[A-Z_]+)/.exec(m) || [])[1] || "no answer");
-  } finally { if (ctx) await Promise.race([ctx.close().catch(() => {}), sleep(5000)]); }
+  } finally { if (ctx) await shut(ctx); }
 }
 /* the three lists, as lines to read: rows [{ g, r }], one game in the first list it belongs to */
 export function lookLines(rows) {
@@ -186,14 +191,17 @@ export function lookLines(rows) {
 }
 
 /* one game -> { id, ok: true, data, bytes } | { id, ok: false, url, e } */
-export async function takeShot(browser, helper, g) {
+export async function takeShot(browser, helper, g, most = GAME_MS) {
   const no = (e) => ({ id: g.id, ok: false, url: g.url, e });
-  let ctx = null;
+  let ctx = null, page = null, over = false;
   try {
-    ctx = await browser.newContext({ viewport: VIEW, deviceScaleFactor: 1, colorScheme: "light", locale: htmlLang(g.lang), acceptDownloads: false, serviceWorkers: "block" });
-    const page = await ctx.newPage(), hosts = hostsOf(ctx, page);               // a window it opens by itself is closed
-    page.on("dialog", (d) => d.dismiss().catch(() => {}));
     const work = (async () => {
+      const c = await browser.newContext({ viewport: VIEW, deviceScaleFactor: 1, colorScheme: "light", locale: htmlLang(g.lang), acceptDownloads: false, serviceWorkers: "block" });
+      if (over) { shut(c); return null; }
+      ctx = c;
+      page = await ctx.newPage();
+      const hosts = hostsOf(ctx, page);                                          // a window it opens by itself is closed
+      page.on("dialog", (d) => d.dismiss().catch(() => {}));
       const res = await page.goto(g.url, { waitUntil: "domcontentloaded", timeout: OPEN_MS });
       if (!res || res.status() >= 400) return no("page " + (res ? res.status() : "none"));
       await page.waitForLoadState("load", { timeout: LOAD_MS }).catch(() => {});     // a page that never ends loading is taken as it stands
@@ -208,11 +216,11 @@ export async function takeShot(browser, helper, g) {
       return r.data ? { id: g.id, ok: true, data: r.data, bytes: r.bytes } : no(r.blank ? "blank" : "big");
     })();
     work.catch(() => {});
-    return await Promise.race([work, sleep(GAME_MS).then(() => no("timeout"))]);
+    return await Promise.race([work, sleep(most).then(() => { over = true; return no(page ? "timeout" : STUCK); })]);
   } catch (e) {
     const m = String(e && e.message || e);
     return no(/Timeout/i.test(m) ? (/goto/.test(m) ? "timeout opening" : "timeout picture") : (/net::(ERR_[A-Z_]+)/.exec(m) || [])[1] || "no answer");
-  } finally { if (ctx) await Promise.race([ctx.close().catch(() => {}), sleep(5000)]); }
+  } finally { if (ctx) await shut(ctx); }
 }
 
 /* some pictures -> the site: { set, skipped: [{ id, e }] }; a call that gets no answer is tried three times */
@@ -237,6 +245,34 @@ export async function launch(chromium, named) {
   if (named) return chromium.launch(Object.assign({ executablePath: named }, o));
   try { return await chromium.launch(o); } catch (e) { if (!/Executable doesn't exist|playwright install/i.test(String(e && e.message || e))) throw e; }
   try { return await chromium.launch(Object.assign({ channel: "chrome" }, o)); } catch (e) { throw new Error("No browser to take the pictures with: install Google Chrome, or npx playwright install chromium. " + String(e && e.message || e).split("\n")[0]); }
+}
+
+/* one browser for all the workers. A new one when it fell, when it stood still (bad) and after every FRESH_AT games: one that opened 2,900 on
+   24 Dec 2026 stopped answering, and the look stood still with it. take() before a game, give(b) after it; the old one is closed when its last
+   game is done. good(b, e): is what it said of a game worth keeping, or is the game looked at again in a new one */
+export function browsers(start, o) {
+  o = Object.assign({ fresh: FRESH_AT, say: console.log }, o);
+  const use = new Map(), bad = new Set(), old = (b) => bad.has(b) || use.has(b) && use.get(b).all >= o.fresh;
+  let up = start();
+  up.catch(() => {});
+  const close = (b) => { use.delete(b); return shut(b); };
+  return {
+    first: () => up,
+    async good(b, e) {
+      if (e === STUCK || e === "timeout" && !(await alive(b))) this.bad(b);   // the page has shorter limits of its own: over the whole minute, ask the browser
+      return b.isConnected() && !bad.has(b);
+    },
+    async take() {
+      const was = up, b = await was.catch(() => null);
+      if (up === was && (!b || !b.isConnected() || old(b))) { up = start(); up.catch(() => {}); if (b && !(use.get(b) || {}).now) close(b); }
+      const now = await up, u = use.get(now) || { now: 0, all: 0 };
+      use.set(now, u); u.now++; u.all++;
+      return now;
+    },
+    give(b) { const u = use.get(b); if (u && !--u.now && old(b)) up.then((n) => { if (n !== b) close(b); }, () => {}); },
+    bad(b) { if (!bad.has(b)) { bad.add(b); o.say("  The browser stood still. A new one; it goes on by itself."); shut(b); } },
+    async end() { const b = await up.catch(() => null); await Promise.all([...new Set([...use.keys(), b])].filter(Boolean).map(shut)); }
+  };
 }
 
 const args = process.argv.slice(2);
@@ -276,8 +312,8 @@ export const lookNotes = (o) => ({ when: new Date().toISOString(), base: o.base,
 async function look(BASE) {
   let chromium;
   try { ({ chromium } = await import("playwright")); } catch { throw new Error("Playwright is not here yet. Once: npm i"); }
-  let up = launch(chromium, process.env.SHOTS_CHROME);
-  console.log("Browser: " + (await up).version());
+  const pool = browsers(() => launch(chromium, process.env.SHOTS_CHROME));
+  console.log("Browser: " + (await pool.first()).version());
   const line = lineOf(BASE);
   await line();
   const all = await listedGames(async (path) => (await fetch(BASE.replace(/\/+$/, "") + path)).json());
@@ -294,18 +330,18 @@ async function look(BASE) {
   console.log(`${games.length} listed games in ${all.langs.length} languages; ${was ? "going on with the look of " + was.when.slice(0, 10) + ": " : ""}to look at: ${of}.`);
   let done = 0, failed = null;
   const save = () => fs.writeFileSync(file, JSON.stringify(lookNotes({ base: BASE, of: games.length, seen: before + done, left: [...left], rows, hosts }), null, 1));
-  const browser = async () => {                                           // one browser for all; a new one if it fell
-    const old = up, b = old && await old.catch(() => null);
-    if ((!b || !b.isConnected()) && up === old) up = launch(chromium, process.env.SHOTS_CHROME);
-    return up;
-  };
+  process.once("SIGINT", () => { save(); console.log(`\nStopped at ${before + done} of ${games.length}. Everything is saved. Go on with: npm run look`); process.exit(130); });
   const worker = async () => {
     while (queue.length && !failed) for (const g of queue.shift()) {
       if (failed) return;
       let r;
-      for (let n = 0; n < 3; n++) {                                        // the line was away: the same game again
-        r = await lookAt(await browser(), g);
-        if (r.ok || !NET.test(r.e) || !(await line().catch((e) => { failed = failed || e; return false; }))) break;
+      for (let n = 0; n < 4; n++) {                                        // the line was away, or the browser fell or stood still: the same game again
+        const b = await pool.take().catch((e) => { failed = failed || e; });
+        if (failed) { if (b) pool.give(b); return; }
+        r = await lookAt(b, g);
+        const good = await pool.good(b, r.e);
+        pool.give(b);
+        if (r.ok || good && (!NET.test(r.e) || !(await line().catch((e) => { failed = failed || e; return false; })))) break;
       }
       if (failed) return;
       left.delete(g.id); done++;
@@ -316,7 +352,7 @@ async function look(BASE) {
       await sleep(GAP_MS);
     }
   };
-  try { await Promise.all(Array.from({ length: LOOKS }, worker)); } finally { save(); if (up) await (await up).close().catch(() => {}); }
+  try { await Promise.all(Array.from({ length: LOOKS }, worker)); } finally { save(); await pool.end(); }
   if (failed) throw new Error(`stopped: ${failed.message}. Go on with: npm run look`);
   const found = rows.map((r) => ({ g: known.get(r.id), r: { scams: r.scams || [], says: r.says || "", moved: r.moved || "" } }));
   console.log(`\nLooked at ${before + done} games in ${Math.round((Date.now() - t0) / 60000)} min; ${rows.filter((r) => r.e).length} did not open.\n`);
@@ -329,8 +365,8 @@ async function main() {
   if (args.includes("--look")) return look(BASE);
   let chromium;
   try { ({ chromium } = await import("playwright")); } catch { throw new Error("Playwright is not here yet. Once: npm i"); }
-  let up = launch(chromium, process.env.SHOTS_CHROME);                    // first of all: without a browser there is nothing to ask a key for
-  console.log("Browser: " + (await up).version());
+  const pool = browsers(() => launch(chromium, process.env.SHOTS_CHROME));  // first of all: without a browser there is nothing to ask a key for
+  console.log("Browser: " + (await pool.first()).version());
   const line = lineOf(BASE);
   await line();
   const key = sending ? process.env.ADMIN_KEY || (await ask("Admin key: ")) : "";
@@ -343,15 +379,10 @@ async function main() {
   const all = await listedGames(getJson);
   const games = pick(all.games, { onlyNew: args.includes("--new"), refused: refusedLately(files, Date.now()), max: +argOf("--max") || 0, sites: argOf("--site") ? argOf("--site").split(",").map((s) => site(s.trim().toLowerCase())) : null });
   console.log(`${all.games.length} listed games in ${all.langs.length} languages; pictures to take: ${games.length}.`);
-  if (!games.length) { await (await up).close(); return; }
+  if (!games.length) { await pool.end(); return; }
   if (out) fs.mkdirSync(out, { recursive: true });
 
   const queue = bySite(games);
-  const browser = async () => {                                           // one browser for all; a new one if it fell
-    const was = up, b = was && await was.catch(() => null);
-    if ((!b || !b.isConnected()) && up === was) up = launch(chromium, process.env.SHOTS_CHROME);
-    return up;
-  };
   const refused = [], ready = [];
   let done = 0, kept = 0, bytes = 0, set = 0, sends = Promise.resolve(), failed = null;
   const t0 = Date.now();
@@ -372,14 +403,18 @@ async function main() {
         if (failed) break;
         let r;
         for (let n = 0; n < 4; n++) {
-          const now = await browser();
-          if (now !== b || !helper || helper.isClosed()) { b = now; helper = await (await b.newContext()).newPage(); }
-          r = await takeShot(b, helper, g);
+          const now = await pool.take().catch((e) => { failed = failed || e; });
+          if (failed) { if (now) pool.give(now); break; }
+          if (now !== b || !helper || helper.isClosed()) { b = now; helper = await Promise.race([b.newContext().then((c) => c.newPage()).catch(() => null), sleep(GAME_MS).then(() => null)]); }
+          r = helper ? await takeShot(b, helper, g) : { id: g.id, ok: false, url: g.url, e: STUCK };
+          const good = await pool.good(b, r.e);
+          pool.give(b);
+          if (!good && !r.ok) continue;
           if (r.ok || !NET.test(r.e)) break;
           const waited = await line().catch((e) => { failed = failed || e; return false; });
           if (failed || !(waited || (!n && /^ERR_(INTERNET|NETWORK|SOCKET)/.test(r.e)))) break;        // the line was away: the same game again
         }
-        if (failed && !r.ok) break;
+        if (failed && !(r && r.ok)) break;
         if (r.ok) {
           kept++; bytes += r.bytes;
           if (out) fs.writeFileSync(out + "/" + r.id + ".jpg", Buffer.from(r.data, "base64"));
@@ -390,7 +425,7 @@ async function main() {
       }
     }
   };
-  try { await Promise.all(Array.from({ length: PARALLEL }, worker)); } finally { flush(true); await sends; if (up) await (await up).close().catch(() => {}); }
+  try { await Promise.all(Array.from({ length: PARALLEL }, worker)); } finally { flush(true); await sends; await pool.end(); }
 
   const day = new Date().toISOString().slice(0, 10), file = NOTES + "shots-" + day + ".json";
   let before = [];
@@ -408,4 +443,4 @@ async function main() {
   if (failed) throw new Error(`stopped: ${failed.message}. What was sent is kept; go on with: npm run shots`);
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main().catch((e) => { console.error(e.message || e); process.exit(1); });
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main().then(() => process.exit(0), (e) => { console.error(e.message || e); process.exit(1); });

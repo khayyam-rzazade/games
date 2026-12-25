@@ -388,8 +388,8 @@
     document.body.dataset.t = "studio";
     setTitle("");
     var m = page("st-wide");
-    m.appendChild(el("h1", "st-h1", t("dir.h1")));
-    m.appendChild(el("p", "st-dirnote", t("dir.notice")));
+    var h1 = el("h1", "st-h1", t("dir.h1")), sub = el("p", "st-dirnote", t("dir.notice"));
+    m.appendChild(h1); m.appendChild(sub);
     var tools = el("div", "st-tools");
     tools.appendChild(codeBox());
     m.appendChild(tools);
@@ -402,11 +402,28 @@
         list.textContent = "";
         if (!r.ok) { list.appendChild(errorView(API.errKey(r), load)); return; }
         var games = (Array.isArray(r.b.games) ? r.b.games : Array.isArray(r.b.items) ? r.b.items : Array.isArray(r.b.list) ? r.b.list : []).map(function (g) { return API.meta(g); });
-        if (!games.length) { list.appendChild(el("p", "st-empty", t("dir.empty"))); return; }
+        /* no game on the list yet: the page says what one can do here, not that there is nothing (24 Dec 2026) */
+        h1.textContent = t(games.length ? "dir.h1" : "ed.h1"); sub.textContent = t(games.length ? "dir.notice" : "ed.sub");
+        if (!games.length) { list.appendChild(firstTiles()); return; }
         list.appendChild(cards(games, true));
       });
     }
     load();
+  }
+  /* the six templates, each a way into /new/ with that one chosen */
+  function firstTiles() {
+    var box = el("div", "st-front");
+    box.appendChild(el("p", "st-h2", t("ed.template")));
+    var g = el("div", "ed-tpls");
+    ["number", "line", "pick", "rank", "picture", "read"].forEach(function (tp, i) {
+      var a = attr(el("a", "ed-tpl st-enter"), { href: "/new/?t=" + tp, "data-t": tp });
+      if (!reduced()) a.style.animationDelay = i * 50 + "ms";
+      a.style.color = "var(--c)";
+      a.appendChild(artFor(tp)); a.appendChild(el("b", null, t("t." + tp))); a.appendChild(el("span", null, t("t." + tp + "_d")));
+      g.appendChild(a);
+    });
+    box.appendChild(g);
+    return box;
   }
   function codeBox() {
     var f = el("form", "st-codebox");
@@ -546,6 +563,7 @@
         meta: meta,
         state: st === "soon" ? "before" : st,
         day: num(r.b.number) ? r.b.number : num(r.b.day) ? r.b.day : null,
+        left: num(r.b.left) ? r.b.left : null,               // the questions after today's
         item: r.b.item ? API.item(r.b.item, 0) : null,
         items: (Array.isArray(r.b.items) ? r.b.items : []).map(API.item)
       };
@@ -583,7 +601,7 @@
     } else if (!data.item || data.state === "out") {
       m.appendChild(el("p", "st-out st-enter", t("play.out", { maker: meta.maker_name || meta.maker })));
     } else {
-      playItem(m, data, data.item, { slot: today(), daily: true, embed: embed });
+      playItem(m, data, data.item, { slot: today(), daily: true, last: data.left === 0, embed: embed });
     }
     finishPage(m, meta, embed);
   }
@@ -786,7 +804,7 @@
         ln.appendChild(ab);
       }
       after.appendChild(ln);
-      if (o.daily) after.appendChild(el("p", "st-tomorrow", t("play.tomorrow")));
+      if (o.daily && !o.last) after.appendChild(el("p", "st-tomorrow", t("play.tomorrow")));     // not after the last question (24 Dec 2026)
       if (fresh) enter(after, reduced() ? 0 : 220);
       if (c) showCounts(c, a);
     }
@@ -1109,7 +1127,7 @@
     useLang(uiLang);
     document.body.dataset.t = "studio";
     mount([bar({ studio: true, langs: !which }), waitView()]);
-    Promise.all([loadScript("/datepicker.js?v=b34738fb70"), loadScript("/editor.js?v=70cffe98c7")]).then(function () {
+    Promise.all([loadScript("/datepicker.js?v=b34738fb70"), loadScript("/editor.js?v=9afe980113")]).then(function () {
       if (window.StudioEditor) window.StudioEditor(which);
     }, function () { mount([bar({ studio: true }), errorView("site.err_net", function () { editor(which); })]); });
   }

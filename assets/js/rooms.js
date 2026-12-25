@@ -206,8 +206,12 @@
       if (done) done({ sent: sent, failed: failed.length });
     }
   }
-  function forget(code) {
-    TO.roomsUpdate(function (st) { st.list = st.list.filter(function (x) { return !x || x.code !== code; }); });
+  function forget(code) {                 // gone: when each room was left or deleted, so that My Logicers' record does not bring it back (me.js, 24 Dec 2026)
+    TO.roomsUpdate(function (st) {
+      st.list = st.list.filter(function (x) { return !x || x.code !== code; });
+      if (!st.gone || typeof st.gone !== "object" || Array.isArray(st.gone)) st.gone = {};
+      st.gone[code] = Date.now();
+    });
   }
   function retry() {                     // what an earlier page could not send
     var out = TO.roomsStore().out, keys = Object.keys(out);

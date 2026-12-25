@@ -981,6 +981,8 @@ lang kind name line maker here twice claimed` (a claimed seed keeps its maker's 
   browser: `npm run look` on the Mac opens every listed game once, hidden, takes nothing and sends nothing (about two hours), and prints
   the games that ask for such a host, those with a fake "Confirm you are not a robot" from a host not in the list yet (add it there), and
   those that go to another site by themselves; `npm run shots` notes the hosts too and keeps no picture of such a page.
+  Ctrl+C stops the look and saves; the same command goes on. A browser that stands still is closed and a new one goes on with the same game
+  (24 Dec 2026: the look stood still at 2,900 of 4,800); every 300 games it gets a new one anyway.
 - **The add check** runs after the answer (`ctx.waitUntil`, which may run 30 s past the answer): one GET, 8 s, 5 redirects,
   the first 512 KB read.
 - **Brakes per address** (in memory, never stored; `BRAKE` in `src/util.js`): 600 hits and 600 views in ten minutes, 30

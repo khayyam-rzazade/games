@@ -38,10 +38,10 @@
 <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png?v=8975c19930">
 <link rel="manifest" href="../../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Logicers">
-<link rel="stylesheet" href="../../assets/css/logicers.css?v=5f59b11a33">
-<script src="../../assets/lang/tr.js?v=b65b7b0dc1"></script>
+<link rel="stylesheet" href="../../assets/css/logicers.css?v=a4fe7eec46">
+<script src="../../assets/lang/tr.js?v=68d5df27e6"></script>
 <script src="../../assets/js/lang.js?v=c578efb5f2"></script>
-<link rel="stylesheet" href="../../room/room.css?v=bd9537a1ed">
+<link rel="stylesheet" href="../../room/room.css?v=eb7c9e2cef">
 </head>
 <body class="game d-page" data-g="room">
 
@@ -56,8 +56,8 @@
 <main class="wrap d-wrap rm-wrap" id="app">
   <p class="meta"><b data-s="rm.rooms">Odalar</b> <span id="rm-date"></span></p>
 
-  <h1 class="d-h1" id="rm-head" data-s="rm.play_with_friends">Arkadaşlarınla oyna</h1>
-  <p class="d-lede" id="rm-lede" data-s="rm.lede">Bir oda, aynı günlük oyunları oynayan 2 ila 50 arkadaştır; gün, hafta ve ay için bir tablosu vardır.</p>
+  <h1 class="d-h1" id="rm-head" data-s="rm.play_with_friends">Birlikte oyna</h1>
+  <p class="d-lede" id="rm-lede" data-s="rm.lede">2 ila 50 kişi: arkadaşlar, bir sınıf, bir ekip. Aynı günlük oyunlar; gün, hafta ve ay için bir tablo.</p>
 
   <!-- the promise, high up, where a careful person lands: one line, with the full words one tap
        away under "?" and in the About sheet (the second round cut the paragraphs off the page) -->
@@ -102,11 +102,11 @@
 
 <dialog id="dlg-help" class="sheet" aria-labelledby="help-h">
   <div class="sheet-in">
-    <button class="sheet-x" type="button" data-close aria-label="Kapat" data-s-aria-label="site.close">×</button>
+    <button class="chip round close" type="button" data-close aria-label="Kapat" data-s-aria-label="site.close">×</button>
     <h2 id="help-h" data-s="rm.rooms">Odalar</h2>
-    <p data-s="rm.help_lede">Bir oda, aynı küçük günlük oyunları oynayan 2 ila 50 arkadaştır. Tek bir bağlantı seni üye yapar; bitirdiğin her günlük oyun kendiliğinden odanın tablosuna katılır.</p>
+    <p data-s="rm.help_lede">Bir oda, aynı küçük günlük oyunları oynayan 2 ila 50 kişidir. Tek bir bağlantı seni üye yapar; bitirdiğin her günlük oyun kendiliğinden odanın tablosuna katılır.</p>
     <h3 data-s="rm.help_key_h">Bağlantı anahtardır</h3>
-    <p class="quiet" data-s="rm.help_key">Giriş yok, şifre yok: odanın kodu rastgele seçilir — tahmin edilemeyecek kadar çok ihtimal vardır ve deneyen kişiyi sunucu yavaşlatır — ve <b>#</b> işaretinden sonra gelir; tarayıcılar bunu diğer sitelere hiçbir zaman göndermez. Bağlantısı olan herkes odaya girer, bu yüzden onu yalnızca kastettiğin arkadaşlarla paylaş.</p>
+    <p class="quiet" data-s="rm.help_key">Giriş yok, şifre yok: odanın kodu rastgele seçilir — tahmin edilemeyecek kadar çok ihtimal vardır ve deneyen kişiyi sunucu yavaşlatır — ve <b>#</b> işaretinden sonra gelir; tarayıcılar bunu diğer sitelere hiçbir zaman göndermez. Bağlantısı olan herkes odaya girer, bu yüzden onu yalnızca istediğin kişilerle paylaş.</p>
     <h3 data-s="rm.help_name_h">Adın ve yüzün</h3>
     <p class="quiet" data-s="rm.help_name">Kimseye ad verilmez. Bir ad ilk gerektiğinde bir pencere arkadaşlarının sana ne dediğini sorar; bu tarayıcıda saklanır ve puanlarınla birlikte gider. Yüzün, adından çizilen renkli bir dairedir: hiçbir şey yüklenmez. Bir odadaki iki üye aynı adı kullanamaz.</p>
     <h3 data-s="rm.help_crowns_h">Taçlar, gün, hafta ve ay</h3>
@@ -120,7 +120,7 @@
 
 <dialog id="dlg-sure" class="sheet rm-sure" aria-labelledby="sure-h">
   <div class="sheet-in">
-    <button class="sheet-x" type="button" data-close aria-label="Kapat" data-s-aria-label="site.close">×</button>
+    <button class="chip round close" type="button" data-close aria-label="Kapat" data-s-aria-label="site.close">×</button>
     <h2 id="sure-h" data-s="rm.sure_h">Emin misin?</h2>
     <p id="sure-words"></p>
     <button class="rm-big rm-danger" id="sure-go" type="button" data-s="rm.yes">Evet</button>
@@ -128,9 +128,9 @@
   </div>
 </dialog>
 
-<script src="../../assets/js/turnsout.js?v=fcce2776e6"></script>
+<script src="../../assets/js/turnsout.js?v=e2f010a01d"></script>
 <script src="../../assets/js/duel.js?v=c4e6a61b81"></script>
-<script src="../../assets/js/rooms.js?v=ff958273b2"></script>
-<script src="../../room/room.js?v=a676065984"></script>
+<script src="../../assets/js/rooms.js?v=3b25a23a77"></script>
+<script src="../../room/room.js?v=99bd6ae88c"></script>
 </body>
 </html>

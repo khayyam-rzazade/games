@@ -38,10 +38,10 @@
 <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png?v=8975c19930">
 <link rel="manifest" href="../../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Logicers">
-<link rel="stylesheet" href="../../assets/css/logicers.css?v=5f59b11a33">
-<script src="../../assets/lang/fr.js?v=6632c6c44d"></script>
+<link rel="stylesheet" href="../../assets/css/logicers.css?v=a4fe7eec46">
+<script src="../../assets/lang/fr.js?v=93a100fa59"></script>
 <script src="../../assets/js/lang.js?v=c578efb5f2"></script>
-<link rel="stylesheet" href="../../room/room.css?v=bd9537a1ed">
+<link rel="stylesheet" href="../../room/room.css?v=eb7c9e2cef">
 </head>
 <body class="game d-page" data-g="room">
 
@@ -56,8 +56,8 @@
 <main class="wrap d-wrap rm-wrap" id="app">
   <p class="meta"><b data-s="rm.rooms">Salons</b> <span id="rm-date"></span></p>
 
-  <h1 class="d-h1" id="rm-head" data-s="rm.play_with_friends">Joue avec tes amis</h1>
-  <p class="d-lede" id="rm-lede" data-s="rm.lede">Un salon réunit de 2 à 50 amis qui jouent aux mêmes jeux du jour, avec un classement pour le jour, la semaine et le mois.</p>
+  <h1 class="d-h1" id="rm-head" data-s="rm.play_with_friends">Joue à plusieurs</h1>
+  <p class="d-lede" id="rm-lede" data-s="rm.lede">De 2 à 50 personnes : des amis, une classe, une équipe. Les mêmes jeux du jour, avec un classement pour le jour, la semaine et le mois.</p>
 
   <!-- the promise, high up, where a careful person lands: one line, with the full words one tap
        away under "?" and in the About sheet (the second round cut the paragraphs off the page) -->
@@ -102,11 +102,11 @@
 
 <dialog id="dlg-help" class="sheet" aria-labelledby="help-h">
   <div class="sheet-in">
-    <button class="sheet-x" type="button" data-close aria-label="Fermer" data-s-aria-label="site.close">×</button>
+    <button class="chip round close" type="button" data-close aria-label="Fermer" data-s-aria-label="site.close">×</button>
     <h2 id="help-h" data-s="rm.rooms">Salons</h2>
-    <p data-s="rm.help_lede">Un salon réunit de 2 à 50 amis qui jouent aux mêmes petits jeux du jour. Un lien fait de toi un membre ; ensuite, chaque jeu du jour que tu termines rejoint tout seul le classement du salon.</p>
+    <p data-s="rm.help_lede">Un salon réunit de 2 à 50 personnes qui jouent aux mêmes petits jeux du jour. Un lien fait de toi un membre ; ensuite, chaque jeu du jour que tu termines rejoint tout seul le classement du salon.</p>
     <h3 data-s="rm.help_key_h">Le lien est la clé</h3>
-    <p class="quiet" data-s="rm.help_key">Sans inscription, sans mot de passe : le code du salon est tiré au hasard — bien trop de possibilités pour le deviner, et le serveur ralentit toute personne qui essaie — et il voyage après le <b>#</b>, que les navigateurs n’envoient jamais à d’autres sites. Toute personne qui a le lien est dedans, alors ne le partage qu’avec les amis que tu choisis.</p>
+    <p class="quiet" data-s="rm.help_key">Sans inscription, sans mot de passe : le code du salon est tiré au hasard — bien trop de possibilités pour le deviner, et le serveur ralentit toute personne qui essaie — et il voyage après le <b>#</b>, que les navigateurs n’envoient jamais à d’autres sites. Toute personne qui a le lien est dedans, alors ne le partage qu’avec les personnes que tu choisis.</p>
     <h3 data-s="rm.help_name_h">Ton nom et ton visage</h3>
     <p class="quiet" data-s="rm.help_name">Personne ne reçoit de nom d’office. La première fois qu’il en faut un, une fenêtre te demande comment tes amis t’appellent ; il reste dans ce navigateur et part avec tes scores. Ton visage est un cercle de couleur tiré de ton nom : rien n’est envoyé. Deux membres d’un même salon ne peuvent pas avoir le même nom.</p>
     <h3 data-s="rm.help_crowns_h">Les couronnes, le jour, la semaine et le mois</h3>
@@ -120,7 +120,7 @@
 
 <dialog id="dlg-sure" class="sheet rm-sure" aria-labelledby="sure-h">
   <div class="sheet-in">
-    <button class="sheet-x" type="button" data-close aria-label="Fermer" data-s-aria-label="site.close">×</button>
+    <button class="chip round close" type="button" data-close aria-label="Fermer" data-s-aria-label="site.close">×</button>
     <h2 id="sure-h" data-s="rm.sure_h">C’est bien ce que tu veux ?</h2>
     <p id="sure-words"></p>
     <button class="rm-big rm-danger" id="sure-go" type="button" data-s="rm.yes">Oui</button>
@@ -128,9 +128,9 @@
   </div>
 </dialog>
 
-<script src="../../assets/js/turnsout.js?v=fcce2776e6"></script>
+<script src="../../assets/js/turnsout.js?v=e2f010a01d"></script>
 <script src="../../assets/js/duel.js?v=c4e6a61b81"></script>
-<script src="../../assets/js/rooms.js?v=ff958273b2"></script>
-<script src="../../room/room.js?v=a676065984"></script>
+<script src="../../assets/js/rooms.js?v=3b25a23a77"></script>
+<script src="../../room/room.js?v=99bd6ae88c"></script>
 </body>
 </html>

@@ -80,9 +80,16 @@ function parseDay(iso) {
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''));
   return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
 }
+/* a day of another year says its year too ("24 Dec 2027"): things are kept for a year, and "24 Dec" alone read as today (24 Dec 2026) */
+const short = (d) => (d.getFullYear() === new Date().getFullYear() ? { day: 'numeric', month: 'short' } : { day: 'numeric', month: 'short', year: 'numeric' });
 export function fmtDay(iso, opts) {
   const d = parseDay(iso); if (!d) return '';
-  try { return new Intl.DateTimeFormat(LOCALE, opts || { day: 'numeric', month: 'short' }).format(d); } catch (e) { return String(iso); }
+  try { return new Intl.DateTimeFormat(LOCALE, opts || short(d)).format(d); } catch (e) { return String(iso); }
+}
+/* the day of a moment a Worker wrote down (milliseconds or ISO text): "Kept until 24 Dec 2027"; '' when there is none */
+export function fmtDate(t) {
+  const d = whenDate(t); if (!d) return '';
+  try { return new Intl.DateTimeFormat(LOCALE, short(d)).format(d); } catch (e) { return ''; }
 }
 /* a moment a Worker wrote down (a game's play, a kept answer), whatever way it wrote it: milliseconds (the live Worker's play time and the
    Studio's answer time are both Date.now()), seconds (an older shape), digits in a string, or ISO text (a zone-less one is UTC, as the Workers are).

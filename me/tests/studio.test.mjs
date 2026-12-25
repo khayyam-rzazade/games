@@ -45,7 +45,7 @@ check('the server\'s copy of me-stats.js is the same file', fs.readFileSync(path
 
 /* ---------------------------------------------------------------- the words */
 console.log('the words');
-const STUDIO_WORDS = ['made_h', 'others_h', 'n_games', 'n_plays', 'listed', 'unlisted', 'hidden', 'by', 'items', 'items1', 'answers', 'answers1', 'no_answers', 'c_item', 'c_answer', 'del', 'name_h', 'name_line', 'name_short', 'name_ph'].map((k) => 'studio.' + k);
+const STUDIO_WORDS = ['made_h', 'others_h', 'n_games', 'games', 'games1', 'n_plays', 'listed', 'unlisted', 'private', 'hidden', 'by', 'items', 'items1', 'answers', 'answers1', 'no_answers', 'c_item', 'c_answer', 'del', 'name_h', 'name_line', 'name_short', 'name_ph'].map((k) => 'studio.' + k);
 const LANGS = ['en', 'es', 'fr', 'it', 'pt', 'tr'], WORDS = Object.fromEntries(LANGS.map((l) => [l, JSON.parse(fs.readFileSync(path.resolve(HERE, '../lang/' + l + '.json'), 'utf8'))]));
 check('every Studio key is in all six languages, with the same {placeholders}', LANGS.every((l) => STUDIO_WORDS.every((k) => typeof WORDS[l][k] === 'string' && WORDS[l][k].length && (WORDS.en[k].match(/\{\w+\}/g) || []).join() === (WORDS[l][k].match(/\{\w+\}/g) || []).join())));
 check('the six files have the same keys', LANGS.every((l) => Object.keys(WORDS[l]).join() === Object.keys(WORDS.en).join()));
@@ -153,6 +153,9 @@ const tot = await A.page.locator('.me-studio .me-maker .tot').innerText();   // 
 check('totals: games and plays (the games it knows)', /4\s*games/.test(tot) && /52\s*plays/.test(tot), tot);
 check('the maker\'s numbers came with one /maker/get (the key in the body, never in the address)', calls.filter((c) => c.p === '/maker/get').length === 1 && calls.every((c) => !/KEY/.test(c.p)));
 check('only the game /maker/get did not list was asked for on its own', calls.filter((c) => c.p === '/game/mine').map((c) => c.b.edit_key).join() === 'EDITKEYOLDONE000000000000', calls.filter((c) => c.p === '/game/mine').map((c) => c.b.edit_key));
+GAMES['quiz-two'].listed = false; await A.page.reload(); await A.page.waitForFunction(() => document.documentElement.dataset.ready); await A.page.waitForTimeout(1200);
+check('a game its maker did not ask to list is not "yet" anything: "Link only"', (await badge('quiz-two')) === 'Link only', await badge('quiz-two'));
+GAMES['quiz-two'].listed = true; await A.page.reload(); await A.page.waitForFunction(() => document.documentElement.dataset.ready); await A.page.waitForTimeout(1200);
 check('Edit opens the editor of that game, with its key in the hash', (await itemBy(A, 'history-a-day').locator('a', { hasText: 'Edit' }).getAttribute('href')) === 'https://by.logicers.com/anna-rossi/history-a-day/edit/#' + GAMES['history-a-day'].edit);
 check('Results only where the maker keeps the answers', (await itemBy(A, 'history-a-day').getByRole('button', { name: 'Results' }).count()) === 1 && (await itemBy(A, 'quiz-two').getByRole('button', { name: 'Results' }).count()) === 0);
 check('a hidden game cannot be shared', (await itemBy(A, 'secret').getByRole('button', { name: 'Share' }).count()) === 0 && (await itemBy(A, 'quiz-two').getByRole('button', { name: 'Share' }).count()) === 1);

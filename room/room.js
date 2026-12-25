@@ -5,6 +5,7 @@
    Why each decision was taken: r/rooms-workshop/design.txt on the Mac. */
 (function () {
   "use strict";
+  var SELF = (document.currentScript && document.currentScript.src) || "";
   var TO = window.TurnsOut, D = window.Duel, R = window.Rooms, LG = window.LG, T = LG ? LG.t : function (k) { return k; };
   if (!TO || !D || !R) return;
   function $(id) { return document.getElementById(id); }
@@ -61,7 +62,8 @@
   }
   function remember(code, label) {
     TO.roomsUpdate(function (st) {
-      if (!st.list.some(function (x) { return x && x.code === code; })) st.list.push({ code: code, label: label });
+      if (!st.list.some(function (x) { return x && x.code === code; })) st.list.push({ code: code, label: label, at: Date.now() });
+      if (st.gone) delete st.gone[code];           // joined again
     });
   }
 
@@ -266,8 +268,48 @@
     function failed() { if (my !== gen) return; say(""); paneTable.textContent = ""; say(oops(null)); }
   }
 
+  /* the room's door, for a class or a team in front of one screen (24 Dec 2026): the QR code, the code to type on logicers.com, and the link in
+     letters. It stands open while the room is new or has one member; later the button "QR" opens it, and the phone or computer remembers that. */
+  var QR_LIB = SELF.replace(/room\/room\.js.*$/, "live/qrcodegen.js"), qrAsked = null, DOOR_KEY = "logicers-room:qr";
+  function qrLib() {
+    if (window.qrcodegen) return Promise.resolve();
+    return qrAsked || (qrAsked = new Promise(function (ok, no) {
+      var s = document.createElement("script"); s.src = QR_LIB; s.onload = ok; s.onerror = function () { qrAsked = null; no(); };
+      document.head.appendChild(s);
+    }));
+  }
+  function qrInto(box, text) {
+    qrLib().then(function () {
+      var Q = window.qrcodegen, q = Q.QrCode.encodeText(text, Q.QrCode.Ecc.MEDIUM), n = q.size, d = "";
+      for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (q.getModule(x, y)) d += "M" + (x + 2) + " " + (y + 2) + "h1v1h-1z";
+      box.innerHTML = '<svg viewBox="0 0 ' + (n + 4) + " " + (n + 4) + '" role="img"><rect width="100%" height="100%" fill="#fff"/><path d="' + d + '" fill="#15172B"/></svg>';
+      box.firstChild.setAttribute("aria-label", T("rm.qr_aria"));
+      box.hidden = false;
+    }).catch(function () { box.hidden = true; });            // the code and the link are there all the same
+  }
+  function door(room) {
+    var box = el("div", "rm-door"), link = roomLink(room.code);
+    var qr = el("div", "rm-qr"); qr.hidden = true; box.appendChild(qr); qrInto(qr, link);
+    var t = el("div", "rm-door-t");
+    if (room.code.length === 10) {                            // the first round's 20 letters are for the link only
+      t.appendChild(el("p", "rm-door-l", T("rm.code_line", { site: TO.address() || "logicers.com" })));
+      var c = el("p", "rm-code"); c.setAttribute("aria-label", room.code);
+      c.appendChild(el("b", "", room.code.slice(0, 5))); c.appendChild(document.createTextNode(" ")); c.appendChild(el("b", "", room.code.slice(5)));
+      t.appendChild(c);
+    }
+    var row = el("div", "rm-linkrow"), shown = link.replace(/^https?:\/\//, "");
+    try { shown = decodeURIComponent(shown); } catch (e) { /* as it stands */ }
+    row.appendChild(el("code", "", shown));
+    var b = el("button", "chip", T("site.copy_link")); b.type = "button";
+    b.onclick = function () { TO.copyText(link).then(function (ok) { if (!ok) return; b.textContent = T("rm.link_copied"); window.setTimeout(function () { b.textContent = T("site.copy_link"); }, 1600); }); };
+    row.appendChild(b); t.appendChild(row);
+    box.appendChild(t);
+    return box;
+  }
+  function doorKept() { try { return window.localStorage.getItem(DOOR_KEY) === "1"; } catch (e) { return false; } }
+
   /* the top of every tab: the room just made, its link one tap away, and the three tabs */
-  function frame(room, justMade) {
+  function frame(room, justMade, count) {
     paneTable.textContent = "";
     if (justMade) {
       var made = el("div", "rm-made");
@@ -276,12 +318,29 @@
       paneTable.appendChild(made);
     }
     var share = el("div", "rm-share");
-    var sgo = el("button", "rm-big", justMade ? T("rm.send_link") : T("rm.invite_link"));
+    var srow = el("div", "rm-share-row");
+    var sgo = el("button", "rm-big", T("rm.send_link"));
     sgo.type = "button";
-    share.appendChild(sgo);
+    srow.appendChild(sgo);
+    var qgo = el("button", "rm-quiet rm-qr-go", T("rm.qr")), doorBox = null;
+    qgo.type = "button";
+    qgo.setAttribute("aria-label", T("rm.qr_aria"));
+    function openDoor(on) {
+      if (on && !doorBox) { doorBox = door(room); share.appendChild(doorBox); }
+      if (doorBox) doorBox.hidden = !on;
+      qgo.setAttribute("aria-expanded", on ? "true" : "false");
+    }
+    qgo.onclick = function () {
+      var on = !doorBox || doorBox.hidden;
+      openDoor(on);
+      try { window.localStorage.setItem(DOOR_KEY, on ? "1" : "0"); } catch (e) { /* a convenience only */ }
+    };
+    srow.appendChild(qgo);
+    share.appendChild(srow);
     var snote = el("p", "quiet rm-small");
     snote.hidden = true;
     share.appendChild(snote);
+    openDoor(!!justMade || count < 2 || doorKept());
     paneTable.appendChild(share);
     sgo.onclick = function () {
       var link = roomLink(room.code);
@@ -367,7 +426,7 @@
   /* ---- Day: the board (one row per friend, one column per game; a filled dot played, an empty one not
      yet, a crown on who took it; no sentences, the second round), then the day's table ---- */
   function drawDay(room, data, day, back, justMade) {
-    frame(room, justMade);
+    frame(room, justMade, data.count);
     var today = !back;
     var t = el("section", "rm-sec");
     var streak = null;
@@ -500,8 +559,8 @@
 
   /* ---- Week: Monday to Sunday, the sum of its days ---- */
   function drawWeek(room, datas, first, back, justMade) {
-    frame(room, justMade);
     var data = datas[datas.length - 1];
+    frame(room, justMade, data.count);
     var w = el("section", "rm-sec");
     periodHead(w, back ? T("rm.last_week") : T("rm.this_week"), spanWords(first, addDays(first, 6)), back ? T("rm.this_week") : T("rm.last_week"),
       function () { table(room, false, "week", back ? 0 : 1); });
@@ -527,7 +586,7 @@
 
   /* ---- Month: the standings, as before ---- */
   function drawMonth(room, data, mon, back, justMade) {
-    frame(room, justMade);
+    frame(room, justMade, data.count);
     var m = el("section", "rm-sec");
     periodHead(m, monthWords(mon), "", back ? T("rm.this_month") : T("rm.last_month"),
       function () { table(room, false, "month", back ? 0 : 1); });

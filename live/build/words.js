@@ -289,7 +289,7 @@ window.MAKE_WORDS = {
     pasteFull: "Only %d fit: a game holds up to 100 questions.",
     pasteFixLater: "Rows marked ! can be fixed after you add them.",
 
-    playedAlone: { one: "Played alone · %d so far · open until %s", other: "Played alone · %d so far · open until %s" },
+    playedAlone: { one: "Played alone · %d so far", other: "Played alone · %d so far" },
     resPlace: "Place", resName: "Name", resPts: "Points", resRight: "Right", resWhen: "When",
     andMore: { one: "… and %d more.", other: "… and %d more." },
     showMore: "Show more",
@@ -591,7 +591,7 @@ window.MAKE_WORDS = {
     pasteFull: "Ne entrano solo %d: un gioco può avere al massimo 100 domande.",
     pasteFixLater: "Le righe con ! si possono sistemare dopo averle aggiunte.",
 
-    playedAlone: { one: "Giocato in autonomia · %d partita finora · aperto fino al %s", other: "Giocato in autonomia · %d partite finora · aperto fino al %s" },
+    playedAlone: { one: "Giocato in autonomia · %d partita finora", other: "Giocato in autonomia · %d partite finora" },
     resPlace: "Posto", resName: "Nome", resPts: "Punti", resRight: "Giuste", resWhen: "Quando",
     andMore: { one: "… e un altro.", other: "… e altri %d." },
     showMore: "Mostra altri",
@@ -893,7 +893,7 @@ window.MAKE_WORDS = {
     pasteFull: "Yalnızca %d tanesi sığar: bir oyunda en fazla 100 soru olur.",
     pasteFixLater: "! işaretli satırları ekledikten sonra düzeltebilirsin.",
 
-    playedAlone: { other: "Tek başına oynanıyor · şimdiye kadar %d kişi · %s tarihine kadar açık" },
+    playedAlone: { other: "Tek başına oynanıyor · şimdiye kadar %d kişi" },
     resPlace: "Sıra", resName: "Ad", resPts: "Puan", resRight: "Doğru", resWhen: "Tarih",
     andMore: { other: "… ve %d kişi daha." },
     showMore: "Daha fazla göster",
@@ -1197,7 +1197,7 @@ window.MAKE_WORDS = {
     pasteFull: "Solo caben %d: un juego tiene como máximo 100 preguntas.",
     pasteFixLater: "Las filas marcadas con ! se pueden corregir después de añadirlas.",
 
-    playedAlone: { one: "En solitario · %d partida hasta ahora · abierto hasta el %s", other: "En solitario · %d partidas hasta ahora · abierto hasta el %s" },
+    playedAlone: { one: "En solitario · %d partida hasta ahora", other: "En solitario · %d partidas hasta ahora" },
     resPlace: "Puesto", resName: "Nombre", resPts: "Puntos", resRight: "Correctas", resWhen: "Cuándo",
     andMore: { one: "… y %d más.", other: "… y %d más." },
     showMore: "Mostrar más",
@@ -1501,7 +1501,7 @@ window.MAKE_WORDS = {
     pasteFull: "Só cabem %d: um jogo tem no máximo 100 perguntas.",
     pasteFixLater: "As linhas marcadas com ! podem ser corrigidas depois de adicionadas.",
 
-    playedAlone: { one: "Jogado sozinho · %d partida até agora · aberto até %s", other: "Jogado sozinho · %d partidas até agora · aberto até %s" },
+    playedAlone: { one: "Jogado sozinho · %d partida até agora", other: "Jogado sozinho · %d partidas até agora" },
     resPlace: "Lugar", resName: "Nome", resPts: "Pontos", resRight: "Acertos", resWhen: "Quando",
     andMore: { one: "… e mais %d.", other: "… e mais %d." },
     showMore: "Mostrar mais",
@@ -1804,7 +1804,7 @@ window.MAKE_WORDS = {
     pasteFull: "Il n’y a de place que pour %d : un jeu contient 100 questions au maximum.",
     pasteFixLater: "Tu pourras corriger les lignes marquées d’un « ! » après les avoir ajoutées.",
 
-    playedAlone: { one: "Joué en solo · %d partie jusqu’ici · ouvert jusqu’au %s", other: "Joué en solo · %d parties jusqu’ici · ouvert jusqu’au %s" },
+    playedAlone: { one: "Joué en solo · %d partie jusqu’ici", other: "Joué en solo · %d parties jusqu’ici" },
     resPlace: "Rang", resName: "Nom", resPts: "Points", resRight: "Justes", resWhen: "Quand",
     andMore: { one: "… et %d autre.", other: "… et %d autres." },
     showMore: "Afficher plus",

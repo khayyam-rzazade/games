@@ -1959,6 +1959,7 @@ function roomPage() {
 }
 function roomJoinPage(code) {
   const root = document.getElementById('fo'); const R = C.room; const st = load();
+  document.title = R.join_title + ' | Logicers';            /* the page is called "Run a room"; a phone that joins runs none */
   const w = el('section', 'fo-screen');
   w.appendChild(el('h1', 'fo-title', R.join_title));
   const status = el('p', 'fo-lede', '…'); w.appendChild(status);
@@ -1980,7 +1981,7 @@ function roomJoinPage(code) {
   })();
 }
 function roomHostPage(keys) {
-  const root = document.getElementById('fo'); const R = C.room; root.classList.add('fo-wide');
+  const root = document.getElementById('fo'); const R = C.room; root.classList.add('fo-wide'); document.title = R.your_room + ' | Logicers';
   const w = el('section', 'fo-screen fo-host');
   root.textContent = ''; root.appendChild(w); wireDialogs(w);
   const link = `${SITE}room/#${keys.code}`;
@@ -1991,10 +1992,27 @@ function roomHostPage(keys) {
   const forget = () => { try { localStorage.removeItem('lg.findout.room.host'); } catch (e) {} };
   function header() {
     const top = el('div', 'fo-host-top');
-    top.appendChild(el('p', 'meta', R.title));
+    top.appendChild(el('p', 'meta', R.your_room));           /* it stands on a projector: "Run a room" belongs to the page before this one */
     const code = el('div', 'fo-codeshow'); keys.code.split('').forEach((c) => code.appendChild(el('i', '', c))); top.appendChild(code);
     top.appendChild(el('p', 'fo-joinline', R.join_line.replace('{code}', keys.code)));
     return top;
+  }
+  /* the link itself, to send or to open on one's own phone */
+  function linkRow() {
+    const P = C.portrait, row = el('div', 'fo-linkrow'); row.appendChild(el('code', '', link.replace(/^https:\/\//, '')));
+    const b = el('button', 'chip', P.copy_link); b.type = 'button';
+    b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(link); b.textContent = P.link_copied; setTimeout(() => { b.textContent = P.copy_link; }, 1600); } catch (e) { /* the link is there to read */ } });
+    row.appendChild(b); return row;
+  }
+  /* once the games run: the code and the QR stay on the screen for whoever comes late (24 Dec 2026). One card, moved from drawing to drawing */
+  let late = null;
+  function lateCard() {
+    if (late) return late;
+    late = el('div', 'fo-card fo-late');
+    const qr = qrSvg(link, R.join_line.replace('{code}', keys.code)); if (qr) late.appendChild(qr);
+    const t = el('div'); t.appendChild(el('p', 'fo-joinline', R.join_line.replace('{code}', keys.code)));
+    const code = el('div', 'fo-codeshow small'); keys.code.split('').forEach((c) => code.appendChild(el('i', '', c))); t.appendChild(code); late.appendChild(t);
+    return late;
   }
   function draw() {
     w.textContent = '';
@@ -2009,7 +2027,7 @@ function roomHostPage(keys) {
       const side = el('div'); const cnt = side.appendChild(el('p', 'fo-host-count fo-waiting', ''));
       if (s.joined) countIn(cnt, R.here, 'n', s.joined, joinedFrom); else cnt.textContent = R.nobody;   /* counts on each change, pulses while people join */
       if (fresh) sequence([QR_POP, stepPop(qr)], () => w.isConnected, { keepOnScroll: true });   /* the code card is in; the QR pops 100 ms after */
-      side.appendChild(el('p', 'fo-quiet', R.play_too));
+      side.appendChild(el('p', 'fo-quiet', R.play_too)); side.appendChild(linkRow());
       const acts = el('div', 'fo-actions'); const start = el('button', 'btn solid', R.start); start.type = 'button'; start.disabled = !s.joined; start.addEventListener('click', () => host('start')); acts.appendChild(start); side.appendChild(acts);
       two.appendChild(side); w.appendChild(two);
       return;
@@ -2028,7 +2046,7 @@ function roomHostPage(keys) {
     }
     /* play or reveal */
     const n = s.game;
-    w.appendChild(el('p', 'meta', `${R.title} · ${R.game_of.replace('{n}', String(n))}`));
+    w.appendChild(el('p', 'meta', `${R.your_room} · ${R.game_of.replace('{n}', String(n))}`));
     w.appendChild(el('h1', 'fo-title', C.games[n].name));
     w.appendChild(circles(n, '../'));
     const count = el('p', 'fo-host-count', ''); w.appendChild(count);
@@ -2040,7 +2058,8 @@ function roomHostPage(keys) {
       const wait = el('p', 'fo-quiet', ''); w.appendChild(wait);
       const tickLock = () => { const left = Math.ceil(((s.reveal_at || 0) - Date.now()) / 1000); const all = s.joined > 0 && s.done >= s.joined; rev.disabled = left > 0 && !all; wait.textContent = all ? R.all_done : (left > 0 ? R.reveal_in.replace('{s}', String(left)) : ''); };
       tickLock(); const lockTimer = setInterval(() => { if (!w.contains(rev)) { clearInterval(lockTimer); return; } tickLock(); }, 1000);
-      rev.addEventListener('click', () => host(n === 9 ? 'reveal' : 'reveal'));
+      rev.addEventListener('click', () => host('reveal'));
+      w.appendChild(lateCard());
     } else {
       const ch = s.charts && s.charts[String(n)];
       const pic = el('div', 'fo-card fo-roompic'); w.appendChild(pic);
@@ -2063,6 +2082,7 @@ function roomHostPage(keys) {
       const end = el('button', n < 9 ? 'btn ghost' : 'btn solid', R.end); end.type = 'button';
       end.addEventListener('click', () => { if (n === 9) { host('end'); return; } const d = sheet('dlg-end', R.end, `<p>${esc(R.end_sure)}</p><div class="actions"><button class="btn solid" id="end-yes" type="button">${esc(R.end_yes)}</button><button class="btn ghost" type="button" data-close>${esc(R.end_no)}</button></div>`); wireDialogs(d); d.querySelector('#end-yes').addEventListener('click', () => { closeSheet(d); host('end'); }); openSheet(d); });
       acts.appendChild(end); w.appendChild(acts);
+      if (n < 9) w.appendChild(lateCard());                  /* after the last game nobody can come any more */
       if (fresh) sequence(steps.concat([stepIn(acts)]), () => w.isConnected, { keepOnScroll: true });
     }
   }

@@ -110,7 +110,7 @@
     "embed.copy": "Copy the code",
     "link.h": "Share your game",
     "link.link": "Link",
-    "link.code": "Code",
+    "link.code": "Play at logicers.com · code",
     "link.qr": "QR code to play",
 
     /* the report */
@@ -204,6 +204,8 @@
     "ed.del_sure": "Delete it for good? Players lose it too.",
     "ed.del_yes": "Delete",
     "ed.deleted": "Deleted.",
+    "ed.del_name": "Delete my name",
+    "ed.del_name_sure": "This deletes your name and your page for good.",
     "ed.no_key": "Open it on the browser you made it on, or with its edit link.",
     "ed.bad_key": "This edit link does not work.",
     "ed.chars": "{n} left",
@@ -407,7 +409,7 @@
     "embed.copy": "Copia il codice",
     "link.h": "Condividi il tuo gioco",
     "link.link": "Link",
-    "link.code": "Codice",
+    "link.code": "Gioca su logicers.com · codice",
     "link.qr": "Codice QR per giocare",
 
     /* the report */
@@ -501,6 +503,8 @@
     "ed.del_sure": "Eliminarlo per sempre? Sparisce anche per chi gioca.",
     "ed.del_yes": "Elimina",
     "ed.deleted": "Eliminato.",
+    "ed.del_name": "Elimina il mio nome",
+    "ed.del_name_sure": "Il tuo nome e la tua pagina vengono eliminati per sempre.",
     "ed.no_key": "Aprilo nel browser in cui l’hai creato, o con il suo link di modifica.",
     "ed.bad_key": "Questo link di modifica non funziona.",
     "ed.chars": "Ancora {n}",
@@ -702,7 +706,7 @@
     "embed.copy": "Kodu kopyala",
     "link.h": "Oyununu paylaş",
     "link.link": "Bağlantı",
-    "link.code": "Kod",
+    "link.code": "logicers.com adresinde oyna · kod",
     "link.qr": "Oynamak için QR kodu",
 
     /* the report */
@@ -796,6 +800,8 @@
     "ed.del_sure": "Kalıcı olarak silinsin mi? Oyuncular da kaybeder.",
     "ed.del_yes": "Sil",
     "ed.deleted": "Silindi.",
+    "ed.del_name": "Adımı sil",
+    "ed.del_name_sure": "Adın ve sayfan kalıcı olarak silinir.",
     "ed.no_key": "Oyunu hazırladığın tarayıcıda ya da düzenleme bağlantısıyla aç.",
     "ed.bad_key": "Bu düzenleme bağlantısı çalışmıyor.",
     "ed.chars": "{n} kaldı",
@@ -997,7 +1003,7 @@
     "embed.copy": "Copiar el código",
     "link.h": "Comparte tu juego",
     "link.link": "Enlace",
-    "link.code": "Código",
+    "link.code": "Juega en logicers.com · código",
     "link.qr": "Código QR para jugar",
 
     /* the report */
@@ -1091,6 +1097,8 @@
     "ed.del_sure": "¿Borrarlo para siempre? Quienes juegan también lo pierden.",
     "ed.del_yes": "Borrar",
     "ed.deleted": "Borrado.",
+    "ed.del_name": "Borrar mi nombre",
+    "ed.del_name_sure": "Esto borra para siempre tu nombre y tu página.",
     "ed.no_key": "Ábrelo en el navegador donde lo creaste, o con su enlace de edición.",
     "ed.bad_key": "Este enlace de edición no funciona.",
     "ed.chars": "Restantes: {n}",
@@ -1292,7 +1300,7 @@
     "embed.copy": "Copiar o código",
     "link.h": "Compartilhe seu jogo",
     "link.link": "Link",
-    "link.code": "Código",
+    "link.code": "Jogue em logicers.com · código",
     "link.qr": "QR Code para jogar",
 
     /* the report */
@@ -1386,6 +1394,8 @@
     "ed.del_sure": "Apagar de vez? Quem joga também perde.",
     "ed.del_yes": "Apagar",
     "ed.deleted": "Apagado.",
+    "ed.del_name": "Apagar meu nome",
+    "ed.del_name_sure": "Isso apaga de vez o seu nome e a sua página.",
     "ed.no_key": "Abra no navegador em que você criou o jogo, ou com o link de edição.",
     "ed.bad_key": "Este link de edição não funciona.",
     "ed.chars": "Restantes: {n}",
@@ -1587,7 +1597,7 @@
     "embed.copy": "Copier le code",
     "link.h": "Partage ton jeu",
     "link.link": "Lien",
-    "link.code": "Code",
+    "link.code": "Joue sur logicers.com · code",
     "link.qr": "Code QR pour jouer",
 
     /* the report */
@@ -1681,6 +1691,8 @@
     "ed.del_sure": "Le supprimer pour de bon ? Les joueurs le perdent aussi.",
     "ed.del_yes": "Supprimer",
     "ed.deleted": "Supprimé.",
+    "ed.del_name": "Supprimer mon nom",
+    "ed.del_name_sure": "Ça supprime ton nom et ta page pour toujours.",
     "ed.no_key": "Ouvre-le dans le navigateur où tu l’as créé, ou avec son lien de modification.",
     "ed.bad_key": "Ce lien de modification ne fonctionne pas.",
     "ed.chars": "Encore {n}",

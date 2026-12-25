@@ -321,6 +321,16 @@ export async function copyText(text) {
     try { const t = document.createElement('textarea'); t.value = text; t.style.cssText = 'position:fixed;left:-9999px'; document.body.appendChild(t); t.select(); const ok = document.execCommand('copy'); t.remove(); return ok; } catch (e2) { return false; }
   }
 }
+/* The host's key is a password, and the host's page stands on a projector: it is taken out of the address bar and kept in this entry of the
+   tab's history, so a reload, back and forward open the room again (24 Dec 2026). Where the browser refuses, the address keeps it. */
+export function hideHostKey(k) { try { history.replaceState({ ckHost: k }, '', location.pathname + location.search); } catch (e) { /* it stays in the address */ } }
+export function hostKeyHere() { let s = null; try { s = history.state; } catch (e) { /* none */ } return hostKeyOf(location.hash.slice(1)) || hostKeyOf(s && typeof s.ckHost === 'string' ? s.ckHost : ''); }
+/* a link that takes the key along: the key joins the address at the tap only, so pointing at the link does not write it on the screen's edge */
+export function keyLink(a, plain, k) {
+  a.href = plain;
+  for (const ev of ['click', 'auxclick']) a.addEventListener(ev, () => { a.href = plain + '#' + k; setTimeout(() => { a.href = plain; }, 0); });
+  return a;
+}
 export function qrSvg(text, label) {
   const Q = window.qrcodegen; if (!Q) return null;
   try {

@@ -84,6 +84,7 @@ const SERVERS = {
   checkin: () => bases('CHECKIN_API', ['https://checkin.logicers.com', 'https://logicers-checkin.rza-khay.workers.dev']),   // checkin.logicers.com since 11 Nov 2026
   foroom: () => bases('FINDOUT_ROOM_API', ['https://findout-room.logicers.com', 'https://logicers-findout-room.rza-khay.workers.dev']),
   findout: () => bases('FINDOUT_API', ['https://findout.logicers.com', 'https://logicers-findout.rza-khay.workers.dev']),
+  rooms: () => bases('LOGICERS_ROOMS_API', ['https://rooms.logicers.com', 'https://logicers-rooms.rza-khay.workers.dev']),
   studio: () => bases('STUDIO_API', ['https://by.logicers.com', 'https://logicers-studio.rza-khay.workers.dev'])
 };
 async function ask(server, path, body) {
@@ -208,7 +209,9 @@ function gameView(g) {
   const status = typeof g.status === 'string' ? g.status : '';
   const hidden = !!g.hidden || status === 'hidden';
   const listed = !hidden && (status ? status === 'listed' : !!g.listed && (g.listed_by_khayyam === undefined ? true : !!g.listed_by_khayyam));
-  return { title: typeof g.title === 'string' ? g.title : '', plays: n0(plays), items: Array.isArray(items) ? 0 : n0(items), listed, hidden, keep: !!(g.keep_answers !== undefined ? g.keep_answers : g.keep) };
+  /* did its maker ask for the list? "private": no, only people with the link are meant to have it (24 Dec 2026) */
+  const asked = listed || (status ? status !== 'private' : g.listed === undefined ? true : !!g.listed);
+  return { title: typeof g.title === 'string' ? g.title : '', plays: n0(plays), items: Array.isArray(items) ? 0 : n0(items), listed, asked, hidden, keep: !!(g.keep_answers !== undefined ? g.keep_answers : g.keep) };
 }
 /* the numbers of the games this player made: one /maker/get for the games of the maker whose key this phone holds, /game/mine for each of the others
    (and for one /maker/get does not list: that is how a deleted game is found out). Map code -> { ok, title, plays, items, listed, hidden, keep } | { ok: false, gone } | { ok: false } */
@@ -341,6 +344,24 @@ export function friendRooms() {
     return list.filter((x) => x && typeof x.code === 'string' && /^[23456789abcdefghjkmnpqrstvwxyz]{10,20}$/.test(x.code))
       .map((x) => ({ code: x.code, label: typeof x.label === 'string' ? x.label.slice(0, 40) : '' }));
   } catch (e) { return []; }
+}
+
+/* which of these rooms the rooms' server no longer knows (its maker deleted it, or 60 days passed) -> their codes; each is also taken off this
+   phone, as the room page does when it finds one gone (assets/js/rooms.js forget). Asked at most once a minute per room, ten rooms at most */
+const ROOM_ASKED = new Map();
+export async function goneRooms(rooms) {
+  const out = [], due = (rooms || []).filter((r) => r && !(ROOM_ASKED.get(r.code) > Date.now() - 60000)).slice(0, 10);
+  await Promise.all(due.map(async (r) => { ROOM_ASKED.set(r.code, Date.now()); const x = await safe(() => ask('rooms', '/api/peek', { code: r.code }), { status: 0, b: {} }); if (x.status === 404 && x.b && x.b.ok !== true) out.push(r.code); }));
+  if (!out.length) return out;
+  try {
+    const all = JSON.parse(localStorage.getItem('turnsout:v1') || '{}') || {}, rm = all.rooms;
+    if (rm && Array.isArray(rm.list)) {
+      rm.list = rm.list.filter((x) => !(x && out.includes(x.code))); rm.gone = rm.gone && typeof rm.gone === 'object' ? rm.gone : {};
+      out.forEach((c) => { rm.gone[c] = Date.now(); });
+      localStorage.setItem('turnsout:v1', JSON.stringify(all));
+    }
+  } catch (e) { /* the list on the page is right all the same */ }
+  return out;
 }
 
 /* the year / month card: the line is shown only when C's hook is on the page and says a card is open now */

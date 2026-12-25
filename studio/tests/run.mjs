@@ -437,7 +437,9 @@ const FILL = {
       await p.waitForFunction(() => /Saved/.test(document.querySelector(".ed-state").textContent), null, { timeout: 5000 }).catch(() => {});
       check(g.items.map((x) => x.id).join() === ids, "pick: the Worker's item ids are sent back " + ids + " / " + g.items.map((x) => x.id).join());
       check(g.about === "For my **class**. Info: https://school.example", "pick: the About text");
-      check(/Not listed yet/.test(await p.textContent(".ed-status")), "pick: Not listed yet");
+      check(!g.want_listed && !(await p.locator(".ed-status").count()), "pick: a new game is not on offer for the list until its maker says so");
+      await p.locator(".ed-switch", { hasText: "List it on Logicers" }).locator("input").check();
+      check(/Not listed yet/.test(await p.textContent(".ed-status")), "pick: Not listed yet, once asked");
       await shot(p, "editor-pick");
       /* the picture swapped: the old one is deleted after the save */
       const firstId = g.items[2].image;

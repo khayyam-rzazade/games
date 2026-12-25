@@ -115,7 +115,8 @@ function adviceCard(entry) {
   c.appendChild(h(`<span class="ck-ico">${BULB}</span>`));
   c.appendChild(el('h2', '', T('res.advice_h')));
   if (w) c.appendChild(el('span', 'ck-tag', T('bar.' + w)));
-  c.appendChild(el('p', 'ck-advice-line', w ? T('advice.' + w) : T('advice.none')));
+  /* nothing weighs, yet the two weeks were low: "Keep going" would not fit, so the line is the one the band speaks of, talking to someone (24 Dec 2026) */
+  c.appendChild(el('p', 'ck-advice-line', T('advice.' + (w || (whoBand(entry.who) !== null && whoBand(entry.who) < 2 ? 'y_support' : 'none')))));
   const why = el('a', 'ck-link', T('res.why')); why.href = researchersUrl('#advice'); c.appendChild(why);
   return c;
 }

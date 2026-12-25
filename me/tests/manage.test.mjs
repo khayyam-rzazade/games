@@ -20,7 +20,8 @@ function check(name, ok, detail) { if (ok) { pass++; console.log('  ok  ', name)
 
 /* ---------- the stand-in of the live, check-in and find-outs-room Workers ---------- */
 const calls = [];
-const KITS = { BCDFGHJ: { edit: 'ek1', title: 'Exam 3', mode: 'alone', plays: 12, until: '2027-01-06' }, KLMNPQR: { edit: 'ek2', title: 'Live only', mode: 'live', plays: 0, until: '2027-01-02' } };
+/* the live Worker writes until in milliseconds, the check-in's in ISO text (24 Dec 2026: this stand-in said both as "2027-01-06", so nobody saw that the page showed no date) */
+const UNTIL = Date.UTC(new Date().getFullYear() + 1, 0, 6, 9), KITS = { BCDFGHJ: { edit: 'ek1', title: 'Exam 3', mode: 'alone', plays: 12, until: UNTIL }, KLMNPQR: { edit: 'ek2', title: 'Live only', mode: 'live', plays: 1, until: UNTIL } };
 const PLAYS = [['Ana', 900, Date.UTC(2026, 10, 7, 9, 30), 3, 3], ['Bo, "the" best', 700, Date.UTC(2026, 10, 7, 10), 2, 3], ['Cem', 900, Date.UTC(2026, 10, 7, 11), 3, 3]];
 /* 11 Nov 2026, the "When" column: the live Worker writes a play's time as Date.now() (milliseconds); the page also reads seconds, ISO text, and no time at all */
 const SHAPES = { on: false };
@@ -41,7 +42,7 @@ const stand = http.createServer((req, res) => {
       if (m[2] === 'results') return send(200, { ok: true, plays: SHAPES.on ? PLAYS_SHAPES : PLAYS, typed: [] });
       delete KITS[m[1]]; return send(200, { ok: true });
     }
-    if ((m = /^\/host\/(BCDFGH[0-9a-f]{32})$/.exec(p))) return send(200, { ok: true, code: 'BCDFGH', rounds: [{ people: 5 }, { people: 7 }], current: null, join: 'https://logicers.com/checkin/room/#BCDFGH', until: '2027-01-09' });
+    if ((m = /^\/host\/(BCDFGH[0-9a-f]{32})$/.exec(p))) return send(200, { ok: true, code: 'BCDFGH', rounds: [{ people: 5 }, { people: 7 }], current: null, join: 'https://logicers.com/checkin/room/#BCDFGH', until: new Date(UNTIL + 3 * 864e5).toISOString().slice(0, 19) + 'Z' });
     if (p === '/room/BCDFGH/host') return send(200, { ok: true });
     if (p === '/game/HSURE1') return send(200, { np: 18, ph: 'q' });
     if (p === '/room/FOUT99') return send(200, { ok: true, state: { step: 'lobby', joined: 9 } });
@@ -118,8 +119,8 @@ check('A keeps a code', /^[a-z]+-[a-z]+-[a-z]+-[1-9]\d$/.test(code || ''), code)
 await open(A); await A.page.waitForTimeout(1200);
 
 console.log('Your games: the numbers from each server');
-check('made game: plays and the day it is kept until', /12 plays · Kept until 6 Jan/.test(await line(A, 'made:BCDFGHJ')), await line(A, 'made:BCDFGHJ'));
-check('check-in group: rounds, every check-in, kept until', /2 rounds · 12 check-ins · Kept until 9 Jan/.test(await line(A, 'checkin:BCDFGH')), await line(A, 'checkin:BCDFGH'));
+check('made game: plays and the day it is kept until', (await line(A, 'made:BCDFGHJ')) === '12 plays · Kept until 6 Jan ' + (new Date().getFullYear() + 1), await line(A, 'made:BCDFGHJ'));
+check('check-in group: rounds, every check-in, kept until', (await line(A, 'checkin:BCDFGH')) === '2 rounds · 12 check-ins · Kept until 9 Jan ' + (new Date().getFullYear() + 1), await line(A, 'checkin:BCDFGH'));
 check('How Sure: live now with its players, and Open', /Live now · 18 players/.test(await line(A, 'howsure:HSURE1')) && (await item(A, 'howsure:HSURE1').locator('a', { hasText: 'Open' }).count()) === 1);
 check('find-outs room: live now with who joined', /Live now · 9 players/.test(await line(A, 'findout:FOUT99')), await line(A, 'findout:FOUT99'));
 check('a made game its server no longer knows: said so, with Remove', /Not there any more/.test(await line(A, 'made:GZNXGZN')) && (await item(A, 'made:GZNXGZN').getByRole('button', { name: 'Remove' }).count()) === 1);
@@ -127,7 +128,8 @@ check('a live-only made game: Edit and Results, no Share', (await item(A, 'made:
 check('Edit opens the editor with its key', (await item(A, 'made:BCDFGHJ').locator('a', { hasText: 'Edit' }).getAttribute('href')).endsWith('live/build/#edit=BCDFGHJ.ek1'));
 check('the check-in group opens its host page', (await item(A, 'checkin:BCDFGH').locator('a', { hasText: 'Open' }).getAttribute('href')).endsWith('checkin/host/#' + HOSTKEY));
 const tot = await A.page.locator('.me-tot').innerText();
-check('totals on top: 4 games and groups, 12 plays, 12 check-ins', /4\s*Games and groups/.test(tot) && /12\s*Plays/.test(tot) && /12\s*Check-ins/.test(tot), tot);
+check('one play is said as one', /^1 play · /.test(await line(A, 'made:KLMNPQR')), await line(A, 'made:KLMNPQR'));
+check('totals on top: 4 games and groups, 13 plays, 12 check-ins', /4\s*Games and groups/.test(tot) && /13\s*Plays/.test(tot) && /12\s*Check-ins/.test(tot), tot);
 check('the friends\' room is listed with Open', (await A.page.locator('.me-mine a[href$="room/#r=abcdefghjk"]').count()) === 1 && (await A.page.locator('.me-mine').innerText()).includes('Family'));
 check('asking a made game counts as using it (open, with its edit key)', calls.some((c) => c.p === '/kit/BCDFGHJ/open' && c.b.edit === 'ek1'));
 await shot(A, 'phone');
