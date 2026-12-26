@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR" data-lg-path="together/" data-lg-root="../../">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
+<!-- The preview card a chat app shows, first in the head, as on the duel and room pages. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Logicers">
+<meta property="og:title" content="Explore em grupo | Logicers" data-s-content="pg.together_title">
+<meta property="og:description" content="Cada um no seu celular. Crie suas próprias perguntas. Jogos para duas ou mais pessoas, em um só celular." data-s-content="pg.together_desc">
+<meta property="og:url" content="https://logicers.com/pt/together/">
+<meta property="og:image" content="https://logicers.com/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-s="pg.together_title">Explore em grupo | Logicers</title>
+<link rel="canonical" href="https://logicers.com/pt/together/">
+<link rel="alternate" hreflang="en" href="https://logicers.com/together/">
+<link rel="alternate" hreflang="it" href="https://logicers.com/it/together/">
+<link rel="alternate" hreflang="tr" href="https://logicers.com/tr/together/">
+<link rel="alternate" hreflang="es" href="https://logicers.com/es/together/">
+<link rel="alternate" hreflang="pt" href="https://logicers.com/pt/together/">
+<link rel="alternate" hreflang="fr" href="https://logicers.com/fr/together/">
+<link rel="alternate" hreflang="x-default" href="https://logicers.com/together/">
+<meta name="description" content="Cada um no seu celular. Crie suas próprias perguntas. Jogos para duas ou mais pessoas, em um só celular." data-s-content="pg.together_desc">
+<meta name="theme-color" content="#080A15">
+<link rel="icon" href="../../favicon.ico?v=30ea955f6d" sizes="32x32">
+<link rel="icon" href="../../assets/img/favicon.svg?v=a45c4bc09b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png?v=8975c19930">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Logicers">
+<link rel="stylesheet" href="../../assets/css/logicers.css?v=253a6549d4">
+<script src="../../assets/lang/pt.js?v=813230ec13"></script>
+<script src="../../assets/js/lang.js?v=c578efb5f2"></script>
+<link rel="stylesheet" href="../../assets/css/pages.css?v=43b3fc3c87">
+</head>
+<body class="pg" data-g="together">
+<!-- Explore together (25 Dec 2026, a window of the home page until then): a code typed into the keys of the wall, the two big boxes for a class or a team, Game rooms and
+     Build your own (one key per person, assets/js/crowd.js), and Pass the phone, slim and last (Khayyam). On a phone one box is open at a time. -->
+<header class="pst pst-code">
+  <div class="pwall" aria-hidden="true"></div>
+  <div class="site-bar">
+    <a class="logo" href="../../pt/" aria-label="Logicers, início" data-s-aria-label="site.home_aria"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6.2" r="4.1"/><circle cx="5.3" cy="17.8" r="4.1"/><circle cx="18.7" cy="17.8" r="4.1"/></svg><span class="word">Logicers</span></a>
+    <div class="tools">
+      <button class="chip lg-chip" type="button" id="lg-chip" hidden>EN</button>
+    </div>
+  </div>
+  <div class="pin">
+    <h1 data-s="home.explore">Explore em grupo</h1>
+    <form class="pcode" id="pcode" autocomplete="off" novalidate aria-label="O código" data-s-aria-label="home.code_aria">
+      <label for="code" data-s="home.join_line">Tem um código? Digite.</label>
+      <div class="slots flat" id="slots"><span aria-hidden="true"></span><input id="code" type="text" maxlength="90" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="code-say"></div>
+      <button class="pjoin" type="submit" disabled data-s="home.join">Entrar</button>
+      <p class="code-say" id="code-say" role="alert"></p>
+    </form>
+  </div>
+</header>
+<main class="prest">
+    <div class="duo">
+      <section class="pan rooms" id="rooms">
+        <button type="button" aria-expanded="false" aria-controls="rooms-l"><canvas aria-hidden="true"></canvas><span class="ptx"><b data-s="home.game_rooms">Salas de jogo</b><small data-s="home.own_phone">Cada um no seu celular.</small></span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9.5 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <ul id="rooms-l">
+          <!-- the player's own room, once friends are in it: assets/js/rooms.js fills it -->
+          <li class="ownroom" hidden><a id="gameroom" href="../../pt/room/" data-k="daily"><b><span id="gameroom-h"></span><small id="gameroom-sub"></small></b><span class="gameroom-faces" id="gameroom-faces" hidden></span></a></li>
+          <li><a href="../../pt/room/" data-k="daily"><b><span data-s="home.room_daily">Jogos diários com amigos</span></b><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a href="../../live/" data-k="live"><b><span data-s="home.room_live">How Sure com amigos</span></b><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a href="../../find-out/pt/room/" data-k="findout"><b><span data-s="home.room_findout">Descubra quem você é com amigos</span></b><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a href="../../checkin/host/" data-k="checkin"><b><span data-s="home.room_checkin">Check-in em grupo</span></b><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        </ul>
+      </section>
+      <section class="pan own" id="own">
+        <button type="button" aria-expanded="false" aria-controls="own-l"><canvas aria-hidden="true"></canvas><span class="ptx"><b data-s="home.build_own">Criar o seu</b><small data-s="home.build_line">Crie suas próprias perguntas.</small></span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9.5 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <ul id="own-l">
+          <li><a href="../../live/build/" data-row="live" data-k="quiz"><b><span data-s="home.build_live">Quiz ao vivo</span><small data-s="home.build_live_sub">Todo mundo responde junto</small></b><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a href="https://by.logicers.com/new/?lang=pt" data-row="daily" data-s-href="home.build_daily_href" data-k="days"><b><span data-s="home.build_daily">Perguntas diárias</span><small data-s="home.build_daily_sub">Uma por dia, para a sua turma ou equipe</small></b><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        </ul>
+      </section>
+    </div>
+      <section class="pass" id="pass">
+        <button type="button" aria-expanded="false" aria-controls="pass-l"><span class="ptx"><b data-s="home.pass_h">Passe o celular</b><small data-s="home.pass_sub">Jogos para duas ou mais pessoas, em um só celular.</small></span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9.5 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <ul id="pass-l">
+          <li><a href="../../twin-or-trap/"><b><span data-s="group.twin.name">Gêmea ou cilada</span></b><i>2+</i><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a href="../../one-of-193/"><b><span data-s="group.o193.name">Qual dos 193?</span></b><i>2+</i><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a href="../../still-in/"><b><span data-s="group.still.name">Ainda no jogo</span></b><i>2+</i><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a href="../../so-called-expert/"><b><span data-s="group.expert.name">O especialista de mentirinha</span></b><i>3+</i><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a href="../../beat-the-phone/"><b><span data-s="group.beat.name">Vença o celular</span></b><i>2+</i><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        </ul>
+      </section>
+</main>
+<script src="../../assets/js/turnsout.js?v=525d10c34d"></script>
+<script src="../../assets/js/wall.js?v=c28c81d4b1"></script>
+<script src="../../assets/js/duel.js?v=c4e6a61b81"></script>
+<script src="../../assets/js/rooms.js?v=3b25a23a77"></script>
+<script src="../../assets/js/code.js?v=2dbb8bbf92"></script>
+<script src="../../assets/js/crowd.js?v=63e48cebd0"></script>
+<script src="../../assets/js/pages.js?v=d778969a46"></script>
+</body>
+</html>

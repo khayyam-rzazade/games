@@ -1728,6 +1728,9 @@ export const COPY = {
   }
  ],
  "room": {
+  "on_phone": "En tu teléfono, ve a",
+  "with_code": "y escribe el código",
+  "or_scan": "O escanea este código",
   "title": "Crea una sala",
   "lede": "Una pantalla para la sala y un teléfono para cada persona. Nueve juegos, uno tras otro, a tu ritmo. La sala ve su propia curva, nunca a una sola persona.",
   "from10": "Los resultados del grupo aparecen a partir de 10 personas.",

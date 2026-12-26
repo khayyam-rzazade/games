@@ -319,3 +319,13 @@ test("101 phones at the same moment: 100 in, one full; 100 dones at once all cou
   e.ROOM.forget(room.code);
   assert.equal((await state(e, room)).charts["1"].n, 100, "and all of it was written");
 });
+
+test("a reveal before the 30 seconds: only once every phone is done (25 Dec 2026)", async () => {
+  const e = env(), room = await newRoom(e), ks = await phones(e, room, 3);
+  await host(e, room, "start");
+  await done(e, room, ks[0], 1, 3); await done(e, room, ks[1], 1, 4);
+  let r = await host(e, room, "reveal"); assert.equal(r.status, 409); assert.equal(r.json.error, "early");
+  await done(e, room, ks[2], 1, 5);
+  r = await host(e, room, "reveal"); assert.equal(r.status, 200, r.text); assert.equal(r.json.state.step, "reveal");
+  assert.deepEqual(r.json.state.charts["1"], { n: 3 });        // three phones: still no picture, only how many
+});

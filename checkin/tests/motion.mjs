@@ -156,15 +156,15 @@ for (const view of (!ONLY || ONLY === 'room') ? VIEWS : []) {
   const host = await context(view, 'dark', { video: VIDEO });
   await host.page.goto('http://127.0.0.1:4180/checkin/host/'); await host.page.waitForSelector('#ck-make');
   await mark(host.page, 'host: make a room');
-  await host.page.click('#ck-make'); await host.page.waitForSelector('.ck-joincard'); await sleep(800);
-  const code = await host.page.$$eval('.ck-codeshow i', (n) => n.map((x) => x.textContent).join(''));
+  await host.page.click('#ck-make'); await host.page.waitForSelector('.hl-lob'); await sleep(800);
+  const code = await host.page.$$eval('.hl-how .hl-k', (n) => n.map((x) => x.textContent).join(''));
   const player = await context(view, 'light', { video: VIDEO });
   await player.page.goto('http://127.0.0.1:4180/checkin/room/#' + code); await player.page.waitForSelector('.ck-room');
   await mark(player.page, 'player: lobby');
   ok(await player.page.evaluate(() => !!document.querySelector('.ck-roomhead .ck-badge.ck-pulse')), `${tag}: the lobby's count pulses while it waits`);
   await post(`/room/${code}/join`, { key: 'a1b2c3d4e5f60718293a4b5c6d7e8f90' });
   await sleep(3200);
-  await mark(host.page, 'host: live, the ring');
+  await mark(host.page, 'host: live, the keys');
   await host.page.click('#ck-live'); await host.page.waitForSelector('#ck-reveal');
   await player.page.waitForSelector('#ck-go', { timeout: 8000 });
   await mark(player.page, 'player: started, the questions');
@@ -175,7 +175,7 @@ for (const view of (!ONLY || ONLY === 'room') ? VIEWS : []) {
   await post('/__fill', { code, n: 23, sides: false, lean: 1, weigh: 'y_load' });
   await sleep(3000);
   await mark(host.page, 'host: reveal');
-  await host.page.click('#ck-reveal'); await host.page.waitForSelector('.ck-group .ck-curve', { timeout: 8000 });
+  await host.page.click('#ck-reveal'); await host.page.waitForSelector('.hl-hist', { timeout: 8000 });
   await sleep(1200); await host.page.screenshot({ path: path.join(DIR, `${tag}-host-reveal-top.png`) });
   for (let k = 0; k < 10; k++) { await host.page.mouse.wheel(0, view.h * 0.4); await sleep(260); }
   await sleep(800); await host.page.screenshot({ path: path.join(DIR, `${tag}-host-reveal-end.png`) });

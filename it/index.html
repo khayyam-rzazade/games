@@ -36,9 +36,9 @@
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=8975c19930">
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Logicers">
-<link rel="stylesheet" href="../assets/css/logicers.css?v=a4fe7eec46">
+<link rel="stylesheet" href="../assets/css/logicers.css?v=253a6549d4">
 <link rel="stylesheet" href="../assets/css/wall.css?v=1ad35f3986">
-<script src="../assets/lang/it.js?v=84eeb268bc"></script>
+<script src="../assets/lang/it.js?v=db2d2a98e8"></script>
 <script src="../assets/js/lang.js?v=c578efb5f2"></script>
 <style>
 /* The home's first screen and the calm part under it are in assets/css/wall.css and logicers.css since 23 Dec 2026 (the wall of twelve).
@@ -87,13 +87,6 @@
   .story-line { background: linear-gradient(100deg, #161C3A 0%, #222D57 58%, #2F407A 100%); box-shadow: inset 0 0 0 1px rgba(185, 195, 238, .22); }
 }
 @media (max-width: 380px) { .story-line { padding-left: 12px; } .sl-name { font-size: .94rem; } }
-#shelf3 .art { aspect-ratio: 1.8 / 1; border-radius: 14px; }
-#shelf3 .tile { padding: 8px; }
-#shelf3 .tile .body { padding: 10px 6px 4px; }
-#shelf3 .tile h3 { font-size: 1.15rem; }
-#shelf3 .pitch, #shelf3 .mins { display: none; }
-#shelf3 .foot { margin-top: 8px; min-height: 38px; }
-#shelf3 .go { height: 38px; padding: 0 14px 0 15px; font-size: 0.92rem; }
 @keyframes findout-shine { 0%, 55% { background-position: 120% 0; } 85%, 100% { background-position: -120% 0; } }   /* the story line's light */
 .findout-games .mins { white-space: nowrap; }
 .findout-games { scroll-margin-top: 14px; }
@@ -141,16 +134,6 @@ html[lang="en"] .lg-line a[hreflang="en"], html[lang="it"] .lg-line a[hreflang="
 @media (prefers-reduced-motion: reduce) { .bo-list .rooms-item, .bo-list .rooms-item:active { transition: none; transform: none; } }
 html.bo-flat #dlg-build { display: block; position: static; width: auto; max-width: 440px; max-height: none; margin: 28px auto 0; box-shadow: inset 0 0 0 1.5px var(--line); }
 html.bo-flat #dlg-build .close { display: none; }
-/* the two sheets: the shelves as they were, inside */
-#dlg-games, #dlg-together { width: min(100% - 24px, 46rem); }
-.hb-sheet .close { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
-.hb-sheet .shelf { margin-top: 16px; }
-.hb-sheet .hb-h2 { margin-top: 28px; padding-right: 0; }
-.hb-sheet .sec-sub { margin: 4px 0 0; }
-.hb-sheet .livebox { margin-top: 16px; }
-.hb-sheet .gameroom { margin-top: 10px; }
-.hb-sheet .group-games { margin-top: 28px; }
-.hb-sheet .group-games h2 { padding-right: 0; }
 /* the foot: one row on a computer, a few short lines on a phone (the words in full are in the About window). Every one of them is 44 pixels high. */
 .foot-note .foot-phone { display: none; }
 .foot-note a, .foot-note button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
@@ -169,37 +152,7 @@ body.home .foot-note .foot-games { padding: 0 22px; text-decoration: none; color
   body.home .foot-note .foot-phone { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 8px; margin: 0; font-size: .92rem; line-height: 1.35; }
   body.home .foot-phone .msg-link { font-size: inherit; }
 }
-/* the "Explore together" window (17 Nov 2026): four panels, two by two on a computer, one under the other on a phone */
-#dlg-together { width: min(100% - 24px, 60rem); }
-.xp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; margin-top: 16px; }
 @media (max-width: 760px) { .xp-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
-.xp-pan { box-sizing: border-box; min-width: 0; padding: 16px; border-radius: 22px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 12px; }
-.xp-rooms { --xc: #2D4FC4; --xt: #E4E9FB; }
-.xp-pass { --xc: #7A4E7E; --xt: #F3E4F4; }
-.xp-build { --xc: #5B3FC4; --xt: #ECE6FD; }
-.xp-join { --xc: #1E7A4C; --xt: #DDF3E7; }
-.xp-head { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.xp-head > span:last-child { min-width: 0; }
-.xp-head h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; font-family: var(--display); font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; line-height: 1.15; }
-.xp-line { display: block; margin-top: 2px; color: var(--soft); font-size: .88rem; font-weight: 600; line-height: 1.3; }
-.xp-ic { flex: none; width: 40px; height: 40px; border-radius: 13px; display: flex; align-items: center; justify-content: center; background: var(--xt); color: var(--xc); }
-.xp-ic svg, .xp-ri svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.xp-ic svg { width: 20px; height: 20px; }
-.xp-new { font-family: var(--text, inherit); background: var(--ink); color: var(--bg); font-size: .64rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: 3px 7px; border-radius: 99px; line-height: 1.2; }
-.xp-rows { display: flex; flex-direction: column; gap: 6px; }
-.xp-row { display: flex; align-items: center; gap: 10px; min-height: 46px; box-sizing: border-box; padding: 6px 12px 6px 7px; border-radius: 14px; background: var(--card); color: var(--ink); text-decoration: none; box-shadow: 0 1px 2px rgba(21, 23, 43, .07); -webkit-tap-highlight-color: transparent; transition: transform .15s; }
-.xp-row:active { transform: scale(.985); }
-.xp-row:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
-.xp-ri { flex: none; width: 32px; height: 32px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: var(--xt); color: var(--xc); }
-.xp-row[data-g] .xp-ri { background: var(--tint); color: var(--c); }
-.xp-ri svg { width: 16px; height: 16px; }
-.xp-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.xp-t b { font-weight: 700; font-size: .98rem; line-height: 1.2; overflow-wrap: anywhere; }
-.xp-t span { color: var(--soft); font-size: .84rem; line-height: 1.3; }
-.xp-t .xp-n { margin-top: 1px; font-size: .8rem; font-weight: 700; }
-.xp-chev { flex: none; width: 12px; height: 12px; fill: none; stroke: var(--soft); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.xp-rooms .gameroom { margin: 0; padding: 10px 12px; border-radius: 14px; box-shadow: none; }
-.xp-rooms .gameroom:not(:has(.gameroom-faces:not([hidden]))) { display: none; }
 .xp-code { margin: 0; }
 .xp-code-row { display: flex; gap: 8px; }
 .xp-code-in { flex: 1; min-width: 0; height: 46px; box-sizing: border-box; margin: 0; padding: 0 14px; border-radius: 14px; border: 2px solid var(--line); background: var(--card); color: var(--ink); font-family: var(--display); font-weight: 800; font-size: 1.1rem; letter-spacing: .12em; }
@@ -226,26 +179,12 @@ body.home .foot-note .foot-games { padding: 0 22px; text-decoration: none; color
 .code-big .xp-go { height: 54px; font-size: 1.1rem; }
 .code-big .xp-say { text-align: center; }
 @media (prefers-color-scheme: dark) { .xp-say { color: #FF9C8F; } .code-big { --xc: #8FE3B5; } }
-@media (max-width: 400px) {
-  .xp-grid { margin-top: 12px; gap: 10px; }
-  .xp-pan { padding: 12px; gap: 10px; border-radius: 18px; }
-  .xp-head { gap: 10px; }
-  .xp-ic { width: 36px; height: 36px; border-radius: 12px; }
-  .xp-row { padding: 6px 10px 6px 6px; gap: 9px; }
-  .xp-t b { font-size: .94rem; }
-}
-.xp-rooms .gameroom .gameroom-art { width: 34px; height: 34px; }
 @media (prefers-reduced-motion: reduce) { .xp-row { transition: none; } .xp-row:active { transform: none; } .xp-code.bad .xp-code-in { animation: none; } }
 @media (prefers-color-scheme: dark) {
-  .xp-rooms { --xc: #9DB2FF; --xt: rgba(157, 178, 255, .16); }
-  .xp-pass { --xc: #E3B4E6; --xt: rgba(227, 180, 230, .15); }
-  .xp-build { --xc: #C7B8FF; --xt: rgba(199, 184, 255, .16); }
-  .xp-join { --xc: #8FE3B5; --xt: rgba(143, 227, 181, .15); }
-  .xp-row { background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px var(--line); }
   .xp-go { color: #0A0C1A; }
 }
 </style>
-<noscript><style>.lg-line { display: flex; } #lg-line { display: flex; } #dlg-games, #dlg-together { display: block; position: static; width: auto; max-width: 46rem; max-height: none; margin: 28px auto 0; box-shadow: inset 0 0 0 1.5px var(--line); } #dlg-games .close, #dlg-together .close { display: none; } #dlg-build { display: block; position: static; width: auto; max-width: 440px; max-height: none; margin: 28px auto 0; box-shadow: inset 0 0 0 1.5px var(--line); } #dlg-build .close { display: none; }</style></noscript>
+<noscript><style>.lg-line { display: flex; } #lg-line { display: flex; } #dlg-build { display: block; position: static; width: auto; max-width: 440px; max-height: none; margin: 28px auto 0; box-shadow: inset 0 0 0 1.5px var(--line); } #dlg-build .close { display: none; }</style></noscript>
 </head>
 <body class="home">
 
@@ -304,10 +243,10 @@ body.home .foot-note .foot-games { padding: 0 22px; text-decoration: none; color
     <span class="cb-l" data-s="home.checkin_label">Anonimo</span>
     <span class="cb-b"><b data-s="home.checkin_big">Check-in</b><small id="checkin-count" data-t="{n} l&#x27;hanno già fatto"></small></span>
   </a>
-  <button class="cb cb-teal" type="button" id="explore-box" data-open="dlg-together" aria-haspopup="dialog" aria-controls="dlg-together">
+  <a class="cb cb-teal" id="explore-box" href="../it/together/">
     <span class="cb-l" data-s="home.explore_label">Con gli amici</span>
     <span class="cb-b"><b data-s="home.explore">Esplora insieme</b><small></small></span>
-  </button>
+  </a>
   <!-- This week's story (4 Nov 2026): one thin line, the whole line a link into story/; story/tile.js shows it (English only for now) -->
   <a class="story-line" id="story-line" data-g="story" href="../story/" hidden>
     <b class="sl-name">This week's story</b>
@@ -337,229 +276,11 @@ body.home .foot-note .foot-games { padding: 0 22px; text-decoration: none; color
       function set() { if (!b.hidden && own()) b.setAttribute("href", "../me/"); else b.removeAttribute("href"); }
       if (window.MutationObserver) new MutationObserver(set).observe(b, { childList: true, attributes: true, attributeFilter: ["hidden"] }); set(); })();</script>
 
-<!-- The two sheets of the clean-up (17 Nov 2026). "All games" (opened from the foot since 23 Dec 2026; Google reads it, and My Logicers takes the pictures from it): today's daily games and today's word games, the shelves exactly as
-     they stood on the page (every tile, id and state kept, so the script below fills them as before). "Play together": Build your
-     own and Join with a code, the Game rooms hub, and the Pass the phone row. Without a script the two sheets are simply shown at
-     the foot of the page (see the styles). -->
-<dialog id="dlg-games" aria-labelledby="games-title">
-  <div class="sheet hb-sheet">
-    <button class="chip round close" type="button" data-close aria-label="Chiudi" data-s-aria-label="site.close">×</button>
-    <h2 id="games-title" data-s="home.daily_games_h">I giochi quotidiani di oggi</h2>
-  <div class="shelf" id="shelf">
-    <button class="shelf-btn prev off" type="button" id="shelf-prev" aria-controls="shelf-row" aria-label="Giochi precedenti" data-s-aria-label="site.previous_games"><svg class="chev" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7.5 4.5L13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <div class="shelf-row" id="shelf-row" data-n="9">
-    <a class="tile" id="tile-energy" data-g="energy" href="../it/same-energy/">
-      <div class="art"><svg viewBox="0 0 320 200" aria-hidden="true" focusable="false"><rect class="fg" x="64" y="50" width="52" height="100" rx="9"/><rect class="cut" x="64" y="84" width="52" height="30"/><ellipse class="q" cx="90" cy="54" rx="21" ry="4.5"/><rect class="fg" x="136" y="88" width="30" height="8" rx="4"/><rect class="fg" x="136" y="104" width="30" height="8" rx="4"/><ellipse class="mute" cx="240" cy="149" rx="68" ry="12"/><path class="fg" transform="translate(184 90.4) scale(0.6)" d="M50 31C42 24 22 22 17 43C12 63 27 88 41 89C45 89.5 47 87.5 50 87.5C53 87.5 55 89.5 59 89C73 88 88 63 83 43C78 22 58 24 50 31Z"/><path class="ln" fill="none" stroke-width="4" stroke-linecap="round" d="M214 110C213.7 105 215 101 218 98"/><path class="fg" transform="translate(236 90.4) scale(0.6)" d="M50 31C42 24 22 22 17 43C12 63 27 88 41 89C45 89.5 47 87.5 50 87.5C53 87.5 55 89.5 59 89C73 88 88 63 83 43C78 22 58 24 50 31Z"/><path class="ln" fill="none" stroke-width="4" stroke-linecap="round" d="M266 110C265.7 105 267 101 270 98"/><path class="fg" transform="translate(210 52.4) scale(0.6)" d="M50 31C42 24 22 22 17 43C12 63 27 88 41 89C45 89.5 47 87.5 50 87.5C53 87.5 55 89.5 59 89C73 88 88 63 83 43C78 22 58 24 50 31Z"/><path class="ln" fill="none" stroke-width="4" stroke-linecap="round" d="M240 72C239.7 67 241 63 244 60"/></svg><span class="badge" data-s="site.new">Nuovo</span></div>
-      <div class="body">
-        <h3 data-s="game.energy.name">Stessa energia</h3>
-        <p class="pitch"><span class="long" data-s="home.pitch_energy_long">Un cibo o una bevanda veri. Riempi un piatto o versa bicchieri di un altro finché ha la stessa energia, poi guarda la quantità vera.</span><span class="short" data-s="game.energy.pitch">Un cibo o una bevanda veri. Quanti di un altro hanno la stessa energia?</span></p>
-        <div class="foot">
-          <span class="go"><span data-s="site.play">Gioca</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mins" data-s="site.one_min">1 min</span>
-          <span class="result" hidden><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.6 10.4l3 3 5.8-6.4" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><b></b></span><span class="again" hidden data-s="site.see_again">Rivedi</span>
-        </div>
-      </div>
-    </a>
-    <a class="tile" id="tile-hundred" data-g="hundred" href="../it/100-of-us/">
-      <div class="art"><svg viewBox="0 0 320 200" aria-hidden="true" focusable="false"><g class="fg"><circle cx="22" cy="34" r="3.6"/><path d="M16.8 50v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="fg"><circle cx="36.5" cy="34" r="3.6"/><path d="M31.3 50v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="fg"><circle cx="51" cy="34" r="3.6"/><path d="M45.8 50v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="fg"><circle cx="65.5" cy="34" r="3.6"/><path d="M60.3 50v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="fg"><circle cx="80" cy="34" r="3.6"/><path d="M74.8 50v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="fg"><circle cx="94.5" cy="34" r="3.6"/><path d="M89.3 50v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="fg"><circle cx="109" cy="34" r="3.6"/><path d="M103.8 50v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="fg"><circle cx="123.5" cy="34" r="3.6"/><path d="M118.3 50v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="fg"><circle cx="138" cy="34" r="3.6"/><path d="M132.8 50v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="fg"><circle cx="152.5" cy="34" r="3.6"/><path d="M147.3 50v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="fg"><circle cx="167" cy="34" r="3.6"/><path d="M161.8 50v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="fg"><circle cx="181.5" cy="34" r="3.6"/><path d="M176.3 50v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="fg"><circle cx="196" cy="34" r="3.6"/><path d="M190.8 50v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="fg"><circle cx="210.5" cy="34" r="3.6"/><path d="M205.3 50v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="fg"><circle cx="225" cy="34" r="3.6"/><path d="M219.8 50v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="fg"><circle cx="239.5" cy="34" r="3.6"/><path d="M234.3 50v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="fg"><circle cx="254" cy="34" r="3.6"/><path d="M248.8 50v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="fg"><circle cx="268.5" cy="34" r="3.6"/><path d="M263.3 50v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="fg"><circle cx="283" cy="34" r="3.6"/><path d="M277.8 50v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="fg"><circle cx="297.5" cy="34" r="3.6"/><path d="M292.3 50v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="fg"><circle cx="22" cy="65" r="3.6"/><path d="M16.8 81v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="fg"><circle cx="36.5" cy="65" r="3.6"/><path d="M31.3 81v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="fg"><circle cx="51" cy="65" r="3.6"/><path d="M45.8 81v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="fg"><circle cx="65.5" cy="65" r="3.6"/><path d="M60.3 81v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="fg"><circle cx="80" cy="65" r="3.6"/><path d="M74.8 81v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="fg"><circle cx="94.5" cy="65" r="3.6"/><path d="M89.3 81v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="fg"><circle cx="109" cy="65" r="3.6"/><path d="M103.8 81v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="fg"><circle cx="123.5" cy="65" r="3.6"/><path d="M118.3 81v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="fg"><circle cx="138" cy="65" r="3.6"/><path d="M132.8 81v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="fg"><circle cx="152.5" cy="65" r="3.6"/><path d="M147.3 81v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="fg"><circle cx="167" cy="65" r="3.6"/><path d="M161.8 81v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="fg"><circle cx="181.5" cy="65" r="3.6"/><path d="M176.3 81v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="fg"><circle cx="196" cy="65" r="3.6"/><path d="M190.8 81v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="fg"><circle cx="210.5" cy="65" r="3.6"/><path d="M205.3 81v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="fg"><circle cx="225" cy="65" r="3.6"/><path d="M219.8 81v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="fg"><circle cx="239.5" cy="65" r="3.6"/><path d="M234.3 81v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="fg"><circle cx="254" cy="65" r="3.6"/><path d="M248.8 81v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="fg"><circle cx="268.5" cy="65" r="3.6"/><path d="M263.3 81v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="fg"><circle cx="283" cy="65" r="3.6"/><path d="M277.8 81v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="fg"><circle cx="297.5" cy="65" r="3.6"/><path d="M292.3 81v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="fg"><circle cx="22" cy="96" r="3.6"/><path d="M16.8 112v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="fg"><circle cx="36.5" cy="96" r="3.6"/><path d="M31.3 112v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="51" cy="96" r="3.6"/><path d="M45.8 112v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="65.5" cy="96" r="3.6"/><path d="M60.3 112v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="80" cy="96" r="3.6"/><path d="M74.8 112v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="94.5" cy="96" r="3.6"/><path d="M89.3 112v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="109" cy="96" r="3.6"/><path d="M103.8 112v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="123.5" cy="96" r="3.6"/><path d="M118.3 112v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="138" cy="96" r="3.6"/><path d="M132.8 112v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="152.5" cy="96" r="3.6"/><path d="M147.3 112v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="167" cy="96" r="3.6"/><path d="M161.8 112v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="181.5" cy="96" r="3.6"/><path d="M176.3 112v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="196" cy="96" r="3.6"/><path d="M190.8 112v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="210.5" cy="96" r="3.6"/><path d="M205.3 112v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="225" cy="96" r="3.6"/><path d="M219.8 112v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="239.5" cy="96" r="3.6"/><path d="M234.3 112v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="254" cy="96" r="3.6"/><path d="M248.8 112v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="268.5" cy="96" r="3.6"/><path d="M263.3 112v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="283" cy="96" r="3.6"/><path d="M277.8 112v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="297.5" cy="96" r="3.6"/><path d="M292.3 112v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="22" cy="127" r="3.6"/><path d="M16.8 143v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="36.5" cy="127" r="3.6"/><path d="M31.3 143v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="51" cy="127" r="3.6"/><path d="M45.8 143v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="65.5" cy="127" r="3.6"/><path d="M60.3 143v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="80" cy="127" r="3.6"/><path d="M74.8 143v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="94.5" cy="127" r="3.6"/><path d="M89.3 143v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="109" cy="127" r="3.6"/><path d="M103.8 143v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="123.5" cy="127" r="3.6"/><path d="M118.3 143v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="138" cy="127" r="3.6"/><path d="M132.8 143v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="152.5" cy="127" r="3.6"/><path d="M147.3 143v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="167" cy="127" r="3.6"/><path d="M161.8 143v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="181.5" cy="127" r="3.6"/><path d="M176.3 143v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="196" cy="127" r="3.6"/><path d="M190.8 143v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="210.5" cy="127" r="3.6"/><path d="M205.3 143v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="225" cy="127" r="3.6"/><path d="M219.8 143v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="239.5" cy="127" r="3.6"/><path d="M234.3 143v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="254" cy="127" r="3.6"/><path d="M248.8 143v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="268.5" cy="127" r="3.6"/><path d="M263.3 143v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="283" cy="127" r="3.6"/><path d="M277.8 143v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="297.5" cy="127" r="3.6"/><path d="M292.3 143v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="22" cy="158" r="3.6"/><path d="M16.8 174v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="36.5" cy="158" r="3.6"/><path d="M31.3 174v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="51" cy="158" r="3.6"/><path d="M45.8 174v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="65.5" cy="158" r="3.6"/><path d="M60.3 174v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="80" cy="158" r="3.6"/><path d="M74.8 174v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="94.5" cy="158" r="3.6"/><path d="M89.3 174v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="109" cy="158" r="3.6"/><path d="M103.8 174v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="123.5" cy="158" r="3.6"/><path d="M118.3 174v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="138" cy="158" r="3.6"/><path d="M132.8 174v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="152.5" cy="158" r="3.6"/><path d="M147.3 174v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="167" cy="158" r="3.6"/><path d="M161.8 174v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="181.5" cy="158" r="3.6"/><path d="M176.3 174v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="196" cy="158" r="3.6"/><path d="M190.8 174v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="210.5" cy="158" r="3.6"/><path d="M205.3 174v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="225" cy="158" r="3.6"/><path d="M219.8 174v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="239.5" cy="158" r="3.6"/><path d="M234.3 174v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="254" cy="158" r="3.6"/><path d="M248.8 174v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="268.5" cy="158" r="3.6"/><path d="M263.3 174v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="283" cy="158" r="3.6"/><path d="M277.8 174v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g><g class="mute"><circle cx="297.5" cy="158" r="3.6"/><path d="M292.3 174v-5.2a5.2 5.2 0 0 1 10.4 0v5.2z"/></g></svg></div>
-      <div class="body">
-        <h3 data-s="game.hundred.name">100 di noi</h3>
-        <p class="pitch"><span class="long" data-s="home.pitch_hundred_long">Su 100 persone nel mondo, quante…? Tieni premuto, lascia andare sulla tua risposta, guarda come stanno davvero le cose.</span><span class="short" data-s="game.hundred.pitch">Su 100 persone nel mondo, quante…?</span></p>
-        <div class="foot">
-          <span class="go"><span data-s="site.play">Gioca</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mins" data-s="site.one_min">1 min</span>
-          <span class="result" hidden><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.6 10.4l3 3 5.8-6.4" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><b></b></span><span class="again" hidden data-s="site.see_again">Rivedi</span>
-        </div>
-      </div>
-    </a>
-    <a class="tile" id="tile-call" data-g="call" href="../it/your-call/">
-      <div class="art"><svg viewBox="0 0 320 200" aria-hidden="true" focusable="false"><g class="opt"><rect class="pill" x="46" y="30" width="228" height="38" rx="19"/><circle class="dot" cx="67" cy="49" r="8.5"/><rect class="txt" x="88" y="44.5" width="118" height="9" rx="4.5"/></g><g class="pick"><rect class="pill" x="46" y="81" width="228" height="38" rx="19"/><circle class="dot" cx="67" cy="100" r="8.5"/><path class="tick" d="M62.6 100.4l3 3 5.6-6.2" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect class="txt" x="88" y="95.5" width="150" height="9" rx="4.5"/></g><g class="opt"><rect class="pill" x="46" y="132" width="228" height="38" rx="19"/><circle class="dot" cx="67" cy="151" r="8.5"/><rect class="txt" x="88" y="146.5" width="96" height="9" rx="4.5"/></g></svg></div>
-      <div class="body">
-        <h3 data-s="game.call.name">A te la scelta</h3>
-        <p class="pitch"><span class="long" data-s="home.pitch_call_long">Un momento vero della storia e tre scelte. Cosa hanno fatto davvero?</span><span class="short" data-s="game.call.pitch">Un momento vero della storia. Cosa hanno fatto?</span></p>
-        <div class="foot">
-          <span class="go"><span data-s="site.play">Gioca</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mins" data-s="site.one_min">1 min</span>
-          <span class="result" hidden><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.6 10.4l3 3 5.8-6.4" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><b></b></span><span class="again" hidden data-s="site.see_again">Rivedi</span>
-        </div>
-      </div>
-    </a>
-    <a class="tile" id="tile-cousin" data-g="cousin" href="../it/long-lost-cousin/">
-      <div class="art"><svg viewBox="0 0 320 200" aria-hidden="true" focusable="false"><svg class="fg" id="cousin-pic" x="50" y="12" width="220" height="92" preserveAspectRatio="xMidYMax meet"></svg><path class="ln" d="M160 112V130M86 148V130H234V148M160 130V148" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle class="q" cx="86" cy="165" r="15"/><text class="qm" x="86" y="171.5" text-anchor="middle" font-size="19" font-weight="800">?</text><circle class="q" cx="160" cy="165" r="15"/><text class="qm" x="160" y="171.5" text-anchor="middle" font-size="19" font-weight="800">?</text><circle class="q" cx="234" cy="165" r="15"/><text class="qm" x="234" y="171.5" text-anchor="middle" font-size="19" font-weight="800">?</text></svg></div>
-      <div class="body">
-        <h3 data-s="game.cousin.name">Cugino lontano</h3>
-        <p class="pitch"><span class="long" data-s="home.pitch_cousin_long">Un animale, altri tre. Quale è il suo parente più stretto?</span><span class="short" data-s="game.cousin.pitch">Chi è il parente più stretto?</span></p>
-        <div class="foot">
-          <span class="go"><span data-s="site.play">Gioca</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mins" data-s="site.one_min">1 min</span>
-          <span class="result" hidden><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.6 10.4l3 3 5.8-6.4" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><b></b></span><span class="again" hidden data-s="site.see_again">Rivedi</span>
-        </div>
-      </div>
-    </a>
-    <a class="tile" id="tile-club" data-g="club" href="../it/the-club/">
-      <div class="art"><svg viewBox="0 0 320 200" aria-hidden="true" focusable="false"><circle class="ring" cx="160" cy="102" r="66" fill="none" stroke-width="4"/><circle class="fg" cx="138" cy="84" r="9"/><circle class="fg" cx="172" cy="72" r="9"/><circle class="fg" cx="150" cy="118" r="9"/><circle class="fg" cx="186" cy="110" r="9"/><circle class="fg" cx="164" cy="138" r="9"/><circle class="mute" cx="62" cy="60" r="9"/><circle class="mute" cx="258" cy="70" r="9"/><circle class="mute" cx="250" cy="146" r="9"/><circle class="mute" cx="70" cy="140" r="9"/></svg></div>
-      <div class="body">
-        <h3 data-s="game.club.name">Il Club</h3>
-        <p class="pitch"><span class="long" data-s="home.pitch_club_long">Alcuni sono nel club, altri no. Scopri la regola segreta e decidi chi altro entra.</span><span class="short" data-s="game.club.pitch">Scopri la regola segreta. Chi entra?</span></p>
-        <div class="foot">
-          <span class="go"><span data-s="site.play">Gioca</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mins" data-s="site.one_min">1 min</span>
-          <span class="result" hidden><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.6 10.4l3 3 5.8-6.4" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><b></b></span><span class="again" hidden data-s="site.see_again">Rivedi</span>
-        </div>
-      </div>
-    </a>
-    <a class="tile" id="tile-apart" data-g="apart" href="../it/years-apart/">
-      <div class="art"><svg viewBox="0 0 320 200" aria-hidden="true" focusable="false"><rect class="mute" x="28" y="66" width="264" height="46" rx="6"/><rect class="fg" x="28" y="66" width="13" height="46" rx="4"/><rect class="fg" x="279" y="66" width="13" height="46" rx="4"/><rect class="fg" x="48.3" y="66" width="1.4" height="15" opacity=".55"/><rect class="fg" x="53.8" y="66" width="1.4" height="6" opacity=".55"/><rect class="fg" x="59.4" y="66" width="1.4" height="6" opacity=".55"/><rect class="fg" x="65" y="66" width="1.4" height="6" opacity=".55"/><rect class="fg" x="70.5" y="66" width="1.4" height="6" opacity=".55"/><rect class="fg" x="76" y="66" width="1.4" height="10" opacity=".55"/><rect class="fg" x="81.6" y="66" width="1.4" height="6" opacity=".55"/><rect class="fg" x="87.1" y="66" width="1.4" height="6" opacity=".55"/><rect class="fg" x="92.7" y="66" width="1.4" height="6" opacity=".55"/><rect class="fg" x="98.2" y="66" width="1.4" height="6" opacity=".55"/><rect class="fg" x="103.8" y="66" width="1.4" height="15" opacity=".55"/><rect class="fg" x="109.3" y="66" width="1.4" height="6" opacity=".55"/><rect class="fg" x="114.9" y="66" width="1.4" height="6" opacity=".55"/><rect class="fg" x="120.4" y="66" width="1.4" height="6" opacity=".55"/><rect class="fg" x="126" y="66" width="1.4" height="6" opacity=".55"/><rect class="fg" x="131.6" y="66" width="1.4" height="10" opacity=".55"/><rect class="fg" x="137.1" y="66" width="1.4" height="6" opacity=".55"/><rect class="fg" x="142.7" y="66" width="1.4" height="6" opacity=".55"/><rect class="fg" x="148.2" y="66" width="1.4" height="6" opacity=".55"/><rect class="fg" x="153.8" y="66" width="1.4" height="6" opacity=".55"/><rect class="fg" x="159.3" y="66" width="1.4" height="15" opacity=".55"/><rect class="fg" x="164.9" y="66" width="1.4" height="6" opacity=".55"/><rect class="fg" x="170.4" y="66" width="1.4" height="6" opacity=".55"/><rect class="fg" x="175.9" y="66" width="1.4" height="6" opacity=".55"/><rect class="fg" x="181.5" y="66" width="1.4" height="6" opacity=".55"/><rect class="fg" x="187.1" y="66" width="1.4" height="10" opacity=".55"/><rect class="fg" x="192.6" y="66" width="1.4" height="6" opacity=".55"/><rect class="fg" x="198.2" y="66" width="1.4" height="6" opacity=".55"/><rect class="fg" x="203.7" y="66" width="1.4" height="6" opacity=".55"/><rect class="fg" x="209.2" y="66" width="1.4" height="6" opacity=".55"/><rect class="fg" x="214.8" y="66" width="1.4" height="15" opacity=".55"/><rect class="fg" x="220.3" y="66" width="1.4" height="6" opacity=".55"/><rect class="fg" x="225.9" y="66" width="1.4" height="6" opacity=".55"/><rect class="fg" x="231.5" y="66" width="1.4" height="6" opacity=".55"/><rect class="fg" x="237" y="66" width="1.4" height="6" opacity=".55"/><rect class="fg" x="242.6" y="66" width="1.4" height="10" opacity=".55"/><rect class="fg" x="248.1" y="66" width="1.4" height="6" opacity=".55"/><rect class="fg" x="253.7" y="66" width="1.4" height="6" opacity=".55"/><rect class="fg" x="259.2" y="66" width="1.4" height="6" opacity=".55"/><rect class="fg" x="264.8" y="66" width="1.4" height="6" opacity=".55"/><rect class="fg" x="270.3" y="66" width="1.4" height="15" opacity=".55"/><rect class="fg" x="186" y="52" width="24" height="74" rx="6"/><rect class="cut" x="197" y="58" width="2.4" height="62" rx="1.2"/><path class="ln" d="M198 126V142" fill="none" stroke-width="3" stroke-linecap="round"/><rect class="q" x="146" y="142" width="104" height="38" rx="8"/><rect class="mute" x="162" y="156" width="72" height="9" rx="4.5"/></svg></div>
-      <div class="body">
-        <h3 data-s="game.apart.name">Anni di distanza</h3>
-        <p class="pitch"><span class="long" data-s="home.pitch_apart_long">Due eventi veri e un terzo nel mezzo. Trascinalo dove pensi che cada, poi guarda gli anni.</span><span class="short" data-s="game.apart.pitch">Due fatti veri e uno nel mezzo. Dove cade?</span></p>
-        <div class="foot">
-          <span class="go"><span data-s="site.play">Gioca</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mins" data-s="site.one_min">1 min</span>
-          <span class="result" hidden><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.6 10.4l3 3 5.8-6.4" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><b></b></span><span class="again" hidden data-s="site.see_again">Rivedi</span>
-        </div>
-      </div>
-    </a>
-    <a class="tile" id="tile-gets" data-g="gets" href="../it/who-gets-what/">
-      <div class="art"><svg viewBox="0 0 320 200" aria-hidden="true" focusable="false"><rect class="mute" x="28" y="34" width="86" height="12" rx="6"/><rect class="fg" x="234" y="28" width="58" height="22" rx="7"/><rect class="fg" x="28" y="62" width="89.8" height="50" rx="8" opacity="1"/><rect class="fg" x="117.8" y="62" width="68.6" height="50" opacity="0.7"/><rect class="fg" x="186.4" y="62" width="58.1" height="50" opacity="0.5"/><rect class="fg" x="244.5" y="62" width="47.5" height="50" rx="8" opacity="0.2"/><rect class="cut" x="28" y="62" width="89.8" height="50" opacity="0"/><rect class="q" x="175.4" y="55" width="22" height="64" rx="10"/><path class="ln" d="M182.9 80.0v14M189.9 80.0v14" fill="none" stroke-width="2.4" stroke-linecap="round"/><rect class="fg" x="28" y="132" width="29" height="30" rx="6" opacity="1"/><rect class="fg" x="57" y="132" width="21.1" height="30" opacity="0.7"/><rect class="fg" x="78.2" y="132" width="116.2" height="30" opacity="0.5"/><rect class="fg" x="194.3" y="132" width="97.7" height="30" rx="6" opacity="0.2"/></svg></div>
-      <div class="body">
-        <h3 data-s="game.gets.name">Chi prende cosa</h3>
-        <p class="pitch"><span class="long" data-s="home.pitch_gets_long">Un prezzo vero e le persone che vengono pagate con quel prezzo. Trascina le linee per dire chi prende cosa, poi guarda la divisione vera.</span><span class="short" data-s="game.gets.pitch">Un prezzo vero. Chi prende cosa?</span></p>
-        <div class="foot">
-          <span class="go"><span data-s="site.play">Gioca</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mins" data-s="site.one_min">1 min</span>
-          <span class="result" hidden><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.6 10.4l3 3 5.8-6.4" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><b></b></span><span class="again" hidden data-s="site.see_again">Rivedi</span>
-        </div>
-      </div>
-    </a>
-    <a class="tile" id="tile-every" data-g="every" href="../it/every-beat/">
-      <div class="art"><svg viewBox="0 0 320 200" aria-hidden="true" focusable="false"><rect class="mute" x="258" y="22" width="38" height="118" rx="13"/><rect class="fg" x="266" y="38.8" width="11" height="2.4" rx="1.2" opacity=".5"/><rect class="fg" x="266" y="66.8" width="11" height="2.4" rx="1.2" opacity=".5"/><rect class="fg" x="266" y="94.8" width="11" height="2.4" rx="1.2" opacity=".5"/><rect class="fg" x="266" y="122.8" width="11" height="2.4" rx="1.2" opacity=".5"/><circle class="fg" cx="282" cy="62" r="11"/><path class="fg" transform="translate(66 10) scale(5.3)" d="M12 21.2s-7.7-4.7-9.9-9.4C.5 8.4 2.4 4 6.6 4 9 4 10.7 5.3 12 7.1 13.3 5.3 15 4 17.4 4c4.2 0 6.1 4.4 4.5 7.8C19.7 16.5 12 21.2 12 21.2z"/><path class="ln" d="M24 172H92l9-20 12 36 10-28 7 12H168l9-20 12 36 10-28 7 12H296" fill="none" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="body">
-        <h3 data-s="game.every.name">Ogni battito</h3>
-        <p class="pitch"><span class="long" data-s="home.pitch_every_long">Un animale vero e il suo cuore. Trascina per impostare quanto veloce pensi che batta, poi guarda il battito vero accanto al tuo.</span><span class="short" data-s="game.every.pitch">Un animale vero. Quanto veloce batte il suo cuore?</span></p>
-        <div class="foot">
-          <span class="go"><span data-s="site.play">Gioca</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mins" data-s="site.one_min">1 min</span>
-          <span class="result" hidden><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.6 10.4l3 3 5.8-6.4" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><b></b></span><span class="again" hidden data-s="site.see_again">Rivedi</span>
-        </div>
-      </div>
-    </a>
-    <a class="tile" id="tile-o24" data-g="o24" href="../it/out-of-24/">
-      <div class="art"><svg viewBox="0 0 320 200" aria-hidden="true" focusable="false"><path class="mute" fill-rule="evenodd" d="M186 18A82 82 0 1 1 186 182A82 82 0 1 1 186 18ZM186 44A56 56 0 1 0 186 156A56 56 0 1 0 186 44Z"/><path class="fg" d="M186 18A82 82 0 0 1 227 171L214 148.5A56 56 0 0 0 186 44Z"/><rect class="cut" x="184.4" y="17" width="3.2" height="28" transform="rotate(0 186 100)"/><rect class="cut" x="185.1" y="17" width="1.8" height="28" transform="rotate(15 186 100)"/><rect class="cut" x="185.1" y="17" width="1.8" height="28" transform="rotate(30 186 100)"/><rect class="cut" x="185.1" y="17" width="1.8" height="28" transform="rotate(45 186 100)"/><rect class="cut" x="185.1" y="17" width="1.8" height="28" transform="rotate(60 186 100)"/><rect class="cut" x="185.1" y="17" width="1.8" height="28" transform="rotate(75 186 100)"/><rect class="cut" x="184.4" y="17" width="3.2" height="28" transform="rotate(90 186 100)"/><rect class="cut" x="185.1" y="17" width="1.8" height="28" transform="rotate(105 186 100)"/><rect class="cut" x="185.1" y="17" width="1.8" height="28" transform="rotate(120 186 100)"/><rect class="cut" x="185.1" y="17" width="1.8" height="28" transform="rotate(135 186 100)"/><rect class="cut" x="185.1" y="17" width="1.8" height="28" transform="rotate(150 186 100)"/><rect class="cut" x="185.1" y="17" width="1.8" height="28" transform="rotate(165 186 100)"/><rect class="cut" x="184.4" y="17" width="3.2" height="28" transform="rotate(180 186 100)"/><rect class="cut" x="185.1" y="17" width="1.8" height="28" transform="rotate(195 186 100)"/><rect class="cut" x="185.1" y="17" width="1.8" height="28" transform="rotate(210 186 100)"/><rect class="cut" x="185.1" y="17" width="1.8" height="28" transform="rotate(225 186 100)"/><rect class="cut" x="185.1" y="17" width="1.8" height="28" transform="rotate(240 186 100)"/><rect class="cut" x="185.1" y="17" width="1.8" height="28" transform="rotate(255 186 100)"/><rect class="cut" x="184.4" y="17" width="3.2" height="28" transform="rotate(270 186 100)"/><rect class="cut" x="185.1" y="17" width="1.8" height="28" transform="rotate(285 186 100)"/><rect class="cut" x="185.1" y="17" width="1.8" height="28" transform="rotate(300 186 100)"/><rect class="cut" x="185.1" y="17" width="1.8" height="28" transform="rotate(315 186 100)"/><rect class="cut" x="185.1" y="17" width="1.8" height="28" transform="rotate(330 186 100)"/><rect class="cut" x="185.1" y="17" width="1.8" height="28" transform="rotate(345 186 100)"/><circle class="q" cx="220.5" cy="159.8" r="17"/><circle class="fg" cx="220.5" cy="159.8" r="12"/><path class="fg" transform="translate(155 69) scale(2.6)" d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg></div>
-      <div class="body">
-        <h3 data-s="game.o24.name">Su 24 ore</h3>
-        <p class="pitch"><span class="long" data-s="home.pitch_o24_long">Un animale, o le persone di un Paese. Colora quante ore al giorno dormono, mangiano o lavorano, poi guarda le ore vere.</span><span class="short" data-s="game.o24.pitch">Un animale vero o un Paese vero. Quante ore al giorno?</span></p>
-        <div class="foot">
-          <span class="go"><span data-s="site.play">Gioca</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mins" data-s="site.one_min">1 min</span>
-          <span class="result" hidden><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.6 10.4l3 3 5.8-6.4" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><b></b></span><span class="again" hidden data-s="site.see_again">Rivedi</span>
-        </div>
-      </div>
-    </a>
-    </div>
-    <button class="shelf-btn next" type="button" id="shelf-next" aria-controls="shelf-row" aria-label="Altri giochi" data-s-aria-label="site.more_games"><svg class="chev" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7.5 4.5L13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-  </div>
-    <h2 class="hb-h2" id="words-title" data-s="home.word_games_h">I giochi di parole di oggi</h2>
-  <div class="shelf" id="shelf3">
-    <button class="shelf-btn prev off" type="button" id="shelf3-prev" aria-controls="shelf3-row" aria-label="Giochi di parole precedenti" data-s-aria-label="site.previous_word_games"><svg class="chev" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7.5 4.5L13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <div class="shelf-row" id="shelf3-row" data-n="3">
-    <a class="tile" id="tile-altitude" data-g="altitude" href="../altitude/">
-      <div class="art"><svg viewBox="0 0 320 200" aria-hidden="true" focusable="false"><path class="mute" d="M118 38h84l5 18h-94z"/><path class="mute" d="M107 60h106l5 18H102z"/><path class="fg" d="M96 82h128l5 18H91z"/><path class="fg" d="M85 104h150l5 18H80z"/><path class="fg" d="M74 126h172l5 18H69z"/><path class="fg" d="M63 148h194l5 18H58z"/><path class="ln" d="M44 174h232" fill="none" stroke-width="4" stroke-linecap="round"/><path class="ln" d="M126 38V12" fill="none" stroke-width="4" stroke-linecap="round"/><path class="fg" d="M126 12l24 8-24 8z"/></svg><span class="badge" data-s="site.new">Nuovo</span></div>
-      <div class="body">
-        <h3 data-s="game.altitude.name">Altitude</h3>
-        <p class="pitch"><span class="long" data-s="home.pitch_altitude_long">Una parola di 2 lettere, poi 3, 4, fino a 8, con un'unica riserva di tentativi. Fin dove arrivi?</span><span class="short" data-s="game.altitude.pitch">Una parola con una lettera in più ogni volta. Fin dove arrivi?</span></p>
-        <div class="foot">
-          <span class="go"><span data-s="site.play">Gioca</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mins" data-s="site.two_min">2 min</span>
-          <span class="result" hidden><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.6 10.4l3 3 5.8-6.4" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><b></b></span><span class="again" hidden data-s="site.see_again">Rivedi</span>
-        </div>
-      </div>
-    </a>
-<a class="tile" id="tile-lookalike" data-g="lookalike" href="../lookalike/">
-      <div class="art"><svg viewBox="0 0 320 200" aria-hidden="true" focusable="false"><path class="mute" d="M62 88h68a22 22 0 0 1 22 22v20a22 22 0 0 1-22 22H92l-26 20v-20h-4a22 22 0 0 1-22-22v-20a22 22 0 0 1 22-22z"/><path class="fg" d="M258 36h-68a22 22 0 0 0-22 22v20a22 22 0 0 0 22 22h38l26 20v-20h4a22 22 0 0 0 22-22V58a22 22 0 0 0-22-22z"/><path class="ln" d="M62 112h44M62 128h28" fill="none" stroke-width="7" stroke-linecap="round" style="stroke-opacity:1"/><path d="M192 60h44M192 76h28" fill="none" stroke-width="7" stroke-linecap="round" style="stroke:var(--tint)"/></svg><span class="badge" data-s="site.new">Nuovo</span></div>
-      <div class="body">
-        <h3 data-s="game.lookalike.name">Lookalike</h3>
-        <p class="pitch"><span class="long" data-s="home.pitch_lookalike_long">Tre parole al giorno che si somigliano in due lingue ma vogliono dire altro. Riesci a evitare la trappola?</span><span class="short" data-s="game.lookalike.pitch">Si somigliano, ma vogliono dire altro. Evita la trappola.</span></p>
-        <div class="foot">
-          <span class="go"><span data-s="site.play">Gioca</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mins" data-s="site.one_min">1 min</span>
-          <span class="result" hidden><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.6 10.4l3 3 5.8-6.4" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><b></b></span><span class="again" hidden data-s="site.see_again">Rivedi</span>
-        </div>
-      </div>
-    </a>
-    <a class="tile" id="tile-passport" data-g="passport" href="../passport/">
-      <div class="art"><svg viewBox="0 0 320 200" aria-hidden="true" focusable="false"><path class="mute" d="M22 138c2-34 42-60 86-58c34 2 50 22 44 46c-6 26-40 44-78 44c-34 0-54-12-52-32z"/><path class="mute" d="M150 74c16-32 76-46 122-30c30 10 32 42 6 60c-30 20-90 22-118 6c-18-10-20-24-10-36z"/><path class="ln" d="M70 140Q98 74 158 96" fill="none" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="1 11"/><path class="ln" d="M158 96Q186 50 220 62" fill="none" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="1 11"/><circle class="fg" cx="70" cy="140" r="12"/><circle class="fg" cx="158" cy="96" r="12"/><path class="fg" d="M214 52l16 12-18 8z"/><rect class="fg" x="234" y="48" width="64" height="32" rx="16"/></svg><span class="badge" data-s="site.new">Nuovo</span></div>
-      <div class="body">
-        <h3 data-s="game.passport.name">Passport</h3>
-        <p class="pitch"><span class="long" data-s="home.pitch_passport_long">Una parola al giorno: da dove viene? Guardala viaggiare per il mondo fino alla tua lingua.</span><span class="short" data-s="game.passport.pitch">Da dove viene la parola di oggi?</span></p>
-        <div class="foot">
-          <span class="go"><span data-s="site.play">Gioca</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mins" data-s="site.one_min">1 min</span>
-          <span class="result" hidden><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.6 10.4l3 3 5.8-6.4" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><b></b></span><span class="again" hidden data-s="site.see_again">Rivedi</span>
-        </div>
-      </div>
-    </a>
-    </div>
-    <button class="shelf-btn next off" type="button" id="shelf3-next" aria-controls="shelf3-row" aria-label="Altri giochi di parole" data-s-aria-label="site.more_word_games"><svg class="chev" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7.5 4.5L13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-  </div>
-  </div>
-</dialog>
-<dialog id="dlg-together" aria-labelledby="together-title">
-  <div class="sheet hb-sheet">
-    <button class="chip round close" type="button" data-close aria-label="Chiudi" data-s-aria-label="site.close">×</button>
-    <h2 id="together-title" data-s="home.explore">Esplora insieme</h2>
-    <!-- Round 2 (17 Nov 2026): four panels, two by two on a computer and one under the other on a phone. Each says what it is in
-         one line and lists its ways in; Pass the phone is one panel of five short rows (no pictures). The rooms sheet and the
-         build sheet are gone: their rows and the code field are here. "Your room" (the faces, assets/js/rooms.js) shows in the
-         Game rooms panel only for a player in a room of two or more. -->
-    <div class="xp-grid">
-    <section class="xp-pan xp-rooms" id="xp-rooms" aria-labelledby="xp-rooms-h">
-      <div class="xp-head"><span class="xp-ic" aria-hidden="true"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 3h3.4v3.4H3zM7.6 3H11v3.4H7.6zM3 7.6h3.4V11H3zM7.6 7.6H11V11H7.6z"/></svg></span><span><h3 id="xp-rooms-h" data-s="home.game_rooms">Stanze di gioco</h3><span class="xp-line" data-s="home.own_phone">Ognuno sul proprio telefono.</span></span></div>
-      <a class="gameroom" id="gameroom" href="../it/room/">
-        <span class="gameroom-art" aria-hidden="true"><svg viewBox="0 0 44 44" fill="none">
-          <rect x="6" y="6" width="19" height="32" rx="3" fill="#3A3F5C" opacity=".92"/>
-          <rect x="9.5" y="9.5" width="12" height="25" rx="2" fill="#F3F4F9"/>
-          <circle cx="19.5" cy="22" r="1.6" fill="#3A3F5C"/>
-          <circle cx="29" cy="17" r="6.5" fill="#2D4FC4"/>
-          <circle cx="36" cy="27" r="6.5" fill="#CF4327"/>
-          <circle cx="28" cy="33" r="5.5" fill="#0D7D73"/>
-        </svg></span>
-        <span class="gameroom-text">
-          <b class="gameroom-h" id="gameroom-h" data-s="home.game_rooms">Stanze di gioco</b>
-          <span class="gameroom-sub" id="gameroom-sub" data-s="home.game_rooms_sub">Giochi quotidiani, How Sure o Scopri chi sei — con gli amici.</span>
-          <span class="gameroom-faces" id="gameroom-faces" hidden></span>
-        </span>
-      </a>
-      <div class="xp-rows">
-      <a class="xp-row" data-kind="daily" href="../it/room/"><span class="xp-ri" aria-hidden="true"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 3h3.4v3.4H3zM7.6 3H11v3.4H7.6zM3 7.6h3.4V11H3zM7.6 7.6H11V11H7.6z"/></svg></span><span class="xp-t"><b data-s="home.room_daily">Giochi quotidiani con gli amici</b></span><svg class="xp-chev" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-      <a class="xp-row" data-kind="live" href="../live/"><span class="xp-ri" aria-hidden="true"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.6 7a4.4 4.4 0 1 0 8.8 0a4.4 4.4 0 1 0 -8.8 0M6.2 7a.8.8 0 1 0 1.6 0a.8.8 0 1 0 -1.6 0"/></svg></span><span class="xp-t"><b data-s="home.room_live">How Sure con gli amici</b></span><svg class="xp-chev" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-      <a class="xp-row" data-kind="findout" href="../find-out/it/room/"><span class="xp-ri" aria-hidden="true"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M5 4.6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M3.2 11.4c.4-2.2 1.9-3.3 3.8-3.3s3.4 1.1 3.8 3.3"/></svg></span><span class="xp-t"><b data-s="home.room_findout">Scopri chi sei con gli amici</b></span><svg class="xp-chev" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-      <a class="xp-row" data-kind="checkin" href="../checkin/host/"><span class="xp-ri" aria-hidden="true"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M1.8 7h2.6L6 4l2 6 1.5-3h2.7"/></svg></span><span class="xp-t"><b data-s="home.room_checkin">Check-in di gruppo</b></span><svg class="xp-chev" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-      </div>
-    </section>
-    <section class="xp-pan xp-pass" id="more-to-play" aria-labelledby="group-title">
-      <div class="xp-head"><span class="xp-ic" aria-hidden="true"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4.8 1.8h4.4a1.2 1.2 0 0 1 1.2 1.2v8a1.2 1.2 0 0 1-1.2 1.2H4.8a1.2 1.2 0 0 1-1.2-1.2V3a1.2 1.2 0 0 1 1.2-1.2zM6.3 10.2h1.4"/></svg></span><span><h3 id="group-title" data-s="home.pass_h">Passa il telefono</h3><span class="xp-line" data-s="home.pass_sub">Giochi per due o più persone, su un solo telefono.</span></span></div>
-      <div class="xp-rows">
-      <a class="xp-row" data-g="twin" href="../twin-or-trap/"><span class="xp-ri" aria-hidden="true"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3.5 5.5h7M3.5 8.5h7M9 3l-4 8"/></svg></span><span class="xp-t"><b data-s="group.twin.name">Gemelle o trappola</b><span class="xp-n" data-s="group.players_2">2+ giocatori</span></span><span class="xp-new" data-s="site.new">Nuovo</span><svg class="xp-chev" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-      <a class="xp-row" data-g="o193" href="../one-of-193/"><span class="xp-ri" aria-hidden="true"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.6 7a4.4 4.4 0 1 0 8.8 0a4.4 4.4 0 1 0 -8.8 0M2.6 7h8.8M7 2.6c1.9 2 1.9 6.8 0 8.8"/></svg></span><span class="xp-t"><b data-s="group.o193.name">Uno su 193</b><span class="xp-n" data-s="group.players_2">2+ giocatori</span></span><svg class="xp-chev" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-      <a class="xp-row" data-g="still" href="../still-in/"><span class="xp-ri" aria-hidden="true"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 4h8M3 7h5M3 10h8"/></svg></span><span class="xp-t"><b data-s="group.still.name">Ancora dentro</b><span class="xp-n" data-s="group.players_2">2+ giocatori</span></span><svg class="xp-chev" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-      <a class="xp-row" data-g="expert" href="../so-called-expert/"><span class="xp-ri" aria-hidden="true"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M7 2.4l1.4 2.9 3.1.4-2.3 2.2.6 3.1L7 9.5l-2.8 1.5.6-3.1-2.3-2.2 3.1-.4z"/></svg></span><span class="xp-t"><b data-s="group.expert.name">Il finto esperto</b><span class="xp-n" data-s="group.players_3">3+ giocatori</span></span><svg class="xp-chev" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-      <a class="xp-row" data-g="beat" href="../beat-the-phone/"><span class="xp-ri" aria-hidden="true"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4.8 1.8h4.4a1.2 1.2 0 0 1 1.2 1.2v8a1.2 1.2 0 0 1-1.2 1.2H4.8a1.2 1.2 0 0 1-1.2-1.2V3a1.2 1.2 0 0 1 1.2-1.2zM6.3 10.2h1.4"/></svg></span><span class="xp-t"><b data-s="group.beat.name">Batti il telefono</b><span class="xp-n" data-s="group.players_2">2+ giocatori</span></span><svg class="xp-chev" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-      </div>
-    </section>
-    <section class="xp-pan xp-build" id="xp-build" aria-labelledby="xp-build-h">
-      <div class="xp-head"><span class="xp-ic" aria-hidden="true"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M7 3v8M3 7h8"/></svg></span><span><h3 id="xp-build-h"><span data-s="home.build_own">Crea il tuo</span><span class="xp-new" data-s="site.new">Nuovo</span></h3><span class="xp-line" data-s="home.build_line">Crea le tue domande.</span></span></div>
-      <div class="xp-rows">
-      <a class="xp-row" data-row="daily" href="https://by.logicers.com/new/?lang=it" data-s-href="home.build_daily_href"><span class="xp-ri" aria-hidden="true"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 3.4h8a1 1 0 0 1 1 1v6.6a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4.4a1 1 0 0 1 1-1zM2 6.2h10M4.8 2v2.4M9.2 2v2.4"/></svg></span><span class="xp-t"><b data-s="home.build_daily">Domande quotidiane</b><span data-s="home.build_daily_sub">Una al giorno, per la tua classe o il tuo team</span></span><svg class="xp-chev" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-      <a class="xp-row" data-row="live" href="../live/build/"><span class="xp-ri" aria-hidden="true"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4.6 3v8l6.4-4z"/></svg></span><span class="xp-t"><b data-s="home.build_live">Quiz dal vivo</b><span data-s="home.build_live_sub">Tutti rispondono insieme</span></span><svg class="xp-chev" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-      </div>
-    </section>
-    <section class="xp-pan xp-join" id="xp-join" aria-labelledby="xp-join-h">
-      <div class="xp-head"><span class="xp-ic" aria-hidden="true"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.8 7a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0M7.2 7h4.2v1.8M9.6 7v1.4"/></svg></span><span><h3 id="xp-join-h" data-s="home.join_code">Entra con un codice</h3><span class="xp-line" data-s="home.join_line">Hai un codice? Scrivilo.</span></span></div>
-      <form class="xp-code" autocomplete="off" novalidate aria-label="Il codice" data-s-aria-label="home.code_aria">
-        <div class="xp-code-row">
-          <input class="xp-code-in" maxlength="60" placeholder="CODICE" data-s-placeholder="home.code_ph" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Codice del gioco" data-s-aria-label="home.code_field_aria">
-          <button class="xp-go" type="submit" data-s="home.join">Entra</button>
-        </div>
-        <p class="xp-say" role="alert"></p>
-      </form>
-    </section>
-    </div>
-  </div>
-</dialog>
 
 </main>
 
 <footer class="foot-note">
-  <p class="foot-top"><button class="foot-games" type="button" data-open="dlg-games" data-s="end.all_games">Tutti i giochi</button></p>
+  <p class="foot-top"><a class="foot-games" href="../it/games/" data-s="end.all_games">Tutti i giochi</a></p>
   <p class="made-by"><a href="https://thekhayyam.com" target="_blank" rel="noopener noreferrer" data-s="home.made_by">Fatto da Khayyam. Scopri di più su di me →</a></p>
   <p class="msg-line"><button class="msg-link" type="button" data-msg="home" data-s="msg.read">Leggi il mio messaggio per te →</button></p>
   <p class="msg-line"><a class="msg-link" href="https://play.logicers.com/it/" data-s="home.play_more">Giochi del giorno in italiano →</a></p>
@@ -644,8 +365,8 @@ body.home .foot-note .foot-games { padding: 0 22px; text-decoration: none; color
   </div>
 </dialog>
 
-<script src="../assets/js/turnsout.js?v=e2f010a01d"></script>
-<script src="../assets/js/wall.js?v=b6236fd4d0"></script>
+<script src="../assets/js/turnsout.js?v=525d10c34d"></script>
+<script src="../assets/js/wall.js?v=c28c81d4b1"></script>
 <script src="../assets/js/twelve.js?v=176db89b83"></script>
 <script>
 /* the wall first: what is played today is kept in this browser, so it need not wait for the puzzles below */
@@ -670,20 +391,11 @@ body.home .foot-note .foot-games { padding: 0 22px; text-decoration: none; color
   try { if (window.LogicersTwelve) window.LogicersTwelve.home(); } catch (e) { if (window.console) window.console.error(e); /* the page's own boxes are links all the same */ }
 })();
 </script>
-<script src="../data/100-of-us.js"></script>
-<script src="../your-call/puzzles.js"></script>
-<script src="../same-street/puzzles.js"></script>
-<script src="../long-lost-cousin/puzzles.js"></script>
-<script src="../the-club/puzzles.js"></script>
-<script src="../years-apart/puzzles.js"></script>
-<script src="../who-gets-what/puzzles.js"></script>
-<script src="../every-beat/puzzles.js"></script>
-<script src="../out-of-24/puzzles.js"></script>
-<script src="../same-energy/puzzles.js"></script>
 <script src="../assets/js/duel.js?v=c4e6a61b81"></script>
 <script src="../assets/js/rooms.js?v=3b25a23a77"></script>
 <script src="../assets/js/points.js?v=aa9c049981"></script>
-<script src="../assets/js/world.js?v=f6da76fc5d"></script>
+<script src="../assets/js/world.js?v=d72f1f3602"></script>
+<script src="../assets/js/code.js?v=2dbb8bbf92"></script>
 <script src="../assets/js/said.js?v=5d6cde48e4"></script>
 <script src="../assets/js/logicer.js?v=d847d1ac4a"></script>
 <script src="../story/config.js?v=f04873b31d"></script>
@@ -697,7 +409,6 @@ body.home .foot-note .foot-games { padding: 0 22px; text-decoration: none; color
   if (!TO) return;
   TO.wireDialogs();
   TO.fixLocalLinks();
-  var D = window.TURNSOUT_DATA || {};
   var now = new Date();
   var DAY = 86400000;
 
@@ -712,56 +423,16 @@ body.home .foot-note .foot-games { padding: 0 22px; text-decoration: none; color
   var playedOn = {};
 
   GAMES.forEach(function (G) {
-    var tile = document.getElementById("tile-" + G.key);
-    if (!tile) return;
-    var data = D[G.id];
-    G.stats = { current: 0, best: 0, played: 0 };
-    if (!data || !data.start) return;                      // the game's file did not load: the tile still opens the game
-    if (data.start !== G.start && window.console) window.console.warn("Start date of " + G.id + " differs: " + data.start + " in its file, " + G.start + " in turnsout.js");
-    var today = Math.max(1, TO.dayNumber(data.start));
-    var results = {};
+    var results = {}, today = Math.max(1, TO.dayNumber(G.start));
     try { results = TO.game(G.id).results; } catch (e) { /* what the browser kept is broken: treat it as nothing played */ }
     if (!results || typeof results !== "object") results = {};
     Object.keys(results).forEach(function (k) {
       var n = Number(k);
-      if (n >= 1 && n <= today) playedOn[dayIndex(data.start, n)] = true;
+      if (n >= 1 && n <= today) playedOn[dayIndex(G.start, n)] = true;
     });
     G.stats = TO.streak(results, today);
-    var r = results[today];
-    if (G.done(r)) {
-      tile.classList.add("done");
-      tile.querySelector(".result b").textContent = G.says(r);
-      tile.querySelector(".result").hidden = false;
-      tile.querySelector(".again").hidden = false;
-      tile.querySelector(".go").hidden = true;
-      tile.querySelector(".mins").hidden = true;
-    }
   });
 
-  /* today's word games (29 Oct 2026): each keeps its own storage, and marks the day it was finished in "main" (the
-     first language played that day). Their first days are the START of altitude.js, lookalike.js, passport.js. */
-  var WORDS = TO.WORDS;       // the word games' list, kept in assets/js/turnsout.js (30 Oct 2026: the end cards lead from one to the next with it)
-  WORDS.forEach(function (w) {
-    var tile = document.getElementById("tile-" + w.id);
-    if (!tile || TO.dayNumber(w.start) < 1) return;
-    var done = TO.wordDone(w);
-    if (done) {
-      /* the tile says it is played, as the daily games' tiles do (30 Oct 2026) */
-      tile.classList.add("done");
-      var res = tile.querySelector(".result"), again = tile.querySelector(".again"), go = tile.querySelector(".go"), mins = tile.querySelector(".mins");
-      if (res) { res.querySelector("b").textContent = T("fin.played"); res.hidden = false; }
-      if (again) again.hidden = false;
-      if (go) go.hidden = true;
-      if (mins) mins.hidden = true;
-    }
-  });
-  /* the two sheets: a shelf measures itself when the window changes size, and it could not while its sheet was shut */
-  document.addEventListener("click", function (e) {
-    var o = e.target && e.target.closest ? e.target.closest('[data-open="dlg-games"], [data-open="dlg-together"]') : null;
-    if (!o) return;
-    TO.count(o.getAttribute("data-open") === "dlg-games" ? "home/games-open" : "home/together-open");
-    window.setTimeout(function () { try { window.dispatchEvent(new Event("resize")); } catch (err) { /* the row still scrolls */ } }, 0);
-  });
   /* the Logicer number has its place beside the World table from the start; where none comes, the table takes the line */
   (function () {
     var row = document.getElementById("world-row"), box = document.getElementById("logicer"), w = document.getElementById("worldbox");
@@ -769,19 +440,8 @@ body.home .foot-note .foot-games { padding: 0 22px; text-decoration: none; color
     function look() { row.classList.toggle("alone", box.hidden || w.hidden); }
     window.setTimeout(function () { look(); if (window.MutationObserver) new MutationObserver(look).observe(box, { attributes: true, attributeFilter: ["hidden"] }); }, 9000);
   })();
-  /* "More to play" (19 Oct 2026): the last game's card sends people here, to the games that never run out. The
-     line that stood above them ("Done with today's games? …") was dropped on 22 Oct 2026 (Khayyam); the anchor
-     sits on the Pass the phone row, the first row that never runs out (30 Oct 2026: it had stayed in the Game rooms
-     box above the daily games when the find-out box moved up). */
-  (function () {       /* 17 Nov 2026: the Pass the phone row lives in the "Play together" sheet, so an old link to it opens that sheet */
-    var sheet = document.getElementById("dlg-together");
-    if (!sheet || window.location.hash !== "#more-to-play") return;
-    TO.count("home/more-to-play");
-    window.setTimeout(function () {
-      try { if (sheet.showModal) { if (!sheet.open) sheet.showModal(); } else sheet.setAttribute("open", ""); window.dispatchEvent(new Event("resize")); } catch (e) { /* the page is there all the same */ }
-      try { var p = document.getElementById("more-to-play"); if (p && window.matchMedia("(max-width: 760px)").matches) p.scrollIntoView({ block: "start" }); } catch (e) { /* the panel is in the window all the same */ }
-    }, 0);
-  })();
+  /* an old link to the Pass the phone row (19 Oct 2026): it stands on Explore together (25 Dec 2026) */
+  if (window.location.hash === "#more-to-play") { window.location.replace((LG ? LG.href("together/") : "together/") + "#pass"); return; }
 
   /* Who Was Closer: the example card in the About sheet. (Until 15 Oct 2026 a line under the Today card also
      showed a duel's standing; Khayyam took it off to make room for the Build and Join box: "you can delete 'one
@@ -828,27 +488,6 @@ body.home .foot-note .foot-games { padding: 0 22px; text-decoration: none; color
     rows.appendChild(li);
   });
 
-  /* Long Lost Cousin: today's animal or plant stands on the tile. Its small picture file is fetched here. */
-  var cousin = D["long-lost-cousin"];
-  var slot = document.getElementById("cousin-pic");
-  if (cousin && cousin.puzzles && cousin.puzzles.length && slot) {
-    var day = Math.max(1, TO.dayNumber(cousin.start));
-    var q = cousin.puzzles[(day - 1) % cousin.puzzles.length];
-    var pics = window.TURNSOUT_PICS = window.TURNSOUT_PICS || {};
-    window.TurnsOutPic = function (key, pic) { pics[key] = pic; };
-    var file = document.createElement("script");
-    file.src = (LG ? LG.root : "") + "long-lost-cousin/pics/" + q.subject + ".js";
-    file.onload = function () {
-      var pic = pics[q.subject];
-      if (!pic) return;
-      slot.setAttribute("viewBox", "0 0 " + pic.w + " " + pic.h);
-      var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-      path.setAttribute("d", pic.d);
-      slot.appendChild(path);
-    };
-    document.head.appendChild(file);
-  }
-
   /* a new day while the page stays open: reload. Checked when the tab comes back, when the window gets focus (a
      computer woken from sleep with the tab in front never hides it), and once a minute while it is visible. */
   function newDayCheck() {
@@ -862,64 +501,10 @@ body.home .foot-note .foot-games { padding: 0 22px; text-decoration: none; color
   setInterval(newDayCheck, 60000);
 })();
 
-/* The shelves of games: "Today's games" and, under it, "Pass the phone" (the games for groups). Each is one row that
-   moves sideways. Swipe it, scroll it with a trackpad, or press the round buttons at its two ends. The button back
-   shows once the row has moved; the button for more goes away at the last game.
-   It needs nothing from the rest of the page, so it works even if a game's file did not load. */
+/* the boxes' counts and the code box: they need nothing from the rest of the page */
 (function () {
   "use strict";
-  var calm = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  function px(v) { return parseFloat(v) || 0; }
-  function shelf(rowId, prevId, nextId) {
-    var row = document.getElementById(rowId), prev = document.getElementById(prevId), next = document.getElementById(nextId);
-    if (!row || !prev || !next) return;
-    function step() {                      // one press moves as many whole tiles as the row shows, at least one
-      var t = row.querySelector(".tile"), cs = window.getComputedStyle(row);
-      if (!t) return row.clientWidth;
-      var gap = px(cs.columnGap), w = t.getBoundingClientRect().width + gap;
-      var room = row.clientWidth - px(cs.paddingLeft) - px(cs.paddingRight) + gap;
-      return Math.max(1, Math.floor(room / w)) * w;
-    }
-    function ends() {
-      var max = row.scrollWidth - row.clientWidth;
-      var atStart = row.scrollLeft <= 2, atEnd = row.scrollLeft >= max - 2;
-      var had = document.activeElement;
-      prev.classList.toggle("off", atStart);
-      next.classList.toggle("off", atEnd);
-      row.classList.toggle("more-l", !atStart);            // the soft fade at a cut edge (wide screens)
-      row.classList.toggle("more-r", !atEnd);
-      // a button that goes away while it has the focus hands it to the other one, so the keyboard never loses its place
-      if (had === prev && atStart && !atEnd) next.focus();
-      if (had === next && atEnd && !atStart) prev.focus();
-    }
-    function go(dir) {
-      try { row.scrollBy({ left: dir * step(), behavior: calm ? "auto" : "smooth" }); }
-      catch (e) { row.scrollLeft += dir * step(); }        // an old browser without scrollBy options
-    }
-    prev.addEventListener("click", function () { go(-1); });
-    next.addEventListener("click", function () { go(1); });
-    // the keyboard: a game that gets the focus while it is cut off at an edge is brought fully into view
-    row.addEventListener("focusin", function (e) {
-      var t = e.target && e.target.closest ? e.target.closest(".tile") : null;
-      if (!t) return;
-      var cs = window.getComputedStyle(row), r = row.getBoundingClientRect(), b = t.getBoundingClientRect();
-      var left = r.left + px(cs.paddingLeft), right = r.right - px(cs.paddingRight);
-      if (b.left >= left - 1 && b.right <= right + 1) return;
-      try { row.scrollTo({ left: row.scrollLeft + (b.left - left), behavior: calm ? "auto" : "smooth" }); }
-      catch (err) { row.scrollLeft += b.left - left; }
-    });
-    var queued = false;
-    row.addEventListener("scroll", function () {
-      if (queued) return;
-      queued = true;
-      window.requestAnimationFrame(function () { queued = false; ends(); });
-    }, { passive: true });
-    window.addEventListener("resize", ends);
-    ends();
-  }
-  shelf("shelf-row", "shelf-prev", "shelf-next");          // Today's games
-  shelf("shelf2-row", "shelf2-prev", "shelf2-next");       // Pass the phone
-  shelf("shelf3-row", "shelf3-prev", "shelf3-next");       // Word games (29 Oct 2026)
+  var LG = window.LG, T = LG ? LG.t : function (k) { return k; };
   /* the find-outs' own count (22 Oct 2026): how many phones finished at least one of the nine games, a plain
      counter on the find-out server with no ID in it; shown from the first player on (Khayyam) */
   (function () {
@@ -946,75 +531,17 @@ body.home .foot-note .foot-games { padding: 0 22px; text-decoration: none; color
     }).catch(function () { /* the box reads the same without the number */ });
   })();
 
-  /* Join with a code (23 Oct 2026; one field for every kind since 24 Dec 2026: a screen says "logicers.com, with the code", and nobody knows which
-     kind of code theirs is). The code's shape says where it goes: 7 letters, a saved game; 10 letters and digits, a room of the daily games;
-     5 letters, a live game or a find-out room; 6 letters, a check-in or a Studio game. Two kinds share 5 and two share 6: a code with an L is a live
-     game (the others have no L), and otherwise one server is asked whether the code is its own (find-out rooms, the Studio; neither counts wrong
-     codes). No answer in time: the more likely one, whose own page says when there is no such code. The code goes to that page after the "#".
-     Taps count home/join/<kind>; a row of "Build your own" counts home/build/<row>. */
+  /* the field for a code is assets/js/code.js (25 Dec 2026) */
   (function () {
-    var LOCAL = /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname);
-    function to(path, tail) { return (LG ? LG.href(path) : path) + "#" + tail; }
-    /* does this server know the code? The second address only when nothing comes back from the first (some campus Wi-Fi blocks one of them) */
-    function knows(urls) {
-      return new Promise(function (done) {
-        if (!window.fetch) { done(false); return; }
-        window.setTimeout(function () { done(false); }, 3000);
-        (function next(i) {
-          if (i >= urls.length) { done(false); return; }
-          window.fetch(urls[i], { cache: "no-store", credentials: "omit" }).then(function (r) { done(r.status === 200); }, function () { next(i + 1); });
-        })(0);
-      });
-    }
-    /* { kind, href } for what was typed or pasted (a join link too), or null when it cannot be a code */
-    function find(text) {
-      var v = String(text || "").trim();
-      if (/#/.test(v)) v = v.replace(/^.*#(r=)?/, "").replace(/\..*$/, "");
-      v = v.replace(/[\s.\-]/g, "");
-      var U = v.toUpperCase(), low = v.toLowerCase();
-      if (/^[BCDFGHJKLMNPQRSTVWXZ]{7}$/.test(U)) return Promise.resolve({ kind: "live", href: to("live/", U) });
-      if (/^[23456789abcdefghjkmnpqrstvwxyz]{10}$/.test(low)) return Promise.resolve({ kind: "daily", href: to("room/", "r=" + low) });
-      if (/^[BCDFGHJKLMNPQRSTVWXZ]{5}$/.test(U)) {
-        var live = { kind: "live", href: to("live/", U) };
-        if (/L/.test(U)) return Promise.resolve(live);
-        return knows(["https://findout-room.logicers.com/room/" + U, "https://logicers-findout-room.rza-khay.workers.dev/room/" + U])
-          .then(function (yes) { return yes ? { kind: "findout", href: to("find-out/room/", U) } : live; });
-      }
-      if (/^[BCDFGHJKMNPQRSTVWXZ]{6}$/.test(U)) return knows(["https://by.logicers.com/code/" + U, "https://logicers-studio.rza-khay.workers.dev/code/" + U])
-        .then(function (yes) { return yes ? { kind: "studio", href: "https://by.logicers.com/c/" + U } : { kind: "checkin", href: to("checkin/room/", U) }; });
-      return null;
-    }
-    if (LOCAL) window.LogicersCode = find;                    // for the checks on this computer
-    Array.prototype.forEach.call(document.querySelectorAll("form.xp-code"), function (form) {
-      var inp = form.querySelector(".xp-code-in"), say = form.querySelector(".xp-say"), busy = false;
-      inp.addEventListener("input", function () { form.classList.remove("bad"); say.textContent = ""; });
-      form.addEventListener("submit", function (e) {
-        e.preventDefault();
-        if (busy) return;
-        var f = find(inp.value);
-        if (!f) { form.classList.remove("bad"); void form.offsetWidth; form.classList.add("bad"); say.textContent = T("home.code_wrong"); inp.focus(); return; }
-        busy = true; form.setAttribute("aria-busy", "true");
-        f.then(function (x) {
-          busy = false; form.removeAttribute("aria-busy");
-          if (window.TurnsOut) window.TurnsOut.count("home/join/" + x.kind);
-          window.location.href = x.href;
-        });
-      });
-    });
     var open = document.getElementById("hw-code"), box = document.getElementById("dlg-code");
     if (open && box) open.addEventListener("click", function () { window.setTimeout(function () { try { box.querySelector(".xp-code-in").focus(); } catch (err) { /* the field is there all the same */ } }, 0); });
-    var build = document.getElementById("xp-build");
-    if (build) build.addEventListener("click", function (e) {
-      var row = e.target && e.target.closest ? e.target.closest("[data-row]") : null;
-      if (row && window.TurnsOut) window.TurnsOut.count("home/build/" + row.getAttribute("data-row"));
-    });
   })();
 })();
 </script>
 <!-- The intro (12 Dec 2026, claude/intro-12dec.md): the "?" above opens a short animated introduction to Logicers. It does not offer itself any
      more (23 Dec 2026: the wall is the first thing a new visitor sees). Its two files are named here, stamped like every other file, and loaded
      only when the intro is wanted. -->
-<template id="intro-files"><link rel="stylesheet" href="../assets/css/intro.css?v=9299372463"><script src="../assets/js/intro.js?v=4db434249a"></script></template>
+<template id="intro-files"><link rel="stylesheet" href="../assets/css/intro.css?v=9299372463"><script src="../assets/js/intro.js?v=e5aec31b70"></script></template>
 <script>
 (function () {
   "use strict";

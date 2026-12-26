@@ -1728,6 +1728,9 @@ export const COPY = {
   }
  ],
  "room": {
+  "on_phone": "Entre pelo celular em",
+  "with_code": "com o código",
+  "or_scan": "Ou leia este código",
   "title": "Criar uma sala",
   "lede": "Uma tela para a sala e um celular para cada pessoa. Nove jogos, um depois do outro, no seu ritmo. A sala vê a própria curva, nunca uma pessoa só.",
   "from10": "Os resultados do grupo aparecem a partir de 10 pessoas.",

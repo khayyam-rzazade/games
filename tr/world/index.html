@@ -25,93 +25,70 @@
 <link rel="alternate" hreflang="fr" href="https://logicers.com/fr/world/">
 <link rel="alternate" hreflang="x-default" href="https://logicers.com/world/">
 <meta name="description" content="Logicers'ta herkesin bitirdiği her günlük oyun kendi ülkesi için sayılır. Dünya tablosu ülkeleri gün, hafta ve ay için sıralar ve her birinin kaç oyun oynadığını gösterir." data-s-content="wt.page_desc">
-<meta name="theme-color" content="#F3F4F9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#080A15" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#080A15">
 <link rel="icon" href="../../favicon.ico?v=30ea955f6d" sizes="32x32">
 <link rel="icon" href="../../assets/img/favicon.svg?v=a45c4bc09b" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png?v=8975c19930">
 <link rel="manifest" href="../../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Logicers">
-<link rel="stylesheet" href="../../assets/css/logicers.css?v=a4fe7eec46">
-<script src="../../assets/lang/tr.js?v=68d5df27e6"></script>
+<link rel="stylesheet" href="../../assets/css/logicers.css?v=253a6549d4">
+<script src="../../assets/lang/tr.js?v=74cf09a44d"></script>
 <script src="../../assets/js/lang.js?v=c578efb5f2"></script>
+<link rel="stylesheet" href="../../assets/css/pages.css?v=43b3fc3c87">
 <link rel="stylesheet" href="../../world/world.css?v=277c68a451">
 </head>
-<body class="game wt-page" data-g="world">
-
-<header class="bar">
-  <a class="wordmark" href="../../tr/">Logicers</a>
-  <div class="bar-tools">
-    <button class="chip lg-chip" type="button" id="lg-chip" hidden>EN</button>
-    <button class="chip round" type="button" data-open="dlg-help" aria-label="Tablo nasıl çalışır" data-s-aria-label="wt.how_aria">?</button>
+<body class="pg" data-g="world">
+<!-- The World table (16 Oct 2026; in the home page's look since 25 Dec 2026): on the dark first screen a map of the world made of the wall's keys, one for every country
+     (map.js), lit when its players played, the best three gold, your own in front with its name; your country's place beside it. Under it the ranking. world.js fills all. -->
+<header class="pst pst-world">
+  <div class="pwall" aria-hidden="true"></div>
+  <div class="site-bar">
+    <a class="logo" href="../../tr/" aria-label="Logicers, ana sayfa" data-s-aria-label="site.home_aria"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6.2" r="4.1"/><circle cx="5.3" cy="17.8" r="4.1"/><circle cx="18.7" cy="17.8" r="4.1"/></svg><span class="word">Logicers</span></a>
+    <div class="tools">
+      <button class="chip lg-chip" type="button" id="lg-chip" hidden>EN</button>
+      <button class="chip round" type="button" data-open="dlg-help" aria-label="Tablo nasıl çalışır" data-s-aria-label="wt.how_aria">?</button>
+    </div>
+  </div>
+  <div class="pin">
+    <div class="psay">
+      <p class="pwhen"><span data-s="world.table">Dünya tablosu</span><span id="wt-date"></span></p>
+      <h1 data-s="wt.h1">Hangi ülke en iyi oynuyor?</h1>
+    </div>
+    <div class="pearth" id="wt-earth"><a class="ctag" id="wt-tag" href="../../team/" tabindex="-1" hidden></a></div>
+    <!-- your own country: its place, how far to the next one, and the two ways to help it -->
+    <section class="yours" id="wt-mine" aria-live="polite"><p class="yours-gap" data-s="world.counting">Dünya sayılıyor…</p></section>
+    <div class="ptabs pctl" role="tablist" aria-label="Hangi tablo" data-s-aria-label="wt.which_table">
+      <button type="button" role="tab" id="tab-day" data-span="day" aria-selected="true" data-s="end.today">Bugün</button>
+      <button type="button" role="tab" id="tab-yday" data-span="yday" aria-selected="false" data-s="wt.tab_yesterday">Dün</button>
+      <button type="button" role="tab" id="tab-week" data-span="week" aria-selected="false" data-s="wt.tab_week">Hafta</button>
+      <button type="button" role="tab" id="tab-month" data-span="month" aria-selected="false" data-s="wt.tab_month">Ay</button>
+    </div>
+    <!-- Daily games, Word games (29 Oct 2026): drawn by world.js -->
+    <div class="ptabs ptwo" id="wt-side" role="tablist" hidden></div>
   </div>
 </header>
-
-<main class="wrap wt-wrap" id="app">
-  <p class="meta"><b data-s="world.table">Dünya tablosu</b> <span id="wt-date"></span></p>
-  <!-- Daily games · Word games (29 Oct 2026): two halves, drawn by world.js, each with its games today and ever -->
-  <div class="wt-side" id="wt-side" role="tablist" hidden></div>
-  <h1 class="wt-h1" data-s="wt.h1">Hangi ülke en iyi oynuyor?</h1>
-  <p class="wt-lede" data-s="wt.lede">Herkesin bitirdiği her günlük oyun kendi ülkesi için sayılır. Ne kadar yaklaşırsan ülken o kadar yükselir.</p>
-
-  <div class="wt-tabs" role="tablist" aria-label="Hangi tablo" data-s-aria-label="wt.which_table">
-    <button class="wt-tab" type="button" role="tab" id="tab-day" data-span="day" aria-selected="true" data-s="end.today">Bugün</button>
-    <button class="wt-tab" type="button" role="tab" id="tab-yday" data-span="yday" aria-selected="false" data-s="wt.tab_yesterday">Dün</button>
-    <button class="wt-tab" type="button" role="tab" id="tab-week" data-span="week" aria-selected="false" data-s="wt.tab_week">Hafta</button>
-    <button class="wt-tab" type="button" role="tab" id="tab-month" data-span="month" aria-selected="false" data-s="wt.tab_month">Ay</button>
-  </div>
-
-  <!-- your own country: its place, its score, its games, and the invitation -->
-  <section class="wt-mine" id="wt-mine" aria-live="polite">
-    <p class="wt-wait" id="wt-wait" data-s="world.counting">Dünya sayılıyor…</p>
+<main class="prest ptable" id="app">
+  <section class="best" id="wt-best-card" aria-labelledby="wt-best-h">
+    <div class="phd"><h2 id="wt-best-h" data-s="wt.best_scores">En iyi puanlar</h2><button class="pic" id="wt-share" type="button" aria-label="İlk onu paylaş" data-s-aria-label="wt.share_top10" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15V4M8 7.6 12 3.8l4 3.8M7 11H5.6v8.6h12.8V11H17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-s="site.share">Paylaş</span></button></div>
+    <p class="psub" id="wt-best-note"></p>
+    <div class="paxis" id="wt-axis" aria-hidden="true" hidden><span></span></div>
+    <ol class="rws" id="wt-best"></ol>
+    <button class="pall" id="wt-best-more" type="button" hidden data-s="wt.show_every">Her ülkeyi göster</button>
   </section>
-
-  <!-- two halves (19 Oct 2026, Khayyam): the way to today's games, and your country's team page (shown once the country is known) -->
-  <div class="wt-go" id="wt-go">
-    <a class="wt-play" id="wt-play" href="../../tr/">
-      <span class="wt-play-text"><span class="wt-play-kicker" id="wt-play-kicker" data-s="end.today_games">Bugünün oyunları</span><b id="wt-play-b" data-s="site.play">Oyna</b></span>
-      <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M10.5 5.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
-    <a class="wt-team" id="wt-team" href="../../team/" hidden>
-      <span class="wt-play-text"><span class="wt-play-kicker" id="wt-team-kicker"></span><b data-s="wt.team_page">Takım sayfası</b></span>
-      <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11M10.5 5.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
-  </div>
-
-  <section class="wt-card" id="wt-conts-card" hidden aria-labelledby="wt-conts-h">
-    <h2 class="wt-h2" id="wt-conts-h" data-s="wt.continents">Kıtalar</h2>
-    <ul class="wt-conts" id="wt-conts"></ul>
-  </section>
-
-  <section class="wt-card" id="wt-best-card" hidden aria-labelledby="wt-best-h">
-    <div class="wt-head">
-      <h2 class="wt-h2" id="wt-best-h" data-s="wt.best_scores">En iyi puanlar</h2>
-      <button class="wt-share" id="wt-share" type="button" hidden>
-        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 12.5V3.2M6.4 6.6L10 3l3.6 3.6M5.5 9.5H4.6v7h10.8v-7h-.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="wt-s-long" data-s="wt.share_top10">İlk onu paylaş</span><span class="wt-s-short" data-s="site.share">Paylaş</span>
-      </button>
-    </div>
-    <p class="wt-note" id="wt-best-note"></p>
-    <ol class="wt-list" id="wt-best"></ol>
-    <button class="wt-more" id="wt-best-more" type="button" hidden data-s="wt.show_every">Her ülkeyi göster</button>
-  </section>
-
-  <section class="wt-card" id="wt-busy-card" hidden aria-labelledby="wt-busy-h">
-    <div class="wt-head">
-      <h2 class="wt-h2" id="wt-busy-h" data-s="wt.most_games_played">En çok oynanan oyun</h2>
-      <button class="wt-share" id="wt-share-busy" type="button" hidden>
-        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 12.5V3.2M6.4 6.6L10 3l3.6 3.6M5.5 9.5H4.6v7h10.8v-7h-.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="wt-s-long" data-s="wt.share_top10">İlk onu paylaş</span><span class="wt-s-short" data-s="site.share">Paylaş</span>
-      </button>
-    </div>
-    <ol class="wt-list wt-busy" id="wt-busy"></ol>
-    <button class="wt-more" id="wt-busy-more" type="button" hidden data-s="wt.show_every">Her ülkeyi göster</button>
-  </section>
-
-  <!-- "Players said…" (20 Oct 2026; here since the clean-up of 17 Nov 2026, it stood on the home page): assets/js/said.js fills it with
-       the lines Khayyam let through and a tap opens the window with the latest twelve; hidden until there is one. -->
-  <section class="gameroom saidbox" id="saidbox" aria-label="Oyuncular ne dedi" data-s-aria-label="home.players_said_aria" hidden></section>
-  <p class="wt-foot quiet" id="wt-foot"></p>
+  <aside>
+    <section id="wt-busy-card" aria-labelledby="wt-busy-h" hidden>
+      <div class="phd"><h2 id="wt-busy-h" data-s="wt.most_games_played">En çok oynanan oyun</h2><button class="pic small" id="wt-share-busy" type="button" aria-label="İlk onu paylaş" data-s-aria-label="wt.share_top10" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15V4M8 7.6 12 3.8l4 3.8M7 11H5.6v8.6h12.8V11H17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <ol class="pmost" id="wt-busy"></ol>
+      <button class="pall" id="wt-busy-more" type="button" hidden data-s="wt.show_every">Her ülkeyi göster</button>
+    </section>
+    <section id="wt-conts-card" aria-labelledby="wt-conts-h" hidden>
+      <div class="phd"><h2 id="wt-conts-h" data-s="wt.continents">Kıtalar</h2></div>
+      <ul class="pcon" id="wt-conts"></ul>
+    </section>
+    <!-- "Players said…" (20 Oct 2026): assets/js/said.js fills it with the newest line Khayyam let through; a tap opens the latest twelve -->
+    <section class="saidbox" id="saidbox" aria-label="Oyuncular ne dedi" data-s-aria-label="home.players_said_aria" hidden></section>
+  </aside>
+  <p class="wt-foot" id="wt-foot"></p>
 </main>
 
 <dialog id="dlg-help" aria-labelledby="help-title">
@@ -151,10 +128,13 @@
 
 <noscript><p style="padding:18px" data-s="wt.noscript">Bu sayfanın çalışması için JavaScript gerekir.</p></noscript>
 
-<script src="../../assets/js/turnsout.js?v=e2f010a01d"></script>
+<script src="../../assets/js/turnsout.js?v=525d10c34d"></script>
 <script src="../../assets/js/points.js?v=aa9c049981"></script>
-<script src="../../assets/js/world.js?v=f6da76fc5d"></script>
+<script src="../../assets/js/world.js?v=d72f1f3602"></script>
 <script src="../../assets/js/said.js?v=5d6cde48e4"></script>
-<script src="../../world/world.js?v=a82603118c"></script>
+<script src="../../assets/js/wall.js?v=c28c81d4b1"></script>
+<script src="../../assets/js/pages.js?v=d778969a46"></script>
+<script src="../../world/map.js?v=57295dcc48"></script>
+<script src="../../world/world.js?v=40ebd919e9"></script>
 </body>
 </html>

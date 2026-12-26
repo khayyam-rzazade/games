@@ -182,7 +182,7 @@
   function plain(x, d) { return Number(x).toLocaleString(loc(), { maximumFractionDigits: d, minimumFractionDigits: 0 }); }
   function big(k, v) { var n = Number(v.toPrecision(3)); return fill(pick(raw(k), n), [plain(n, 2)]); }
   function fmt(q, x) {
-    if (q.kind === "year") return String(Math.round(x));
+    if (q.kind === "year" || (made && !q.u && q.lo >= 1000 && q.hi <= 2200)) return String(Math.round(x));      // a host's "what year" question: 1945, not 1,945
     var a = Math.abs(x);
     if (a >= 1e12) return big("trillion", x / 1e12);
     if (a >= 1e9) return big("billion", x / 1e9);
@@ -409,10 +409,12 @@
   var VIEWS = ["v-home", "v-setup", "v-join", "v-note", "v-game", "v-kit"];
   function show(id) {
     VIEWS.forEach(function (v) { $(v).hidden = v !== id; });
-    if (id !== "v-game") { hostStrip(null); document.body.classList.remove("live-big"); }
+    if (id !== "v-game") { hostStrip(null); document.body.classList.remove("live-big", "hl-screen"); if (HALL) { HALL.end(); HALL = null; } }
+    if (id !== "v-home" && DEMO) { DEMO.end(); DEMO = null; }
     TO.cardOff();                       // the end card of the screen before never stands over the next one
     window.scrollTo(0, 0);
   }
+  var HALL = null, DEMO = null, HALLS = window.LogicersHall, TINTS = { indigo: "#7B5CFF", blue: "#3D6BFF", teal: "#0FB89C", red: "#FF5230", pink: "#FF3D9A", green: "#2FB457", orange: "#FF8A1F", slate: "#8D93B5" }, GOLD = "#F0A800";
   var netnote = $("netnote");
   function netNote(t) { netnote.textContent = t || ""; netnote.hidden = !t; }
 
@@ -488,6 +490,16 @@
     paint("v-home");
     document.title = "How Sure? " + W("suPlayLive") + " | Logicers";
     show("v-home");
+    demo();
+  }
+  /* the front page's picture: forty nets round 1971, as the big screen shows them at a reveal. Always the same forty */
+  function demo() {
+    var e = document.querySelector(".hl-demo"), list = [], seed = 7, i, u, v;
+    if (!HALLS || !window.ResizeObserver) { e.hidden = true; return; }
+    if (DEMO) return;
+    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    for (i = 0; i < 44; i++) { u = (rnd() + rnd() + rnd()) / 3 - .5; v = Math.max(.02, Math.min(.98, .42 + u * 1.25)); list.push({ v: v, on: Math.abs(v - .42) < .13 && rnd() < .8, hue: null }); list[i].hue = list[i].on ? GOLD : null; }
+    DEMO = HALLS(e); DEMO.tint(TINTS.blue); DEMO.line(list);
   }
 
   /* a set of Logicers' own, its title and line in a language: { title, line } */
@@ -1089,6 +1101,42 @@
     }, 200);
   });
 
+  /* ---- the big screen (25 Dec 2026): one key of the wall for every player (assets/js/hall.js). It stands on the page's own places, .hl-air and .hl-lane, on the
+     host's screen when the host is not playing, and in the lobby of every host. Without it (an old browser) the words and the numbers say the same. ---- */
+  function hall(s, fresh) {
+    if (!HALLS || !window.ResizeObserver) return;
+    var on = isDisplay() || (app.role === "host" && s.ph === "lobby"), q = s.q, rv = s.rv, type = q ? q.type || "num" : "";
+    if (!on || s.ph === "check") { if (HALL) HALL.hide(); return; }
+    if (!HALL) HALL = HALLS($("app"));
+    HALL.tint(made ? TINTS[made.colour] || TINTS.blue : TINTS.blue);
+    if (s.ph === "lobby") { HALL.lobby(s.np, s.lobby ? s.lobby.names : []); return; }
+    if (s.ph === "question") { var c = counts(s); HALL.wait(c.of, c.in); return; }
+    if (!fresh) return;
+    if (s.ph === "reveal" && rv) {
+      if (type === "num") HALL.line(lineOf(q, rv));
+      else if (type === "tx") HALL.answers(typedRows(rv).map(function (x) { return x.n; }), typedRows(rv).map(function (x, i) { return x.right ? i : -2; }).filter(function (i) { return i >= 0; }));
+      else HALL.answers((type === "tf" ? [0, 1] : q.o).map(function (o, i) { return rv.cnt[i] || 0; }), rv.a);
+    } else HALL.rest(s.np);
+  }
+  /* every net as one key, where its middle is: gold when it caught the answer. A big room comes as counts (mids, 25 Dec 2026; an older server sends only how
+     many nets cover each part, and the keys are then shared out by that) */
+  function lineOf(q, rv) {
+    var out = [], put = function (list, on, many) {
+      var sum = list.reduce(function (a, b) { return a + b; }, 0), left = 0;
+      list.forEach(function (c, i) { var k; left += many === undefined ? c : sum ? c * many / sum : 0; k = Math.round(left + 1e-6); left -= k; while (k-- > 0) out.push({ v: (i + .5) / list.length, on: on, hue: on ? GOLD : null }); });
+    };
+    if (rv.nets) rv.nets.forEach(function (x) { out.push({ v: (R.pos(q, x[0]) + R.pos(q, x[1])) / 2, on: x[2], tag: x[4], hue: x[2] ? GOLD : null }); });
+    else if (rv.mids) { put(rv.mids.h, 1); put(rv.mids.x, 0); }
+    else if (rv.dens) { put(rv.dens.h, 1, rv.hits); put(rv.dens.x, 0, rv.total - rv.hits); }
+    return out;
+  }
+  function typedRows(rv) {
+    var rows = (rv.top || []).slice(0, 3).map(function (x) { return { t: x[0], n: x[1], right: true }; });
+    if (!rows.length) rows.push({ t: (rv.ok && rv.ok[0]) || "—", n: 0, right: true });
+    if (rv.other) rows.push({ t: WN("otherAnswers", rv.other), n: rv.other, right: false });
+    return rows;
+  }
+
   function render() {
     var s = app.state;
     if (!s || app.stopped) return;
@@ -1111,6 +1159,8 @@
       if (s.ph === "lobby") { wireLobby(s); lobbyUpdate(); }
       if (s.ph !== "question") clearInterval(app.tick);
       window.scrollTo(0, 0);
+      heading(s);
+      hall(s, true);
     } else {
       lobbyUpdate();
       countsUpdate();
@@ -1130,6 +1180,19 @@
 
   /* the line at the top: the game's name (How Sure?, or a made game's own title) and where it stands */
   function gameName(s) { return made && s && s.g ? esc(s.g.title) : "How Sure?"; }
+  /* on the host's own screen it stands in the page's bar, with the address and the code beside it for whoever comes late */
+  function heading(s) {
+    var rt = $("hl-rt"), rc = $("hl-rc"), on = isDisplay() || (app.role === "host" && s.ph === "lobby"), what = "";
+    document.body.classList.toggle("hl-screen", on);
+    document.body.setAttribute("data-ph", s.ph);
+    if (!rt) return;
+    if (s.ph === "end") what = W("theEnd"); else if (s.ph === "standings") what = W("afterQ", s.q ? s.q.i : "", s.q ? s.q.of : ""); else if (s.q) what = s.q.i === 0 ? W("practice") : W("qOf", s.q.i, s.q.of);
+    rt.hidden = rc.hidden = !on || s.ph === "lobby";
+    rt.innerHTML = '<b dir="auto">' + (made ? gameName(s) : "How Sure? · " + esc(s.g.title)) + "</b><span>" + esc(what) + "</span>";
+    rc.innerHTML = "<span>" + SITE + "</span> <b>" + esc(app.code) + "</b>";
+    if (s.ph === "end") rc.hidden = true;
+  }
+  function timerSvg(s) { return s.q && s.q.left && s.ph === "question" ? /<svg class="hs-timer"[\s\S]*?<\/svg>/.exec(topLine(s, ""))[0] : ""; }
   function topLine(s, what) {
     var right = "";
     if (s.ph === "question") {
@@ -1161,24 +1224,14 @@
   /* the lobby's pictures: How Sure?'s three rules, or a made game's levels of sure */
   function lobbyRules() { return made ? (made.sure !== false ? levelsHtml() : "") : '<div class="live-rules" style="margin-top:0">' + rulesHtml() + "</div>"; }
   function lobbyHost(s) {
-    var players = '<div class="live-card"><p class="hs-players" id="l-count"></p><div class="hs-chips" id="l-chips"></div></div>';
-    var sendLink = '<div class="hs-send"><button class="btn ghost" type="button" id="l-send">' + ICON.share + "<span>" + esc(W("sendLink")) + "</span></button>" +
+    var acts = '<div class="hs-send"><button class="btn ghost" type="button" id="l-send">' + ICON.share + "<span>" + esc(W("sendLink")) + "</span></button>" +
       (app.playing || !app.pkey ? "" : '<button class="btn ghost" type="button" id="l-me">' + ICON.person + "<span>" + esc(W("suPlaying")) + "</span></button>") + "</div>" +
       (app.playing || !app.pkey ? "" : '<form class="hs-mein" id="l-mein" hidden><input class="live-field" id="l-mename" maxlength="14" autocomplete="nickname" placeholder="' + esc(W("namePh")) + '" aria-label="' + esc(W("yourName")) +
         '"><button class="btn solid" type="submit">' + esc(W("join")) + "</button></form>");
-    if (isBig()) {
-      return '<div class="hs-bigrow"><div>' +
-        '<h1 class="live-title" style="margin-top:12px" dir="auto">' + gameName(s) + "</h1>" +
-        (made ? madeLine(false) + (made.sure !== false ? levelsHtml() : "")
-              : '<p class="live-tag">' + esc(s.g.title) + " · " + esc(W("hsTag")) + '</p><div class="live-rules">' + rulesHtml() + "</div>") +
-        '<div class="live-card" style="margin-top:18px"><p class="hs-joinat">' + esc(W("joinOnPhone")) + '</p><p class="hs-bigurl">' + SITE + '</p><p class="hs-joinat" style="margin-top:8px">' + esc(W("withCode")) + '</p><p class="hs-bigcode">' + esc(app.code) + "</p></div>" +
-        '</div><div><div class="live-card"><div class="hs-qr" data-join="' + esc(joinUrl()) + '">' + qrSvg(joinUrl()) + "<p>" + WH("orScanH") + "</p></div>" + sendLink + "</div>" + players + "</div></div>";
-    }
-    return topLine(s, made ? "" : esc(s.g.title)) +
-      '<div class="live-card" style="text-align:center"><p class="hs-joinat">' + WH("joinAtH", SITE) + "</p>" + codeBoxes() +
-      '<div class="hs-qr" data-join="' + esc(joinUrl()) + '">' + qrSvg(joinUrl()) + "<p>" + WH("orScanH") + "</p></div>" + sendLink + "</div>" + players +
-      (s.you ? "" : (made ? (made.sure !== false ? '<div class="live-card">' + levelsHtml() + "</div>" : "") : '<div class="live-card"><div class="live-rules" style="margin-top:0">' + rulesHtml() + "</div></div>")) +
-      (made ? madeLine(false) : "");
+    return '<div class="hl-lob"><div class="hl-how"><h1 dir="auto">' + gameName(s) + "</h1>" + (made ? "" : '<p class="hl-sub">' + esc(s.g.title) + "</p>") +
+      '<p class="hl-on">' + esc(W("joinOnPhone")) + '</p><p class="hl-site">' + SITE + '</p><p class="hl-on">' + esc(W("withCode")) + "</p>" + (HALLS ? HALLS.keys(app.code) : codeBoxes()) + "</div>" +
+      '<div class="hl-side"><div class="hs-qr hl-qr" data-join="' + esc(joinUrl()) + '">' + qrSvg(joinUrl()) + "<p>" + WH("orScanH") + '</p></div><div class="hl-acts">' + acts + "</div></div>" +
+      '<div class="hl-ppl"><p class="sr-only" id="l-count"></p><div class="hs-chips" id="l-chips"></div><div class="hl-air" data-grow></div></div>' + (made ? '<div class="hl-made">' + madeLine(false) + "</div>" : "") + "</div>";
   }
   function lobbyPlayer(s) {
     return topLine(s, made ? "" : esc(s.g.title)) +
@@ -1222,12 +1275,14 @@
   function lobbyUpdate() {
     var s = app.state;
     if (!s || s.ph !== "lobby" || !s.lobby) return;
+    hall(s, false);
     var chips = $("l-chips");
     if (chips) {
       var me = s.you ? s.you.name : null;
       chips.innerHTML = s.lobby.names.map(function (n) { return '<span dir="auto"' + (n === me ? ' class="me"' : "") + ">" + esc(n) + (n === me ? " " + esc(W("youParen")) : "") + "</span>"; }).join("") +
         (s.lobby.more ? '<span class="more">+' + s.lobby.more + "</span>" : "") +
         (s.np ? "" : '<p class="hs-empty">' + esc(W("nobodyYet")) + "</p>");
+      chips.classList.toggle("sr-only", !!(HALL && s.np && app.role === "host"));       // the keys carry the names then
     }
     var c = $("l-count");
     if (c) c.textContent = WN("playersIn", s.np);
@@ -1499,6 +1554,7 @@
   function countsUpdate() {
     var s = app.state;
     if (!s || s.ph !== "question" || !s.cnt) return;
+    hall(s, false);
     var c = $("q-count");
     if (c) c.querySelector("span").textContent = s.cnt.in + "/" + s.cnt.of;
     var bigc = $("q-bigcount");
@@ -1530,19 +1586,20 @@
   }
 
   /* ---- a question, on the host's screen when the host is not playing ---- */
+  function answerTiles(list, right) {                   // the answers side by side, each with the place of its pile over it (on a phone: under it)
+    return '<div class="hl-ans n' + list.length + '">' + list.map(function (x, i) {
+      return '<div class="hl-an' + (right && x.right ? " right" : "") + '" style="--k:' + (window.LogicersCrowd ? window.LogicersCrowd.HUES[i % 7] : "var(--c)") + '"><div class="hl-lane"></div><div class="hl-tile"><span class="hl-k">' + (x.letter || "") + '</span><b dir="auto">' + esc(x.t) + "</b></div>" + (right ? '<i class="hl-n">' + x.n + "</i>" : "") + "</div>";
+    }).join("") + "</div>";
+  }
+  function numberLine(q, rv) {
+    return '<div class="hl-nl">' + (rv ? '<p class="hl-mark" style="left:' + (R.pos(q, rv.a) * 100).toFixed(2) + '%"><b>' + esc(withUnit(q, rv.a)) + "</b></p>" : "") + '<div class="hl-lane"></div><div class="hl-axis"><span>' + esc(fmt(q, q.lo)) + "</span><span>" + esc(withUnit(q, q.hi)) + "</span></div></div>";
+  }
+  function optionsOf(q) { return q.type === "tf" ? [{ t: W("true") }, { t: W("false") }] : q.o.map(function (o, i) { return { t: o, letter: LETTERS[i] }; }); }
   function questionDisplay(s) {
-    var q = s.q, type = q.type || "num", body;
-    if (type === "mc" || type === "tf") {
-      var opts = type === "tf" ? [W("true"), W("false")] : q.o;
-      body = '<div class="hs-choices hs-shown' + (type === "tf" ? " hs-tf" : "") + '">' + opts.map(function (o, i) {
-        return '<div class="hs-choice">' + (type === "mc" ? "<i>" + LETTERS[i] + "</i>" : "") + '<span dir="auto">' + esc(o) + "</span></div>";
-      }).join("") + "</div>";
-    } else if (type === "tx") body = '<p class="hs-typedhint">' + ICON.tx + "<span>" + esc(W("playersType")) + "</span></p>";
-    else body = '<div class="hs-bigscale"><div class="hs-track"></div></div><div class="hs-ends"><span>' + esc(fmt(q, q.lo)) + "</span><span>" + esc(withUnit(q, q.hi)) + "</span></div>";
-    return topLine(s, qWhat(s)) +
-      '<div class="live-card">' + (q.i === 0 ? '<span class="hs-practice">' + esc(W("practiceNoPts")) + "</span>" : "") +
-      '<p class="hs-q" dir="auto">' + esc(q.t) + "</p>" + body + "</div>" +
-      '<div class="live-card"><p class="hs-bigcount" id="q-bigcount"></p><p class="live-small" style="margin-top:2px">' + esc(W(type === "num" ? "answeredNets" : "answeredHidden")) + '</p><div class="hs-dotsrow" id="q-dots"></div></div>';
+    var q = s.q, type = q.type || "num", tiles = type === "mc" || type === "tf";
+    return '<div class="hl-qq"><div class="hl-qh"><h1 class="hl-qt" dir="auto">' + esc(q.t) + "</h1>" + timerSvg(s) + "</div>" + (q.i === 0 ? '<span class="hs-practice">' + esc(W("practiceNoPts")) + "</span>" : "") +
+      (tiles ? '<div class="hl-air hl-small"></div>' + answerTiles(optionsOf(q)) : type === "tx" ? '<div class="hl-air"></div><p class="hs-typedhint">' + ICON.tx + "<span>" + esc(W("playersType")) + "</span></p>" : numberLine(q)) +
+      '<p class="sr-only" id="q-bigcount"></p></div>';
   }
 
   /* ---- the host's check of typed answers: each different answer once, the right ones ticked ---- */
@@ -1688,29 +1745,22 @@
       else if (r.hit) head = '<span class="hs-big">' + esc(W("caught")) + '</span><span class="hs-chip white">' + (rv.practice ? esc(W("practice")) : "+" + r.pts) + "</span>";
       else head = '<span class="hs-big">' + esc(W("missed")) + '</span><span class="hs-chip yellow">' + (rv.practice ? esc(W("practice")) : "+" + r.pts) + "</span>";
       return topLine(s, qWhat(s)) +
-        '<section class="hs-panel"><div class="hs-head">' + head + '</div><p class="hs-answer"><span dir="auto">' + esc(q.t) + "</span> <b>" + esc(withUnit(q, rv.a)) + "</b></p>" +
+        '<section class="hs-panel' + (r ? r.hit ? " hit" : " miss" : "") + '"><div class="hs-head">' + head + '</div><p class="hs-answer"><span dir="auto">' + esc(q.t) + "</span> <b>" + esc(withUnit(q, rv.a)) + "</b></p>" +
         rvPicture(s) + byChips(rv, type) + "</section>" + factCard(rv) + (rv.practice ? "" : youBar(s));
     }
     if (!r) head = '<span class="hs-big">' + esc(W("noAnswer")) + "</span>";
     else if (r.hit) head = '<span class="hs-big">' + esc(W("right")) + '</span><span class="hs-chip white">+' + r.pts + "</span>";
     else head = '<span class="hs-big">' + esc(W("wrong")) + '</span><span class="hs-chip yellow">+' + r.pts + "</span>";
     return topLine(s, qWhat(s)) +
-      '<section class="hs-panel"><div class="hs-head">' + head + '</div><p class="hs-answer"><span dir="auto">' + esc(q.t) + '</span> <b dir="auto">' + esc(rightText(q, rv)) + "</b></p>" +
+      '<section class="hs-panel' + (r ? r.hit ? " hit" : " miss" : "") + '"><div class="hs-head">' + head + '</div><p class="hs-answer"><span dir="auto">' + esc(q.t) + '</span> <b dir="auto">' + esc(rightText(q, rv)) + "</b></p>" +
       (type === "tx" && r ? '<p class="hs-answer">' + esc(W("yourAnswer")) + ': <b dir="auto">' + esc(r.x) + "</b></p>" : "") +
       barsHtml(s) + byChips(rv, type) + "</section>" + factCard(rv) + youBar(s);
   }
   function revealDisplay(s) {
-    var q = s.q, rv = s.rv, type = q.type || "num", pic, side;
-    if (type === "num") {
-      pic = '<section class="hs-panel"><p class="hs-q" style="color:inherit;font-size:1.4rem" dir="auto">' + esc(q.t) + "</p>" + rvPicture(s) + "</section>";
-      side = '<div><p class="hs-big" style="margin-top:14px;font-size:2.2rem">' + esc(W("netsCaughtIt", rv.hits, rv.total)) + "</p>" +
-        byChips(rv, type, "color:var(--ink)") + factCard(rv) + "</div>";
-    } else {
-      pic = '<section class="hs-panel"><p class="hs-q" style="color:inherit;font-size:1.4rem" dir="auto">' + esc(q.t) + '</p><p class="hs-answer"><b dir="auto">' + esc(rightText(q, rv)) + "</b></p>" + barsHtml(s) + "</section>";
-      side = '<div><p class="hs-big" style="margin-top:14px;font-size:2.2rem">' + esc(W("nRight", rv.hits, rv.total)) + "</p>" + byChips(rv, type, "color:var(--ink)") + factCard(rv) + "</div>";
-    }
-    if (isBig()) return topLine(s, qWhat(s)) + '<div class="hs-bigrow" style="grid-template-columns:1.5fr 1fr">' + pic + side + "</div>";
-    return topLine(s, qWhat(s)) + pic + side;
+    var q = s.q, rv = s.rv, type = q.type || "num", list = type === "tx" ? typedRows(rv) : type === "num" ? null : optionsOf(q).map(function (x, i) { x.n = rv.cnt[i] || 0; x.right = i === rv.a; return x; });
+    var fact = factCard(rv), by = byChips(rv, type);
+    return '<div class="hl-qq"><div class="hl-qh"><h1 class="hl-qt" dir="auto">' + esc(q.t) + "</h1>" + (fact || by ? '<div class="hl-say">' + fact + by + "</div>" : "") + "</div>" +
+      (list ? answerTiles(list, true) : numberLine(q, rv)) + '<p class="sr-only">' + esc(type === "num" ? W("netsCaughtIt", rv.hits, rv.total) : W("nRight", rv.hits, rv.total) + ". " + rightText(q, rv)) + "</p></div>";
   }
 
   /* ---- the standings ---- */
@@ -1720,6 +1770,7 @@
     }).join("") + "</ol>";
   }
   function standings(s) {
+    if (isDisplay()) return '<div class="hl-qq hl-stand"><h1 class="hl-qt">' + esc(W("topN", Math.min(5, s.np))) + "</h1>" + topList(s.top, null) + '<div class="hl-air"></div></div>';
     return topLine(s, esc(W("afterQ", s.q ? s.q.i : "", s.q ? s.q.of : ""))) +
       '<div class="live-card"><h2 class="live-h">' + esc(W("topN", Math.min(5, s.np))) + "</h2>" + topList(s.top, s.you ? s.you.name : null) + "</div>" + (isDisplay() ? "" : youBar(s));
   }
@@ -1785,13 +1836,14 @@
     return W("roomWell");
   }
   function endDisplay(s) {
-    var e = s.end;
-    var left = '<div class="live-card">' + podium(e) + awardsHtml(e, null) + "</div>" + saveCard();
-    var right = e.plain ? '<div class="live-card"><h2 class="live-h">' + esc(W("rightCofT", e.ok ? e.ok[0] : 0, e.ok ? e.ok[1] : 0)) + "</h2></div>"
-      : '<div class="live-card"><h2 class="live-h">' + esc(mixed() ? W("howSureWere") : W("roomMeter")) + "</h2>" + (mixed() ? levelRows(e.room, true) : meterRows(e.room, true)) + (s.np > 2 ? '<p style="margin-top:14px;font-weight:700">' + esc(roomLine(e.room)) + "</p>" : "") + "</div>";
-    var tail = made ? madeLine(false) : "";
-    if (isBig()) return topLine(s, esc(W("theEnd")) + (made ? "" : " · " + esc(s.g.title))) + '<div class="hs-bigrow" style="grid-template-columns:1fr 1fr"><div>' + left + "</div>" + right + "</div>" + tail;
-    return topLine(s, esc(W("theEnd")) + (made ? "" : " · " + esc(s.g.title))) + left + right + tail;
+    var e = s.end, pod = [2, 1, 3].map(function (pl) {
+      var x = null; e.podium.forEach(function (p) { if (p.place === pl) x = p; });
+      if (!x) return "";
+      return '<div class="hl-p' + pl + '"><span class="hl-k" style="--k:' + ["", "#F0A800", "#2E6BFF", "#0FB89C"][pl] + '">' + esc(Array.from(x.names[0] || "?")[0].toUpperCase()) + '</span><b dir="auto">' + x.names.map(esc).join(", ") + (x.more ? " +" + x.more : "") + "</b><span>" + esc(WN("ptsN", x.pts)) + "</span></div>";
+    }).join("");
+    var room = e.plain ? '<div class="live-card"><h2 class="live-h">' + esc(W("rightCofT", e.ok ? e.ok[0] : 0, e.ok ? e.ok[1] : 0)) + "</h2></div>"
+      : '<div class="live-card"><h2 class="live-h">' + esc(mixed() ? W("howSureWere") : W("roomMeter")) + "</h2>" + (mixed() ? levelRows(e.room, true) : meterRows(e.room, true)) + (s.np > 2 ? '<p class="hl-verdict">' + esc(roomLine(e.room)) + "</p>" : "") + "</div>";
+    return '<div class="hl-fin"><div class="hl-pod">' + pod + '</div><div class="hl-rest">' + room + awardsHtml(e, null) + saveCard() + '</div><div class="hl-air"></div></div>' + (made ? '<div class="hl-made">' + madeLine(false) + "</div>" : "");
   }
   /* ---- the host of a made game saves the round (24 Dec 2026): names, points and answers as a file. The server gives them to this one
      screen when it asks (game.js results) and keeps nothing more than before. ---- */

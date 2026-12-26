@@ -200,7 +200,32 @@
     return e;
   }
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
-  function flagEl(c) { var f = el("span", "wd-flag", flag(c)); f.setAttribute("aria-hidden", "true"); return f; }
+  /* The flags are pictures (25 Dec 2026) where the system has none of its own: Windows writes the two letters instead. One sheet, sixteen in a row
+     (assets/img/flags.webp, from flag-icons, MIT), .wd-pic in logicers.css; the World table's page always takes the pictures (flagPic). */
+  var FLAGS = "AD AE AF AG AL AM AO AR AT AU AZ BA BB BD BE BF BG BH BI BJ BN BO BR BS BT BW BY BZ CA CD CF CG CH CI CL CM CN CO CR CU CV CY CZ DE DJ DK DM DO DZ EC EE EG ER ES ET FI FJ FM FR GA GB GD GE GH GM GN GQ GR GT GW GY HK HN HR HT HU ID IE IL IN IQ IR IS IT JM JO JP KE KG KH KI KM KN KP KR KW KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MG MH MK ML MM MN MR MT MU MV MW MX MY MZ NA NE NG NI NL NO NP NR NZ OM PA PE PG PH PK PL PR PS PT PW PY QA RO RS RU RW SA SB SC SD SE SG SI SK SL SM SN SO SR SS ST SV SY SZ TD TG TH TJ TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VN VU WS XK YE ZA ZM ZW JE GG GI GU AX".split(" ");
+  var emoji = null;
+  function drawsFlags() {
+    if (emoji !== null) return emoji;
+    emoji = false;
+    try {
+      var c = document.createElement("canvas"), x = c.getContext("2d");
+      c.width = c.height = 40; x.font = '32px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif'; x.textBaseline = "top"; x.fillText(flag("IT"), 2, 2);
+      var p = x.getImageData(0, 0, 40, 40).data;
+      for (var i = 0; i < p.length && !emoji; i += 4) emoji = p[i + 3] > 150 && (Math.abs(p[i] - p[i + 1]) > 60 || Math.abs(p[i + 1] - p[i + 2]) > 60);
+    } catch (e) { emoji = true; }
+    return emoji;
+  }
+  function flagPic(c, cls) {
+    var i = FLAGS.indexOf(c), f = el("span", "wd-flag wd-pic" + (cls ? " " + cls : ""));
+    f.setAttribute("aria-hidden", "true");
+    if (i < 0) { f.className += " none"; return f; }
+    f.style.backgroundPosition = (i % 16 / 15 * 100).toFixed(3) + "% " + (Math.floor(i / 16) / 12 * 100).toFixed(3) + "%";
+    return f;
+  }
+  function flagEl(c) {
+    if (FLAGS.indexOf(c) >= 0 && !drawsFlags()) return flagPic(c);
+    var f = el("span", "wd-flag", flag(c)); f.setAttribute("aria-hidden", "true"); return f;
+  }
   function avg(a) { return a && a.n ? a.p / a.n : null; }
 
   /* ---------------- the invitation ---------------- */
@@ -730,7 +755,7 @@
 
   window.LogicersWorld = {
     on: on, call: call, post: post, flush: flush, flushBoth: flushBoth, todayKey: todayKey, shiftKey: shiftKey, dateOf: dateOf,
-    countryName: countryName, flag: flag, flagEl: flagEl, contName: contName, CONT: CONT,
+    countryName: countryName, flag: flag, flagEl: flagEl, flagPic: flagPic, FLAGS: FLAGS, contName: contName, CONT: CONT,
     commas: commas, nth: nth, rank: rank, bonus: bonus, BONUS: BONUS, invite: invite, inviteButton: inviteButton, inviteText: inviteText,
     off: off, setOff: setOff, block: block, draw: draw, el: el, esc: esc, tableUrl: tableUrl, PULL: PULL, MIN: MIN,
     teamHref: teamHref, teamUrl: teamUrl, FEEL: FEEL, keyForDay: keyForDay

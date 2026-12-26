@@ -8,6 +8,7 @@
   var SELF = (document.currentScript && document.currentScript.src) || "";
   var TO = window.TurnsOut, D = window.Duel, R = window.Rooms, LG = window.LG, T = LG ? LG.t : function (k) { return k; };
   if (!TO || !D || !R) return;
+  var KEYS = ["#2E6BFF", "#FF5230", "#0FB89C", "#F0A800", "#C158F2", "#FF3D9A", "#19B6E2"];
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -86,10 +87,22 @@
   function fresh(keepWords) {            // no room yet: the page that makes one
     if (!keepWords) { head.textContent = T("rm.play_with_friends"); say(""); }
     show(paneMake);
+    picture();
     $("rm-make-go").onclick = function () {
       if (!D.named()) { D.askName(function () { fresh(); make(); }, T("duel.save")); return; }
       make();
     };
+  }
+  /* what a room looks like, in keys alone: six people, the day's games, lit where somebody has played */
+  function picture() {
+    if (document.querySelector(".rm-pic")) return;
+    var box = el("div", "rm-pic"), rows = ["1101c1011", "11c101110", "c01110100", "110011c1c", "101101001", "0110c0110"]; box.setAttribute("aria-hidden", "true");
+    rows.forEach(function (row, i) {
+      var line = el("div", "rm-pic-row"), face = el("i", "rm-pic-face"); face.style.setProperty("--k", KEYS[i]); line.appendChild(face);
+      TO.GAMES.slice(0, 9).forEach(function (G, j) { var c = el("i", "rm-cell" + (row[j] === "1" ? " on" : row[j] === "c" ? " crown" : "")); c.setAttribute("data-g", G.key); line.appendChild(c); });
+      box.appendChild(line);
+    });
+    paneMake.appendChild(box);
   }
   function make() {
     say(T("rm.making"));
@@ -294,7 +307,11 @@
     if (room.code.length === 10) {                            // the first round's 20 letters are for the link only
       t.appendChild(el("p", "rm-door-l", T("rm.code_line", { site: TO.address() || "logicers.com" })));
       var c = el("p", "rm-code"); c.setAttribute("aria-label", room.code);
-      c.appendChild(el("b", "", room.code.slice(0, 5))); c.appendChild(document.createTextNode(" ")); c.appendChild(el("b", "", room.code.slice(5)));
+      [room.code.slice(0, 5), room.code.slice(5)].forEach(function (half, k) {                     // ten lit keys, five and five, in the colours of the wall
+        var b = el("b", ""); if (k) c.appendChild(document.createTextNode(" "));
+        half.split("").forEach(function (ch, i) { var key = el("span", "hl-k", ch); key.style.setProperty("--k", KEYS[(i + k * 5) % KEYS.length]); b.appendChild(key); });
+        c.appendChild(b);
+      });
       t.appendChild(c);
     }
     var row = el("div", "rm-linkrow"), shown = link.replace(/^https?:\/\//, "");
@@ -467,7 +484,7 @@
       hr.appendChild(el("span", "rm-bend", ""));
       board.appendChild(hr);
 
-      var small = data.count <= 10;        // the name beside the face where there is room
+      if (data.count > 10) board.classList.add("many");        // the name beside the face where there is room: always on a computer, up to ten people on a phone
       data.standings.forEach(function (x) {
         var f = R.foldN(x.name);
         var p = byName[f] || { sent: 0, streak: 0 };
@@ -475,7 +492,7 @@
         row.setAttribute("role", "row");
         var who = el("span", "rm-bwho");
         who.appendChild(R.faceEl(x.name, book));
-        if (small) who.appendChild(el("span", "rm-bname", x.you ? T("rm.name_you", { name: x.name }) : x.name));
+        who.appendChild(el("span", "rm-bname", x.you ? T("rm.name_you", { name: x.name }) : x.name));
         if (p.streak > 1) {
           var flame = el("i", "rm-flame", "🔥" + p.streak);
           flame.title = T("rm.player_streak_title", { name: x.name, n: p.streak });

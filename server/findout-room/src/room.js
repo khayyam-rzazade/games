@@ -160,7 +160,8 @@ export class RoomLogic {
         r.step = "play"; r.game = 1; r.game_at = t; break;
       case "reveal":
         if (r.step !== "play") return no(409, "step");
-        if (t < r.game_at + REVEAL_WAIT_MS) return no(409, "early");
+        /* 30 seconds, or as soon as every phone is done (25 Dec 2026: the host's button opened then, and the room refused) */
+        if (t < r.game_at + REVEAL_WAIT_MS && !(Object.keys(r.phones).length && this.count(r, r.game) >= Object.keys(r.phones).length)) return no(409, "early");
         r.step = "reveal"; r.opened.push(r.game); break;
       case "next":
         if (r.step !== "reveal") return no(409, "step");

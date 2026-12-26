@@ -1588,6 +1588,9 @@ export const COPY = {
   }
  ],
  "room": {
+  "on_phone": "Join on your phone at",
+  "with_code": "with the code",
+  "or_scan": "Or scan this code",
   "title": "Run a room",
   "lede": "One screen for the room, every phone its own. Nine games, one by one, at your pace. The room sees its own curve, never one person.",
   "from10": "Group results show from 10 people.",

@@ -11,7 +11,7 @@ import { scoreGame, RULES_VERSION } from './scoring.js?v=fe71806751';
    language it was played in (item_version 1 = English, 10 = Italian, 20 = Turkish, 30 = Spanish, 40 = Portuguese, 50 = French). The ?v= stamps are
    written by build_pages. */
 const LANG = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
-const DATA_V = { en: '16185cc21f', it: 'e79e579203', tr: 'e926afdbf0', es: '4d2aaea132', pt: '5d67f83566', fr: '30d7b34e98' };
+const DATA_V = { en: 'c4211c85ce', it: 'ab38f8849b', tr: 'cbf418b112', es: '777434e53c', pt: 'bf57c564f0', fr: '2a50d8ca55' };
 /* My Logicers (12 Nov 2026, Khayyam: "whenever an action is taken it has to sync immediately"): a phone that keeps a code loads the two
    scripts that send its record to the server, as the game pages (assets/js/turnsout.js) and the check-in (checkin/assets/core.js) do, so
    a finished find-out reaches the other phones at once. Any other phone loads nothing. start() calls loadMe() once the page is sure to
@@ -51,6 +51,8 @@ const TURNSTILE_SITE_KEY = window.FINDOUT_TURNSTILE ?? '0x4AAAAAAFj_-QKSbSfJrYJ1
 const ROOM_ADDR = window.FINDOUT_ROOM_API ? { use: window.FINDOUT_ROOM_API, alt: '', heard: true } : { use: 'https://findout-room.logicers.com', alt: 'https://logicers-findout-room.rza-khay.workers.dev', heard: false };
 const ROOM_BINS = { 1: [1, 5, 0.5], 2: [1, 5, 0.25], 3: [0, 24, 1], 4: [0, 4, 1], 5: [0, 10, 0.5], 6: [0, 4, 1], 7: [0, 10, 0.5], 8: [1, 5, 0.25] };
 const ROOM_MIN = 10;
+const BAND_LIGHT = ['#4E9BFF', '#2FB457', '#FF9A2E'];              /* the three bands as lights, on a room's night screen */
+let hallNow = null;                                             /* the keys of light on that screen (assets/js/hall.js) */
 /* The trial is over (31 Oct 2026, Khayyam: "use all data as data"): nothing is flagged as a trial any more. A test page can still set window.FINDOUT_TRIAL = true. The old answers were unflagged in the database on the same day (server/findout/README.md). */
 const TRIAL = window.FINDOUT_TRIAL !== undefined ? !!window.FINDOUT_TRIAL : false;
 const STORE_KEY = 'lg.findout.v1';
@@ -1927,6 +1929,27 @@ function qrSvg(text, label) {
   } catch (e) { return null; }
 }
 
+/* the night screen of a room (25 Dec 2026): the same as the live games' (assets/css/hall.css, assets/js/hall.js), one key of light for every phone. The bar at the bottom
+   holds the count and what comes next, the bar at the top where the room stands and the code for whoever comes late */
+function hallOn(root) { if (hallNow) hallNow.end(); hallNow = window.LogicersHall && window.ResizeObserver ? window.LogicersHall(root, { tint: '#2FB457' }) : null; return hallNow; }
+function roomFigure(n, shares, extra) {
+  /* a line cut into the test's own steps, one place for each, with the bands' names under it. shares: how many steps each band takes */
+  const [lo, hi, step] = ROOM_BINS[n]; const k = Math.round((hi - lo) / step) + 1; const parts = n === 1 ? null : [0, 0, 0];
+  if (parts) for (let i = 0; i < k; i++) parts[bandIndex(n, lo + i * step)]++;
+  const names = n === 1 ? C.games[1].guess.ends : C.games[n].bands.map((b) => b.name);
+  const hues = Array.from({ length: k }, (_, i) => (n === 1 ? BAND_LIGHT[1] : BAND_LIGHT[bandIndex(n, lo + i * step)]));
+  const box = h(`<div class="hl-nl hl-hist"><div class="hl-bins" style="grid-template-columns:repeat(${k},minmax(0,1fr))">${'<div class="hl-lane"></div>'.repeat(k)}</div><p class="hl-axis bands${n === 1 ? ' two' : ''}">${names.map((t, i) => `<span style="${parts ? `flex:${parts[i]};--b:${BAND_LIGHT[i]}` : ''}">${esc(t)}</span>`).join('')}</p></div>`);
+  return { box, hues, bins: k, lanes: box.querySelector('.hl-bins') };
+}
+/* the world's curve over the room's piles, as high as the same share of this room would be */
+function worldOver(lanes, wc, n, unit) {
+  const W = lanes.clientWidth, H = lanes.clientHeight; const old = lanes.querySelector('svg'); if (old) old.remove(); if (!wc || !W || !H) return;
+  const k = wc.bins.length > 9 ? [1, 2, 3, 2, 1] : [1, 2, 1], half = (k.length - 1) / 2, ks = k.reduce((x, y) => x + y, 0);
+  const pts = wc.bins.map((_, i, a) => k.reduce((acc, g, j) => acc + g * (a[i + j - half] || 0), 0) / ks / wc.n).map((q, i, a) => [(i + .5) / a.length * W, Math.max(6, H - q * n * unit)]);
+  let d = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`; for (let i = 1; i < pts.length; i++) { const cx = ((pts[i - 1][0] + pts[i][0]) / 2).toFixed(1); d += `C${cx},${pts[i - 1][1].toFixed(1)} ${cx},${pts[i][1].toFixed(1)} ${pts[i][0].toFixed(1)},${pts[i][1].toFixed(1)}`; }
+  lanes.appendChild(h(`<svg class="hl-world" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="${d}" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="7 7" stroke-linecap="round"/></svg>`));
+}
+
 /* ---- the room page: the host's screen, or a phone joining with #CODE ---- */
 function roomPage() {
   const root = document.getElementById('fo'); const R = C.room; const st = load();
@@ -1936,13 +1959,15 @@ function roomPage() {
   let hostKeys = null; try { hostKeys = JSON.parse(localStorage.getItem('lg.findout.room.host')); } catch (e) {}
   if (hostKeys && hostKeys.code && hostKeys.host_key) return roomHostPage(hostKeys);
 
-  /* the front: run a room, or join one with a code */
-  const w = el('section', 'fo-screen');
-  w.appendChild(el('h1', 'fo-title', R.title));
-  w.appendChild(el('p', 'fo-lede', R.lede));
-  if (R.from10) w.appendChild(el('p', 'fo-from10', R.from10));     // the ten people a room needs, said before it is made (24 Dec 2026)
-  const acts = el('div', 'fo-actions'); const run = el('button', 'btn solid', R.run); run.type = 'button'; acts.appendChild(run); w.appendChild(acts);
-  const status = el('p', 'fo-status', ''); w.appendChild(status);
+  /* the front: run a room, or join one with a code; beside it, what the big screen shows */
+  const w = el('section', 'fo-screen hl-front');
+  const how = el('div', 'hl-fhow'); w.appendChild(how);
+  how.appendChild(el('h1', 'fo-title', R.title));
+  how.appendChild(el('p', 'fo-lede', R.lede));
+  if (R.from10) how.appendChild(el('p', 'fo-from10', R.from10));     // the ten people a room needs, said before it is made (24 Dec 2026)
+  const acts = el('div', 'fo-actions'); const run = el('button', 'btn solid', R.run); run.type = 'button'; acts.appendChild(run); how.appendChild(acts);
+  const status = el('p', 'fo-status', ''); how.appendChild(status);
+  const pic = roomFigure(8); pic.box.classList.add('hl-demo'); pic.box.setAttribute('aria-hidden', 'true'); w.appendChild(pic.box);
   run.addEventListener('click', async () => {
     run.disabled = true; status.textContent = '…';
     const r = await roomApi('/room/new', {});
@@ -1953,12 +1978,14 @@ function roomPage() {
   });
   const join = el('div', 'fo-card fo-roomjoin'); join.appendChild(el('b', '', R.join_title));
   const form = el('form', 'fo-codeform'); const inp = el('input', 'fo-search'); inp.placeholder = R.type_code; inp.maxLength = 5; inp.autocapitalize = 'characters'; inp.setAttribute('aria-label', R.type_code); form.appendChild(inp);
-  const go = el('button', 'btn solid', R.join); go.type = 'submit'; form.appendChild(go); join.appendChild(form); w.appendChild(join);
+  const go = el('button', 'btn solid', R.join); go.type = 'submit'; form.appendChild(go); join.appendChild(form); how.appendChild(join);
   form.addEventListener('submit', (e) => { e.preventDefault(); const c = inp.value.trim().toUpperCase(); if (c) { location.hash = c; roomJoinPage(c); } });
   root.textContent = ''; root.appendChild(w); wireDialogs(w);
+  const H = hallOn(pic.box); if (H) H.answers([0, 0, 1, 1, 2, 4, 5, 7, 6, 8, 5, 6, 4, 2, 2, 1, 0], -1, pic.hues); else pic.box.hidden = true;
 }
 function roomJoinPage(code) {
   const root = document.getElementById('fo'); const R = C.room; const st = load();
+  if (hallNow) { hallNow.end(); hallNow = null; }
   document.title = R.join_title + ' | Logicers';            /* the page is called "Run a room"; a phone that joins runs none */
   const w = el('section', 'fo-screen');
   w.appendChild(el('h1', 'fo-title', R.join_title));
@@ -1972,7 +1999,7 @@ function roomJoinPage(code) {
       if (!r || !r.ok) { status.textContent = r && r.error === 'full' ? R.full : R.not_found; const a = el('a', 'btn ghost', R.title); a.href = './'; a.addEventListener('click', () => { location.hash = ''; }); body.appendChild(a); return; }
       st.room = { code, tag: r.tag, key, joined: Date.now(), ended: false, done: {} }; save();
     }
-    status.textContent = ''; const show = el('div', 'fo-codeshow small'); code.split('').forEach((c) => show.appendChild(el('i', '', c))); status.appendChild(show);
+    status.textContent = ''; status.insertAdjacentHTML('afterend', codeKeys(code)); status.remove();
     body.appendChild(el('p', 'fo-quiet fo-roomnotice', R.notice));
     const card = roomJoinCard(); body.appendChild(card);
     body.appendChild(circles(null, '../'));
@@ -1980,111 +2007,86 @@ function roomJoinPage(code) {
     roomWatch(code, (s) => { card.update(s); if (s && s.step === 'play' && s.game && !isDone(s.game) && !card.dataset.sent) { card.dataset.sent = '1'; } });
   })();
 }
+function codeKeys(code) { return window.LogicersHall ? window.LogicersHall.keys(code) : `<div class="fo-codeshow small">${code.split('').map((c) => `<i>${esc(c)}</i>`).join('')}</div>`; }
 function roomHostPage(keys) {
-  const root = document.getElementById('fo'); const R = C.room; root.classList.add('fo-wide'); document.title = R.your_room + ' | Logicers';
-  const w = el('section', 'fo-screen fo-host');
+  const root = document.getElementById('fo'); const R = C.room; const body = document.body; document.title = R.your_room + ' | Logicers';
+  body.classList.add('hl-screen'); root.classList.add('live-main');
+  const wide = window.matchMedia('(min-width: 860px)'); const fit = () => body.classList.toggle('live-big', wide.matches); fit(); wide.addEventListener('change', fit);
+  const w = el('section', 'fo-screen fo-host hl-view');
   root.textContent = ''; root.appendChild(w); wireDialogs(w);
-  const link = `${SITE}room/#${keys.code}`;
-  let state = null, stop = null, worldCache = {};
-  let lastKey = null, lastJoined = 0, lastDone = 0;   /* a new step plays its timeline once; a count changing in it only counts */
+  const H = hallOn(root);
+  /* the two bars */
+  const at = el('p', 'hl-rt'); const late = el('button', 'hl-rc'); late.type = 'button'; const top = document.querySelector('header.bar'); top.insertBefore(at, top.querySelector('.bar-tools')); top.insertBefore(late, top.querySelector('.bar-tools'));
+  const bar = el('div', 'live-host'); const say = el('p', 'live-host-say'); const alt = el('button', 'live-host-alt', R.end); alt.type = 'button'; const go = el('button', 'live-host-go'); go.type = 'button'; bar.append(say, alt, go); body.appendChild(bar);
+  let onGo = null; go.addEventListener('click', () => { if (onGo) onGo(); });
+  alt.addEventListener('click', () => { const d = sheet('dlg-end', R.end, `<p>${esc(R.end_sure)}</p><div class="actions"><button class="btn solid" id="end-yes" type="button">${esc(R.end_yes)}</button><button class="btn ghost" type="button" data-close>${esc(R.end_no)}</button></div>`); wireDialogs(d); d.querySelector('#end-yes').addEventListener('click', () => { closeSheet(d); host('end'); }); openSheet(d); });
+  const link = `${SITE}room/#${keys.code}`; const qrCode = () => qrSvg(link, R.join_line.replace('{code}', keys.code));
+  /* whoever comes late: the code stands in the top bar all the time, the QR beside each game; the code pressed shows both, large */
+  late.addEventListener('click', () => { const d = sheet('dlg-code', R.join_title, `<div class="hl-qr big"><p>${esc(R.or_scan)}</p></div>${codeKeys(keys.code)}`); const q = qrCode(); if (q) d.querySelector('.hl-qr').prepend(q); wireDialogs(d); openSheet(d); });
+  let state = null, stop = null, worldCache = {}, lockTimer = 0;
+  let lastKey = null, lastSay = 0;   /* a new step is drawn once; a count changing in it only counts */
   const host = async (action) => { const r = await roomApi('/room/' + encodeURIComponent(keys.code) + '/host', { host_key: keys.host_key, action }); if (r && r.ok && r.state) { state = r.state; draw(); } return r; };
   const world = async (n) => { if (worldCache[n] !== undefined) return worldCache[n]; try { const c = await api('/curve?m=' + (n === 1 ? 'g1.E' : 'g' + n)); worldCache[n] = c && c.n >= c.opens_at ? c : null; } catch (e) { worldCache[n] = null; } return worldCache[n]; };
   const forget = () => { try { localStorage.removeItem('lg.findout.room.host'); } catch (e) {} };
-  function header() {
-    const top = el('div', 'fo-host-top');
-    top.appendChild(el('p', 'meta', R.your_room));           /* it stands on a projector: "Run a room" belongs to the page before this one */
-    const code = el('div', 'fo-codeshow'); keys.code.split('').forEach((c) => code.appendChild(el('i', '', c))); top.appendChild(code);
-    top.appendChild(el('p', 'fo-joinline', R.join_line.replace('{code}', keys.code)));
-    return top;
-  }
-  /* the link itself, to send or to open on one's own phone */
-  function linkRow() {
-    const P = C.portrait, row = el('div', 'fo-linkrow'); row.appendChild(el('code', '', link.replace(/^https:\/\//, '')));
-    const b = el('button', 'chip', P.copy_link); b.type = 'button';
-    b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(link); b.textContent = P.link_copied; setTimeout(() => { b.textContent = P.copy_link; }, 1600); } catch (e) { /* the link is there to read */ } });
-    row.appendChild(b); return row;
-  }
-  /* once the games run: the code and the QR stay on the screen for whoever comes late (24 Dec 2026). One card, moved from drawing to drawing */
-  let late = null;
-  function lateCard() {
-    if (late) return late;
-    late = el('div', 'fo-card fo-late');
-    const qr = qrSvg(link, R.join_line.replace('{code}', keys.code)); if (qr) late.appendChild(qr);
-    const t = el('div'); t.appendChild(el('p', 'fo-joinline', R.join_line.replace('{code}', keys.code)));
-    const code = el('div', 'fo-codeshow small'); keys.code.split('').forEach((c) => code.appendChild(el('i', '', c))); t.appendChild(code); late.appendChild(t);
-    return late;
-  }
+  const button = (text, f, off) => { go.hidden = !text; go.textContent = text || ''; go.disabled = !!off; onGo = f; };
+  const count = (template, key, v) => { countIn(say, template, key, v, lastSay); lastSay = v; say.querySelectorAll('.fo-num').forEach((e) => { const b = el('b'); e.replaceWith(b); b.appendChild(e); }); };
+  /* the nine games as keys: the ones behind the room lit, the one it is in largest */
+  const nine = (n, seen) => h(`<p class="hl-nine" aria-hidden="true">${ORDER.map((g, i) => `<span class="hl-k${i < n - 1 || (seen && i === n - 1) ? ' done' : i === n - 1 ? ' now' : ''}" style="--k:#2FB457">${g}</span>`).join('')}</p>`);
   function draw() {
-    w.textContent = '';
-    if (!state) { w.appendChild(header()); w.appendChild(el('p', 'fo-quiet', '…')); return; }
-    const s = state;
+    const s = state; if (!s) { w.innerHTML = '<p class="fo-quiet">…</p>'; bar.hidden = true; return; }
     const key = s.step + ':' + (s.game || 0); const fresh = key !== lastKey; lastKey = key;
-    const hold = (e) => (fresh ? held(e) : e);
-    const joinedFrom = lastJoined, doneFrom = fresh ? 0 : lastDone; lastJoined = s.joined || 0; lastDone = s.done || 0;
+    if (fresh) { lastSay = 0; clearInterval(lockTimer); window.scrollTo(0, 0); }
+    bar.hidden = false; alt.hidden = s.step !== 'reveal' || s.game >= 9; const run = s.step === 'play' || s.step === 'reveal';
+    body.dataset.ph = s.step === 'play' ? 'question' : s.step === 'ended' ? 'end' : s.step;
+    at.hidden = !run; late.hidden = !run || (s.step === 'reveal' && s.game >= 9);                 /* after the last game nobody can come any more */
+    if (run) { at.innerHTML = `<b>${esc(R.your_room)}</b><span>${esc(R.game_of.replace('{n}', String(s.game)))}</span>`; late.innerHTML = `<span>logicers.com</span> <b>${esc(keys.code)}</b>`; }
     if (s.step === 'lobby') {
-      w.appendChild(header());
-      const two = el('div', 'fo-host-two'); const qr = qrSvg(link, R.join_line.replace('{code}', keys.code)); if (qr) two.appendChild(hold(qr));
-      const side = el('div'); const cnt = side.appendChild(el('p', 'fo-host-count fo-waiting', ''));
-      if (s.joined) countIn(cnt, R.here, 'n', s.joined, joinedFrom); else cnt.textContent = R.nobody;   /* counts on each change, pulses while people join */
-      if (fresh) sequence([QR_POP, stepPop(qr)], () => w.isConnected, { keepOnScroll: true });   /* the code card is in; the QR pops 100 ms after */
-      side.appendChild(el('p', 'fo-quiet', R.play_too)); side.appendChild(linkRow());
-      const acts = el('div', 'fo-actions'); const start = el('button', 'btn solid', R.start); start.type = 'button'; start.disabled = !s.joined; start.addEventListener('click', () => host('start')); acts.appendChild(start); side.appendChild(acts);
-      two.appendChild(side); w.appendChild(two);
+      if (fresh) {
+        w.innerHTML = `<div class="hl-lob"><div class="hl-how"><h1>${esc(R.your_room)}</h1><p class="hl-sub">${esc(R.from10 || '')}</p><p class="hl-on">${esc(R.on_phone)}</p><p class="hl-site">logicers.com</p><p class="hl-on">${esc(R.with_code)}</p>${codeKeys(keys.code)}</div>
+<div class="hl-side"><div class="hl-qr"><p>${esc(R.or_scan)}</p></div><div class="hl-acts"><div class="hs-send"></div></div></div><div class="hl-ppl"><div class="hl-air" data-grow></div><p class="hl-made fo-quiet">${esc(R.play_too)}</p></div></div>`;
+        const qr = qrCode(); if (qr) w.querySelector('.hl-qr').prepend(qr);
+        const P = C.portrait, b = el('button', 'btn ghost', P.copy_link); b.type = 'button'; b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(link); b.textContent = P.link_copied; setTimeout(() => { b.textContent = P.copy_link; }, 1600); } catch (e) { /* the code is there to read */ } }); w.querySelector('.hs-send').appendChild(b);
+      }
+      if (s.joined) count(R.here, 'n', s.joined); else say.textContent = R.nobody;
+      button(R.start, () => host('start'), !s.joined); if (H) H.lobby(s.joined, []);
       return;
     }
     if (s.step === 'ended') {
-      w.appendChild(el('h1', 'fo-title', R.your_room));
-      w.appendChild(el('p', 'fo-lede', R.ended));
-      const bars = el('div', 'fo-roombars'); const grown = [];
-      for (const n of [2, 5, 7, 4, 8]) { const ch = s.charts && s.charts[String(n)]; const row = el('div', 'fo-roombar'); row.appendChild(el('b', '', C.games[n].name)); if (ch && ch.bins) { const b = row.appendChild(roomBandBar(n, ch)); if (fresh) { b.classList.add('fo-unclip'); grown.push(b); } } else row.appendChild(el('span', 'fo-quiet', R.opens_at.replace('{n}', fmt(ch ? ch.n : 0)))); bars.appendChild(row); }
-      w.appendChild(bars);
-      /* the room's five bars grow one after another */
-      if (grown.length) sequence([M.base, (ctl) => { grown.forEach((b, i) => { if (ctl.done) { b.classList.remove('fo-unclip'); return; } b.style.transitionDelay = (i * M.step) + 'ms'; b.classList.add('go'); }); return M.slow + (grown.length - 1) * M.step; }], () => w.isConnected, { keepOnScroll: true });
-      const acts = el('div', 'fo-actions'); const again = el('a', 'btn solid', R.another); again.href = './'; again.addEventListener('click', () => forget()); acts.appendChild(again); w.appendChild(acts);
+      if (!fresh) return;
+      w.innerHTML = `<div class="hl-fin hl-over"><div><h1 class="hl-qt">${esc(R.your_room)}</h1><p class="hl-sub">${esc(R.ended)}</p></div><div class="hl-air" data-grow></div><div class="hl-rest"><div class="hl-rows"></div></div></div>`;
+      const rows = w.querySelector('.hl-rows');
+      for (const n of [2, 5, 7, 4, 8]) { const ch = s.charts && s.charts[String(n)]; const row = el('div', 'fo-roombar'); row.appendChild(el('b', '', C.games[n].name)); const t = ch && ch.bins ? roomTop(n, ch) : null; row.appendChild(el('span', '', t ? C.games[n].bands[t.band].name : R.opens_at.replace('{n}', fmt(ch ? ch.n : 0)))); if (t) row.appendChild(roomBandBar(n, ch)); rows.appendChild(row); }
+      say.textContent = ''; button(R.another, () => { forget(); location.href = './'; });
+      if (H) { if (s.joined) H.rest(s.joined); else H.hide(); }
       if (stop) { stop(); stop = null; }
       return;
     }
     /* play or reveal */
     const n = s.game;
-    w.appendChild(el('p', 'meta', `${R.your_room} · ${R.game_of.replace('{n}', String(n))}`));
-    w.appendChild(el('h1', 'fo-title', C.games[n].name));
-    w.appendChild(circles(n, '../'));
-    const count = el('p', 'fo-host-count', ''); w.appendChild(count);
-    countIn(count, R.done_of.replace('{joined}', fmt(s.joined)), 'done', s.done, doneFrom);
-    count.classList.toggle('fo-waiting', s.step === 'play' && !(s.joined > 0 && s.done >= s.joined));
     if (s.step === 'play') {
-      const acts = el('div', 'fo-actions');
-      const rev = el('button', 'btn solid', n === 9 ? R.next : R.reveal); rev.type = 'button'; acts.appendChild(rev); w.appendChild(acts);
-      const wait = el('p', 'fo-quiet', ''); w.appendChild(wait);
-      const tickLock = () => { const left = Math.ceil(((s.reveal_at || 0) - Date.now()) / 1000); const all = s.joined > 0 && s.done >= s.joined; rev.disabled = left > 0 && !all; wait.textContent = all ? R.all_done : (left > 0 ? R.reveal_in.replace('{s}', String(left)) : ''); };
-      tickLock(); const lockTimer = setInterval(() => { if (!w.contains(rev)) { clearInterval(lockTimer); return; } tickLock(); }, 1000);
-      rev.addEventListener('click', () => host('reveal'));
-      w.appendChild(lateCard());
-    } else {
-      const ch = s.charts && s.charts[String(n)];
-      const pic = el('div', 'fo-card fo-roompic'); w.appendChild(pic);
-      /* the reveal: the room's curve draws, the names and the legend enter, the band bar grows, the line under it enters, then the buttons */
-      const steps = [M.base]; let acts = null;
-      if (n === 9) pic.appendChild(el('p', 'fo-lede', R.done_of.replace('{done}', fmt(s.done)).replace('{joined}', fmt(s.joined))));
-      else if (!ch || !ch.bins) pic.appendChild(el('p', 'fo-lede', R.opens_at.replace('{n}', fmt(ch ? ch.n : 0))));
-      else {
-        const holder = el('div', 'fo-curve'); pic.appendChild(holder);
-        const curve = world(n).then((wc) => { holder.appendChild(roomCurveSvg({ bins: ch.bins, n: ch.n }, wc, n)); if (!fresh || holder.dataset.late) stepDraw(holder)({ done: true }); });
-        const names = hold(el('div', 'fo-ends three')); if (n !== 1) C.games[n].bands.forEach((b) => names.appendChild(el('span', '', b.name))); else { names.className = 'fo-ends' + (fresh ? ' fo-hold' : ''); C.games[1].guess.ends.forEach((e) => names.appendChild(el('span', '', e))); } pic.appendChild(names);
-        const leg = hold(el('div', 'fo-legend')); leg.appendChild(el('span', 'fo-leg a', `${R.the_room} · ${R.in_picture.replace('{n}', fmt(ch.n))}`)); leg.appendChild(el('span', 'fo-leg b', R.the_world)); pic.appendChild(leg);
-        let bar = null, top = null;
-        if (n !== 1) { bar = pic.appendChild(roomBandBar(n, ch)); if (fresh) bar.classList.add('fo-unclip'); const t = roomTop(n, ch); if (t) top = pic.appendChild(hold(el('p', 'fo-roomline', R.most.replace('{band}', C.games[n].bands[t.band].name).replace('{pct}', String(t.pct))))); }
-        steps.push(() => Promise.race([curve, sleep(2 * M.slow)]), (ctl) => { if (!holder.querySelector('svg')) { holder.dataset.late = '1'; return 0; } return stepDraw(holder, 2 * M.slow)(ctl); },
-          stepIn([names, leg]), bar ? (ctl) => { if (ctl.done) bar.classList.remove('fo-unclip'); else bar.classList.add('go'); return M.slow; } : 0, stepIn(top));
-      }
-      acts = hold(el('div', 'fo-actions'));
-      if (n < 9) { const nx = el('button', 'btn solid', R.next_game); nx.type = 'button'; nx.addEventListener('click', () => host('next')); acts.appendChild(nx); }
-      const end = el('button', n < 9 ? 'btn ghost' : 'btn solid', R.end); end.type = 'button';
-      end.addEventListener('click', () => { if (n === 9) { host('end'); return; } const d = sheet('dlg-end', R.end, `<p>${esc(R.end_sure)}</p><div class="actions"><button class="btn solid" id="end-yes" type="button">${esc(R.end_yes)}</button><button class="btn ghost" type="button" data-close>${esc(R.end_no)}</button></div>`); wireDialogs(d); d.querySelector('#end-yes').addEventListener('click', () => { closeSheet(d); host('end'); }); openSheet(d); });
-      acts.appendChild(end); w.appendChild(acts);
-      if (n < 9) w.appendChild(lateCard());                  /* after the last game nobody can come any more */
-      if (fresh) sequence(steps.concat([stepIn(acts)]), () => w.isConnected, { keepOnScroll: true });
+      if (fresh) { w.innerHTML = `<div class="hl-qq"><div class="hl-qh"><h1 class="hl-qt">${esc(C.games[n].name)}</h1><div class="hl-late"></div></div><div class="hl-air"></div><p class="hl-lock" role="status"></p></div>`; w.querySelector('.hl-qq').appendChild(nine(n)); const qr = qrCode(); if (qr) w.querySelector('.hl-late').appendChild(qr); }
+      count(R.done_of.replace('{joined}', fmt(s.joined)), 'done', s.done);
+      const wait = w.querySelector('.hl-lock');
+      const lock = () => { const left = Math.ceil(((state.reveal_at || 0) - Date.now()) / 1000); const all = state.joined > 0 && state.done >= state.joined; go.disabled = left > 0 && !all; wait.textContent = all ? R.all_done : (left > 0 ? R.reveal_in.replace('{s}', String(left)) : ''); };
+      button(n === 9 ? R.next : R.reveal, () => host('reveal')); lock(); clearInterval(lockTimer); lockTimer = setInterval(lock, 1000);
+      if (H) H.wait(s.joined, Math.min(s.done, s.joined));
+      return;
     }
+    const ch = s.charts && s.charts[String(n)]; const few = n === 9 || !ch || !ch.bins;
+    const words = n === 9 ? R.done_of.replace('{done}', fmt(s.done)).replace('{joined}', fmt(s.joined)) : few ? R.opens_at.replace('{n}', fmt(ch ? ch.n : 0)) : '';
+    const t = few || n === 1 ? null : roomTop(n, ch);
+    w.innerHTML = `<div class="hl-qq"><div class="hl-qh"><h1 class="hl-qt">${esc(C.games[n].name)}</h1><div class="hl-say">${t ? `<p class="hl-most">${esc(R.most.replace('{band}', C.games[n].bands[t.band].name).replace('{pct}', String(t.pct)))}</p>` : ''}${few ? `<p class="hl-most">${esc(words)}</p>` : `<p class="hl-leg"><span><i style="--k:${BAND_LIGHT[1]}" class="hl-k"></i>${esc(R.the_room)} · ${esc(R.in_picture.replace('{n}', fmt(ch.n)))}</span></p>`}</div></div></div>`;
+    const q = w.querySelector('.hl-qq');
+    const foot = nine(n, true);
+    if (few) { q.append(el('div', 'hl-air'), foot); if (H) H.rest(s.joined); }
+    else {
+      const f = roomFigure(n); q.append(f.box, foot); let wc = null, unit = 0;
+      const over = () => worldOver(f.lanes, wc, ch.n, unit);
+      if (H) H.answers(ch.bins, -1, f.hues, (u) => { unit = u; over(); }); else f.lanes.appendChild(roomCurveSvg({ bins: ch.bins, n: ch.n }, null, n));
+      world(n).then((c) => { if (!c || !f.box.isConnected) return; wc = c; over(); w.querySelector('.hl-leg').insertAdjacentHTML('beforeend', `<span><svg width="30" height="6" aria-hidden="true"><path d="M2 3H28" stroke="#fff" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round"/></svg>${esc(R.the_world)}</span>`); if (H) H.again(); });
+    }
+    say.textContent = ''; count(R.done_of.replace('{joined}', fmt(s.joined)), 'done', s.done);
+    if (n < 9) button(R.next_game, () => host('next')); else button(R.end, () => host('end'));
   }
   draw();
   stop = roomWatch(keys.code, (s) => { if (!s) { forget(); state = { step: 'ended', charts: {} }; draw(); return; } const changed = JSON.stringify(s) !== JSON.stringify(state); state = s; if (changed) draw(); }, 2000);

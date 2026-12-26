@@ -88,38 +88,21 @@
     if (!box.firstChild) {
       box.setAttribute("aria-label", L("aria"));
       ["daily", "words"].forEach(function (t) {
-        var b = el("button", "wt-sd");
-        b.type = "button";
-        b.id = "side-" + t;
+        var b = el("button", "", L(t));
+        b.type = "button"; b.id = "side-" + t;
         b.setAttribute("role", "tab");
-        b.setAttribute("data-t", t);
-        b.appendChild(el("b", "", L(t)));
-        var n = el("span", "wt-sd-n");
-        n.appendChild(el("span", "wt-sd-day", ""));
-        n.appendChild(el("span", "wt-sd-all", ""));
-        b.appendChild(n);
         b.addEventListener("click", function () { if (side !== t) setSide(t); });
         box.appendChild(b);
       });
       box.hidden = false;
     }
     ["daily", "words"].forEach(function (t) {
-      var b = $("side-" + t), on = side === t;
-      b.setAttribute("aria-selected", on ? "true" : "false");
-      b.tabIndex = on ? 0 : -1;
-      var x = tot && tot[t];
-      b.querySelector(".wt-sd-day").textContent = x ? L("today", { n: W.commas(x[0]) }) : "";
-      b.querySelector(".wt-sd-all").textContent = x ? L("all", { n: W.commas(x[1]) }) : "";
+      var b = $("side-" + t), x = tot && tot[t];
+      b.setAttribute("aria-selected", side === t ? "true" : "false");
       b.setAttribute("aria-label", L(t) + (x ? ": " + L("today", { n: W.commas(x[0]) }) + ", " + L("all", { n: W.commas(x[1]) }) : ""));
     });
   }
-  var LEDE = null;                                 // the daily games' lede, as the page came
   function sideWords() {
-    var lede = document.querySelector(".wt-lede");
-    if (lede) {
-      if (LEDE === null) LEDE = lede.textContent;
-      lede.textContent = isWords() ? L("lede") : LEDE;
-    }
     var help = $("wt-help-words");
     if (!help) {
       var ol = document.querySelector("#dlg-help ol");
@@ -142,51 +125,20 @@
     TO.count(isWords() ? "world/side-words" : "world/side-daily");
     sideBox();
     sideWords();
-    play();
-    if (home()) team(home());
     if (W.on()) load(span);
   }
 
-  /* the way to today's games: how many are played */
-  function play() {
-    if (isWords()) {                                 /* the word games: the first not played today, else their row at home */
-      var wn = WORD_GAMES.filter(wordPlayed).length, WN = WORD_GAMES.length, wf = null;
-      WORD_GAMES.forEach(function (G) { if (!wf && !wordPlayed(G)) wf = G; });
-      $("wt-play-kicker").textContent = wn === WN ? T("wt.all_played", { n: WN }) : T("wt.n_played_today", { n: wn, of: WN });
-      $("wt-play").href = wf ? TO.here(LG ? LG.href(wf.href) : "../" + wf.href) : TO.here("../") + "#words-title";
-      return;
-    }
-    var n = TO.GAMES.filter(TO.playedToday).length, N = TO.GAMES.length;
-    $("wt-play-kicker").textContent = n === N ? T("wt.all_played", { n: N }) : T("wt.n_played_today", { n: n, of: N });
-    /* 19 Oct 2026, Khayyam: "it has to bring me to where the games are". The button opens the first game not yet
-       played today (from there every finished game hands on to the next); with all of them played it goes to
-       the games that never run out, on the home page. */
-    var first = null;
-    TO.GAMES.forEach(function (G) { if (!first && !TO.playedToday(G)) first = G; });
-    var a = $("wt-play");
-    a.href = first ? TO.here("../" + first.href) : TO.here("../") + "#more-to-play";   /* ../ is this language's home and games */
-  }
-  /* your country's team page, the other half of the button (19 Oct 2026): shown once the country is known (the one
-     the last answer named is kept in this browser, so the button is there at once the next time) */
-  function team(c) {
-    var a = $("wt-team"), name = W.countryName(c);
-    if (!name) { a.hidden = true; $("wt-go").classList.remove("two"); $("wt-play-b").textContent = T("wt.play_for_country"); return; }
-    var k = $("wt-team-kicker");
-    k.textContent = "";
-    k.appendChild(W.flagEl(c));
-    k.appendChild(document.createTextNode(name));
-    a.href = W.teamHref(c) + sideQ();
-    a.setAttribute("aria-label", T("wt.team_page_aria", { country: name }));
-    a.hidden = false;
-    $("wt-go").classList.add("two");
-    $("wt-play-b").textContent = T("site.play");
+  /* the first game not played yet today, daily or word games as the table says; with all of them played, Explore together: the games that never run out */
+  function playHref() {
+    if (isWords()) { var wf = WORD_GAMES.filter(function (G) { return !wordPlayed(G); })[0]; return TO.here(wf ? (LG ? LG.href(wf.href) : "../" + wf.href) : "../together/"); }
+    var first = TO.GAMES.filter(function (G) { return !TO.playedToday(G); })[0];
+    return TO.here("../" + (first ? first.href : "together/"));                    // ../ is this language's home and games
   }
   function home() { var c = TO.worldStore().home; return typeof c === "string" && /^[A-Z]{2}$/.test(c) ? c : ""; }
   function remember(c) {
     if (!/^[A-Z]{2}$/.test(String(c)) || home() === c) return;
     try { TO.worldUpdate(function (w) { w.home = c; }); } catch (e) { /* the button simply waits for the next answer */ }
   }
-  $("wt-team").addEventListener("click", function () { TO.count("world/team"); });
 
   /* the privacy switch */
   var opt = $("wt-optin");
@@ -212,70 +164,40 @@
   function when(sp) { return sp === "month" ? T("wt.this_month") : sp === "week" ? T("wt.this_week") : sp === "yday" ? T("wt.yesterday") : T("wt.today_lower"); }
   function ofSpan(sp) { return sp === "yday" ? "day" : sp; }        // the table the server and the ranking know
 
-  function row(x, i, mine, value, sub, barMax) {
-    var li = el("li", x.c === mine ? "me" : "");
-    li.appendChild(el("span", "at", i ? String(i) : "–"));
-    var who = el("span", "who");
-    var tl = el("a", "wt-tl");
-    tl.href = W.teamHref(x.c) + sideQ();
-    tl.appendChild(W.flagEl(x.c));
-    tl.appendChild(document.createTextNode(W.countryName(x.c)));
-    who.appendChild(tl);
-    if (sub) who.appendChild(el("small", "", sub));
-    li.appendChild(who);
-    var val = el("span", "val");
-    val.appendChild(el("b", "", value));
-    if (barMax) {
-      var bar = el("span", "wd-bar"), fill = el("i", "");
-      fill.style.width = Math.max(3, Math.round(100 * x.played / barMax)) + "%";
-      bar.appendChild(fill);
-      val.appendChild(bar);
-    }
-    li.appendChild(val);
+  /* a line of a table: the place, the flag, the name (a link to the country's team page) and, under it or beside it, a small word */
+  function row(x, at, mine, sub) {
+    var li = el("li", x.c === mine ? "mine" : ""), a = el("a", "nme", W.countryName(x.c));
+    a.href = W.teamHref(x.c) + sideQ();
+    if (sub) a.appendChild(el("small", "", sub));
+    if (at !== null) li.appendChild(el("span", "prk", at ? String(at) : ""));
+    li.appendChild(W.flagPic(x.c)); li.appendChild(a);
     return li;
   }
-  function gap() { var li = el("li", "gap"); li.appendChild(el("span", "", "···")); li.setAttribute("aria-hidden", "true"); return li; }
+  function gap() { var li = el("li", "pgap"); li.appendChild(el("span", "", "···")); li.setAttribute("aria-hidden", "true"); return li; }
   function games(n) { return T.n(n, "wt.games", { n: W.commas(n) }); }
 
+  function playLink(cls) {
+    var a = el("a", cls); a.href = playHref(); a.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.6v12.8c0 .9 1 1.5 1.8 1L19 13c.8-.5.8-1.6 0-2.1L9.8 4.6c-.8-.5-1.8.1-1.8 1z" fill="currentColor"/></svg>'); a.appendChild(el("span", "", T("site.play")));
+    a.addEventListener("click", function () { TO.count("world/play"); });
+    return a;
+  }
   function mineCard(d, t, sp) {
-    var box = $("wt-mine");
+    var box = $("wt-mine"), you = d.you || {}, c = you.c, name = W.countryName(c), x = null;
     box.textContent = "";
-    var you = d.you || {}, c = you.c, name = W.countryName(c);
     if (name) remember(c);
-    team(name ? c : "");
-    var x = null;
     t.rows.forEach(function (r) { if (r.c === c) x = r; });
-    var note = el("p", "wd-note");
-    note.hidden = true;
-    note.setAttribute("role", "status");
-    if (!name) {
-      box.appendChild(el("p", "wt-mine-line", T("wt.no_country")));
-      return;
+    var acts = el("div", "pacts"), line = el("p", "yours-gap");
+    if (!name) { line.textContent = T("wt.no_country"); box.appendChild(line); acts.appendChild(playLink("pyel")); box.appendChild(acts); return; }
+    var top = el("a", "yours-top"), w = el("span", "");
+    top.href = W.teamHref(c) + sideQ(); top.setAttribute("aria-label", T("wt.team_page_aria", { country: name }));
+    top.addEventListener("click", function () { TO.count("world/team"); });
+    top.appendChild(W.flagPic(c)); w.appendChild(el("b", "", name));
+    var sm = el("small", "", T("wt.team_page") + " "); sm.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'); w.appendChild(sm); top.appendChild(w); box.appendChild(top);
+    if (x) {
+      var pl = el("p", "yours-pl");
+      pl.appendChild(el("b", "", x.at ? W.nth(x.at) : W.commas(x.played))); pl.appendChild(el("span", "", x.at ? T("wt.of_n", { n: t.ranked.length }) : T(x.played === 1 ? "wt.game" : "wt.games_word")));
+      box.appendChild(pl);
     }
-    var top = el("div", "wt-mine-top");
-    var f = el("span", "wt-bigflag", W.flag(c));
-    f.setAttribute("aria-hidden", "true");
-    top.appendChild(f);
-    var nm = el("div", "wt-mine-name");
-    nm.appendChild(el("b", "", name));
-    nm.appendChild(el("span", "", T("wt.your_country_when", { when: when(sp) })));
-    top.appendChild(nm);
-    if (x && x.at) {
-      var pl = el("div", "wt-place");
-      pl.appendChild(el("b", "", W.nth(x.at)));
-      pl.appendChild(el("span", "", T("wt.of_n", { n: t.ranked.length })));
-      top.appendChild(pl);
-    }
-    box.appendChild(top);
-
-    var facts = el("div", "wt-mine-facts");
-    function fact(v, label) { var e = el("div", "wt-fact"); e.appendChild(el("b", "", v)); e.appendChild(el("span", "", label)); facts.appendChild(e); }
-    fact(x && x.at ? String(Math.round(x.s)) : "–", T("wt.score"));
-    fact(x ? W.commas(x.played) : "0", x && x.played === 1 ? T("wt.game_played") : T("wt.games_played"));
-    fact(String(Math.round(t.m)), T("wt.world_avg"));
-    box.appendChild(facts);
-
-    var line = el("p", "wt-mine-line");
     if (x && x.at === 1) {
       line.appendChild(document.createTextNode(T("wt.top_of_world", { when: when(sp) })));
       if (t.ranked[1]) {
@@ -284,118 +206,147 @@
       }
     } else if (x && x.at) {
       var above = t.ranked[x.at - 2], diff = Math.max(1, Math.round(above.s - x.s));
-      line.innerHTML = T.n(diff, "wt.points_behind", { flag: W.flag(above.c), country: W.esc(W.countryName(above.c)), place: W.nth(above.at) });
-    } else if (x && x.played) {
-      var need = Math.max(1, t.min - x.n);
-      line.innerHTML = T.n(need, "wt.more_games_place", { country: W.esc(name) });
-    } else {
-      line.textContent = sp === "day" ? T("wt.no_games_today", { country: name }) : T("wt.no_games_when", { country: name, when: when(sp) });
-    }
+      line.innerHTML = T.n(diff, "wt.points_behind", { flag: "", country: W.esc(W.countryName(above.c)), place: W.nth(above.at) });
+    } else if (x && x.played) line.innerHTML = T.n(Math.max(1, t.min - x.n), "wt.more_games_place", { country: W.esc(name) });
+    else line.textContent = sp === "day" ? T("wt.no_games_today", { country: name }) : T("wt.no_games_when", { country: name, when: when(sp) });
     box.appendChild(line);
     if (sp !== "yday") {
-      box.appendChild(duo(c, sp === "day" && x ? x.at : 0, note));
-      box.appendChild(note);
-      fitDuo();
+      var note = el("p", "yours-gap yours-note"); note.hidden = true; note.setAttribute("role", "status");
+      var inv = W.inviteButton(c, sp === "day" && x ? x.at : 0, note, "pyel"); inv.textContent = T("world.invite"); inv.classList.remove("wd-invite");
+      acts.appendChild(inv); acts.appendChild(playLink("pdrk")); box.appendChild(acts); box.appendChild(note);
     }
   }
 
-  /* The two ways to bring friends, side by side in one box that never grows taller (16 Oct 2026, Khayyam:
-     "the same size button next to 'invite friends from Italy' saying 'create your room with your friends'",
-     and then "this is how we keep taking more and more space... i don't want it"). The long words show where
-     the box is wide enough; a phone gets the short ones, on one line. A browser already in a room gets "Your
-     room", which opens it, instead of a second room. */
-  var ROOM_ICON = '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="7" cy="7.2" r="2.9" fill="currentColor"/><circle cx="13.6" cy="8.2" r="2.4" fill="currentColor" opacity=".55"/><path d="M1.8 16.4c.4-3 2.5-4.7 5.2-4.7s4.8 1.7 5.2 4.7z" fill="currentColor"/><path d="M12.4 16.4c-.2-1.6-.8-2.9-1.8-3.8.9-.6 1.9-.9 3-.9 2.3 0 4.1 1.5 4.6 4.7z" fill="currentColor" opacity=".55"/></svg>';
-  function inRoom() {
-    try { return TO.roomsStore().list.some(function (r) { return r && typeof r.code === "string"; }); } catch (e) { return false; }
-  }
-  function duo(c, place, note) {
-    var box = el("div", "wt-duo");
-    var inv = W.inviteButton(c, place, note, "wt-duo-inv"), name = W.countryName(c);
-    inv.textContent = "";
-    inv.appendChild(el("span", "wt-long", name ? T("world.invite_from", { country: name }) : T("world.invite")));
-    inv.appendChild(el("span", "wt-short", T("world.invite")));
-    box.appendChild(inv);
-    var mine = inRoom(), a = el("a", "wt-duo-room");
-    a.href = TO.here("../room/");
-    a.id = "wt-room";
-    a.insertAdjacentHTML("beforeend", ROOM_ICON);
-    a.appendChild(el("span", "", mine ? T("wt.your_room") : T("wt.start_room")));
-    a.addEventListener("click", function () { TO.count(mine ? "world/room" : "world/room-new"); });
-    box.appendChild(a);
-    return box;
-  }
-  /* a long country name ("Invite friends from Bosnia and Herzegovina") takes the short words, so nothing is cut */
-  function fitDuo() {
-    Array.prototype.forEach.call(document.querySelectorAll(".wt-duo-inv"), function (b) {
-      b.classList.remove("tight");
-      var long = b.querySelector(".wt-long");
-      if (long && (long.scrollWidth > long.clientWidth + 1 || b.scrollWidth > b.clientWidth + 1)) b.classList.add("tight");
-    });
-  }
-  window.addEventListener("resize", fitDuo);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitDuo, function () {});
+  /* "3 more games": the first words of the line that says what a country needs for a place */
+  function moreGames(n) { var m = /<b>(.*?)<\/b>/.exec(T.n(n, "wt.more_games_place", { country: "" })); return m ? m[1] : ""; }
 
   function render(d, sp) {
     shown = { d: d, sp: sp };
     loadFonts();
-    var t = W.rank(Object.assign({}, d, { span: ofSpan(sp) }));
-    var mine = (d.you || {}).c;
-    shown.t = t;
+    var t = W.rank(Object.assign({}, d, { span: ofSpan(sp) })), mine = (d.you || {}).c, R = t.ranked;
+    shown.t = t; shown.by = {};
+    t.rows.forEach(function (x) { shown.by[x.c] = x; });
     $("wt-date").textContent = words(d.d, ofSpan(sp));
     mineCard(d, t, sp);
-    play();
+    map(true);
 
-    /* continents */
-    var cl = $("wt-conts");
-    cl.textContent = "";
-    t.conts.forEach(function (x) {
-      var li = el("li", x.ct === (d.you || {}).ct ? "me" : "");
-      li.appendChild(el("span", "n", W.contName(x.ct)));
-      var bar = el("span", "wd-bar"), fill = el("i", "");
-      fill.style.width = Math.max(2, Math.min(100, x.s)) + "%";
-      bar.appendChild(fill);
-      li.appendChild(bar);
-      li.appendChild(el("b", "", String(Math.round(x.s))));
-      cl.appendChild(li);
+    /* the best scores: the top 10 (or all), and your country's line where it stands. On a wide screen each has a dot on one line that all share, whose middle
+       mark is the world's average. A morning with few countries on the table shows the ones that are nearly on it. */
+    var best = $("wt-best"), card = $("wt-best-card"), cut = all ? R.length : 10, meAt = 0, lo = Math.min(t.m - 8, R.length ? R[R.length - 1].s - 3 : 0), hi = R.length ? Math.max(R[0].s, t.m) + 4 : 100;
+    function pct(v) { return Math.max(0, Math.min(100, (v - lo) / (hi - lo) * 100)).toFixed(1) + "%"; }
+    function scored(x) {
+      var li = row(x, x.at, mine, games(x.played)), dot = el("span", "pdot" + (x.s < t.m ? " under" : ""));
+      dot.style.setProperty("--x", pct(x.s)); dot.appendChild(el("i", "")); li.appendChild(dot); li.appendChild(el("b", "psc", String(Math.round(x.s))));
+      return li;
+    }
+    best.textContent = ""; card.style.setProperty("--avg", pct(t.m));
+    R.forEach(function (x) { if (x.c === mine) meAt = x.at; });
+    R.slice(0, cut).forEach(function (x) { best.appendChild(scored(x)); });
+    if (meAt > cut) { if (meAt > cut + 1) best.appendChild(gap()); best.appendChild(scored(R[meAt - 1])); }
+    if (R.length < 8) t.busy.filter(function (x) { return !x.at && x.n; }).slice(0, 8 - Math.min(3, R.length)).forEach(function (x) {
+      var li = row(x, 0, mine, games(x.played)); li.classList.add("pwait"); li.appendChild(el("span", "pneed", moreGames(Math.max(1, t.min - x.n)))); best.appendChild(li);
     });
-    $("wt-conts-card").hidden = t.conts.length < 2;
+    $("wt-axis").hidden = !R.length; $("wt-axis").firstChild.textContent = T("wt.world_avg") + " " + Math.round(t.m);
+    $("wt-best-more").hidden = all || R.length <= 10;
+    $("wt-best-note").textContent = R.length ? T.n(R.length, "wt.countries_with", { min: t.min }) : T("wt.no_country_yet", { min: t.min, when: when(sp) });
+    card.hidden = !t.rows.length;
+    $("wt-share").hidden = !R.length;
 
-    /* the best scores: the top 10 (or all), and your country's row where it stands */
-    var best = $("wt-best");
-    best.textContent = "";
-    var cut = all ? t.ranked.length : 10, meAt = 0;      // the top 10; "Show every country", all of them
-    t.ranked.forEach(function (x) { if (x.c === mine) meAt = x.at; });
-    t.ranked.slice(0, cut).forEach(function (x) { best.appendChild(row(x, x.at, mine, String(Math.round(x.s)), games(x.played))); });
-    if (meAt > cut) {
-      if (meAt > cut + 1) best.appendChild(gap());
-      best.appendChild(row(t.ranked[meAt - 1], meAt, mine, String(Math.round(t.ranked[meAt - 1].s)), games(t.ranked[meAt - 1].played)));
-    }
-    $("wt-best-more").hidden = all || t.ranked.length <= 10;
-    $("wt-best-note").textContent = t.ranked.length
-      ? T.n(t.ranked.length, "wt.countries_with", { min: t.min })
-      : T("wt.no_country_yet", { min: t.min, when: when(sp) });
-    $("wt-best-card").hidden = !t.rows.length;
-    $("wt-share").hidden = !t.ranked.length;
-
-    /* the most games played */
-    var busy = $("wt-busy");
+    /* the most games played: the first eight, and yours */
+    var busy = $("wt-busy"), busyAt = 0, busyCut = allBusy ? t.busy.length : 8;
+    function counted(x, i) { var li = row(x, i + 1, mine, ""); li.appendChild(el("b", "psc", W.commas(x.played))); return li; }
     busy.textContent = "";
-    var max = t.busy.length ? t.busy[0].played : 1, busyAt = 0;
     t.busy.forEach(function (x, i) { if (x.c === mine) busyAt = i + 1; });
-    var busyCut = allBusy ? t.busy.length : 10;
-    t.busy.slice(0, busyCut).forEach(function (x, i) { busy.appendChild(row(x, i + 1, mine, W.commas(x.played), "", max)); });
-    if (busyAt > busyCut) {
-      if (busyAt > busyCut + 1) busy.appendChild(gap());
-      busy.appendChild(row(t.busy[busyAt - 1], busyAt, mine, W.commas(t.busy[busyAt - 1].played), "", max));
-    }
-    $("wt-busy-more").hidden = allBusy || t.busy.length <= 10;
+    t.busy.slice(0, busyCut).forEach(function (x, i) { busy.appendChild(counted(x, i)); });
+    if (busyAt > busyCut) { if (busyAt > busyCut + 1) busy.appendChild(gap()); busy.appendChild(counted(t.busy[busyAt - 1], busyAt - 1)); }
+    $("wt-busy-more").hidden = allBusy || t.busy.length <= 8;
     $("wt-busy-card").hidden = !t.busy.length;
     $("wt-share-busy").hidden = !t.busy.length;
 
+    /* the continents */
+    var cl = $("wt-conts");
+    cl.textContent = "";
+    t.conts.forEach(function (x) { var li = el("li", x.ct === (d.you || {}).ct ? "mine" : ""); li.appendChild(el("b", "", String(Math.round(x.s)))); li.appendChild(el("span", "", W.contName(x.ct))); cl.appendChild(li); });
+    $("wt-conts-card").hidden = t.conts.length < 2;
+
     var total = (d.n || 0) + (d.calls || 0);
-    $("wt-foot").textContent = total
-      ? T("wt.foot", { games: games(total), when: when(sp), countries: T.n(t.rows.length, "wt.countries") })
-      : T("wt.nobody_yet", { when: when(sp) });
+    $("wt-foot").textContent = total ? T("wt.foot", { games: games(total), when: when(sp), countries: T.n(t.rows.length, "wt.countries") }) : T("wt.nobody_yet", { when: when(sp) });
+  }
+
+  /* ---------------- the map (25 Dec 2026): one key for every country (map.js) ----------------
+     Lit when its players finished a game, brighter with more games, the three best gold. Yours stands in front with its name; a mouse or a finger brings another
+     one forward, and its name is a link to its team page. Without WebGL 2 there is no map: the tables say the same. */
+  var P = window.LogicersPages, M = window.LogicersMap, earth = $("wt-earth"), tag = $("wt-tag"), sky = null, drawn = false, held = 0;
+  var CODES = M ? Object.keys(M.at) : [], PLACE = {}, sheet = null, sheetPic = null;
+  CODES.forEach(function (c, i) { PLACE[M.at[c].join()] = i; });
+  function flags() { if (!sheet) { var m = new Image(); m.src = TO.siteRoot() + M.pics; sheet = m.decode().then(function () { sheetPic = m; return m; }, function () { sheet = null; return null; }); } return sheet; }
+  function flagKey(c) {
+    return function () {
+      return flags().then(function (m) {
+        if (!m) return null;
+        var i = W.FLAGS.indexOf(c), k = document.createElement("canvas"); k.width = k.height = 168;
+        k.getContext("2d").drawImage(m, i % 16 * 96, Math.floor(i / 16) * 96, 96, 96, 0, 0, 168, 168); return k;
+      });
+    };
+  }
+  function own() { return CODES.indexOf((shown && shown.d.you || {}).c || home()); }
+  function lights(soft) {
+    var w = sky && sky.wall, by = shown && shown.by || {}, top = shown && shown.t.busy.length ? Math.log(shown.t.busy[0].played + 1) : 1;
+    if (!w || !w.boxes) return;
+    w.boxes.forEach(function (b) {
+      if (b.g < 0) return;
+      var x = by[CODES[b.g]], gold = x && x.at && x.at < 4;
+      b.onTo = x && x.played ? (gold ? 1 : .34 + .56 * Math.log(x.played + 1) / top) : 0; b.hue = w.light(gold ? "#FFB000" : "#3D6BFF"); if (!soft) b.on = b.onTo;
+    });
+    w.wake();
+  }
+  function label(w) {
+    var b = w && w.active;
+    if (!b || b.g < 0 || !shown) { tag.hidden = true; return; }
+    var c = CODES[b.g], x = shown.by[c], e = sky.at(earth), q = w.rect(b), key = c + shown.sp + side;
+    if (tag.getAttribute("data-c") !== key) {
+      tag.setAttribute("data-c", key); tag.textContent = ""; tag.href = W.teamHref(c) + sideQ();
+      tag.appendChild(W.flagPic(c)); tag.appendChild(el("b", "", W.countryName(c))); tag.appendChild(el("span", "", x && x.at ? W.nth(x.at) : games(x ? x.played : 0)));
+    }
+    tag.hidden = false;
+    var left = Math.max(4 - e.x, Math.min(w.w - e.x - tag.offsetWidth - 6, q.x - e.x + q.w / 2 - tag.offsetWidth / 2)), up = q.y - e.y - tag.offsetHeight - 9, h1 = sky.at(document.querySelector(".pst h1")), roof = P.wide.matches ? 60 : h1.y + h1.h - 6;
+    tag.style.transform = "translate(" + left.toFixed(1) + "px," + (q.y - tag.offsetHeight - 9 > roof ? up : q.y - e.y + q.h + 9).toFixed(1) + "px)";
+  }
+  function map(soft) {
+    if (sky) { lights(soft); label(sky.wall); if (sky.wall.pick !== own() && !held) sky.wall.choose(own()); return; }
+    if (drawn || !P || !M || !window.LogicersWall) return;
+    drawn = true;
+    var root = document.querySelector(".pst-world"), say = root.querySelector(".psay"), h1 = root.querySelector("h1"), yours = $("wt-mine");
+    sky = P.stage(root, {
+      slice: 60,
+      opt: { games: CODES.map(function (c) { return { c: 1, pic: flagKey(c) }; }), own: 0, made: function () { lights(false); }, onmove: label },
+      shape: function (w, h, at) {
+        var z = at(earth), u = Math.min(z.w / M.w, z.h / M.h), a = at(P.wide.matches ? say : h1), y = at(yours);
+        return window.LogicersWall.field(w, h, { n: M.w, m: M.h, u: u, at: [z.x + z.w / 2, z.y + z.h / 2], game: function (c, r) { var g = PLACE[c + "," + r]; return g === undefined ? -1 : g; },
+          rest: .30, most: P.wide.matches ? 0 : 4, dim: .085, D: 15, R: 60, grow: u < 20 ? 1.5 : .62, calm: P.wide.matches ? [[a.x, a.y, a.x + a.w - 60, h]] : [[a.x, 0, a.x + a.w, a.y + a.h - 30], [y.x, y.y, y.x + y.w, h]] });
+      },
+      over: function (x, y, e) {
+        window.clearTimeout(held); held = 0;
+        if (e.target && e.target.closest && e.target.closest(".ctag")) { held = -1; return; }
+        var b = sky.wall.find(x, y, .7), g = b ? b.g : -1;
+        if (g >= 0) { held = -1; sky.wall.choose(g); } else held = window.setTimeout(function () { held = 0; sky.wall.choose(own()); }, 420);
+      },
+      out: function () { window.clearTimeout(held); held = 0; sky.wall.choose(own()); },
+      lost: function () { tag.hidden = true; earth.style.visibility = "hidden"; }, back: function () { earth.style.visibility = ""; lights(false); sky.wall.choose(own()); }
+    });
+    if (!sky) { earth.hidden = true; root.classList.add("nomap"); return; }
+    var w = sky.wall; w.early = true; lights(false);
+    if (P.still) w.choose(own()); else {              // the countries light up, the best one last; then yours steps forward
+      var at = function (b) { var x = shown.by[CODES[b.g]]; return x && x.at ? x.at : 200 + b.g; }, go = w.boxes.filter(function (b) { return b.g >= 0 && b.onTo > 0; }).sort(function (a, b) { return at(b) - at(a); }), to = go.map(function (b) { return b.onTo; });
+      go.forEach(function (b) { b.on = b.onTo = 0; });
+      go.forEach(function (b, i) { window.setTimeout(function () { b.onTo = to[i]; w.wake(); }, 200 + 900 * i / go.length); });
+      window.setTimeout(function () { if (!held) w.choose(own()); }, 1250);
+    }
+    root.addEventListener("click", function (e) {
+      if (e.target.closest("a, button")) return;
+      var r = sky.box.getBoundingClientRect(), b = w.find(e.clientX - r.left, e.clientY - r.top, 1.2);
+      if (b && b.g >= 0) { held = -1; w.choose(b.g); }
+    });
   }
 
   var asked = 0;                                   // the latest call: an answer to an earlier one is dropped
@@ -405,8 +356,7 @@
     allBusy = false;
     ["day", "yday", "week", "month"].forEach(function (s) { $("tab-" + s).setAttribute("aria-selected", s === sp ? "true" : "false"); });
     var key = sp === "yday" ? W.shiftKey(today, -1) : today, mine = ++asked;
-    $("wt-mine").textContent = "";
-    $("wt-mine").appendChild(el("p", "wt-wait", T("world.counting")));
+    if (!shown) { $("wt-mine").textContent = ""; $("wt-mine").appendChild(el("p", "yours-gap", T("world.counting"))); }   // another table: the one before stays until it comes
     return W.call("world", { d: key, span: ofSpan(sp), t: side, tot: 1 }).then(function (r) {
       if (mine !== asked) return;                   // another tab or half was tapped meanwhile
       if (r.status !== 200) { fail(); return; }
@@ -418,7 +368,9 @@
     shown = null;
     var box = $("wt-mine");
     box.textContent = "";
-    box.appendChild(el("p", "wt-mine-line", T("wt.unreachable")));
+    box.appendChild(el("p", "yours-gap", T("wt.unreachable")));
+    var acts = el("div", "pacts"); acts.appendChild(playLink("pyel")); box.appendChild(acts);
+    tag.hidden = true; if (sky) lights(true); else earth.hidden = true;
     ["wt-conts-card", "wt-best-card", "wt-busy-card"].forEach(function (id) { $(id).hidden = true; });
   }
 
@@ -483,8 +435,12 @@
       x.textBaseline = "alphabetic";
       return Math.ceil(fw);
     }
-    var w = Math.round(h * 1.3), ph = Math.round(h * 0.86);
+    var w = Math.round(h * 1.3), ph = Math.round(h * 0.86), at = W.FLAGS.indexOf(c);
     roundRect(x, l, mid - ph / 2, w, ph, ph * 0.22);
+    if (sheetPic && at >= 0) {                       // Windows: the flag from the map's own pictures (25 Dec 2026)
+      x.save(); x.clip(); x.drawImage(sheetPic, at % 16 * 96, Math.floor(at / 16) * 96 + 16, 96, 64, l, mid - ph / 2, w, ph); x.restore();
+      return w;
+    }
     x.fillStyle = light ? "rgba(21, 23, 43, .14)" : "rgba(255, 255, 255, .16)";
     x.fill();
     x.fillStyle = light ? INK : "#ffffff";
@@ -710,12 +666,10 @@
 
   sideBox();
   sideWords();
-  play();
-  if (home()) team(home());
   if (!W.on()) {
     var box = $("wt-mine");
     box.textContent = "";
-    box.appendChild(el("p", "wt-mine-line", T("wt.off_here")));
+    box.appendChild(el("p", "yours-gap", T("wt.off_here")));
     return;
   }
   /* today's games not yet counted go first, so your own country already holds them */

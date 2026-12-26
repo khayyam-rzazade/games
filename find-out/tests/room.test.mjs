@@ -46,29 +46,30 @@ for (const lang of ['en', 'it', 'es', 'fr', 'pt', 'tr']) {
   ok(room.need <= room.have && room.tr === 'none', `${lang} the code box shows its words whole: ${JSON.stringify(room)}`); ok(await wide(p.page), `${lang} front not wider than the phone`);
   await shot(p.page, `${lang}-front-m`);
   /* the host */
-  const h = await open(1366, 768, lang); await h.page.goto(BASE + L + 'room/'); await h.page.click('.fo-actions .btn.solid'); await h.page.waitForSelector('.fo-host .fo-qr');
-  const code = await h.page.$$eval('.fo-host-top .fo-codeshow i', (x) => x.map((i) => i.textContent).join(''));
+  const h = await open(1366, 768, lang); await h.page.goto(BASE + L + 'room/'); await h.page.click('.fo-actions .btn.solid'); await h.page.waitForSelector('.fo-host .hl-lob .fo-qr');
+  const code = await h.page.$$eval('.hl-how .hl-keys .hl-k', (x) => x.map((i) => i.textContent).join(''));
   const link = `https://logicers.com/find-out/${L}room/#${code}`;
-  ok((await h.page.textContent('.fo-linkrow code')) === link.slice(8), `${lang} the link stands where it says "Open the link"`);
-  await h.page.click('.fo-linkrow .chip'); await h.page.waitForTimeout(100); ok((await h.page.evaluate(() => navigator.clipboard.readText())) === link && (await h.page.textContent('.fo-linkrow .chip')) === C.portrait.link_copied, `${lang} and is copied`);
+  ok((await h.page.textContent('.hl-site')) === 'logicers.com' && (await h.page.textContent('.hl-sub')) === W.from10, `${lang} where to go, and that ten people are needed`);
+  await h.page.click('.hl-acts .btn'); await h.page.waitForTimeout(100); ok((await h.page.evaluate(() => navigator.clipboard.readText())) === link && (await h.page.textContent('.hl-acts .btn')) === C.portrait.link_copied, `${lang} the link is copied`);
   ok(await wide(h.page), `${lang} lobby not wider than the screen`); await shot(h.page, `${lang}-lobby-d`);
-  ok((await h.page.title()) === W.your_room + ' | Logicers' && (await h.page.textContent('.fo-host-top .meta')) === W.your_room, `${lang} the host's screen says whose room it is`);
+  ok((await h.page.title()) === W.your_room + ' | Logicers' && (await h.page.textContent('.hl-how h1')) === W.your_room, `${lang} the host's screen says whose room it is`);
   /* a phone joins by the code */
   await p.page.fill('.fo-roomjoin input', code.toLowerCase()); await p.page.click('.fo-roomjoin .btn'); await p.page.waitForSelector('.fo-roomnotice');
   ok((await p.page.title()) === W.join_title + ' | Logicers' && (await p.page.textContent('h1')) === W.join_title, `${lang} who joins reads "${W.join_title}": ${await p.page.title()}`); ok(await wide(p.page), `${lang} joined, not wider than the phone`);
   await shot(p.page, `${lang}-joined-m`);
-  await h.page.waitForFunction(() => { const b = document.querySelector('.fo-host .fo-actions .btn.solid'); return b && !b.disabled; }); await h.page.click('.fo-host .fo-actions .btn.solid');
+  await h.page.waitForFunction(() => { const b = document.querySelector('.live-host-go'); return b && !b.disabled; }); ok(await h.page.$('.hl-crowd'), `${lang} the keys`); await h.page.click('.live-host-go');
   /* the games run: the code, the QR and the line are still there, and a second phone gets in */
-  await h.page.waitForSelector('.fo-late .fo-qr');
-  ok((await h.page.$$eval('.fo-late .fo-codeshow i', (x) => x.map((i) => i.textContent).join(''))) === code && (await h.page.textContent('.fo-late .fo-joinline')).includes(code), `${lang} the code stays after Start`);
+  await h.page.waitForSelector('.hl-late .fo-qr');
+  ok((await h.page.textContent('.hl-rc b')) === code && await h.page.isVisible('.hl-rc') && await h.page.isVisible('.hl-late .fo-qr'), `${lang} the code and the QR stay after Start`);
+  await h.page.click('.hl-rc'); await h.page.waitForSelector('#dlg-code[open] .fo-qr'); ok((await h.page.$$eval('#dlg-code .hl-k', (x) => x.map((i) => i.textContent).join(''))) === code, `${lang} pressed, the code shows large`); await h.page.click('#dlg-code .close');
   ok(await wide(h.page), `${lang} play not wider than the screen`); await shot(h.page, `${lang}-play-d`);
   const q = await open(375, 740, lang); await q.page.goto(BASE + L + 'room/#' + code); await q.page.waitForSelector('.fo-roomnotice');
-  await h.page.waitForFunction((t) => document.querySelector('.fo-host-count').textContent.trim() === t, W.done_of.replace('{done}', '0').replace('{joined}', '2'), { timeout: 8000 }).then(() => ok(true), () => ok(false, `${lang} the late phone is counted`));
-  ahead += 61000; await h.page.evaluate((x) => { const d = Date.now.bind(Date); Date.now = () => d() + x; }, ahead); await h.page.waitForFunction(() => !document.querySelector('.fo-host .fo-actions .btn.solid').disabled); await h.page.click('.fo-host .fo-actions .btn.solid');
-  await h.page.waitForSelector('.fo-roompic'); ok(await h.page.$('.fo-late .fo-qr'), `${lang} and at the reveal`); await shot(h.page, `${lang}-reveal-d`);
-  await h.page.click('.fo-host .fo-actions .btn.ghost'); await h.page.waitForSelector('#dlg-end[open]');
+  await h.page.waitForFunction((t) => document.querySelector('.live-host-say').textContent.trim() === t, W.done_of.replace('{done}', '0').replace('{joined}', '2'), { timeout: 8000 }).then(() => ok(true), () => ok(false, `${lang} the late phone is counted`));
+  ahead += 61000; await h.page.evaluate((x) => { const d = Date.now.bind(Date); Date.now = () => d() + x; }, ahead); await h.page.waitForFunction(() => !document.querySelector('.live-host-go').disabled); await h.page.click('.live-host-go');
+  await h.page.waitForFunction(() => document.body.dataset.ph === 'reveal'); ok(await h.page.isVisible('.hl-rc'), `${lang} the code at the reveal too`); await shot(h.page, `${lang}-reveal-d`);
+  await h.page.click('.live-host-alt'); await h.page.waitForSelector('#dlg-end[open]');
   ok((await h.page.textContent('#dlg-end .actions [data-close]')) === W.end_no && (await h.page.textContent('#dlg-end .close')) === '×', `${lang} the sure-sheet's buttons`); await h.page.click('#end-yes');
-  await h.page.waitForFunction((t) => document.querySelector('.fo-lede').textContent === t, W.ended); ok(!(await h.page.$('.fo-late')), `${lang} an ended room asks nobody in`);
+  await h.page.waitForFunction((t) => (document.querySelector('.hl-over .hl-sub') || {}).textContent === t, W.ended); ok(!(await h.page.isVisible('.hl-rc')), `${lang} an ended room asks nobody in`);
   for (const x of [p, h, q]) { ok(!x.errors.length, `${lang} ${x.errors}`); await x.ctx.close(); }
 }
 await browser.close(); api.close(); site.close();

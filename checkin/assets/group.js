@@ -58,7 +58,7 @@ export function fewCard(n, player) {
   return c;
 }
 
-/* opts: { cmp: { world, country }, mine: { who, a }, big, mark: id }  ->  a node holding the cards */
+/* opts: { cmp: { world, country }, mine: { who, a }, big, mark: id, noCurve }  ->  a node holding the cards */
 export function groupNode(charts, opts) {
   const o = opts || {}, g = norm(charts);
   const w = el('div', 'ck-group');
@@ -70,7 +70,7 @@ export function groupNode(charts, opts) {
 
   /* 1. the curve of scores, and where the group, the country and the world sit on it */
   const c1 = card(T('host.curve_h'), T('host.n_people', { n: fmt(g.n) }));
-  if (g.who) {
+  if (g.who && !o.noCurve) {                                /* the host's screen shows it in keys of light instead (host.js) */
     const markers = [];
     if (isNum(g.whoMean)) markers.push({ v: g.whoMean, label: `${T('host.mean')} ${Math.round(g.whoMean)}`, cls: 'grp' });
     if (country) markers.push({ v: country.who_mean, label: `${countryLabel(country)} ${Math.round(country.who_mean)}`, cls: 'country' });
@@ -83,7 +83,7 @@ export function groupNode(charts, opts) {
   if (country) means.appendChild(meanBox(country.who_mean, countryLabel(country)));
   if (world !== null) means.appendChild(meanBox(world, T('host.world')));
   if (means.children.length) { if (means.children.length === 1) means.style.gridTemplateColumns = '1fr'; else if (means.children.length === 2) means.style.gridTemplateColumns = '1fr 1fr'; c1.appendChild(means); }
-  w.appendChild(c1);
+  if (!o.noCurve || !g.who) w.appendChild(c1);
 
   /* 2. the two sides, if the host split the group */
   if (g.split && g.split.per[0].n + g.split.per[1].n > 0) w.appendChild(splitCard(g.split, o));

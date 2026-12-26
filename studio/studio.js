@@ -1111,6 +1111,9 @@
     if (!/\/$/.test(path)) { window.history.replaceState(null, "", path + "/" + window.location.search + window.location.hash); path += "/"; }
     var p = path.split("/").filter(Boolean).map(function (s) { try { return decodeURIComponent(s).toLowerCase(); } catch (e) { return ""; } });
     document.body.classList.remove("st-embed");
+    /* the makers' pages are night on every device, as the rooms; a game keeps the device's day and night (studio.css, 25 Dec 2026) */
+    var game = p.length >= 2 && p[2] !== "edit";
+    document.body.classList.toggle("st-night", !game); document.body.classList.toggle("hl-page", !game);
     useLang(uiLang);
     if (!p.length) return directory();
     if (p.length === 1 && p[0] === "new") return editor(null);

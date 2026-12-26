@@ -263,7 +263,7 @@
     if (isWords()) {
       n = WORD_GAMES.filter(wordPlayed).length; N = WORD_GAMES.length;
       WORD_GAMES.forEach(function (G) { if (!first && !wordPlayed(G)) first = G; });
-      $("tm-play").href = first ? TO.here("../" + first.href) : TO.here("../") + "#words-title";
+      $("tm-play").href = first ? TO.here("../" + first.href) : TO.here(LG ? LG.href("together/") : "../together/");
     } else {
       TO.GAMES.forEach(function (G) { if (!first && !TO.playedToday(G)) first = G; });
       $("tm-play").href = first ? TO.here("../" + first.href) : TO.here("../");

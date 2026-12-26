@@ -1000,10 +1000,10 @@
      ------------------------------------------------------------------ */
   /* the versions of the files this script asks for by itself: r/site-workshop/stamp.py writes them, never by hand */
   var FILES = {
-    "assets/js/wall.js": "b6236fd4d0",
+    "assets/js/wall.js": "c28c81d4b1",
     "assets/js/twelve.js": "176db89b83",
     "assets/js/points.js": "aa9c049981",
-    "assets/js/world.js": "f6da76fc5d",
+    "assets/js/world.js": "d72f1f3602",
     "assets/js/said.js": "5d6cde48e4"
   };
   var asked = {};

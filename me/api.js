@@ -319,12 +319,11 @@ export function counts() {
   }));
   return COUNTS;
 }
-/* the games' own pictures, as the home page draws them: taken from the home page itself (one file the browser has most
-   likely kept already), so a new picture there is a new picture here too. Map id -> <svg>, empty when it cannot be read. */
+/* the games' own pictures: art.html beside this page (they stood in the home page until 25 Dec 2026). Map id -> <svg>, empty when it cannot be read. */
 let ART = null;
 export function art() {
   if (ART) return ART;
-  ART = fetch(new URL('../', location.href), { credentials: 'omit' }).then((r) => (r.ok ? r.text() : '')).then((html) => {
+  ART = fetch(new URL('art.html', location.href), { credentials: 'omit' }).then((r) => (r.ok ? r.text() : '')).then((html) => {
     const out = new Map(); if (!html) return out;
     const doc = new DOMParser().parseFromString(html, 'text/html');
     doc.querySelectorAll('.tile[data-g] .art > svg').forEach((svg) => {

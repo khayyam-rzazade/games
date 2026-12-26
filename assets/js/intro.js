@@ -312,7 +312,7 @@
       count("play");
       var to = playTarget();
       if (to) { window.setTimeout(function () { window.location.assign(to); }, 160); return; }
-      close(function () { try { TO.openDialog(document.getElementById("dlg-games")); window.dispatchEvent(new Event("resize")); } catch (e) { /* the home is there */ } });
+      window.setTimeout(function () { window.location.assign(LG ? LG.href("games/") : "games/"); }, 160);
     });
     var again = button("in-again", T("intro.again"));
     again.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4.2v4.3h4.3"/></svg>';

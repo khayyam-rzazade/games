@@ -4,6 +4,7 @@ import { boot, open, VIEWS, shot, sleep, overflowX, noHoles, post, get, W, WORDS
 const B = await boot();
 const WORDS_PRESET = (i) => WORDS['host.presets'][i];
 let fails = 0;
+const low = async (page) => { await page.evaluate(() => window.scrollTo({ top: 1e6, behavior: 'instant' })); await sleep(300); };      /* the bar with the next step lies over the foot of the page */
 const ok = (c, msg) => { if (!c) { fails++; console.log('  FAIL', msg); } };
 
 for (const view of VIEWS) for (const scheme of ['light', 'dark']) {
@@ -18,23 +19,23 @@ for (const view of VIEWS) for (const scheme of ['light', 'dark']) {
   ok((await page.textContent('.ck-from10')) === W('host.from10'), `${tag} the ten people said before a room is made`);
   await shot(page, `${tag}-front`);
   await page.click('#ck-make');
-  await page.waitForSelector('.ck-joincard');
+  await page.waitForSelector('.hl-lob');
   const hash = await page.evaluate(() => JSON.parse(localStorage.getItem('lg.checkin.v1')).hosts.slice(-1)[0].key);
   ok(/^[BCDFGHJKMNPQRSTVWXZ]{6}[0-9a-f]{32}$/.test(hash), `${tag} host key kept: ${hash}`);
   /* the page stands on a projector: the key is neither in the address nor on the page (24 Dec 2026) */
   const secret = async (at) => ok(await page.evaluate((k) => !location.href.includes(k) && !document.documentElement.outerHTML.includes(k.slice(6)), hash), `${tag} the host key is not to be seen: ${at}`);
   await secret('lobby');
-  await page.reload(); await page.waitForSelector('.ck-joincard'); ok(true, `${tag} a reload opens the room again`); await secret('after a reload');
-  const code = (await page.$$eval('.ck-codeshow i', (n) => n.map((x) => x.textContent).join('')));
+  await page.reload(); await page.waitForSelector('.hl-lob'); ok(true, `${tag} a reload opens the room again`); await secret('after a reload');
+  const code = (await page.$$eval('.hl-how .hl-k', (n) => n.map((x) => x.textContent).join('')));
   ok(/^[A-Z]{6}$/.test(code), `${tag} code shown: ${code}`);
   ok(!!(await page.$('.ck-qr')), `${tag} qr drawn`);
-  ok(await page.evaluate((c) => document.querySelector('.ck-linkrow code').textContent.endsWith('/room/#' + c), code), `${tag} join link text`);
+  ok((await page.textContent('.hl-site')) === 'logicers.com' && await page.$('.hl-crowd'), `${tag} where the code is typed, and the keys`);
   const o1 = await overflowX(page); ok(!o1.length, `${tag} lobby overflow ${JSON.stringify(o1)}`);
   await shot(page, `${tag}-lobby`, { full: true });
 
   /* copy buttons */
-  await page.click('.ck-linkrow .chip >> nth=0'); await sleep(250);
-  ok((await page.textContent('.ck-linkrow .chip >> nth=0')) === W('host.copied'), `${tag} copied label`);
+  await page.click('#ck-copy-join'); await sleep(250);
+  ok((await page.textContent('#ck-copy-join')) === W('host.copied'), `${tag} copied label`);
   ok((await page.evaluate(() => navigator.clipboard.readText())).includes('/room/#' + code), `${tag} clipboard has join link`);
 
   await page.click('#ck-copy-host'); await sleep(250);
@@ -53,20 +54,21 @@ for (const view of VIEWS) for (const scheme of ['light', 'dark']) {
   /* a phone joins; start live; fake phones answer */
   const joinKey = 'a1b2c3d4e5f60718293a4b5c6d7e8f90';
   await post(`/room/${code}/join`, { key: joinKey });
-  await page.waitForFunction((want) => (document.querySelector('.ck-badge:last-child')?.textContent || '').includes(want), W('host.here', { n: 1 }), { timeout: 8000 });
+  await page.waitForFunction((want) => (document.querySelector('.live-host-say')?.textContent || '').includes(want), W('host.here', { n: 1 }), { timeout: 8000 });
   await page.click('#ck-live');
   await page.waitForSelector('#ck-reveal');
-  ok(await page.locator('.ck-ring').count() === 1, `${tag} ring in play`);
-  ok((await page.$('.ck-joincard .ck-qr')) && (await page.$$eval('.ck-joincard .ck-codeshow i', (n) => n.map((x) => x.textContent).join(''))) === code, `${tag} code and QR stay for whoever comes late`);
+  ok((await page.textContent('.live-host-say')).trim() === W('host.done_of', { done: 0, joined: 1 }), `${tag} the count in play`);
+  await page.click('.hl-rc'); await page.waitForSelector('#dlg-code[open] .ck-qr'); ok((await page.$$eval('#dlg-code .hl-k', (n) => n.map((x) => x.textContent).join(''))) === code, `${tag} the code pressed shows large`); await page.click('#dlg-code .close'); await sleep(400);
+  ok((await page.$('.hl-late .ck-qr')) && (await page.textContent('.hl-rc b')) === code && await page.isVisible('.hl-rc'), `${tag} code and QR stay for whoever comes late`);
   { const o = await overflowX(page); ok(!o.length, `${tag} play overflow ${JSON.stringify(o)}`); }
   await post('/__fill', { code, n: 6, sides: true, lean: 0 });
-  await page.waitForFunction(() => document.querySelector('.ck-ring-n b')?.textContent === '6', null, { timeout: 8000 });
-  ok(!(await page.locator('.ck-start + .ck-small').isHidden()), `${tag} under-10 note visible`);
+  await page.waitForFunction(() => document.querySelector('.live-host-say b')?.textContent === '6', null, { timeout: 8000 });
+  ok((await page.textContent('.hl-lock')) === W('host.reveal_few', { n: 6 }), `${tag} under-10 note visible`);
   await shot(page, `${tag}-play6`);
   /* reveal below 10: count only */
   await page.click('#ck-reveal');
   await page.waitForSelector('.ck-fewbox', { timeout: 8000 });
-  ok(!(await page.$('.ck-curve')), `${tag} no curve under 10`);
+  ok(!(await page.$('.ck-curve, .hl-hist')), `${tag} no curve under 10`);
   ok(!(await page.$('.ck-lever')), `${tag} nothing said about what weighs under 10`);
   await shot(page, `${tag}-reveal-few`);
   ok((await page.$$('.ck-hostacts .btn')).length >= 2, `${tag} actions after reveal`);
@@ -79,11 +81,11 @@ for (const view of VIEWS) for (const scheme of ['light', 'dark']) {
   await page.click('#ck-open');
   await page.waitForSelector('#ck-reveal');
   await post('/__fill', { code, n: 24, sides: true, lean: -1, weigh: 'y_support', seed: 11 });
-  await page.waitForFunction(() => document.querySelector('.ck-ring-n b')?.textContent === '24', null, { timeout: 8000 });
+  await page.waitForFunction(() => document.querySelector('.live-host-say b')?.textContent === '24', null, { timeout: 8000 });
   await shot(page, `${tag}-play24`);
   await page.click('#ck-reveal');
-  await page.waitForSelector('.ck-group .ck-curve', { timeout: 8000 });
-  await sleep(1500);
+  await page.waitForSelector('.hl-hist', { timeout: 8000 });
+  await sleep(1500); ok((await page.textContent('.hl-mark.grp')).startsWith(W('host.mean')) && (await page.$$('.hl-hist .hl-lane')).length === 13, `${tag} the group's scores in 13 places, its mean marked`);
   ok(await page.$('.ck-split .ck-legend'), `${tag} split legend`);
   ok((await page.$$('.ck-split .ck-cv')).length === 2, `${tag} both sides drawn (12 and 12)`);
   ok(await page.$('#ck-try'), `${tag} try button`);
@@ -104,7 +106,7 @@ for (const view of VIEWS) for (const scheme of ['light', 'dark']) {
   await page.click('#ck-live');
   await page.waitForSelector('#ck-reveal');
   await post('/__fill', { code, n: 12, lean: 2, seed: 5 });
-  await page.waitForFunction(() => document.querySelector('.ck-ring-n b')?.textContent === '12', null, { timeout: 8000 });
+  await page.waitForFunction(() => document.querySelector('.live-host-say b')?.textContent === '12', null, { timeout: 8000 });
   await page.click('#ck-reveal');
   await page.waitForSelector('.ck-moved', { timeout: 8000 });
   const mv = await page.textContent('.ck-moved');
@@ -112,7 +114,7 @@ for (const view of VIEWS) for (const scheme of ['light', 'dark']) {
   await shot(page, `${tag}-moved`);
 
   /* history page */
-  await page.click('.ck-hostacts a.btn');
+  await page.click('.live-host a');
   await page.waitForSelector('.ck-hround');
   await sleep(900);
   ok((await page.$$('.ck-hround')).length === 3, `${tag} 3 rounds in history`);
@@ -126,22 +128,22 @@ for (const view of VIEWS) for (const scheme of ['light', 'dark']) {
   await page.goBack(); await page.waitForSelector('.ck-hround'); await page.goForward(); await page.waitForSelector('.ck-hostscreen .ck-hostacts');
 
   /* the host link survives a reload and the room can be found again from the front */
-  await page.reload(); await page.waitForSelector('.ck-hostscreen .ck-hostacts, .ck-hostscreen .ck-grid', { timeout: 8000 });
+  await page.reload(); await page.waitForSelector('.ck-hostscreen .ck-hostacts, .hl-lob', { timeout: 8000 });
   await page.goto('http://127.0.0.1:4180/checkin/'); await page.goto('http://127.0.0.1:4180/checkin/host/'); await page.waitForSelector('.ck-mode');
   ok((await page.textContent('.ck-mode b')) === code, `${tag} saved room listed on the front`);
   await shot(page, `${tag}-front-saved`);
 
   /* close, with the sure-sheet */
   await page.click('.ck-mode'); await page.waitForSelector('#ck-close');
-  await page.click('#ck-close'); await page.waitForSelector('#close-yes');
+  await low(page); await page.click('#ck-close'); await page.waitForSelector('#close-yes');
   await shot(page, `${tag}-close-sheet`);
   ok((await page.textContent('#dlg-close .actions [data-close]')) === W('host.close_no') && (await page.textContent('#dlg-close .close')) === '×', `${tag} "Keep open" is on its button, the x is an x`);
   await page.click('#dlg-close .actions [data-close]'); await sleep(400); ok(!(await page.$('#dlg-close[open]')), `${tag} "Keep open" keeps it open`);
-  await page.click('#ck-close'); await page.waitForSelector('#close-yes');
+  await low(page); await page.click('#ck-close'); await page.waitForSelector('#close-yes');
   await page.click('#close-yes');
   await page.waitForFunction((t) => document.body.innerText.includes(t), W('host.closed'), { timeout: 8000 });
   ok(!(await page.$('#ck-next')), `${tag} no next round when closed`);
-  ok(!(await page.$('.ck-hostbar .ck-badge')), `${tag} a closed room is not "Live", nobody is "here"`); ok(await page.$('#ck-copy-host'), `${tag} its link can still be copied`);
+  ok(!(await page.$('.live-host-say b')), `${tag} a closed room is not "Live", nobody is "here"`); ok(await page.$('#ck-copy-host'), `${tag} its link can still be copied`);
   await shot(page, `${tag}-closed`);
 
   /* an unknown host link */

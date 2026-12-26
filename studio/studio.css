@@ -701,3 +701,57 @@ dialog.dp-dlg { width: min(100% - 16px, 352px); max-width: calc(100% - 16px); ov
   .ed-item.is-open { background: color-mix(in srgb, var(--c) 16%, var(--card)); }
 }
 @media (prefers-color-scheme: dark) { .chip.st-danger-chip { color: var(--bad, #FF9C8F); } }            /* "Delete" in the dark was a dim red on dark */
+
+/* ================= night for whoever makes (25 Dec 2026) =================
+   The pages of a maker (the front, a new game, the editor, a maker's own page) stand in the light of the rooms (https://logicers.com/assets/css/hall.css): night on every device,
+   body.st-night, set by studio.js (route). The games themselves keep the day and the night of the device, for they also stand in other people's pages. First, every rule a dark
+   device gets, once more for these pages: */
+.st-night [data-t="number"], .st-night[data-t="number"] { --c: #8DB2F2; --tint: #101A2C; }
+.st-night [data-t="line"], .st-night[data-t="line"] { --c: #E2B488; --tint: #1C150F; }
+.st-night [data-t="pick"], .st-night[data-t="pick"] { --c: #FF8F9C; --tint: #25121A; }
+.st-night [data-t="rank"], .st-night[data-t="rank"] { --c: #6BDDA0; --tint: #0D2119; }
+.st-night [data-t="picture"], .st-night[data-t="picture"] { --c: #E59BE8; --tint: #1E1024; }
+.st-night [data-t="read"], .st-night[data-t="read"] { --c: #A9ADFF; --tint: #15162C; }
+.st-night [data-t="studio"], .st-night[data-t="studio"] { --c: #AEB6DA; --tint: #141728; }
+.st-night .st-card-box { box-shadow: inset 0 0 0 1px var(--line); }
+.st-night .st-card { box-shadow: inset 0 0 0 1px var(--line); }
+.st-night .panel.st-panel { box-shadow: inset 0 0 0 1px var(--line); }
+.st-night .panel.st-panel.revealed { background: linear-gradient(180deg, color-mix(in srgb, var(--c) 20%, #0D1022), #0D1022 78%); color: var(--ink); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 45%, transparent); }
+.st-night .panel.revealed .st-track-line { background: rgba(255, 255, 255, .12); }
+.st-night .panel.revealed .st-track-fill { background: color-mix(in srgb, var(--c) 50%, transparent); }
+.st-night .st-choice { background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1px var(--line); }
+.st-night .st-read { box-shadow: inset 0 0 0 1px var(--line); }
+.st-night .st-thing { background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1px var(--line); }
+.st-night .st-pill { box-shadow: inset 0 0 0 1px var(--line); }
+.st-night .ed-sec { box-shadow: inset 0 0 0 1px var(--line); }
+.st-night .ed-err { color: #FF9C8F; }
+.st-night .ed-switch input { background: rgba(255, 255, 255, .18); }
+.st-night .ed-del { color: #FF9C8F; }
+.st-night .st-links .st-ichip { background: rgba(255, 255, 255, .07); box-shadow: inset 0 0 0 1px var(--line); }
+.st-night .st-in { background: rgba(255, 255, 255, .06); border-color: var(--line); }
+.st-night .st-danger-ghost { color: var(--bad, #FF8F86); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--bad, #FF8F86) 45%, transparent); }
+.st-night :is(.st-main, dialog) input[type="checkbox"]:not([role="switch"]) { background: rgba(255, 255, 255, .06); }
+.st-night .ed-mine-row { background: rgba(255, 255, 255, .05); }
+.st-night .ed-mine-row .chip { box-shadow: inset 0 0 0 1px var(--line); }
+.st-night .ed-img-note { color: var(--bad, #FF8F86); }
+.st-night .dp-btn { background: rgba(255, 255, 255, .06); }
+.st-night .dp-btn[aria-expanded="true"] { background: rgba(255, 255, 255, .09); }
+.st-night .dp-today { box-shadow: inset 0 0 0 1px var(--line); }
+@media (min-width: 62.5rem) { .st-night .ed-item.is-open { background: color-mix(in srgb, var(--c) 16%, var(--card)); } }
+.st-night .chip.st-danger-chip { color: var(--bad, #FF9C8F); }
+/* and then what is theirs */
+.st-night .wordmark small { color: var(--soft); } .st-night .chip { background: rgba(255,255,255,.1); color: #F3F4FF; box-shadow: none; } .st-night .chip.st-make { background: var(--yel); color: #15172B; min-height: 44px; } .st-night .st-h1 { font-size: clamp(2.4rem, 9.4vw, 3.6rem); line-height: .98; letter-spacing: -.05em; } .st-night :is(.st-sub, .st-dirnote) { color: var(--lite); font-size: 1.12rem; }
+.st-night .st-langmenu { background: #1B2145; } .st-night .btn.solid:not(.is-clean) { background: var(--yel); color: #15172B; box-shadow: none; } .st-night .ed-sec { border-radius: 26px; background: rgba(255,255,255,.05); } .st-night .st-lab { color: var(--lite); } .st-night .st-in { border: 0; background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); } .st-night .st-in:focus { box-shadow: inset 0 0 0 2.5px #9DB2FF; }
+.st-night .st-in[aria-invalid="true"] { box-shadow: inset 0 0 0 2.5px #FF9C8F; } .st-night .ed-seg button { border: 0; background: rgba(255,255,255,.08); min-height: 44px; } .st-night .ed-seg button[aria-checked="true"] { background: #fff; color: #15172B; } .st-night .ed-dock { background: #161A32; box-shadow: 0 -1px 0 rgba(255,255,255,.1), 0 -20px 40px rgba(0,0,0,.4); } .st-night .ed-dock .btn.is-clean { background: rgba(255,255,255,.08); color: var(--soft); box-shadow: none; }
+/* the templates as six lit pictures */
+.st-night .ed-tpl { --l: #3D6BFF; border: 0; border-radius: 22px; padding: 14px; gap: 9px; background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); } .st-night .ed-tpl:nth-child(2) { --l: #C78650; } .st-night .ed-tpl:nth-child(3) { --l: #FF2A5C; } .st-night .ed-tpl:nth-child(4) { --l: #14B448; } .st-night .ed-tpl:nth-child(5) { --l: #C158F2; } .st-night .ed-tpl:nth-child(6) { --l: #7B5CFF; }
+.st-night .ed-tpl svg { box-sizing: border-box; width: 68px; height: 56px; padding: 8px 9px; border-radius: 17px; background: linear-gradient(color-mix(in srgb, var(--l), #0A0D1C 50%), color-mix(in srgb, var(--l), #0A0D1C 72%)); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--l), #fff 30%), 0 0 16px color-mix(in srgb, var(--l), transparent 70%); } .st-night .ed-tpl b { color: #fff; font-size: 1.2rem; } .st-night .ed-tpl span { color: var(--lite); font-size: .92rem; } .st-night .ed-tpl[aria-checked="true"] { border: 0; background: color-mix(in srgb, var(--l), #080A15 68%); box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--l), #fff 50%); } @media (hover: hover) { .st-night .ed-tpl:not([aria-checked="true"]):hover { background: rgba(255,255,255,.1); } }
+/* the open question is written as it will be read, each answer beside its lit letter */
+.st-night .ed-ibody > div:first-child > textarea.st-in { background: none; box-shadow: none; border-radius: 0; border-bottom: 2px solid rgba(255,255,255,.16); padding: 4px 0 10px; font: 800 clamp(1.6rem, 2.4vw, 2.5rem)/1.1 var(--display); letter-spacing: -.035em; min-height: 2.6em; } .st-night .ed-ibody > div:first-child > textarea.st-in:focus { border-color: #9DB2FF; }
+.st-night .ed-opts { counter-reset: opt; display: grid; gap: 10px; } .st-night .ed-opt { --k: #2E6BFF; position: relative; counter-increment: opt; min-height: 64px; padding: 4px 6px 4px 9px; border-radius: 21px; background: #181E3D; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); } .st-night .ed-opt:nth-child(4n+2) { --k: #FF5230; } .st-night .ed-opt:nth-child(4n+3) { --k: #0FB89C; } .st-night .ed-opt:nth-child(4n+4) { --k: #F0A800; } .st-night .ed-opt .st-in { background: none; box-shadow: none; font-weight: 700; font-size: 1.1rem; padding-left: 8px; } .st-night .ed-opt:focus-within { box-shadow: inset 0 0 0 2.5px #9DB2FF; }
+.st-night .ed-opt input[type="radio"] { appearance: none; width: 46px; height: 46px; border-radius: 27%; background: linear-gradient(color-mix(in srgb, var(--k), #fff 12%), color-mix(in srgb, var(--k), #05060F 30%)); box-shadow: inset 0 0 0 2.5px color-mix(in srgb, var(--k), #fff 50%), 0 0 16px color-mix(in srgb, var(--k), transparent 55%); opacity: .85; } .st-night .ed-opt:has(input[type="radio"])::before { content: counter(opt, upper-alpha); position: absolute; z-index: 1; left: 9px; top: 50%; width: 46px; text-align: center; transform: translateY(-50%); pointer-events: none; color: #fff; font: 800 1.45rem/1 var(--display); }
+.st-night .ed-opt:has(input[type="radio"]:checked) { background: color-mix(in srgb, var(--k), #080A15 52%); box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--k), #fff 45%); } .st-night .ed-opt input[type="radio"]:checked { opacity: 1; } .st-night .ed-opt:has(input[type="radio"]:checked)::before { content: ""; width: 24px; height: 24px; margin: 0 11px; background: #fff; clip-path: polygon(12% 48%, 0 62%, 38% 100%, 100% 22%, 87% 9%, 37% 72%); }
+.st-night .ed-item { background: rgba(255,255,255,.06); } .st-night .ed-item.is-open { background: #2A3263; box-shadow: none; } .st-night .ed-n { border-radius: 27%; background: rgba(255,255,255,.14); color: #fff; } .st-night .ed-item.is-open .ed-n, .st-night .ed-phead .ed-n { background: linear-gradient(#5C86FF, #2447B8); } .st-night .ed-status.on { background: rgba(47,211,181,.16); color: #6EEBD3; }
+.st-night .st-card { border-radius: 24px; background: rgba(255,255,255,.06); overflow: hidden; } .st-night .st-card-art { background: linear-gradient(135deg, color-mix(in srgb, var(--c), #0A0D1C 62%), color-mix(in srgb, var(--c), #0A0D1C 82%)); } @media (hover: hover) { .st-night .st-card:hover { background: rgba(255,255,255,.1); } }
+@media (min-width: 62.5rem) { .st-night .ed-panel { background: none; box-shadow: none; padding: 8px 14px 24px; } .st-night .ed-one { max-width: 860px; } .st-night .ed-one .ed-sec { padding: 28px 30px; } .st-night .ed-one .ed-tpls { grid-template-columns: repeat(3, 1fr); gap: 14px; } .st-night .ed-one .ed-tpl { padding: 20px; } .st-night .ed-one .ed-tpl svg { width: 92px; height: 72px; } .st-night .ed-one .ed-tpl b { font-size: 1.4rem; } }
+.st-night .ed-switch input:checked { background: #2FB457; }

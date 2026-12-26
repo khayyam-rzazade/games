@@ -1916,3 +1916,7 @@ html.embed .lc-subject .lc-pic { height: clamp(5.5rem, calc(var(--embed-h) - var
   .tw-swap, .fw .fw-rank, .tw-live > .tw-stage canvas { animation: none; transition: none; }
   .hw-go:active, .hw-share:active, .tw-cell:active { transform: none; }
 }
+
+/* the flags as pictures (25 Dec 2026): sixteen in a row on one sheet; assets/js/world.js, flagPic */
+.wd-pic { display: inline-block; flex: none; width: 1.34em; height: 1em; vertical-align: -.12em; border-radius: .16em; background: url("../img/flags.webp?v=30565cc13e") 0 0 / 1600% auto; box-shadow: inset 0 0 0 1px rgba(20, 22, 43, .12); }
+.wd-pic.none { background: rgba(128, 134, 170, .3); }

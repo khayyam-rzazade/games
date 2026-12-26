@@ -1188,6 +1188,10 @@ export class Game extends DurableObject {
         if (!any) into[Math.min(BINS - 1, Math.max(0, Math.floor(((a + b) / 2) * BINS)))]++;
       }
       data.dens = { h, x };
+      /* one count per net, where its middle is: the big screen has a key for every player (25 Dec 2026) */
+      const mid = { h: new Array(BINS).fill(0), x: new Array(BINS).fill(0) };
+      for (const row of rows) mid[row.hit ? "h" : "x"][Math.min(BINS - 1, Math.max(0, Math.floor((R.pos(q, row.r[0]) + R.pos(q, row.r[1])) / 2 * BINS)))]++;
+      data.mids = mid;
     }
     this.rvc = { k, data, rowOf };
     return data;

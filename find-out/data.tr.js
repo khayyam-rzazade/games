@@ -1719,6 +1719,9 @@ export const COPY = {
   }
  ],
  "room": {
+  "on_phone": "Telefonundan katıl:",
+  "with_code": "kod:",
+  "or_scan": "Ya da bu kodu tara",
   "title": "Oda aç",
   "lede": "Oda için tek ekran, her telefon kendi başına. Dokuz oyun, sırayla, senin hızında. Oda kendi eğrisini görür, hiçbir zaman tek bir kişiyi değil.",
   "from10": "Grup sonuçları 10 kişi olunca açılır.",

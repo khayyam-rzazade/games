@@ -15,7 +15,7 @@
                                                             409 "full" at the 101st phone, 409 "closed" once closed or ended
      POST /room/:code/done        { key, game, bin }        { ok, state }; bin: the strip's bin index, null for game 9;
                                                             409 "closed" unless the key joined and the game is open (not yet revealed)
-     POST /room/:code/host        { host_key, action }      start | reveal (from 30 s after the game opened) | next | end | close;
+     POST /room/:code/host        { host_key, action }      start | reveal (from 30 s after the game opened, or once every phone is done) | next | end | close;
                                                             403 on a wrong key, 409 "step" | "early" | "ended" out of order
    state = { code, tag, step: lobby|play|reveal|ended, game, joined, closed, done, reveal_at, opened, charts, made, ends };
    charts[g] = { n, bins } for a revealed game with 10 phones or more, { n } below that and for game 9.
