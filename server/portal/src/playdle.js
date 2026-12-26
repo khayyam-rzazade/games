@@ -108,6 +108,11 @@ export const HUBS = [
     line: "A small directory of dle games, most of them playable on the site, with rules and tips for each.",
     tags: ["Rules and tips", "Favorites"],
     list: { how: "A form on the site.", link: "https://dlenow.com/submit/", label: "Submit a game" } },
+  /* 26 Dec 2026: SameRound asked by mail and was read (63 games, 32 of them one puzzle a day for everyone; each links to its maker's own site) */
+  { id: "sameround", name: "SameRound", url: "https://sameroundgames.com/", n: 63, unit: "games",
+    line: "Games to play with friends far apart: the same daily puzzle, a score to share or a live room, with reset times.",
+    tags: ["With friends", "Reset times", "Checked by hand"],
+    list: { how: "Free form, no account. Each game is checked by hand; higher places are not for sale.", link: "https://sameroundgames.com/for-creators/", label: "Submit a game" } },
   { id: "todaysdailies", name: "Today's Dailies", url: "https://todaysdailies.com/", n: 2560, unit: "games",
     line: "Daily games with their reset times in your own time zone, a lineup with streaks, and lists of games like each one.",
     tags: ["Reset times", "Streaks", "Games like"],

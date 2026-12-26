@@ -282,11 +282,13 @@ function drawAfter() {
     const cmp = data || {}, marks = [], add = (v, name, cls) => { if (isNum(v)) marks.push({ v, label: name + ' ' + Math.round(v), cls }); };
     add(g.whoMean, T('host.mean'), 'grp'); if (cmp.world) add(cmp.world.who_mean, T('host.world'), 'thin'); if (cmp.country && (!isNum(cmp.country.n) || cmp.country.n >= MIN_COUNTRY)) add(cmp.country.who_mean, cmp.country.name || countryName(cmp.country.code || cmp.country.iso) || T('res.country'), 'thin');
     pic = figure(g.who, marks); top.appendChild(pic.box);
+  } else {
+    /* under ten there is no picture: one key for every phone, lit when it has answered, and why (26 Dec 2026: the number stood under the bar at the foot, the screen looked empty) */
+    top.appendChild(el('div', 'hl-air')); const why = el('p', 'hl-lock ck-status', T('host.few', { n: fmt((rec && rec.people) || state.done || 0) })); why.setAttribute('role', 'status'); top.appendChild(why);
   }
-  if (state.charts) {
+  if (state.charts && !(g && g.few)) {
     const lowest = lowestOf(state.charts), group = groupNode(state.charts, { cmp: data && data.world ? { world: data.world, country: data.country || null } : null, big: true, mark: lowest, noCurve: true });
-    /* a group that is still too small has no bars, so nothing is said about them (24 Dec 2026: "Nothing weighs on your group" stood here) */
-    const lv = g.few ? null : leverCard(lowest, n), mv = movedCard(n);
+    const lv = leverCard(lowest, n), mv = movedCard(n);
     [mv, lv].filter(Boolean).forEach((c) => group.insertBefore(c, group.firstChild)); w.appendChild(group);
     if (!once.has('reveal' + n)) { once.add('reveal' + n); groupTimeline(group, []); }      /* once per round: the piles first, then card after card */
   }
@@ -300,7 +302,7 @@ function drawAfter() {
     wireDialogs(d); d.showModal();
   });
   foot([hist, closed], next && [next, 1]);
-  if (H) { if (pic) H.answers(g.who, -1, pic.hues); else H.hide(); }
+  if (H) { if (pic) H.answers(g.who, -1, pic.hues); else { const d = (rec && rec.people) || state.done || 0; H.wait(Math.max(state.joined || 0, d), d); } }
 }
 /* "Close the room" (and "Close now" on an open round), with the sure-sheet */
 function closeButton(label) {

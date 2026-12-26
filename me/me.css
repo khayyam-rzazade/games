@@ -319,6 +319,7 @@
 
 /* ---------- sheets (rise) and the language chip ---------- */
 dialog.me-sheet:not(.lg-sheet) { margin: auto auto max(12px, env(safe-area-inset-bottom, 0px)); width: min(100% - 24px, 30rem); }
+@media (min-width: 700px) { dialog.me-sheet:not(.lg-sheet) { margin: auto; } }          /* a computer: in the middle, as every other window of the site */
 dialog.me-sheet[open]:not(.lg-sheet) { animation: me-rise var(--m-base) var(--e-spring) both; }
 dialog.me-sheet[open]::backdrop { animation: me-fade var(--m-base) var(--e-out) both; }
 @keyframes me-rise { from { transform: translateY(100%); } to { transform: none; } }

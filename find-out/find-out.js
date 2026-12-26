@@ -1910,7 +1910,12 @@ function roomJoinCard(onState) {
   let shown = 0, lastGame = null;
   box.update = (s) => {
     act.textContent = '';
-    if (!s || s.step === 'ended') { head.classList.remove('fo-waiting'); head.textContent = ''; line.textContent = R.player_ended; roomLeave(); return; }
+    if (!s || s.step === 'ended') {
+      /* the room is over: one button takes the phone on, to the next game or to the portrait (26 Dec 2026: only the words and "Leave the room" stood here) */
+      head.hidden = leave.hidden = true; line.textContent = R.player_ended; roomLeave(); const nx = nextGame(null), onHome = document.getElementById('fo').dataset.page === 'home';
+      if (!onHome) { const a = el('a', 'btn solid fo-pop', nx ? U.carry_on : C.shared.see_portrait.replace(' ▶', '')); a.href = '../' + (nx ? SLUG[nx] : 'portrait') + '/'; act.appendChild(a); popOnce(a); }
+      return;
+    }
     /* the count of phones counts up on each change and pulses while the room waits for its host */
     countIn(head, `${R.joined} · ${R.here}`, 'n', s.joined, shown); shown = s.joined;
     head.classList.toggle('fo-waiting', s.step === 'lobby');
@@ -2086,9 +2091,11 @@ function roomHostPage(keys) {
     }
     if (s.step === 'ended') {
       if (!fresh) return;
-      w.innerHTML = `<div class="hl-fin hl-over"><div><h1 class="hl-qt">${esc(R.your_room)}</h1><p class="hl-sub">${esc(R.ended)}</p></div><div class="hl-air" data-grow></div><div class="hl-rest"><div class="hl-rows"></div></div></div>`;
+      const FIVE = [2, 5, 7, 4, 8], some = FIVE.some((n) => s.charts && s.charts[String(n)] && s.charts[String(n)].bins);     /* no game reached ten people: five times "opens at 10" says nothing */
+      w.innerHTML = some ? `<div class="hl-fin hl-over"><div><h1 class="hl-qt">${esc(R.your_room)}</h1><p class="hl-sub">${esc(R.ended)}</p></div><div class="hl-air" data-grow></div><div class="hl-rest"><div class="hl-rows"></div></div></div>`
+        : `<div class="hl-qq"><div class="hl-qh"><div><h1 class="hl-qt">${esc(R.your_room)}</h1><p class="hl-sub">${esc(R.ended)}</p></div></div><div class="hl-air"></div></div>`;
       const rows = w.querySelector('.hl-rows');
-      for (const n of [2, 5, 7, 4, 8]) { const ch = s.charts && s.charts[String(n)]; const row = el('div', 'fo-roombar'); row.appendChild(el('b', '', C.games[n].name)); const t = ch && ch.bins ? roomTop(n, ch) : null; row.appendChild(el('span', '', t ? C.games[n].bands[t.band].name : R.opens_at.replace('{n}', fmt(ch ? ch.n : 0)))); if (t) row.appendChild(roomBandBar(n, ch)); rows.appendChild(row); }
+      if (some) for (const n of FIVE) { const ch = s.charts && s.charts[String(n)]; const row = el('div', 'fo-roombar'); row.appendChild(el('b', '', C.games[n].name)); const t = ch && ch.bins ? roomTop(n, ch) : null; row.appendChild(el('span', '', t ? C.games[n].bands[t.band].name : R.opens_at.replace('{n}', fmt(ch ? ch.n : 0)))); if (t) row.appendChild(roomBandBar(n, ch)); rows.appendChild(row); }
       say.textContent = ''; button(R.another, () => { forget(); location.href = './'; });
       if (H) { if (s.joined) H.rest(s.joined); else H.hide(); }
       if (stop) { stop(); stop = null; }
@@ -2122,5 +2129,5 @@ function roomHostPage(keys) {
     if (n < 9) button(R.next_game, () => host('next')); else button(R.end, () => host('end'));
   }
   draw();
-  stop = roomWatch(keys.code, (s) => { if (!s) { forget(); state = { step: 'ended', charts: {} }; draw(); return; } const changed = JSON.stringify(s) !== JSON.stringify(state); state = s; if (changed) draw(); }, 2000);
+  stop = roomWatch(keys.code, (s) => { if (!s) { forget(); if (!state) { location.replace('./'); return; } state = { step: 'ended', charts: {} }; draw(); return; }      /* a room of days ago is gone: straight to a new one */ const changed = JSON.stringify(s) !== JSON.stringify(state); state = s; if (changed) draw(); }, 2000);
 }

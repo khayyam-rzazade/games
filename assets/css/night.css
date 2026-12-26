@@ -239,3 +239,8 @@ body.hl-page[data-g].nt-game { --c: color-mix(in srgb, var(--k), #fff 36%); --on
 }
 @media (min-width: 900px) { body.hl-page.me-wide .wrap.me-main { box-sizing: border-box; width: min(1180px, calc(100vw - 96px)); max-width: none; padding-left: 0; padding-right: 0; } }
 @media (min-width: 1300px) { .hl-page .me-home, .hl-page .me-home > .me-leave { grid-template-columns: repeat(3, minmax(0, 1fr)); } .hl-page .me-home > .me-prevsec { grid-column: span 1; } }
+/* 26 Dec 2026, after a walk on the live site: the bar and the page under it share their edges, two cards never touch, "Leave the room" is a button */
+@media (min-width: 900px) { .hl-page:not(.hl-screen) .ck-main:has(.ck-hround, .ck-toplink):not(:has(.ck-result, .ck-group)) { box-sizing: border-box; width: min(1180px, calc(100vw - 96px)); max-width: none; padding-left: 0; padding-right: 0; } body.hl-page:has(.ck-docmain) .bar { width: min(948px, calc(100vw - 96px)); } }
+@media (min-width: 600px) and (max-width: 899px) { body.hl-page:has(.ck-docmain) .bar { box-sizing: border-box; max-width: 980px; } }
+.hl-page .ck-room .ck-card + .ck-group { margin-top: 16px; }
+.hl-page .fo-roombox .fo-help-btn { min-height: 44px; margin-top: 12px; padding: 0 18px; border-radius: 99px; background: rgba(255,255,255,.1); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); color: #F3F4FF; font-size: .95rem; font-weight: 700; text-decoration: none; } .hl-page .fo-roombox [hidden] { display: none; }

@@ -67,7 +67,7 @@ for (const view of VIEWS) for (const scheme of ['light', 'dark']) {
   await shot(page, `${tag}-play6`);
   /* reveal below 10: count only */
   await page.click('#ck-reveal');
-  await page.waitForSelector('.ck-fewbox', { timeout: 8000 });
+  await page.waitForFunction((want) => document.querySelector('.hl-qq > .hl-lock')?.textContent === want, W('host.few', { n: 6 }), { timeout: 8000 });
   ok(!(await page.$('.ck-curve, .hl-hist')), `${tag} no curve under 10`);
   ok(!(await page.$('.ck-lever')), `${tag} nothing said about what weighs under 10`);
   await shot(page, `${tag}-reveal-few`);

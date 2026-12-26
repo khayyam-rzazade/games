@@ -208,15 +208,11 @@ test("F6. the home's first three: the name and the game of the day's coin in the
 });
 
 /* ==== F7 ==== */
-test("F7. Logicers' own: their one line, as each language's home says it; their drawing in the inside bar", async () => {
-  if (fs.existsSync(path.join(REPO, "index.html")) && fs.existsSync(path.join(REPO, "same-energy")))
+test("F7. Logicers' own: their one line, as Logicers says it in each language; their drawing in the inside bar", async () => {
+  if (fs.existsSync(path.join(REPO, "assets/lang/es.js")))      // the homes and the page of all games show the names alone (26 Dec 2026): the line is read where the site keeps it
     for (const l of LG_LANGS) {
-      const home = read((l === "en" ? "" : l + "/") + "index.html");
-      for (const g of LG_GAMES) {
-        const card = new RegExp(`<a class="tile"[^>]*href="[^"]*/?${g.path}[^"]*"[^>]*>[\\s\\S]*?</a>`).exec(home);      // the sheet of all games: the box on its wall (24 Dec 2026) has the name alone
-        const said = /<span class="short"[^>]*>([^<]*)</.exec(card[0])[1].replace(/&nbsp;/g, " ").replace(/&#39;|&#x27;/g, "'").replace(/&amp;/g, "&").trim();
-        assert.equal(LG_LINES[l][g.key], said, l + " " + g.key);
-      }
+      const box = { window: {} }; vm.runInNewContext(read("assets/lang/" + l + ".js"), box);
+      for (const g of LG_GAMES) assert.equal(LG_LINES[l][g.key], box.window.LG_DICT["game." + g.key + ".pitch"], l + " " + g.key);
     }
   const e = await setup(3);
   const card = (t, k) => (new RegExp(`<li class="tile [^"]*tile-lg gc" data-game="lg-${k}-[\\s\\S]*?</li>`).exec(t) || [""])[0];

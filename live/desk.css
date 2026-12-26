@@ -89,6 +89,7 @@ textarea.dk-field { min-height: 132px; resize: vertical; line-height: 1.4; }
    :has() shows all three, one after the other: longer, never empty. The huge scroll margin keeps the page
    at its top when a language is picked, so the switch stays in sight. */
 .dk-read { max-width: 44rem; margin: 0 auto; padding: 0 var(--pad) 48px; }
+.dk-page:has(.dk-read) .bar { box-sizing: border-box; max-width: 44rem; padding-left: var(--pad); padding-right: var(--pad); }          /* the bar stands over the text */
 .dk-terms article { scroll-margin-top: 100vh; }
 @supports selector(:has(a)) {
   .dk-terms article { display: none; }

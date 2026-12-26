@@ -69,7 +69,11 @@ for (const lang of ['en', 'it', 'es', 'fr', 'pt', 'tr']) {
   await h.page.waitForFunction(() => document.body.dataset.ph === 'reveal'); ok(await h.page.isVisible('.hl-rc'), `${lang} the code at the reveal too`); await shot(h.page, `${lang}-reveal-d`);
   await h.page.click('.live-host-alt'); await h.page.waitForSelector('#dlg-end[open]');
   ok((await h.page.textContent('#dlg-end .actions [data-close]')) === W.end_no && (await h.page.textContent('#dlg-end .close')) === '×', `${lang} the sure-sheet's buttons`); await h.page.click('#end-yes');
-  await h.page.waitForFunction((t) => (document.querySelector('.hl-over .hl-sub') || {}).textContent === t, W.ended); ok(!(await h.page.isVisible('.hl-rc')), `${lang} an ended room asks nobody in`);
+  await h.page.waitForFunction((t) => (document.querySelector('.fo-host .hl-sub') || {}).textContent === t, W.ended); ok(!(await h.page.$('.hl-rows')), `${lang} no list of "opens at 10" when no game reached ten`); await h.page.waitForTimeout(500); await shot(h.page, `${lang}-ended-d`); ok(!(await h.page.isVisible('.hl-rc')), `${lang} an ended room asks nobody in`);
+  /* the phone goes on with one button (26 Dec 2026), and a host who comes back days later finds the page for a new room */
+  const on = '.fo-roombox .fo-actions a.btn.solid'; await q.page.waitForSelector('.fo-roombox .fo-help-btn', { state: 'hidden', timeout: 9000 }).then(() => q.page.waitForSelector(on, { timeout: 2000 })).then(() => ok(true), () => ok(false, `${lang} a button after the room has ended`));
+  ok(/^\.\.\/[a-z]+\/$/.test(await q.page.$eval(on, (a) => a.getAttribute('href'))) && !(await q.page.isVisible('.fo-roombox .fo-help-btn')) && !(await q.page.isVisible('.fo-roombox > b')), `${lang} one way on, nothing to leave`); await shot(q.page, `${lang}-ended-m`);
+  ahead += 26 * 3600e3; await h.page.reload(); await h.page.waitForSelector('.fo-roomjoin input', { timeout: 9000 }).then(() => ok(true), () => ok(false, `${lang} a room that is gone opens the page for a new one`));
   for (const x of [p, h, q]) { ok(!x.errors.length, `${lang} ${x.errors}`); await x.ctx.close(); }
 }
 await browser.close(); api.close(); site.close();

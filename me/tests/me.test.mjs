@@ -482,7 +482,7 @@ if (group('flows')) {
 
   /* ---- the modules are missing: the page fails calmly ---- */
   p = await phone({ stats: clone(MOCK), code: 'river-blue-cat-42' });
-  await p.page.route('**/assets/js/me-stats.js', (r) => r.fulfill({ status: 404, body: 'no' }));
+  await p.page.route('**/assets/js/me-stats.js*', (r) => r.fulfill({ status: 404, body: 'no' }));
   await p.page.goto(srv.url + '/me/'); await p.page.waitForFunction(() => document.documentElement.dataset.ready); await settle(p.page);
   check('stats module missing: "That did not work", and a way back', (await p.page.locator('.me-msg.bad').innerText()) === W('en', 'err.generic') && (await p.page.getByRole('link', { name: 'Back' }).getAttribute('href')) === '../');
   await p.close();

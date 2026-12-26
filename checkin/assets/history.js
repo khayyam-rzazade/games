@@ -27,10 +27,12 @@ async function load(k) {
   const back = el('a', 'ck-link ck-toplink', '‹ ' + T('history.back')); keyLink(back, new URL('host/', ROOT).href, k); w.appendChild(back);
   w.appendChild(el('h1', 'ck-title', T('history.title')));
   if (!list.length) { w.appendChild(el('p', 'ck-lede', T('history.empty'))); mount(w); return; }
-  const c0 = el('section', 'ck-card');
-  c0.appendChild(el('h2', '', T('history.trend_h')));
-  c0.appendChild(trend(list));
-  w.appendChild(c0);
+  if (list.some((rd) => typeof rd.who_mean === 'number')) {          /* no round of ten yet: nothing to draw */
+    const c0 = el('section', 'ck-card');
+    c0.appendChild(el('h2', '', T('history.trend_h')));
+    c0.appendChild(trend(list));
+    w.appendChild(c0);
+  }
   const newest = list[list.length - 1].n;
   let nth = 0;
   for (const rd of list.slice().reverse()) {

@@ -31,14 +31,14 @@ test("12 games in each of the six languages; ids, families, kinds; the row a lan
   assert.equal(LOGICERS.find((g) => g.id === "lg-altitude-tr").url, "https://logicers.com/altitude/?lang=tr");
 });
 
-test("every address is a page of the repository, and the homes still list these games under these names", { skip: !inRepo && "not inside ~/games" }, () => {
+test("every address is a page of the repository, and the page of all games still lists them under these names", { skip: !inRepo && "not inside ~/games" }, () => {
   for (const g of LOGICERS) {
     const p = new URL(g.url).pathname.replace(/^\//, "");
     assert.ok(fs.existsSync(path.join(REPO, p, "index.html")), g.id + ": " + p + "index.html");
   }
   for (const lang of LG_LANGS) {
-    const home = fs.readFileSync(path.join(REPO, lang === "en" ? "" : lang, "index.html"), "utf8");
-    for (const g of LOGICERS.filter((x) => x.lang === lang)) assert.ok(home.includes(">" + g.name + "</h3>"), lang + " home names " + g.name);
+    const page = fs.readFileSync(path.join(REPO, lang === "en" ? "" : lang, "games/index.html"), "utf8");
+    for (const g of LOGICERS.filter((x) => x.lang === lang)) assert.ok(page.includes(">" + g.name + "</b>"), lang + " page of all games names " + g.name);
   }
 });
 

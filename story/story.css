@@ -6,6 +6,7 @@
 [data-g="story"] { --c: #B9C3EE; --tint: #101428; --ca: #B9C3EE; --cb: #FFB36B; }
 
 .st { max-width: 34rem; padding-top: 4px; padding-bottom: 32px; }
+@media (min-width: 560px) and (max-width: 899px) { body[data-g="story"] .bar { box-sizing: border-box; max-width: 34rem; } }
 .st-view { display: flex; flex-direction: column; gap: 14px; }
 .st-in { animation: st-in .28s ease-out both; }
 @keyframes st-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
