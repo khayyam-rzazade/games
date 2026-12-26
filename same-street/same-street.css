@@ -134,21 +134,19 @@ dialog.ss-zoom { width: min(100% - 16px, 42rem); max-height: min(100% - 16px, 52
 .ss-zoom .quiet { margin-top: 8px; padding: 0 6px; }
 
 /* ---------- night ---------- */
-@media (prefers-color-scheme: dark) {
-  body[data-g="street"] .panel { background: rgba(255, 255, 255, .045); box-shadow: inset 0 0 0 1px var(--line); }
-  body[data-g="street"] .panel.revealed { background: #0D1022; box-shadow: inset 0 0 0 1px var(--c); }
-  body[data-g="street"] .panel.revealed { background: linear-gradient(180deg, color-mix(in srgb, var(--c) 20%, #0D1022), #0D1022 78%); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 45%, transparent), 0 0 44px color-mix(in srgb, var(--c) 16%, transparent); }
-  .ss-house.on { filter: drop-shadow(0 0 4px var(--c)); }
-  .ss-road { background: rgba(255, 255, 255, .12); }
-  .panel.revealed .ss-house { opacity: 0.18; }
-  .panel.revealed .ss-house.real { color: var(--c); filter: drop-shadow(0 0 4px var(--c)); }
-  .panel.revealed .ss-road { background: rgba(255, 255, 255, .14); }
-  .ss-tag.real { background: var(--c); color: #0A0C1A; }
-  .ss-stem.real { background: var(--c); }
-  .panel.revealed .ss-ends, .panel.revealed .ss-ends span { color: var(--soft); }
-  .panel.revealed .ss-count::before { color: var(--soft); }
-  .ss-zoom .close { background: rgba(8, 10, 21, .7); box-shadow: inset 0 0 0 1px var(--line); }
-}
+body[data-g="street"] .panel { background: rgba(255, 255, 255, .045); box-shadow: inset 0 0 0 1px var(--line); }
+body[data-g="street"] .panel.revealed { background: #0D1022; box-shadow: inset 0 0 0 1px var(--c); }
+body[data-g="street"] .panel.revealed { background: linear-gradient(180deg, color-mix(in srgb, var(--c) 20%, #0D1022), #0D1022 78%); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 45%, transparent), 0 0 44px color-mix(in srgb, var(--c) 16%, transparent); }
+.ss-house.on { filter: drop-shadow(0 0 4px var(--c)); }
+.ss-road { background: rgba(255, 255, 255, .12); }
+.panel.revealed .ss-house { opacity: 0.18; }
+.panel.revealed .ss-house.real { color: var(--c); filter: drop-shadow(0 0 4px var(--c)); }
+.panel.revealed .ss-road { background: rgba(255, 255, 255, .14); }
+.ss-tag.real { background: var(--c); color: #0A0C1A; }
+.ss-stem.real { background: var(--c); }
+.panel.revealed .ss-ends, .panel.revealed .ss-ends span { color: var(--soft); }
+.panel.revealed .ss-count::before { color: var(--soft); }
+.ss-zoom .close { background: rgba(8, 10, 21, .7); box-shadow: inset 0 0 0 1px var(--line); }
 
 @media (max-width: 21.9rem) {
   .ss-q { font-size: 1.1rem; letter-spacing: -0.035em; }

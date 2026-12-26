@@ -16,18 +16,16 @@
   --cloud: rgba(255, 255, 255, .8); --ridge: rgba(79, 107, 128, .22);
   --kh: clamp(42px, 6.6svh, 54px);                /* key height */
 }
-@media (prefers-color-scheme: dark) {
-  [data-g="altitude"] { --c: #A9C6DA; --tint: #0E1821; }
-  :root {
-    --hit: #2BA866;  --on-hit: #fff;
-    --near: #D2A21C; --on-near: #15172B;
-    --none: #3A4062; --on-none: #E8EAFF;
-    --tile-line: rgba(255, 255, 255, .20);
-    --flag: #FFB23F;
-    --warm: #FFB23F;
-    --sky-lo: #080A15; --sky-hi: #21436B;
-    --cloud: rgba(170, 205, 245, .13); --ridge: rgba(169, 198, 218, .12);
-  }
+[data-g="altitude"] { --c: #A9C6DA; --tint: #0E1821; }
+:root {
+  --hit: #2BA866;  --on-hit: #fff;
+  --near: #D2A21C; --on-near: #15172B;
+  --none: #3A4062; --on-none: #E8EAFF;
+  --tile-line: rgba(255, 255, 255, .20);
+  --flag: #FFB23F;
+  --warm: #FFB23F;
+  --sky-lo: #080A15; --sky-hi: #21436B;
+  --cloud: rgba(170, 205, 245, .13); --ridge: rgba(169, 198, 218, .12);
 }
 
 /* ---------- the sky: it rises with the climb (--alt, 0 at the foot, 1 at the summit) and gets lighter ---------- */
@@ -223,12 +221,10 @@
 .k.g { background: var(--hit); color: var(--on-hit); box-shadow: none; }
 .k.y { background: var(--near); color: var(--on-near); box-shadow: none; }
 .k.x { background: var(--none); color: var(--on-none); box-shadow: none; opacity: .75; }
-@media (prefers-color-scheme: dark) {
-  .k { box-shadow: inset 0 0 0 1px var(--line); background: rgba(255, 255, 255, .07); }
-  .k.enter { background: var(--c); box-shadow: 0 0 22px color-mix(in srgb, var(--c) 30%, transparent); }
-  .k.g, .k.y, .k.x { box-shadow: none; }
-  .toast { background: var(--ink); color: #0A0C1A; }
-}
+.k { box-shadow: inset 0 0 0 1px var(--line); background: rgba(255, 255, 255, .07); }
+.k.enter { background: var(--c); box-shadow: 0 0 22px color-mix(in srgb, var(--c) 30%, transparent); }
+.k.g, .k.y, .k.x { box-shadow: none; }
+.toast { background: var(--ink); color: #0A0C1A; }
 .kb[hidden] { display: none; }
 
 .endstrip { margin-top: 12px; }

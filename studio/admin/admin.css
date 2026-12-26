@@ -2,16 +2,14 @@
    variable when there is one (--bg, --card, --ink, --soft, --line, --c, --r, --text, --display) and a fallback of the
    same look when there is not, so the page reads right with or without it. */
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
   --f-bg: #F3F4F9; --f-card: #ffffff; --f-ink: #15172B; --f-soft: #5D6279; --f-line: #E4E6EF; --f-c: #2D4FC4;
   --f-ok: #0D7D73; --f-warn: #8A5A0B; --f-bad: #B3261E; --f-wash: #EEF0F8;
   --f-shadow: 0 1px 2px rgba(21, 23, 43, .05), 0 10px 28px rgba(21, 23, 43, .07);
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --f-bg: #080A15; --f-card: #12152A; --f-ink: #EEF0FF; --f-soft: #A3A9CB; --f-line: rgba(255, 255, 255, .14); --f-c: #7FA5FF;
-    --f-ok: #5FD3C4; --f-warn: #FFC76A; --f-bad: #FF8A80; --f-wash: #1A1E38; --f-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1);
-  }
+:root {
+  --f-bg: #080A15; --f-card: #12152A; --f-ink: #EEF0FF; --f-soft: #A3A9CB; --f-line: rgba(255, 255, 255, .14); --f-c: #7FA5FF;
+  --f-ok: #5FD3C4; --f-warn: #FFC76A; --f-bad: #FF8A80; --f-wash: #1A1E38; --f-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1);
 }
 .qa-page {
   --q-bg: var(--bg, var(--f-bg)); --q-card: var(--card, var(--f-card)); --q-ink: var(--ink, var(--f-ink)); --q-soft: var(--soft, var(--f-soft));
@@ -44,7 +42,7 @@
 .qa-btn { height: 48px; padding: 0 20px; }
 .qa-mini { min-height: 40px; padding: 0 14px; font-size: 0.92rem; }
 .qa-solid { background: var(--q-c); border-color: var(--q-c); color: #fff; }
-@media (prefers-color-scheme: dark) { .qa-solid { color: #0B0E1F; } }
+.qa-solid { color: #0B0E1F; }
 .qa-btn:focus-visible, .qa-mini:focus-visible, .qa-act:focus-visible, .qa-seg button:focus-visible, .qa-link:focus-visible, .qa-mark:focus-visible { outline: 3px solid var(--q-c); outline-offset: 2px; }
 button:disabled { opacity: .5; cursor: default; }
 
@@ -85,7 +83,7 @@ button:disabled { opacity: .5; cursor: default; }
 .qa-act { min-height: 44px; padding: 0 16px; font-size: 0.92rem; }
 .qa-act.qa-danger { color: var(--f-bad); border-color: currentColor; background: transparent; }
 .qa-act.qa-danger.sure { background: var(--f-bad); border-color: var(--f-bad); color: #fff; }
-@media (prefers-color-scheme: dark) { .qa-act.qa-danger.sure { color: #1B0A09; } }
+.qa-act.qa-danger.sure { color: #1B0A09; }
 @media (max-width: 420px) {
   .qa-keyrow { flex-direction: column; }
   .qa-btn { width: 100%; }
@@ -127,7 +125,7 @@ a.qa-title:hover { text-decoration: underline; text-underline-offset: 4px; text-
 .qa-sec-h { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-family: var(--q-display); font-weight: 800; font-size: 1rem; letter-spacing: -0.01em; }
 .qa-n { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 99px; background: var(--f-wash); display: inline-grid; place-items: center; font-family: var(--q-font); font-size: 0.78rem; font-weight: 800; color: var(--q-soft); }
 .qa-new-dot { display: inline-block; margin-left: 6px; padding: 0 7px; border-radius: 99px; background: var(--q-c); color: #fff; font: 800 0.68rem/1.6 var(--q-font); letter-spacing: .04em; text-transform: uppercase; vertical-align: 2px; }
-@media (prefers-color-scheme: dark) { .qa-new-dot { color: #0B0E1F; } }
+.qa-new-dot { color: #0B0E1F; }
 .qa-fresh { margin-top: 14px; padding: 12px 14px; border: 0; border-radius: 16px; background: color-mix(in srgb, var(--q-c) 9%, var(--q-card)); }
 .qa-fresh .qa-sec-h { color: var(--q-c); }
 .qa-fresh-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 0.94rem; overflow-wrap: anywhere; }

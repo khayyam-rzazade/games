@@ -31,16 +31,14 @@
   --col: 30rem;
   --pad: max(18px, env(safe-area-inset-left, 0px));
   --reserve: 20.6rem;   /* height of everything on the play screen except the crowd */
-  color-scheme: light dark;
+  color-scheme: dark;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #000000;
-    --ink: #ffffff;
-    --soft: #a3a3ad;
-    --idle: #34343c;
-    --rule: #26262c;
-  }
+:root {
+  --paper: #000000;
+  --ink: #ffffff;
+  --soft: #a3a3ad;
+  --idle: #34343c;
+  --rule: #26262c;
 }
 
 *, *::before, *::after { box-sizing: border-box; }

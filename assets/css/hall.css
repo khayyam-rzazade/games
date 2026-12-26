@@ -109,7 +109,7 @@ html:has(body.hl-page) { background: #080A15; }
   .hl-page #v-setup > .live-card { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(320px, 1fr); gap: 22px 40px; align-items: start; } .hl-page #v-setup h1 { grid-column: 1 / -1; } .hl-page #v-setup .hs-sets { margin: 0; gap: 14px; } .hl-page .hs-set { grid-template-columns: auto minmax(0, 1fr); align-items: center; align-content: center; gap: 16px; padding: 18px; min-height: 104px; } .hl-page .hs-set svg { width: 60px; height: 60px; } .hl-page .hs-set b { font-size: 1.35rem; }
   .hl-rows { margin: 0; padding: 12px 24px 24px; border-radius: 28px; background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
 }
-@media (prefers-color-scheme: light) { .hl-page .onward-next { color: #fff; } } .hl-page .onward { background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); } .hl-page .onward-all { background: rgba(255,255,255,.08); border: 0; padding: 11px 18px 11px 16px; }
+ .hl-page .onward { background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); } .hl-page .onward-all { background: rgba(255,255,255,.08); border: 0; padding: 11px 18px 11px 16px; }
 .hl-page .live-noteart { display: grid; justify-items: center; }
 
 /* ---- the rooms that are not a quiz: Find out about yourself, the Check-in ---- */

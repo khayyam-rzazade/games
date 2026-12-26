@@ -3000,7 +3000,7 @@
         st.textContent = ".chip.me-chip{--mc:#5B3FC4;color:var(--mc);text-decoration:none}" +
           ".chip.me-chip svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}" +
           ".chip.me-chip.on{background:var(--mc);color:#fff;box-shadow:none}.chip.me-chip.on svg{fill:currentColor;stroke:none}" +
-          "@media (prefers-color-scheme:dark){.chip.me-chip{--mc:#B7A4FF}.chip.me-chip.on{color:#15102E}}" +
+          ".chip.me-chip{--mc:#B7A4FF}.chip.me-chip.on{color:#15102E}" +
           "@media (max-width:460px){.chip.me-chip svg{width:18px;height:18px}}" +
           ".site-bar.me-tight .logo .word{display:none}.bar.me-tight a.wordmark{gap:0;font-size:0}";
         document.head.appendChild(st);

@@ -7,9 +7,7 @@
    game (like Who Was Closer and Rooms): a report is about a game, not part of it. */
 
 body.dk-page { --c: #3A3F5C; --tint: #ECEEF6; }
-@media (prefers-color-scheme: dark) {
-  body.dk-page { --c: #AEB6DA; --tint: #141728; }
-}
+body.dk-page { --c: #AEB6DA; --tint: #141728; }
 body.dk-page { min-height: 100vh; min-height: 100svh; }
 .dk-main { padding-bottom: 36px; }
 
@@ -23,9 +21,7 @@ body.dk-page { min-height: 100vh; min-height: 100svh; }
 .dk-small { color: var(--soft); font-size: .88rem; line-height: 1.4; margin-top: 12px; }
 .dk-small a { color: inherit; text-underline-offset: 3px; }
 .dk-note { margin-top: 14px; padding: 0 6px; }
-@media (prefers-color-scheme: dark) {
-  .dk-card { background: rgba(255, 255, 255, .055); box-shadow: inset 0 0 0 1px var(--line); }
-}
+.dk-card { background: rgba(255, 255, 255, .055); box-shadow: inset 0 0 0 1px var(--line); }
 
 /* the switch between English, Italiano and Türkçe: each language in its own name */
 .dk-langs { display: inline-flex; flex-wrap: wrap; gap: 3px; padding: 3px; margin-top: 8px; background: var(--card); border-radius: 13px; box-shadow: var(--shadow); max-width: 100%; }
@@ -35,9 +31,7 @@ body.dk-page { min-height: 100vh; min-height: 100svh; }
 /* a small flag before each language (Khayyam, 15 Oct 2026: "for the language sections: small flags are important") */
 .dk-langs a, .dk-langs button { display: inline-flex; align-items: center; gap: 7px; }
 .dk-flag { flex: none; width: 20px; height: 14px; border-radius: 3px; overflow: hidden; box-shadow: 0 0 0 1px rgba(21, 23, 43, .14); }
-@media (prefers-color-scheme: dark) {
-  .dk-langs { background: rgba(255, 255, 255, .055); box-shadow: inset 0 0 0 1px var(--line); }
-}
+.dk-langs { background: rgba(255, 255, 255, .055); box-shadow: inset 0 0 0 1px var(--line); }
 
 /* "If someone's life or safety is in danger, call 112 first.": a quiet box, never an alarm colour */
 .dk-danger { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 11px 14px; border-radius: 16px; background: var(--tint); font-weight: 700; line-height: 1.3; }
@@ -75,10 +69,8 @@ textarea.dk-field { min-height: 132px; resize: vertical; line-height: 1.4; }
 .dk-send[disabled] { opacity: .5; cursor: default; }
 .dk-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .dk-btns .btn { flex: 1 1 auto; }
-@media (prefers-color-scheme: dark) {
-  .dk-why, .dk-field { background: transparent; }
-  .dk-why[aria-checked="true"] { background: var(--tint); }
-}
+.dk-why, .dk-field { background: transparent; }
+.dk-why[aria-checked="true"] { background: var(--tint); }
 
 /* the page's own drawings take their colours from classes: a CSS variable in an SVG attribute is not read
    by every browser (the same lesson as live.css) */
@@ -246,18 +238,16 @@ select.dk-mini { padding-right: 12px; }
   .dk-cols.dk-with-game { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .dk-cols.dk-with-game .dk-gamecol { order: 2; position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; border-radius: 22px; }
 }
-@media (prefers-color-scheme: dark) {
-  .dk-rep, .dk-gamecard, .dk-stat, .dk-table { background: rgba(255, 255, 255, .055); box-shadow: inset 0 0 0 1px var(--line); }
-  .dk-rep.dk-new { box-shadow: none; }
-  .dk-rep.dk-open { box-shadow: 0 0 0 3px var(--c); }
-  .dk-mini { background: transparent; }
-  .dk-mini.dk-strong { background: var(--c); }
-  .dk-closer, .dk-stopbox, .dk-decided { background: rgba(255, 255, 255, .04); }
-  .dk-preview, .dk-seg { background: rgba(255, 255, 255, .06); }
-  .dk-wayback { background: #13291F; }
-  .dk-sw-indigo { background: #D2D3FF; } .dk-sw-blue { background: #7FA5FF; } .dk-sw-teal { background: #3FE0C6; } .dk-sw-red { background: #FF8468; }
-  .dk-sw-pink { background: #FF86BF; } .dk-sw-green { background: #63E6A0; } .dk-sw-orange { background: #E08600; } .dk-sw-slate { background: #AEB6DA; }
-}
+.dk-rep, .dk-gamecard, .dk-stat, .dk-table { background: rgba(255, 255, 255, .055); box-shadow: inset 0 0 0 1px var(--line); }
+.dk-rep.dk-new { box-shadow: none; }
+.dk-rep.dk-open { box-shadow: 0 0 0 3px var(--c); }
+.dk-mini { background: transparent; }
+.dk-mini.dk-strong { background: var(--c); }
+.dk-closer, .dk-stopbox, .dk-decided { background: rgba(255, 255, 255, .04); }
+.dk-preview, .dk-seg { background: rgba(255, 255, 255, .06); }
+.dk-wayback { background: #13291F; }
+.dk-sw-indigo { background: #D2D3FF; } .dk-sw-blue { background: #7FA5FF; } .dk-sw-teal { background: #3FE0C6; } .dk-sw-red { background: #FF8468; }
+.dk-sw-pink { background: #FF86BF; } .dk-sw-green { background: #63E6A0; } .dk-sw-orange { background: #E08600; } .dk-sw-slate { background: #AEB6DA; }
 @media (max-width: 420px) {
   .dk-h1 { font-size: 1.62rem; }
   .dk-look .dk-field { width: 8.6rem; }

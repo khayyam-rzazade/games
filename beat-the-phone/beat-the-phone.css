@@ -158,29 +158,27 @@ html, body { overscroll-behavior-y: none; }
 #dlg-restart .actions .btn { flex: 1 1 auto; }
 
 /* ---------- dark ---------- */
-@media (prefers-color-scheme: dark) {
-  .b-friend, .b-players, .b-ans, .b-say, .b-trip, .b-ask { background: rgba(255, 255, 255, .055); box-shadow: inset 0 0 0 1px var(--line); }
-  .b-ask[disabled] { background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
-  .b-step { background: rgba(255, 255, 255, .08); }
-  .b-names-btn { color: #0A0C1A; }
-  .b-q { background: linear-gradient(180deg, color-mix(in srgb, var(--c) 26%, #0D1022), #0D1022 92%); color: var(--ink); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 50%, transparent), 0 0 36px color-mix(in srgb, var(--c) 14%, transparent); }
-  .b-q .b-head { color: #fff; }
-  .b-dot { background: var(--bg); }
-  .b-dot.now { background: var(--bg); box-shadow: inset 0 0 0 4px var(--c), 0 0 12px color-mix(in srgb, var(--c) 45%, transparent); }
-  .b-heart.lost path { stroke: var(--miss); }
-  .b-ans.on { background: var(--c); color: #0A0C1A; box-shadow: 0 0 18px color-mix(in srgb, var(--c) 40%, transparent); }
-  .b-ans.right { background: color-mix(in srgb, var(--c) 18%, #12152A); color: var(--ink); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 60%, transparent); }
-  .b-ans.wrong { background: var(--miss); color: #15172B; }
-  .b-name-field { background: rgba(255, 255, 255, .06); }
-  .b-jr.now .b-jr-n { background: transparent; }
-  .b-hand { background: linear-gradient(180deg, color-mix(in srgb, var(--c) 30%, #0D1022), #0D1022 94%); color: var(--ink); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 55%, transparent), 0 0 40px color-mix(in srgb, var(--c) 16%, transparent); }
-  .b-hand-name { color: #fff; }
-  .b-hand-res { background: rgba(255, 255, 255, .07); }
-  .b-hand-ok { color: var(--c); }
-  .b-hand-ico { color: var(--c); }
-  .b-hand-go { background: var(--c); color: #0A0C1A; box-shadow: 0 0 22px color-mix(in srgb, var(--c) 35%, transparent); }
-  .b-hand-go:focus-visible { outline-color: var(--c); }
-}
+.b-friend, .b-players, .b-ans, .b-say, .b-trip, .b-ask { background: rgba(255, 255, 255, .055); box-shadow: inset 0 0 0 1px var(--line); }
+.b-ask[disabled] { background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
+.b-step { background: rgba(255, 255, 255, .08); }
+.b-names-btn { color: #0A0C1A; }
+.b-q { background: linear-gradient(180deg, color-mix(in srgb, var(--c) 26%, #0D1022), #0D1022 92%); color: var(--ink); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 50%, transparent), 0 0 36px color-mix(in srgb, var(--c) 14%, transparent); }
+.b-q .b-head { color: #fff; }
+.b-dot { background: var(--bg); }
+.b-dot.now { background: var(--bg); box-shadow: inset 0 0 0 4px var(--c), 0 0 12px color-mix(in srgb, var(--c) 45%, transparent); }
+.b-heart.lost path { stroke: var(--miss); }
+.b-ans.on { background: var(--c); color: #0A0C1A; box-shadow: 0 0 18px color-mix(in srgb, var(--c) 40%, transparent); }
+.b-ans.right { background: color-mix(in srgb, var(--c) 18%, #12152A); color: var(--ink); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 60%, transparent); }
+.b-ans.wrong { background: var(--miss); color: #15172B; }
+.b-name-field { background: rgba(255, 255, 255, .06); }
+.b-jr.now .b-jr-n { background: transparent; }
+.b-hand { background: linear-gradient(180deg, color-mix(in srgb, var(--c) 30%, #0D1022), #0D1022 94%); color: var(--ink); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 55%, transparent), 0 0 40px color-mix(in srgb, var(--c) 16%, transparent); }
+.b-hand-name { color: #fff; }
+.b-hand-res { background: rgba(255, 255, 255, .07); }
+.b-hand-ok { color: var(--c); }
+.b-hand-ico { color: var(--c); }
+.b-hand-go { background: var(--c); color: #0A0C1A; box-shadow: 0 0 22px color-mix(in srgb, var(--c) 35%, transparent); }
+.b-hand-go:focus-visible { outline-color: var(--c); }
 
 /* ---------- small and short screens: a little tighter, so that nothing scrolls ---------- */
 @media (max-height: 37.5rem) {

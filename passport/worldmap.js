@@ -89,7 +89,7 @@
   var CSS =
     ".wm{display:block;width:100%;height:auto;overflow:hidden;background:var(--wm-sea,transparent)}" +
     ".wm-land{fill:var(--wm-land,#DDE3F0);stroke:var(--wm-coast,#B9C2DA);stroke-width:.7;stroke-linejoin:round;vector-effect:non-scaling-stroke}" +
-    "@media (prefers-color-scheme:dark){.wm-land{fill:var(--wm-land,#1B2040);stroke:var(--wm-coast,#343C69)}}";
+    ".wm-land{fill:var(--wm-land,#1B2040);stroke:var(--wm-coast,#343C69)}";
   function css() {
     if (typeof document === "undefined" || document.getElementById("wm-css")) return;
     var st = document.createElement("style");

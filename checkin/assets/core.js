@@ -414,22 +414,25 @@ export function smallPrint() {
 export function kicker(item) { return item.kick ? T(item.kick, { k: item.k || '' }) : ''; }
 
 /* ------------------------------------------------------------------ the language chip ------ */
+const LANG_TITLE = { en: 'Choose your language', it: 'Scegli la tua lingua', tr: 'Dilini seç', es: 'Elige tu idioma', pt: 'Escolha seu idioma', fr: 'Choisis ta langue' };      /* the site's own words (lang.title in assets/lang) */
+/* a flag as a small picture (logicers.css draws the six; Windows has no flags of its own) */
+function flagPic(code) { const f = el('span', 'lg-flag'); f.lang = code; f.setAttribute('aria-hidden', 'true'); return f; }
 export function langChip() {
   const chip = document.getElementById('ck-langchip'); if (!chip) return;
   if (AVAILABLE.length < 2 && !window.CHECKIN_SHOW_LANGCHIP) return;          /* one language so far: nothing to choose */
   const me = LANGS.find((l) => l[0] === LANG) || LANGS[0];
-  chip.textContent = ''; chip.appendChild(el('span', 'flag', me[2])); chip.appendChild(document.createTextNode(' ' + LANG.toUpperCase()));
+  chip.classList.add('lg-chip'); chip.textContent = ''; chip.appendChild(flagPic(LANG)); chip.appendChild(el('span', 'lg-code', ' ' + LANG.toUpperCase()));
   chip.setAttribute('aria-label', T('lang.switch') + ': ' + me[1]); chip.hidden = false;
   chip.addEventListener('click', () => langSheet(true));
 }
 function langSheet(open) {
   let d = document.getElementById('dlg-lang');
   if (!d) {
-    d = h(`<dialog id="dlg-lang" aria-labelledby="dlg-lang-t"><div class="sheet ck-langsheet"><button class="chip round close" type="button" data-close aria-label="${esc(T('site.close'))}">×</button><h2 id="dlg-lang-t">${esc(T('lang.title'))}</h2><div class="ck-langlist"></div><p class="quiet ck-langnote" hidden></p></div></dialog>`);
-    const list = d.querySelector('.ck-langlist'), note = d.querySelector('.ck-langnote');
-    for (const [code, name, fl] of LANGS) {
-      const b = el('button', 'ck-langpick' + (code === LANG ? ' on' : '')); b.type = 'button'; b.lang = code;
-      b.appendChild(el('span', 'flag', fl)); b.appendChild(el('b', '', name));
+    d = h(`<dialog id="dlg-lang" class="lg-sheet" aria-labelledby="dlg-lang-t"><div class="sheet lg-box"><button class="chip round close" type="button" data-close aria-label="${esc(T('site.close'))}">×</button><h2 class="lg-h" id="dlg-lang-t">${esc(LANG_TITLE[LANG] || LANG_TITLE.en)}</h2><div class="lg-list"></div><p class="lg-note" hidden></p></div></dialog>`);
+    const list = d.querySelector('.lg-list'), note = d.querySelector('.lg-note');
+    for (const [code, name] of LANGS) {
+      const b = el('button', 'lg-pick' + (code === LANG ? ' on' : '')); b.type = 'button'; b.lang = code;
+      b.appendChild(flagPic(code)); b.appendChild(el('b', '', name));
       b.addEventListener('click', () => {
         if (code === LANG) { closeSheet(d); return; }
         if (!AVAILABLE.includes(code)) { note.textContent = T('lang.english_only'); note.hidden = false; return; }

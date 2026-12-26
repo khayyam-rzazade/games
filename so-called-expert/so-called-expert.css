@@ -118,24 +118,22 @@ html, body { overscroll-behavior-y: none; }
 #dlg-restart .actions .btn { flex: 1 1 auto; }
 
 /* ---------- dark ---------- */
-@media (prefers-color-scheme: dark) {
-  .e-friend, .e-players, .e-fact, .e-board, .e-who-b, .e-pt { background: rgba(255, 255, 255, .055); box-shadow: inset 0 0 0 1px var(--line); }
-  .e-step { background: rgba(255, 255, 255, .08); }
-  .e-names-btn { color: #0A0C1A; }
-  .e-n { background: rgba(255, 255, 255, .08); }
-  .e-fact.is-inv { background: color-mix(in srgb, var(--c) 12%, #12152A); box-shadow: inset 0 0 0 2px var(--c), 0 0 22px color-mix(in srgb, var(--c) 22%, transparent); }
-  .e-fact.is-inv .e-n { color: #0A0C1A; }
-  .e-stamp { background: #12152A; }
-  .e-stamp-big { color: var(--c); }
-  .e-who-b.on { background: var(--c); color: #0A0C1A; box-shadow: 0 0 18px color-mix(in srgb, var(--c) 40%, transparent); }
-  .e-name-field { background: rgba(255, 255, 255, .06); }
-  .e-hand { background: linear-gradient(180deg, color-mix(in srgb, var(--c) 30%, #0D1022), #0D1022 94%); color: var(--ink); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 55%, transparent), 0 0 40px color-mix(in srgb, var(--c) 16%, transparent); }
-  .e-hand-name { color: #fff; }
-  .e-hand-res { background: rgba(255, 255, 255, .07); }
-  .e-hand-ico { color: var(--c); }
-  .e-hand-go { background: var(--c); color: #0A0C1A; box-shadow: 0 0 22px color-mix(in srgb, var(--c) 35%, transparent); }
-  .e-hand-go:focus-visible { outline-color: var(--c); }
-}
+.e-friend, .e-players, .e-fact, .e-board, .e-who-b, .e-pt { background: rgba(255, 255, 255, .055); box-shadow: inset 0 0 0 1px var(--line); }
+.e-step { background: rgba(255, 255, 255, .08); }
+.e-names-btn { color: #0A0C1A; }
+.e-n { background: rgba(255, 255, 255, .08); }
+.e-fact.is-inv { background: color-mix(in srgb, var(--c) 12%, #12152A); box-shadow: inset 0 0 0 2px var(--c), 0 0 22px color-mix(in srgb, var(--c) 22%, transparent); }
+.e-fact.is-inv .e-n { color: #0A0C1A; }
+.e-stamp { background: #12152A; }
+.e-stamp-big { color: var(--c); }
+.e-who-b.on { background: var(--c); color: #0A0C1A; box-shadow: 0 0 18px color-mix(in srgb, var(--c) 40%, transparent); }
+.e-name-field { background: rgba(255, 255, 255, .06); }
+.e-hand { background: linear-gradient(180deg, color-mix(in srgb, var(--c) 30%, #0D1022), #0D1022 94%); color: var(--ink); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 55%, transparent), 0 0 40px color-mix(in srgb, var(--c) 16%, transparent); }
+.e-hand-name { color: #fff; }
+.e-hand-res { background: rgba(255, 255, 255, .07); }
+.e-hand-ico { color: var(--c); }
+.e-hand-go { background: var(--c); color: #0A0C1A; box-shadow: 0 0 22px color-mix(in srgb, var(--c) 35%, transparent); }
+.e-hand-go:focus-visible { outline-color: var(--c); }
 
 /* ---------- small and short screens: a little tighter, so that nothing scrolls ---------- */
 @media (max-height: 37.5rem) {

@@ -145,22 +145,20 @@
 .stamp.lc .of { order: 2; margin-top: 2px; }
 
 /* ---------- night ---------- */
-@media (prefers-color-scheme: dark) {
-  .lc-subject { background: transparent; box-shadow: none; padding-top: 10px; padding-bottom: 8px; }
-  .lc-subject .lc-pic { color: #fff; filter: drop-shadow(0 0 22px var(--c)); }
-  .lc-opt { background: rgba(255, 255, 255, .055); box-shadow: inset 0 0 0 1px var(--line); }
-  .lc-opt[aria-pressed="true"] { background: rgba(255, 132, 104, .12); box-shadow: 0 0 0 4px rgba(255, 132, 104, .16), 0 0 30px rgba(255, 132, 104, .3); }
-  .lc-opt[aria-pressed="true"]::after { box-shadow: 0 0 0 3px var(--bg); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.6 10.4l3 3 5.8-6.4' fill='none' stroke='%230A0C1A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
-  .lc-tag { color: #0A0C1A; }
-  .lc-tree.done .lc-leaf.far { opacity: 0.42; }
-  .lc-tree.done .lc-leaf.you { opacity: 1; background: rgba(255, 132, 104, .12); color: var(--c); box-shadow: inset 0 0 0 1.5px var(--c); }
-  .lc-tree.done .lc-leaf.you.miss { background: rgba(240, 180, 41, .12); color: var(--miss); box-shadow: inset 0 0 0 1.5px var(--miss); }
-  .lc-tree.done .lc-leaf.you.miss .lc-tag { background: var(--miss); color: #0A0C1A; }
-  .lc-branches path { stroke: var(--c); filter: drop-shadow(0 0 6px var(--c)); }
-  .lc-tree.done .lc-branches path.far { stroke: rgba(255, 255, 255, .24); opacity: 1; filter: none; }
-  .lc-branches circle { fill: #fff; filter: drop-shadow(0 0 8px var(--c)); }
-  .lc-when { color: var(--soft); }
-}
+.lc-subject { background: transparent; box-shadow: none; padding-top: 10px; padding-bottom: 8px; }
+.lc-subject .lc-pic { color: #fff; filter: drop-shadow(0 0 22px var(--c)); }
+.lc-opt { background: rgba(255, 255, 255, .055); box-shadow: inset 0 0 0 1px var(--line); }
+.lc-opt[aria-pressed="true"] { background: rgba(255, 132, 104, .12); box-shadow: 0 0 0 4px rgba(255, 132, 104, .16), 0 0 30px rgba(255, 132, 104, .3); }
+.lc-opt[aria-pressed="true"]::after { box-shadow: 0 0 0 3px var(--bg); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.6 10.4l3 3 5.8-6.4' fill='none' stroke='%230A0C1A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.lc-tag { color: #0A0C1A; }
+.lc-tree.done .lc-leaf.far { opacity: 0.42; }
+.lc-tree.done .lc-leaf.you { opacity: 1; background: rgba(255, 132, 104, .12); color: var(--c); box-shadow: inset 0 0 0 1.5px var(--c); }
+.lc-tree.done .lc-leaf.you.miss { background: rgba(240, 180, 41, .12); color: var(--miss); box-shadow: inset 0 0 0 1.5px var(--miss); }
+.lc-tree.done .lc-leaf.you.miss .lc-tag { background: var(--miss); color: #0A0C1A; }
+.lc-branches path { stroke: var(--c); filter: drop-shadow(0 0 6px var(--c)); }
+.lc-tree.done .lc-branches path.far { stroke: rgba(255, 255, 255, .24); opacity: 1; filter: none; }
+.lc-branches circle { fill: #fff; filter: drop-shadow(0 0 8px var(--c)); }
+.lc-when { color: var(--soft); }
 
 @media (max-width: 23.5rem) {
   :root { --lc-reserve: 30.5rem; }

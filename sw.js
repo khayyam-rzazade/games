@@ -97,7 +97,7 @@ function offlinePage() {
     '<meta name="viewport" content="width=device-width, initial-scale=1"><title>Offline | Logicers</title>' +
     '<style>html{background:#F3F4F9;color:#15172B;font:17px/1.45 system-ui,sans-serif}body{margin:0 auto;max-width:28em;padding:48px 20px}' +
     'h1{font-size:1.6rem;line-height:1.15;margin:18px 0 10px}a{display:inline-block;margin-top:18px;padding:12px 20px;border-radius:999px;' +
-    'background:#2D4FC4;color:#fff;font-weight:700;text-decoration:none}@media (prefers-color-scheme:dark){html{background:#080A15;color:#F3F4FF}}</style>' +
+    'background:#2D4FC4;color:#fff;font-weight:700;text-decoration:none}html{background:#080A15;color:#F3F4FF}</style>' +
     '</head><body><svg viewBox="0 0 34 10" width="68" height="20" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="#2D4FC4"/>' +
     '<circle cx="17" cy="5" r="4" fill="#CF4327"/><circle cx="29" cy="5" r="4" fill="#0D7D73"/></svg>' +
     '<h1>No signal, and this game is not on your phone yet.</h1><p>Every game you have opened before still works without a signal. ' +

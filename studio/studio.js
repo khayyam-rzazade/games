@@ -307,21 +307,27 @@
     h.appendChild(tools);
     return h;
   }
+  /* the language: the site's one window (logicers.css, .lg-sheet), as on every other page (26 Dec 2026) */
+  var LANG_TITLE = { en: "Choose your language", it: "Scegli la tua lingua", tr: "Dilini seç", es: "Elige tu idioma", pt: "Escolha seu idioma", fr: "Choisis ta langue" };      // the site's own words (lang.title in assets/lang)
+  function flagPic(l) { return attr(el("span", "lg-flag"), { lang: l, "aria-hidden": "true" }); }
   function langPicker() {
-    var wrap = el("div", "st-langs");
-    var b = attr(btn("chip", uiLang.toUpperCase()), { "aria-haspopup": "true", "aria-expanded": "false", "aria-label": t("site.lang") });
-    var menu = el("div", "st-langmenu"); menu.hidden = true;
-    LANGS.forEach(function (l) {
-      var x = attr(btn(null, LANG_NAMES[l], function () {
-        try { window.localStorage.setItem(KEY_LANG, l); } catch (e) { /* fine */ }
-        uiLang = l; useLang(l); route();
-      }), { lang: l, "aria-current": l === uiLang ? "true" : "false" });
-      menu.appendChild(x);
+    var b = attr(btn("chip lg-chip", ""), { "aria-haspopup": "dialog", "aria-label": t("site.lang") }); b.appendChild(flagPic(uiLang)); b.appendChild(el("span", "lg-code", " " + uiLang.toUpperCase()));
+    b.addEventListener("click", function () {
+      sheet(LANG_TITLE[uiLang] || LANG_TITLE.en, function (s, close) {
+        s.classList.add("lg-box"); var h = s.querySelector("h2"); if (h) h.className = "lg-h";
+        var list = el("div", "lg-list");
+        LANGS.forEach(function (l) {
+          var x = attr(btn("lg-pick" + (l === uiLang ? " on" : ""), "", function () {
+            close(); if (l === uiLang) return;
+            try { window.localStorage.setItem(KEY_LANG, l); } catch (e) { /* fine */ }
+            uiLang = l; useLang(l); route();
+          }), { lang: l });
+          x.appendChild(flagPic(l)); x.appendChild(el("b", null, LANG_NAMES[l])); list.appendChild(x);
+        });
+        s.appendChild(list);
+      }, { cls: "lg-sheet" });
     });
-    b.addEventListener("click", function () { menu.hidden = !menu.hidden; b.setAttribute("aria-expanded", String(!menu.hidden)); });
-    document.addEventListener("click", function (e) { if (!wrap.contains(e.target)) { menu.hidden = true; b.setAttribute("aria-expanded", "false"); } });
-    wrap.appendChild(b); wrap.appendChild(menu);
-    return wrap;
+    return b;
   }
 
   /* a chip with a small icon: a button, or a link when href is given (F, 8 Nov 2026) */

@@ -158,22 +158,20 @@ html, body { overscroll-behavior-y: none; }
 #dlg-restart .actions .btn { flex: 1 1 auto; }
 
 /* ---------- dark ---------- */
-@media (prefers-color-scheme: dark) {
-  .w-friend, .w-players, .w-pair, .w-xs-ans .w-x, .w-board, .w-who-b, .w-pt { background: rgba(255, 255, 255, .055); box-shadow: inset 0 0 0 1px var(--line); }
-  .w-step { background: rgba(255, 255, 255, .08); }
-  .w-names-btn { color: #0A0C1A; }
-  .w-who-b.on { background: var(--c); color: #0A0C1A; box-shadow: 0 0 18px color-mix(in srgb, var(--c) 40%, transparent); }
-  .w-name-field { background: rgba(255, 255, 255, .06); }
-  .w-stamp-big { color: var(--c); }
-  .w-wl-v { color: #0A0C1A; }
-  .w-wl-v.is-twin { background: transparent; color: var(--c); }
-  .w-hand { background: linear-gradient(180deg, color-mix(in srgb, var(--c) 30%, #0D1022), #0D1022 94%); color: var(--ink); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 55%, transparent), 0 0 40px color-mix(in srgb, var(--c) 16%, transparent); }
-  .w-hand-name { color: #fff; }
-  .w-hand-res { background: rgba(255, 255, 255, .07); }
-  .w-hand-ico { color: var(--c); }
-  .w-hand-go { background: var(--c); color: #0A0C1A; box-shadow: 0 0 22px color-mix(in srgb, var(--c) 35%, transparent); }
-  .w-hand-go:focus-visible { outline-color: var(--c); }
-}
+.w-friend, .w-players, .w-pair, .w-xs-ans .w-x, .w-board, .w-who-b, .w-pt { background: rgba(255, 255, 255, .055); box-shadow: inset 0 0 0 1px var(--line); }
+.w-step { background: rgba(255, 255, 255, .08); }
+.w-names-btn { color: #0A0C1A; }
+.w-who-b.on { background: var(--c); color: #0A0C1A; box-shadow: 0 0 18px color-mix(in srgb, var(--c) 40%, transparent); }
+.w-name-field { background: rgba(255, 255, 255, .06); }
+.w-stamp-big { color: var(--c); }
+.w-wl-v { color: #0A0C1A; }
+.w-wl-v.is-twin { background: transparent; color: var(--c); }
+.w-hand { background: linear-gradient(180deg, color-mix(in srgb, var(--c) 30%, #0D1022), #0D1022 94%); color: var(--ink); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 55%, transparent), 0 0 40px color-mix(in srgb, var(--c) 16%, transparent); }
+.w-hand-name { color: #fff; }
+.w-hand-res { background: rgba(255, 255, 255, .07); }
+.w-hand-ico { color: var(--c); }
+.w-hand-go { background: var(--c); color: #0A0C1A; box-shadow: 0 0 22px color-mix(in srgb, var(--c) 35%, transparent); }
+.w-hand-go:focus-visible { outline-color: var(--c); }
 
 /* ---------- small and short screens: a little tighter, so that nothing scrolls ---------- */
 @media (max-height: 37.5rem) {

@@ -14,77 +14,48 @@ export function countTo(node, to, o) {
   return count({ from: opt.from || 0, to, node, paint: (v) => { if (node.ckCount === id) node.textContent = say(v); } });
 }
 
-/* ------------------------------------------------------------------ the dial (wellbeing 0-100) ------ */
-const GAUGE_BANDS = [[0, 28.5], [28.5, 50.5], [50.5, 72.5], [72.5, 100]];
-export function gauge(score, band) {
-  const cx = 120, cy = 122, r = 102;
-  const pt = (v) => { const a = Math.PI * (1 + v / 100); return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
-  const arc = (v0, v1) => { const [x0, y0] = pt(v0), [x1, y1] = pt(v1); return `M${x0.toFixed(2)} ${y0.toFixed(2)}A${r} ${r} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`; };
-  const segs = GAUGE_BANDS.map(([a, b], i) => `<path class="ck-gseg b${i}${i === band ? ' on' : ''}" d="${arc(a + 0.7, b - 0.7)}" fill="none" stroke-width="20"/>`).join('');
-  const rot = 180 * clamp(score, 0, 100) / 100;
-  const w = h(`<div class="ck-gauge" role="img" aria-label="${esc(T('res.score_aria', { n: score }))}">
-    <svg viewBox="0 0 240 146" aria-hidden="true">${segs}<g class="ck-gneedle" style="--rot:${rot}deg"><circle cx="${cx - r}" cy="${cy}" r="14" class="ck-gdot b${band}"/></g></svg>
-    <div class="ck-gnum"><b>${Math.round(score)}</b></div></div>`);
-  /* the timeline's first step: the number counts 0 -> score while the needle swings with it (one clock, one curve), and the
-     band's part of the arc lights when the count lands */
-  const needle = w.querySelector('.ck-gneedle'), num = w.querySelector('.ck-gnum b'), seg = w.querySelector('.ck-gseg.on');
-  w.ready = () => { if (reducedMotion()) return; num.textContent = '0'; needle.style.transform = 'rotate(0deg)'; if (seg) seg.classList.remove('on'); };
-  w.play = () => count({ to: score, node: w, paint: (v, k) => { num.textContent = String(Math.round(v)); needle.style.transform = `rotate(${(rot * k).toFixed(2)}deg)`; } })
-    .then(() => { needle.style.transform = ''; if (seg) seg.classList.add('on'); });
+/* ------------------------------------------------------------------ twenty keys (26 Dec 2026) ------
+   Twenty taps, twenty keys of the site's wall, from coral over gold to green. They stand on the front page with a face each (moodWall, assets/js/keys.js draws
+   them) and they are the scale of the result (gauge): a lit key is five points. Over the questions (flow.js) the twenty are all gold: no colour there that could
+   colour an answer. */
+export const TAPS = 20;
+const STOPS = ['#F2452E', '#F0A800', '#12B886'];
+export function mood(t) {                                  /* 0 a hard time … 1 doing great, as a colour */
+  const k = clamp(t, 0, 1) * 2, i = k < 1 ? 0 : 1, v = (h) => [1, 3, 5].map((q) => parseInt(h.slice(q, q + 2), 16)), a = v(STOPS[i]), b = v(STOPS[i + 1]);
+  return '#' + a.map((x, j) => Math.round(x + (b[j] - x) * (k - i)).toString(16).padStart(2, '0')).join('');
+}
+const faceSign = (t) => { const c = -21 + 46 * t, y = 66 - c * .32; return `<circle cx="35" cy="39" r="6.5" fill="currentColor"/><circle cx="65" cy="39" r="6.5" fill="currentColor"/><path d="M29 ${y.toFixed(1)}Q50 ${(y + c).toFixed(1)} 71 ${y.toFixed(1)}" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>`; };
+export const moodKeys = Array.from({ length: TAPS }, (_, i) => ({ hue: mood(i / (TAPS - 1)), sign: faceSign(i / (TAPS - 1)) }));
+/* the twenty on the front page: plain boxes here, keys of the wall once assets/js/keys.js has drawn them */
+export function moodWall() {
+  const w = el('div', 'ck-wall flat'); w.setAttribute('aria-hidden', 'true');
+  for (const k of moodKeys) { const c = h(`<i><span class="nt-key lit"><svg viewBox="0 0 100 100" focusable="false">${k.sign}</svg></span></i>`); c.firstElementChild.style.setProperty('--k', k.hue); w.appendChild(c); }
   return w;
 }
 
-/* the same dial without a number, idle, for the front page */
-export function dialArt() {
-  const cx = 120, cy = 122, r = 102;
-  const pt = (v) => { const a = Math.PI * (1 + v / 100); return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
-  const arc = (v0, v1) => { const [x0, y0] = pt(v0), [x1, y1] = pt(v1); return `M${x0.toFixed(2)} ${y0.toFixed(2)}A${r} ${r} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`; };
-  const segs = GAUGE_BANDS.map(([a, b], i) => `<path class="ck-gseg b${i} on" d="${arc(a + 0.7, b - 0.7)}" fill="none" stroke-width="20"/>`).join('');
-  return h(`<div class="ck-gauge ck-dial" aria-hidden="true"><svg viewBox="0 0 240 146">${segs}<g class="ck-gneedle idle" style="--rot:118deg"><circle cx="${cx - r}" cy="${cy}" r="14" class="ck-gdot b2"/></g></svg></div>`);
+/* ------------------------------------------------------------------ the scale of the result (wellbeing 0-100): the twenty keys in a bow, lit up to the number ------ */
+export function gauge(score, band) {
+  const cx = 160, cy = 158, r = 134, z = 17.5, lit = Math.round(clamp(score, 0, 100) / 5);
+  const keys = moodKeys.map((k, i) => { const a = Math.PI * (1 + (i + .5) / TAPS), x = cx + r * Math.cos(a), y = cy + r * Math.sin(a), turn = (a * 180 / Math.PI + 90).toFixed(1); return `<g class="ck-gk${i < lit ? ' on' : ''}" style="--k:${k.hue}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${turn})"><rect x="${-z / 2}" y="${-z * .72}" width="${z}" height="${z * 1.44}" rx="5"/></g>`; }).join('');
+  const w = h(`<div class="ck-gauge b${band}" role="img" aria-label="${esc(T('res.score_aria', { n: score }))}"><svg viewBox="0 0 320 172" aria-hidden="true">${keys}</svg><div class="ck-gnum"><b>${Math.round(score)}</b></div></div>`);
+  /* the timeline's first step: the number counts 0 -> score while the keys light up with it (one clock, one curve) */
+  const num = w.querySelector('.ck-gnum b'), list = [...w.querySelectorAll('.ck-gk')], paint = (m) => list.forEach((e, i) => e.classList.toggle('on', i < m));
+  w.ready = () => { if (reducedMotion()) return; num.textContent = '0'; paint(0); };
+  w.play = () => count({ to: score, node: w, paint: (v) => { num.textContent = String(Math.round(v)); paint(Math.round(v / 5)); } }).then(() => { num.textContent = String(Math.round(score)); paint(lit); });
+  return w;
 }
 
-/* ------------------------------------------------------------------ the thermometer (stress, the ends are ST.min … ST.max) ------ */
-const fracOf = (v) => clamp((v - ST.min) / (ST.max - ST.min), 0, 1);
-function hueOf(v) { return Math.round(192 - 184 * fracOf(v)); }   /* cool teal at the low end, hot coral at the high end */
+/* ------------------------------------------------------------------ stress, ST.min … ST.max: a row of keys, calm to hot, lit up to the value ------ */
+const HEAT = ['#0FB89C', '#8CCB3A', '#F0A800', '#F2702E', '#E8364F'];
 export function thermo(opts) {
-  const o = opts || {};
-  const w = el('div', 'ck-thermo' + (o.interactive ? ' live' : ' view') + (o.compact ? ' compact' : ''));
-  const read = el('div', 'ck-thermo-read'); const num = el('b', '', o.value === null || o.value === undefined ? '–' : String(o.value)); read.appendChild(num); if (!o.compact) w.appendChild(read);
-  const body = el('div', 'ck-thermo-body');
-  const bulb = el('span', 'ck-bulb'); const tube = el('div', 'ck-tube'); const mercury = el('i', 'ck-mercury'); tube.appendChild(mercury);
-  body.appendChild(bulb); body.appendChild(tube); w.appendChild(body);
-  if (!o.compact) { const ticks = el('div', 'ck-thermo-ticks'); for (let i = ST.min; i <= ST.max; i++) { const t = el('span', '', i); t.style.left = (100 * (i - ST.min) / (ST.max - ST.min)) + '%'; ticks.appendChild(t); } w.appendChild(ticks); }
-  if (o.ends !== false && !o.compact) { const ends = el('div', 'ck-thermo-ends'); ends.appendChild(el('span', '', T('st.low'))); ends.appendChild(el('span', '', T('st.high'))); w.appendChild(ends); }
-  const say = (v) => T('res.stress_of', { n: v, max: ST.max });
-  const paint = (v) => {
-    const set = v !== null && v !== undefined;
-    w.classList.toggle('set', set);
-    num.textContent = set ? String(v) : '–';
-    mercury.style.setProperty('--fill', set ? (100 - 100 * fracOf(v)) + '%' : '100%');
-    w.dataset.fill = set ? (100 - 100 * fracOf(v)) + '%' : '100%';
-    w.style.setProperty('--hue', hueOf(set ? v : ST.min));
-    w.setAttribute('aria-valuenow', set ? String(v) : '');
-    w.setAttribute('aria-valuetext', set ? say(v) : T('flow.pick_first'));
-  };
-  w.paint = paint; paint(o.value === undefined ? null : o.value);
-  /* the result's small thermometer fills when its row enters: empty first, then the mercury rises over --m-slow */
-  w.ready = () => { if (!reducedMotion()) mercury.style.setProperty('--fill', '100%'); };
-  w.play = () => { w.classList.add('ck-filling'); void mercury.offsetWidth; mercury.style.setProperty('--fill', w.dataset.fill); setTimeout(() => w.classList.remove('ck-filling'), ms('slow')); };
-  if (o.interactive) {
-    w.tabIndex = 0; w.setAttribute('role', 'slider'); w.setAttribute('aria-valuemin', String(ST.min)); w.setAttribute('aria-valuemax', String(ST.max)); w.setAttribute('aria-label', o.label || '');
-    let cur = o.value === undefined ? null : o.value, active = false;
-    const at = (x) => { const r = tube.getBoundingClientRect(), b = bulb.getBoundingClientRect(); const left = b.left + b.width / 2, right = r.right; return ST.min + Math.round(clamp((x - left) / (right - left), 0, 1) * (ST.max - ST.min)); };
-    const set = (v, done) => { if (v !== cur) { cur = v; paint(v); if (o.onInput) o.onInput(v); } if (done && o.onSet) o.onSet(v); };
-    body.addEventListener('pointerdown', (e) => { active = true; w.classList.add('drag'); body.setPointerCapture(e.pointerId); set(at(e.clientX), false); });
-    body.addEventListener('pointermove', (e) => { if (active) set(at(e.clientX), false); });
-    const up = (e) => { if (!active) return; active = false; w.classList.remove('drag'); set(at(e.clientX), true); };
-    body.addEventListener('pointerup', up); body.addEventListener('pointercancel', up);
-    w.addEventListener('keydown', (e) => {
-      let v = cur === null ? ST.min : cur;
-      if (e.key === 'ArrowRight' || e.key === 'ArrowUp') v = cur === null ? ST.min : v + 1; else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') v = cur === null ? ST.min : v - 1; else if (e.key === 'Home') v = ST.min; else if (e.key === 'End') v = ST.max; else return;
-      e.preventDefault(); set(clamp(v, ST.min, ST.max), true);
-    });
-  }
+  const o = opts || {}, k = ST.max - ST.min + 1, v = typeof o.value === 'number' ? o.value : null;
+  const w = el('div', 'ck-thermo'); w.setAttribute('role', 'img'); w.setAttribute('aria-label', v === null ? '–' : T('res.stress_of', { n: fmt(Math.round(v * 10) / 10), max: ST.max }));
+  const cells = Array.from({ length: k }, (_, i) => { const c = el('i'); c.style.setProperty('--k', HEAT[Math.round((i / (k - 1)) * (HEAT.length - 1))]); c.appendChild(el('b')); w.appendChild(c); return c; });
+  /* a group's mean falls between two keys: the last one is lit in part */
+  const paint = (x) => cells.forEach((c, i) => c.style.setProperty('--f', String(x === null ? 0 : clamp(x - ST.min + 1 - i, 0, 1))));
+  paint(v);
+  w.ready = () => { if (!reducedMotion()) paint(null); };
+  w.play = () => { if (v !== null) cells.forEach((c, i) => setTimeout(() => c.style.setProperty('--f', String(clamp(v - ST.min + 1 - i, 0, 1))), reducedMotion() ? 0 : i * ms('step'))); };
   return w;
 }
 
@@ -147,7 +118,7 @@ export function divBars(rows, opts) {
     const track = el('div', 'ck-dtrack'); track.appendChild(el('i', 'ck-dmid'));
     if (r.s !== null && r.s !== undefined) {
       const fill = el('i', 'ck-dfill ' + (r.s >= 0 ? 'r' : 'l'));
-      fill.style.setProperty('--w', Math.max(2, Math.abs(r.s) * 50) + '%');
+      fill.style.setProperty('--w', (Math.max(v === 'mid' ? 0 : 1, Math.round(Math.abs(r.s) * 8)) * 6.25) + '%');                    /* whole keys, eight to each side; at least one when the words say it lifts or weighs */
       track.appendChild(fill);
     }
     row.appendChild(track);
@@ -180,28 +151,24 @@ export function pinScale(r) {
   return w;
 }
 
-/* ------------------------------------------------------------------ a curve of the group ------ */
-function smoothPath(counts, W, H, pad, closed, top) {
-  const k = counts.length > 9 ? [1, 2, 3, 2, 1] : [1, 2, 1], half = (k.length - 1) / 2, ks = k.reduce((x, y) => x + y, 0);
-  const total = counts.reduce((a, b) => a + b, 0) || 1;
-  const sm = counts.map((_, i, arr) => k.reduce((acc, wgt, j) => acc + wgt * (arr[i + j - half] || 0), 0) / ks / total);
-  const t = top || Math.max(1e-9, ...sm);
-  const pts = sm.map((c, i) => [pad + (i / Math.max(1, sm.length - 1)) * (W - 2 * pad), H - 4 - (c / t) * (H - 14)]);
-  let d = `M${pts[0][0].toFixed(1)},${H - 4} L${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)} `;
-  for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; const cx = ((x0 + x1) / 2).toFixed(1); d += `C${cx},${y0.toFixed(1)} ${cx},${y1.toFixed(1)} ${x1.toFixed(1)},${y1.toFixed(1)} `; }
-  if (closed) d += `L${pts[pts.length - 1][0].toFixed(1)},${H - 4} Z`;
-  return { d, t };
+/* ------------------------------------------------------------------ the group's scores: piles of keys, as on the big screen ------ */
+/* series: [{ bins, cls }] (cls 'a' | 'b' | 'g'); markers: [{ v, label, cls }]; axis lo…hi; zones: each pile in the colour of its band */
+const BAND = [28.5, 50.5, 72.5], BANDS = ['#FF5230', '#F0A800', '#8CCB3A', '#0FB89C'];
+function piles(series, o) {
+  const W = 330, H = o.big ? 150 : 108, K = series[0].bins.length, col = W / K, two = series.length > 1, lane = two ? col * .47 : col * .94;
+  const N = 130, m = series.map((r) => { const t = r.bins.reduce((x, y) => x + y, 0) || 1, n = Math.min(t, N); return r.bins.map((c) => (c ? Math.max(1, Math.round((c / t) * n)) : 0)); });
+  let s = Math.min(two ? 14 : 22, lane), per = 1; for (; s > 4; s -= .5) { per = Math.max(1, Math.floor(lane / s)); if (Math.max(...m.flat().map((c) => Math.ceil(c / per))) * s <= H - 2) break; }      /* as large as the tallest pile allows */
+  const k = s * .82;
+  const layers = m.map((r, g) => `<g class="ck-cv ${series[g].cls || 'g'}">${r.map((c, i) => Array.from({ length: c }, (_, j) => {
+    const row = Math.floor(j / per), left = Math.min(per, c - row * per), x = two ? col * (i + .5) + (g ? j % per : -1 - (j % per)) * s + (s - k) / 2 : col * (i + .5) + ((j % per) - (left - 1) / 2) * s - k / 2;
+    const v = o.lo + ((i + .5) / K) * (o.hi - o.lo), hue = o.zones && !two ? ` fill="${BANDS[BAND.filter((e) => v > e).length]}"` : '';
+    return `<rect style="--i:${i}"${hue} x="${x.toFixed(1)}" y="${(H - (row + 1) * s).toFixed(1)}" width="${k.toFixed(1)}" height="${k.toFixed(1)}" rx="${(k * .27).toFixed(1)}"/>`; }).join('')).join('')}</g>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H + 3}" aria-hidden="true">${layers}<path d="M0 ${H + 1.5}H${W}" stroke="rgba(255,255,255,.2)" stroke-width="1.5"/></svg>`;
 }
-/* series: [{ bins, cls }] (cls 'a' | 'b' | 'g'); markers: [{ v, label, cls }]; axis lo…hi; zones draws the four WHO bands behind */
 export function curve(series, o) {
-  const W = 300, H = 96, pad = 6;
   const w = el('div', 'ck-curve' + (o.big ? ' big' : ''));
   const stage = el('div', 'ck-stage'); stage.style.setProperty('--rows', String((o.markers || []).filter((m) => typeof m.v === 'number').length)); w.appendChild(stage);
-  if (o.zones) { const z = el('div', 'ck-zones'); [28.5, 22, 22, 27.5].forEach((p, i) => { const s = el('i', 'b' + i); s.style.width = p + '%'; z.appendChild(s); }); stage.appendChild(z); }
-  const tops = series.map((s) => smoothPath(s.bins, W, H, pad, true).t);
-  const common = Math.max(...tops);                         /* every curve on one height scale, so two sides can be compared */
-  const paths = series.map((s) => `<path class="ck-cv ${s.cls || 'g'}" d="${smoothPath(s.bins, W, H, pad, true, common).d}"/>`).join('');
-  stage.appendChild(h(`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${paths}</svg>`));
+  stage.appendChild(h(piles(series, o)));
   let row = 0;
   (o.markers || []).forEach((m) => {
     if (typeof m.v !== 'number') return;
@@ -234,19 +201,19 @@ export function mindBars(counts, ids) {
   return w;
 }
 
-/* ------------------------------------------------------------------ "23 of 31 done" as a ring ------ */
+/* ------------------------------------------------------------------ "23 of 31 done": a circle of keys that light up ------ */
 export function countRing(done, joined) {
-  const R = 54, C = 2 * Math.PI * R;
+  const K = 24, R = 54, z = 9.6;
   const w = el('div', 'ck-ring');
-  w.innerHTML = `<svg viewBox="0 0 128 128" aria-hidden="true"><circle class="t" cx="64" cy="64" r="${R}"/><circle class="f" cx="64" cy="64" r="${R}" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${C.toFixed(1)}" transform="rotate(-90 64 64)"/></svg><div class="ck-ring-n"><b></b><span></span></div>`;
-  const f = w.querySelector('.f'), b = w.querySelector('b'), s = w.querySelector('span');
+  w.innerHTML = `<svg viewBox="0 0 128 128" aria-hidden="true">${Array.from({ length: K }, (_, i) => `<rect x="${64 - z / 2}" y="${64 - R - z / 2}" width="${z}" height="${z}" rx="2.6" transform="rotate(${(i * 360 / K).toFixed(1)} 64 64)"/>`).join('')}</svg><div class="ck-ring-n"><b></b><span></span></div>`;
+  const keys = [...w.querySelectorAll('rect')], b = w.querySelector('b'), s = w.querySelector('span');
   let shown = null;
   w.update = (d, j) => {
-    /* the number counts from the last one to the new one while the ring turns to it (ease-in-out, --m-slow, checkin.css) */
+    /* the number counts from the last one to the new one while the keys light up to it */
     if (shown === null || shown === d) b.textContent = fmt(d); else countTo(b, d, { from: shown });
     shown = d;
     s.textContent = j ? '/ ' + fmt(j) : '';
-    const k = j > 0 ? clamp(d / j, 0, 1) : 0; f.style.strokeDashoffset = (C * (1 - k)).toFixed(1);
+    const k = j > 0 ? clamp(d / j, 0, 1) : 0, on = d > 0 ? Math.max(1, Math.floor(k * K + 1e-9)) : 0; keys.forEach((e, i) => { e.classList.toggle('on', i < on); });
     w.setAttribute('role', 'img'); w.setAttribute('aria-label', T('host.done_of', { done: fmt(d), joined: fmt(j) }));
   };
   w.update(done, joined);

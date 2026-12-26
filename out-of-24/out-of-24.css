@@ -87,26 +87,24 @@
   .o-pic { width: 84px; height: 60px; }
 }
 
-@media (prefers-color-scheme: dark) {
-  .o-panel { background: rgba(255, 255, 255, .045); box-shadow: inset 0 0 0 1px var(--line); }
-  .o-chip { background: rgba(255, 255, 255, .07); }
-  .o-face-bg { fill: rgba(255, 255, 255, .05); }
-  .o-track { stroke: rgba(255, 255, 255, .09); }
-  .o-hours line { stroke: var(--bg); }
-  .o-thumb { stroke: var(--bg); }
-  .o-pic.flag { filter: none; }
-  .o-panel.revealed .o-pic:not(.flag) { fill: var(--c); }
-  .o-panel.revealed .o-face-bg { fill: rgba(255, 255, 255, .04); }
-  .o-panel.revealed .o-you { stroke: color-mix(in srgb, var(--c) 34%, transparent); }
-  .o-panel.revealed .o-real { stroke: var(--c); }
-  .o-panel.revealed .o-band { stroke: var(--c); stroke-opacity: .5; }
-  .o-panel.revealed .o-hours line { stroke: #0D1022; }
-  .o-panel.revealed .o-nums text { fill: var(--soft); }
-  .o-panel.revealed .o-cap, .o-panel.revealed .o-small { fill: var(--soft); }
-  .o-panel.revealed .o-big { fill: var(--c); }
-  .o-panel.revealed .o-chip { background: rgba(255, 255, 255, .08); color: var(--ink); }
-  .o-panel.revealed .o-chip svg { stroke: var(--c); }
-}
+.o-panel { background: rgba(255, 255, 255, .045); box-shadow: inset 0 0 0 1px var(--line); }
+.o-chip { background: rgba(255, 255, 255, .07); }
+.o-face-bg { fill: rgba(255, 255, 255, .05); }
+.o-track { stroke: rgba(255, 255, 255, .09); }
+.o-hours line { stroke: var(--bg); }
+.o-thumb { stroke: var(--bg); }
+.o-pic.flag { filter: none; }
+.o-panel.revealed .o-pic:not(.flag) { fill: var(--c); }
+.o-panel.revealed .o-face-bg { fill: rgba(255, 255, 255, .04); }
+.o-panel.revealed .o-you { stroke: color-mix(in srgb, var(--c) 34%, transparent); }
+.o-panel.revealed .o-real { stroke: var(--c); }
+.o-panel.revealed .o-band { stroke: var(--c); stroke-opacity: .5; }
+.o-panel.revealed .o-hours line { stroke: #0D1022; }
+.o-panel.revealed .o-nums text { fill: var(--soft); }
+.o-panel.revealed .o-cap, .o-panel.revealed .o-small { fill: var(--soft); }
+.o-panel.revealed .o-big { fill: var(--c); }
+.o-panel.revealed .o-chip { background: rgba(255, 255, 255, .08); color: var(--ink); }
+.o-panel.revealed .o-chip svg { stroke: var(--c); }
 @media (prefers-reduced-motion: reduce) {
   #nudge.nudge { animation: none; }
   .o-thumb { transition: none; }

@@ -9,13 +9,11 @@
   --trap: #E8780C; --on-trap: #fff;               /* the other language's meaning: the trap (amber, never red) */
   --miss: #8D93AB; --on-miss: #fff;               /* the decoy */
 }
-@media (prefers-color-scheme: dark) {
-  [data-g="lookalike"] { --c: #4FD0EE; --tint: #071C24; }
-  :root {
-    --hit: #2BA866;  --on-hit: #fff;
-    --trap: #F59A33; --on-trap: #15172B;
-    --miss: #4A5078; --on-miss: #E8EAFF;
-  }
+[data-g="lookalike"] { --c: #4FD0EE; --tint: #071C24; }
+:root {
+  --hit: #2BA866;  --on-hit: #fff;
+  --trap: #F59A33; --on-trap: #15172B;
+  --miss: #4A5078; --on-miss: #E8EAFF;
 }
 
 /* ---------- the page: a column, the answers at the bottom where the thumb is ---------- */
@@ -139,13 +137,11 @@
   .lk { min-height: calc(100vh - 90px); min-height: calc(100svh - 90px); }
   .lk-opt:hover { background: var(--tint); }
 }
-@media (prefers-color-scheme: dark) {
-  .lk-opt { box-shadow: inset 0 0 0 1px var(--line); background: rgba(255, 255, 255, .07); }
-  .lk-opt:active { background: color-mix(in srgb, var(--c) 18%, transparent); }
-  .lk-split, .lk-row { box-shadow: inset 0 0 0 1px var(--line); background: rgba(255, 255, 255, .06); }
-  .lk-split::after { background: #12152A; }
-  .lk-lang.ask { box-shadow: 0 0 22px color-mix(in srgb, var(--c) 30%, transparent); }
-}
+.lk-opt { box-shadow: inset 0 0 0 1px var(--line); background: rgba(255, 255, 255, .07); }
+.lk-opt:active { background: color-mix(in srgb, var(--c) 18%, transparent); }
+.lk-split, .lk-row { box-shadow: inset 0 0 0 1px var(--line); background: rgba(255, 255, 255, .06); }
+.lk-split::after { background: #12152A; }
+.lk-lang.ask { box-shadow: 0 0 22px color-mix(in srgb, var(--c) 30%, transparent); }
 @media (prefers-reduced-motion: reduce) {
   .lk-word, .lk-opt, .lk-verdict, .lk-half.a, .lk-half.b, .lk-next { animation: none; }
   .lk-pips i { transition: none; }

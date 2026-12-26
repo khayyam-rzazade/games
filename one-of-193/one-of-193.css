@@ -105,16 +105,14 @@ dialog.o-guess { height: min(100% - 24px, 44rem); }
 .o-sources a { color: inherit; text-underline-offset: 2px; }
 
 /* ---------- dark ---------- */
-@media (prefers-color-scheme: dark) {
-  .o-friend, .o-last, .o-q, .o-tab, .o-facts { background: rgba(255, 255, 255, .055); box-shadow: inset 0 0 0 1px var(--line); }
-  .o-tab[aria-selected="true"] { background: var(--ink); color: #0A0C1A; box-shadow: none; }
-  .o-q.asked.yes { background: var(--c); color: #0A0C1A; box-shadow: 0 0 18px color-mix(in srgb, var(--c) 30%, transparent); }
-  .o-q.asked.no { background: transparent; }
-  .o-ans.yes { color: #0A0C1A; }
-  .o-ans.no { background: rgba(255, 255, 255, .08); }
-  .o-c { background: rgba(255, 255, 255, .06); }
-  .o-c.on { background: var(--c); color: #0A0C1A; }
-}
+.o-friend, .o-last, .o-q, .o-tab, .o-facts { background: rgba(255, 255, 255, .055); box-shadow: inset 0 0 0 1px var(--line); }
+.o-tab[aria-selected="true"] { background: var(--ink); color: #0A0C1A; box-shadow: none; }
+.o-q.asked.yes { background: var(--c); color: #0A0C1A; box-shadow: 0 0 18px color-mix(in srgb, var(--c) 30%, transparent); }
+.o-q.asked.no { background: transparent; }
+.o-ans.yes { color: #0A0C1A; }
+.o-ans.no { background: rgba(255, 255, 255, .08); }
+.o-c { background: rgba(255, 255, 255, .06); }
+.o-c.on { background: var(--c); color: #0A0C1A; }
 
 /* ---------- small and short screens: a little tighter, so that nothing scrolls ---------- */
 @media (max-height: 37.5rem) {

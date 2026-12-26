@@ -2,9 +2,7 @@
    Not a game: it wears the site's slate, as the world table, the duel and the rooms do. Everything shared lives in assets/css/logicers.css.
    A card is one link to someone else's game; its tile borrows one of the site's colours so the page feels like Logicers. */
 [data-g="daily"] { --c: #3A3F5C; --tint: #ECEEF6; }
-@media (prefers-color-scheme: dark) {
-  [data-g="daily"] { --c: #AEB6DA; --tint: #141728; }
-}
+[data-g="daily"] { --c: #AEB6DA; --tint: #141728; }
 
 .dl-wrap { padding-bottom: 40px; }
 .dl-h1 { margin-top: 14px; font-family: var(--display); font-weight: 800; font-size: clamp(1.8rem, 7.6vw, 2.6rem); letter-spacing: -0.035em; line-height: 1.07; }

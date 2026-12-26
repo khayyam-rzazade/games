@@ -93,24 +93,22 @@
   .e-plate { width: min(100%, 360px); }
 }
 
-@media (prefers-color-scheme: dark) {
-  .e-panel { background: rgba(255, 255, 255, .045); box-shadow: inset 0 0 0 1px var(--line); }
-  .e-chip { background: rgba(255, 255, 255, .07); }
-  .e-pic { background: rgba(255, 255, 255, .92); }
-  .e-dish { fill: rgba(255, 255, 255, .1); }
-  .e-dish-in { fill: rgba(255, 255, 255, .05); }
-  .e-table { fill: rgba(255, 255, 255, .1); }
-  .e-track { fill: rgba(255, 255, 255, .1); }
-  .e-thumb { stroke: var(--bg); }
-  #items .glassline { stroke: rgba(255, 255, 255, .5); }
-  .e-panel.revealed .e-count b { color: var(--c); }
-  .e-panel.revealed .e-cap, .e-panel.revealed .e-you, .e-panel.revealed .e-unit { color: var(--soft); }
-  .e-panel.revealed .e-same, .e-panel.revealed .e-same span { color: var(--soft); }
-  .e-panel.revealed .e-chip { background: rgba(255, 255, 255, .08); color: var(--ink); }
-  #items .ok path, #items .ok rect { fill: var(--c); }
-  #items .ghost path, #items .ghost rect { stroke: rgba(255, 255, 255, .4); }
-  .e-panel.revealed #items .glassline { stroke: rgba(255, 255, 255, .45); }
-}
+.e-panel { background: rgba(255, 255, 255, .045); box-shadow: inset 0 0 0 1px var(--line); }
+.e-chip { background: rgba(255, 255, 255, .07); }
+.e-pic { background: rgba(255, 255, 255, .92); }
+.e-dish { fill: rgba(255, 255, 255, .1); }
+.e-dish-in { fill: rgba(255, 255, 255, .05); }
+.e-table { fill: rgba(255, 255, 255, .1); }
+.e-track { fill: rgba(255, 255, 255, .1); }
+.e-thumb { stroke: var(--bg); }
+#items .glassline { stroke: rgba(255, 255, 255, .5); }
+.e-panel.revealed .e-count b { color: var(--c); }
+.e-panel.revealed .e-cap, .e-panel.revealed .e-you, .e-panel.revealed .e-unit { color: var(--soft); }
+.e-panel.revealed .e-same, .e-panel.revealed .e-same span { color: var(--soft); }
+.e-panel.revealed .e-chip { background: rgba(255, 255, 255, .08); color: var(--ink); }
+#items .ok path, #items .ok rect { fill: var(--c); }
+#items .ghost path, #items .ghost rect { stroke: rgba(255, 255, 255, .4); }
+.e-panel.revealed #items .glassline { stroke: rgba(255, 255, 255, .45); }
 @media (prefers-reduced-motion: reduce) {
   #items.nudge, #base.nudge { animation: none; }
   #items .it, .e-thumb { transition: none; }

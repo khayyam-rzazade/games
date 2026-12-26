@@ -68,12 +68,12 @@ function doorsAre(r) { S.doorsNow = { pw: !!r.pw, rq: !!r.rq }; S.stats.doors = 
 function tile(p) {
   const word = WORDS.includes(p.id);
   const a = el('a', 'me-tile' + (p.played ? '' : ' idle')); a.href = '../' + (PAGE[p.id] || p.id) + '/'; a.dataset.g = p.id;
+  const art = el('span', 'art me-art nt-key' + (p.played ? ' lit' : '')); art.setAttribute('aria-hidden', 'true'); a.appendChild(art);      // the game's key on the wall, lit once it was played (26 Dec 2026)
   a.appendChild(el('span', 'nm', p.name));
   const big = el('span', 'big');
   if (!p.played) {
-    /* not played yet: the game's own picture from the home page, its name and "▶ 1 min" (7 Nov 2026: no empty skeleton) */
+    /* not played yet: its key, its name and "▶ 1 min" (7 Nov 2026: no empty skeleton) */
     a.classList.add('fresh');
-    const art = el('span', 'art me-art'); art.setAttribute('aria-hidden', 'true'); a.insertBefore(art, a.firstChild);
     const go = el('span', 'me-tgo'); go.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 4.2v11.6L16 10z"/></svg>';
     go.appendChild(document.createTextNode(T('tile.min'))); a.appendChild(go);
     return a;
@@ -133,7 +133,8 @@ function checkinCard(ci) {
   const prev = ci.prev && typeof ci.prev === 'object' && typeof ci.prev.score === 'number' ? ci.prev : null;
   if (last) {
     const top = el('div', 'me-top'); top.appendChild(el('b', null, fmtN(last.score)));
-    top.appendChild(el('span', 'me-band', T('ci.band.' + bandOf(last.score)))); a.appendChild(top);
+    top.appendChild(el('span', 'me-band b' + bandOf(last.score), T('ci.band.' + bandOf(last.score)))); a.appendChild(top);
+    const keys = el('span', 'me-scale'); keys.setAttribute('aria-hidden', 'true'); keys.style.setProperty('--w', Math.round(last.score / 5) * 5 + '%'); keys.appendChild(el('i')); a.appendChild(keys);      // the twenty keys of the check-in's own result
     a.appendChild(prev ? delta(T('ci.since', { from: '<b>' + fmtN(prev.score) + '</b>', to: '<b>' + fmtN(last.score) + '</b>', date: fmtDay(prev.date) }))
                        : delta(T('ci.last', { date: fmtDay(last.date) })));
   } else {
@@ -676,7 +677,7 @@ async function copyText(text) {
 }
 function codeTools(code) {
   const w = el('div'); const row = el('div', 'me-btns'); const qrBox = el('div'); qrBox.setAttribute('aria-live', 'polite');
-  const copy = button('tint', T('act.copy'), async () => {
+  const copy = button('solid', T('act.copy'), async () => {
     if (await copyText(code)) { copy.textContent = T('act.copied'); announce(T('act.copied')); setTimeout(() => { copy.textContent = T('act.copy'); }, 1600); }
   });
   copy.style.minWidth = '7.5rem'; row.appendChild(copy);
@@ -694,7 +695,7 @@ function codeTools(code) {
   return w;
 }
 function codeCard(code) {
-  const s = section(T('code.h')), c = el('div', 'me-card'); c.appendChild(codeText(code)); c.appendChild(codeTools(code)); s.appendChild(c); return s;
+  const s = section(T('code.h')), c = el('div', 'me-card me-codecard'); c.appendChild(codeText(code)); c.appendChild(codeTools(code)); s.appendChild(c); return s;
 }
 function getCard() {
   const s = section(T('code.h')), c = el('div', 'me-card'); c.appendChild(el('p', null, T('code.line')));
@@ -767,17 +768,22 @@ function sheet(title, build) {
   d.showModal();
   return d;
 }
+const LANG_TITLE = { en: 'Choose your language', it: 'Scegli la tua lingua', tr: 'Dilini seç', es: 'Elige tu idioma', pt: 'Escolha seu idioma', fr: 'Choisis ta langue' };      // the site's own words (lang.title in assets/lang)
+/* a flag as a small picture (logicers.css draws the six; Windows has no flags of its own) */
+function flagPic(code) { const f = el('span', 'lg-flag'); f.lang = code; f.setAttribute('aria-hidden', 'true'); return f; }
+/* the site's one language window (logicers.css, .lg-sheet) */
 function openLang() {
-  sheet(T('lang.title'), (box, close) => {
-    const ul = el('ul', 'me-langs');
-    LANGS.forEach(([c, name, flag]) => {
-      const li = el('li'), b = el('button'); b.type = 'button'; b.lang = c; if (c === LANG) b.setAttribute('aria-current', 'true');
-      b.append(el('span', 'fl', flag), el('span', null, name));
+  const d = sheet(LANG_TITLE[LANG] || LANG_TITLE.en, (box, close) => {
+    const list = el('div', 'lg-list');
+    LANGS.forEach(([c, name]) => {
+      const b = el('button', 'lg-pick' + (c === LANG ? ' on' : '')); b.type = 'button'; b.lang = c; if (c === LANG) b.setAttribute('aria-current', 'true');
+      b.append(flagPic(c), el('b', null, name));
       b.addEventListener('click', async () => { close(); if (c !== LANG) await switchLang(c); });
-      li.appendChild(b); ul.appendChild(li);
+      list.appendChild(b);
     });
-    box.appendChild(ul);
+    box.classList.add('lg-box'); box.querySelector('h2').classList.add('lg-h'); box.appendChild(list);
   });
+  d.classList.add('lg-sheet');
 }
 async function switchLang(c) {
   await setLang(c); chrome(); await refresh(); render(false, true);
@@ -835,21 +841,59 @@ function firstGame(s) {
   const p = per.find((x) => !x.played && !WORDS.includes(x.id)) || per.find((x) => !WORDS.includes(x.id));
   return '../' + (p ? (PAGE[p.id] || p.id) + '/' : '');
 }
-/* the number this phone would get, counting up; a mystery "?" while the server is away */
+/* ---------- the number on the wall (26 Dec 2026): a piece of the home page's wall behind the top of the page, a key for each digit (assets/js/keys.js): lit
+   when the number is yours, dark with its digit while it waits. The text stays in the page ("Logicer №2,418"); without WebGL 2 its digits are plain keys. ---------- */
+const NUM_HUES = ['#8B5CFF', '#3D6BFF', '#C158F2', '#0FAABF', '#F23D9C', '#5B3FC4', '#19B6E2', '#7A5CFF', '#E5438F'];
+let WALL = null;           // { node, box, eye }: the head on the wall now
+function numberInto(node, n) {
+  const [a, b] = T('home.number', { n: '\u0001' }).split('\u0001'); node.replaceChildren(el('span', 'lw', a.trimEnd()));
+  const row = el('span', 'ln'), text = String(n); let k = 0; if (a !== a.trimEnd()) row.appendChild(el('s', null, ' '));      // "Logicer n.º 2.418": the space, the point: said and copied, not drawn
+  for (const ch of text) { const d = /[0-9?]/.test(ch); row.appendChild(el(d ? 'i' : 's', d ? 'dg' : null, ch)); if (d) k++; }
+  row.style.setProperty('--n', String(k)); row.classList.add('flat'); node.appendChild(row); if (b) node.appendChild(document.createTextNode(b));
+  return row;
+}
+function noWall() { if (WALL) { WALL.eye.disconnect(); WALL.wall.release(); WALL.box.remove(); WALL = null; } }
+/* node: the head; row: its digits; on: lit; calm: the words the empty keys keep away from */
+function wallFor(node, row, on, calm) {
+  noWall(); if (!window.LogicersKeys || !window.ResizeObserver || !row.isConnected) return;
+  const box = el('div', 'nt-wall'); box.setAttribute('aria-hidden', 'true'); box.appendChild(el('div', 'pwall')); document.body.prepend(box);
+  const fit = () => { if (node.isConnected && box.isConnected) box.style.height = Math.ceil(node.getBoundingClientRect().bottom + window.scrollY + 30) + 'px'; }; fit();
+  const digits = [...row.querySelectorAll('.dg')].map((d) => d.textContent).join('');
+  const s = window.LogicersKeys.letters(document.body, row, digits, { hues: NUM_HUES, on, calm }); if (!s) { box.remove(); return; }
+  const eye = new ResizeObserver(fit); eye.observe(node); WALL = { node, box, eye, wall: s.wall };
+}
+/* after a screen is shown: the wall stands only on My Logicers itself; the head is one node for as long as its words are the same, so its wall stays too */
+let HEAD = null;           // { k, node }
+function wallNow(home) {
+  if (!home || !HEAD) { if (WALL) WALL.box.hidden = true; if (!home) return; noWall(); return; }
+  if (WALL && WALL.node === HEAD.node) { WALL.box.hidden = false; return; }
+  HEAD.wall();
+}
+/* the number this phone would get; a "?" while the server is away */
 function heroCard(s) {
   const a = el('a', 'me-hero full'); a.href = firstGame(s);
-  for (let i = 0; i < 6; i++) { const d = el('i', 'spark'); d.style.setProperty('--k', i); a.appendChild(d); }
-  a.appendChild(el('span', 'me-hero-l', T('nc.wait')));
-  const big = el('span', 'me-hero-n', T('home.number', { n: '?' })); a.appendChild(big);
-  a.appendChild(el('span', 'me-hero-s', T('nc.get')));
-  const go = el('span', 'me-hero-go'); go.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 4.2v11.6L16 10z"/></svg>';
+  const l = el('span', 'me-hero-l nt-h', T('nc.wait')); a.appendChild(l);
+  const big = el('span', 'me-hero-n'); let row = numberInto(big, '?'); a.appendChild(big);
+  const say = el('span', 'me-hero-s', T('nc.get')); a.appendChild(say);
+  const go = el('span', 'me-hero-go btn solid nt-go'); go.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 4.2v11.6L16 10z"/></svg>';
   go.appendChild(document.createTextNode(T('nc.first'))); a.appendChild(go);
+  const draw = () => wallFor(a, row, false, [l, say, go]);
+  HEAD = { k: 'new', node: a, wall: () => { if (HEAD.told) draw(); } };
   api.counts().then((c) => {
-    if (!c || !c.next || !big.isConnected) return;
-    a.setAttribute('aria-label', T('nc.wait') + ': ' + T('home.number', { n: fmtN(c.next) }) + '. ' + T('nc.get') + ' ' + T('nc.first'));
-    countTo(big, c.next, (v) => { big.textContent = T('home.number', { n: fmtN(v) }); });
+    if (HEAD.node !== a) return; HEAD.told = true;
+    if (c && c.next) { a.setAttribute('aria-label', T('nc.wait') + ': ' + T('home.number', { n: fmtN(c.next) }) + '. ' + T('nc.get') + ' ' + T('nc.first')); row = numberInto(big, fmtN(c.next)); }
+    if (a.isConnected) draw();
   });
   return a;
+}
+/* someone's own number */
+function numberHead(s) {
+  const k = [LANG, s.logicer, s.since].join('~'); if (HEAD && HEAD.k === k) return HEAD.node;
+  const head = el('div', 'me-head me-own');
+  const h1 = el('h1', 'me-number'); h1.tabIndex = -1; h1.setAttribute('aria-label', T('home.number', { n: fmtN(s.logicer) })); const row = numberInto(h1, fmtN(s.logicer)); head.appendChild(h1);
+  const since = s.since ? el('p', 'meta', T('home.since', { date: fmtDay(s.since) })) : null; if (since) head.appendChild(since);
+  HEAD = { k, node: head, wall: () => wallFor(head, row, true, [h1.firstChild, since]) };
+  return head;
 }
 function stepsOf(s) {
   const per = Array.isArray(s.per) ? s.per : [], fo = s.findouts || {}, ci = s.checkin || {};
@@ -869,8 +913,7 @@ function stepsCard(s) {
   const top = el('div', 'me-steps-top');
   const h = el('h2', 'me-h', T('steps.h')); top.appendChild(h);
   const ring = el('span', 'me-ring'); ring.setAttribute('role', 'img'); ring.setAttribute('aria-label', T('steps.n', { n, of: steps.length }));
-  ring.innerHTML = '<svg viewBox="0 0 44 44" aria-hidden="true"><circle class="bg" cx="22" cy="22" r="18"/><circle class="fg" cx="22" cy="22" r="18" pathLength="100"/></svg>';
-  ring.appendChild(el('b', null, n + '/' + steps.length)); ring.style.setProperty('--p', Math.round((n / steps.length) * 100)); if (!n) ring.classList.add('zero');
+  steps.forEach((x) => ring.appendChild(el('i', x.done ? 'on' : ''))); ring.appendChild(el('b', null, n + '/' + steps.length));
   top.appendChild(ring); card.appendChild(top);
   const ul = el('ol', 'me-steplist');
   steps.forEach((x, i) => {
@@ -923,27 +966,25 @@ function isFresh(s) { return !s.logicer && !S.code && !did(s); }
 function homeScreen() {
   const s = S.stats; if (!s) return failScreen();
   const root = screen(); root.classList.add('me-home'); let n = 0;
-  const add = (node) => { if (!S.quiet) node.classList.add('me-rise'); node.style.setProperty('--i', Math.min(n++, 7)); root.appendChild(node); return node; };
-  const head = el('div', 'me-head');
-  if (s.logicer) {
-    const h1 = el('h1', 'me-number'); h1.tabIndex = -1; const full = T('home.number', { n: fmtN(s.logicer) }); h1.setAttribute('aria-label', full);
-    const first = !S.counted; S.counted = true;
-    if (first) { h1.textContent = T('home.number', { n: fmtN(0) }); countTo(h1, s.logicer, (v) => { h1.textContent = T('home.number', { n: fmtN(v) }); }); } else h1.textContent = full;
-    head.appendChild(h1);
-    if (s.since) head.appendChild(el('p', 'meta', T('home.since', { date: fmtDay(s.since) })));
-  } else if (isFresh(s)) {
-    const h1 = el('h1', 'me-title', T('app.name')); h1.tabIndex = -1; head.appendChild(h1);
-  } else {
-    /* no number (the counts were left out, or the server did not answer): the name alone. "Finish a game to be a Logicer." is for a code with
-       nothing done yet */
-    const h1 = el('h1', 'me-title', T('app.name')); h1.tabIndex = -1; head.appendChild(h1);
-    if (!did(s)) {
-      head.appendChild(el('p', 'me-lede', T('home.none')));
-      const row = el('div', 'me-btns'); const a = el('a', 'btn solid', T('act.play')); a.href = '../'; row.appendChild(a); head.appendChild(row);
+  const add = (node) => { if (!S.quiet && !(HEAD && HEAD.node === node)) node.classList.add('me-rise'); node.style.setProperty('--i', Math.min(n++, 7)); root.appendChild(node); return node; };
+  let head = el('div', 'me-head');
+  if (s.logicer) head = numberHead(s);
+  else {
+    HEAD = null;
+    if (isFresh(s)) {
+      const h1 = el('h1', 'me-title sr-only', T('app.name')); h1.tabIndex = -1; head.appendChild(h1);      // the big words are the number that waits, right under it
+    } else {
+      /* no number (the counts were left out, or the server did not answer): the name alone. "Finish a game to be a Logicer." is for a code with
+         nothing done yet */
+      const h1 = el('h1', 'me-title nt-h', T('app.name')); h1.tabIndex = -1; head.appendChild(h1);
+      if (!did(s)) {
+        head.appendChild(el('p', 'me-lede', T('home.none')));
+        const row = el('div', 'me-btns'); const a = el('a', 'btn solid', T('act.play')); a.href = '../'; row.appendChild(a); head.appendChild(row);
+      }
     }
   }
-  if (S.flash) { const f = el('p', 'me-flash', S.flash); f.setAttribute('role', 'status'); head.appendChild(f); announce(S.flash); S.flash = ''; }
   head.classList.add('full'); add(head);
+  if (S.flash) { const w = el('div', 'full me-flashbox'), f = el('p', 'me-flash', S.flash); f.setAttribute('role', 'status'); w.appendChild(f); add(w); announce(S.flash); S.flash = ''; }
   const fresh = isFresh(s);
   if (fresh) add(heroCard(s));
 
@@ -1246,6 +1287,7 @@ function show(node, name, same) {
   main.replaceChildren(node); if (ghost) { main.appendChild(ghost); setTimeout(() => ghost.remove(), 450); }
   current = name;
   document.body.classList.toggle('me-wide', name === '');
+  wallNow(name === '');
   if (!S.quiet) {        // a quiet draw (new numbers arrived while the page is open) leaves the focus and the scroll where they are
     const target = node.focusAfter || node.querySelector('h1');
     if (target) { if (target.tagName === 'H1') target.tabIndex = -1; try { target.focus({ preventScroll: true }); } catch (e) { /* no focus */ } }
@@ -1264,7 +1306,7 @@ function render(first, same) {
 /* ---------- the page's frame ---------- */
 function chrome() {
   const nc = $('#me-namechip'); if (nc) { nc.textContent = T('app.name'); nc.setAttribute('aria-current', 'page'); }
-  const lc = $('#me-langchip'); if (lc) { lc.textContent = LANG.toUpperCase(); lc.setAttribute('aria-label', T('lang.switch')); lc.hidden = false; if (!lc.dataset.on) { lc.dataset.on = '1'; lc.addEventListener('click', openLang); } }
+  const lc = $('#me-langchip'); if (lc) { lc.classList.add('lg-chip'); lc.textContent = ''; lc.append(flagPic(LANG), el('span', 'lg-code', ' ' + LANG.toUpperCase())); lc.setAttribute('aria-label', T('lang.switch')); lc.hidden = false; if (!lc.dataset.on) { lc.dataset.on = '1'; lc.addEventListener('click', openLang); } }
   const f = $('#me-foot'); if (f) f.textContent = T('foot.line');
   document.documentElement.lang = LANG;
 }

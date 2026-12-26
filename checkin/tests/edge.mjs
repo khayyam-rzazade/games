@@ -98,11 +98,11 @@ console.log('front links, language chip, reduced motion');
   { const href = await page.$eval('#ck-foot a[href*="researchers"]', (a) => a.href).catch(() => '');      /* the researcher page in the page's language */
     ok(href.endsWith(LANG === 'en' ? '/researchers/' : '/researchers/' + LANG + '/'), 'footer opens the researcher page in this language: ' + href);
     const r = href ? await fetch(href) : null; ok(r && r.ok && (await r.text()).includes('lang="' + LANG + '"'), 'that page is there, in ' + LANG); }
-  ok((await page.$eval('.ck-dial .ck-gneedle', (e) => getComputedStyle(e).animationName)) === 'none', 'dial needle still under reduced motion');
+  ok((await page.$$('.ck-wall > i')).length === 20, 'the twenty keys on the front');
   await page.fill('.ck-codeform .ck-input', 'abcdef'); await page.click('.ck-codeform .btn');
   await page.waitForURL(/room\/#ABCDEF/); ok(true, 'code form goes to the room');
   await page.goto(URL_); await page.waitForSelector('.ck-front');
-  await page.click('.ck-team a'); await page.waitForURL(/host\//); ok(true, 'team link goes to the host page');
+  await page.click('.ck-team'); await page.waitForURL(/host\//); ok(true, 'team link goes to the host page');
   await page.goto(URL_); await page.click('.ck-start'); await tap(page, 20); await page.waitForSelector('.ck-result');
   ok((await page.$eval('.ck-band', (e) => getComputedStyle(e).animationName)) === 'none', 'band word not animated under reduced motion');
   ok((await page.$eval('.ck-dfill', (e) => getComputedStyle(e).animationName)) === 'none', 'bars not animated under reduced motion');

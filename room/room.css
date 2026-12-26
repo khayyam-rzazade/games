@@ -36,7 +36,7 @@
 .rm-quiet:active { transform: scale(0.98); }
 .rm-small { margin-top: 10px; }
 .rm-danger, .rm-danger-link { color: #a8322b; }
-@media (prefers-color-scheme: dark) { .rm-danger, .rm-danger-link { color: #ff8468; } }
+.rm-danger, .rm-danger-link { color: #ff8468; }
 .rm-sure .rm-big { background: #a8322b; color: #fff; }
 .rm-sure .rm-quiet { display: block; width: 100%; margin-top: 10px; min-height: 48px; }
 
@@ -185,7 +185,7 @@
 .hl-page .rm-cell.crown { font-size: 0; box-shadow: inset 0 0 0 2px #fff, 0 0 14px color-mix(in srgb, var(--c), transparent 35%); } .hl-page .rm-cell.crown::before { content: ""; width: 13px; height: 11px; border: 0; border-radius: 0; background: #fff; clip-path: polygon(0 18%, 26% 48%, 50% 0, 74% 48%, 100% 18%, 88% 100%, 12% 100%); }
 .hl-page .rm-poke { min-width: 44px; min-height: 40px; } .hl-page .rm-bend { width: 40px; } .hl-page .rm-react { border: 0; min-width: 52px; min-height: 46px; background: rgba(255,255,255,.09); font-size: 1.25rem; } .hl-page .rm-react.on { background: rgba(255,255,255,.2); box-shadow: inset 0 0 0 2px #fff; }
 .hl-page .rm-stand li { align-items: center; padding: 11px 0; border-color: rgba(255,255,255,.1); font-size: 1.05rem; } .hl-page .rm-pts { min-width: 2em; font: 800 1.35rem/1 var(--display); } .hl-page .rm-rank { font-size: 1.05rem; }
-.hl-page .rm-go { box-shadow: none; border-radius: 24px; } @media (prefers-color-scheme: light) { .hl-page .rm-go { color: #fff; } } .hl-page .d-demo-h { font-size: 1.4rem; font-weight: 800; } .hl-page .d-ol { color: var(--lite); } .hl-page .rm-note { background: rgba(255,255,255,.1); }
+.hl-page .rm-go { box-shadow: none; border-radius: 24px; }  .hl-page .d-demo-h { font-size: 1.4rem; font-weight: 800; } .hl-page .d-ol { color: var(--lite); } .hl-page .rm-note { background: rgba(255,255,255,.1); }
 body.hl-page:has(#rm-table:not([hidden])) :is(.d-steps, .d-safe) { display: none; }          /* who is in has read them; they stay under "?" */
 .rm-pic { display: grid; gap: 9px; margin: 26px 0 4px; padding: 16px; border-radius: 26px; background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px rgba(255,255,255,.09); } .rm-pic-row { display: flex; justify-content: space-between; gap: 5px; } .rm-pic-face { width: 26px; height: 26px; margin-right: 6px; border-radius: 50%; background: linear-gradient(color-mix(in srgb, var(--k), #fff 25%), var(--k)); }
 @media (max-width: 899px) { .rm-board.many .rm-bname { display: none; } }

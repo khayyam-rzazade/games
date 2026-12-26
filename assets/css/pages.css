@@ -3,7 +3,7 @@
 body.pg { --bg: #F2F3FA; --card: #fff; --ink: #15172B; --soft: #5C6080; --line: #DFE2EE; --gold: #A56A00; --goldbar: #D9930A; --beam: #2D4FC4; --mean: #C3C8DE; --seg: #E3E6F2; --segon: #fff; --night: #080A15; --yel: #F5BE3D;
   --display: "Bricolage Grotesque", "Figtree", system-ui, sans-serif; --text: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif; --gut: 16px;
   margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink); font: 1.0625rem/1.45 var(--text); overflow-x: clip; -webkit-font-smoothing: antialiased; }
-@media (prefers-color-scheme: dark) { body.pg { --bg: #0A0C1A; --card: #14172A; --ink: #F3F4FF; --soft: #A3A9CB; --line: rgba(255,255,255,.11); --gold: #F5BE3D; --goldbar: #F5BE3D; --beam: #7FA2FF; --mean: #3A4066; --seg: #14172A; --segon: #2A3158; } }
+body.pg { --bg: #0A0C1A; --card: #14172A; --ink: #F3F4FF; --soft: #A3A9CB; --line: rgba(255,255,255,.11); --gold: #F5BE3D; --goldbar: #F5BE3D; --beam: #7FA2FF; --mean: #3A4066; --seg: #14172A; --segon: #2A3158; }
 :where(.pg) *, :where(.pg) *::before, :where(.pg) *::after { box-sizing: border-box; } :where(.pg main, .pst) * { min-width: 0; } .pg [hidden] { display: none !important; }
 :where(.pg) :where(h1, h2, ol, ul, li) { margin: 0; padding: 0; } :where(.pg main, .pst) :where(ol, ul) { list-style: none; } :where(.pg) h1, :where(.pg main) h2 { font-family: var(--display); font-weight: 800; letter-spacing: -.035em; }
 :where(.pg main, .pst) :where(a) { color: inherit; } :where(.pg) :where(button) { font: inherit; cursor: pointer; } :where(.pg main, .pst) :where(svg) { width: 1.2em; height: 1.2em; }

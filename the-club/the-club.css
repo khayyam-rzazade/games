@@ -135,22 +135,20 @@
 .stamp.tc .of { order: 2; margin-top: 3px; }
 
 /* ---------- night ---------- */
-@media (prefers-color-scheme: dark) {
-  .tc-sign { background: rgba(255, 255, 255, .055); border-color: color-mix(in srgb, var(--c) 38%, transparent); }
-  .tc-group.out .tc-chip { background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px var(--line); }
-  .tc-door { background: rgba(255, 255, 255, .055); box-shadow: inset 0 0 0 1px var(--line); }
-  .tc-door.is-in { background: var(--c); color: #0A0C1A; box-shadow: 0 0 30px color-mix(in srgb, var(--c) 36%, transparent); }
-  .tc-door.is-out { background: rgba(255, 255, 255, .16); color: var(--ink); box-shadow: none; }
-  .tc-door.is-in .tc-mark.ok { background: rgba(10, 12, 26, .16); }
-  .tc-door.is-in .tc-pips i { background: rgba(10, 12, 26, .25); }
-  .tc-door.is-in .tc-pips i.ok { background: #0A0C1A; }
-  .tc-sign.lighting, .tc-sign.lit { background: transparent; border-color: var(--c); box-shadow: 0 0 26px color-mix(in srgb, var(--c) 40%, transparent), inset 0 0 22px color-mix(in srgb, var(--c) 16%, transparent); }
-  .tc-sign.lighting .tc-sign-rule, .tc-sign.lit .tc-sign-rule { color: #fff; text-shadow: 0 0 18px var(--c), 0 0 3px var(--c); }
-  .tc-panel.revealed .tc-group h2 { color: var(--soft); opacity: 1; }
-  .tc-panel.revealed .tc-group.in h2 { color: var(--c); }
-  .tc-panel.revealed .tc-group.in .tc-chip { background: var(--c); color: #0A0C1A; }
-  .tc-panel.revealed .tc-group.out .tc-chip { color: var(--ink); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .24); }
-}
+.tc-sign { background: rgba(255, 255, 255, .055); border-color: color-mix(in srgb, var(--c) 38%, transparent); }
+.tc-group.out .tc-chip { background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px var(--line); }
+.tc-door { background: rgba(255, 255, 255, .055); box-shadow: inset 0 0 0 1px var(--line); }
+.tc-door.is-in { background: var(--c); color: #0A0C1A; box-shadow: 0 0 30px color-mix(in srgb, var(--c) 36%, transparent); }
+.tc-door.is-out { background: rgba(255, 255, 255, .16); color: var(--ink); box-shadow: none; }
+.tc-door.is-in .tc-mark.ok { background: rgba(10, 12, 26, .16); }
+.tc-door.is-in .tc-pips i { background: rgba(10, 12, 26, .25); }
+.tc-door.is-in .tc-pips i.ok { background: #0A0C1A; }
+.tc-sign.lighting, .tc-sign.lit { background: transparent; border-color: var(--c); box-shadow: 0 0 26px color-mix(in srgb, var(--c) 40%, transparent), inset 0 0 22px color-mix(in srgb, var(--c) 16%, transparent); }
+.tc-sign.lighting .tc-sign-rule, .tc-sign.lit .tc-sign-rule { color: #fff; text-shadow: 0 0 18px var(--c), 0 0 3px var(--c); }
+.tc-panel.revealed .tc-group h2 { color: var(--soft); opacity: 1; }
+.tc-panel.revealed .tc-group.in h2 { color: var(--c); }
+.tc-panel.revealed .tc-group.in .tc-chip { background: var(--c); color: #0A0C1A; }
+.tc-panel.revealed .tc-group.out .tc-chip { color: var(--ink); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .24); }
 
 /* ---------- small and short screens: everything a little tighter, so that nothing scrolls while you guess ---------- */
 @media (max-width: 23.5rem), (max-height: 40rem) {

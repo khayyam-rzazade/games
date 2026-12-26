@@ -211,6 +211,8 @@
     var to = a.href;
     window.setTimeout(function () { window.location.assign(to); }, changed ? 200 : 0);
   }
+  /* a flag as a small picture (logicers.css draws the six; Windows has no flags of its own) */
+  function flag(code) { var f = el("span", "lg-flag"); f.lang = code; f.setAttribute("aria-hidden", "true"); return f; }
   var dlg = null, list = null;
   /* the sheet's six rows. On a first visit (nothing remembered) the phone's own language comes first and is the
      marked one, if it is one of the six; otherwise the usual order, this page's language marked */
@@ -223,7 +225,7 @@
       var a = el("a", "lg-pick" + (l[0] === on ? " on" : ""));
       a.lang = l[0]; a.hreflang = l[0];
       a.href = only ? "#" : hrefIn(l[0]);
-      a.appendChild(el("span", "lg-flag", l[2]));
+      a.appendChild(flag(l[0]));
       a.appendChild(el("b", "", l[1]));
       a.addEventListener("click", function (e) {
         pick(l[0], e, a, function () { dlg.close(); if (only) note(); });
@@ -242,7 +244,6 @@
       x.addEventListener("click", function () { dlg.close(); });
       box.appendChild(x);
       box.appendChild(el("h2", "lg-h", T("lang.title")));
-      box.appendChild(el("p", "quiet lg-sub", "Language · Lingua · Dil · Idioma · Língua · Langue"));
       list = el("div", "lg-list");
       box.appendChild(list);
       dlg.appendChild(box);
@@ -273,7 +274,7 @@
     c.__drawn = true;
     var pick = known(saved()) || me;
     c.textContent = "";
-    c.appendChild(el("span", "lg-flag", pick[2]));
+    c.appendChild(flag(pick[0]));
     c.appendChild(el("span", "lg-code", " " + pick[0].toUpperCase()));   // the letters; a narrow phone shows the flag alone (CSS)
     c.setAttribute("aria-label", T("lang.change") + ": " + pick[1]);
     c.hidden = false;

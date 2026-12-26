@@ -38,7 +38,6 @@
 @keyframes ck-sheet-up { from { transform: translateY(100%); } }
 @keyframes ck-sheet-down { to { transform: translateY(100%); } }
 @keyframes ck-pulse { 50% { transform: scale(1.04); } }
-@keyframes ck-sway { from { transform: rotate(calc(var(--rot) - 14deg)); } to { transform: rotate(calc(var(--rot) + 14deg)); } }
 
 /* enter, leave, pop, fade: one class each, added by motion.js when the moment comes */
 .ck-pre { opacity: 0; }
@@ -76,8 +75,8 @@ html[data-ck-slide="back"]::view-transition-old(ck-q) { animation: ck-out-r var(
 html[data-ck-slide="back"]::view-transition-new(ck-q) { animation: ck-in-l var(--m-base) var(--e-out) both; }
 
 /* press: any button under the finger; the release springs back */
-:is(.btn, .chip, .ck-seg button, .ck-rung, .ck-mode, .ck-last, .ck-langpick, button.ck-link) { transition: transform var(--m-fast) var(--e-spring); }
-:is(.btn, .chip, .ck-seg button, .ck-rung, .ck-mode, .ck-last, .ck-langpick, button.ck-link):active:not([disabled]) { transform: scale(.97); transition-timing-function: var(--e-out); }
+:is(.btn, .chip, .ck-seg button, .ck-rung, .ck-mode, .ck-last, button.ck-link) { transition: transform var(--m-fast) var(--e-spring); }
+:is(.btn, .chip, .ck-seg button, .ck-rung, .ck-mode, .ck-last, button.ck-link):active:not([disabled]) { transform: scale(.97); transition-timing-function: var(--e-out); }
 button.ck-link { display: inline-block; }
 
 /* select: the chosen option's fill sweeps in from the left over --m-fast (motion.js then waits 150 ms before the slide) */
@@ -91,7 +90,7 @@ body[data-g="checkin"] dialog[open] { animation: ck-sheet-up var(--m-base) var(-
 body[data-g="checkin"] dialog[open]::backdrop { animation: ck-fade var(--m-base) var(--e-out) both; }
 .ck-ghost { position: fixed; z-index: 60; margin: 0; border-radius: 26px; background: var(--card); color: var(--ink); box-shadow: 0 30px 80px rgba(8, 10, 21, .35); overflow: hidden; pointer-events: none; animation: ck-sheet-down var(--m-base) var(--e-in) both; }
 .ck-ghost-scrim { position: fixed; inset: 0; z-index: 59; background: rgba(8, 10, 21, .55); pointer-events: none; animation: ck-fade-out var(--m-base) var(--e-in) both; }
-@media (prefers-color-scheme: dark) { .ck-ghost { box-shadow: inset 0 0 0 1px var(--line), 0 30px 80px rgba(0, 0, 0, .6); } }
+.ck-ghost { box-shadow: inset 0 0 0 1px var(--line), 0 30px 80px rgba(0, 0, 0, .6); }
 
 /* the researcher pages: they enter, nothing else */
 .ck-doc { animation: ck-enter var(--m-base) var(--e-out) both; }
@@ -103,13 +102,11 @@ body[data-g="checkin"] dialog[open]::backdrop { animation: ck-fade var(--m-base)
   --b0: #D9604A; --b1: #E39A1B; --b2: #6FA83C; --b3: #1E9E62;       /* the four wellbeing bands */
   --sideA: #2D4FC4; --sideB: #D5492F;
 }
-@media (prefers-color-scheme: dark) {
-  [data-g="checkin"] {
-    --c: #FFD25E; --tint: #1F1805; --on-c: #171100; --ct: #FFD25E;
-    --lift: #46D58C; --weigh: #FF8A73;
-    --b0: #FF8A73; --b1: #FFC857; --b2: #A5DB74; --b3: #46D58C;
-    --sideA: #7FA5FF; --sideB: #FF8468;
-  }
+[data-g="checkin"] {
+  --c: #FFD25E; --tint: #1F1805; --on-c: #171100; --ct: #FFD25E;
+  --lift: #46D58C; --weigh: #FF8A73;
+  --b0: #FF8A73; --b1: #FFC857; --b2: #A5DB74; --b3: #46D58C;
+  --sideA: #7FA5FF; --sideB: #FF8468;
 }
 body.game[data-g="checkin"] .meta b { color: var(--ct); }
 body.ck-wide { --col: 68rem; }
@@ -133,7 +130,7 @@ body[data-g="checkin"] > :is(.bar, .ck-main, .ck-foot, noscript) { width: 100%; 
 .ck-small { color: var(--soft); font-weight: 500; font-size: 0.86rem; line-height: 1.4; margin-top: 8px; }
 .ck-count { margin-top: 6px; color: var(--ct); font-weight: 700; font-size: 0.98rem; min-height: 1.4em; }
 .ck-card { margin-top: 14px; padding: 18px 18px 16px; border-radius: var(--r); background: var(--card); box-shadow: var(--shadow); }
-@media (prefers-color-scheme: dark) { .ck-card { box-shadow: inset 0 0 0 1px var(--line); } }
+.ck-card { box-shadow: inset 0 0 0 1px var(--line); }
 .ck-card h2 { font-family: var(--display); font-weight: 800; font-size: 1.3rem; letter-spacing: -0.03em; line-height: 1.15; }
 .ck-card .ck-quiet { margin-top: 4px; }
 .ck-actions { display: flex; gap: 10px; margin-top: 14px; align-items: center; }
@@ -154,7 +151,6 @@ body[data-g="checkin"] > :is(.bar, .ck-main, .ck-foot, noscript) { width: 100%; 
 .ck-codeform .btn { flex: 0 0 auto; min-height: 50px; padding: 0 22px; }
 
 /* ---- the front ---- */
-.ck-front .ck-gauge.ck-dial { margin-top: 18px; max-width: 250px; }
 .ck-front .ck-worldline { min-height: 1.4em; }
 .ck-start { width: 100%; min-height: 62px; font-size: 1.25rem; }
 .ck-last { appearance: none; width: 100%; margin-top: 10px; min-height: 48px; padding: 0 16px; border: 2px solid color-mix(in srgb, var(--ct) 30%, transparent); border-radius: 16px; background: transparent; color: var(--ink); font-weight: 700; font-size: 0.98rem; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
@@ -204,27 +200,8 @@ body[data-g="checkin"] > :is(.bar, .ck-main, .ck-foot, noscript) { width: 100%; 
 .ck-seg { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
 .ck-seg button { appearance: none; border: 0; min-height: 64px; border-radius: 16px; background: var(--card); box-shadow: var(--shadow); color: var(--ink); font-family: var(--display); font-weight: 800; font-size: 1.15rem; cursor: pointer; -webkit-tap-highlight-color: transparent; padding: 0 2px; }
 .ck-seg-unit { text-align: center; margin-top: 8px; color: var(--soft); font-weight: 700; font-size: 0.9rem; }
-@media (prefers-color-scheme: dark) { .ck-seg button { box-shadow: inset 0 0 0 1px var(--line); } .ck-seg button.on { box-shadow: none; } }
+.ck-seg button { box-shadow: inset 0 0 0 1px var(--line); } .ck-seg button.on { box-shadow: none; }
 
-/* ---- the stress thermometer ---- */
-.ck-thermo { --hue: 192; --tc: hsl(var(--hue) 80% 48%); }
-@media (prefers-color-scheme: dark) { .ck-thermo { --tc: hsl(var(--hue) 85% 62%); } }
-.ck-thermo-read { text-align: center; font-family: var(--display); font-weight: 800; font-size: 3.6rem; line-height: 1; letter-spacing: -0.04em; color: var(--ink); min-height: 1em; }
-.ck-thermo:not(.set) .ck-thermo-read { color: var(--soft); opacity: .6; }
-.ck-thermo-body { display: flex; align-items: center; height: 60px; margin-top: 6px; position: relative; touch-action: none; -webkit-user-select: none; user-select: none; cursor: pointer; }
-.ck-bulb { flex: none; width: 48px; height: 48px; border-radius: 50%; background: var(--tc); z-index: 2; box-shadow: 0 0 0 5px var(--card), 0 6px 14px rgba(21, 23, 43, .16); }
-.ck-thermo:not(.set) .ck-bulb { background: color-mix(in srgb, var(--ink) 22%, var(--card)); }
-.ck-tube { flex: 1; height: 24px; margin-left: -24px; border-radius: 0 99px 99px 0; background: color-mix(in srgb, var(--ink) 10%, var(--card)); position: relative; overflow: hidden; box-shadow: 0 0 0 4px var(--card); }
-.ck-mercury { position: absolute; inset: 0; background: var(--tc); clip-path: inset(0 var(--fill, 100%) 0 0 round 0 99px 99px 0); transition: clip-path var(--m-fast) var(--e-out); }
-.ck-thermo.ck-filling .ck-mercury { transition-duration: var(--m-slow); }
-.ck-thermo.drag .ck-mercury { transition: none; }
-.ck-thermo.live:focus-visible { outline: 3px solid var(--ct); outline-offset: 6px; border-radius: 14px; }
-.ck-thermo-ticks { position: relative; height: 1.4em; margin: 6px 0 0 24px; color: var(--soft); font-weight: 700; font-size: 0.8rem; }
-.ck-thermo-ticks span { position: absolute; top: 0; transform: translateX(-50%); }
-.ck-thermo-ends { display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; color: var(--soft); font-weight: 700; font-size: 0.82rem; }
-.ck-thermo.compact .ck-thermo-body { height: 30px; margin-top: 4px; }
-.ck-thermo.compact .ck-bulb { width: 26px; height: 26px; box-shadow: 0 0 0 3px var(--card); }
-.ck-thermo.compact .ck-tube { height: 12px; margin-left: -13px; box-shadow: 0 0 0 3px var(--card); }
 .ck-ctl .ck-actions { margin-top: 18px; }
 .ck-ctl .ck-actions .btn { min-height: 58px; }
 
@@ -245,19 +222,12 @@ body[data-g="checkin"] > :is(.bar, .ck-main, .ck-foot, noscript) { width: 100%; 
 .ck-hero { text-align: center; }
 .ck-gauge { position: relative; width: min(100%, 300px); margin: 6px auto 0; }
 .ck-gauge svg { display: block; width: 100%; height: auto; overflow: visible; }
-.ck-gseg { stroke: var(--bx, var(--soft)); opacity: .3; transition: opacity var(--m-base) var(--e-out); }
-.ck-gseg.b0 { --bx: var(--b0); } .ck-gseg.b1 { --bx: var(--b1); } .ck-gseg.b2 { --bx: var(--b2); } .ck-gseg.b3 { --bx: var(--b3); }
-.ck-gseg.on { opacity: 1; }
-.ck-gdot { fill: var(--card); stroke: var(--bx, var(--ink)); stroke-width: 7; }
-.ck-gdot.b0 { --bx: var(--b0); } .ck-gdot.b1 { --bx: var(--b1); } .ck-gdot.b2 { --bx: var(--b2); } .ck-gdot.b3 { --bx: var(--b3); }
-.ck-gneedle { transform-origin: 120px 122px; transform: rotate(var(--rot)); }
-.ck-gneedle.idle { animation: ck-sway 3.2s ease-in-out infinite alternate; }     /* the needle's rest sway: one of the two idle motions */
 .ck-gnum { position: absolute; left: 0; right: 0; bottom: 2px; text-align: center; line-height: 1; }
 .ck-gnum b { display: block; font-family: var(--display); font-weight: 800; font-size: 3.6rem; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
 .ck-gnum span { display: block; margin-top: 2px; color: var(--soft); font-weight: 600; font-size: 0.82rem; }
 .ck-band { margin-top: 10px; font-family: var(--display); font-weight: 800; font-size: clamp(1.9rem, 8.5vw, 2.5rem); line-height: 1.02; letter-spacing: -0.04em; }
 .ck-band.b0 { color: var(--b0); } .ck-band.b1 { color: var(--b1); } .ck-band.b2 { color: var(--b2); } .ck-band.b3 { color: var(--b3); }
-@media (prefers-color-scheme: light) { .ck-band.b1 { color: #B97800; } .ck-band.b2 { color: #4E8A24; } .ck-band.b3 { color: #13804D; } }
+
 .ck-delta { margin-top: 10px; display: inline-flex; gap: 8px; align-items: center; padding: 6px 14px; border-radius: 99px; background: var(--tint); font-weight: 700; font-size: 0.95rem; }
 .ck-delta .arrow { font-size: .8rem; display: inline-block; }
 .ck-delta.up .arrow.ck-draw { animation: ck-wipe-up var(--m-fast) var(--e-out) both; }
@@ -322,7 +292,7 @@ body[data-g="checkin"] > :is(.bar, .ck-main, .ck-foot, noscript) { width: 100%; 
 .ck-cta .ck-quiet { color: inherit; opacity: .85; }
 .ck-cta .btn.solid { margin-top: 14px; width: 100%; background: var(--on-c); color: var(--c); box-shadow: none; }
 .ck-cta .ck-status { color: inherit; }
-@media (prefers-color-scheme: dark) { .ck-cta { box-shadow: 0 0 40px color-mix(in srgb, var(--c) 28%, transparent); } }
+.ck-cta { box-shadow: 0 0 40px color-mix(in srgb, var(--c) 28%, transparent); }
 
 .ck-consent { margin-top: 22px; padding: 18px 18px 14px; border-radius: var(--r); background: var(--card); box-shadow: var(--shadow-up); }
 .ck-consent.done { padding: 14px 18px; }
@@ -332,29 +302,21 @@ body[data-g="checkin"] > :is(.bar, .ck-main, .ck-foot, noscript) { width: 100%; 
 .ck-consent p.ck-opt-h { font-size: 0.86rem; color: var(--soft); font-weight: 700; margin-top: 14px; }
 .ck-consent .ck-select { margin-top: 6px; min-height: 46px; font-size: 1rem; }
 .ck-consent-acts .btn { flex: 1 1 0; min-height: 56px; font-size: 1rem; padding: 0 12px; white-space: normal; line-height: 1.15; text-align: center; }
-@media (prefers-color-scheme: dark) { .ck-consent { box-shadow: inset 0 0 0 1px var(--line); } }
+.ck-consent { box-shadow: inset 0 0 0 1px var(--line); }
 .ck-notmed { text-align: center; margin-top: 16px; }
 .ck-onward { margin-top: 18px; }
 .ck-onward .onward-next svg { animation: none; }                  /* the shared end card's arrow nudges for ever: nothing loops here (motion spec, rule 5), as in the Find outs */
 .ck-next-findout { --c: #3F7A2A; --on-c: #fff; }
-@media (prefers-color-scheme: dark) { .ck-next-findout { --c: #9EDB6A; --on-c: #0A0C1A; } }
+.ck-next-findout { --c: #9EDB6A; --on-c: #0A0C1A; }
 
 /* ---- the language sheet ---- */
-.ck-langchip .flag { font-size: 1.05em; margin-right: 2px; }
-.ck-langsheet { max-width: 420px; }
-.ck-langlist { display: grid; gap: 10px; margin-top: 16px; }
-.ck-langpick { appearance: none; display: flex; align-items: center; gap: 14px; min-height: 58px; padding: 10px 16px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); text-align: left; cursor: pointer; font: inherit; }
-.ck-langpick .flag { font-size: 1.7rem; line-height: 1; }
-.ck-langpick b { font-family: var(--display); font-weight: 800; font-size: 1.1rem; letter-spacing: -0.02em; }
-.ck-langpick.on { border-color: var(--ct); background: var(--tint); }
-.ck-langnote { margin-top: 12px; }
 
 /* ================================================================ rooms ================================================================ */
 .ck-codeshow { display: flex; justify-content: center; gap: 5px; margin: 10px 0; }
 .ck-codeshow i { font-style: normal; font-family: var(--display); font-weight: 800; font-size: clamp(1.7rem, 7.2vw, 4.4rem); line-height: 1; padding: 8px 9px; border-radius: 14px; background: var(--card); box-shadow: var(--shadow); letter-spacing: 0; }
 .ck-codeshow.small { justify-content: flex-start; margin: 4px 0 0; }
 .ck-codeshow.small i { font-size: 1.5rem; padding: 6px 9px; border-radius: 10px; }
-@media (prefers-color-scheme: dark) { .ck-codeshow i { box-shadow: inset 0 0 0 1px var(--line); } }
+.ck-codeshow i { box-shadow: inset 0 0 0 1px var(--line); }
 .ck-qr { display: block; width: min(60vw, 280px); margin: 0 auto; border-radius: 16px; box-shadow: var(--shadow); }
 .ck-roomhead { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .ck-roomhead .meta { margin-top: 4px; }
@@ -362,10 +324,7 @@ body[data-g="checkin"] > :is(.bar, .ck-main, .ck-foot, noscript) { width: 100%; 
 .ck-wait { text-align: center; }
 .ck-ring { position: relative; width: 150px; height: 150px; margin: 6px auto 0; }
 .ck-ring svg { display: block; width: 100%; height: 100%; }
-.ck-ring circle { fill: none; stroke-width: 12; }
-.ck-ring .t { stroke: color-mix(in srgb, var(--ct) 18%, transparent); }
-.ck-ring .f { stroke: var(--c); stroke-linecap: round; transition: stroke-dashoffset var(--m-slow) ease-in-out; }     /* the ring keeps turning as the count moves */
-@media (prefers-color-scheme: light) { .ck-ring .f { stroke: var(--ct); } }
+
 .ck-ring-n { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; line-height: 1; }
 .ck-ring-n b { font-family: var(--display); font-weight: 800; font-size: 2.6rem; letter-spacing: -0.04em; }
 .ck-ring-n span { margin-top: 4px; color: var(--soft); font-weight: 700; font-size: 0.95rem; }
@@ -377,19 +336,9 @@ body[data-g="checkin"] > :is(.bar, .ck-main, .ck-foot, noscript) { width: 100%; 
 /* the group's pictures */
 .ck-curve { margin-top: 12px; }
 .ck-stage { position: relative; padding-top: calc(var(--rows, 0) * 24px + 4px); }
-.ck-stage svg { display: block; width: 100%; height: 96px; overflow: visible; position: relative; }
-.ck-curve.big .ck-stage svg { height: 150px; }
-.ck-zones { position: absolute; left: 0; right: 0; bottom: 0; height: 96px; display: flex; border-radius: 12px; overflow: hidden; }
-.ck-curve.big .ck-zones { height: 150px; }
-.ck-zones i.b0 { background: color-mix(in srgb, var(--b0) 16%, transparent); } .ck-zones i.b1 { background: color-mix(in srgb, var(--b1) 16%, transparent); }
-.ck-zones i.b2 { background: color-mix(in srgb, var(--b2) 16%, transparent); } .ck-zones i.b3 { background: color-mix(in srgb, var(--b3) 16%, transparent); }
-.ck-cv { vector-effect: non-scaling-stroke; stroke-width: 2.5; stroke-linejoin: round; }
-.ck-cv.g { fill: color-mix(in srgb, var(--c) 40%, transparent); stroke: var(--ct); }
-.ck-cv.a { fill: color-mix(in srgb, var(--sideA) 26%, transparent); stroke: var(--sideA); }
-.ck-cv.b { fill: color-mix(in srgb, var(--sideB) 20%, transparent); stroke: var(--sideB); stroke-dasharray: 7 5; }
-/* draw: the curve draws itself from the left over twice --m-slow (a clip: the stroke does not scale, so its dashes cannot be
-   counted on); the markers pop as the line reaches them */
-.ck-drawing .ck-stage svg { animation: ck-wipe calc(var(--m-slow) * 2) var(--e-out) both; }
+.ck-stage svg { display: block; width: 100%; height: auto; overflow: visible; position: relative; }
+/* draw: the piles arrive from the left, one after another; the markers pop when they stand */
+.ck-drawing .ck-cv rect { animation: ck-fade var(--m-base) var(--e-out) both; animation-delay: calc(var(--i, 0) * 60ms); }
 .ck-drawing .ck-mk { animation: ck-pop var(--m-base) var(--e-spring) both; animation-delay: calc(var(--m-slow) + var(--i, 0) * var(--m-step)); }
 .ck-mk { position: absolute; top: calc(var(--row, 0) * 24px); bottom: 0; width: 0; border-left: 2.5px solid var(--ink); z-index: 2; }
 .ck-mk.m-world, .ck-mk.m-country { border-left-style: dashed; border-left-color: var(--soft); }
@@ -416,7 +365,7 @@ body[data-g="checkin"] > :is(.bar, .ck-main, .ck-foot, noscript) { width: 100%; 
 .ck-lrow .rail { height: 12px; border-radius: 99px; background: color-mix(in srgb, var(--ink) 7%, var(--card)); overflow: hidden; }
 .ck-lrow .rail i { display: block; height: 100%; width: var(--w); border-radius: 99px; background: var(--c); transform-origin: left center; }
 .ck-growing .ck-lrow .rail i, .ck-growing .ck-mrow .rail i { animation: ck-grow var(--m-slow) var(--e-out) both; animation-delay: calc(var(--i, 0) * var(--m-step)); }
-@media (prefers-color-scheme: light) { .ck-lrow .rail i { background: #D79A00; } }
+
 .ck-lrow.mine .n { color: var(--ink); } .ck-lrow.mine .rail { box-shadow: 0 0 0 2px var(--ink); }
 .ck-mbars { display: grid; gap: 9px; margin-top: 10px; }
 .ck-mrow { display: grid; grid-template-columns: minmax(6.4em, 36%) 1fr 2.8em; gap: 8px; align-items: center; }
@@ -424,7 +373,7 @@ body[data-g="checkin"] > :is(.bar, .ck-main, .ck-foot, noscript) { width: 100%; 
 .ck-mrow .rail { height: 14px; border-radius: 99px; background: color-mix(in srgb, var(--ink) 7%, var(--card)); overflow: hidden; }
 .ck-mrow .rail i { display: block; height: 100%; width: var(--w); border-radius: 99px; background: color-mix(in srgb, var(--ct) 45%, var(--card)); transform-origin: left center; }
 .ck-mrow.top .rail i { background: var(--c); } .ck-mrow.top b { font-weight: 800; }
-@media (prefers-color-scheme: light) { .ck-mrow.top .rail i { background: #D79A00; } }
+
 .ck-mrow .c { color: var(--soft); font-weight: 700; font-size: 0.85rem; text-align: right; }
 .ck-subh { margin-top: 18px; font-family: var(--display); font-weight: 700; font-size: 1.02rem; letter-spacing: -0.02em; }
 
@@ -451,7 +400,7 @@ body[data-g="checkin"] > :is(.bar, .ck-main, .ck-foot, noscript) { width: 100%; 
 .ck-mode.primary { background: var(--c); color: var(--on-c); box-shadow: 0 10px 26px rgba(21, 23, 43, .16); }
 .ck-mode.primary span { color: inherit; opacity: .85; }
 .ck-mode[disabled] { opacity: .5; }
-@media (prefers-color-scheme: dark) { .ck-mode { box-shadow: inset 0 0 0 1px var(--line); } .ck-mode.primary { box-shadow: 0 0 40px color-mix(in srgb, var(--c) 28%, transparent); } }
+.ck-mode { box-shadow: inset 0 0 0 1px var(--line); } .ck-mode.primary { box-shadow: 0 0 40px color-mix(in srgb, var(--c) 28%, transparent); }
 .ck-split h2 { font-size: 1.15rem; }
 .ck-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .ck-presets .chip { height: auto; min-height: 40px; padding: 8px 14px; white-space: normal; text-align: left; line-height: 1.2; }
@@ -471,7 +420,7 @@ body[data-g="checkin"] > :is(.bar, .ck-main, .ck-foot, noscript) { width: 100%; 
 .ck-tcol { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; font-weight: 800; font-size: 0.85rem; }
 .ck-tcol .slot { width: 100%; max-width: 54px; height: 100px; display: flex; align-items: flex-end; }
 .ck-tcol i { display: block; width: 100%; height: var(--hgt, 0); min-height: 3px; border-radius: 10px 10px 4px 4px; background: var(--c); animation: ck-rise-col var(--m-slow) var(--e-out) both; animation-delay: calc(var(--i, 0) * var(--m-step)); transform-origin: bottom; }   /* the rounds' columns rise, 70 ms apart as before */
-@media (prefers-color-scheme: light) { .ck-tcol i { background: #D79A00; } }
+
 .ck-tcol.none i { background: color-mix(in srgb, var(--ink) 12%, transparent); min-height: 3px; }
 .ck-tcol span { color: var(--soft); font-size: 0.78rem; }
 .ck-round { margin-top: 14px; }
@@ -499,16 +448,15 @@ body[data-g="checkin"] > :is(.bar, .ck-main, .ck-foot, noscript) { width: 100%; 
 @media (prefers-reduced-motion: reduce) {
   /* screens and sheets crossfade in --m-fast; taps still change colour; bars, numbers and needles are at their final value */
   .ck-enter, .ck-far, .ck-pop, .ck-fade, .ck-fadeout, .ck-in-r, .ck-in-l, .ck-out-l, .ck-out-r, .ck-leave, .ck-pulse, .ck-doc,
-  .ck-growing .ck-dfill, .ck-growing .ck-dtop small, .ck-popping .ck-pin, .ck-drawing .ck-stage svg, .ck-drawing .ck-mk,
-  .ck-growing .ck-lrow .rail i, .ck-growing .ck-mrow .rail i, .ck-tcol i, .ck-gneedle, .ck-gneedle.idle, .ck-delta .arrow.ck-draw, .ck-ghost, .ck-ghost-scrim { animation: none; }
+  .ck-growing .ck-dfill, .ck-growing .ck-dtop small, .ck-popping .ck-pin, .ck-drawing .ck-mk,
+  .ck-growing .ck-lrow .rail i, .ck-growing .ck-mrow .rail i, .ck-tcol i, .ck-cv rect, .ck-delta .arrow.ck-draw, .ck-ghost, .ck-ghost-scrim { animation: none; }
   .ck-pre { opacity: 1; }
-  .ck-gneedle, .ck-gneedle.idle { transform: rotate(var(--rot)); }
   .ck-fadefast { animation: ck-fade var(--m-fast) linear both; }
   body[data-g="checkin"] dialog[open], body[data-g="checkin"] dialog[open]::backdrop { animation: ck-fade var(--m-fast) linear both; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
-  .ck-ring .f, .ck-mercury, .ck-progress > div, .ck-ldot, .ck-gseg, .ck-hround summary::after { transition: none; }
-  :is(.btn, .chip, .ck-seg button, .ck-rung, .ck-mode, .ck-last, .ck-langpick, button.ck-link) { transition: none; }
-  :is(.btn, .chip, .ck-seg button, .ck-rung, .ck-mode, .ck-last, .ck-langpick, button.ck-link):active:not([disabled]) { transform: none; }
+  .ck-ring rect, .ck-gk rect, .ck-thermo b, .ck-progress > div, .ck-ldot, .ck-hround summary::after { transition: none; }
+  :is(.btn, .chip, .ck-seg button, .ck-rung, .ck-mode, .ck-last, button.ck-link) { transition: none; }
+  :is(.btn, .chip, .ck-seg button, .ck-rung, .ck-mode, .ck-last, button.ck-link):active:not([disabled]) { transform: none; }
   :is(.ck-choices .btn, .ck-seg button, .ck-rung, .ck-sides .btn, .ck-consent .ck-chips .chip)::before { transition: none; }
 }
 

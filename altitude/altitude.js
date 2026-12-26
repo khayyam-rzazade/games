@@ -103,6 +103,8 @@
     if (!/^[A-Z]{2}$/.test(String(c || ""))) return "";
     return String.fromCodePoint(0x1F1E6 + c.charCodeAt(0) - 65, 0x1F1E6 + c.charCodeAt(1) - 65);
   }
+  /* a flag as a small picture (logicers.css draws the six; Windows has no flags of its own) */
+  function flagPic(l) { var f = el("span", "lg-flag"); f.lang = l; f.setAttribute("aria-hidden", "true"); return f; }
   function flagOfLang(l) { for (var i = 0; i < LANGS.length; i++) if (LANGS[i][0] === l) return LANGS[i][2]; return ""; }
   function clock(ms) {
     var s = Math.max(0, Math.round(ms / 1000)), m = Math.floor(s / 60);
@@ -341,7 +343,7 @@
     $("st-streak-l").textContent = T("st_now");
     $("st-best-l").textContent = T("st_best");
     $("st-height-l").textContent = T("st_height");
-    $("lang-title").textContent = T("lang");
+    $("lang-title").textContent = ({ en: "Choose your language", it: "Scegli la tua lingua", tr: "Dilini seç", es: "Elige tu idioma", pt: "Escolha seu idioma", fr: "Choisis ta langue" })[lang] || T("lang");      // the site's own words (lang.title in assets/lang)
     $("share-title").textContent = T("share_title");
     $("share-save").textContent = T("save");
     $("share-copy").textContent = T("copy");
@@ -353,7 +355,7 @@
     Array.prototype.forEach.call(document.querySelectorAll(".close"), function (b) { b.setAttribute("aria-label", T("close")); });
     var chip = $("lg-chip");
     chip.textContent = "";
-    chip.appendChild(el("span", "lg-flag", flagOfLang(lang)));
+    chip.appendChild(flagPic(lang));
     chip.appendChild(document.createTextNode(" " + lang.toUpperCase()));
     chip.setAttribute("aria-label", T("lang"));
     paintStreak();
@@ -1651,10 +1653,10 @@
     LANGS.forEach(function (L) {
       var d = runDone(L[0]);
       var b = el("button", "lg-pick" + (L[0] === lang ? " on" : ""));
-      b.type = "button";
-      b.appendChild(el("span", "lg-flag", L[2]));
+      b.type = "button"; b.lang = L[0];
+      b.appendChild(flagPic(L[0]));
       b.appendChild(el("b", "", L[1]));
-      if (d) { var s = el("span", "", d.h ? T("letters", { n: d.h }) : T("base")); s.style.marginLeft = "auto"; s.style.color = "var(--soft)"; s.style.fontWeight = "700"; b.appendChild(s); }
+      if (d) { var s = el("span", "", d.h ? T("letters", { n: d.h }) : T("base")); s.className = "lg-did"; b.appendChild(s); }
       b.addEventListener("click", function () {
         if (TO) TO.closeDialog($("dlg-lang"));
         switchLang(L[0], false);

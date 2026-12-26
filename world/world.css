@@ -1,9 +1,7 @@
 /* The World table (16 Oct 2026): styles only this page needs. Everything shared lives in assets/css/logicers.css.
    Not a game: it wears the site's slate, as the duel and the rooms do. */
 [data-g="world"] { --c: #3A3F5C; --tint: #ECEEF6; }
-@media (prefers-color-scheme: dark) {
-  [data-g="world"] { --c: #AEB6DA; --tint: #141728; }
-}
+[data-g="world"] { --c: #AEB6DA; --tint: #141728; }
 
 .wt-wrap { padding-bottom: 36px; }
 .wt-h1 { margin-top: 10px; font-family: var(--display); font-weight: 800; font-size: clamp(1.75rem, 7.4vw, 2.5rem); letter-spacing: -0.035em; line-height: 1.07; }
@@ -137,12 +135,10 @@
 .wt-opt { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-weight: 700; cursor: pointer; }
 .wt-opt input { width: 22px; height: 22px; accent-color: var(--c); }
 
-@media (prefers-color-scheme: dark) {
-  .wt-tabs, .wt-mine, .wt-card { background: rgba(255, 255, 255, .055); box-shadow: inset 0 0 0 1px var(--line); }
-  .wt-duo { --duo: var(--ok); background: rgba(255, 255, 255, .06); }
-  .wt-duo > .wt-duo-inv { color: var(--on-ok); }
-  .wt-duo > .wt-duo-room { background: transparent; color: var(--ink); }
-}
+.wt-tabs, .wt-mine, .wt-card { background: rgba(255, 255, 255, .055); box-shadow: inset 0 0 0 1px var(--line); }
+.wt-duo { --duo: var(--ok); background: rgba(255, 255, 255, .06); }
+.wt-duo > .wt-duo-inv { color: var(--on-ok); }
+.wt-duo > .wt-duo-room { background: transparent; color: var(--ink); }
 @media (max-width: 350px) {
   .wt-mine { padding: 16px 14px 14px; }
   .wt-bigflag { font-size: 2.2rem; }

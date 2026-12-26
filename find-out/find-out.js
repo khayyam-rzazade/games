@@ -253,7 +253,7 @@ function closeSheet(d) {
   ghost.innerHTML = d.innerHTML;
   ghost.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
   Object.assign(ghost.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px',
-    borderRadius: cs.borderRadius, background: cs.backgroundColor, color: cs.color, boxShadow: cs.boxShadow, padding: cs.padding, fontSize: cs.fontSize });
+    borderRadius: cs.borderRadius, background: cs.background, color: cs.color, boxShadow: cs.boxShadow, padding: cs.padding, fontSize: cs.fontSize });
   const scrim = document.createElement('div'); scrim.className = 'fo-ghost-scrim'; scrim.setAttribute('aria-hidden', 'true');
   d.close();
   document.body.appendChild(scrim); document.body.appendChild(ghost); ghost.scrollTop = top;   /* the picture shows what was on screen, scrolled or not */
@@ -400,12 +400,13 @@ function nextGame(after) {
   return null;
 }
 function minutesLeft() { const s = ORDER.filter((n) => !isDone(n)).reduce((a, n) => a + SECONDS[n], 0); return Math.max(1, Math.round(s / 60)); }
-function circles(current, base) {
-  const w = el('div', 'fo-circles'); w.dataset.cur = current === null || current === undefined ? '' : String(current); w.dataset.base = base === undefined ? '../' : base;
+function circles(current, base) {      /* the nine games as nine small keys: a finished one is lit, the one you are in has a white ring */
+  const w = el('nav', 'fo-circles nt-row'); w.dataset.cur = current === null || current === undefined ? '' : String(current); w.dataset.base = base === undefined ? '../' : base; w.setAttribute('aria-label', C.home.start_title);
   for (const n of ORDER) {
-    const a = el(roomAllows(n) ? 'a' : 'span', (isDone(n) ? 'done' : (n === current ? 'now' : '')) + (roomAllows(n) ? '' : ' shut'), n);
-    if (isDone(n) && n !== 1 && n !== 9) { const r = load().games[n].result; const col = bandColour(n, mainScore(n, r)); a.style.background = col; a.style.borderColor = col; }
+    const a = el(roomAllows(n) ? 'a' : 'span', (isDone(n) ? 'done' : '') + (n === current ? ' now' : '') + (roomAllows(n) ? '' : ' shut'));
+    a.appendChild(keyBox(n));
     if (roomAllows(n)) a.href = `${base === undefined ? '../' : base}${SLUG[n]}/`; else a.title = C.room.not_yet;
+    if (n === current) a.setAttribute('aria-current', 'page');
     a.setAttribute('aria-label', `${tpl(U.game_aria, { n, name: C.games[n].name })}${isDone(n) ? ', ' + U.done_word : ''}${roomAllows(n) ? '' : ', ' + C.room.not_yet}`);
     w.appendChild(a);
   }
@@ -476,6 +477,7 @@ function gamePage(n) {
   const root = document.getElementById('fo');
   const st = load();
   const cg = C.games[n], ig = G[n];
+  document.body.classList.add('nt-game'); document.body.style.setProperty('--k', KEY_HUES[n]);          /* the page in the colour of the game's key (assets/css/night.css) */
   hello();
   counter('start');
   let play = st.games[n] && !st.games[n].result ? st.games[n] : null;   /* a game left half-way resumes */
@@ -499,27 +501,30 @@ function gamePage(n) {
   /* ---- 1. the game card ---- */
   function card() {
     const done = isDone(n);
-    const w = el('section', 'fo-screen');
+    const w = el('section', 'fo-screen nt-card');
     w.appendChild(circles(n));
-    w.appendChild(el('h1', 'fo-title', cg.name));
-    w.appendChild(el('p', 'fo-lede', cg.start_line));
-    w.appendChild(el('p', 'fo-quiet', cg.instruction));
-    w.appendChild(el('p', 'fo-promise', tpl(C.shared.card_line_tpl, { n })));
-    if (!done) w.appendChild(el('p', 'fo-once', C.shared.once_line));
+    const mid = el('div', 'nt-mid'); mid.appendChild(keyBox(n, 'big lit'));
+    mid.appendChild(el('h1', 'fo-title', cg.name));
+    mid.appendChild(el('p', 'fo-lede', cg.start_line));
+    mid.appendChild(el('p', 'fo-quiet', cg.instruction));
+    w.appendChild(mid);
+    const low = el('p', 'fo-quiet nt-low', tpl(C.shared.card_line_tpl, { n })); if (!done) low.appendChild(el('span', '', C.shared.once_line));
     const acts = el('div', 'fo-actions fo-bottom');
     const b = el('button', 'btn solid', done ? U.see_result : (play ? U.carry_on : U.start)); b.type = 'button';
     b.addEventListener('click', () => done ? reveal(st.games[n], true) : begin('fwd'));
-    acts.appendChild(b); w.appendChild(acts);
+    acts.appendChild(b); w.appendChild(acts); w.appendChild(low);
     helpSheet();
     return w;
   }
   function againCard() {
     const R = C.room;
-    const w = el('section', 'fo-screen');
+    const w = el('section', 'fo-screen nt-card');
     w.appendChild(circles(n));
-    w.appendChild(el('h1', 'fo-title', cg.name));
-    w.appendChild(el('p', 'fo-lede', cg.start_line));
-    w.appendChild(el('p', 'fo-quiet', R.play_again_note));
+    const mid = el('div', 'nt-mid'); mid.appendChild(keyBox(n, 'big lit'));
+    mid.appendChild(el('h1', 'fo-title', cg.name));
+    mid.appendChild(el('p', 'fo-lede', cg.start_line));
+    mid.appendChild(el('p', 'fo-quiet', R.play_again_note));
+    w.appendChild(mid);
     const acts = el('div', 'fo-actions fo-bottom');
     const b = el('button', 'btn solid', R.play_again); b.type = 'button';
     b.addEventListener('click', () => { archivePlay(n); play = null; begin('fwd'); });
@@ -590,10 +595,11 @@ function gamePage(n) {
 
   /* ---- 2. the guess ---- */
   function guess(how) {
-    const w = el('section', 'fo-screen');
+    const w = el('section', 'fo-screen nt-guess');
     const q = cg.guess.question || C.shared.guess_q;
-    w.appendChild(el('p', 'meta', cg.name));
+    w.appendChild(el('p', 'meta nt-kick', cg.name));
     if (cg.guess_line) w.appendChild(el('p', 'fo-lede', cg.guess_line));
+    const pic = el('div', 'nt-mid'); pic.appendChild(keyBox(n, 'big lit')); w.appendChild(pic);
     const low = el('div', 'fo-bottom');
     low.appendChild(el('h1', 'fo-title fo-title-s', q));
     low.appendChild(el('p', 'fo-quiet', C.shared.guess_hint));
@@ -653,7 +659,7 @@ function gamePage(n) {
     const read = el('p', 'fo-read', prev === null && k in play.answers ? C.shared.skipped : '');
     const wrap = el('div');
     const dots = (points, labelled, outOf, readFn) => {
-      const row = el('div', 'fo-dots' + (points.length > 5 ? ' many' : ''));
+      const row = el('div', 'fo-dots' + (points.length > 5 ? ' many' : '') + (points.some((q) => /%/.test(String(q.num))) ? ' pc' : ''));
       for (const pt of points) {
         const b = el('button', prev === pt.value ? 'on' : ''); b.type = 'button';
         b.setAttribute('aria-label', pt.label ? `${pt.label}` : ofN(pt.value, outOf));
@@ -750,9 +756,9 @@ function gamePage(n) {
   function reveal(g, again) {
     const res = g.result;
     const w = el('section', 'fo-screen fo-reveal');
-    const circ = circles(n); const mine = circ.querySelectorAll('a')[n - 1]; if (mine && mine.classList.contains('done') && !again) mine.classList.add('fresh');   /* pops once, when the game is finished */
+    const circ = circles(n); const mine = circ.children[ORDER.indexOf(n)]; if (mine && mine.classList.contains('done') && !again) mine.classList.add('fresh');   /* pops once, when the game is finished */
     w.appendChild(circ);
-    w.appendChild(el('p', 'meta', cg.name));
+    w.appendChild(el('p', 'meta nt-kick', cg.name));
     if (again && g.finished) { const d = new Date(g.finished), d2 = new Date(g.finished); d2.setMonth(d2.getMonth() + 3); w.appendChild(el('p', 'fo-played-on', C.shared.played_on.replace('{date}', shortDate(d)).replace('{date2}', shortDate(d2)))); }
     const main = el('div', 'fo-result'); const facts = el('div', 'fo-facts');
     if (!res || res.scored === false) {
@@ -769,11 +775,11 @@ function gamePage(n) {
     const settle = () => (curves.length ? Promise.race([Promise.all(curves.map((b) => b.ready)), sleep(2 * M.slow)]) : 0);
     if (n === 9 || n === 1) {
       main.appendChild(el('h1', 'fo-title', n === 9 ? U.nine_answers : U.five_bars));
-      const list = el('div', 'fo-bars'); const rows = [];
+      const list = el('div', 'fo-bars' + (n === 9 ? ' ten' : '')); const rows = [];
       const bar = (name, v, p, small, curve) => {
         const row = held(el('div', 'fo-bar' + (v === null ? ' skip' : '')));
         row.appendChild(el('b', '', name));
-        const rail = el('div', 'rail'); const fillEl = el('div', 'fill'); fillEl.dataset.w = (p * 100) + '%'; rail.appendChild(fillEl); row.appendChild(rail);
+        const rail = el('div', 'rail'); const fillEl = el('div', 'fill'); fillEl.dataset.w = (n === 9 ? Math.round(p * 10) * 10 : p * 100) + '%'; rail.appendChild(fillEl); row.appendChild(rail);
         row.appendChild(el('small', '', small));
         list.appendChild(row); rows.push(row);
         if (curve) curves.push(held(curveLine(main, curve[0], v, curve[1], row, curve[2])));
@@ -790,7 +796,7 @@ function gamePage(n) {
         cg.bars.forEach((b, bi) => {
           const key = TRAITS[bi]; const v = key === 'calm' ? res.calm : res.traits[key];
           const rail = bar(b.name, v, v === null ? 0 : toP(1, v), v === null ? C.shared.skipped : (v >= 3 ? b.high : b.low), v !== null ? [`g1.${key}`, cg.comparison[bi], bi !== 0] : null);
-          if (bi === 0 && g.guess) { const ring = el('div', 'ring'); ring.style.left = (toP(1, g.guess.value) * 100) + '%'; rail.appendChild(ring); }
+          if (bi === 0 && g.guess) { const ring = el('div', 'ring'); ring.style.left = (Math.max(0, Math.min(15, Math.round(toP(1, g.guess.value) * 16) - 1)) / 16 * 100) + '%'; rail.appendChild(ring); }
         });
       }
       main.appendChild(list);
@@ -870,8 +876,8 @@ function gamePage(n) {
     const card = el('section', 'onward fo-onward');
     const top = el('div', 'onward-top'); top.appendChild(el('h2', '', nx ? tpl(U.n_done, { done }) : U.all_done));
     top.appendChild(h(`<span class="onward-count"><b>${9 - done}</b> ${esc(U.left)}</span>`)); card.appendChild(top);
-    const pips = el('div', 'pips'); pips.setAttribute('aria-hidden', 'true'); for (const k of ORDER) pips.appendChild(el('i', isDone(k) ? 'on' : '')); card.appendChild(pips);
-    const a = el('a', 'onward-next'); a.href = nx ? `../${SLUG[nx]}/` : '../portrait/';
+    const pips = el('div', 'pips'); pips.setAttribute('aria-hidden', 'true'); for (const k of ORDER) pips.appendChild(el('i', isDone(k) ? 'on' : '')).style.setProperty('--k', KEY_HUES[k]); card.appendChild(pips);
+    const a = el('a', 'onward-next'); a.href = nx ? `../${SLUG[nx]}/` : '../portrait/'; if (nx) a.appendChild(keyBox(nx, 'lit'));
     a.appendChild(h(`<span class="onward-text"><span class="onward-kicker">${esc(nx ? tpl(U.game_of_9, { n: nx }) : U.portrait_ready)}</span><span class="onward-name">${esc((nx ? C.shared.next_game : C.shared.see_portrait).replace(' ▶', ''))}</span><span class="onward-pitch">${esc(nx ? C.games[nx].start_line : C.home.start_lede.split('. ').slice(1).join('. '))}</span></span>`));
     a.appendChild(h('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.6v12.8c0 .9 1 1.5 1.8 1L19 13c.8-.5.8-1.6 0-2.1L9.8 4.6c-.8-.5-1.8.1-1.8 1z" fill="currentColor"/></svg>'));
     card.appendChild(a);
@@ -905,7 +911,7 @@ function gamePage(n) {
     try {
       const r = await api('/curve?m=' + encodeURIComponent(metric));
       if (!r || !r.n || r.n < r.opens_at) { line.className = 'fo-curve-line fo-curve-wait'; line.textContent = quietWait ? '' : soFar(r ? r.n : 0, r ? r.opens_at : 30); }
-      else { svgWrap.appendChild(curveSvg(r, value)); line.textContent = pctWord(template, pctOf(metric, r, value)); if (late()) requestAnimationFrame(() => box.querySelectorAll('.fo-drawing').forEach((p) => p.classList.add('go'))); }
+      else { svgWrap.appendChild(curveSvg(r, value, !!anchor)); line.textContent = pctWord(template, pctOf(metric, r, value)); if (late()) requestAnimationFrame(() => box.querySelectorAll('.fo-drawing').forEach((p) => p.classList.add('go'))); }
       ready();
       if (pendingUpload) await pendingUpload;
       if (st.consent.status === 'yes' && st.uploaded.at) {
@@ -931,17 +937,16 @@ function gamePage(n) {
   }
   function percentBelow(r, v) { let below = 0, equal = 0; r.bins.forEach((c, i) => { const x = r.lo + i * r.step; if (x < v - r.step / 2) below += c; else if (Math.abs(x - v) <= r.step / 2) equal += c; }); return Math.round(100 * (below + equal / 2) / r.n); }
   function percentAbove(r, v) { let above = 0, equal = 0; r.bins.forEach((c, i) => { const x = r.lo + i * r.step; if (x > v + r.step / 2) above += c; else if (Math.abs(x - v) <= r.step / 2) equal += c; }); return Math.round(100 * (above + equal / 2) / r.n); }
-  function curveSvg(r, v) {
-    const W = 300, H = 72, pad = 8;
-    const k = r.bins.length > 9 ? [1, 2, 3, 2, 1] : [1, 2, 1]; const half = (k.length - 1) / 2; const ks = k.reduce((x, y) => x + y, 0);
-    const sm = r.bins.map((_, i, a) => k.reduce((acc, wgt, j) => acc + wgt * (a[i + j - half] || 0), 0) / ks);
-    const top = Math.max(1e-9, ...sm);
-    const pts = sm.map((c, i) => [pad + (i / (sm.length - 1)) * (W - 2 * pad), H - 6 - (c / top) * (H - 18)]);
-    let d = `M${pts[0][0]},${H - 6} L${pts[0][0]},${pts[0][1].toFixed(1)} `;
-    for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; const cx = ((x0 + x1) / 2).toFixed(1); d += `C${cx},${y0.toFixed(1)} ${cx},${y1.toFixed(1)} ${x1.toFixed(1)},${y1.toFixed(1)} `; }
-    d += `L${pts[pts.length - 1][0]},${H - 6} Z`;
-    const x = pad + ((v - r.lo) / ((r.bins.length - 1) * r.step)) * (W - 2 * pad);
-    return h(`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(tpl(U.where_you_stand, { n: fmt(r.n) }))}"><path class="fo-drawing" pathLength="100" d="${d}" fill="var(--tint)" stroke="var(--c)" stroke-width="2" stroke-linejoin="round"/><line x1="${x.toFixed(1)}" y1="4" x2="${x.toFixed(1)}" y2="${H - 4}" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/><circle cx="${x.toFixed(1)}" cy="8" r="5" fill="var(--c)"/></svg>`);
+  /* the world as keys of the wall: each stands for the same share of the people, in piles from the low end to the high; yours is the lit one on top of its pile */
+  function curveSvg(r, v, small) {
+    const W = 330, H = small ? 58 : 92, K = r.bins.length, col = W / K, sum = r.bins.reduce((x, y) => x + y, 0) || 1;
+    const me = Math.max(0, Math.min(K - 1, Math.round((v - r.lo) / r.step)));
+    let s = Math.min(small ? 10 : 12, col * .92), per = 1, N = small ? 120 : 150, m = [];
+    for (; N > 14; N -= 4) { m = r.bins.map((c) => (c ? Math.max(1, Math.round((c / sum) * N)) : 0)); m[me] += 1; per = Math.max(1, Math.floor((col * .94) / s)); if (Math.max(...m.map((c) => Math.ceil(c / per))) * s <= H - 2) break; }
+    const k = s * .8; let out = '';
+    m.forEach((c, i) => { for (let j = 0; j < c; j++) { const row = Math.floor(j / per), left = Math.min(per, c - row * per), x = col * (i + .5) + ((j % per) - (left - 1) / 2) * s - k / 2, y = H - (row + 1) * s, you = i === me && j === c - 1;
+      out += `<rect class="${you ? 'you' : i === me ? 'near' : ''}" style="--i:${i}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${k.toFixed(1)}" height="${k.toFixed(1)}" rx="${(k * .27).toFixed(1)}"/>`; } });
+    return h(`<svg class="nt-world" viewBox="0 0 ${W} ${H + 3}" role="img" aria-label="${esc(tpl(U.where_you_stand, { n: fmt(r.n) }))}">${out}<path d="M0 ${H + 1.5}H${W}" stroke="rgba(255,255,255,.18)" stroke-width="1.5"/></svg>`);
   }
 
   /* a finished game opens on its result (Khayyam, 23 Oct: no empty screen with a small button); a game not started, or left half-way, on its card.
@@ -1032,55 +1037,80 @@ let pendingUpload = null;
 function uploadLater() { pendingUpload = upload().catch(() => {}).then(() => { pendingUpload = null; }); return pendingUpload; }
 
 /* ------------------------------------------------------------------ the section's home ------ */
+/* the nine signs, white, one per game (26 Dec 2026): on the wall of the section's home, on each game's card and in its result. viewBox 0 0 100 100 */
+const SIGNS = {
+  1: '<circle cx="50" cy="33" r="15.5" fill="currentColor"/><path d="M20 82c0-18 13-28 30-28s30 10 30 28c0 3-2 5-5 5H25c-3 0-5-2-5-5z" fill="currentColor"/>',
+  2: '<path d="M50 18v60M34 82h32" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/><path d="M22 34l56-9" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/><path d="M8 55h28a14 14 0 0 1-28 0zM64 47h28a14 14 0 0 1-28 0z" fill="currentColor"/><path d="M22 34v21M78 25v22" stroke="currentColor" stroke-width="3.5" opacity=".6"/>',
+  3: '<path d="M27 18h46l-6 60a6 6 0 0 1-6 5H39a6 6 0 0 1-6-5z" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round"/><path d="M34 50c5-4 11-4 16 0s11 4 16 0l-2.6 26H36.6z" fill="currentColor"/>',
+  4: '<circle cx="37" cy="24" r="11" fill="currentColor"/><path d="M20 82V56a17 17 0 0 1 34 0v26a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4z" fill="currentColor"/><circle cx="72" cy="48" r="8.5" fill="currentColor"/><path d="M60 82v-9a12 12 0 0 1 24 0v9a4 4 0 0 1-4 4H64a4 4 0 0 1-4-4z" fill="currentColor"/>',
+  5: '<path d="M9 50c10-17 24-26 41-26s31 9 41 26C81 67 67 76 50 76S19 67 9 50z" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round"/><circle cx="50" cy="50" r="13.5" fill="currentColor"/>',
+  6: '<path d="M32 36a18 18 0 1 1 26 16c-6 3.5-8 6.5-8 13" fill="none" stroke="currentColor" stroke-width="9.5" stroke-linecap="round"/><circle cx="50" cy="82" r="6.2" fill="currentColor"/>',
+  7: '<path d="M50 12l32 11v23c0 20-13 33-32 42-19-9-32-22-32-42V23z" fill="currentColor" opacity=".34"/><path d="M50 12l32 11v23c0 20-13 33-32 42-19-9-32-22-32-42V23z" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linejoin="round"/><path d="M35 49l11 11 20-22" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>',
+  8: '<path d="M25 14v74" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M29 20c10-6 20-5 28 0s15 5 24 1v35c-9 4-16 4-24-1s-18-6-28 0z" fill="currentColor"/>',
+  9: '<path d="M57 8L24 55h21l-5 37 35-50H53z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>'
+};
+const KEY_HUES = { 1: '#3D6BFF', 2: '#E57A00', 3: '#19B6E2', 4: '#C158F2', 5: '#FF2A5C', 6: '#F0A800', 7: '#14B448', 8: '#FF5230', 9: '#8B5CFF' };
+function keyBox(n, cls) { const k = h(`<span class="nt-key${cls ? ' ' + cls : ''}" aria-hidden="true"><svg viewBox="0 0 100 100" focusable="false">${SIGNS[n]}</svg></span>`); k.style.setProperty('--k', KEY_HUES[n]); return k; }
+const TO_GO = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+/* a wide box that leads on: a name, a line, a picture or a sign on the right (26 Dec 2026) */
+function goBox(cls, name, line, right, href) { const a = el(href ? 'a' : 'div', 'nt-box ' + cls); if (href) a.href = href; const t = el('span', 'nt-box-t'); t.appendChild(el('b', '', name)); if (line) t.appendChild(el('span', '', line)); a.appendChild(t); if (right) a.appendChild(right); else if (href) a.appendChild(h(TO_GO)); return a; }
+
 function homePage() {
   const root = document.getElementById('fo'); const st = load();
   hello();
-  const w = el('section', 'fo-screen');
-  const done = doneGames().length;
-  w.appendChild(el('h1', 'fo-title', C.home.start_title));
-  if (roomOf()) { const rc = roomJoinCard(); w.appendChild(rc); roomWatch(roomOf().code, (s) => rc.update(s)); }
-  w.appendChild(el('p', 'fo-lede', C.home.start_lede));
-  if (done === 0) w.appendChild(el('p', 'fo-once', C.shared.once_line));
-  w.appendChild(circles(null, ''));
-  const seenBefore = seenMarks();
-  if (done > 0 && done < 9) { const pl = w.appendChild(el('p', 'fo-count', progressLine(done))); const was = seenBefore.filter((k) => isDone(k)).length; if (was < done) { const m = minutesLeft(); countIn(pl, (m === 1 ? U.progress_line_1 : U.progress_line).replace('{m}', String(m)), 'done', done, was); } }   /* "3 of 9" ticks up from the last visit's number */
-  const found = el('p', 'fo-count fo-found', ''); w.appendChild(found);
-  /* the counter counts up from 0 the first time it shows (its line keeps its height before the number arrives) */
-  api('/counter').then((r) => { if (r && r.played >= 1) { found.classList.add('fo-faded'); countIn(found, C.home.found_out, 'n', r.played, 0); } }).catch(() => {});
-  const acts = el('div', 'fo-actions');
-  const nx = nextGame(null);
-  const start = el('a', 'btn solid', done === 0 ? C.home['Start button'] : nx ? C.home['Returning player, nothing done yet'] : C.shared.see_portrait);
-  start.href = nx ? `${SLUG[nx]}/` : 'portrait/';
-  acts.appendChild(start); w.appendChild(acts);
+  const w = el('section', 'fo-screen nt-front');
+  const done = doneGames().length, lede = C.home.start_lede.split('. ');
+  const top = el('div', 'nt-top'), say = el('div', 'nt-say'), act = el('div', 'nt-act');
+  say.appendChild(el('h1', 'nt-h', C.home.start_title));
+  say.appendChild(el('p', 'fo-lede', lede[0] + '.'));
+  if (roomOf()) { const rc = roomJoinCard(); say.appendChild(rc); roomWatch(roomOf().code, (s) => rc.update(s)); }
+  /* the nine games: nine keys of the wall (assets/js/keys.js); a finished one is lit, the next one's ring glows */
+  const seenBefore = seenMarks(), nx = nextGame(null);
+  const nav = el('nav', 'nine flat'); nav.setAttribute('aria-label', C.home.start_title);
+  for (const n of ORDER) {
+    const g = st.games[n]; const res = g && g.result && g.result.scored !== false ? g.result : null, open = roomAllows(n);
+    const a = el(open ? 'a' : 'span', (res ? 'done' : n === nx ? 'now' : '') + (open ? '' : ' shut')); if (open) a.href = `${SLUG[n]}/`; else a.title = C.room.not_yet;
+    a.appendChild(keyBox(n)); const t = el('span', 't'); t.appendChild(el('b', '', C.games[n].name));
+    if (res && n !== 1 && n !== 9) { const sm = el('small', '', bandName(n, mainScore(n, res))); sm.style.color = bandColour(n, mainScore(n, res)); t.appendChild(sm); }
+    a.appendChild(t); if (res) a.appendChild(el('span', 'sr-only', ', ' + U.done_word)); nav.appendChild(a);
+  }
+  if (done > 0 && done < 9) { const pl = act.appendChild(el('p', 'fo-count', progressLine(done))); const was = seenBefore.filter((k) => isDone(k)).length; if (was < done) { const m = minutesLeft(); countIn(pl, (m === 1 ? U.progress_line_1 : U.progress_line).replace('{m}', String(m)), 'done', done, was); } }   /* "3 of 9" ticks up from the last visit's number */
+  const start = el('a', 'btn solid nt-go', done === 0 ? C.home['Start button'] : nx ? C.home['Returning player, nothing done yet'] : C.shared.see_portrait.replace(' ▶', ''));
+  start.href = nx ? `${SLUG[nx]}/` : 'portrait/'; act.appendChild(start);
+  if (done === 0) act.appendChild(el('p', 'fo-quiet nt-once', C.shared.once_line));
+  top.appendChild(say); top.appendChild(nav); top.appendChild(act); w.appendChild(top);
   let consent = null;
   if (done >= 2 && st.consent.status === null) consent = w.appendChild(held(consentCard(() => { homePage(); }, { imgBase: UP + '../' })));
-  w.appendChild(el('h2', 'fo-card-h', C.home['Pick-any-game list heading'])).style.cssText = 'margin-top:22px;font-family:var(--display);font-weight:800;font-size:1.2rem;letter-spacing:-0.02em';
-  const ul = el('ul', 'fo-list');
-  for (const n of ORDER) {
-    const g = st.games[n]; const res = g && g.result && g.result.scored !== false ? g.result : null;
-    const a = el(roomAllows(n) ? 'a' : 'span', roomAllows(n) ? '' : 'shut'); if (roomAllows(n)) a.href = `${SLUG[n]}/`;
-    a.appendChild(el('span', 'n' + (res ? ' done' : ''), res ? '✓' : n));
-    const t = el('span', 't'); t.appendChild(el('b', '', C.games[n].name)); t.appendChild(el('span', '', C.games[n].start_line)); a.appendChild(t);
-    if (res) a.appendChild(el('span', 'band', n === 1 ? U.five_bars : n === 9 ? U.done : bandName(n, mainScore(n, res))));
-    else if (!roomAllows(n)) a.appendChild(el('span', 'band', C.room.not_yet));
-    ul.appendChild(el('li')).appendChild(a);
-  }
-  w.appendChild(ul);
-  /* the room (stage 2): a card for hosts, teachers, a group with a big screen */
-  if (!roomOf()) { const rc = el('a', 'fo-card fo-roomcard'); rc.href = 'room/'; rc.appendChild(el('b', '', C.room.tile_title)); rc.appendChild(el('p', 'fo-quiet', C.room.tile_line)); rc.appendChild(el('span', 'chip', C.room.host)); w.appendChild(rc); }
-  if (st.consent.status !== 'yes') w.appendChild(codeEntry());
+  /* under the wall: the portrait that waits at the end, a room for a class, the code */
+  const boxes = el('div', 'nt-boxes');
+  const bandHere = (n) => { const r = st.games[n] && st.games[n].result; return r && r.scored ? bandIndex(n, mainScore(n, r)) : null; };
+  const face = nx ? figureSvg({ traits: { E: 4, A: 4.4, C: 3.4, N: 2, O: 4.6 }, calm: 4 }, (n) => ({ 2: 0, 5: 1, 7: 2, 4: 1, 8: 0 })[n], {}) : figureSvg(st.games[1].result, bandHere, {}); face.setAttribute('aria-hidden', 'true'); face.removeAttribute('role');
+  boxes.appendChild(goBox('port', C.portrait.title, nx ? lede.slice(1).join('. ') : '', face, nx ? '' : 'portrait/'));
+  if (!roomOf()) boxes.appendChild(goBox('teal', C.room.tile_title, C.room.tile_line, null, 'room/'));
+  if (st.consent.status !== 'yes') boxes.appendChild(codeEntry());
+  w.appendChild(boxes);
+  const found = el('p', 'fo-count fo-found nt-found', ''); w.appendChild(found);
+  /* the counter counts up from 0 the first time it shows (its line keeps its height before the number arrives) */
+  api('/counter').then((r) => { if (r && r.played >= 1) { found.classList.add('fo-faded'); countIn(found, C.home.found_out, 'n', r.played, 0); } }).catch(() => {});
   const foot = el('p', 'fo-foot');
   foot.appendChild(h(`<span>${esc(C.small_print[0].text)} <a href="researchers/">${esc(C.small_print[0].link)}</a></span>`));
   foot.appendChild(document.createElement('br'));
   foot.appendChild(h(`<span>${esc(C.small_print[1].text)} <a href="#" data-open="dlg-how">${esc(C.small_print[1].link)}</a></span>`));
   w.appendChild(foot);
   howSheet();
-  root.textContent = ''; root.appendChild(w); wireDialogs(w);
-  /* a game finished since the last visit: its marks pop, once; the consent card comes up last */
-  const fresh = ORDER.filter((k) => isDone(k) && !seenBefore.includes(k));
-  if (fresh.length && !reduced()) fresh.forEach((k, i) => { const d = (M.base + i * M.step) + 'ms'; const c = w.querySelector(`.fo-circles > :nth-child(${ORDER.indexOf(k) + 1})`), m = ul.children[ORDER.indexOf(k)] && ul.children[ORDER.indexOf(k)].querySelector('.n'); for (const x of [c, m]) if (x) { x.style.setProperty('--d', d); x.classList.add('fresh'); } });
+  root.textContent = ''; root.classList.add('nt-main'); root.appendChild(w); wireDialogs(w);
+  wallUnder(top, nav, [...nav.children], (i) => (isDone(ORDER[i]) ? { fill: .94, amp: .85 } : ORDER[i] === nx ? { fill: 0, amp: 1 } : { fill: 0, amp: .34 }), [say, act]);
   seenMarks(ORDER.filter((k) => isDone(k)));
   sequence([M.base, stepIn(consent, { far: true })], () => w.isConnected, { keepOnScroll: true });
+}
+/* the piece of the wall behind the first screen: from the page's top down to the end of `top` */
+function wallUnder(top, nav, list, mode, calm) {
+  document.querySelectorAll('.nt-wall').forEach((e) => e.remove()); if (!window.LogicersKeys) return;
+  const box = el('div', 'nt-wall'); box.setAttribute('aria-hidden', 'true'); box.appendChild(el('div', 'pwall')); document.body.prepend(box);
+  const fit = () => { box.style.height = Math.ceil(top.getBoundingClientRect().bottom + window.scrollY + 26) + 'px'; }; fit();
+  const s = window.LogicersKeys.links(document.body, nav, list, { signs: ORDER.map((n) => SIGNS[n]), hues: ORDER.map((n) => KEY_HUES[n]), mode, calm });
+  if (!s) { box.remove(); return; }
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(top);
 }
 /* which finished games the home has already shown (so a mark pops only once); not part of the research store */
 function seenMarks(list) {
@@ -1331,14 +1361,12 @@ function guessDial() {
     else if (bandName(n, g.guess.value) === bandName(n, mainScore(n, res))) right++;
   }
   if (!total) return null;
-  const p = right / total; const a = Math.PI * (1 - p);
-  const x = (100 + Math.cos(a) * 80).toFixed(1), y = (100 - Math.sin(a) * 80).toFixed(1);
-  const w = el('div', 'fo-dial');
-  w.appendChild(h(`<svg viewBox="0 0 200 110" role="img" aria-label="${esc(C.portrait.dial)}${COLON}${esc(ofN(right, total))}"><path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="var(--tint)" stroke-width="16" stroke-linecap="round"/><path class="fo-dial-arc" d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="var(--c)" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="${(p * 100).toFixed(1)} 100"/><line class="fo-dial-needle" x1="100" y1="100" x2="${x}" y2="${y}" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="100" r="7" fill="var(--ink)"/><text x="100" y="92" text-anchor="middle" font-size="26" font-weight="800" fill="var(--ink)" font-family="Bricolage Grotesque, system-ui">${esc(ofN(right, total))}</text></svg>`));
-  w.appendChild(el('p', 'fo-quiet', C.portrait.dial));
-  /* count: the number ticks from 0 while the arc draws and the needle swings to it, one curve (5 Nov 2026) */
-  const svg = w.querySelector('svg'), arc = svg.querySelector('.fo-dial-arc'), needle = svg.querySelector('.fo-dial-needle'), txt = svg.querySelector('text');
-  const paint = (k) => { arc.style.setProperty('--off', String(p * 100 * (1 - k))); needle.style.setProperty('--turn', (-180 * p * (1 - k)) + 'deg'); txt.textContent = ofN(Math.round(right * k), total); };
+  /* a key for every guess; the ones that landed are lit (26 Dec 2026, it was a dial) */
+  const w = el('div', 'fo-dial'), big = el('b', 'nt-of', ofN(right, total)), row = el('p', 'nt-guessed'); row.setAttribute('aria-hidden', 'true'); w.appendChild(big);
+  for (let i = 0; i < total; i++) row.appendChild(el('span', 'nt-key' + (i < right ? ' lit' : '')));
+  w.appendChild(row); w.appendChild(el('p', 'fo-quiet', C.portrait.dial));
+  /* count: the number ticks from 0 while the keys light up one by one (5 Nov 2026) */
+  const paint = (k) => { const m = Math.round(right * k); big.textContent = ofN(m, total); [...row.children].forEach((e, i) => e.classList.toggle('lit', i < m)); };
   w.play = (ctl) => count(0, 1, (k) => paint(k), ctl);   /* until it plays it stands at its final value (and out of sight) */
   return w;
 }
@@ -1408,7 +1436,7 @@ function portraitPage() {
   /* 3. the five dots, in their colours */
   const s3 = story(); const h2b = s3.appendChild(held(el('h2', '', P.sections.world)));
   const dv = el('div', 'fo-dots-view'); const dotRows = [], dotBands = [];
-  for (const n of [2, 5, 7, 4, 8]) { const res = st.games[n].result; const v = mainScore(n, res); const row = held(el('div', 'fo-dot-row')); const nm = el('div', 'nm'); nm.appendChild(el('span', '', C.games[n].name)); row.appendChild(nm); const sp = strip({ p: 0, bands: true, still: false }); sp.dot.style.background = bandColour(n, v); sp.dot.dataset.p = String(toP(n, v)); row.appendChild(sp); dotBands.push(row.appendChild(held(dotBand(n, v)))); dv.appendChild(row); dotRows.push(row); }
+  for (const n of [2, 5, 7, 4, 8]) { const res = st.games[n].result; const v = mainScore(n, res); const row = held(el('div', 'fo-dot-row')); const nm = el('div', 'nm'); nm.appendChild(keyBox(n, 'lit')); nm.appendChild(el('span', '', C.games[n].name)); row.appendChild(nm); const sp = strip({ p: 0, bands: true, still: false }); sp.dot.style.background = bandColour(n, v); sp.dot.dataset.p = String(toP(n, v)); row.appendChild(sp); dotBands.push(row.appendChild(held(dotBand(n, v)))); dv.appendChild(row); dotRows.push(row); }
   s3.appendChild(dv);
   /* the five dots glide from the left end to where each answer put you, one after another; then each band name comes in under its dot */
   part(s3, [stepIn(h2b), (ctl) => { dotRows.forEach((row, i) => { landed(row); const d = row.querySelector('.fo-strip-dot'); if (ctl.done) { d.classList.add('still'); setP(d, +d.dataset.p); return; } row.style.setProperty('--d', (i * M.step) + 'ms'); row.classList.add('fo-faded'); d.classList.add('glide'); d.style.transitionDelay = (i * M.step) + 'ms'; setP(d, +d.dataset.p); }); return M.slow + (dotRows.length - 1) * M.step; }, stepIn(dotBands, { fade: true })]);
@@ -1479,7 +1507,7 @@ function portraitPage() {
     /* a box people see and want to open (Khayyam, 22 Oct): two overlapping curves drawn small, the words, one button */
     const a = el('a', 'fo-explore-box'); a.href = '../explore/';
     a.appendChild(el('b', '', P.explore_box)); a.appendChild(el('p', '', P.explore_box_line));
-    a.appendChild(h('<svg viewBox="0 0 300 56" aria-hidden="true"><path d="M4 50 C 60 50, 90 8, 130 8 S 200 50, 296 50" fill="rgba(255,212,94,.35)" stroke="#FFD45E" stroke-width="3" stroke-linejoin="round"/><path d="M4 50 C 90 50, 130 14, 180 14 S 250 50, 296 50" fill="rgba(255,255,255,.22)" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>'));
+    a.appendChild(twoPiles([3, 7, 14, 22, 26, 20, 12, 6, 3, 2, 1], [1, 2, 4, 8, 13, 20, 25, 21, 13, 7, 3]));
     a.appendChild(el('span', 'chip', P.explore_open));
     return a;
   }
@@ -1555,7 +1583,7 @@ function portraitPage() {
     const strips = [];
     for (const n of [2, 3, 4, 5, 6, 7, 8]) {
       const res = st.games[n].result; if (!res || !res.scored) continue; const v = n === 6 ? res.score : mainScore(n, res);
-      const row = el('div', 'fo-cmp-row fo-dot-row'); const nm = el('div', 'nm'); nm.appendChild(el('span', '', C.games[n].name)); row.appendChild(nm);
+      const row = el('div', 'fo-cmp-row fo-dot-row'); const nm = el('div', 'nm'); nm.appendChild(keyBox(n, 'lit')); nm.appendChild(el('span', '', C.games[n].name)); row.appendChild(nm);
       const sp = strip({ p: toP(n, v), bands: true, still: true }); sp.dot.classList.add('grp-you'); sp.dot.style.background = bandColour(n, v); row.appendChild(sp); row.appendChild(dotBand(n, v));
       const lines = el('div'); row.appendChild(lines); rows.appendChild(row);
       strips.push({ n, v, sp, lines });
@@ -1577,43 +1605,40 @@ function portraitPage() {
 }
 
 /* ------------------------------------------------------------------ the share picture ------ */
-function sharePicture() {
+async function sharePicture() {          /* the picture to send, in the page's own look (26 Dec 2026): the face, the five bars, the five answers with an empty key for the friend */
   const st = load(); const P = C.portrait;
   const W = 1080, H = 1500; const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d');
-  const dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  const bg = dark ? '#0F1F0A' : '#E3F2DA', ink = dark ? '#F3F4FF' : '#15172B', green = dark ? '#9EDB6A' : '#3F7A2A', soft = dark ? '#A3A9CB' : '#5D6279', card = dark ? '#12152A' : '#FFFFFF';
-  x.fillStyle = bg; x.fillRect(0, 0, W, H);
-  x.fillStyle = ink; x.font = '800 64px "Bricolage Grotesque", system-ui, sans-serif'; x.fillText(P.title, 72, 130);
-  const c = playerCountry(); if (c) { x.font = '64px system-ui, sans-serif'; x.fillText(c.flag, W - 72 - 70, 130); }
-  let y = 230;
-  const r1 = st.games[1] && st.games[1].result && st.games[1].result.scored ? st.games[1].result : null;
-  if (r1) {
-    x.font = '800 36px "Bricolage Grotesque", system-ui, sans-serif'; x.fillStyle = soft; x.fillText(P.sections.personality, 72, y); y += 40;
-    C.games[1].bars.forEach((bar, bi) => {
-      const key = TRAITS[bi]; const v = key === 'calm' ? r1.calm : r1.traits[key];
-      x.fillStyle = ink; x.font = '800 32px "Bricolage Grotesque", system-ui, sans-serif'; x.fillText(bar.name, 72, y + 32);
-      x.fillStyle = dark ? 'rgba(158,219,106,.2)' : 'rgba(63,122,42,.18)'; roundRect(x, 300, y + 8, W - 372, 30, 15); x.fill();
-      if (v !== null) { x.fillStyle = green; roundRect(x, 300, y + 8, (W - 372) * toP(1, v), 30, 15); x.fill(); }
-      y += 66;
-    });
-    y += 30;
-  }
-  x.font = '800 36px "Bricolage Grotesque", system-ui, sans-serif'; x.fillStyle = soft; x.fillText(P.sections.world, 72, y);
-  x.textAlign = 'right'; x.fillText(P.your_turn, W - 72, y); x.textAlign = 'left'; y += 50;
-  const BC = dark ? ['#8FCCFA', '#9EDB6A', '#FFCB57'] : ['#3E7CB1', '#3F7A2A', '#C2781A'];
+  const D = '"Bricolage Grotesque", system-ui, sans-serif', BC = ['#8FCCFA', '#9EDB6A', '#FFCB57'], ink = '#F3F4FF', soft = '#A9B0D3', gold = '#F5BE3D';
+  try { await Promise.all([document.fonts.load('800 60px "Bricolage Grotesque"'), document.fonts.load('700 30px "Figtree"')]); } catch (e) { /* the system's letters then */ }
+  const shot = (svg, w, hh) => new Promise((ok) => { const m = new Image(); m.onload = () => ok(m); m.onerror = () => ok(null); m.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replace('<svg ', `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${hh}" `)); });
+  const blend = (h1, h2, t) => { const v = (q) => [1, 3, 5].map((i) => parseInt(q.slice(i, i + 2), 16)), m = v(h1), n = v(h2); return `rgb(${m.map((q, i) => Math.round(q + (n[i] - q) * t)).join()})`; };
+  const key = (l, t, z, k, lit) => { const g = x.createLinearGradient(0, t, 0, t + z); g.addColorStop(0, lit ? blend(k, '#ffffff', .12) : '#20263F'); g.addColorStop(1, lit ? blend(k, '#05060F', .3) : '#141930'); roundRect(x, l, t, z, z, z * .27); x.fillStyle = g; x.fill(); x.lineWidth = Math.max(2, z * .05); x.strokeStyle = lit ? blend(k, '#ffffff', .5) : 'rgba(255,255,255,.16)'; roundRect(x, l + x.lineWidth / 2, t + x.lineWidth / 2, z - x.lineWidth, z - x.lineWidth, z * .25); x.stroke(); };
+  x.fillStyle = '#080A15'; x.fillRect(0, 0, W, H);
+  const glow = x.createRadialGradient(W / 2, 360, 30, W / 2, 360, 640); glow.addColorStop(0, 'rgba(245,190,61,.30)'); glow.addColorStop(1, 'rgba(245,190,61,0)'); x.fillStyle = glow; x.fillRect(0, 0, W, 1000);
+  x.fillStyle = ink; x.font = '800 84px ' + D; x.fillText(P.title, 72, 142);
+  const c = playerCountry(); if (c) { x.font = '72px system-ui, sans-serif'; x.fillText(c.flag, W - 72 - 80, 140); }
+  const scored = (n) => (st.games[n] && st.games[n].result && st.games[n].result.scored ? st.games[n].result : null), r1 = scored(1);
+  const face = figureSvg(r1, (n) => { const r = scored(n); return r ? bandIndex(n, mainScore(n, r)) : null; }, {}).outerHTML.replace(/var\(--c\)/g, gold).replace(/var\(--card\)/g, '#241A05').replace(/var\(--band(\d)\)/g, (m, i) => BC[i]);
+  const m = await shot(face, 420, 420); if (m) x.drawImage(m, (W - 390) / 2, 168, 390, 390);
+  let y = 590;
+  if (r1) C.games[1].bars.forEach((bar, bi) => {
+    const k = TRAITS[bi], v = k === 'calm' ? r1.calm : r1.traits[k], on = v === null ? 0 : Math.round(toP(1, v) * 16), step = (W - 372) / 16;
+    x.fillStyle = ink; x.font = '800 34px ' + D; x.fillText(bar.name, 72, y + 29);
+    for (let i = 0; i < 16; i++) { roundRect(x, 300 + i * step + 2, y, step - 4, 36, 9); x.fillStyle = i < on ? gold : 'rgba(255,255,255,.12)'; x.fill(); }
+    y += 56;
+  });
+  y += 26; x.textAlign = 'right'; x.fillStyle = soft; x.font = '700 28px "Figtree", system-ui, sans-serif'; x.fillText(P.your_turn, W - 72, y); x.textAlign = 'left'; y += 18;
   for (const n of [2, 5, 7, 4, 8]) {
-    const r = st.games[n] && st.games[n].result && st.games[n].result.scored ? st.games[n].result : null; if (!r) continue;
-    const v = mainScore(n, r); const bi = bandIndex(n, v);
-    x.fillStyle = card; roundRect(x, 72, y, W - 144, 118, 26); x.fill();
-    x.fillStyle = soft; x.font = '700 28px system-ui, sans-serif'; x.fillText(C.games[n].name, 100, y + 44);
-    x.fillStyle = BC[bi]; x.font = '800 38px "Bricolage Grotesque", system-ui, sans-serif'; x.fillText(bandName(n, v), 100, y + 94);
-    /* mine: a filled dot on a short rail; the friend's: an empty ring, waiting */
-    x.fillStyle = dark ? 'rgba(255,255,255,.12)' : 'rgba(21,23,43,.1)'; roundRect(x, 700, y + 54, 150, 12, 6); x.fill();
-    x.fillStyle = BC[bi]; x.beginPath(); x.arc(700 + 150 * toP(n, v), y + 60, 16, 0, Math.PI * 2); x.fill();
-    x.strokeStyle = soft; x.lineWidth = 4; x.setLineDash([6, 6]); x.beginPath(); x.arc(930, y + 60, 16, 0, Math.PI * 2); x.stroke(); x.setLineDash([]);
-    y += 134;
+    const r = scored(n); if (!r) continue; const v = mainScore(n, r), bi = bandIndex(n, v), k = KEY_HUES[n];
+    key(72, y + 6, 72, k, true); const sg = await shot(`<svg viewBox="0 0 100 100" color="#fff">${SIGNS[n]}</svg>`, 90, 90); if (sg) x.drawImage(sg, 72 + 14, y + 20, 44, 44);
+    x.fillStyle = soft; x.font = '600 26px "Figtree", system-ui, sans-serif'; x.fillText(C.games[n].name, 168, y + 33);
+    x.fillStyle = BC[bi]; x.font = '800 38px ' + D; let nm = bandName(n, v); while (x.measureText(nm).width > 460 && nm.length > 4) x.font = `800 ${parseInt(x.font.match(/(\d+)px/)[1], 10) - 2}px ` + D; x.fillText(nm, 168, y + 73);
+    for (let i = 0; i < 3; i++) { roundRect(x, 660 + i * 76, y + 38, 70, 12, 5); x.fillStyle = blend(BC[i], '#080A15', i === bi ? .1 : .62); x.fill(); }
+    key(660 + 222 * toP(n, v) - 17, y + 27, 34, BC[bi], true);
+    x.setLineDash([9, 8]); x.lineWidth = 4; x.strokeStyle = 'rgba(255,255,255,.5)'; roundRect(x, W - 72 - 56, y + 16, 54, 54, 15); x.stroke(); x.setLineDash([]);
+    y += 96;
   }
-  x.fillStyle = ink; x.font = '700 34px system-ui, sans-serif'; x.fillText(P.share_line, 72, H - 72);
+  x.fillStyle = ink; x.font = '700 34px "Figtree", system-ui, sans-serif'; x.fillText(P.share_line, 72, H - 52);
   const d = sheet('dlg-share', P.share, `<p class="quiet"></p><img class="shot" alt="${esc(U.share_alt)}"><div class="actions"><a class="btn solid" id="share-save" download="my-portrait.png">${esc(P.save_picture)}</a><button class="btn ghost" id="share-copy" type="button">${esc(P.copy_link)}</button></div><p class="copied" id="share-copied" role="status"></p>`);
   const url = cv.toDataURL('image/png'); d.querySelector('img').src = url; d.querySelector('#share-save').href = url;
   d.querySelector('#share-copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(SITE); d.querySelector('#share-copied').textContent = P.link_copied; } catch (e) {} });
@@ -1636,7 +1661,7 @@ function comparePage() {
   for (const n of [2, 5, 7, 4, 8, 3, 6]) {
     const r = st.games[n] && st.games[n].result && st.games[n].result.scored ? st.games[n].result : null;
     const myB = r ? bandIndex(n, mainScore(n, r)) : null; const frB = f.bands[n];
-    grid.appendChild(el('span', 'fo-cmp-n', C.games[n].name));
+    { const nm = el('span', 'fo-cmp-n'); nm.appendChild(keyBox(n, 'lit')); nm.appendChild(el('span', '', C.games[n].name)); grid.appendChild(nm); }
     grid.appendChild(el('span', 'fo-cmp-b' + (myB === null ? ' none' : ''), myB === null ? '—' : C.games[n].bands[myB].name));
     grid.appendChild(el('span', 'fo-cmp-b' + (frB === null ? ' none' : '') + (myB !== null && frB !== null ? (myB === frB ? ' same' : '') : ''), frB === null ? '—' : C.games[n].bands[frB].name));
   }
@@ -1644,12 +1669,13 @@ function comparePage() {
   const r1 = st.games[1] && st.games[1].result && st.games[1].result.scored ? st.games[1].result : null;
   const bars = el('div', 'fo-bars');
   w.appendChild(el('h2', '', P.sections.personality));
+  w.appendChild(h(`<div class="fo-cmp-legend"><span><i style="background:var(--c)"></i>${esc(P.compare_you)}</span><span><i></i>${esc(P.compare_friend)}</span></div>`));
   C.games[1].bars.forEach((bar, bi) => {
     const t = TRAITS[bi] === 'calm' ? 'N' : TRAITS[bi]; const fv = bi === 3 ? (f.bars.N === null ? null : 6 - f.bars.N) : f.bars[t]; const mv = r1 ? (bi === 3 ? r1.calm : r1.traits[t]) : null;
     const row = el('div', 'fo-bar'); row.appendChild(el('b', '', bar.name));
     const rail = el('div', 'rail'); const f1 = el('div', 'fill'); f1.style.setProperty('--w', (mv === null ? 0 : toP(1, mv) * 100) + '%'); rail.appendChild(f1);
-    if (fv !== null) { const ring = el('div', 'ring'); ring.style.left = (toP(1, fv) * 100) + '%'; ring.title = P.compare_friend; rail.appendChild(ring); }
-    row.appendChild(rail); row.appendChild(el('small', '', `${P.compare_you}${COLON}${U.bar} · ${P.compare_friend}${COLON}${U.ring}`)); bars.appendChild(row);
+    if (fv !== null) { const ring = el('div', 'ring'); ring.style.left = (Math.max(0, Math.min(15, Math.round(toP(1, fv) * 16) - 1)) / 16 * 100) + '%'; ring.title = P.compare_friend; rail.appendChild(ring); }
+    row.appendChild(rail); bars.appendChild(row);
   });
   w.appendChild(bars);
   const acts = el('div', 'fo-actions'); const a = el('a', 'btn solid', mine ? U.my_portrait : C.home['Start button']); a.href = mine ? '../portrait/' : '../'; acts.appendChild(a); w.appendChild(acts);
@@ -1699,11 +1725,15 @@ function explorePage() {
   gs.addEventListener('change', draw);
   root.textContent = ''; root.appendChild(w); wireDialogs(w); draw();
 }
-function twoCurves(a, b, n) {
-  const W = 300, H = 90, pad = 8;
-  const path = (r) => { if (!r) return ''; const k = r.bins.length > 9 ? [1, 2, 3, 2, 1] : [1, 2, 1]; const half = (k.length - 1) / 2; const ks = k.reduce((x, y) => x + y, 0); const sm = r.bins.map((_, i, arr) => k.reduce((acc, wgt, j) => acc + wgt * (arr[i + j - half] || 0), 0) / ks / r.n); const top = Math.max(1e-9, ...sm); const pts = sm.map((c, i) => [pad + (i / (sm.length - 1)) * (W - 2 * pad), H - 6 - (c / top) * (H - 18)]); let d = `M${pts[0][0]},${H - 6} L${pts[0][0]},${pts[0][1].toFixed(1)} `; for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; const cx = ((x0 + x1) / 2).toFixed(1); d += `C${cx},${y0.toFixed(1)} ${cx},${y1.toFixed(1)} ${x1.toFixed(1)},${y1.toFixed(1)} `; } return d + `L${pts[pts.length - 1][0]},${H - 6} Z`; };
-  return h(`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(tpl(U.two_groups_aria, { game: C.games[n].name }))}">${a ? `<path d="${path(a)}" fill="var(--c)" fill-opacity=".25" stroke="var(--c)" stroke-width="2"/>` : ''}${b ? `<path d="${path(b)}" fill="var(--ink)" fill-opacity=".12" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 4"/>` : ''}</svg>`);
+/* two groups as keys of the wall, side by side over every step of the scale: the first group green, the second yellow. A key stands for the same share of its own group in both */
+function twoPiles(a, b, label) {
+  const W = 330, H = 104, K = (a || b).length, col = W / K, half = col * .46; let s = Math.min(11, half * .96), N = 120, per = 1, m = [];
+  for (; N > 14; N -= 4) { m = [a, b].map((r) => { const t = r ? r.reduce((x, y) => x + y, 0) || 1 : 1; return Array.from({ length: K }, (_, i) => (r && r[i] ? Math.max(1, Math.round((r[i] / t) * N)) : 0)); }); per = Math.max(1, Math.floor(half / s)); if (Math.max(...m.flat().map((c) => Math.ceil(c / per))) * s <= H - 2) break; }
+  const k = s * .8; let out = '';
+  m.forEach((r, g) => r.forEach((c, i) => { for (let j = 0; j < c; j++) out += `<rect class="${g ? 'b' : 'a'}" style="--i:${i}" x="${(col * (i + .5) + (g ? j % per : -1 - (j % per)) * s + (s - k) / 2).toFixed(1)}" y="${(H - (Math.floor(j / per) + 1) * s).toFixed(1)}" width="${k.toFixed(1)}" height="${k.toFixed(1)}" rx="${(k * .27).toFixed(1)}"/>`; }));
+  return h(`<svg class="nt-world pair fo-in" viewBox="0 0 ${W} ${H + 3}" ${label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"'}>${out}<path d="M0 ${H + 1.5}H${W}" stroke="rgba(255,255,255,.18)" stroke-width="1.5"/></svg>`);
 }
+function twoCurves(a, b, n) { return twoPiles(a && a.bins, b && b.bins, tpl(U.two_groups_aria, { game: C.games[n].name })); }
 
 /* ------------------------------------------------------------------ the language ------
    A chip in the header shows the language and opens a sheet with the six (flag and word); the sheet opens by itself the
@@ -1712,6 +1742,9 @@ function twoCurves(a, b, n) {
 const LANGS = [['en', 'English', '\u{1F1EC}\u{1F1E7}'], ['it', 'Italiano', '\u{1F1EE}\u{1F1F9}'], ['tr', 'Türkçe', '\u{1F1F9}\u{1F1F7}'], ['es', 'Español', '\u{1F1EA}\u{1F1F8}'],
                ['pt', 'Português', '\u{1F1E7}\u{1F1F7}'], ['fr', 'Français', '\u{1F1EB}\u{1F1F7}']];
 const LANG_KEY = 'lg.findout.lang';
+const LANG_TITLE = { en: 'Choose your language', it: 'Scegli la tua lingua', tr: 'Dilini seç', es: 'Elige tu idioma', pt: 'Escolha seu idioma', fr: 'Choisis ta langue' };      /* the site's own words (lang.title in assets/lang) */
+/* a flag as a small picture (logicers.css draws the six; Windows has no flags of its own) */
+function flagPic(code) { const f = el('span', 'lg-flag'); f.lang = code; f.setAttribute('aria-hidden', 'true'); return f; }
 /* a saved code the find-outs do not have (one the rest of the site may add later) counts as a pick: English here, no sheet.
    Spanish is one of them since 26 Oct 2026, Portuguese (Brazil) and French since 28 Oct 2026 */
 function savedLang() { try { const v = localStorage.getItem(LANG_KEY); return !v ? null : LANGS.some((l) => l[0] === v) ? v : 'en'; } catch (e) { return null; } }
@@ -1725,11 +1758,11 @@ function samePageIn(code) {
 function langSheet(open) {
   let d = document.getElementById('dlg-lang');
   if (!d) {
-    d = h(`<dialog id="dlg-lang" aria-labelledby="dlg-lang-t"><div class="sheet fo-langsheet"><button class="chip round close" type="button" data-close aria-label="${esc(U.close)}">×</button><h2 id="dlg-lang-t">Language · Lingua · Dil · Idioma · Língua · Langue</h2><div class="fo-langlist"></div></div></dialog>`);
-    const list = d.querySelector('.fo-langlist');
-    for (const [code, name, flag] of LANGS) {
-      const a = el('a', 'fo-langpick' + (code === LANG ? ' on' : '')); a.lang = code; a.hreflang = code;
-      a.appendChild(el('span', 'flag', flag)); a.appendChild(el('b', '', name));
+    d = h(`<dialog id="dlg-lang" class="lg-sheet" aria-labelledby="dlg-lang-t"><div class="sheet lg-box"><button class="chip round close" type="button" data-close aria-label="${esc(U.close)}">×</button><h2 class="lg-h" id="dlg-lang-t">${esc(LANG_TITLE[LANG] || LANG_TITLE.en)}</h2><div class="lg-list"></div></div></dialog>`);
+    const list = d.querySelector('.lg-list');
+    for (const [code, name] of LANGS) {
+      const a = el('a', 'lg-pick' + (code === LANG ? ' on' : '')); a.lang = code; a.hreflang = code;
+      a.appendChild(flagPic(code)); a.appendChild(el('b', '', name));
       const to = samePageIn(code); a.href = to || '#';
       a.addEventListener('click', (e) => { rememberLang(code); if (code === LANG) { e.preventDefault(); closeSheet(d); } });
       list.appendChild(a);
@@ -1742,7 +1775,7 @@ function langSheet(open) {
 function langChip() {
   const chip = document.getElementById('fo-langchip'); if (!chip) return;
   const me = LANGS.find((l) => l[0] === LANG) || LANGS[0];
-  chip.textContent = ''; chip.appendChild(el('span', 'flag', me[2])); chip.appendChild(document.createTextNode(' ' + LANG.toUpperCase()));
+  chip.classList.add('lg-chip'); chip.textContent = ''; chip.appendChild(flagPic(LANG)); chip.appendChild(el('span', 'lg-code', ' ' + LANG.toUpperCase()));
   chip.setAttribute('aria-label', U.switch_label + COLON + me[1]); chip.hidden = false;
   chip.addEventListener('click', () => langSheet(true));
 }
@@ -1751,8 +1784,8 @@ function progressLine(done) { const m = minutesLeft(); return tpl(m === 1 ? U.pr
 /* ------------------------------------------------------------------ a code on the section's home ------ */
 function codeEntry() {
   const st = load(); const K = C.code;
-  const box = el('div', 'fo-card fo-codeentry');
-  const b = el('button', 'fo-help-btn', `${K.have_code} ${K.enter_it}`); b.type = 'button'; box.appendChild(b);
+  const box = el('div', 'nt-box code');
+  const b = el('button', 'nt-box-b'); b.type = 'button'; b.appendChild(el('b', '', K.have_code)); b.appendChild(h(TO_GO)); box.appendChild(b);
   const form = el('form', 'fo-codeform'); form.hidden = true;
   const inp = el('input', 'fo-search'); inp.placeholder = K.type_code; inp.maxLength = 8; inp.autocapitalize = 'characters'; inp.setAttribute('aria-label', K.type_code); form.appendChild(inp);
   const go = el('button', 'btn solid', K.enter_it); go.type = 'submit'; form.appendChild(go);

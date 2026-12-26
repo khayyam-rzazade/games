@@ -153,7 +153,7 @@ if (group('screens')) {
     await s.page.locator('dialog.me-sheet .btn.ghost').click(); await s.page.waitForTimeout(600);
     check(`[${l}] delete sheet: Keep closes it`, (await s.page.locator('dialog.me-sheet').count()) === 0);
     await s.page.locator('#me-langchip').click(); await s.page.waitForTimeout(500);
-    check(`[${l}] language sheet: six languages, this one marked`, (await s.page.locator('.me-langs button').count()) === 6 && (await s.page.locator('.me-langs button[aria-current=true]').getAttribute('lang')) === l);
+    check(`[${l}] language sheet: six languages, this one marked`, (await s.page.locator('.lg-list .lg-pick').count()) === 6 && (await s.page.locator('.lg-list .lg-pick.on').getAttribute('lang')) === l);
     await shot(s, `${l}-9-lang`);
     await s.close();
   }
@@ -179,7 +179,7 @@ if (group('states')) {
   let p = await phone({});                                   // a phone that never played: no stats, no number
   await open(p);
   let body = await p.page.locator('#me').innerText();
-  check('nothing played: the newcomer page (the number waiting, the steps, an example), Have a code?, no Get your code', body.includes(W('en', 'nc.wait').toUpperCase()) && body.includes(W('en', 'nc.first')) && body.includes(W('en', 'steps.h')) && body.includes(W('en', 'nc.preview')) && body.includes(W('en', 'have.h')) && !body.includes(W('en', 'code.get')), body);
+  check('nothing played: the newcomer page (the number waiting, the steps, an example), Have a code?, no Get your code', body.includes(W('en', 'nc.wait')) && body.includes(W('en', 'nc.first')) && body.includes(W('en', 'steps.h')) && body.includes(W('en', 'nc.preview')) && body.includes(W('en', 'have.h')) && !body.includes(W('en', 'code.get')), body);
   check('nothing played: the heading is the page name', (await text(p.page, 'h1')) === 'My Logicers');
   check('nothing played: #get goes home (no number, no code)', await (async () => { await route(p, 'get'); return (await text(p.page, 'h1')) === 'My Logicers'; })());
   await p.close();
@@ -414,8 +414,8 @@ if (group('flows')) {
   /* ---- language chip ---- */
   p = await phone({ stats: clone(MOCK), code: 'river-blue-cat-42' });
   await open(p); await p.page.locator('#me-langchip').click(); await p.page.waitForTimeout(500);
-  await p.page.locator('.me-langs button[lang=it]').click(); await p.page.waitForTimeout(900);
-  check('language chip: the page changes to Italian, the sheet is gone, the chip says IT', (await text(p.page, 'h1')).startsWith('Logicer') && (await p.page.locator('#me').innerText()).includes('I tuoi giochi') && (await text(p.page, '#me-langchip')) === 'IT' && (await p.page.locator('dialog').count()) === 0);
+  await p.page.locator('.lg-list .lg-pick[lang=it]').click(); await p.page.waitForTimeout(900);
+  check('language chip: the page changes to Italian, the sheet is gone, the chip shows the Italian flag', (await text(p.page, 'h1')).startsWith('Logicer') && (await p.page.locator('#me').innerText()).includes('I tuoi giochi') && (await p.page.locator('#me-langchip .lg-flag').getAttribute('lang')) === 'it' && (await p.page.locator('dialog').count()) === 0);
   check('language chip: the game names follow', (await p.page.locator('.me-tile .nm').first().innerText()) === 'Stessa energia');
   check('language chip: remembered for the whole site', (await p.page.evaluate(() => localStorage.getItem('lg.findout.lang'))) === 'it');
   await p.page.reload(); await p.page.waitForFunction(() => document.documentElement.dataset.ready); await settle(p.page);
@@ -476,7 +476,7 @@ if (group('flows')) {
   p = await phone({ stats: clone(MOCK), code: 'river-blue-cat-42' }); await open(p);
   await route(p, 'pw'); await p.page.fill('#me-pw-new', 'blue-lamp-9'); await p.page.keyboard.press('Enter'); await settle(p.page);
   await p.page.evaluate(() => localStorage.setItem('lg.test.doors', '{}'));           // the stats' own doors do not know yet
-  await p.page.locator('#me-langchip').click(); await p.page.waitForTimeout(500); await p.page.locator('.me-langs button[lang=it]').click(); await p.page.waitForTimeout(900);
+  await p.page.locator('#me-langchip').click(); await p.page.waitForTimeout(500); await p.page.locator('.lg-list .lg-pick[lang=it]').click(); await p.page.waitForTimeout(900);
   check('a door just set is still shown after a language change', (await p.page.locator('.me-door').allInnerTexts()).some((t) => t.includes(W('it', 'lose.pw_on'))), await p.page.locator('.me-door').allInnerTexts());
   await p.close();
 
@@ -500,9 +500,9 @@ if (group('motion')) {
 
   p = await phone({ stats: clone(MOCK), code: 'river-blue-cat-42' });
   await p.page.goto(srv.url + '/me/'); await p.page.waitForFunction(() => document.documentElement.dataset.ready);
-  const mid = await text(p.page, 'h1');
   await p.page.waitForTimeout(900);
-  check('count: the number rises to its value (not already there at the first frame)', mid !== 'Logicer №2,418' && (await text(p.page, 'h1')) === 'Logicer №2,418', mid);
+  /* since 26 Dec 2026 the number does not count up: its digits are keys of the wall that light up one after another */
+  check('the number: a key for each digit, the whole number said and there at once', (await p.page.locator('h1 .dg').allInnerTexts()).join('') === '2418' && (await text(p.page, 'h1')) === 'Logicer №2,418' && (await p.page.locator('h1').getAttribute('aria-label')) === 'Logicer №2,418');
   const prop = await p.page.evaluate(() => { const bad = []; for (const sh of document.styleSheets) { if (!/me\.css/.test(sh.href || '')) continue; for (const r of sh.cssRules) { if (r.style && r.style.transition) { const t = r.style.transition; if (/\b(width|height|top|left|margin|font-size|box-shadow)\b/.test(t)) bad.push(r.selectorText + ': ' + t); } } } return bad; });
   check('motion rule: nothing transitions width, height, top, left, margin, font-size or box-shadow', prop.length === 0, prop);
   /* the newcomer page's own ambient motion (7 Nov 2026, Khayyam: "animated and visually beautiful"): the hero's slow colour drift

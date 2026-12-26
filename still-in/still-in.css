@@ -136,28 +136,26 @@ html, body { overscroll-behavior-y: none; }
 .s-hand-go:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
 /* ---------- dark ---------- */
-@media (prefers-color-scheme: dark) {
-  .s-friend, .s-players, .s-tile, .s-say, .s-outs, .s-rung { background: rgba(255, 255, 255, .055); box-shadow: inset 0 0 0 1px var(--line); }
-  .s-step { background: rgba(255, 255, 255, .08); }
-  .s-names-btn { color: #0A0C1A; }
-  .s-rule { background: linear-gradient(180deg, color-mix(in srgb, var(--c) 26%, #0D1022), #0D1022 92%); color: var(--ink); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 50%, transparent), 0 0 36px color-mix(in srgb, var(--c) 14%, transparent); }
-  .s-rule .s-head { color: #fff; }
-  .s-dot.now { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--c); }
-  .s-tile.on { background: var(--c); color: #0A0C1A; box-shadow: 0 0 18px color-mix(in srgb, var(--c) 40%, transparent); }
-  .s-tile.right { background: color-mix(in srgb, var(--c) 18%, #12152A); color: var(--ink); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 55%, transparent); }
-  .s-tile.wrong { background: var(--miss); color: #15172B; }
-  .s-rung.fit { background: color-mix(in srgb, var(--c) 16%, #12152A); }
-  .s-rung.is-bar { background: var(--c); color: #0A0C1A; box-shadow: none; }
-  .s-rung.is-bar .s-rung-w { color: #0A0C1A; }
-  .s-name-field { background: rgba(255, 255, 255, .06); }
-  .s-hand { background: linear-gradient(180deg, color-mix(in srgb, var(--c) 30%, #0D1022), #0D1022 94%); color: var(--ink); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 55%, transparent), 0 0 40px color-mix(in srgb, var(--c) 16%, transparent); }
-  .s-hand-name { color: #fff; }
-  .s-hand-res { background: rgba(255, 255, 255, .07); }
-  .s-hand-ok { color: var(--c); }
-  .s-hand-ico { color: var(--c); }
-  .s-hand-go { background: var(--c); color: #0A0C1A; box-shadow: 0 0 22px color-mix(in srgb, var(--c) 35%, transparent); }
-  .s-hand-go:focus-visible { outline-color: var(--c); }
-}
+.s-friend, .s-players, .s-tile, .s-say, .s-outs, .s-rung { background: rgba(255, 255, 255, .055); box-shadow: inset 0 0 0 1px var(--line); }
+.s-step { background: rgba(255, 255, 255, .08); }
+.s-names-btn { color: #0A0C1A; }
+.s-rule { background: linear-gradient(180deg, color-mix(in srgb, var(--c) 26%, #0D1022), #0D1022 92%); color: var(--ink); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 50%, transparent), 0 0 36px color-mix(in srgb, var(--c) 14%, transparent); }
+.s-rule .s-head { color: #fff; }
+.s-dot.now { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--c); }
+.s-tile.on { background: var(--c); color: #0A0C1A; box-shadow: 0 0 18px color-mix(in srgb, var(--c) 40%, transparent); }
+.s-tile.right { background: color-mix(in srgb, var(--c) 18%, #12152A); color: var(--ink); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 55%, transparent); }
+.s-tile.wrong { background: var(--miss); color: #15172B; }
+.s-rung.fit { background: color-mix(in srgb, var(--c) 16%, #12152A); }
+.s-rung.is-bar { background: var(--c); color: #0A0C1A; box-shadow: none; }
+.s-rung.is-bar .s-rung-w { color: #0A0C1A; }
+.s-name-field { background: rgba(255, 255, 255, .06); }
+.s-hand { background: linear-gradient(180deg, color-mix(in srgb, var(--c) 30%, #0D1022), #0D1022 94%); color: var(--ink); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 55%, transparent), 0 0 40px color-mix(in srgb, var(--c) 16%, transparent); }
+.s-hand-name { color: #fff; }
+.s-hand-res { background: rgba(255, 255, 255, .07); }
+.s-hand-ok { color: var(--c); }
+.s-hand-ico { color: var(--c); }
+.s-hand-go { background: var(--c); color: #0A0C1A; box-shadow: 0 0 22px color-mix(in srgb, var(--c) 35%, transparent); }
+.s-hand-go:focus-visible { outline-color: var(--c); }
 
 /* ---------- small and short screens: a little tighter, so that nothing scrolls ---------- */
 @media (max-height: 37.5rem) {
