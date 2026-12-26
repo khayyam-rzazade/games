@@ -315,11 +315,11 @@ test("Logicers: ink coins; where Logicers lacks the language, one line (6), The 
   const e = env();
   await importGames(e, seedGames("de", 5, "words").concat(seedGames("de", 3, "knowledge", "K")).concat(seedGames("es", 3, "knowledge", "K")));
   for (let i = 0; i < 3; i++) await hit(e, "lg-o24-en");
-  await hit(e, "lg-gets-en");
+  await hit(e, "lg-else-en");
   const de = (await get(e, "/de/")).text;
   const lgRow = /<section class="row row-lg row-lg-en"[\s\S]*?<\/section>/.exec(de)[0];
   const order = [...lgRow.matchAll(/data-game="(lg-[a-z0-9]+-en)"/g)].map((m) => m[1]);
-  assert.deepEqual(order, ["lg-club-en", "lg-o24-en", "lg-gets-en", "lg-energy-en", "lg-hundred-en", "lg-call-en"]);
+  assert.deepEqual(order, ["lg-club-en", "lg-o24-en", "lg-else-en", "lg-energy-en", "lg-hundred-en", "lg-call-en"]);
   assert.match(lgRow, /<li class="tile t\d+ tile-lg gc" data-game="lg-club-en"/);   // a card since chat Look
   /* where Logicers has the language: all twelve, in the homes' order */
   const es = (await get(e, "/es/")).text;
@@ -333,7 +333,7 @@ test("Logicers: ink coins; where Logicers lacks the language, one line (6), The 
   assert.equal(ekTiles.length, 8 + 3);
   const dk = (await get(e, "/de/knowledge/")).text;
   const dkTiles = [...dk.matchAll(/<li class="tile [^"]*" data-game="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(dkTiles.slice(0, 3), ["lg-o24-en", "lg-gets-en", "game-de-1"].slice(0, 2).concat([dkTiles[2]]));
+  assert.deepEqual(dkTiles.slice(0, 3), ["lg-o24-en", "lg-else-en", "game-de-1"].slice(0, 2).concat([dkTiles[2]]));
   assert.ok(!dkTiles[2].startsWith("lg-"));
   /* a game page: two Logicers tiles, its kind first */
   const gp = (await get(e, "/de/g/game-de-1/")).text;
@@ -341,5 +341,5 @@ test("Logicers: ink coins; where Logicers lacks the language, one line (6), The 
   assert.deepEqual([...gRow.matchAll(/data-game="(lg-[a-z0-9]+-en)"/g)].map((m) => m[1]), ["lg-altitude-en", "lg-lookalike-en"]);
   const gk = (await get(e, "/de/g/k-de-1/")).text;
   assert.deepEqual([.../<section class="row row-lg row-lg-en row-lg-game"[\s\S]*?<\/section>/.exec(gk)[0].matchAll(/data-game="(lg-[a-z0-9]+-en)"/g)].map((m) => m[1]),
-    ["lg-o24-en", "lg-gets-en"]);
+    ["lg-o24-en", "lg-else-en"]);
 });

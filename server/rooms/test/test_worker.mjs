@@ -76,7 +76,7 @@ async function main() {
   ok("C2 the same game sent again is counted once: the first stands", r.status === 200 && r.body.took === 0);
   const bad = [["hundred", 101], ["hundred", -1], ["hundred", 3.5], ["club", 6], ["cousin", 3],
                ["every", 5], ["every", 20001], ["o24", 10], ["o24", 7.5], ["apart", -1],
-               ["gets", -2], ["energy", 121], ["call", 2]];
+               ["gets", -2], ["energy", 121], ["call", 2], ["else", 101], ["else", -1], ["else", 40.5]];
   let dropped = 0;
   for (const [g, v] of bad) {
     r = await hit(env2, "send", { code: code2, tok: tok(2), day: today, scores: { [g]: v } });
@@ -133,6 +133,20 @@ async function main() {
     const gg = v.body.today.games.find((x) => x.key === "gets");
     return gg.took === null && gg.n === 1;
   })()));
+  ok("E6b Who Else?: the most points take the game", (await (async () => {
+    const envL = { DB: new D1() };
+    W._resetBrake();
+    const m = await hit(envL, "make", { tok: tok(1), name: "Ana" }), codeL = m.body.code;
+    await hit(envL, "join", { code: codeL, tok: tok(2), name: "Omar" });
+    await hit(envL, "send", { code: codeL, tok: tok(1), day: today, scores: { else: 60 } });
+    await hit(envL, "send", { code: codeL, tok: tok(2), day: today, scores: { else: 71 } });
+    const v = await hit(envL, "view", { code: codeL, tok: tok(1), day: today });
+    return v.body.today.games.find((x) => x.key === "else").took === "Omar" && v.body.week.name === "Omar" && v.body.today.points.find((p) => p.name === "Omar").pts === 1;
+  })()));
+  ok("E6c the board has nine games: Who Else? today, Who Gets What on a day it was played", (() => {
+    const keys = r.body.today.games.map((x) => x.key);
+    return keys.length === 9 && keys.includes("else") && !keys.includes("gets");
+  })());
   ok("E7 today's points say who took what", (() => {
     const pts = {};
     r.body.today.points.forEach((p) => { pts[p.name] = p.pts; });

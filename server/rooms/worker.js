@@ -32,6 +32,7 @@ const RULES = {
   club:    { wins: "high",  ok: (v) => whole(v) && v >= 0 && v <= 5 },
   apart:   { wins: "low",   ok: (v) => num(v) && v >= 0 && v <= 9999999 },
   gets:    { wins: "low",   ok: (v) => whole(v) && v >= 0 && v <= 9999999 },
+  "else":  { wins: "high",  ok: (v) => whole(v) && v >= 0 && v <= 100 },
   every:   { wins: "low",   ok: (v) => whole(v) && (v === 0 || Math.abs(v) >= 11) && Math.abs(v) <= 20000 },
   o24:     { wins: "low",   ok: (v) => whole(v) && (v === 0 || Math.abs(v) > 15) && Math.abs(v) <= 1440 }
 };
@@ -302,8 +303,8 @@ async function react(req, db, b) {
 
 /* Who took each game: strictly best by that game's own rule, a tie takes nothing. The measure v
    is built so that the SMALLEST always wins: the size of the score where closest wins, minus the
-   score for The Club, and Your Call is left out altogether. */
-function measure(game, score) { return game === "club" ? -score : Math.abs(score); }
+   score for The Club and for Who Else?, and Your Call is left out altogether. */
+function measure(game, score) { return RULES[game].wins === "high" ? -score : Math.abs(score); }
 
 async function view(req, db, b) {
   if (!codeOk(b.code) || !tokOk(b.tok)) return refuse(req, 400, "bad");
@@ -323,6 +324,7 @@ async function view(req, db, b) {
   const games = [];
   const dayPoints = {};
   members.forEach((m) => { dayPoints[m.tok] = 0; });
+  const swapped = byGame.gets && !byGame["else"] ? "else" : "gets";   // Who Else? took the place of Who Gets What on 26 Dec 2026: the board has nine games, and a day shows the one it had
   for (const k of Object.keys(RULES)) {
     const rows = byGame[k] || [];
     const g = { key: k, n: rows.length, took: null, tie: false, who: rows.map((r) => named[r.tok] || "") };
@@ -338,7 +340,7 @@ async function view(req, db, b) {
         dayPoints[best.tok] = (dayPoints[best.tok] || 0) + 1;
       } else if (best) g.tie = true;
     }
-    games.push(g);
+    if (k !== swapped) games.push(g);
   }
   const sentToday = {};
   todays.forEach((r) => { sentToday[r.tok] = (sentToday[r.tok] || 0) + 1; });
@@ -347,7 +349,7 @@ async function view(req, db, b) {
      for the month, the week and the last week, so no two tables can disagree */
   async function pointsIn(a, z) {
     return (await db.prepare(
-      "WITH s AS (SELECT day, game, tok, CASE WHEN game = 'club' THEN -score ELSE abs(score) END AS v" +
+      "WITH s AS (SELECT day, game, tok, CASE WHEN game IN ('club', 'else') THEN -score ELSE abs(score) END AS v" +
       "  FROM results WHERE room = ?1 AND day >= ?2 AND day <= ?3 AND game <> 'call')," +
       " m AS (SELECT day, game, MIN(v) AS best, COUNT(*) AS n FROM s GROUP BY day, game)," +
       " w AS (SELECT s.day, s.game, MIN(s.tok) AS tok FROM s JOIN m ON s.day = m.day AND s.game = m.game AND s.v = m.best" +

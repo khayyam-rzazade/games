@@ -374,7 +374,7 @@ export function rowOrder(games, week) {
 /* a game's logo (chat J, plan 2.20): a maker's picture once a key said yes (/p/<id>/<h>.<ext>), or the drawing of one of
    Logicers' own games (the sprite's lg-<key>) */
 export const picUrl = (g) => (g && g.pic && /^[0-9a-f]{16}\.(png|jpg|webp)$/.test(g.pic) ? "/p/" + g.id + "/" + g.pic : null);
-export const LG_LOGOS = ["energy", "hundred", "call", "cousin", "club", "apart", "gets", "every", "o24", "altitude", "lookalike", "passport"];
+export const LG_LOGOS = ["energy", "hundred", "call", "cousin", "club", "apart", "gets", "else", "every", "o24", "altitude", "lookalike", "passport"];
 export const lgLogo = (g) => { const m = /^lg-([a-z0-9]+)-/.exec((g && g.id) || ""); return m && LG_LOGOS.includes(m[1]) ? m[1] : null; };
 export const crownWeek = (t) => dayAdd(weekOf(t), -7);
 export const crownStmt = (env, lang) => st(env, "SELECT lang, game FROM gotw WHERE week = ? AND off = 0" + (lang ? " AND lang = ?" : ""), ...[crownWeek()].concat(lang ? [lang] : []));

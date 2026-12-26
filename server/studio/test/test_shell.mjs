@@ -182,7 +182,7 @@ test("schema.sql is the Worker's own schema; the daily games' titles are all the
   const sql = fs.readFileSync(path.join(HERE, "..", "schema.sql"), "utf8").replace(/^--.*$/gm, "");
   const norm = (s) => s.replace(/\s+/g, " ").trim();
   assert.equal(norm(sql), norm(_test.SCHEMA.map((s) => s + ";").join(" ")));
-  for (const g of ["same-energy", "100-of-us", "your-call", "long-lost-cousin", "the-club", "years-apart", "who-gets-what", "every-beat", "out-of-24"]) {
+  for (const g of ["same-energy", "100-of-us", "your-call", "long-lost-cousin", "the-club", "years-apart", "who-else", "every-beat", "out-of-24"]) {
     assert.deepEqual(Object.keys(OUR_GAMES[g]).sort(), ["en", "es", "fr", "it", "pt", "tr"], g);
     for (const l of Object.values(OUR_GAMES[g])) assert.ok(l.title && !/\./.test(l.title), g + " " + l.title);
   }

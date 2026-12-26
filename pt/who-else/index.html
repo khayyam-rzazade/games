@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR" data-lg-path="who-else/" data-lg-root="../../">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-s="else.page_title">Quem mais? Um jogo diário de respostas que pouca gente dá | Logicers</title>
+<link rel="canonical" href="https://logicers.com/pt/who-else/">
+<link rel="alternate" hreflang="en" href="https://logicers.com/who-else/">
+<link rel="alternate" hreflang="it" href="https://logicers.com/it/who-else/">
+<link rel="alternate" hreflang="tr" href="https://logicers.com/tr/who-else/">
+<link rel="alternate" hreflang="es" href="https://logicers.com/es/who-else/">
+<link rel="alternate" hreflang="pt" href="https://logicers.com/pt/who-else/">
+<link rel="alternate" hreflang="fr" href="https://logicers.com/fr/who-else/">
+<link rel="alternate" hreflang="x-default" href="https://logicers.com/who-else/">
+<link rel="alternate" type="application/json+oembed" href="https://by.logicers.com/oembed?url=https%3A%2F%2Flogicers.com%2Fpt%2Fwho-else%2F&amp;format=json">
+<meta name="description" content="Cinco perguntas por dia, como “Diga uma fruta.” Dê uma resposta certa que pouca gente daria e veja quantas pessoas em seis países diriam o mesmo." data-s-content="else.page_desc">
+<meta name="alldle-verify" content="Fp4zw6-nHYlCe9Jt7A9yd2mGkMpeVucS">
+<meta name="alldle-verify" content="IQCUUNgiDf4cmuD-1J4hBQUnkcdTouKB">
+<meta name="alldle-verify" content="OIvqAvl7Lhitf_wc1FK6Pddj1IL5a10l">
+<meta name="alldle-verify" content="M0ixwiXZazUy74GyyApJUl-CTEhxE2aP">
+<meta name="alldle-verify" content="mkKeMN-rbYrsTbEV-hII61j1xOzSKHCT">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Logicers">
+<meta property="og:title" content="Quem mais?" data-s-content="game.else.name">
+<meta property="og:description" content="Dê uma resposta certa que pouca gente daria. Seis países, 100 luzes em cada um." data-s-content="else.og_desc">
+<meta property="og:url" content="https://logicers.com/pt/who-else/">
+<meta property="og:image" content="https://logicers.com/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#080A15">
+<link rel="icon" href="../../favicon.ico?v=30ea955f6d" sizes="32x32">
+<link rel="icon" href="../../assets/img/favicon.svg?v=a45c4bc09b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png?v=8975c19930">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Logicers">
+<link rel="stylesheet" href="../../assets/css/logicers.css?v=1a99cff03c">
+<script src="../../assets/lang/pt.js?v=5235a502c3"></script>
+<script src="../../assets/js/lang.js?v=e83e17961b"></script>
+<link rel="stylesheet" href="../../who-else/who-else.css?v=c3d2f027fb">
+</head>
+<body class="game we-page" data-g="else" data-phase="load">
+
+<header class="bar">
+  <a class="wordmark" href="../../pt/">Logicers</a>
+  <div class="bar-tools">
+    <button class="chip" id="streak-chip" type="button" data-open="dlg-album" data-s="site.streak_0">Sequência 0</button>
+    <button class="chip lg-chip" type="button" id="lg-chip" hidden>EN</button>
+    <button class="chip round" type="button" data-open="dlg-help" aria-label="Como jogar" data-s-aria-label="site.how_to_play">?</button>
+  </div>
+</header>
+
+<main class="we" id="app" data-phase="load">
+  <section class="we-say" id="say" aria-live="polite" aria-busy="true">
+    <i id="verdict" hidden></i>
+    <p class="notice" id="notice" hidden></p>
+    <div class="we-time" id="time" aria-hidden="true"></div>
+    <p class="we-over" id="over"></p>
+    <h1 id="head" data-s="game.else.name">Quem mais?</h1>
+    <p class="we-line" id="line" data-s="game.else.pitch">Dê uma resposta certa que pouca gente daria.</p>
+    <form class="we-form" id="form" autocomplete="off">
+      <input id="word" type="text" aria-label="Sua resposta" data-s-aria-label="else.your_answer" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="60">
+      <button id="send" type="submit">OK</button>
+    </form>
+    <p class="we-note" id="note" role="status"></p>
+    <button class="we-go" id="go" type="button" data-s="site.play">Jogar</button>
+    <div class="we-acts" id="acts" hidden>
+      <button class="we-go" id="share" type="button" data-s="site.share">Compartilhar</button>
+      <a class="we-second" id="practice" href="../../pt/who-else/" hidden data-s="site.practice">Treinar</a>
+    </div>
+  </section>
+  <section class="we-sky" id="sky"><canvas id="lights" aria-hidden="true"></canvas></section>
+  <section class="we-mine" id="mine" hidden><ul id="list"></ul><p class="next" id="next"></p></section>
+</main>
+<section class="wrap after we-after" id="after" hidden></section>
+
+<dialog id="dlg-help" aria-labelledby="help-title">
+  <div class="sheet">
+    <button class="chip round close" type="button" data-close aria-label="Fechar" data-s-aria-label="site.close">×</button>
+    <h2 id="help-title" data-s="site.how_to_play">Como jogar</h2>
+    <ol>
+      <li data-s="else.help_1">Cinco perguntas. Uma resposta para cada uma, 30 segundos.</li>
+      <li data-s="else.help_2">Cada país tem 100 luzes. Uma luz é uma pessoa em cada 100. Acendem as pessoas que diriam o mesmo que você.</li>
+      <li data-s="else.help_3">Poucas luzes, muitos pontos: até 20 por pergunta, 100 no total.</li>
+      <li data-s="else.help_4">Os pontos valem para o país de onde você joga. A mesma resposta pode valer 3 em um país e 20 em outro.</li>
+    </ol>
+    <h3 data-s="else.help_from_h">De onde vêm os números</h3>
+    <p class="quiet" data-s="else.help_from">No começo são uma estimativa nossa, país por país. As respostas dos jogadores corrigem os números antes de uma pergunta voltar. Se você joga de outro país, vale a média dos seis.</p>
+    <h3 data-s="site.your_privacy">Sua privacidade</h3>
+    <p class="quiet" data-s="else.help_priv">Suas respostas são contadas por país, nunca quem as deu.</p>
+    <p class="quiet" data-privacy="long" data-s="priv.long_page">Sem cadastro, sem rastreamento, sem cookies. Sua sequência e seu álbum ficam guardados só neste navegador.</p>
+    <p class="mail" data-s="site.mistake_mail">Viu um erro? Escreva para mim: <b>khayyam@logicers.com</b></p>
+  </div>
+</dialog>
+
+<dialog id="dlg-album" aria-labelledby="album-title">
+  <div class="sheet">
+    <button class="chip round close" type="button" data-close aria-label="Fechar" data-s-aria-label="site.close">×</button>
+    <h2 id="album-title" data-s="site.your_album">Seu álbum</h2>
+    <div class="stats">
+      <div class="stat"><b id="st-played">0</b><span data-s="site.days_played">dias jogados</span></div>
+      <div class="stat"><b id="st-streak">0</b><span data-s="site.streak_now">sequência agora</span></div>
+      <div class="stat"><b id="st-best">0</b><span data-s="site.best_streak">melhor sequência</span></div>
+      <div class="stat"><b id="st-avg">0</b><span data-s="else.avg">pontos, em média</span></div>
+    </div>
+    <p class="album-empty" id="album-empty" data-s="else.album_empty">Responda às perguntas de hoje para ganhar seu primeiro carimbo.</p>
+    <div class="album" id="album"></div>
+  </div>
+</dialog>
+
+<dialog id="dlg-share" aria-labelledby="share-title">
+  <div class="sheet">
+    <button class="chip round close" type="button" data-close aria-label="Fechar" data-s-aria-label="site.close">×</button>
+    <h2 id="share-title" data-s="site.share_title">Compartilhe seu resultado</h2>
+    <p class="quiet" data-s="site.share_lede">Envie o link junto com a imagem, para seus amigos poderem tocar nele.</p>
+    <img class="shot" id="share-img" alt="Seu resultado em uma imagem: seus pontos e seis países, cada um iluminado pelas pessoas que diriam o que você disse. Nunca mostra uma resposta." data-s-alt="else.share_alt">
+    <div class="actions">
+      <a class="btn solid" id="share-save" download="who-else.png" data-s="share.save">Salvar imagem</a>
+      <button class="btn ghost" id="share-copy" type="button" data-s="site.copy_link">Copiar link</button>
+    </div>
+    <p class="copied" id="share-copied" role="status"></p>
+  </div>
+</dialog>
+
+<noscript><p style="padding:18px" data-s="site.noscript">Este jogo precisa de JavaScript para funcionar.</p></noscript>
+
+<script src="../../who-else/lights.js?v=13531bae9f"></script>
+<script src="../../assets/js/turnsout.js?v=e53af80f76"></script>
+<script src="../../assets/js/duel.js?v=b6e2ca6d86"></script>
+<script src="../../assets/js/rooms.js?v=3b25a23a77"></script>
+<script src="../../assets/js/points.js?v=2cc2493e5f"></script>
+<script src="../../assets/js/world.js?v=9e114a39c1"></script>
+<script src="../../assets/js/said.js?v=5d6cde48e4"></script>
+<script src="../../who-else/who-else.js?v=9305bfb109"></script>
+</body>
+</html>

@@ -462,13 +462,14 @@
       done: function (r) { return !!r && num(r.g) && num(r.a) && num(r.y) && r.g >= 0 && r.g <= 1000 && r.y >= 0; },
       tier: function (r) { var a = Math.abs(r.g - r.a); return a <= 5 ? 3 : a <= 40 ? 2 : a <= 120 ? 1 : 0; },
       says: function (r) { return Math.abs(r.g - r.a) <= 5 ? T("says.spot_on") : r.y < 1 ? T("says.under_a_year") : T.n(Math.round(r.y), "says.off_by_years", { n: commas(r.y) }); } },
-    { id: "who-gets-what", key: "gets", name: T("game.gets.name"), href: "who-gets-what/", start: "2026-10-08",
-      pitch: T("game.gets.pitch"),
-      score: function (r) { return r.y; }, wins: "low",
-      ok: function (v) { return whole(v) && v >= 0 && v <= 9999999; },
-      done: function (r) { return !!r && Array.isArray(r.g) && r.g.length >= 3 && r.g.length <= 4 && num(r.y) && r.y >= 0 && typeof r.t === "string"; },
-      tier: function (r) { return r.y <= 15 ? 3 : r.y <= 50 ? 2 : r.y <= 120 ? 1 : 0; },
-      says: function (r) { return words(r); } },
+    { id: "who-else", key: "else", name: T("game.else.name"), href: "who-else/", start: "2026-12-26",
+      pitch: T("game.else.pitch"),
+      score: function (r) { return r.y; }, wins: "high",
+      ok: function (v) { return whole(v) && v >= 0 && v <= 100; },
+      done: function (r) { return !!r && whole(r.y) && r.y >= 0 && r.y <= 100 && Array.isArray(r.a); },
+      tier: function (r) { return r.y >= 80 ? 3 : r.y >= 60 ? 2 : r.y >= 35 ? 1 : 0; },
+      stampWords: elseWords(), noStamp: true,      /* its last screen says the points in big letters: no stamp on the page, its words only on the card */
+      says: function (r) { return T("else.says", { n: r.y }); } },
     { id: "every-beat", key: "every", name: T("game.every.name"), href: "every-beat/", start: "2026-10-09",
       pitch: T("game.every.pitch"),
       score: function (r) { return r.y; }, wins: "low",
@@ -484,15 +485,29 @@
       tier: function (r) { var a = Math.abs(r.y); return a === 0 ? 3 : a <= 45 ? 2 : a <= 120 ? 1 : 0; },
       says: function (r) { return words(r); } }
   ];
+  function elseWords() { return { 0: T("else.st_0"), 1: T("else.st_1"), 2: T("else.st_2"), 3: T("else.st_3") }; }
+  /* Off the list since 26 Dec 2026 (Khayyam: a new game takes the place of the weakest): Who Gets What. Its page works for anyone with a link, and the days played there still
+     count in the site's streak and are shown where they were; nothing else reads this list. */
+  var RETIRED = [
+    { id: "who-gets-what", key: "gets", name: T("game.gets.name"), href: "who-gets-what/", start: "2026-10-08",
+      pitch: T("game.gets.pitch"),
+      score: function (r) { return r.y; }, wins: "low",
+      ok: function (v) { return whole(v) && v >= 0 && v <= 9999999; },
+      done: function (r) { return !!r && Array.isArray(r.g) && r.g.length >= 3 && r.g.length <= 4 && num(r.y) && r.y >= 0 && typeof r.t === "string"; },
+      tier: function (r) { return r.y <= 15 ? 3 : r.y <= 50 ? 2 : r.y <= 120 ? 1 : 0; },
+      says: function (r) { return words(r); } }
+  ];
+  var EVER = GAMES.concat(RETIRED);
   function commas(n) { return LG ? LG.num(Math.round(n)) : String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
   /* The games' names and lines in the language the page has just started to speak (29 Oct 2026): LG.speak, when
      Logicers Live plays a made game in its own language, calls this, so the way on to today's games reads in it. */
   function relabel() {
-    GAMES.forEach(function (g) {
+    EVER.forEach(function (g) {
       g.name = T("game." + g.key + ".name");
       g.pitch = T("game." + g.key + ".pitch");
       if (g.id === "your-call") g.stampWords = { 3: T("stamp.same_call") };
       if (g.id === "long-lost-cousin") g.stampWords = { 3: T("stamp.found_it") };
+      if (g.id === "who-else") g.stampWords = elseWords();
     });
   }
 
@@ -629,7 +644,7 @@
   function milestones(all) {
     try {
       var today = calendarDay(new Date()), on = {}, days = 0, run = 0;
-      GAMES.forEach(function (G) {
+      EVER.forEach(function (G) {
         var res = obj(obj(obj(all.games) && all.games[G.id]) && all.games[G.id].results);
         if (!res) return;
         var p = String(G.start).split("-"), first = Math.round(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000);
@@ -680,9 +695,9 @@
     var old = document.getElementById("vstamp");
     if (old && old.parentNode) old.parentNode.removeChild(old);
     var G = null;
-    GAMES.forEach(function (x) { if (x.id === o.game) G = x; });
+    EVER.forEach(function (x) { if (x.id === o.game) G = x; });
     var verdict = document.getElementById("verdict");
-    if (!G || !verdict || !verdict.parentNode || !num(o.day)) return null;
+    if (!G || G.noStamp || !verdict || !verdict.parentNode || !num(o.day)) return null;
     var r = null;
     try { var g = game(G.id); r = (o.practice ? g.practice : g.results)[o.day]; } catch (e) { r = null; }
     var st = stampFor(G, r);
@@ -818,12 +833,12 @@
   var EMBED_IDS = { street: "same-street" };       // a page's data-g where it is not the game's id
   function embedGame() {
     var key = document.body && document.body.getAttribute("data-g"), id = EMBED_IDS[key] || "";
-    GAMES.concat(WORDS).forEach(function (G) { if (G.key === key) id = G.id; });
+    EVER.concat(WORDS).forEach(function (G) { if (G.key === key) id = G.id; });
     return id;
   }
   function embedName(id) {
     var name = id === "same-street" ? "Same Street" : "";
-    GAMES.concat(WORDS).forEach(function (x) { if (x.id === id) name = x.name; });
+    EVER.concat(WORDS).forEach(function (x) { if (x.id === id) name = x.name; });
     return name;
   }
   /* the address a frame loads: the page itself, slim. A word game's language is a choice of the player's (one page for all six),
@@ -972,7 +987,7 @@
     cousin: '<path d="M7 2.8v4M3.2 11.2V6.8h7.6v4.4"/>',
     club: '<circle cx="7" cy="7" r="4.4"/><circle cx="7" cy="7" r="1" fill="currentColor" stroke="none"/>',
     apart: '<circle cx="7" cy="7" r="4.4"/><path d="M7 4.6V7l1.9 1.2"/>',
-    gets: '<circle cx="7" cy="7" r="4.4"/><path d="M7 2.6V7h4.4"/>',
+    "else": '<path d="M3 4h.01M7 4h.01M11 4h.01M5 7h.01M11 7h.01M3 10h.01M11 10h.01" stroke-width="2.2"/><circle cx="7.6" cy="8.6" r="1.9" fill="currentColor"/>',
     every: '<path d="M1.8 7h2.6L6 4l2 6 1.5-3h2.7"/>',
     o24: '<circle cx="7" cy="7" r="2.2"/><path d="M7 1.8v1.4M7 10.8v1.4M1.8 7h1.4M10.8 7h1.4"/>',
     altitude: '<path d="M1.8 11l3.6-6.2L8 9l1.4-2 2.8 4z"/>',
@@ -1001,9 +1016,9 @@
   /* the versions of the files this script asks for by itself: r/site-workshop/stamp.py writes them, never by hand */
   var FILES = {
     "assets/js/wall.js": "c28c81d4b1",
-    "assets/js/twelve.js": "176db89b83",
-    "assets/js/points.js": "aa9c049981",
-    "assets/js/world.js": "d72f1f3602",
+    "assets/js/twelve.js": "df9b4d668d",
+    "assets/js/points.js": "2cc2493e5f",
+    "assets/js/world.js": "9e114a39c1",
     "assets/js/said.js": "5d6cde48e4"
   };
   var asked = {};
@@ -1129,6 +1144,36 @@
     return a;
   }
 
+  /* ---- one score for the whole day (26 Dec 2026): eight games of 100 points each; Your Call has no right answer, so it has no points. The points are those of the world's
+          counts (points.js), which the home page and the games' pages carry; a word game's page asks for them. On the card after a daily game, in the calm strip and on the
+          day's picture: how many of 800, and a bar of eight parts in the games' colours. ---- */
+  function dayScore() {
+    var P = window.LogicersPoints, parts, n = 0, played = 0;
+    if (!P) return null;
+    parts = GAMES.filter(function (G) { return P.SCORED.indexOf(G.key) >= 0; }).map(function (G) {
+      var r = null, x = null, p = null;
+      try { r = game(G.id).results[todayOf(G)]; x = r && G.done(r) ? P.read(G.key, r) : null; p = x ? P.points(G.key, x.e) : r && G.done(r) ? 0 : null; } catch (e) { p = null; }
+      if (p !== null) { n += p; played++; }
+      return { key: G.key, name: G.name, p: p };
+    });
+    return { n: n, of: parts.length * 100, played: played, parts: parts };
+  }
+  function dayBar() {
+    var box = el("div", "day-score");
+    box.hidden = true;
+    function fill() {
+      var s = dayScore(), row = el("p", ""), n = el("span", "day-n"), bar = el("div", "day-bar");
+      if (!s || !s.played) return;
+      n.innerHTML = T("day.n_of", { n: s.n, of: s.of });
+      row.appendChild(el("span", "", T("day.yours"))); row.appendChild(document.createTextNode(" ")); row.appendChild(n);
+      bar.setAttribute("aria-hidden", "true");
+      s.parts.forEach(function (x) { var i = el("i", x.p === null ? "no" : ""); i.setAttribute("data-g", x.key); i.style.setProperty("--p", (x.p || 0) + "%"); bar.appendChild(i); });
+      box.textContent = ""; box.appendChild(row); box.appendChild(bar); box.hidden = false;
+    }
+    if (window.LogicersPoints) fill(); else ask("assets/js/points.js").then(fill, function () { /* the strip without it */ });
+    return box;
+  }
+
   /* ---- the calm strip: how the day's last daily game felt, Tell Khayyam with his photo, today's thread, and Share my day until the
           twelfth game is played (then it stands beside the big button). On the home, right under the wall, once the nine daily games are
           played; in the day's last card under its wall. o.share: with Share my day. o.word: the language of a word game's page. ---- */
@@ -1143,6 +1188,7 @@
     var box = el("section", "tw-strip"), rx = el("div", "tw-rx"), say = el("div", "tw-say"), n = 1, G = lastDaily(), row = null;
     box.setAttribute("aria-label", T("end.today"));
     try { if (G && typeof window.TurnsOut.reactHook === "function") row = window.TurnsOut.reactHook({ game: G.id, day: todayOf(G), today: todayOf(G) }); } catch (e) { row = null; }
+    box.appendChild(dayBar());
     rx.hidden = !row;
     if (row) { rx.setAttribute("data-g", G.key); rx.appendChild(el("p", "tw-rx-n", G.name)); rx.appendChild(row); }
     box.appendChild(rx);
@@ -1592,7 +1638,7 @@
   /* the result in one line, as the stamp and the home tile say it: the stamp's icon, its words, the game's words */
   function resultLine(o) {
     var G = null;
-    GAMES.forEach(function (x) { if (x.id === o.game) G = x; });
+    EVER.forEach(function (x) { if (x.id === o.game) G = x; });
     if (!G || !num(o.day)) return null;
     var r = null;
     try { r = game(G.id)[o.practice ? "practice" : "results"][o.day]; } catch (e) { r = null; }
@@ -1766,6 +1812,7 @@
           fitRank(rank); rank.classList.add("on");
         }));
       }
+      if (!other) { try { act.appendChild(dayBar()); } catch (e) { /* the day's score is optional */ } }
       goOn = nextButton(next);
       act.appendChild(goOn);
       /* the nine daily games are played and the word games wait: many stop here, so the card has tomorrow's question and the reminder too */
@@ -1970,18 +2017,20 @@
     var d = now || new Date();
     try { return LG ? LG.date(d, { day: "numeric", month: "short" }) : d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }); } catch (e) { return ""; }
   }
+  function scoreWords(s) { return T("day.n_of", { n: s.n, of: s.of }).replace(/<[^>]*>/g, ""); }
   function dayText(rows, now) {
     rows = rows || dayRows();
     var done = rows.filter(function (x) { return !!x.r; }).length, lines = [];
     for (var i = 0; i < rows.length; i += 3) {
       lines.push(rows.slice(i, i + 3).map(function (x) { return x.tier >= 0 ? SQUARES[x.tier] : NOT_PLAYED; }).join(""));
     }
-    return T("eod.day_text", { date: dayLabel(now), n: done, of: rows.length }) + "\n" + lines.join("\n") +
+    var s = dayScore();
+    return T("eod.day_text", { date: dayLabel(now), n: done, of: rows.length }) + "\n" + lines.join("\n") + (s && s.played ? "\n" + scoreWords(s) : "") +
            "\n" + T("eod.beat_me") + " https://" + (address() || "logicers.com") + (LG && LG.base ? "/" + LG.base.replace(/\/$/, "") : "");
   }
   /* each game's colour on the picture, the same as the light colours in logicers.css */
   var PIC = { hundred: "#2D4FC4", call: "#6A45CC", cousin: "#CF4327", club: "#BE3A82", apart: "#7A5034",
-              gets: "#005E16", every: "#C40045", o24: "#0A5666", energy: "#A55200" };
+              "else": "#005E16", every: "#C40045", o24: "#0A5666", energy: "#A55200" };
   function rrect(c, x, y, w, h, r) {
     c.beginPath();
     c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r);
@@ -2005,18 +2054,31 @@
     var c = cv.getContext("2d");
     if (!c) return Promise.resolve(null);
     var D = '"Bricolage Grotesque", "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif';
-    var T = '"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif';
+    var T1 = '"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif';
     var ready = (document.fonts && document.fonts.load)
       ? Promise.all([document.fonts.load('800 48px "Bricolage Grotesque"'), document.fonts.load('700 34px "Figtree"')]).then(function () {}, function () {})
       : Promise.resolve();
     return ready.then(function () {
       c.fillStyle = "#F3F4F9"; c.fillRect(0, 0, W, H);
       c.fillStyle = "#15172B"; c.textBaseline = "alphabetic"; c.textAlign = "left";
-      c.font = "800 84px " + D; c.fillText(T("eod.my_day"), 66, 150);
-      c.fillStyle = "#5D6279"; c.font = "700 40px " + T;
+      var ts = 84; do { c.font = "800 " + ts + "px " + D; ts -= 2; } while (c.measureText(T("eod.my_day")).width > W - 132 && ts > 48);
+      c.fillText(T("eod.my_day"), 66, 138);
+      c.fillStyle = "#5D6279"; c.font = "700 40px " + T1;
       var done = rows.filter(function (x) { return !!x.r; }).length;
-      c.fillText(dayLabel(now) + "  ·  " + T("eod.n_of_played", { n: done, of: rows.length }), 66, 214);
-      var tw = 300, th = 280, gap = 24, x0 = 66, y0 = 290;
+      c.fillText(dayLabel(now) + "  ·  " + T("eod.n_of_played", { n: done, of: rows.length }), 66, 198);
+      var tw = 300, th = 280, gap = 24, x0 = 66, y0 = 290, s = dayScore();
+      if (s && s.played) {                            // the day's score and its bar of eight, one part for each game with points (26 Dec 2026)
+        th = 254; gap = 22; y0 = 360;
+        var num1 = String(s.n), rest = scoreWords(s), at = rest.indexOf(num1), tail = at === 0 ? rest.slice(num1.length) : "", bx, bw;
+        c.fillStyle = "#15172B"; c.font = "800 88px " + D; if (at !== 0) num1 = rest;
+        c.fillText(num1, 62, 306); bx = 62 + c.measureText(num1).width + 12;
+        c.fillStyle = "#5D6279"; c.font = "700 40px " + T1; c.fillText(tail.replace(/^\s+/, ""), bx, 306); bx = Math.max(470, bx + c.measureText(tail).width + 30);
+        bw = (W - 66 - bx - 7 * 9) / 8;
+        s.parts.forEach(function (p, i) {
+          var X = bx + i * (bw + 9), f = (p.p || 0) / 100;
+          c.save(); rrect(c, X, 270, bw, 30, 12); c.clip(); c.fillStyle = "#D5D8E6"; c.fillRect(X, 270, bw, 30); c.fillStyle = PIC[p.key] || "#2D4FC4"; c.fillRect(X, 270, bw * f, 30); c.restore();
+        });
+      }
       rows.forEach(function (x, i) {
         var col = i % 3, row = Math.floor(i / 3), px = x0 + col * (tw + gap), py = y0 + row * (th + gap);
         c.fillStyle = x.r ? (PIC[x.G.key] || "#2D4FC4") : "#C9CCDC";
@@ -2031,12 +2093,16 @@
       });
       c.fillStyle = "#15172B"; c.font = "800 52px " + D; c.textAlign = "left";
       c.fillText(T("eod.beat_me"), 66, 1262);
-      c.fillStyle = "#5D6279"; c.font = "700 38px " + T;
+      c.fillStyle = "#5D6279"; c.font = "700 38px " + T1;
       c.fillText((address() || "logicers.com") + (LG && LG.base ? "/" + LG.base.replace(/\/$/, "") : ""), 66, 1314);
       var dots = [["#2D4FC4", 936], ["#CF4327", 978], ["#0D7D73", 1020]];
       dots.forEach(function (d) { c.beginPath(); c.arc(d[1], 1290, 15, 0, Math.PI * 2); c.fillStyle = d[0]; c.fill(); });
       return new Promise(function (resolve) {
-        try { cv.toBlob(function (b) { resolve(b || null); }, "image/png"); } catch (e) { resolve(null); }
+        try {                                         // made at once, not with toBlob: that waits for an idle moment, which a busy phone may not have for seconds, and a share window may open only right after the press
+          var t = window.atob(cv.toDataURL("image/png").split(",")[1]), a = new Uint8Array(t.length), i;
+          for (i = 0; i < t.length; i++) a[i] = t.charCodeAt(i);
+          resolve(new Blob([a], { type: "image/png" }));
+        } catch (e) { resolve(null); }
       });
     });
   }
@@ -2108,7 +2174,7 @@
   /* the calendar days (the phone's own) on which this browser finished at least one game: practice does not count */
   function siteDays() {
     var all = readAll(), on = {};
-    GAMES.forEach(function (G) {
+    EVER.forEach(function (G) {
       var res = obj(obj(obj(all.games) && all.games[G.id]) && all.games[G.id].results);
       if (!res) return;
       var p = String(G.start).split("-"), first = Math.round(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000), today = calendarDay(new Date());
@@ -2950,6 +3016,8 @@
     keepTip: keepTip,
     stampFor: stampFor,
     GAMES: GAMES,
+    RETIRED: RETIRED,                  // off the list, their days still count in the streak (26 Dec 2026)
+    dayScore: dayScore, dayBar: dayBar, // one score for the whole day (26 Dec 2026)
     pipFill: pipFill,
     WORDS: WORDS,
     wordDone: wordDone,

@@ -19,7 +19,7 @@ function announce(text) { const l = $('#me-live'); if (l) { l.textContent = ''; 
 /* what the page knows about the games it links to: the stats give the record's id, which is also the colour key of the site;
    the folder of each game is the only thing added here */
 const PAGE = { energy: 'same-energy', hundred: '100-of-us', call: 'your-call', cousin: 'long-lost-cousin', club: 'the-club', apart: 'years-apart',
-  gets: 'who-gets-what', every: 'every-beat', o24: 'out-of-24', altitude: 'altitude', lookalike: 'lookalike', passport: 'passport' };
+  else: 'who-else', gets: 'who-gets-what', every: 'every-beat', o24: 'out-of-24', altitude: 'altitude', lookalike: 'lookalike', passport: 'passport' };
 const WORDS = ['altitude', 'lookalike', 'passport'];
 const QIDS = [1, 2, 3, 4, 5, 6, 7, 8];
 const CODE_RE = /^[a-z]+-[a-z]+-[a-z]+-\d{2}$/;

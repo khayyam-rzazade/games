@@ -182,6 +182,32 @@ export const OUR_GAMES = {
    "desc": "Bir gerçek fiyat ve onunla ödenen insanlar. Kim ne alıyor?"
   }
  },
+ "who-else": {
+  "en": {
+   "title": "Who Else?",
+   "desc": "Give a right answer that few people would say. Six countries, 100 lights each."
+  },
+  "es": {
+   "title": "¿Quién más?",
+   "desc": "Da una respuesta correcta que poca gente diría. Seis países, 100 luces cada uno."
+  },
+  "fr": {
+   "title": "Qui d’autre ?",
+   "desc": "Donne une bonne réponse que peu de gens diraient. Six pays, 100 lumières chacun."
+  },
+  "it": {
+   "title": "Chi altro?",
+   "desc": "Dai una risposta giusta che pochi direbbero. Sei Paesi, 100 luci ciascuno."
+  },
+  "pt": {
+   "title": "Quem mais?",
+   "desc": "Dê uma resposta certa que pouca gente daria. Seis países, 100 luzes em cada um."
+  },
+  "tr": {
+   "title": "Başka Kim?",
+   "desc": "Az kişinin söyleyeceği doğru bir cevap ver. Altı ülke, her birinde 100 ışık."
+  }
+ },
  "every-beat": {
   "en": {
    "title": "Every Beat",

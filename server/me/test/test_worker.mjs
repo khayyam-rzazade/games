@@ -429,7 +429,7 @@ test("stats: site-wide and per game, periods, the open box, the doors", () => {
   assert.equal(s.days, 5, "30 Oct, 31 Oct, 1, 2, 3 Nov");
   assert.equal(s.games, 7); assert.equal(s.spotOn, 3); assert.equal(s.pct, 60, "3 of the 5 daily plays");
   assert.equal(s.current, 5); assert.equal(s.longest, 5);
-  assert.deepEqual(s.per.map((x) => x.id), ["energy", "hundred", "call", "cousin", "club", "apart", "gets", "every", "o24", "altitude", "lookalike", "passport"]);
+  assert.deepEqual(s.per.map((x) => x.id), ["energy", "hundred", "call", "cousin", "club", "apart", "else", "every", "o24", "altitude", "lookalike", "passport"], "Who Gets What, off the list, is not there for a player who never played it");
   const h = s.per[1];
   assert.deepEqual(h, { id: "hundred", name: "HUNDRED", played: 4, current: 4, longest: 4, spotOn: 3, best: 0, last: "2026-11-03" }, "1 Nov missed: forgiven");
   assert.deepEqual(s.words, { climbs: 2, highest: 8, perfect: 1 });

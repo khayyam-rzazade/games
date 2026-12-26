@@ -94,7 +94,7 @@ body.has-number #logicer { display: none; }
   .calm > .cb, .calm > .cb-teal { min-height: 196px; padding: 24px 26px; }
   .cb-l { font-size: 1.05rem; }
   .tw-after .tw-strip { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: stretch; }
-  .tw-after .tw-rx[hidden] + .tw-say { grid-column: 1 / -1; }
+  .tw-after .day-score, .tw-after .tw-rx[hidden] + .tw-say { grid-column: 1 / -1; }
   .tw-after .tw-rx:not([hidden]) + .tw-say { border-top: 0; padding-top: 0; border-left: 1px solid var(--line); padding-left: 6px; }
 }
 /* the story's line, larger as the boxes round it */

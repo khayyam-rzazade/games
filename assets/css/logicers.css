@@ -69,7 +69,7 @@
 [data-g="expert"]  { --c: #9B0238; --tint: #FDE4E7; }       /* So-Called Expert, the third game for groups: crimson */
 [data-g="beat"]    { --c: #6F6C00; --tint: #EEEFD8; }       /* Beat the Phone, the fourth game for groups: olive */
 [data-g="twin"]    { --c: #845B83; --tint: #F5E6F4; }       /* Twin or Trap, the fifth game for groups: heather */
-[data-g="gets"]    { --c: #005E16; --tint: #DCF2E2; }       /* Who Gets What, the seventh daily game: forest green */
+:is([data-g="gets"], [data-g="else"]) { --c: #005E16; --tint: #DCF2E2; }       /* Who Gets What: forest green; since 26 Dec 2026 Who Else? stands in its place and in its green */
 [data-g="every"]   { --c: #C40045; --tint: #FCE4EB; }       /* Every Beat, the eighth daily game: heart red */
 [data-g="o24"]     { --c: #0A5666; --tint: #DDF0F3; }       /* Out of 24, the ninth daily game: petrol */
 [data-g="energy"]  { --c: #A55200; --tint: #FAE8D7; }
@@ -106,7 +106,7 @@
 [data-g="expert"]  { --c: #F6BAD2; --tint: #270C12; }
 [data-g="beat"]    { --c: #BFD957; --tint: #161906; }
 [data-g="twin"]    { --c: #C29BBB; --tint: #190D18; }
-[data-g="gets"]    { --c: #35C95F; --tint: #081F0F; }
+:is([data-g="gets"], [data-g="else"]) { --c: #35C95F; --tint: #081F0F; }
 [data-g="every"]   { --c: #FF6687; --tint: #220C14; }
 [data-g="o24"]     { --c: #12B2C6; --tint: #071A1F; }
 [data-g="energy"]  { --c: #E08600; --tint: #1E1307; }
@@ -1660,7 +1660,7 @@ html.embed .lc-subject .lc-pic { height: clamp(5.5rem, calc(var(--embed-h) - var
 :is(.bx, .hw-go, .fw .fin-next)[data-g="cousin"] { --c: #CF4327; --c2: #FF5230; }
 :is(.bx, .hw-go, .fw .fin-next)[data-g="club"] { --c: #BE3A82; --c2: #F23D9C; }
 :is(.bx, .hw-go, .fw .fin-next)[data-g="apart"] { --c: #7A5034; --c2: #C78650; }
-:is(.bx, .hw-go, .fw .fin-next)[data-g="gets"] { --c: #005E16; --c2: #14B448; }
+:is(.bx, .hw-go, .fw .fin-next)[data-g="else"] { --c: #005E16; --c2: #14B448; }
 :is(.bx, .hw-go, .fw .fin-next)[data-g="every"] { --c: #C40045; --c2: #FF2A5C; }
 :is(.bx, .hw-go, .fw .fin-next)[data-g="o24"] { --c: #0A5666; --c2: #0FAABF; }
 :is(.bx, .hw-go, .fw .fin-next)[data-g="altitude"] { --c: #4F6B80; --c2: #8DB4CE; }
@@ -1851,6 +1851,14 @@ html.embed .lc-subject .lc-pic { height: clamp(5.5rem, calc(var(--embed-h) - var
 
 /* ---- the calm strip: three reactions to the day's last daily game, Tell Khayyam, the thread (and Share my day until the twelfth) ---- */
 .tw-strip { background: var(--card); border-radius: 26px; box-shadow: inset 0 0 0 1px var(--line); padding: 8px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+/* one score for the whole day (26 Dec 2026; turnsout.js dayBar): "Your day 371 of 800" and a bar of eight parts in the games' own colours */
+.day-score { min-width: 0; padding: 7px 10px 9px; display: grid; gap: 8px; }
+.day-score p { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0; color: #C3C9E6; font-weight: 600; font-size: .97rem; line-height: 1.2; }
+.day-score .day-n { flex: none; color: #C3C9E6; font-variant-numeric: tabular-nums; }
+.day-score .day-n b { color: #F3F4FF; font-family: var(--display); font-weight: 800; font-size: 1.4rem; letter-spacing: -.03em; }
+.day-bar { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 5px; }
+.day-bar i { height: 9px; border-radius: 5px; background: linear-gradient(90deg, var(--c) var(--p), rgba(255, 255, 255, .17) 0); }
+.day-bar i.no { background: rgba(255, 255, 255, .08); }
 .tw-rx { min-width: 0; }
 .tw-rx-n { margin: 5px 10px 0; color: var(--soft); font-weight: 700; font-size: .86rem; line-height: 1.3; text-align: center; }
 .tw-rx .rx { margin-top: 6px; gap: 6px; }

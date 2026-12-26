@@ -42,6 +42,7 @@
    days still open to it when asked. Numbers only. */
 import { DurableObject } from "cloudflare:workers";
 import "./points.js";
+import { ElseCount } from "./else.js";
 
 const P = globalThis.LogicersPoints;
 const KEEP_DAYS = 75;               // a date's counts are deleted this many days after it
@@ -55,7 +56,7 @@ const SUMMARY_MS = 30e3;            // the summary for the world table is worked
    (Altitude, the word climb, 28 Oct 2026: altitude-en and its five sisters) are kept and shown game by game
    like any other, but they never reach the world table, the team page or a country's record: they are not
    one of the nine, so no daily-game count may change because of them. */
-const DAILY = new Set(P.SCORED.concat(["call"]));
+const DAILY = new Set(P.SCORED.concat(P.RETIRED || [], ["call"]));
 /* the kind of a game id: "daily" for the nine, "words" for every other id points.js knows (29 Oct 2026) */
 function kindOf(g) { return DAILY.has(g) ? "daily" : P.LIMITS.hasOwnProperty(g) ? "words" : null; }
 function kindIn(k) { return k === "words" ? "words" : "daily"; }
@@ -121,7 +122,14 @@ export class Tally extends DurableObject {
     this.seen = new Map();          // address hash -> { all, games: { k: n } }: memory only
     this.summed = {};               // kind -> { at, data }
     this.dated = false;
+    this.answers = null;            // Who Else?'s count of answers (else.js), only in the one object named "else"
   }
+
+  /* Who Else? (26 Dec 2026): how often each answer was given in each country; else.js says what is kept */
+  elseOf() { return this.answers || (this.answers = new ElseCount(this.sql)); }
+  async elseAdd(o) { return this.elseOf().add(o); }
+  async elsePlayers(c) { return this.elseOf().players(c); }
+  async elseRead(o) { return this.elseOf().read(o); }
 
   /* the date's alarm, once: everything of this date goes KEEP_DAYS days after it */
   async date(d) {

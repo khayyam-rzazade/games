@@ -21,7 +21,7 @@ export const LG_GAMES = [
   { key: "cousin", path: "long-lost-cousin/", kind: "knowledge", type: "daily" },
   { key: "club", path: "the-club/", kind: "numbers", type: "daily" },
   { key: "apart", path: "years-apart/", kind: "knowledge", type: "daily" },
-  { key: "gets", path: "who-gets-what/", kind: "knowledge", type: "daily" },
+  { key: "else", path: "who-else/", kind: "knowledge", type: "daily" },       // in the place of Who Gets What since 26 Dec 2026
   { key: "every", path: "every-beat/", kind: "knowledge", type: "daily" },
   { key: "o24", path: "out-of-24/", kind: "knowledge", type: "daily" },
   { key: "altitude", path: "altitude/", kind: "words", type: "word" },
@@ -31,12 +31,12 @@ export const LG_GAMES = [
 
 /* the names each home shows (its h3) */
 export const LG_NAMES = {
-  en: { energy: "Same Energy", hundred: "100 of Us", call: "Your Call", cousin: "Long Lost Cousin", club: "The Club", apart: "Years Apart", gets: "Who Gets What", every: "Every Beat", o24: "Out of 24" },
-  it: { energy: "Stessa energia", hundred: "100 di noi", call: "A te la scelta", cousin: "Cugino lontano", club: "Il Club", apart: "Anni di distanza", gets: "Chi prende cosa", every: "Ogni battito", o24: "Su 24 ore" },
-  tr: { energy: "Aynı Enerji", hundred: "100 Kişi", call: "Karar Senin", cousin: "Kayıp Kuzen", club: "Kulüp", apart: "Kaç Yıl Arayla", gets: "Kim Ne Alıyor", every: "Kalp Atışı", o24: "24 Saatte" },
-  es: { energy: "La misma energía", hundred: "El mundo en 100", call: "Tú decides", cousin: "El primo perdido", club: "El club", apart: "Entre dos fechas", gets: "Quién recibe qué", every: "Cada latido", o24: "Las 24 horas" },
-  pt: { energy: "Mesma energia", hundred: "O mundo em 100", call: "Sua decisão", cousin: "O primo distante", club: "O clube", apart: "Anos de distância", gets: "Quem fica com o quê", every: "Cada batida", o24: "Em 24 horas" },
-  fr: { energy: "Même énergie", hundred: "Le monde en 100", call: "À toi de choisir", cousin: "Le cousin perdu de vue", club: "Le Club", apart: "Entre deux dates", gets: "Qui touche quoi", every: "Chaque battement", o24: "Heures sur 24" },
+  en: { energy: "Same Energy", hundred: "100 of Us", call: "Your Call", cousin: "Long Lost Cousin", club: "The Club", apart: "Years Apart", else: "Who Else?", every: "Every Beat", o24: "Out of 24" },
+  it: { energy: "Stessa energia", hundred: "100 di noi", call: "A te la scelta", cousin: "Cugino lontano", club: "Il Club", apart: "Anni di distanza", else: "Chi altro?", every: "Ogni battito", o24: "Su 24 ore" },
+  tr: { energy: "Aynı Enerji", hundred: "100 Kişi", call: "Karar Senin", cousin: "Kayıp Kuzen", club: "Kulüp", apart: "Kaç Yıl Arayla", else: "Başka Kim?", every: "Kalp Atışı", o24: "24 Saatte" },
+  es: { energy: "La misma energía", hundred: "El mundo en 100", call: "Tú decides", cousin: "El primo perdido", club: "El club", apart: "Entre dos fechas", else: "¿Quién más?", every: "Cada latido", o24: "Las 24 horas" },
+  pt: { energy: "Mesma energia", hundred: "O mundo em 100", call: "Sua decisão", cousin: "O primo distante", club: "O clube", apart: "Anos de distância", else: "Quem mais?", every: "Cada batida", o24: "Em 24 horas" },
+  fr: { energy: "Même énergie", hundred: "Le monde en 100", call: "À toi de choisir", cousin: "Le cousin perdu de vue", club: "Le Club", apart: "Entre deux dates", else: "Qui d’autre ?", every: "Chaque battement", o24: "Heures sur 24" },
 };
 const WORD_NAMES = { altitude: "Altitude", lookalike: "Lookalike", passport: "Passport" };
 
@@ -47,37 +47,37 @@ export const LG_LINES = {
   en: {
     energy: "A real food or drink. How many of another hold the same energy?", hundred: "Of 100 people in the world, how many…?", call: "A real moment from history. What did they do?",
     cousin: "Which one is the closest relative?", club: "Work out the secret rule. Who gets in?", apart: "Two real events, one in between. Where does it fall?",
-    gets: "A real price. Who gets what out of it?", every: "One real animal. How fast does its heart beat?", o24: "A real animal or country. How many hours a day?",
+    else: "Give a right answer that few people would say.", every: "One real animal. How fast does its heart beat?", o24: "A real animal or country. How many hours a day?",
     altitude: "A word a letter longer each time. How high can you get?", lookalike: "Same look, different meaning. Spot the trap.", passport: "Where did today's word come from?" },
   it: {
     energy: "Un cibo o una bevanda veri. Quanti di un altro hanno la stessa energia?", hundred: "Su 100 persone nel mondo, quante…?",
     call: "Un momento vero della storia. Cosa hanno fatto?", cousin: "Chi è il parente più stretto?", club: "Scopri la regola segreta. Chi entra?",
-    apart: "Due fatti veri e uno nel mezzo. Dove cade?", gets: "Un prezzo vero. Chi prende cosa?", every: "Un animale vero. Quanto veloce batte il suo cuore?",
+    apart: "Due fatti veri e uno nel mezzo. Dove cade?", else: "Dai una risposta giusta che pochi direbbero.", every: "Un animale vero. Quanto veloce batte il suo cuore?",
     o24: "Un animale vero o un Paese vero. Quante ore al giorno?", altitude: "Una parola con una lettera in più ogni volta. Fin dove arrivi?",
     lookalike: "Si somigliano, ma vogliono dire altro. Evita la trappola.", passport: "Da dove viene la parola di oggi?" },
   tr: {
     energy: "Gerçek bir yiyecek ya da içecek. Başka birinden kaç tanesi aynı enerjiyi taşır?", hundred: "Dünyadaki 100 kişiden kaçı…?",
     call: "Tarihten gerçek bir an. Gerçekte ne yaptılar?", cousin: "Hangisi en yakın akraba?", club: "Gizli kuralı bul. Kim içeri girer?",
-    apart: "İki gerçek olay, arada bir üçüncüsü. Nereye düşer?", gets: "Gerçek bir fiyat. Kim ne alıyor?", every: "Gerçek bir hayvan. Kalbi ne kadar hızlı atar?",
+    apart: "İki gerçek olay, arada bir üçüncüsü. Nereye düşer?", else: "Az kişinin söyleyeceği doğru bir cevap ver.", every: "Gerçek bir hayvan. Kalbi ne kadar hızlı atar?",
     o24: "Gerçek bir hayvan ya da ülke. Günde kaç saat?", altitude: "Her seferinde bir harf daha uzun bir kelime. Ne kadar yükselebilirsin?",
     lookalike: "Birbirine benziyor ama anlamı başka. Tuzağa düşme.", passport: "Bugünün kelimesi nereden gelmiş?" },
   es: {
     energy: "Un alimento o una bebida reales. ¿Cuánto de otro tiene la misma energía?", hundred: "De 100 personas en el mundo, ¿cuántas…?",
     call: "Un momento real de la historia. ¿Qué decidió hacer?", cousin: "¿Cuál es el pariente más cercano?", club: "Descubre la regla secreta. ¿Quién entra?",
-    apart: "Dos hechos reales y uno en medio. ¿En qué punto cae?", gets: "Un precio real. ¿Quién recibe qué parte?", every: "Un animal real. ¿Con qué rapidez late su corazón?",
+    apart: "Dos hechos reales y uno en medio. ¿En qué punto cae?", else: "Da una respuesta correcta que poca gente diría.", every: "Un animal real. ¿Con qué rapidez late su corazón?",
     o24: "Un animal o un país. ¿Cuántas horas al día?", altitude: "Una palabra con una letra más cada vez. ¿Hasta dónde llegas?",
     lookalike: "Se parecen, pero significan otra cosa. Evita la trampa.", passport: "¿De dónde viene la palabra de hoy?" },
   pt: {
     energy: "Uma comida ou bebida do dia a dia. Que quantidade de outra coisa tem a mesma energia?", hundred: "De cada 100 pessoas no mundo, quantas…?",
     call: "Um momento real da história. O que a pessoa decidiu fazer?", cousin: "Qual deles é o parente mais próximo?", club: "Descubra a regra secreta. Quem entra?",
-    apart: "Dois acontecimentos reais e um no meio. Em que ponto ele cai?", gets: "Um preço de verdade. Quem fica com cada parte?",
+    apart: "Dois acontecimentos reais e um no meio. Em que ponto ele cai?", else: "Dê uma resposta certa que pouca gente daria.",
     every: "Um animal de verdade. Com que rapidez o coração dele bate?", o24: "Um animal ou um país. Quantas horas por dia?",
     altitude: "Uma palavra com uma letra a mais a cada vez. Até onde você chega?", lookalike: "Parecidas, mas com outro sentido. Fuja da pegadinha.",
     passport: "De onde vem a palavra de hoje?" },
   fr: {
     energy: "Un vrai aliment ou une vraie boisson. Combien d’un autre donnent la même énergie ?", hundred: "Sur 100 personnes dans le monde, combien… ?",
     call: "Un vrai moment de l’histoire. Qu’a-t-on décidé alors ?", cousin: "Lequel est le parent le plus proche ?", club: "Trouve la règle secrète. Qui entre ?",
-    apart: "Deux vrais événements, et un entre les deux. Où tombe-t-il ?", gets: "Un vrai prix. Qui touche quelle part ?", every: "Un vrai animal. À quelle vitesse bat son cœur ?",
+    apart: "Deux vrais événements, et un entre les deux. Où tombe-t-il ?", else: "Donne une bonne réponse que peu de gens diraient.", every: "Un vrai animal. À quelle vitesse bat son cœur ?",
     o24: "Un vrai animal ou un vrai pays. Combien d’heures par jour ?", altitude: "Un mot d’une lettre de plus à chaque fois. Jusqu’où peux-tu monter ?",
     lookalike: "Même allure, autre sens. Évite le piège.", passport: "D’où vient le mot du jour ?" },
 };

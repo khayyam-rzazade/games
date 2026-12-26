@@ -35,9 +35,10 @@
     { id: "cousin", page: "long-lost-cousin", start: "2026-10-04", name: "Long Lost Cousin" },
     { id: "club", page: "the-club", start: "2026-10-04", name: "The Club" },
     { id: "apart", page: "years-apart", start: "2026-10-05", name: "Years Apart" },
-    { id: "gets", page: "who-gets-what", start: "2026-10-08", name: "Who Gets What" },
+    { id: "else", page: "who-else", start: "2026-12-26", name: "Who Else?" },
     { id: "every", page: "every-beat", start: "2026-10-09", name: "Every Beat" },
-    { id: "o24", page: "out-of-24", start: "2026-10-09", name: "Out of 24" }
+    { id: "o24", page: "out-of-24", start: "2026-10-09", name: "Out of 24" },
+    { id: "gets", page: "who-gets-what", start: "2026-10-08", name: "Who Gets What", old: true }      // off the list since 26 Dec 2026: kept, and shown to who played it
   ];
   var WORDS = [
     { id: "altitude", store: "altitude:v1", start: "2026-10-28", name: "Altitude", top: 8 },
@@ -378,6 +379,7 @@
     var all = [], per = [], dailyPlays = 0, dailySpot = 0, games = 0;
     DAILY.concat(WORDS).forEach(function (G) {
       var g = r.g && r.g[G.id];
+      if (G.old && !g) return;
       var list = g ? spread(g.f, g.d) : [];
       var inP = within(list, b), gr = gradesIn(g, b);
       var s = streak(within(list, [-Infinity, end]), end), sIn = streak(inP, end);

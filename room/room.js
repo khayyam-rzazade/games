@@ -475,7 +475,7 @@
       hr.appendChild(el("span", "rm-bwho", ""));
       data.today.games.forEach(function (g) {
         var G = null;
-        TO.GAMES.forEach(function (x) { if (x.key === g.key) G = x; });
+        TO.GAMES.concat(TO.RETIRED || []).forEach(function (x) { if (x.key === g.key) G = x; });       // an earlier day may have had a game that is off the list now
         var c = el("i", "rm-bdot");
         c.setAttribute("data-g", g.key);
         c.title = G ? G.name : g.key;
@@ -845,7 +845,7 @@
     x.font = "600 42px " + F;
     tookRows.slice(0, 9).forEach(function (g) {
       var G = null;
-      TO.GAMES.forEach(function (gg) { if (gg.key === g.key) G = gg; });
+      TO.GAMES.concat(TO.RETIRED || []).forEach(function (gg) { if (gg.key === g.key) G = gg; });
       var col = (window.Duel && window.Duel.DOT && window.Duel.DOT[g.key]) || "#7FA5FF";
       x.fillStyle = col;
       x.beginPath(); x.arc(MG + 16, y - 13, 12, 0, 6.2832); x.fill();

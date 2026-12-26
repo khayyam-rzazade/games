@@ -42,6 +42,8 @@
      POST /stats/world      world table of a day or a month (the section "the world's counts" below)
      POST /stats/react      a tap of a reaction on a game, and the taps so far (19 Oct 2026)
      POST /stats/team       one or two countries' day, game by game, the reactions, and the records
+     POST /else/view        Who Else? (26 Dec 2026): the player's country, and how many of its people have played; /else/send
+                            adds a day's five answers to its count, /else/admin reads the counts (ADMIN_KEY)
      GET  /ics?h=20         the daily reminder as a calendar event at that hour (a link: an iPhone offers "Add to Calendar")
      POST /push/join        the daily reminder (18 Oct 2026, push.js): a phone says yes, or that it is still here
      POST /push/leave       { v, ep } the phone says no: its row is deleted at once
@@ -73,6 +75,7 @@ import { Desk, WHYS } from "./desk.js";
 import { Way } from "./way.js";
 import { Mail } from "./mail.js";
 import { Tally, TOTALS_FROM, nextKey } from "./tally.js";
+import { readAnswers } from "./else.js";
 import { Push, SHARDS, endpointOk, dateOk, lineOk } from "./push.js";
 import { Said, SAID_MIN, SAID_MAX, NAME_MAX, ROLE_MAX } from "./said.js";
 import "./wayprint.js";               // the browser's own file (live/wayprint.js), byte for byte: globalThis.LogicersWay
@@ -861,6 +864,48 @@ async function statsReact(req, env, o) {
   return answer(200, { you, took: res.took, view: res.view }, o);
 }
 
+/* ---------------- Who Else? (26 Dec 2026, else.js) ----------------
+     POST /else/view   { v } -> { you: { c, ct }, n }  the country of the connection, whose lights and points count for the player, and how many of its people have
+                       played (a country that is not one of the game's six gets its own map from 100 on)
+     POST /else/send   { v, d, as: [[question, answer or "-"]], first } a finished game of the date d: its five answers join the counts of their country -> { you, took, n }
+     POST /else/admin  { key, q: [questions] } the counts (ADMIN_KEY), for correcting the estimates before a question comes back
+   The same brakes as the world's counts, and like them nothing about a player is kept. */
+const elseCount = (env) => env.TALLY.get(env.TALLY.idFromName("else"));
+async function elseView(req, env, o) {
+  if (!allowed(counts.reads, req, STATS_READS)) return answer(429, { e: "later" }, o);
+  const r = await readJson(req, STATS_BODY);
+  if (r.e) return refused(r, o);
+  if (r.body.v !== STATS) return answer(409, { e: "old", v: STATS }, o);
+  const you = geo(req, env);
+  let n = 0;
+  try { if (you.c !== "??") n = await elseCount(env).elsePlayers(you.c); } catch (e) { n = 0; }       // the country alone is enough to play
+  return answer(200, { you, n }, o);
+}
+async function elseSend(req, env, o) {
+  if (!allowed(counts.sends, req, STATS_SENDS)) return answer(429, { e: "later" }, o);
+  const r = await readJson(req, STATS_BODY);
+  if (r.e) return refused(r, o);
+  const b = r.body;
+  if (b.v !== STATS) return answer(409, { e: "old", v: STATS }, o);
+  if (!dateOn(b.d, Date.now())) return answer(400, { e: "day" }, o);
+  const as = readAnswers(b.as);
+  if (!as) return answer(400, { e: "as" }, o);
+  const you = geo(req, env);
+  const who = (await mac(env, "stats:" + where(req) + ":" + b.d)) || (await sha("stats:" + where(req) + ":" + b.d)).slice(0, 20);
+  const res = await elseCount(env).elseAdd({ who, c: you.c, as, first: b.first === 1 });
+  return answer(200, { you, took: res.took, n: res.n }, o);
+}
+async function elseAdmin(req, env, o) {
+  if (spentOut(counts.admin, req, WRONG_ADMIN)) return answer(429, { e: "later" }, o);
+  const r = await readJson(req, SMALL);
+  if (r.e) return refused(r, o);
+  if (!env.ADMIN_KEY || typeof r.body.key !== "string" || !same(await sha(r.body.key), await sha(env.ADMIN_KEY))) {
+    allowed(counts.admin, req, WRONG_ADMIN);
+    return answer(404, { e: "nothing" }, o);
+  }
+  return answer(200, await elseCount(env).elseRead({ q: r.body.q }), o);
+}
+
 async function statsTeam(req, env, o) {
   if (!allowed(counts.reads, req, STATS_READS)) return answer(429, { e: "later" }, o);
   const r = await readJson(req, STATS_BODY);
@@ -1208,6 +1253,9 @@ export default {
       if (url.pathname === "/stats/world" && req.method === "POST") return await statsWorld(req, env, o);
       if (url.pathname === "/stats/react" && req.method === "POST") return await statsReact(req, env, o);
       if (url.pathname === "/stats/team" && req.method === "POST") return await statsTeam(req, env, o);
+      if (url.pathname === "/else/view" && req.method === "POST") return await elseView(req, env, o);
+      if (url.pathname === "/else/send" && req.method === "POST") return await elseSend(req, env, o);
+      if (url.pathname === "/else/admin" && req.method === "POST") return await elseAdmin(req, env, o);
       if (url.pathname === "/count/join" && req.method === "POST") return await countJoin(req, env, o);
       if (url.pathname === "/count/view" && req.method === "POST") return await countView(req, env, o);
       if (url.pathname === "/said/add" && req.method === "POST") return await saidAdd(req, env, o);

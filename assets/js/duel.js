@@ -19,7 +19,7 @@
      r/site-workshop/checks/t_duel.py compares this list with the stylesheet. */
   var DOT = {
     energy: "#E08600", hundred: "#7FA5FF", call: "#B99DFF", cousin: "#FF8468",
-    club: "#FF86BF", apart: "#D9A983", gets: "#35C95F", every: "#FF6687", o24: "#12B2C6"
+    club: "#FF86BF", apart: "#D9A983", "else": "#35C95F", every: "#FF6687", o24: "#12B2C6"
   };
 
   /* ---------------- the player's own name ----------------

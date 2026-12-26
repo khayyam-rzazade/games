@@ -21,6 +21,7 @@
     hundred: [[0, 100], [3, 70], [8, 40], [30, 0]],        // people off, of 100
     apart:   [[5, 100], [40, 70], [120, 40], [400, 0]],    // thousandths of the line off
     gets:    [[15, 100], [50, 70], [120, 40], [350, 0]],   // tenths of a point of the price misplaced
+    "else":  [[0, 100], [100, 0]],                         // points short of 100: Who Else? counts in points itself (26 Dec 2026)
     every:   [[0, 100], [13, 70], [20, 40], [100, 0]],     // ten times "how many times too fast or too slow"
     o24:     [[0, 100], [45, 70], [120, 40], [480, 0]],    // minutes off
     energy:  [[0, 100], [2, 70], [4, 40], [12, 0]],        // twice the portions off
@@ -64,6 +65,7 @@
     hundred: { e: [0, 100], g: [0, 100], whole: true },
     apart:   { e: [0, 1000], g: [0, 1000], whole: true },
     gets:    { e: [0, 20000] },
+    "else":  { e: [0, 100] },
     every:   { e: [0, 20000], skip: [1, 10], g: [1, 2000] },
     o24:     { e: [0, 1440], skip: [1, 15], g: [0, 1440], whole: true },
     energy:  { e: [0, 120], g: [0, 60] },
@@ -119,6 +121,7 @@
     hundred: function (r) { return { e: Math.abs(n(r.g) - n(r.a)), g: n(r.g) }; },
     apart:   function (r) { return { e: Math.abs(n(r.g) - n(r.a)), g: n(r.g) }; },
     gets:    function (r) { return { e: n(r.y) }; },
+    "else":  function (r) { return { e: 100 - n(r.y) }; },
     every:   function (r) { return { e: Math.abs(n(r.y)), g: n(r.g) }; },
     o24:     function (r) { return { e: Math.abs(n(r.y)), g: n(r.g) }; },
     energy:  function (r) { return { e: Math.abs(n(r.y)), g: n(r.g) }; },
@@ -174,6 +177,7 @@
   root.LogicersPoints = {
     CURVES: CURVES, LIMITS: LIMITS, GUESS: GUESS,
     points: points, read: read, valid: valid, tenth: tenth, order: order,
-    SCORED: ["hundred", "apart", "gets", "every", "o24", "energy", "club", "cousin"]
+    SCORED: ["hundred", "apart", "else", "every", "o24", "energy", "club", "cousin"],
+    RETIRED: ["gets"]        // off the list since 26 Dec 2026: its older results still belong to the daily games' table
   };
 })(typeof window !== "undefined" ? window : globalThis);
