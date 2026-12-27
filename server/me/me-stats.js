@@ -29,16 +29,19 @@
      id = the record's id: the live server's own key for the nine daily games (server/live/src/points.js), the game's
      base id for the word games (the live server keeps them per language, altitude-en ...; a day counts once). */
   var DAILY = [
-    { id: "energy", page: "same-energy", start: "2026-10-10", name: "Same Energy" },
-    { id: "hundred", page: "100-of-us", start: "2026-10-03", name: "100 of Us" },
-    { id: "call", page: "your-call", start: "2026-10-03", name: "Your Call" },
-    { id: "cousin", page: "long-lost-cousin", start: "2026-10-04", name: "Long Lost Cousin" },
-    { id: "club", page: "the-club", start: "2026-10-04", name: "The Club" },
-    { id: "apart", page: "years-apart", start: "2026-10-05", name: "Years Apart" },
     { id: "else", page: "who-else", start: "2026-12-26", name: "Who Else?" },
-    { id: "every", page: "every-beat", start: "2026-10-09", name: "Every Beat" },
-    { id: "o24", page: "out-of-24", start: "2026-10-09", name: "Out of 24" },
-    { id: "gets", page: "who-gets-what", start: "2026-10-08", name: "Who Gets What", old: true }      // off the list since 26 Dec 2026: kept, and shown to who played it
+    { id: "paint", page: "paint-the-map", start: "2026-12-28", name: "Paint the Map" },
+    { id: "owls", page: "night-owls", start: "2026-12-28", name: "Night Owls" },
+    { id: "hundred", page: "100-of-us", start: "2026-10-03", name: "100 of Us" },
+    { id: "club", page: "the-club", start: "2026-10-04", name: "The Club" },
+    { id: "cousin", page: "long-lost-cousin", start: "2026-10-04", name: "Long Lost Cousin" },
+    { id: "call", page: "your-call", start: "2026-10-03", name: "Your Call" },
+    { id: "local", page: "like-a-local", start: "2026-12-28", name: "Like a Local" },
+    { id: "apart", page: "years-apart", start: "2026-10-05", name: "Years Apart" },
+    { id: "gets", page: "who-gets-what", start: "2026-10-08", name: "Who Gets What", old: true },
+    { id: "energy", page: "same-energy", start: "2026-10-10", name: "Same Energy", old: true },
+    { id: "every", page: "every-beat", start: "2026-10-09", name: "Every Beat", old: true },
+    { id: "o24", page: "out-of-24", start: "2026-10-09", name: "Out of 24", old: true }      // old: off the list (26 and 28 Dec 2026); kept, and shown to who played it
   ];
   var WORDS = [
     { id: "altitude", store: "altitude:v1", start: "2026-10-28", name: "Altitude", top: 8 },

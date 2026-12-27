@@ -43,7 +43,7 @@ test("no other page has it: not a kind's, a topic's, a game's, the page a game p
   const e = await all(), g = await one(e, "SELECT id, slug FROM games WHERE lang = 'en' AND source <> 'logicers' LIMIT 1");
   const list = await call(e, "POST", "/api/sp/make", { key: crypto.randomBytes(24).toString("base64url"), lang: "en", name: "Mornings", games: [g.id] });
   assert.ok(list.json && list.json.ok, list.text);
-  const pages = ["/en/words/", `/en/g/${g.slug}/`, `/en/g/${g.slug}/play/`, "/en/g/lg-energy/play/", `/s/${list.json.code}/`, "/about/", "/langs/", "/playdle/", `/claim/?g=${g.id}`, "/maker/", "/admin/", "/en/nothing-here/", "/nothing-here/"];
+  const pages = ["/en/words/", `/en/g/${g.slug}/`, `/en/g/${g.slug}/play/`, "/en/g/lg-paint/play/", `/s/${list.json.code}/`, "/about/", "/langs/", "/playdle/", `/claim/?g=${g.id}`, "/maker/", "/admin/", "/en/nothing-here/", "/nothing-here/"];
   for (const p of pages) {
     const r = await get(e, p);
     assert.ok(r.text.length > 500 && /<body/.test(r.text), p); assert.equal(marks(r.text), 0, p); assert.doesNotMatch(r.text, /\/a\/intro\./, p + " does not name its files");

@@ -189,12 +189,12 @@ test("L3. the Today card: today and the date from Intl, the time left (the scrip
 });
 
 test("L3. today's run: the game of the day, Logicers' own first, then Yours (inside first); with no Yours the first game that plays here of the next kinds; five in all", async () => {
-  const d = { lang: "es", lgRow: [{ id: "lg-energy-es", key: "energy", url: "https://logicers.com/es/same-energy/", kind: "knowledge", name: "La misma energía" }],
+  const d = { lang: "es", lgRow: [{ id: "lg-paint-es", key: "paint", url: "https://logicers.com/es/paint-the-map/", kind: "knowledge", name: "Pinta el mapa" }],
     byKind: { words: [], numbers: [], maps: [], knowledge: [], music: [], screen: [], sport: [], other: [] } };
   const mk = (k, i, frame) => ({ id: k + i, status: "listed", source: "seed", slug: k + i, lang: "es", kind: k, frame, url: "https://" + k + i + ".example.org/", daily: 1 });
   d.byKind.words = [mk("w", 1, 1), mk("w", 2, 1), mk("w", 3, 1)]; d.byKind.maps = [mk("m", 1, 0), mk("m", 2, 1)]; d.byKind.numbers = [mk("n", 1, 1)]; d.byKind.music = [mk("u", 1, 1)];
   const gotd = d.byKind.words[1];
-  assert.deepEqual(runOf(d, gotd).map((g) => g.id), ["w2", "lg-energy-es", "w1", "m2", "n1"], "five: the game of the day, Logicers', then each kind's first that plays here");
+  assert.deepEqual(runOf(d, gotd).map((g) => g.id), ["w2", "lg-paint-es", "w1", "m2", "n1"], "five: the game of the day, Logicers', then each kind's first that plays here");
   /* portal.js: the page's run as it stands, with Yours */
   const body = JS.slice(JS.indexOf("  function runList() {"), JS.indexOf("  function paintRun(m) {"));
   const tile = (gid, inside) => ({ className: "tile t3", kids: { ".tile-name": { textContent: gid, getAttribute: () => null } }, getAttribute: (k) => ({ "data-game": gid, "data-url": "https://" + gid + ".example.com/", "data-inside": inside ? "/es/g/" + gid + "/play/" : "", "data-kind": "words" })[k] ?? null, hasAttribute: () => false });

@@ -19,7 +19,7 @@ function announce(text) { const l = $('#me-live'); if (l) { l.textContent = ''; 
 /* what the page knows about the games it links to: the stats give the record's id, which is also the colour key of the site;
    the folder of each game is the only thing added here */
 const PAGE = { energy: 'same-energy', hundred: '100-of-us', call: 'your-call', cousin: 'long-lost-cousin', club: 'the-club', apart: 'years-apart',
-  else: 'who-else', gets: 'who-gets-what', every: 'every-beat', o24: 'out-of-24', altitude: 'altitude', lookalike: 'lookalike', passport: 'passport' };
+  else: 'who-else', paint: 'paint-the-map', owls: 'night-owls', local: 'like-a-local', gets: 'who-gets-what', every: 'every-beat', o24: 'out-of-24', altitude: 'altitude', lookalike: 'lookalike', passport: 'passport' };
 const WORDS = ['altitude', 'lookalike', 'passport'];
 const QIDS = [1, 2, 3, 4, 5, 6, 7, 8];
 const CODE_RE = /^[a-z]+-[a-z]+-[a-z]+-\d{2}$/;
@@ -939,7 +939,7 @@ function previewCard() {
   const top = el('div', 'pv-top'); top.appendChild(el('span', 'pv-h', T('nc.preview'))); top.appendChild(el('span', 'pv-tag', T('nc.example'))); c.appendChild(top);
   const num = el('div', 'pv-num', T('home.number', { n: fmtN(2418) })); c.appendChild(num);
   const row = el('div', 'pv-tiles'); const targets = [];
-  [['energy', 12], ['hundred', 5], ['altitude', 8]].forEach(([g, v]) => {
+  [['else', 12], ['hundred', 5], ['altitude', 8]].forEach(([g, v]) => {
     const t = el('div', 'pv-tile'); t.dataset.g = g; const b = el('b'); b.appendChild(el('i', 'me-flame')); const n = el('span', null, fmtN(v)); b.appendChild(n); t.appendChild(b);
     t.appendChild(el('span', null, T('tile.streak'))); row.appendChild(t); targets.push([n, v]);
   });

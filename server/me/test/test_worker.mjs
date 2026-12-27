@@ -429,8 +429,8 @@ test("stats: site-wide and per game, periods, the open box, the doors", () => {
   assert.equal(s.days, 5, "30 Oct, 31 Oct, 1, 2, 3 Nov");
   assert.equal(s.games, 7); assert.equal(s.spotOn, 3); assert.equal(s.pct, 60, "3 of the 5 daily plays");
   assert.equal(s.current, 5); assert.equal(s.longest, 5);
-  assert.deepEqual(s.per.map((x) => x.id), ["energy", "hundred", "call", "cousin", "club", "apart", "else", "every", "o24", "altitude", "lookalike", "passport"], "Who Gets What, off the list, is not there for a player who never played it");
-  const h = s.per[1];
+  assert.deepEqual(s.per.map((x) => x.id), ["else", "paint", "owls", "hundred", "club", "cousin", "call", "local", "apart", "altitude", "lookalike", "passport"], "Who Gets What, off the list, is not there for a player who never played it");
+  const h = s.per[3];
   assert.deepEqual(h, { id: "hundred", name: "HUNDRED", played: 4, current: 4, longest: 4, spotOn: 3, best: 0, last: "2026-11-03" }, "1 Nov missed: forgiven");
   assert.deepEqual(s.words, { climbs: 2, highest: 8, perfect: 1 });
   assert.deepEqual(s.findouts, { done: 9, portrait: true });
@@ -440,7 +440,7 @@ test("stats: site-wide and per game, periods, the open box, the doors", () => {
   assert.equal(s.calendar.from, "2026-10-03"); assert.equal(s.calendar.to, "2026-11-03"); assert.equal(s.calendar.d.length, 32);
   /* a month */
   s = M.stats(r, { month: "2026-10" }, { today: "2026-11-03" });
-  assert.equal(s.days, 2); assert.equal(s.per[1].played, 2); assert.equal(s.per[1].current, 2, "the streak alive on 31 Oct");
+  assert.equal(s.days, 2); assert.equal(s.per[3].played, 2); assert.equal(s.per[3].current, 2, "the streak alive on 31 Oct");
   assert.equal(s.calendar.from, "2026-10-01"); assert.equal(s.calendar.to, "2026-10-31");
   assert.deepEqual(s.story, { chapters: 0, votes: 0, withWorld: 0 });
   /* the box open on this phone */

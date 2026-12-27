@@ -47,7 +47,7 @@ test("a language page: name, lang, title, canonical, rows, JSON-LD, words from i
   /* chat Look: five games (fewer than 6): the Today card, then one list of cards in place of the kinds' rows */
   const iT = r.text.indexOf('<section class="td-c '), iLg = r.text.indexOf('class="row row-lg"'), iAll = r.text.indexOf('class="row row-all"'), iWanted = r.text.indexOf('class="row row-wanted"');
   assert.ok(iT > 0 && iT < iLg && iLg < iAll && iAll < iWanted, "Today, Yours, From Logicers, the one list, Wanted");
-  assert.match(r.text, /data-inside="\/es\/g\/lg-energy\/play\/" data-url="https:\/\/logicers.com\/es\/same-energy\/"><a class="tile-a gc-i" href="\/es\/g\/lg-energy\/play\/" data-hit tabindex="-1" aria-hidden="true">/, "Logicers' own play inside Play (chat Stay)");
+  assert.match(r.text, /data-inside="\/es\/g\/lg-paint\/play\/" data-url="https:\/\/logicers.com\/es\/paint-the-map\/"><a class="tile-a gc-i" href="\/es\/g\/lg-paint\/play\/" data-hit tabindex="-1" aria-hidden="true">/, "Logicers' own play inside Play (chat Stay)");
   assert.doesNotMatch(r.text.replace(/<template[\s\S]*?<\/template>/, ""), /tile-chip/, "no EN chip where Logicers has the language");
   assert.match(r.text, /data-open="sheet-add" data-kind="music"/, "Wanted: a kind with no game");
   assert.doesNotMatch(r.text, /data-kind="words"><svg[^>]*><use href="\/a\/icons.svg#k-words"><\/use><\/svg><span class="wanted-t">/);
@@ -69,8 +69,8 @@ test("a language without Logicers shows the English games with the EN chip", asy
   await importGames(e, seedGames("de", 5));
   const r = await get(e, "/de/");
   assert.equal(r.status, 200);
-  assert.match(r.text, /href="\/de\/g\/lg-energy\/play\/" data-hit dir="auto" lang="en">Same Energy<\/a><span class="gc-pill gc-en" lang="en">EN<\/span>/);   // the card's EN pill (chat Look)
-  assert.match(r.text, /<a class="tile-name" href="\/de\/g\/lg-energy\/play\/" data-hit dir="auto" lang="en">Same Energy<\/a>/);   // the card's name, the tab stop (chat Look)
+  assert.match(r.text, /href="\/de\/g\/lg-paint\/play\/" data-hit dir="auto" lang="en">Paint the Map<\/a><span class="gc-pill gc-en" lang="en">EN<\/span>/);   // the card's EN pill (chat Look)
+  assert.match(r.text, /<a class="tile-name" href="\/de\/g\/lg-paint\/play\/" data-hit dir="auto" lang="en">Paint the Map<\/a>/);   // the card's name, the tab stop (chat Look)
 });
 
 test("Graj po polsku on the Polish page (chat C's choice; the wall and the chip keep the endonym Polski)", async () => {
@@ -186,7 +186,7 @@ test("About, the queue page, sitemaps, robots, health, slashes, HEAD, static fil
   const se = await get(e, "/es/sitemap.xml");
   assert.match(se.text, /<loc>https:\/\/play.logicers.com\/es\/words\/<\/loc>/);
   assert.equal((se.text.match(/<loc>https:\/\/play\.logicers\.com\/es\/g\/[a-z0-9-]+\/<\/loc>/g) || []).length, 2, "every listed game's page is in its sitemap (Khayyam, 29 Nov 2026)");
-  assert.doesNotMatch(se.text, /logicers.com\/es\/same-energy/, "Logicers' own games are on logicers.com, not in our sitemap");
+  assert.doesNotMatch(se.text, /logicers.com\/es\/paint-the-map/, "Logicers' own games are on logicers.com, not in our sitemap");
   const root = await get(e, "/sitemap-root.xml");
   assert.match(root.text, /<loc>https:\/\/play.logicers.com\/about\/<\/loc>/);
   const rb = await get(e, "/robots.txt");

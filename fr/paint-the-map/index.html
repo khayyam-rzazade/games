@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fr" data-lg-path="paint-the-map/" data-lg-root="../../">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-s="paint.page_title">Colorie la carte : un jeu de logique quotidien avec un vrai pays | Logicers</title>
+<link rel="canonical" href="https://logicers.com/fr/paint-the-map/">
+<link rel="alternate" hreflang="en" href="https://logicers.com/paint-the-map/">
+<link rel="alternate" hreflang="it" href="https://logicers.com/it/paint-the-map/">
+<link rel="alternate" hreflang="tr" href="https://logicers.com/tr/paint-the-map/">
+<link rel="alternate" hreflang="es" href="https://logicers.com/es/paint-the-map/">
+<link rel="alternate" hreflang="pt" href="https://logicers.com/pt/paint-the-map/">
+<link rel="alternate" hreflang="fr" href="https://logicers.com/fr/paint-the-map/">
+<link rel="alternate" hreflang="x-default" href="https://logicers.com/paint-the-map/">
+<link rel="alternate" type="application/json+oembed" href="https://by.logicers.com/oembed?url=https%3A%2F%2Flogicers.com%2Ffr%2Fpaint-the-map%2F&amp;format=json">
+<meta name="description" content="Chaque jour, un vrai pays et quatre couleurs. Deux régions voisines n’ont jamais la même couleur. Chaque carte se résout en réfléchissant, sans deviner." data-s-content="paint.page_desc">
+<meta name="alldle-verify" content="Fp4zw6-nHYlCe9Jt7A9yd2mGkMpeVucS">
+<meta name="alldle-verify" content="IQCUUNgiDf4cmuD-1J4hBQUnkcdTouKB">
+<meta name="alldle-verify" content="OIvqAvl7Lhitf_wc1FK6Pddj1IL5a10l">
+<meta name="alldle-verify" content="M0ixwiXZazUy74GyyApJUl-CTEhxE2aP">
+<meta name="alldle-verify" content="mkKeMN-rbYrsTbEV-hII61j1xOzSKHCT">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Logicers">
+<meta property="og:title" content="Colorie la carte" data-s-content="game.paint.name">
+<meta property="og:description" content="Chaque jour un vrai pays et quatre couleurs. Deux voisins ne peuvent pas avoir la même." data-s-content="paint.og_desc">
+<meta property="og:url" content="https://logicers.com/fr/paint-the-map/">
+<meta property="og:image" content="https://logicers.com/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#080A15">
+<link rel="icon" href="../../favicon.ico?v=30ea955f6d" sizes="32x32">
+<link rel="icon" href="../../assets/img/favicon.svg?v=a45c4bc09b" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png?v=8975c19930">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Logicers">
+<link rel="stylesheet" href="../../assets/css/logicers.css?v=9a1c8e4789">
+<script src="../../assets/lang/fr.js?v=a16469b69c"></script>
+<script src="../../assets/js/lang.js?v=b8abd49a1f"></script>
+<link rel="stylesheet" href="../../who-else/who-else.css?v=c3d2f027fb">
+<link rel="stylesheet" href="../../assets/css/night-games.css?v=e61741cd5b">
+</head>
+<body class="game we-page" data-g="paint" data-phase="load">
+
+<header class="bar">
+  <a class="wordmark" href="../../fr/">Logicers</a>
+  <div class="bar-tools">
+    <button class="chip" id="streak-chip" type="button" data-open="dlg-album" data-s="site.streak_0">Série 0</button>
+    <button class="chip lg-chip" type="button" id="lg-chip" hidden>EN</button>
+    <button class="chip round" type="button" data-open="dlg-help" aria-label="Comment jouer" data-s-aria-label="site.how_to_play">?</button>
+  </div>
+</header>
+
+<main class="we" id="app" data-phase="load">
+  <section class="we-say" id="say" aria-live="polite" aria-busy="true">
+    <i id="verdict" hidden></i>
+    <p class="notice" id="notice" hidden></p>
+    <p class="we-over" id="over"></p>
+    <h1 id="head" data-s="game.paint.name">Colorie la carte</h1>
+    <p class="we-line" id="line" data-s="game.paint.pitch">Quatre couleurs. Deux voisins n’ont jamais la même.</p>
+    <p class="we-note" id="note" role="status"></p>
+    <button class="we-go" id="go" type="button" data-s="site.play">Jouer</button>
+    <div class="we-acts" id="acts" hidden>
+      <button class="we-go" id="share" type="button" data-s="site.share">Partager</button>
+      <a class="we-second" id="practice" href="../../fr/paint-the-map/" hidden data-s="site.practice">S’entraîner</a>
+    </div>
+  </section>
+  <section class="ng-field pm" id="field"><svg id="map" role="group"></svg><div class="pm-p" id="paints" role="group" aria-label="Les quatre couleurs" data-s-aria-label="paint.colours"></div><div class="ng-row pm-more"><button class="ng-b" id="hint" type="button" data-s="paint.hint">Indice</button></div></section>
+  <section class="we-mine" id="mine" hidden><ul id="list"></ul><p class="next" id="next"></p></section>
+</main>
+<section class="wrap after we-after" id="after" hidden></section>
+
+<dialog id="dlg-help" aria-labelledby="help-title">
+  <div class="sheet">
+    <button class="chip round close" type="button" data-close aria-label="Fermer" data-s-aria-label="site.close">×</button>
+    <h2 id="help-title" data-s="site.how_to_play">Comment jouer</h2>
+    <ol>
+      <li data-s="paint.help_1">Un vrai pays par jour. Choisis une couleur, puis touche une région.</li>
+      <li data-s="paint.help_2">Deux régions qui se touchent n’ont jamais la même couleur. Se toucher par un coin ne compte pas.</li>
+      <li data-s="paint.help_3">Le nombre sur une couleur dit combien de régions l’attendent encore.</li>
+      <li data-s="paint.help_4">Tu n’as jamais besoin de deviner. Il y a toujours une région dont on peut être sûr.</li>
+      <li data-s="paint.help_5">100 points. Un coup de pinceau de trop coûte 3, un indice 10.</li>
+    </ol>
+    <h3 data-s="paint.help_from_h">D’où viennent les cartes</h3>
+    <p class="quiet" data-s="paint.help_from">Natural Earth, des cartes libres de droits. Les parties d’un pays très éloignées ne sont pas dessinées.</p>
+    <h3 data-s="site.your_privacy">Ta vie privée</h3>
+    <p class="quiet" data-privacy="long" data-s="priv.long_page">Sans inscription, sans suivi, sans cookies. Ta série et ton album sont gardés seulement dans ce navigateur.</p>
+    <p class="mail" data-s="site.mistake_mail">Une erreur ? Écris-moi : <b>khayyam@logicers.com</b></p>
+  </div>
+</dialog>
+
+<dialog id="dlg-album" aria-labelledby="album-title">
+  <div class="sheet">
+    <button class="chip round close" type="button" data-close aria-label="Fermer" data-s-aria-label="site.close">×</button>
+    <h2 id="album-title" data-s="site.your_album">Ton album</h2>
+    <div class="stats">
+      <div class="stat"><b id="st-played">0</b><span data-s="site.days_played">jours joués</span></div>
+      <div class="stat"><b id="st-streak">0</b><span data-s="site.streak_now">série en cours</span></div>
+      <div class="stat"><b id="st-best">0</b><span data-s="site.best_streak">meilleure série</span></div>
+      <div class="stat"><b id="st-avg">0</b><span data-s="else.avg">points en moyenne</span></div>
+    </div>
+    <p class="album-empty" id="album-empty" data-s="paint.album_empty">Colorie la carte du jour pour obtenir ton premier tampon.</p>
+    <div class="album" id="album"></div>
+  </div>
+</dialog>
+
+<dialog id="dlg-share" aria-labelledby="share-title">
+  <div class="sheet">
+    <button class="chip round close" type="button" data-close aria-label="Fermer" data-s-aria-label="site.close">×</button>
+    <h2 id="share-title" data-s="site.share_title">Partage ton résultat</h2>
+    <p class="quiet" data-s="site.share_lede">Envoie le lien avec l’image, pour que tes amis puissent le toucher.</p>
+    <img class="shot" id="share-img" alt="Ton résultat en image : tes points et la carte du jour telle qu’au début. La réponse n’y est pas." data-s-alt="paint.share_alt">
+    <div class="actions">
+      <a class="btn solid" id="share-save" download="paint-the-map.png" data-s="share.save">Enregistrer l’image</a>
+      <button class="btn ghost" id="share-copy" type="button" data-s="site.copy_link">Copier le lien</button>
+    </div>
+    <p class="copied" id="share-copied" role="status"></p>
+  </div>
+</dialog>
+
+<noscript><p style="padding:18px" data-s="site.noscript">Ce jeu a besoin de JavaScript pour fonctionner.</p></noscript>
+
+<script src="../../assets/js/turnsout.js?v=b3e9407720"></script>
+<script src="../../assets/js/duel.js?v=414206a225"></script>
+<script src="../../assets/js/rooms.js?v=ca632e0b56"></script>
+<script src="../../assets/js/points.js?v=e398b6306e"></script>
+<script src="../../assets/js/world.js?v=0234cc52d6"></script>
+<script src="../../assets/js/said.js?v=5d6cde48e4"></script>
+<script src="../../assets/js/night.js?v=dbe658fc71"></script>
+<script src="../../paint-the-map/paint-the-map.js?v=774078e622"></script>
+</body>
+</html>

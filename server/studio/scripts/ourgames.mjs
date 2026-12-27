@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(here, "..", "..", "..");
 /* the daily games: the nine with a page in every language tree, and the ones with one page for all languages */
-const DAILY = ["same-energy", "100-of-us", "your-call", "long-lost-cousin", "the-club", "years-apart", "who-gets-what", "who-else",
+const DAILY = ["same-energy", "100-of-us", "your-call", "long-lost-cousin", "the-club", "years-apart", "who-gets-what", "who-else", "paint-the-map", "night-owls", "like-a-local",
   "every-beat", "out-of-24", "same-street", "altitude", "passport", "lookalike"];
 const TREES = ["", "es", "fr", "it", "pt", "tr"];
 const ent = (s) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");

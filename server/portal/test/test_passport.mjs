@@ -113,7 +113,7 @@ test("P3. scripts/shots.mjs: every listed game and Logicers' own at the address 
   const l = await listedGames(site), es = l.games.filter((x) => x.lang === "es"), by = new Map(l.games.map((x) => [x.id, x]));
   assert.equal(es.filter((x) => !x.id.startsWith("lg-")).length, 103, "past the API's hundred"); assert.equal(new Set(l.games.map((x) => x.id)).size, l.games.length);
   assert.match(by.get("lg-club-es").url, /^https:\/\/logicers\.com\/.*[?&]embed=1$/, "without their question of the language");
-  assert.match(by.get(g.id).shot, /^\/s\//); assert.equal(by.get("lg-energy-es").shot, null);
+  assert.match(by.get(g.id).shot, /^\/s\//); assert.equal(by.get("lg-paint-es").shot, null);
   const files = [{ name: "shots-2026-12-10.json", text: JSON.stringify({ blank: BLANK, refused: [{ id: "a", e: "blank" }] }) }, { name: "shots-2026-11-01.json", text: JSON.stringify({ refused: [{ id: "b", e: "moved" }] }) }, { name: "shots-2026-12-16.json", text: "no" }];
   const no = refusedLately(files, T0);
   assert.equal(AGAIN_DAYS, 28); assert.deepEqual([...no], ["a"], "an older refusal is tried again");

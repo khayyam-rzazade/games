@@ -25,9 +25,9 @@ const set = (e, id, cols) => e.DB.prepare(`UPDATE games SET ${Object.keys(cols).
 
 test("S9. Logicers' own game inside Play: its embed mode, the CSP lets in logicers.com only, back to the language's page, never indexed", async () => {
   const e = await fresh();
-  const r = await get(e, "/es/g/lg-energy/play/");
+  const r = await get(e, "/es/g/lg-paint/play/");
   assert.equal(r.status, 200);
-  assert.match(r.text, /<iframe class="in-frame" src="https:\/\/logicers\.com\/es\/same-energy\/\?embed=1" title="La misma energía"/);
+  assert.match(r.text, /<iframe class="in-frame" src="https:\/\/logicers\.com\/es\/paint-the-map\/\?embed=1" title="Pinta el mapa"/);
   assert.match(r.text, /<a class="back" href="\/es\/"/, "back: the language's page (it has no page of its own here)");
   assert.match(r.headers.get("Content-Security-Policy") || "", /frame-src https:\/\/logicers\.com(;| |$)/);
   assert.match(r.headers.get("X-Robots-Tag") || r.text, /noindex/);
@@ -40,22 +40,22 @@ test("S9. Logicers' own game inside Play: its embed mode, the CSP lets in logice
   assert.match(de.text, /<a class="back" href="\/de\/"/);
   /* no such game, a hidden one: nothing */
   assert.equal((await get(e, "/es/g/lg-nope/play/")).status, 404);
-  await set(e, "lg-energy-es", { status: "hidden" });
-  assert.equal((await get(e, "/es/g/lg-energy/play/")).status, 404);
+  await set(e, "lg-paint-es", { status: "hidden" });
+  assert.equal((await get(e, "/es/g/lg-paint/play/")).status, 404);
 });
 
 test("S9. a maker's game whose slug is lg-<key> keeps its address", async () => {
   const e = await fresh(seedGames("es", 2, "words"));
   const g = await one(e, "SELECT id FROM games WHERE source = 'seed' ORDER BY id LIMIT 1");
-  await set(e, g.id, { slug: "lg-energy", frame: 1 });
-  const t = (await get(e, "/es/g/lg-energy/play/")).text;
-  assert.ok(!t.includes("logicers.com/es/same-energy/?embed=1"), "the maker's game, not Logicers'");
+  await set(e, g.id, { slug: "lg-paint", frame: 1 });
+  const t = (await get(e, "/es/g/lg-paint/play/")).text;
+  assert.ok(!t.includes("logicers.com/es/paint-the-map/?embed=1"), "the maker's game, not Logicers'");
 });
 
 test("S9. Logicers' tiles open their inside page in this tab and count; the run keeps their own address", async () => {
   const e = await fresh();
   const t = (await get(e, "/es/")).text;
-  assert.match(t, /<li class="tile [^"]*tile-lg[^"]*" data-game="lg-energy-es" data-kind="knowledge" data-inside="\/es\/g\/lg-energy\/play\/" data-url="https:\/\/logicers\.com\/es\/same-energy\/"><a class="tile-a gc-i" href="\/es\/g\/lg-energy\/play\/" data-hit tabindex="-1" aria-hidden="true">/);   // a card since chat Look
+  assert.match(t, /<li class="tile [^"]*tile-lg[^"]*" data-game="lg-paint-es" data-kind="maps" data-inside="\/es\/g\/lg-paint\/play\/" data-url="https:\/\/logicers\.com\/es\/paint-the-map\/"><a class="tile-a gc-i" href="\/es\/g\/lg-paint\/play\/" data-hit tabindex="-1" aria-hidden="true">/);   // a card since chat Look
   const js = fs.readFileSync(path.join(A, "portal.js"), "utf8");
   assert.match(js, /function lgPath\(id\)/, "a tile drawn by portal.js does the same");
 });

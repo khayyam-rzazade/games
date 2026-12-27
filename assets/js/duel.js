@@ -19,7 +19,7 @@
      r/site-workshop/checks/t_duel.py compares this list with the stylesheet. */
   var DOT = {
     energy: "#E08600", hundred: "#7FA5FF", call: "#B99DFF", cousin: "#FF8468",
-    club: "#FF86BF", apart: "#D9A983", "else": "#35C95F", every: "#FF6687", o24: "#12B2C6"
+    club: "#FF86BF", apart: "#D9A983", "else": "#35C95F", paint: "#12B2C6", owls: "#FFB23E", local: "#FF6687", every: "#FF6687", o24: "#12B2C6"
   };
 
   /* ---------------- the player's own name ----------------
@@ -743,9 +743,9 @@
      your friend sees" can be shown rather than described (Khayyam's requirement 2). The numbers are
      invented and the page says so; no real day is read. */
   function example() {
-    /* 4 won, 3 lost, 1 tie, 1 that is never a win (Your Call) and 1 nobody played: the marks and the
+    /* 4 won, 3 lost, 1 tie, 1 that is never a win (Your Call) in the order of TO.GAMES: the marks and the
        numbers on the example must add up, or a careful reader catches the card lying about itself. */
-    var state = ["won", "lost", "won", "match", "won", "lost", "won", "tie", "lost", "none"];
+    var state = ["won", "lost", "won", "lost", "won", "tie", "match", "won", "lost"];
     var t = { key: todayKey(), shift: 0, me: "copper-llama", mine: {}, live: true,
               others: [{ n: "sandy-otter", s: {} }], rows: [], you: 4, ties: 1, lost: 3, scores: { "sandy-otter": 3 } };
     TO.GAMES.forEach(function (G, i) {

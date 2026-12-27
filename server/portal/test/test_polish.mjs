@@ -69,7 +69,7 @@ test("P2. the inside bar's flag: Doesn't work, one tap, then Thanks; not on Logi
   const bar = /<header class="in-bar">([\s\S]*?)<\/header>/.exec(t)[1];
   assert.match(bar, new RegExp(`<button class="in-sp in-flag" type="button" data-broken="${g.id}" aria-label="${re(esc(word("es", "r.broken")))}" title="${re(esc(word("es", "r.broken")))}"><svg[^>]*><use href="[^"]+#i-flag"></use></svg></button>\\n<a class="in-open"`), "before the arrow");
   assert.match(t, new RegExp(`<p class="in-thanks" role="status" hidden>${re(esc(word("es", "r.thanks")))}</p>`));
-  const lg = (await get(e, "/es/g/lg-energy/play/")).text;
+  const lg = (await get(e, "/es/g/lg-paint/play/")).text;
   assert.ok(!lg.includes("in-flag") && !lg.includes("in-thanks"), "Logicers' own: no flag");
   const f = /function sendBroken\(b\) \{([\s\S]*?)\n  \}/.exec(JS);
   assert.ok(f, "sendBroken");

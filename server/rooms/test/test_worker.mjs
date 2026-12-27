@@ -76,7 +76,7 @@ async function main() {
   ok("C2 the same game sent again is counted once: the first stands", r.status === 200 && r.body.took === 0);
   const bad = [["hundred", 101], ["hundred", -1], ["hundred", 3.5], ["club", 6], ["cousin", 3],
                ["every", 5], ["every", 20001], ["o24", 10], ["o24", 7.5], ["apart", -1],
-               ["gets", -2], ["energy", 121], ["call", 2], ["else", 101], ["else", -1], ["else", 40.5]];
+               ["gets", -2], ["energy", 121], ["call", 2], ["else", 101], ["else", -1], ["else", 40.5], ["paint", 101], ["owls", -1], ["local", 7.5]];
   let dropped = 0;
   for (const [g, v] of bad) {
     r = await hit(env2, "send", { code: code2, tok: tok(2), day: today, scores: { [g]: v } });
@@ -147,6 +147,17 @@ async function main() {
     const keys = r.body.today.games.map((x) => x.key);
     return keys.length === 9 && keys.includes("else") && !keys.includes("gets");
   })());
+  ok("E6d the board's nine on a day of the new ones: Paint the Map, Night Owls, Like a Local; the most points take each", (await (async () => {
+    const envL = { DB: new D1() };
+    W._resetBrake();
+    const m = await hit(envL, "make", { tok: tok(1), name: "Ana" }), codeL = m.body.code;
+    await hit(envL, "join", { code: codeL, tok: tok(2), name: "Omar" });
+    await hit(envL, "send", { code: codeL, tok: tok(1), day: today, scores: { paint: 97, owls: 40, local: 0 } });
+    await hit(envL, "send", { code: codeL, tok: tok(2), day: today, scores: { paint: 60, owls: 71, local: 1 } });
+    const v = await hit(envL, "view", { code: codeL, tok: tok(1), day: today }), g = {}, keys = v.body.today.games.map((x) => x.key);
+    v.body.today.games.forEach((x) => { g[x.key] = x.took; });
+    return keys.length === 9 && !keys.some((k) => ["energy", "every", "o24", "gets"].includes(k)) && g.paint === "Ana" && g.owls === "Omar" && g.local === "Omar";
+  })()));
   ok("E7 today's points say who took what", (() => {
     const pts = {};
     r.body.today.points.forEach((p) => { pts[p.name] = p.pts; });

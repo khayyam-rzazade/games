@@ -141,9 +141,9 @@ test("edit: another language moves the game (and its slug); a clash of address i
 test("Logicers' own games: only done", async () => {
   const e = env();
   for (const action of ["list", "reject", "leave", "show", "edit", "hide", "delete"]) {
-    assert.equal((await act(e, A, "lg-energy-es", action, { reason: "other", fields: {} })).json.e, "logicers", action);
+    assert.equal((await act(e, A, "lg-paint-es", action, { reason: "other", fields: {} })).json.e, "logicers", action);
   }
-  assert.equal((await act(e, A, "lg-energy-es", "done")).json.ok, true);
+  assert.equal((await act(e, A, "lg-paint-es", "done")).json.ok, true);
 });
 
 test("a language opens at its first listed game (25 Nov 2026; it was 5), and not on the English Logicers games it shows", async () => {
@@ -177,7 +177,7 @@ test("import: listed seeds, idempotent on language + address, what is skipped an
   assert.equal((await one(e, "SELECT line FROM games WHERE source = 'seed' LIMIT 1")).line, "Trouve le mot");
   const bad = [{ name: "", url: "https://a.example.org/", lang: "fr", kind: "words", line: "x" }, { name: "a", url: "http://a.example.org/", lang: "fr", kind: "words", line: "x" },
     { name: "a", url: "https://a.example.org/", lang: "zz", kind: "words", line: "x" }, { name: "a", url: "https://a.example.org/", lang: "fr", kind: "poems", line: "x" },
-    { name: "a", url: "https://a.example.org/", lang: "fr", kind: "words", line: "x".repeat(61) }, { name: "a", url: "https://logicers.com/fr/same-energy/", lang: "fr", kind: "words", line: "x" },
+    { name: "a", url: "https://a.example.org/", lang: "fr", kind: "words", line: "x".repeat(61) }, { name: "a", url: "https://logicers.com/fr/paint-the-map/", lang: "fr", kind: "words", line: "x" },
     { name: "b", url: "https://b.example.org/", lang: "fr", kind: "words", line: "x" }, { name: "b", url: "https://b.example.org", lang: "fr", kind: "words", line: "x" }, null];
   r = await importGames(e, bad);
   assert.deepEqual(r.skipped.map((s) => s.e), ["name", "url", "lang", "kind", "line", "here", "twice", "game"]);

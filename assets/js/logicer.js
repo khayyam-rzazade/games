@@ -66,7 +66,7 @@
   }
   function playedDaily() {
     try {
-      return TO.GAMES.some(function (G) {
+      return TO.GAMES.concat(TO.RETIRED || []).some(function (G) {
         var res = TO.game(G.id).results;
         return Object.keys(res).some(function (k) { try { return !!G.done(res[k]); } catch (e) { return false; } });
       });

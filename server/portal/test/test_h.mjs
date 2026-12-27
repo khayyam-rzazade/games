@@ -314,26 +314,26 @@ test("the coin and the name under it open the game's page (chat N, 22 Nov 2026; 
 test("Logicers: ink coins; where Logicers lacks the language, one line (6), The Club first, then players in 7 days; kind and game pages", async () => {
   const e = env();
   await importGames(e, seedGames("de", 5, "words").concat(seedGames("de", 3, "knowledge", "K")).concat(seedGames("es", 3, "knowledge", "K")));
-  for (let i = 0; i < 3; i++) await hit(e, "lg-o24-en");
+  for (let i = 0; i < 3; i++) await hit(e, "lg-local-en");
   await hit(e, "lg-else-en");
   const de = (await get(e, "/de/")).text;
   const lgRow = /<section class="row row-lg row-lg-en"[\s\S]*?<\/section>/.exec(de)[0];
   const order = [...lgRow.matchAll(/data-game="(lg-[a-z0-9]+-en)"/g)].map((m) => m[1]);
-  assert.deepEqual(order, ["lg-club-en", "lg-o24-en", "lg-else-en", "lg-energy-en", "lg-hundred-en", "lg-call-en"]);
+  assert.deepEqual(order, ["lg-club-en", "lg-local-en", "lg-else-en", "lg-paint-en", "lg-owls-en", "lg-hundred-en"]);
   assert.match(lgRow, /<li class="tile t\d+ tile-lg gc" data-game="lg-club-en"/);   // a card since chat Look
   /* where Logicers has the language: all twelve, in the homes' order */
   const es = (await get(e, "/es/")).text;
   const esRow = /<section class="row row-lg"[\s\S]*?<\/section>/.exec(es)[0];
   assert.equal([...esRow.matchAll(/data-game="lg-/g)].length, 12);
-  assert.match(esRow, /data-game="lg-energy-es"/);
+  assert.match(esRow, /data-game="lg-paint-es"/);
   /* a kind page starts with Logicers' games of that kind: all of them in Spanish, two where they are English */
   const ek = (await get(e, "/es/knowledge/")).text;
   const ekTiles = [...ek.matchAll(/<li class="tile [^"]*" data-game="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(ekTiles.slice(0, 8).every((x) => x.startsWith("lg-")), true);
-  assert.equal(ekTiles.length, 8 + 3);
+  assert.deepEqual(ekTiles.slice(0, 6).every((x) => x.startsWith("lg-")), true);
+  assert.equal(ekTiles.length, 6 + 3);
   const dk = (await get(e, "/de/knowledge/")).text;
   const dkTiles = [...dk.matchAll(/<li class="tile [^"]*" data-game="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(dkTiles.slice(0, 3), ["lg-o24-en", "lg-else-en", "game-de-1"].slice(0, 2).concat([dkTiles[2]]));
+  assert.deepEqual(dkTiles.slice(0, 3), ["lg-local-en", "lg-else-en", "game-de-1"].slice(0, 2).concat([dkTiles[2]]));
   assert.ok(!dkTiles[2].startsWith("lg-"));
   /* a game page: two Logicers tiles, its kind first */
   const gp = (await get(e, "/de/g/game-de-1/")).text;
@@ -341,5 +341,5 @@ test("Logicers: ink coins; where Logicers lacks the language, one line (6), The 
   assert.deepEqual([...gRow.matchAll(/data-game="(lg-[a-z0-9]+-en)"/g)].map((m) => m[1]), ["lg-altitude-en", "lg-lookalike-en"]);
   const gk = (await get(e, "/de/g/k-de-1/")).text;
   assert.deepEqual([.../<section class="row row-lg row-lg-en row-lg-game"[\s\S]*?<\/section>/.exec(gk)[0].matchAll(/data-game="(lg-[a-z0-9]+-en)"/g)].map((m) => m[1]),
-    ["lg-o24-en", "lg-else-en"]);
+    ["lg-local-en", "lg-else-en"]);
 });

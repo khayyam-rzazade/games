@@ -114,8 +114,8 @@ test("S3. the text must name the game, by its name or its site's host; else it i
   yes("Das Wort", "https://www.wordle.at/de/", "#1060 4/6\nhttps://wordle.at"); not("Das Wort", "https://www.wordle.at/de/", "#1060 4/6 mywordle.at");
   yes("Hive česky (SlovniHry)", "https://slovnihry.cz/hive/", "HIVE CESKY 4/6");   // case, accents and our brackets do not count
   /* Logicers' own games share one host: the name, or the game's own address */
-  yes("La misma energía", "https://logicers.com/es/same-energy/", "4/6 https://logicers.com/es/same-energy/?d=40");
-  not("La misma energía", "https://logicers.com/es/same-energy/", "4/6 https://logicers.com/es/your-call/?d=40");
+  yes("Pinta el mapa", "https://logicers.com/es/paint-the-map/", "4/6 https://logicers.com/es/paint-the-map/?d=40");
+  not("Pinta el mapa", "https://logicers.com/es/paint-the-map/", "4/6 https://logicers.com/es/your-call/?d=40");
   assert.equal(parseResult("Wordle " + "x".repeat(RES.chars), asGame(["Wordle", "https://wordle.example.org/", "words"])), null, "a book is not a result");
   /* the device asks the same question before it sends anything: the same lines, letter for letter */
   const A0 = "  function namesGame(text, name, url, own) {", Z0 = "/* names: to here */";

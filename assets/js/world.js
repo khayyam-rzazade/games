@@ -281,8 +281,6 @@
   var SPOT = { cousin: T("world.spot_cousin"), club: T("world.spot_club") };
   /* where the answer is, from the player's own result (as Rooms' strip reads it) */
   var REAL = {
-    hundred: function (r) { return r.a; },
-    apart: function (r) { return r.a; },
     o24: function (r) { return r.g - r.y; },
     energy: function (r) { return r.g - r.y / 2; },
     every: function (r) { if (!r.y) return r.g; var k = Math.abs(r.y) / 10; return r.y > 0 ? r.g / k : r.g * k; }
@@ -492,7 +490,7 @@
     box.appendChild(big);
     var rl = rail(G, r, mine, v, you);
     if (rl) box.appendChild(rl);
-    if (v.w.n >= 2 && G.key !== "else") {              // Who Else? has nothing to be spot on about
+    if (v.w.n >= 2 && !G.pts) {              // Who Else? has nothing to be spot on about
       var spot = el("p", "wd-line");
       var sp = pct(v.w.h[10], v.w.n);
       spot.textContent = (v.h && v.h.n >= 3 ? T("world.spot_share_both", { pct: sp, did: SPOT[G.key] || T("world.spot_were"), hpct: pct(v.h.h[10], v.h.n), country: countryName(you.c) })

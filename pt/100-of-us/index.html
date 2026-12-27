@@ -14,7 +14,7 @@
 <link rel="alternate" hreflang="fr" href="https://logicers.com/fr/100-of-us/">
 <link rel="alternate" hreflang="x-default" href="https://logicers.com/100-of-us/">
 <link rel="alternate" type="application/json+oembed" href="https://by.logicers.com/oembed?url=https%3A%2F%2Flogicers.com%2Fpt%2F100-of-us%2F&amp;format=json">
-<meta name="description" content="Uma pergunta por dia sobre as pessoas do mundo. Toque e segure, solte no seu palpite e veja como é de verdade." data-s-content="hund.page_desc">
+<meta name="description" content="Cinco perguntas por dia sobre as pessoas do mundo. Toque e segure, solte no seu palpite e veja como é de verdade." data-s-content="hund.page_desc">
 <meta name="alldle-verify" content="Fp4zw6-nHYlCe9Jt7A9yd2mGkMpeVucS">
 <meta name="alldle-verify" content="IQCUUNgiDf4cmuD-1J4hBQUnkcdTouKB">
 <meta name="alldle-verify" content="OIvqAvl7Lhitf_wc1FK6Pddj1IL5a10l">
@@ -23,7 +23,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Logicers">
 <meta property="og:title" content="O mundo em 100" data-s-content="game.hundred.name">
-<meta property="og:description" content="De cada 100 pessoas no mundo, quantas…? Uma pergunta por dia." data-s-content="hund.og_desc">
+<meta property="og:description" content="De cada 100 pessoas no mundo, quantas…? Cinco perguntas por dia." data-s-content="hund.og_desc">
 <meta property="og:url" content="https://logicers.com/pt/100-of-us/">
 <meta property="og:image" content="https://logicers.com/assets/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -36,12 +36,13 @@
 <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png?v=8975c19930">
 <link rel="manifest" href="../../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Logicers">
-<link rel="stylesheet" href="../../assets/css/logicers.css?v=1a99cff03c">
-<script src="../../assets/lang/pt.js?v=5235a502c3"></script>
-<script src="../../assets/js/lang.js?v=e83e17961b"></script>
+<link rel="stylesheet" href="../../assets/css/logicers.css?v=9a1c8e4789">
+<script src="../../assets/lang/pt.js?v=76856bab88"></script>
+<script src="../../assets/js/lang.js?v=b8abd49a1f"></script>
+<link rel="stylesheet" href="../../who-else/who-else.css?v=c3d2f027fb">
+<link rel="stylesheet" href="../../assets/css/night-games.css?v=e61741cd5b">
 </head>
-<body class="game" data-g="hundred">
-
+<body class="game we-page" data-g="hundred" data-phase="load">
 <svg class="defs" aria-hidden="true" focusable="false">
   <symbol id="p" viewBox="0 0 20 22">
     <circle cx="10" cy="5" r="4.4"/>
@@ -58,46 +59,27 @@
   </div>
 </header>
 
-<main class="wrap play" id="app">
-  <p class="meta"><b data-s="game.hundred.name">O mundo em 100</b> <span id="day-label"></span></p>
-  <div class="stage" id="stage" data-phase="guess">
+<main class="we" id="app" data-phase="load">
+  <section class="we-say" id="say" aria-live="polite" aria-busy="true">
+    <i id="verdict" hidden></i>
     <p class="notice" id="notice" hidden></p>
-    <h1 class="question three" id="question"></h1>
-
-    <section class="panel" id="panel" aria-live="polite">
-      <div class="crowd" id="crowd" role="img" aria-label="0 de 100 figuras contadas" data-s-aria-label="hund.counted_aria_0"></div>
-      <div class="readout">
-        <output class="count" id="count">0</output>
-        <p class="hint" id="hint" data-s="hund.hint_start">Toque e segure, ou deslize. Solte no seu palpite.</p>
-        <div class="verdict" id="verdict" hidden>
-          <p class="turnsout" id="turnsout"></p>
-          <p class="offby" id="offby"></p>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <div class="actions reserve" id="guess-actions">
-    <button class="btn ghost" id="redo" type="button" hidden data-s="hund.redo">Recomeçar</button>
-    <button class="btn solid" id="lock" type="button" hidden data-s="hund.lock_in">Confirmar</button>
-  </div>
-
-  <label class="sr-only" for="a11y-range" data-s="hund.range_label">Seu palpite, de 0 a 100. Use as setas do teclado e depois aperte Confirmar.</label>
-  <input class="sr-only" id="a11y-range" type="range" min="0" max="100" step="1" value="0">
-
-  <section class="after" id="after" hidden>
-    <p class="friend" id="friend" hidden></p>
-    <p class="sentence" id="sentence"></p>
-    <p class="source"><span data-s="site.source">Fonte:</span> <a id="source-link" href="#" target="_blank" rel="noopener"></a><span id="source-exact"></span></p>
-
-    <div class="actions">
-      <button class="btn solid" id="share" type="button" data-s="site.share">Compartilhar</button>
-      <button class="btn ghost" id="open-practice" type="button" data-open="dlg-practice" data-s="site.practice">Treinar</button>
+    <p class="we-over" id="over"></p>
+    <h1 id="head" data-s="game.hundred.name">O mundo em 100</h1>
+    <p class="we-line" id="line" data-s="game.hundred.pitch">De cada 100 pessoas no mundo, quantas…?</p>
+    <p class="we-note" id="note" role="status"></p>
+    <p class="hu-n" id="num" aria-hidden="true">0</p>
+    <div class="ng-row hu-b"><button class="ng-b" id="redo" type="button" data-s="hund.redo">Recomeçar</button><button class="ng-b solid" id="lock" type="button" data-s="hund.lock_in">Confirmar</button></div>
+    <label class="sr-only" for="range" data-s="hund.range_label">Seu palpite, de 0 a 100. Use as setas do teclado e depois aperte Confirmar.</label><input class="sr-only" id="range" type="range" min="0" max="100" step="1" value="0">
+    <button class="we-go" id="go" type="button" data-s="site.play">Jogar</button>
+    <div class="we-acts" id="acts" hidden>
+      <button class="we-go" id="share" type="button" data-s="site.share">Compartilhar</button>
+      <a class="we-second" id="practice" href="../../pt/100-of-us/" hidden data-s="site.practice">Treinar</a>
     </div>
-
-    <p class="next" id="next"></p>
   </section>
+  <section class="ng-field hu" id="field"><div class="hu-c" id="crowd" role="img" aria-label="0 de 100 figuras contadas" data-s-aria-label="hund.counted_aria_0"></div></section>
+  <section class="we-mine" id="mine" hidden><ul id="list"></ul><p class="next" id="next"></p></section>
 </main>
+<section class="wrap after we-after" id="after" hidden></section>
 
 <dialog id="dlg-help" aria-labelledby="help-title">
   <div class="sheet">
@@ -108,8 +90,8 @@
       <li data-s="hund.help_2">Enquanto você segura, deslize para a direita para somar mais e para a esquerda para tirar.</li>
       <li data-s="hund.help_3">Solte no seu palpite. Segure de novo para somar mais, ou toque em Recomeçar.</li>
       <li data-s="hund.help_4">Toque em Confirmar para ver como é de verdade.</li>
+      <li data-s="hund.help_5">Cinco perguntas. Quanto mais perto, mais pontos: até 20 cada, 100 no total.</li>
     </ol>
-    <p data-s="site.help_daily">Uma pergunta por dia, a mesma para todo mundo. Uma nova chega à meia-noite.</p>
     <h3 data-s="hund.help_numbers_h">De onde vêm os números</h3>
     <p class="quiet" data-s="hund.help_numbers">Os dados abertos do Banco Mundial (CC BY 4.0), arredondados para pessoas inteiras. O Banco Mundial não endossa este site.</p>
     <h3 data-s="site.your_privacy">Sua privacidade</h3>
@@ -126,21 +108,10 @@
       <div class="stat"><b id="st-played">0</b><span data-s="site.days_played">dias jogados</span></div>
       <div class="stat"><b id="st-streak">0</b><span data-s="site.streak_now">sequência agora</span></div>
       <div class="stat"><b id="st-best">0</b><span data-s="site.best_streak">melhor sequência</span></div>
-      <div class="stat"><b id="st-gap">0</b><span data-s="hund.average_miss">diferença média</span></div>
+      <div class="stat"><b id="st-avg">0</b><span data-s="else.avg">pontos, em média</span></div>
     </div>
-    <p class="album-empty" id="album-empty" data-s="hund.album_empty">Jogue a pergunta de hoje para ganhar seu primeiro carimbo.</p>
+    <p class="album-empty" id="album-empty" data-s="hund.album_empty">Responda às perguntas de hoje para ganhar seu primeiro carimbo.</p>
     <div class="album" id="album"></div>
-  </div>
-</dialog>
-
-<dialog id="dlg-practice" aria-labelledby="practice-title">
-  <div class="sheet">
-    <button class="chip round close" type="button" data-close aria-label="Fechar" data-s-aria-label="site.close">×</button>
-    <h2 id="practice-title" data-s="site.practice">Treinar</h2>
-    <p class="quiet" data-s="hund.practice_lede">A pergunta de ontem. O treino não conta para a sua sequência nem para o seu álbum.</p>
-    <p class="quiet" id="practice-empty" hidden data-s="site.practice_empty">Ainda não há nada para treinar. Volte amanhã.</p>
-    <ul class="days" id="practice-list"></ul>
-    <div class="actions" id="practice-back" hidden><a class="btn solid" href="../../pt/100-of-us/" data-s="hund.back_today">Voltar para a pergunta de hoje</a></div>
   </div>
 </dialog>
 
@@ -162,12 +133,13 @@
 
 <script src="../../data/100-of-us.js"></script>
 <script src="../../assets/lang/pt/100-of-us.js?v=0b7700c7f1"></script>
-<script src="../../assets/js/turnsout.js?v=e53af80f76"></script>
-<script src="../../assets/js/duel.js?v=b6e2ca6d86"></script>
-<script src="../../assets/js/rooms.js?v=3b25a23a77"></script>
-<script src="../../assets/js/points.js?v=2cc2493e5f"></script>
-<script src="../../assets/js/world.js?v=9e114a39c1"></script>
+<script src="../../assets/js/turnsout.js?v=b3e9407720"></script>
+<script src="../../assets/js/duel.js?v=414206a225"></script>
+<script src="../../assets/js/rooms.js?v=ca632e0b56"></script>
+<script src="../../assets/js/points.js?v=e398b6306e"></script>
+<script src="../../assets/js/world.js?v=0234cc52d6"></script>
 <script src="../../assets/js/said.js?v=5d6cde48e4"></script>
-<script src="../../assets/js/100-of-us.js?v=b19758d7bb"></script>
+<script src="../../assets/js/night.js?v=dbe658fc71"></script>
+<script src="../../assets/js/100-of-us.js?v=5a35d03721"></script>
 </body>
 </html>

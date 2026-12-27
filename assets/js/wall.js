@@ -9,7 +9,7 @@
   const PITCH = 1.2, T = .17;                       // from box to box; half a box's depth. A box is 1 wide.
   const PIC = 168;                                  // a game's picture on the graphics chip, in pixels
   const RINGS = ["#FF5A36", "#2E6BFF", "#10B981", "#E0A800", "#9B5CFF", "#FF3D9A", "#11B8D4", "#FF8A1F", "#8A94A6", "#E5243B", "#7FB800", "#2C8FB0",
-    "#E57A00", "#3D6BFF", "#8B5CFF", "#FF5230", "#F23D9C", "#C78650", "#14B448", "#FF2A5C", "#0FAABF", "#8DB4CE", "#19B6E2", "#C158F2"];       // from the 13th on: the twelve games of Logicers
+    "#14B448", "#0FAABF", "#E57A00", "#3D6BFF", "#F23D9C", "#FF5230", "#8B5CFF", "#FF2A5C", "#C78650", "#8DB4CE", "#19B6E2", "#C158F2"];       // from the 13th on: the twelve games of Logicers
   const clamp = (x, a, b) => (x < a ? a : x > b ? b : x);
   const smooth = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
   const out3 = (t) => 1 - Math.pow(1 - clamp(t, 0, 1), 3);

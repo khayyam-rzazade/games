@@ -81,7 +81,7 @@ test("2. POST /admin/tags: the admin key, by address (English when no language),
     { url: g[2].url, tags: ["anime", "tv", "movies", "kids"] },                   // 5 tags (more than 3)
     { url: "not an address", tags: [] },                                          // 6 url
     { url: g[3].url, lang: "xx", tags: ["art"] },                                 // 7 lang
-    { url: "https://logicers.com/same-energy/", tags: ["kids"] },                 // 8 Logicers' own: not a game of the makers'
+    { url: "https://logicers.com/paint-the-map/", tags: ["kids"] },                 // 8 Logicers' own: not a game of the makers'
     { url: g[4].url, tags: ["art"] },                                             // 9 a Spanish game, no language given: English, none there
     { url: g[4].url, lang: "es", tags: ["art"] },                                 // 10 the Spanish game
     { url: g[2].url, tags: "anime" },                                             // 11 tags (not a list)

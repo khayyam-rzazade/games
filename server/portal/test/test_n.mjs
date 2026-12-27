@@ -129,7 +129,7 @@ test("Add a game with a listed game's link: 'It's already here' names the game, 
   await e.DB.prepare("UPDATE games SET maker_id = 'm1', claimed_at = 1 WHERE id = ?").bind(c.id).run();
   for (const x of [r, k, c]) assert.deepEqual((await add(x.url)).json, { ok: false, e: "here" }, x.status + (x.id === c.id ? " (claimed)" : ""));
   /* Logicers' own */
-  assert.deepEqual((await add("https://logicers.com/es/same-energy/")).json, { ok: false, e: "here" }, "Logicers' own game");
+  assert.deepEqual((await add("https://logicers.com/es/paint-the-map/")).json, { ok: false, e: "here" }, "Logicers' own game");
   /* the sheet: the Claim pill waits hidden beside "It's already here", in the page's words */
   const page = (await get(e, "/es/")).text;
   assert.match(page, /<p class="sheet-err sheet-here" data-e="here" role="alert" hidden><span class="sheet-here-t">Ya está aquí\.<\/span><a class="btn btn-claim sheet-claim" href="\/claim\/" rel="nofollow" hidden>Reclamar<\/a><\/p>/);

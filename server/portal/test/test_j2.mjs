@@ -237,7 +237,7 @@ test("the pages: Your game? and Claim on a game not claimed, the address on a cl
   assert.match(c.text, /<script src="\/a\/maker\.js\?v=[0-9a-f]{10}" defer><\/script>/);
   assert.match(c.text, new RegExp(`<span class="claim-url" dir="ltr">${g.url.replace(/\./g, "\\.")}</span>`));
   assert.equal((await get(e, "/claim/?g=" + h.id)).status, 200, "a claimed game can be claimed again (the recovery)");
-  assert.equal((await get(e, "/claim/?g=lg-energy-en")).status, 404, "never Logicers' own");
+  assert.equal((await get(e, "/claim/?g=lg-paint-en")).status, 404, "never Logicers' own");
   assert.equal((await get(e, "/claim/?g=nope")).status, 404);
   const mk = await get(e, "/maker/?l=tr");
   assert.equal(mk.status, 200);

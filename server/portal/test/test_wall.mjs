@@ -52,9 +52,9 @@ test("W2. the wall: games with a picture, one of each kind in turn, the day's ga
   assert.ok(w[1][5] >= 0 && w[1][5] < 12, "its ring");
 });
 test("W2. Logicers' own of the language stand among them, one after every five, in their white drawing; nowhere else", async () => {
-  const own = ["energy", "hundred", "call"].map((k) => ({ id: `lg-${k}-es`, key: k, lang: "es", name: k, kind: "knowledge" }));
+  const own = ["paint", "hundred", "call"].map((k) => ({ id: `lg-${k}-es`, key: k, lang: "es", name: k, kind: "knowledge" }));
   const w = wallOf(page("es", { words: 12 }, { lgRow: own }), null), at = w.map((x, i) => (/^lg-/.test(x[0]) ? i : -1)).filter((i) => i >= 0);
-  assert.deepEqual(at, [5, 11, 14]); assert.deepEqual(w[5], ["lg-energy-es", "lg-energy", "es", "energy", 2, w[5][5], "lg-energy", 1]);
+  assert.deepEqual(at, [5, 11, 14]); assert.deepEqual(w[5], ["lg-paint-es", "lg-paint", "es", "paint", 2, w[5][5], "lg-paint", 1]);
   assert.ok(!wallOf(page("de", { words: 12 }, { lgRow: own }), null).some((x) => /^lg-/.test(x[0])), "not on a wall of another language");
   const svg = fs.readFileSync(A + "icons.svg", "utf8"); for (const x of w.filter((y) => /^lg-/.test(y[0]))) assert.match(svg, new RegExp(`<symbol id="${x[6]}" viewBox="0 0 100 100">`));
 });

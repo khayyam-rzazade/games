@@ -240,14 +240,14 @@ test("a maker's page: the name and the games as coins in their own languages, Ed
 test("Logicers' own coins carry their games' drawings, at 0 and after", async () => {
   const e = await fresh();
   const es = (await get(e, "/es/")).text;
-  for (const k of ["energy", "hundred", "call", "cousin", "club", "apart", "else", "every", "o24"]) {
+  for (const k of ["else", "paint", "owls", "hundred", "club", "cousin", "call", "local", "apart"]) {
     assert.match(es, new RegExp(`data-game="lg-${k}-es"[^>]*><a class="tile-a[^"]*"[^>]*><svg class="tile-logo tile-logo-lg" aria-hidden="true" focusable="false"><use href="/a/icons\\.svg\\?v=[0-9a-f]{10}#lg-${k}"></use></svg>`), k);
   }
   const api = (await get(e, "/api/es/games?ids=lg-club-es")).json.games[0];
   assert.deepEqual([api.logo, api.pic], ["club", null]);
   const fs = await import("node:fs");
   const sprite = fs.readFileSync(new URL("../../../portal/a/icons.svg", import.meta.url), "utf8");
-  for (const k of ["energy", "hundred", "call", "cousin", "club", "apart", "gets", "else", "every", "o24", "altitude", "lookalike", "passport"]) assert.match(sprite, new RegExp(`<symbol id="lg-${k}" viewBox="0 0 100 100">`));
+  for (const k of ["energy", "hundred", "call", "cousin", "club", "apart", "gets", "else", "paint", "owls", "local", "every", "o24", "altitude", "lookalike", "passport"]) assert.match(sprite, new RegExp(`<symbol id="lg-${k}" viewBox="0 0 100 100">`));
 });
 
 test("the new words in the 12 languages; a database without pictures gets them on the first request", async () => {

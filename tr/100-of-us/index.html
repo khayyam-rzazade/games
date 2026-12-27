@@ -14,7 +14,7 @@
 <link rel="alternate" hreflang="fr" href="https://logicers.com/fr/100-of-us/">
 <link rel="alternate" hreflang="x-default" href="https://logicers.com/100-of-us/">
 <link rel="alternate" type="application/json+oembed" href="https://by.logicers.com/oembed?url=https%3A%2F%2Flogicers.com%2Ftr%2F100-of-us%2F&amp;format=json">
-<meta name="description" content="Dünyadaki insanlar hakkında günde bir soru. Basılı tut, tahminine gelince bırak ve gerçeğin nasıl olduğunu gör." data-s-content="hund.page_desc">
+<meta name="description" content="Dünyadaki insanlar hakkında günde beş soru. Basılı tut, tahminine gelince bırak ve gerçeğin nasıl olduğunu gör." data-s-content="hund.page_desc">
 <meta name="alldle-verify" content="Fp4zw6-nHYlCe9Jt7A9yd2mGkMpeVucS">
 <meta name="alldle-verify" content="IQCUUNgiDf4cmuD-1J4hBQUnkcdTouKB">
 <meta name="alldle-verify" content="OIvqAvl7Lhitf_wc1FK6Pddj1IL5a10l">
@@ -23,7 +23,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Logicers">
 <meta property="og:title" content="100 Kişi" data-s-content="game.hundred.name">
-<meta property="og:description" content="Dünyadaki 100 kişiden kaçı…? Günde bir soru." data-s-content="hund.og_desc">
+<meta property="og:description" content="Dünyadaki 100 kişiden kaçı…? Günde beş soru." data-s-content="hund.og_desc">
 <meta property="og:url" content="https://logicers.com/tr/100-of-us/">
 <meta property="og:image" content="https://logicers.com/assets/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -36,12 +36,13 @@
 <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png?v=8975c19930">
 <link rel="manifest" href="../../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Logicers">
-<link rel="stylesheet" href="../../assets/css/logicers.css?v=1a99cff03c">
-<script src="../../assets/lang/tr.js?v=4afe69580a"></script>
-<script src="../../assets/js/lang.js?v=e83e17961b"></script>
+<link rel="stylesheet" href="../../assets/css/logicers.css?v=9a1c8e4789">
+<script src="../../assets/lang/tr.js?v=6ca1bfa319"></script>
+<script src="../../assets/js/lang.js?v=b8abd49a1f"></script>
+<link rel="stylesheet" href="../../who-else/who-else.css?v=c3d2f027fb">
+<link rel="stylesheet" href="../../assets/css/night-games.css?v=e61741cd5b">
 </head>
-<body class="game" data-g="hundred">
-
+<body class="game we-page" data-g="hundred" data-phase="load">
 <svg class="defs" aria-hidden="true" focusable="false">
   <symbol id="p" viewBox="0 0 20 22">
     <circle cx="10" cy="5" r="4.4"/>
@@ -58,46 +59,27 @@
   </div>
 </header>
 
-<main class="wrap play" id="app">
-  <p class="meta"><b data-s="game.hundred.name">100 Kişi</b> <span id="day-label"></span></p>
-  <div class="stage" id="stage" data-phase="guess">
+<main class="we" id="app" data-phase="load">
+  <section class="we-say" id="say" aria-live="polite" aria-busy="true">
+    <i id="verdict" hidden></i>
     <p class="notice" id="notice" hidden></p>
-    <h1 class="question three" id="question"></h1>
-
-    <section class="panel" id="panel" aria-live="polite">
-      <div class="crowd" id="crowd" role="img" aria-label="Sayılan figür: 0/100" data-s-aria-label="hund.counted_aria_0"></div>
-      <div class="readout">
-        <output class="count" id="count">0</output>
-        <p class="hint" id="hint" data-s="hund.hint_start">Basılı tut ya da kaydır. Tahminine gelince bırak.</p>
-        <div class="verdict" id="verdict" hidden>
-          <p class="turnsout" id="turnsout"></p>
-          <p class="offby" id="offby"></p>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <div class="actions reserve" id="guess-actions">
-    <button class="btn ghost" id="redo" type="button" hidden data-s="hund.redo">Sıfırla</button>
-    <button class="btn solid" id="lock" type="button" hidden data-s="hund.lock_in">Kilitle</button>
-  </div>
-
-  <label class="sr-only" for="a11y-range" data-s="hund.range_label">Tahminin, 0 ile 100 arasında. Ok tuşlarını kullan, sonra Kilitle düğmesine bas.</label>
-  <input class="sr-only" id="a11y-range" type="range" min="0" max="100" step="1" value="0">
-
-  <section class="after" id="after" hidden>
-    <p class="friend" id="friend" hidden></p>
-    <p class="sentence" id="sentence"></p>
-    <p class="source"><span data-s="site.source">Kaynak:</span> <a id="source-link" href="#" target="_blank" rel="noopener"></a><span id="source-exact"></span></p>
-
-    <div class="actions">
-      <button class="btn solid" id="share" type="button" data-s="site.share">Paylaş</button>
-      <button class="btn ghost" id="open-practice" type="button" data-open="dlg-practice" data-s="site.practice">Alıştırma</button>
+    <p class="we-over" id="over"></p>
+    <h1 id="head" data-s="game.hundred.name">100 Kişi</h1>
+    <p class="we-line" id="line" data-s="game.hundred.pitch">Dünyadaki 100 kişiden kaçı…?</p>
+    <p class="we-note" id="note" role="status"></p>
+    <p class="hu-n" id="num" aria-hidden="true">0</p>
+    <div class="ng-row hu-b"><button class="ng-b" id="redo" type="button" data-s="hund.redo">Sıfırla</button><button class="ng-b solid" id="lock" type="button" data-s="hund.lock_in">Kilitle</button></div>
+    <label class="sr-only" for="range" data-s="hund.range_label">Tahminin, 0 ile 100 arasında. Ok tuşlarını kullan, sonra Kilitle düğmesine bas.</label><input class="sr-only" id="range" type="range" min="0" max="100" step="1" value="0">
+    <button class="we-go" id="go" type="button" data-s="site.play">Oyna</button>
+    <div class="we-acts" id="acts" hidden>
+      <button class="we-go" id="share" type="button" data-s="site.share">Paylaş</button>
+      <a class="we-second" id="practice" href="../../tr/100-of-us/" hidden data-s="site.practice">Alıştırma</a>
     </div>
-
-    <p class="next" id="next"></p>
   </section>
+  <section class="ng-field hu" id="field"><div class="hu-c" id="crowd" role="img" aria-label="Sayılan figür: 0/100" data-s-aria-label="hund.counted_aria_0"></div></section>
+  <section class="we-mine" id="mine" hidden><ul id="list"></ul><p class="next" id="next"></p></section>
 </main>
+<section class="wrap after we-after" id="after" hidden></section>
 
 <dialog id="dlg-help" aria-labelledby="help-title">
   <div class="sheet">
@@ -108,8 +90,8 @@
       <li data-s="hund.help_2">Basılı tutarken daha fazlası için sağa, daha azı için sola kaydır.</li>
       <li data-s="hund.help_3">Tahminine gelince bırak. Daha fazla eklemek için yeniden basılı tut ya da Sıfırla düğmesine dokun.</li>
       <li data-s="hund.help_4">Gerçeğin nasıl olduğunu görmek için Kilitle düğmesine dokun.</li>
+      <li data-s="hund.help_5">Beş soru. Ne kadar yakınsan o kadar çok puan: soru başına en çok 20, toplam 100.</li>
     </ol>
-    <p data-s="site.help_daily">Günde bir soru, herkes için aynı. Yenisi gece yarısı gelir.</p>
     <h3 data-s="hund.help_numbers_h">Sayılar nereden geliyor</h3>
     <p class="quiet" data-s="hund.help_numbers">Dünya Bankası'nın açık verileri (CC BY 4.0), tam kişi sayısına yuvarlanmış. Bu site Dünya Bankası tarafından onaylanmış değildir.</p>
     <h3 data-s="site.your_privacy">Gizliliğin</h3>
@@ -126,21 +108,10 @@
       <div class="stat"><b id="st-played">0</b><span data-s="site.days_played">oynanan gün</span></div>
       <div class="stat"><b id="st-streak">0</b><span data-s="site.streak_now">şu anki seri</span></div>
       <div class="stat"><b id="st-best">0</b><span data-s="site.best_streak">en iyi seri</span></div>
-      <div class="stat"><b id="st-gap">0</b><span data-s="hund.average_miss">ortalama fark</span></div>
+      <div class="stat"><b id="st-avg">0</b><span data-s="else.avg">ortalama puan</span></div>
     </div>
-    <p class="album-empty" id="album-empty" data-s="hund.album_empty">İlk pulunu almak için bugünün sorusunu oyna.</p>
+    <p class="album-empty" id="album-empty" data-s="hund.album_empty">İlk pulunu almak için bugünün sorularını cevapla.</p>
     <div class="album" id="album"></div>
-  </div>
-</dialog>
-
-<dialog id="dlg-practice" aria-labelledby="practice-title">
-  <div class="sheet">
-    <button class="chip round close" type="button" data-close aria-label="Kapat" data-s-aria-label="site.close">×</button>
-    <h2 id="practice-title" data-s="site.practice">Alıştırma</h2>
-    <p class="quiet" data-s="hund.practice_lede">Dünün sorusu. Alıştırma serine ya da albümüne sayılmaz.</p>
-    <p class="quiet" id="practice-empty" hidden data-s="site.practice_empty">Henüz alıştırılacak bir şey yok. Yarın tekrar gel.</p>
-    <ul class="days" id="practice-list"></ul>
-    <div class="actions" id="practice-back" hidden><a class="btn solid" href="../../tr/100-of-us/" data-s="hund.back_today">Bugünün sorusuna dön</a></div>
   </div>
 </dialog>
 
@@ -162,12 +133,13 @@
 
 <script src="../../data/100-of-us.js"></script>
 <script src="../../assets/lang/tr/100-of-us.js?v=76f705750a"></script>
-<script src="../../assets/js/turnsout.js?v=e53af80f76"></script>
-<script src="../../assets/js/duel.js?v=b6e2ca6d86"></script>
-<script src="../../assets/js/rooms.js?v=3b25a23a77"></script>
-<script src="../../assets/js/points.js?v=2cc2493e5f"></script>
-<script src="../../assets/js/world.js?v=9e114a39c1"></script>
+<script src="../../assets/js/turnsout.js?v=b3e9407720"></script>
+<script src="../../assets/js/duel.js?v=414206a225"></script>
+<script src="../../assets/js/rooms.js?v=ca632e0b56"></script>
+<script src="../../assets/js/points.js?v=e398b6306e"></script>
+<script src="../../assets/js/world.js?v=0234cc52d6"></script>
 <script src="../../assets/js/said.js?v=5d6cde48e4"></script>
-<script src="../../assets/js/100-of-us.js?v=b19758d7bb"></script>
+<script src="../../assets/js/night.js?v=dbe658fc71"></script>
+<script src="../../assets/js/100-of-us.js?v=5a35d03721"></script>
 </body>
 </html>

@@ -18,10 +18,13 @@
 
   /* [error, points] marks, the error rising. Before the first mark 100, after the last 0. */
   var CURVES = {
-    hundred: [[0, 100], [3, 70], [8, 40], [30, 0]],        // people off, of 100
-    apart:   [[5, 100], [40, 70], [120, 40], [400, 0]],    // thousandths of the line off
+    hundred: [[0, 100], [100, 0]],                         // points short of 100, since 28 Dec 2026: five questions a day, the points are the page's own (100-of-us.js, worth)
+    apart:   [[0, 100], [100, 0]],                         // the same (years-apart.js, worth)
     gets:    [[15, 100], [50, 70], [120, 40], [350, 0]],   // tenths of a point of the price misplaced
     "else":  [[0, 100], [100, 0]],                         // points short of 100: Who Else? counts in points itself (26 Dec 2026)
+    paint:   [[0, 100], [100, 0]],                         // and so do the night games of 28 Dec 2026: Paint the Map,
+    owls:    [[0, 100], [100, 0]],                         // Night Owls
+    local:   [[0, 100], [100, 0]],                         // and Like a Local
     every:   [[0, 100], [13, 70], [20, 40], [100, 0]],     // ten times "how many times too fast or too slow"
     o24:     [[0, 100], [45, 70], [120, 40], [480, 0]],    // minutes off
     energy:  [[0, 100], [2, 70], [4, 40], [12, 0]],        // twice the portions off
@@ -62,10 +65,13 @@
      "skip" is a band of errors a game can never give (Every Beat says "spot on" or at least 1.1 times off;
      Out of 24 "spot on" or more than 15 minutes off). */
   var LIMITS = {
-    hundred: { e: [0, 100], g: [0, 100], whole: true },
-    apart:   { e: [0, 1000], g: [0, 1000], whole: true },
+    hundred: { e: [0, 100] },
+    apart:   { e: [0, 100] },
     gets:    { e: [0, 20000] },
     "else":  { e: [0, 100] },
+    paint:   { e: [0, 100] },
+    owls:    { e: [0, 100] },
+    local:   { e: [0, 100] },
     every:   { e: [0, 20000], skip: [1, 10], g: [1, 2000] },
     o24:     { e: [0, 1440], skip: [1, 15], g: [0, 1440], whole: true },
     energy:  { e: [0, 120], g: [0, 60] },
@@ -92,9 +98,9 @@
     "passport-es": { e: [0, 1] }, "passport-pt": { e: [0, 1] }, "passport-fr": { e: [0, 1] }
   };
 
-  /* The five games whose guess is one number, and the scale their guesses are averaged on: Every Beat's
+  /* The games whose guess is one number (since 28 Dec 2026 only the three off the list, and Altitude), and the scale their guesses are averaged on: Every Beat's
      guesses run from 1 to 2,000 beats a minute, so their average is taken on a log scale (a geometric mean). */
-  var GUESS = { hundred: "lin", apart: "lin", o24: "lin", energy: "lin", every: "log",
+  var GUESS = { o24: "lin", energy: "lin", every: "log",
     "altitude-en": "lin", "altitude-it": "lin", "altitude-tr": "lin",
     "altitude-es": "lin", "altitude-pt": "lin", "altitude-fr": "lin" };
 
@@ -105,6 +111,12 @@
   function points(k, e) {
     var c = CURVES[k];
     if (!c || !num(e)) return null;
+    return along(c, e);
+  }
+  /* a page opened before 28 Dec 2026 still sends 100 of Us and Years Apart as the miss and the guess: the server takes it for what it was worth */
+  function renew(x) { return x && typeof x === "object" && OLD.hasOwnProperty(x.k) && x.g !== undefined && num(x.e) ? { k: x.k, e: 100 - along(OLD[x.k], x.e) } : x; }
+  function along(c, e) {
+    if (!num(e)) return NaN;
     if (e <= c[0][0]) return c[0][1];
     for (var i = 1; i < c.length; i++) {
       if (e <= c[i][0]) {
@@ -117,11 +129,17 @@
 
   /* what a game's own stored result sends ({ k, e, g } or { k, c }); null when the result is not one to send */
   function n(v) { return typeof v === "number" ? v : NaN; }          // a number as stored, never text made into one
+  var OLD = { hundred: [[0, 100], [3, 70], [8, 40], [30, 0]], apart: [[5, 100], [40, 70], [120, 40], [400, 0]] };          // what one guess was worth: people off, thousandths of the line off
+  /* a day with five questions has its points in y; an older day, or a page not yet renewed, has one guess and the answer, worth what it was worth then */
+  function five(r, c) { if (Array.isArray(r.p)) return { e: 100 - n(r.y) }; return { e: 100 - along(c, Math.abs(n(r.g) - n(r.a))) }; }
   var READ = {
-    hundred: function (r) { return { e: Math.abs(n(r.g) - n(r.a)), g: n(r.g) }; },
-    apart:   function (r) { return { e: Math.abs(n(r.g) - n(r.a)), g: n(r.g) }; },
+    hundred: function (r) { return five(r, OLD.hundred); },
+    apart:   function (r) { return five(r, OLD.apart); },
     gets:    function (r) { return { e: n(r.y) }; },
     "else":  function (r) { return { e: 100 - n(r.y) }; },
+    paint:   function (r) { return { e: 100 - n(r.y) }; },
+    owls:    function (r) { return { e: 100 - n(r.y) }; },
+    local:   function (r) { return { e: 100 - n(r.y) }; },
     every:   function (r) { return { e: Math.abs(n(r.y)), g: n(r.g) }; },
     o24:     function (r) { return { e: Math.abs(n(r.y)), g: n(r.g) }; },
     energy:  function (r) { return { e: Math.abs(n(r.y)), g: n(r.g) }; },
@@ -176,8 +194,9 @@
 
   root.LogicersPoints = {
     CURVES: CURVES, LIMITS: LIMITS, GUESS: GUESS,
-    points: points, read: read, valid: valid, tenth: tenth, order: order,
-    SCORED: ["hundred", "apart", "else", "every", "o24", "energy", "club", "cousin"],
-    RETIRED: ["gets"]        // off the list since 26 Dec 2026: its older results still belong to the daily games' table
+    points: points,
+    renew: renew, read: read, valid: valid, tenth: tenth, order: order,
+    SCORED: ["else", "paint", "owls", "hundred", "club", "cousin", "local", "apart"],
+    RETIRED: ["gets", "energy", "every", "o24"]        // off the list since 26 Dec 2026: its older results still belong to the daily games' table
   };
 })(typeof window !== "undefined" ? window : globalThis);

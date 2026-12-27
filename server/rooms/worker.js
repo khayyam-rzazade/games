@@ -25,16 +25,19 @@
    Copied from TO.GAMES in assets/js/turnsout.js (score/ok/wins). "low": the smallest size wins;
    "high": the largest value wins; "match": Your Call, which is never a win, as in the duel. */
 const RULES = {
-  energy:  { wins: "low",   ok: (v) => whole(v) && Math.abs(v) <= 120 },
-  hundred: { wins: "low",   ok: (v) => whole(v) && v >= 0 && v <= 100 },
-  call:    { wins: "match", ok: (v) => v === 0 || v === 1 },
-  cousin:  { wins: "low",   ok: (v) => whole(v) && v >= 0 && v <= 2 },
-  club:    { wins: "high",  ok: (v) => whole(v) && v >= 0 && v <= 5 },
-  apart:   { wins: "low",   ok: (v) => num(v) && v >= 0 && v <= 9999999 },
-  gets:    { wins: "low",   ok: (v) => whole(v) && v >= 0 && v <= 9999999 },
   "else":  { wins: "high",  ok: (v) => whole(v) && v >= 0 && v <= 100 },
+  paint:   { wins: "high",  ok: (v) => whole(v) && v >= 0 && v <= 100 },
+  owls:    { wins: "high",  ok: (v) => whole(v) && v >= 0 && v <= 100 },
+  hundred: { wins: "low",   ok: (v) => whole(v) && v >= 0 && v <= 100 },
+  club:    { wins: "high",  ok: (v) => whole(v) && v >= 0 && v <= 5 },
+  cousin:  { wins: "low",   ok: (v) => whole(v) && v >= 0 && v <= 2 },
+  call:    { wins: "match", ok: (v) => v === 0 || v === 1 },
+  local:   { wins: "high",  ok: (v) => whole(v) && v >= 0 && v <= 100 },
+  apart:   { wins: "low",   ok: (v) => num(v) && v >= 0 && v <= 9999999 },
+  energy:  { wins: "low",   ok: (v) => whole(v) && Math.abs(v) <= 120 },
   every:   { wins: "low",   ok: (v) => whole(v) && (v === 0 || Math.abs(v) >= 11) && Math.abs(v) <= 20000 },
-  o24:     { wins: "low",   ok: (v) => whole(v) && (v === 0 || Math.abs(v) > 15) && Math.abs(v) <= 1440 }
+  o24:     { wins: "low",   ok: (v) => whole(v) && (v === 0 || Math.abs(v) > 15) && Math.abs(v) <= 1440 },
+  gets:    { wins: "low",   ok: (v) => whole(v) && v >= 0 && v <= 9999999 }
 };
 function num(v) { return typeof v === "number" && isFinite(v); }
 function whole(v) { return num(v) && Math.round(v) === v; }
@@ -324,7 +327,10 @@ async function view(req, db, b) {
   const games = [];
   const dayPoints = {};
   members.forEach((m) => { dayPoints[m.tok] = 0; });
-  const swapped = byGame.gets && !byGame["else"] ? "else" : "gets";   // Who Else? took the place of Who Gets What on 26 Dec 2026: the board has nine games, and a day shows the one it had
+  /* the board has nine games, and a day shows the nine it had: Who Else? took the place of Who Gets What on 26 Dec 2026; Paint the Map, Night Owls and Like a Local that of Same Energy, Every Beat
+     and Out of 24 on 28 Dec 2026 */
+  const has = (l) => l.some((k) => byGame[k]), now3 = ["paint", "owls", "local"], old3 = ["energy", "every", "o24"];
+  const off = new Set([byGame.gets && !byGame["else"] ? "else" : "gets"].concat(has(old3) && !has(now3) ? now3 : old3));
   for (const k of Object.keys(RULES)) {
     const rows = byGame[k] || [];
     const g = { key: k, n: rows.length, took: null, tie: false, who: rows.map((r) => named[r.tok] || "") };
@@ -340,7 +346,7 @@ async function view(req, db, b) {
         dayPoints[best.tok] = (dayPoints[best.tok] || 0) + 1;
       } else if (best) g.tie = true;
     }
-    if (k !== swapped) games.push(g);
+    if (!off.has(k)) games.push(g);
   }
   const sentToday = {};
   todays.forEach((r) => { sentToday[r.tok] = (sentToday[r.tok] || 0) + 1; });
@@ -349,7 +355,7 @@ async function view(req, db, b) {
      for the month, the week and the last week, so no two tables can disagree */
   async function pointsIn(a, z) {
     return (await db.prepare(
-      "WITH s AS (SELECT day, game, tok, CASE WHEN game IN ('club', 'else') THEN -score ELSE abs(score) END AS v" +
+      "WITH s AS (SELECT day, game, tok, CASE WHEN game IN ('club', 'else', 'paint', 'owls', 'local') THEN -score ELSE abs(score) END AS v" +
       "  FROM results WHERE room = ?1 AND day >= ?2 AND day <= ?3 AND game <> 'call')," +
       " m AS (SELECT day, game, MIN(v) AS best, COUNT(*) AS n FROM s GROUP BY day, game)," +
       " w AS (SELECT s.day, s.game, MIN(s.tok) AS tok FROM s JOIN m ON s.day = m.day AND s.game = m.game AND s.v = m.best" +

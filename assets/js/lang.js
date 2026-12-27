@@ -65,7 +65,7 @@
   function href(p) {
     p = String(p || "");
     if (/^find-out\//.test(p)) return root + "find-out/" + (FINDOUT[lang] || "") + p.slice(9);
-    if (p === "" || /^(room|world|100-of-us|your-call|long-lost-cousin|the-club|years-apart|who-gets-what|who-else|every-beat|out-of-24|same-energy)\//.test(p)) {
+    if (p === "" || /^(room|world|100-of-us|your-call|long-lost-cousin|the-club|years-apart|who-gets-what|who-else|paint-the-map|night-owls|like-a-local|every-beat|out-of-24|same-energy)\//.test(p)) {
       return root + (lang === "en" ? "" : lang + "/") + p;
     }
     return root + p;                                           // a page that exists in English only
@@ -350,7 +350,7 @@
      The browser does it (a view transition between two pages of a site); both pages have to say yes before they are drawn, so it is
      switched on here, on the home and the twelve games' pages only. turnsout.js names the box as its page goes ("lg.door" says so to
      the next page); every other way between two pages opens as it always did, and so does a browser that cannot do it. */
-  var TURNS = /^(?:|same-energy\/|100-of-us\/|your-call\/|long-lost-cousin\/|the-club\/|years-apart\/|who-gets-what\/|who-else\/|every-beat\/|out-of-24\/|altitude\/|lookalike\/|passport\/)$/;
+  var TURNS = /^(?:|same-energy\/|100-of-us\/|your-call\/|long-lost-cousin\/|the-club\/|years-apart\/|who-gets-what\/|who-else\/|paint-the-map\/|night-owls\/|like-a-local\/|every-beat\/|out-of-24\/|altitude\/|lookalike\/|passport\/)$/;
   if (!embed && TURNS.test(path)) (function () {
     try {
       var st = document.createElement("style");

@@ -14,7 +14,7 @@
 <link rel="alternate" hreflang="fr" href="https://logicers.com/fr/100-of-us/">
 <link rel="alternate" hreflang="x-default" href="https://logicers.com/100-of-us/">
 <link rel="alternate" type="application/json+oembed" href="https://by.logicers.com/oembed?url=https%3A%2F%2Flogicers.com%2F100-of-us%2F&amp;format=json">
-<meta name="description" content="One question a day about the world's people. Press and hold, let go at your guess, and see how it really is." data-s-content="hund.page_desc">
+<meta name="description" content="Five questions a day about the world's people. Press and hold, let go at your guess, and see how it really is." data-s-content="hund.page_desc">
 <meta name="alldle-verify" content="Fp4zw6-nHYlCe9Jt7A9yd2mGkMpeVucS">
 <meta name="alldle-verify" content="IQCUUNgiDf4cmuD-1J4hBQUnkcdTouKB">
 <meta name="alldle-verify" content="OIvqAvl7Lhitf_wc1FK6Pddj1IL5a10l">
@@ -23,7 +23,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Logicers">
 <meta property="og:title" content="100 of Us" data-s-content="game.hundred.name">
-<meta property="og:description" content="Of 100 people in the world, how many…? One question a day." data-s-content="hund.og_desc">
+<meta property="og:description" content="Of 100 people in the world, how many…? Five questions a day." data-s-content="hund.og_desc">
 <meta property="og:url" content="https://logicers.com/100-of-us/">
 <meta property="og:image" content="https://logicers.com/assets/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -35,12 +35,13 @@
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=8975c19930">
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Logicers">
-<link rel="stylesheet" href="../assets/css/logicers.css?v=1a99cff03c">
-<script src="../assets/lang/en.js?v=fa3af41ff3"></script>
-<script src="../assets/js/lang.js?v=e83e17961b"></script>
+<link rel="stylesheet" href="../assets/css/logicers.css?v=9a1c8e4789">
+<script src="../assets/lang/en.js?v=e3ad6e4cd3"></script>
+<script src="../assets/js/lang.js?v=b8abd49a1f"></script>
+<link rel="stylesheet" href="../who-else/who-else.css?v=c3d2f027fb">
+<link rel="stylesheet" href="../assets/css/night-games.css?v=e61741cd5b">
 </head>
-<body class="game" data-g="hundred">
-
+<body class="game we-page" data-g="hundred" data-phase="load">
 <svg class="defs" aria-hidden="true" focusable="false">
   <symbol id="p" viewBox="0 0 20 22">
     <circle cx="10" cy="5" r="4.4"/>
@@ -57,46 +58,27 @@
   </div>
 </header>
 
-<main class="wrap play" id="app">
-  <p class="meta"><b data-s="game.hundred.name">100 of Us</b> <span id="day-label"></span></p>
-  <div class="stage" id="stage" data-phase="guess">
+<main class="we" id="app" data-phase="load">
+  <section class="we-say" id="say" aria-live="polite" aria-busy="true">
+    <i id="verdict" hidden></i>
     <p class="notice" id="notice" hidden></p>
-    <h1 class="question three" id="question"></h1>
-
-    <section class="panel" id="panel" aria-live="polite">
-      <div class="crowd" id="crowd" role="img" aria-label="0 of 100 figures counted" data-s-aria-label="hund.counted_aria_0"></div>
-      <div class="readout">
-        <output class="count" id="count">0</output>
-        <p class="hint" id="hint" data-s="hund.hint_start">Hold or slide. Let go at your guess.</p>
-        <div class="verdict" id="verdict" hidden>
-          <p class="turnsout" id="turnsout"></p>
-          <p class="offby" id="offby"></p>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <div class="actions reserve" id="guess-actions">
-    <button class="btn ghost" id="redo" type="button" hidden data-s="hund.redo">Redo</button>
-    <button class="btn solid" id="lock" type="button" hidden data-s="hund.lock_in">Lock in</button>
-  </div>
-
-  <label class="sr-only" for="a11y-range" data-s="hund.range_label">Your guess, from 0 to 100. Use the arrow keys, then press Lock in.</label>
-  <input class="sr-only" id="a11y-range" type="range" min="0" max="100" step="1" value="0">
-
-  <section class="after" id="after" hidden>
-    <p class="friend" id="friend" hidden></p>
-    <p class="sentence" id="sentence"></p>
-    <p class="source"><span data-s="site.source">Source:</span> <a id="source-link" href="#" target="_blank" rel="noopener"></a><span id="source-exact"></span></p>
-
-    <div class="actions">
-      <button class="btn solid" id="share" type="button" data-s="site.share">Share</button>
-      <button class="btn ghost" id="open-practice" type="button" data-open="dlg-practice" data-s="site.practice">Practice</button>
+    <p class="we-over" id="over"></p>
+    <h1 id="head" data-s="game.hundred.name">100 of Us</h1>
+    <p class="we-line" id="line" data-s="game.hundred.pitch">Of 100 people in the world, how many…?</p>
+    <p class="we-note" id="note" role="status"></p>
+    <p class="hu-n" id="num" aria-hidden="true">0</p>
+    <div class="ng-row hu-b"><button class="ng-b" id="redo" type="button" data-s="hund.redo">Redo</button><button class="ng-b solid" id="lock" type="button" data-s="hund.lock_in">Lock in</button></div>
+    <label class="sr-only" for="range" data-s="hund.range_label">Your guess, from 0 to 100. Use the arrow keys, then press Lock in.</label><input class="sr-only" id="range" type="range" min="0" max="100" step="1" value="0">
+    <button class="we-go" id="go" type="button" data-s="site.play">Play</button>
+    <div class="we-acts" id="acts" hidden>
+      <button class="we-go" id="share" type="button" data-s="site.share">Share</button>
+      <a class="we-second" id="practice" href="./" hidden data-s="site.practice">Practice</a>
     </div>
-
-    <p class="next" id="next"></p>
   </section>
+  <section class="ng-field hu" id="field"><div class="hu-c" id="crowd" role="img" aria-label="0 of 100 figures counted" data-s-aria-label="hund.counted_aria_0"></div></section>
+  <section class="we-mine" id="mine" hidden><ul id="list"></ul><p class="next" id="next"></p></section>
 </main>
+<section class="wrap after we-after" id="after" hidden></section>
 
 <dialog id="dlg-help" aria-labelledby="help-title">
   <div class="sheet">
@@ -107,8 +89,8 @@
       <li data-s="hund.help_2">While you hold, slide right for more and left for fewer.</li>
       <li data-s="hund.help_3">Let go at your guess. Hold again to add more, or tap Redo.</li>
       <li data-s="hund.help_4">Tap Lock in to see how it really is.</li>
+      <li data-s="hund.help_5">Five questions. The nearer you are, the more points: up to 20 each, 100 in all.</li>
     </ol>
-    <p data-s="site.help_daily">One question a day, the same for everyone. A new one arrives at midnight.</p>
     <h3 data-s="hund.help_numbers_h">Where the numbers come from</h3>
     <p class="quiet" data-s="hund.help_numbers">The World Bank's open data (CC BY 4.0), rounded to whole people. The World Bank does not endorse this site.</p>
     <h3 data-s="site.your_privacy">Your privacy</h3>
@@ -125,21 +107,10 @@
       <div class="stat"><b id="st-played">0</b><span data-s="site.days_played">days played</span></div>
       <div class="stat"><b id="st-streak">0</b><span data-s="site.streak_now">streak now</span></div>
       <div class="stat"><b id="st-best">0</b><span data-s="site.best_streak">best streak</span></div>
-      <div class="stat"><b id="st-gap">0</b><span data-s="hund.average_miss">average miss</span></div>
+      <div class="stat"><b id="st-avg">0</b><span data-s="else.avg">points, on average</span></div>
     </div>
-    <p class="album-empty" id="album-empty" data-s="hund.album_empty">Play today's question to get your first stamp.</p>
+    <p class="album-empty" id="album-empty" data-s="hund.album_empty">Answer today's questions to get your first stamp.</p>
     <div class="album" id="album"></div>
-  </div>
-</dialog>
-
-<dialog id="dlg-practice" aria-labelledby="practice-title">
-  <div class="sheet">
-    <button class="chip round close" type="button" data-close aria-label="Close" data-s-aria-label="site.close">×</button>
-    <h2 id="practice-title" data-s="site.practice">Practice</h2>
-    <p class="quiet" data-s="hund.practice_lede">Yesterday's question. Practice does not count for your streak or your album.</p>
-    <p class="quiet" id="practice-empty" hidden data-s="site.practice_empty">Nothing to practise yet. Come back tomorrow.</p>
-    <ul class="days" id="practice-list"></ul>
-    <div class="actions" id="practice-back" hidden><a class="btn solid" href="./" data-s="hund.back_today">Back to today's question</a></div>
   </div>
 </dialog>
 
@@ -160,12 +131,13 @@
 <noscript><p style="padding:18px" data-s="site.noscript">This game needs JavaScript to run.</p></noscript>
 
 <script src="../data/100-of-us.js"></script>
-<script src="../assets/js/turnsout.js?v=e53af80f76"></script>
-<script src="../assets/js/duel.js?v=b6e2ca6d86"></script>
-<script src="../assets/js/rooms.js?v=3b25a23a77"></script>
-<script src="../assets/js/points.js?v=2cc2493e5f"></script>
-<script src="../assets/js/world.js?v=9e114a39c1"></script>
+<script src="../assets/js/turnsout.js?v=b3e9407720"></script>
+<script src="../assets/js/duel.js?v=414206a225"></script>
+<script src="../assets/js/rooms.js?v=ca632e0b56"></script>
+<script src="../assets/js/points.js?v=e398b6306e"></script>
+<script src="../assets/js/world.js?v=0234cc52d6"></script>
 <script src="../assets/js/said.js?v=5d6cde48e4"></script>
-<script src="../assets/js/100-of-us.js?v=b19758d7bb"></script>
+<script src="../assets/js/night.js?v=dbe658fc71"></script>
+<script src="../assets/js/100-of-us.js?v=5a35d03721"></script>
 </body>
 </html>

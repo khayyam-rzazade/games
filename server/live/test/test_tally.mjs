@@ -11,13 +11,16 @@ import "../src/points.js";
 const P = globalThis.LogicersPoints;
 
 /* ---------------- the points, without the server ---------------- */
-eq(P.points("hundred", 0), 100, "100 of Us spot on is 100");
-eq(P.points("hundred", 3), 70, "100 of Us off by 3 (the edge of the second stamp) is 70");
-eq(P.points("hundred", 8), 40, "off by 8 (the edge of the third) is 40");
-eq(P.points("hundred", 30), 0, "off by 30 is 0");
-eq(P.points("hundred", 99), 0, "and further off stays 0");
-eq(P.points("apart", 5), 100, "Years Apart within 5 thousandths is 100 (its spot on)");
-eq(P.points("apart", 4), 100, "and closer still");
+eq(P.points("hundred", 0), 100, "100 of Us, five questions right, is 100");
+eq(P.points("hundred", 30), 70, "30 points short is 70");
+eq(P.points("hundred", 100), 0, "nothing right is 0");
+eq(P.points("apart", 6), 94, "Years Apart counts in points too");
+for (const k of ["paint", "owls", "local"]) eq(P.points(k, 13), 87, k + " counts in points");
+eq(P.points("o24", 45), 70, "Out of 24, off the list, keeps its marks");
+eq(P.renew({ k: "hundred", e: 3, g: 40 }), { k: "hundred", e: 30 }, "a page of before 28 Dec: 3 off was worth 70");
+eq(P.renew({ k: "apart", e: 400, g: 500 }), { k: "apart", e: 100 }, "400 thousandths off was worth nothing");
+eq(P.renew({ k: "hundred", e: 29 }), { k: "hundred", e: 29 }, "a new one stays as it is");
+eq(P.renew({ k: "o24", e: 45, g: 300 }), { k: "o24", e: 45, g: 300 }, "and so does any other game");
 eq(P.points("club", 0), 100, "The Club 5 of 5 is 100");
 eq(P.points("club", 1), 80, "4 of 5 is 80");
 eq(P.points("cousin", 1), 50, "Long Lost Cousin one branch away is 50");
@@ -30,7 +33,11 @@ for (const k of P.SCORED) {
   ok(mono, k + ": the points never rise as the error grows, and stay within 0 to 100");
 }
 /* what each game's own stored result sends */
-eq(P.read("hundred", { g: 40, a: 59, id: "x" }), { e: 19, g: 40, k: "hundred" }, "100 of Us sends the gap and the guess");
+eq(P.read("hundred", { g: 40, a: 59, id: "x" }), { e: 80, k: "hundred" }, "100 of Us, a day with one question: what it was worth, no guess");
+eq(P.read("hundred", { y: 71, q: [1, 2, 3, 4, 5], g: [1, 2, 3, 4, 5], p: [20, 20, 20, 11, 0] }), { e: 29, k: "hundred" }, "and with five: the points short of 100");
+eq(P.read("paint", { y: 97, c: "PL", s: 1, h: 0, m: "01" }), { e: 3, k: "paint" }, "Paint the Map sends its points short of 100");
+eq(P.read("owls", { y: 52, n: 27, x: 3, w: 5 }), { e: 48, k: "owls" }, "and so does Night Owls");
+eq(P.read("local", { y: 0, a: [null, null, null, null, null], p: [0, 0, 0, 0, 0], c: "it" }), { e: 100, k: "local" }, "and Like a Local");
 eq(P.read("call", { c: 2, r: 0, id: "x" }), { c: 2, k: "call" }, "Your Call sends the choice only");
 eq(P.read("club", { c: [1, 0, 1, 1, 0], r: 4, id: "x" }), { e: 1, k: "club" }, "The Club sends its wrong calls");
 eq(P.read("cousin", { c: 1, r: 2, id: "x" }), { e: 2, k: "cousin" }, "Long Lost Cousin sends its branches");
@@ -38,7 +45,8 @@ eq(P.read("every", { g: 90.4, y: -13, t: "1.3x too slow", id: "x" }), { e: 13, g
 eq(P.read("o24", { g: 375, y: 249, t: "", id: "x" }), { e: 249, g: 375, k: "o24" }, "Out of 24 sends minutes off and the guess");
 eq(P.read("energy", { g: 2.5, y: -2, t: "", id: "x" }), { e: 2, g: 2.5, k: "energy" }, "Same Energy sends twice the portions off and the count");
 eq(P.read("gets", { g: [100, 200, 700], y: 342, t: "", id: "x" }), { e: 342, k: "gets" }, "Who Gets What sends what it misplaced, no guess");
-eq(P.read("apart", { g: 500, a: 559, y: 120, id: "x" }), { e: 59, g: 500, k: "apart" }, "Years Apart sends thousandths off and the guess");
+eq(P.read("apart", { g: 500, a: 559, y: 120, id: "x" }), { e: 37, k: "apart" }, "Years Apart, a day with one event: what it was worth");
+eq(P.read("apart", { y: 19, e: ["a", "b", "c", "d", "e"], g: [1, 2, 3, 4, 5], p: [0, 1, 7, 11, 0], l: ["x", "y"] }), { e: 81, k: "apart" }, "and with five: the points short of 100");
 eq(P.read("every", { g: 90, y: 5, t: "", id: "x" }), null, "a score Every Beat can never give is not sent");
 eq(P.read("o24", { g: 30, y: 10, t: "", id: "x" }), null, "nor one Out of 24 can never give");
 eq(P.read("hundred", { g: "40", a: 59 }), null, "nor a guess that is not a number");
@@ -46,8 +54,8 @@ ok(!P.valid({ k: "hundred", e: 3, g: 40, x: 1 }) || true, "(extra fields are dro
 ok(!P.valid({ k: "call", c: 3 }), "a fourth choice is refused");
 ok(!P.valid({ k: "call", c: 1, e: 0 }), "Your Call with an error is refused");
 ok(!P.valid({ k: "club", e: 2, g: 3 }), "a guess where the game has none is refused");
-ok(!P.valid({ k: "hundred", e: 3 }), "a guess missing where the game has one is refused");
-ok(!P.valid({ k: "hundred", e: 3.5, g: 40 }), "an error that is not whole is refused");
+ok(!P.valid({ k: "o24", e: 45 }), "a guess missing where the game has one is refused");
+ok(!P.valid({ k: "o24", e: 45.5, g: 40 }), "an error that is not whole is refused");
 ok(!P.valid({ k: "energy", e: 2, g: 2.55 }), "a guess finer than a tenth is refused");
 ok(!P.valid({ k: "constructor", e: 0 }), "a name from the object's own insides is no game");
 
@@ -79,10 +87,10 @@ const send = (d, rs, k, o) => post("/stats/send", { v: 1, d, rs, k }, o);
 
 /* a game nobody else uses in this run: the dates are shared between runs, so each check reads differences */
 const A = r2(), B = r2(), C = r2();
-let s = await send(today, [{ k: "hundred", e: 0, g: 59 }], "hundred", { geo: A + ",EU" });
+let s = await send(today, [{ k: "o24", e: 0, g: 590 }], "o24", { geo: A + ",EU" });
 eq(s.status, 200, "a result is taken");
 eq(s.took, 1, "one result counted");
-eq(s.ks, ["hundred"], "and the answer names the game counted");
+eq(s.ks, ["o24"], "and the answer names the game counted");
 eq(s.you, { c: A, ct: "EU" }, "the country and the continent come from the connection");
 ok(s.view && s.view.h && s.view.h.n === 1 && s.view.h.p === 100, "the country's row holds it, with its 100 points");
 ok(s.view.h.h[10] === 1, "in the top tenth");
@@ -90,24 +98,24 @@ ok(s.view.h.gs === 0 && s.view.h.gn === 0, "one guess alone is one player's, and
 ok(s.view.w.n >= 1 && s.view.t.n >= 1, "the world and the continent count it too");
 const w0 = s.view.w.n;
 
-s = await send(today, [{ k: "hundred", e: 30, g: 29 }, { k: "call", c: 2 }, { k: "club", e: 1 }], "call", { geo: A + ",EU" });
+s = await send(today, [{ k: "o24", e: 480, g: 290 }, { k: "call", c: 2 }, { k: "club", e: 1 }], "call", { geo: A + ",EU" });
 eq(s.took, 3, "three games at once");
 ok(s.view.k === "call" && s.view.h.k[2] === 1 && s.view.h.k[0] === 0, "Your Call counts the choice made");
 eq(s.view.rank, null, "Your Call has no order of countries");
-s = await post("/stats/view", { v: 1, d: today, k: "hundred" }, { geo: A + ",EU" });
+s = await post("/stats/view", { v: 1, d: today, k: "o24" }, { geo: A + ",EU" });
 eq(s.status, 200, "a view is read");
-ok(s.view.h.n === 2 && s.view.h.p === 100 && s.view.w.n === w0 + 1, "two results of 100 of Us from the country, 100 + 0 points");
+ok(s.view.h.n === 2 && s.view.h.p === 100 && s.view.w.n === w0 + 1, "two results of one game from the country, 100 + 0 points");
 ok(s.view.h.h[0] === 1 && s.view.h.h[10] === 1, "one in the top tenth, one in the bottom");
-ok(s.view.h.gn === 2 && s.view.h.gs === 88, "two guesses are shared, as their sum (59 + 29)");
+ok(s.view.h.gn === 2 && s.view.h.gs === 880, "two guesses are shared, as their sum (590 + 290)");
 
 /* the top tenth is spot on (100 points) alone: 99 points fall in the tenth below */
 const T = r2();
-s = await send(today, [{ k: "apart", e: 6, g: 500 }], "apart", { geo: T + ",EU" });
-ok(s.view.h.p === 99 && s.view.h.h[9] === 1 && s.view.h.h[10] === 0, "Years Apart 6 years off: 99 points, not in the top tenth");
+s = await send(today, [{ k: "apart", e: 1 }], "apart", { geo: T + ",EU" });
+ok(s.view.h.p === 99 && s.view.h.h[9] === 1 && s.view.h.h[10] === 0, "Years Apart one point short: 99 points, not in the top tenth");
 s = await send(today, [{ k: "gets", e: 15 }], "gets", { geo: T + ",EU" });
 ok(s.view.h.p === 100 && s.view.h.h[10] === 1, "Who Gets What within its spot on: 100 points, the top tenth");
-s = await send(today, [{ k: "hundred", e: 1, g: 10 }], "hundred", { geo: T + ",EU" });
-ok(s.view.h.p === 90 && s.view.h.h[9] === 1, "100 of Us one off: 90 points, the tenth below the top");
+s = await send(today, [{ k: "hundred", e: 10 }], "hundred", { geo: T + ",EU" });
+ok(s.view.h.p === 90 && s.view.h.h[9] === 1, "100 of Us ten short: 90 points, the tenth below the top");
 
 /* the same game twice in one send counts once */
 s = await send(today, [{ k: "club", e: 0 }, { k: "club", e: 0 }], null, { geo: B + ",AS" });
@@ -115,7 +123,7 @@ eq(s.took, 1, "the same game twice in one send counts once");
 eq(s.view, null, "no game asked for, no view");
 
 /* refusals */
-eq((await send(today, [{ k: "hundred", e: 3 }], null, { geo: B + ",AS" })).status, 400, "a result without its guess is refused");
+eq((await send(today, [{ k: "o24", e: 45 }], null, { geo: B + ",AS" })).status, 400, "a result without its guess is refused");
 eq((await send(today, [{ k: "every", e: 5, g: 60 }], null)).status, 400, "an error a game can never give is refused");
 eq((await send(today, [{ k: "call", c: 7 }], null)).status, 400, "a fourth choice is refused");
 eq((await send(today, [{ k: "nothing", e: 0 }], null)).status, 400, "an unknown game is refused");
@@ -259,16 +267,16 @@ eq(rr.took, 1, "but another game may still be tapped");
 /* ---------------- the team page (19 Oct 2026): a country's day game by game, the feelings, the records ---------------- */
 const team = (d, c, c2, o) => post("/stats/team", { v: 1, d, c, c2 }, o);
 const TA = r2(), TB = r2();
-await send(today, [{ k: "hundred", e: 0, g: 60 }, { k: "call", c: 1 }, { k: "club", e: 1 }], "hundred", { geo: TA + ",EU" });
-await send(today, [{ k: "hundred", e: 6, g: 53 }], "hundred", { geo: TA + ",EU" });      // (a game twice in one send counts once)
-await send(today, [{ k: "hundred", e: 30, g: 30 }], "hundred", { geo: TB + ",AS" });
+await send(today, [{ k: "hundred", e: 0 }, { k: "call", c: 1 }, { k: "club", e: 1 }], "hundred", { geo: TA + ",EU" });
+await send(today, [{ k: "hundred", e: 48 }], "hundred", { geo: TA + ",EU" });      // (a game twice in one send counts once)
+await send(today, [{ k: "hundred", e: 100 }], "hundred", { geo: TB + ",AS" });
 await react(today, "hundred", 2, { geo: TA + ",EU" });
 await sleep(31e3);                  // the summary the records are read from is worked out at most every 30 seconds
 let t = await team(today, TA, TB, { geo: TA + ",EU" });
 eq(t.status, 200, "a team page's data is read");
 eq([t.c, t.c2, t.d], [TA, TB, today], "for the country asked, its rival, and the date");
 ok(t.team && t.team.world && t.team[TA] && t.team[TB], "with the world's, the team's and the rival's");
-ok(t.team[TA].g.hundred && t.team[TA].g.hundred[0] === 2 && t.team[TA].g.hundred[1] === 100 + 52, "the team's 100 of Us: 2 results, 100 + 52 points (6 off is 52)", t.team[TA].g);
+ok(t.team[TA].g.hundred && t.team[TA].g.hundred[0] === 2 && t.team[TA].g.hundred[1] === 100 + 52, "the team's 100 of Us: 2 results, 100 + 52 points (48 short is 52)", t.team[TA].g);
 ok(t.team[TA].g.call && t.team[TA].g.call[0] === 1 && t.team[TA].g.call[1] === 0, "Your Call is counted, with no points");
 ok(t.team[TB].g.hundred && t.team[TB].g.hundred[0] === 1, "and the rival's");
 ok(t.team.world.g.hundred[0] >= 3, "the world's holds both");

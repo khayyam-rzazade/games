@@ -11,7 +11,7 @@ import { KINDS } from "../src/db.js";
 import { realFetch } from "./lib.mjs";
 
 const REPO = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
-const inRepo = fs.existsSync(path.join(REPO, "index.html")) && fs.existsSync(path.join(REPO, "same-energy"));
+const inRepo = fs.existsSync(path.join(REPO, "index.html")) && fs.existsSync(path.join(REPO, "paint-the-map"));
 
 test("12 games in each of the six languages; ids, families, kinds; the row a language shows", () => {
   assert.deepEqual(LG_LANGS, ["en", "it", "tr", "es", "pt", "fr"]);
@@ -26,8 +26,8 @@ test("12 games in each of the six languages; ids, families, kinds; the row a lan
   }
   assert.equal(lgRowLang("de"), "en"); assert.equal(lgRowLang("es"), "es");
   assert.deepEqual(lgRow("ja").map((g) => g.lang), Array(12).fill("en"));
-  assert.equal(LOGICERS.find((g) => g.id === "lg-energy-it").url, "https://logicers.com/it/same-energy/");
-  assert.equal(LOGICERS.find((g) => g.id === "lg-energy-en").url, "https://logicers.com/same-energy/");
+  assert.equal(LOGICERS.find((g) => g.id === "lg-paint-it").url, "https://logicers.com/it/paint-the-map/");
+  assert.equal(LOGICERS.find((g) => g.id === "lg-paint-en").url, "https://logicers.com/paint-the-map/");
   assert.equal(LOGICERS.find((g) => g.id === "lg-altitude-tr").url, "https://logicers.com/altitude/?lang=tr");
 });
 

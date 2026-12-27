@@ -29,27 +29,27 @@ export const OUR_GAMES = {
  "100-of-us": {
   "en": {
    "title": "100 of Us",
-   "desc": "Of 100 people in the world, how many…? One question a day."
+   "desc": "Of 100 people in the world, how many…? Five questions a day."
   },
   "es": {
    "title": "El mundo en 100",
-   "desc": "De 100 personas en el mundo, ¿cuántas…? Una pregunta al día."
+   "desc": "De 100 personas en el mundo, ¿cuántas…? Cinco preguntas al día."
   },
   "fr": {
    "title": "Le monde en 100",
-   "desc": "Sur 100 personnes dans le monde, combien… ? Une question par jour."
+   "desc": "Sur 100 personnes dans le monde, combien… ? Cinq questions par jour."
   },
   "it": {
    "title": "100 di noi",
-   "desc": "Su 100 persone nel mondo, quante…? Una domanda al giorno."
+   "desc": "Su 100 persone nel mondo, quante…? Cinque domande al giorno."
   },
   "pt": {
    "title": "O mundo em 100",
-   "desc": "De cada 100 pessoas no mundo, quantas…? Uma pergunta por dia."
+   "desc": "De cada 100 pessoas no mundo, quantas…? Cinco perguntas por dia."
   },
   "tr": {
    "title": "100 Kişi",
-   "desc": "Dünyadaki 100 kişiden kaçı…? Günde bir soru."
+   "desc": "Dünyadaki 100 kişiden kaçı…? Günde beş soru."
   }
  },
  "your-call": {
@@ -133,27 +133,27 @@ export const OUR_GAMES = {
  "years-apart": {
   "en": {
    "title": "Years Apart",
-   "desc": "Two real events, one in between. Where on the line does it fall?"
+   "desc": "Five real events on one line. When did each one happen?"
   },
   "es": {
    "title": "Entre dos fechas",
-   "desc": "Dos hechos reales, uno en medio. ¿En qué punto de la línea cae?"
+   "desc": "Cinco hechos reales en una línea. ¿Cuándo pasó cada uno?"
   },
   "fr": {
    "title": "Entre deux dates",
-   "desc": "Deux vrais événements, un entre les deux. Où tombe-t-il sur la ligne ?"
+   "desc": "Cinq vrais événements sur une ligne. Quand chacun a-t-il eu lieu ?"
   },
   "it": {
    "title": "Anni di distanza",
-   "desc": "Due eventi veri, uno nel mezzo. Dove cade sulla linea?"
+   "desc": "Cinque eventi veri su una linea. Quando è successo ognuno?"
   },
   "pt": {
    "title": "Anos de distância",
-   "desc": "Dois acontecimentos reais, um no meio. Em que ponto da linha ele cai?"
+   "desc": "Cinco acontecimentos reais numa linha. Quando foi cada um?"
   },
   "tr": {
    "title": "Kaç Yıl Arayla",
-   "desc": "İki gerçek olay, arada bir üçüncüsü. Çizgide nereye düşer?"
+   "desc": "Bir çizgide beş gerçek olay. Her biri ne zaman oldu?"
   }
  },
  "who-gets-what": {
@@ -206,6 +206,84 @@ export const OUR_GAMES = {
   "tr": {
    "title": "Başka Kim?",
    "desc": "Az kişinin söyleyeceği doğru bir cevap ver. Altı ülke, her birinde 100 ışık."
+  }
+ },
+ "paint-the-map": {
+  "en": {
+   "title": "Paint the Map",
+   "desc": "One real country a day, four colours. No two neighbours may match."
+  },
+  "es": {
+   "title": "Pinta el mapa",
+   "desc": "Cada día un país real y cuatro colores. Dos vecinos no pueden repetir color."
+  },
+  "fr": {
+   "title": "Colorie la carte",
+   "desc": "Chaque jour un vrai pays et quatre couleurs. Deux voisins ne peuvent pas avoir la même."
+  },
+  "it": {
+   "title": "Colora la mappa",
+   "desc": "Ogni giorno un Paese vero e quattro colori. Due vicini non possono essere uguali."
+  },
+  "pt": {
+   "title": "Pinte o mapa",
+   "desc": "Todo dia um país de verdade e quatro cores. Vizinhos não podem repetir a cor."
+  },
+  "tr": {
+   "title": "Haritayı Boya",
+   "desc": "Her gün gerçek bir ülke, dört renk. Komşular aynı renk olamaz."
+  }
+ },
+ "night-owls": {
+  "en": {
+   "title": "Night Owls",
+   "desc": "The lights go out. Which windows were lit?"
+  },
+  "es": {
+   "title": "Noctámbulos",
+   "desc": "Se apagan las luces. ¿Qué ventanas estaban encendidas?"
+  },
+  "fr": {
+   "title": "Couche-tard",
+   "desc": "Tout s’éteint. Quelles fenêtres étaient allumées ?"
+  },
+  "it": {
+   "title": "Nottambuli",
+   "desc": "Le luci si spengono. Quali finestre erano accese?"
+  },
+  "pt": {
+   "title": "Corujões",
+   "desc": "As luzes se apagam. Quais janelas estavam acesas?"
+  },
+  "tr": {
+   "title": "Gece Kuşları",
+   "desc": "Işıklar söner. Hangi pencerelerde ışık vardı?"
+  }
+ },
+ "like-a-local": {
+  "en": {
+   "title": "Like a Local",
+   "desc": "Today in Italy, tomorrow in Brazil: say what people there would say first."
+  },
+  "es": {
+   "title": "Como uno de allí",
+   "desc": "Hoy en Italia, mañana en Brasil: di lo primero que diría la gente de allí."
+  },
+  "fr": {
+   "title": "Comme un local",
+   "desc": "Aujourd’hui en Italie, demain au Brésil : dis ce que les gens de là-bas diraient en premier."
+  },
+  "it": {
+   "title": "Come uno del posto",
+   "desc": "Oggi in Italia, domani in Brasile: di’ la prima cosa che direbbero lì."
+  },
+  "pt": {
+   "title": "Como quem é de lá",
+   "desc": "Hoje na Itália, amanhã no Brasil: diga o que as pessoas de lá diriam primeiro."
+  },
+  "tr": {
+   "title": "Yerlisi Gibi",
+   "desc": "Bugün İtalya’da, yarın Brezilya’da: oradakilerin ilk söyleyeceği şeyi söyle."
   }
  },
  "every-beat": {

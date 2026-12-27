@@ -19,10 +19,10 @@ test("one count per device per game per UTC day; the next UTC day counts again; 
   assert.deepEqual((await hit(e, g, d1)).json, { ok: true, counted: false }, "the same device again: not counted");
   assert.deepEqual((await hit(e, g, d1, { ip: freshIp() })).json, { ok: true, counted: false }, "another address, same device");
   assert.equal((await hit(e, g, d2, { cf: { country: "FR" } })).json.counted, true);
-  assert.equal((await hit(e, "lg-energy-es", d1)).json.counted, true, "Logicers' own games are counted the same way");
+  assert.equal((await hit(e, "lg-paint-es", d1)).json.counted, true, "Logicers' own games are counted the same way");
   let c = await get(e, "/api/counts?lang=es");
   assert.deepEqual(c.json.games[g], { t: 2, a: 2 });
-  assert.deepEqual(c.json.games["lg-energy-es"], { t: 1, a: 1 });
+  assert.deepEqual(c.json.games["lg-paint-es"], { t: 1, a: 1 });
   assert.deepEqual((await rows(e, "SELECT country, n FROM counts WHERE game = ? ORDER BY country", g)), [{ country: "FR", n: 1 }, { country: "IT", n: 1 }]);
   const seen = await rows(e, "SELECT * FROM seen");
   assert.equal(seen.length, 3);
@@ -129,7 +129,7 @@ test("add: every error key, the duplicate rule, the hidden field, the brakes and
     assert.equal((await addG(e, { url: u })).json.e, "here", u);
   }
   assert.deepEqual((await addG(e, { url: "https://game.example.com/es/juego?n=1", lang: "pt" })).json, { ok: true }, "another language: another game");
-  assert.equal((await addG(e, { url: "https://logicers.com/es/same-energy/" })).json.e, "here", "a Logicers game is already here");
+  assert.equal((await addG(e, { url: "https://logicers.com/es/paint-the-map/" })).json.e, "here", "a Logicers game is already here");
   const g = await one(e, "SELECT * FROM games WHERE lang = 'es' AND host = 'game.example.com'");
   assert.equal(g.status, "waiting"); assert.equal(g.source, "add"); assert.equal(g.slug, null); assert.equal(g.norm, "game.example.com/es/juego?n=1");
   const a = await one(e, "SELECT * FROM adds WHERE game = ?", g.id);
@@ -250,7 +250,7 @@ test("the read API: langs, games in row order, ids for Yours, counts", async () 
   assert.deepEqual(maps.json.games.map((g) => g.kind), ["maps", "maps"]);
   const pg = await get(e, "/api/es/games?n=3&from=3");
   assert.equal(pg.json.games.length, 3); assert.equal(pg.json.next, 6);
-  const ids = [all.json.games[4].id, "lg-energy-es", all.json.games[0].id, "lg-energy-en"];
+  const ids = [all.json.games[4].id, "lg-paint-es", all.json.games[0].id, "lg-paint-en"];
   const mine = await get(e, "/api/es/games?ids=" + ids.join(","));
   assert.deepEqual(mine.json.games.map((g) => g.id), ids.slice(0, 3), "in the order asked; another language's Logicers game is not this page's");
   assert.equal(mine.json.games[1].logicers, true); assert.equal(mine.json.games[1].page, null);
@@ -259,7 +259,7 @@ test("the read API: langs, games in row order, ids for Yours, counts", async () 
   assert.equal((await get(e, "/api/counts?lang=xx")).json.e, "bad");
   assert.equal((await get(e, "/api/what")).json.e, "not_found");
   const de = await get(e, "/api/counts?lang=de");
-  assert.ok(de.json.games["lg-energy-en"], "a language without Logicers counts the English row it shows");
+  assert.ok(de.json.games["lg-paint-en"], "a language without Logicers counts the English row it shows");
 });
 
 test("the dice's list: a language's games as [id, address], Logicers' own only where Logicers has the language, nothing hidden", async () => {
@@ -271,7 +271,7 @@ test("the dice's list: a language's games as [id, address], Logicers' own only w
   assert.equal(d.json.games.length, 19, "7 listed games and Logicers' 12 in Spanish");
   for (const g of d.json.games) { assert.equal(g.length, 2); assert.match(g[0], /^[a-z0-9-]{1,40}$/); assert.match(g[1], /^https:\/\//); }
   const ids = d.json.games.map((g) => g[0]);
-  assert.ok(ids.includes("lg-energy-es") && !ids.includes("lg-energy-en"), "Logicers' Spanish games, not its English ones");
+  assert.ok(ids.includes("lg-paint-es") && !ids.includes("lg-paint-en"), "Logicers' Spanish games, not its English ones");
   assert.deepEqual(ids, [...ids].sort(), "in id order, so the list is the same for everyone");
   assert.match(d.headers.get("Cache-Control"), /s-maxage=300/);
   const pl = (await get(e, "/api/pl/dice")).json.games;

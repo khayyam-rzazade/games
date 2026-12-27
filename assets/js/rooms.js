@@ -148,8 +148,6 @@
      played can see where everyone landed. The server shows a guess to nobody who has not sent
      that game themselves. */
   var TRACK = {                          /* how to read the viewer's own stored result */
-    hundred: { real: function (r) { return r.a; }, guess: function (r) { return r.g; } },
-    apart:   { real: function (r) { return r.a; }, guess: function (r) { return r.g; } },
     o24:     { real: function (r) { return r.g - r.y; }, guess: function (r) { return r.g; } },
     energy:  { real: function (r) { return r.g - r.y / 2; }, guess: function (r) { return r.g; } },
     every:   { real: function (r) {

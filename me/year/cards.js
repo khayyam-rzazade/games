@@ -18,9 +18,9 @@ const Y = () => globalThis.LogicersYear;
 /* the colour each game has on a card: the site's night colours (assets/css/logicers.css), the same on every phone */
 const GAME = {
   '100-of-us': '#7FA5FF', 'your-call': '#B99DFF', 'long-lost-cousin': '#FF8468', 'the-club': '#FF86BF', 'years-apart': '#D9A983',
-  'who-gets-what': '#35C95F', 'who-else': '#35C95F', 'every-beat': '#FF6687', 'out-of-24': '#12B2C6', 'same-energy': '#E08600',
+  'who-gets-what': '#35C95F', 'who-else': '#35C95F', 'paint-the-map': '#12B2C6', 'night-owls': '#FFB23E', 'like-a-local': '#FF6687', 'every-beat': '#FF6687', 'out-of-24': '#12B2C6', 'same-energy': '#E08600',
   altitude: '#A9C6DA', lookalike: '#4FD0EE', passport: '#D79AF0',
-  hundred: '#7FA5FF', call: '#B99DFF', cousin: '#FF8468', club: '#FF86BF', apart: '#D9A983', gets: '#35C95F', else: '#35C95F', every: '#FF6687', o24: '#12B2C6', energy: '#E08600'
+  hundred: '#7FA5FF', call: '#B99DFF', cousin: '#FF8468', club: '#FF86BF', apart: '#D9A983', gets: '#35C95F', else: '#35C95F', paint: '#12B2C6', owls: '#FFB23E', local: '#FF6687', every: '#FF6687', o24: '#12B2C6', energy: '#E08600'
 };
 const SPARE = ['#7FA5FF', '#3FE0C6', '#FFCB57', '#FF86BF', '#B99DFF', '#FF8468'];
 export function colourOf(id) {

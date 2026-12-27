@@ -417,28 +417,43 @@
   /* the words a stored result carries (t) are the language it was played in (l, from 30 Oct 2026): in another language they are left out rather than shown in the wrong one */
   function words(r) { return !r.l || !LG || r.l === LG.lang ? r.t : ""; }
   var GAMES = [
-    { id: "same-energy", key: "energy", name: T("game.energy.name"), href: "same-energy/", start: "2026-10-10",
-      pitch: T("game.energy.pitch"),
-      score: function (r) { return r.y; }, wins: "low",
-      ok: function (v) { return whole(v) && Math.abs(v) <= 120; },
-      done: function (r) { return !!r && num(r.g) && r.g >= 0 && r.g <= 60 && num(r.y) && typeof r.t === "string"; },
-      tier: function (r) { var a = Math.abs(r.y); return a === 0 ? 3 : a <= 2 ? 2 : a <= 4 ? 1 : 0; },
-      says: function (r) { return words(r); } },
-    { id: "100-of-us", key: "hundred", name: T("game.hundred.name"), href: "100-of-us/", start: "2026-10-03",
-      pitch: T("game.hundred.pitch"),
-      score: function (r) { return Math.abs(r.g - r.a); }, wins: "low",
+    { id: "who-else", key: "else", name: T("game.else.name"), href: "who-else/", start: "2026-12-26",
+      pitch: T("game.else.pitch"),
+      score: function (r) { return r.y; }, wins: "high",
       ok: function (v) { return whole(v) && v >= 0 && v <= 100; },
-      done: function (r) { return !!r && num(r.g) && num(r.a); },
-      tier: function (r) { var a = Math.abs(r.g - r.a); return a === 0 ? 3 : a <= 3 ? 2 : a <= 8 ? 1 : 0; },
-      says: function (r) { var gap = Math.abs(r.g - r.a); return gap === 0 ? T("says.spot_on") : T("says.off_by", { n: gap }); } },
-    { id: "your-call", key: "call", name: T("game.call.name"), href: "your-call/", start: "2026-10-03",
-      pitch: T("game.call.pitch"),
-      score: function (r) { return r.c === r.r ? 1 : 0; }, wins: "match",
-      ok: function (v) { return v === 0 || v === 1; },
-      done: function (r) { return !!r && num(r.c); },
-      tier: function (r) { return r.c === r.r ? 3 : 0; },
-      stampWords: { 3: T("stamp.same_call") }, tuck: false,      /* the stamp may never cover a choice's words */
-      says: function (r) { return r.c === r.r ? T("says.same_call") : T("says.different_call"); } },
+      done: function (r) { return !!r && whole(r.y) && r.y >= 0 && r.y <= 100 && Array.isArray(r.a); },
+      tier: function (r) { return r.y >= 80 ? 3 : r.y >= 60 ? 2 : r.y >= 35 ? 1 : 0; },
+      stampWords: elseWords(), noStamp: true, pts: true,      /* its last screen says the points in big letters: no stamp on the page, its words only on the card */
+      says: function (r) { return T("else.says", { n: r.y }); } },
+    { id: "paint-the-map", key: "paint", name: T("game.paint.name"), href: "paint-the-map/", start: "2026-12-28",
+      pitch: T("game.paint.pitch"),
+      score: function (r) { return r.y; }, wins: "high",
+      ok: function (v) { return whole(v) && v >= 0 && v <= 100; },
+      done: function (r) { return !!r && whole(r.y) && r.y >= 0 && r.y <= 100 && typeof r.c === "string"; },
+      tier: function (r) { return r.y >= 97 ? 3 : r.y >= 80 ? 2 : r.y >= 50 ? 1 : 0; }, stampWords: nightWords(), noStamp: true, pts: true,
+      says: function (r) { return T("else.says", { n: r.y }); } },
+    { id: "night-owls", key: "owls", name: T("game.owls.name"), href: "night-owls/", start: "2026-12-28",
+      pitch: T("game.owls.pitch"),
+      score: function (r) { return r.y; }, wins: "high",
+      ok: function (v) { return whole(v) && v >= 0 && v <= 100; },
+      done: function (r) { return !!r && whole(r.y) && r.y >= 0 && r.y <= 100 && num(r.n); },
+      tier: function (r) { return r.y >= 80 ? 3 : r.y >= 60 ? 2 : r.y >= 35 ? 1 : 0; }, stampWords: nightWords(), noStamp: true, pts: true,
+      says: function (r) { return T("else.says", { n: r.y }); } },
+    { id: "100-of-us", key: "hundred", name: T("game.hundred.name"), href: "100-of-us/", start: "2026-10-03",      /* five questions a day since 28 Dec 2026: { y: 0 to 100, q, g, p }; before, one: { g, a } */
+      pitch: T("game.hundred.pitch"),
+      score: function (r) { return Array.isArray(r.p) ? 100 - r.y : Math.abs(r.g - r.a); }, wins: "low",
+      ok: function (v) { return whole(v) && v >= 0 && v <= 100; },
+      done: function (r) { return !!r && (Array.isArray(r.p) ? whole(r.y) && r.y >= 0 && r.y <= 100 : num(r.g) && num(r.a)); },
+      tier: function (r) { if (Array.isArray(r.p)) return r.y >= 80 ? 3 : r.y >= 60 ? 2 : r.y >= 35 ? 1 : 0; var a = Math.abs(r.g - r.a); return a === 0 ? 3 : a <= 3 ? 2 : a <= 8 ? 1 : 0; },
+      stampWords: nightWords(), noStamp: true, pts: true,
+      says: function (r) { if (Array.isArray(r.p)) return T("else.says", { n: r.y }); var gap = Math.abs(r.g - r.a); return gap === 0 ? T("says.spot_on") : T("says.off_by", { n: gap }); } },
+    { id: "the-club", key: "club", name: T("game.club.name"), href: "the-club/", start: "2026-10-04",
+      pitch: T("game.club.pitch"),
+      score: function (r) { return r.r; }, wins: "high",
+      ok: function (v) { return whole(v) && v >= 0 && v <= 5; },
+      done: function (r) { return !!r && Array.isArray(r.c) && r.c.length === 5 && num(r.r) && r.r >= 0 && r.r <= 5; },
+      tier: function (r) { return r.r >= 5 ? 3 : r.r === 4 ? 2 : r.r === 3 ? 1 : 0; },
+      says: function (r) { return T("says.n_of_5", { n: r.r }); } },
     { id: "long-lost-cousin", key: "cousin", name: T("game.cousin.name"), href: "long-lost-cousin/", start: "2026-10-04",
       pitch: T("game.cousin.pitch"),
       score: function (r) { return r.r; }, wins: "low",
@@ -448,28 +463,43 @@
       tier: function (r) { return r.r === 0 ? 3 : r.r === 1 ? 2 : 0; },
       stampWords: { 3: T("stamp.found_it") },
       says: function (r) { return r.r === 0 ? T("says.found_it") : r.r === 1 ? T("says.one_branch") : T("says.two_branches"); } },
-    { id: "the-club", key: "club", name: T("game.club.name"), href: "the-club/", start: "2026-10-04",
-      pitch: T("game.club.pitch"),
-      score: function (r) { return r.r; }, wins: "high",
-      ok: function (v) { return whole(v) && v >= 0 && v <= 5; },
-      done: function (r) { return !!r && Array.isArray(r.c) && r.c.length === 5 && num(r.r) && r.r >= 0 && r.r <= 5; },
-      tier: function (r) { return r.r >= 5 ? 3 : r.r === 4 ? 2 : r.r === 3 ? 1 : 0; },
-      says: function (r) { return T("says.n_of_5", { n: r.r }); } },
-    { id: "years-apart", key: "apart", name: T("game.apart.name"), href: "years-apart/", start: "2026-10-05",
-      pitch: T("game.apart.pitch"),
-      score: function (r) { return r.y; }, wins: "low",
-      ok: function (v) { return num(v) && v >= 0 && v <= 9999999; },
-      done: function (r) { return !!r && num(r.g) && num(r.a) && num(r.y) && r.g >= 0 && r.g <= 1000 && r.y >= 0; },
-      tier: function (r) { var a = Math.abs(r.g - r.a); return a <= 5 ? 3 : a <= 40 ? 2 : a <= 120 ? 1 : 0; },
-      says: function (r) { return Math.abs(r.g - r.a) <= 5 ? T("says.spot_on") : r.y < 1 ? T("says.under_a_year") : T.n(Math.round(r.y), "says.off_by_years", { n: commas(r.y) }); } },
-    { id: "who-else", key: "else", name: T("game.else.name"), href: "who-else/", start: "2026-12-26",
-      pitch: T("game.else.pitch"),
+    { id: "your-call", key: "call", name: T("game.call.name"), href: "your-call/", start: "2026-10-03",
+      pitch: T("game.call.pitch"),
+      score: function (r) { return r.c === r.r ? 1 : 0; }, wins: "match",
+      ok: function (v) { return v === 0 || v === 1; },
+      done: function (r) { return !!r && num(r.c); },
+      tier: function (r) { return r.c === r.r ? 3 : 0; },
+      stampWords: { 3: T("stamp.same_call") }, tuck: false,      /* the stamp may never cover a choice's words */
+      says: function (r) { return r.c === r.r ? T("says.same_call") : T("says.different_call"); } },
+    { id: "like-a-local", key: "local", name: T("game.local.name"), href: "like-a-local/", start: "2026-12-28",
+      pitch: T("game.local.pitch"),
       score: function (r) { return r.y; }, wins: "high",
       ok: function (v) { return whole(v) && v >= 0 && v <= 100; },
       done: function (r) { return !!r && whole(r.y) && r.y >= 0 && r.y <= 100 && Array.isArray(r.a); },
-      tier: function (r) { return r.y >= 80 ? 3 : r.y >= 60 ? 2 : r.y >= 35 ? 1 : 0; },
-      stampWords: elseWords(), noStamp: true,      /* its last screen says the points in big letters: no stamp on the page, its words only on the card */
+      tier: function (r) { return r.y >= 80 ? 3 : r.y >= 60 ? 2 : r.y >= 35 ? 1 : 0; }, stampWords: nightWords(), noStamp: true, pts: true,
       says: function (r) { return T("else.says", { n: r.y }); } },
+    { id: "years-apart", key: "apart", name: T("game.apart.name"), href: "years-apart/", start: "2026-10-05",      /* five events a day since 28 Dec 2026: { y: 0 to 100, e, g, p, l }; before, one: { g, a, y years off } */
+      pitch: T("game.apart.pitch"),
+      score: function (r) { return Array.isArray(r.p) ? 100 - r.y : r.y; }, wins: "low",
+      ok: function (v) { return num(v) && v >= 0 && v <= 9999999; },
+      done: function (r) { return !!r && (Array.isArray(r.p) ? whole(r.y) && r.y >= 0 && r.y <= 100 : num(r.g) && num(r.a) && num(r.y) && r.g >= 0 && r.g <= 1000 && r.y >= 0); },
+      tier: function (r) { if (Array.isArray(r.p)) return r.y >= 80 ? 3 : r.y >= 60 ? 2 : r.y >= 35 ? 1 : 0; var a = Math.abs(r.g - r.a); return a <= 5 ? 3 : a <= 40 ? 2 : a <= 120 ? 1 : 0; },
+      stampWords: nightWords(), noStamp: true, pts: true,
+      says: function (r) { if (Array.isArray(r.p)) return T("else.says", { n: r.y }); return Math.abs(r.g - r.a) <= 5 ? T("says.spot_on") : r.y < 1 ? T("says.under_a_year") : T.n(Math.round(r.y), "says.off_by_years", { n: commas(r.y) }); } }
+  ];
+  function nightWords() { return { 0: T("night.st_0"), 1: T("night.st_1"), 2: T("night.st_2"), 3: T("night.st_3") }; }
+  function elseWords() { return { 0: T("else.st_0"), 1: T("else.st_1"), 2: T("else.st_2"), 3: T("else.st_3") }; }
+  /* Off the list since 26 Dec 2026 (Khayyam: a new game takes the place of the weakest): Who Gets What. Its page works for anyone with a link, and the days played there still
+     count in the site's streak and are shown where they were; nothing else reads this list. */
+  var RETIRED = [
+    /* and since 28 Dec 2026 Same Energy, Every Beat and Out of 24 (Khayyam: no great fit); Paint the Map, Night Owls and Like a Local came in their place */
+    { id: "same-energy", key: "energy", name: T("game.energy.name"), href: "same-energy/", start: "2026-10-10",
+      pitch: T("game.energy.pitch"),
+      score: function (r) { return r.y; }, wins: "low",
+      ok: function (v) { return whole(v) && Math.abs(v) <= 120; },
+      done: function (r) { return !!r && num(r.g) && r.g >= 0 && r.g <= 60 && num(r.y) && typeof r.t === "string"; },
+      tier: function (r) { var a = Math.abs(r.y); return a === 0 ? 3 : a <= 2 ? 2 : a <= 4 ? 1 : 0; },
+      says: function (r) { return words(r); } },
     { id: "every-beat", key: "every", name: T("game.every.name"), href: "every-beat/", start: "2026-10-09",
       pitch: T("game.every.pitch"),
       score: function (r) { return r.y; }, wins: "low",
@@ -483,12 +513,7 @@
       ok: function (v) { return whole(v) && (v === 0 || Math.abs(v) > 15) && Math.abs(v) <= 1440; },
       done: function (r) { return !!r && num(r.g) && r.g >= 0 && r.g <= 1440 && num(r.y) && typeof r.t === "string"; },
       tier: function (r) { var a = Math.abs(r.y); return a === 0 ? 3 : a <= 45 ? 2 : a <= 120 ? 1 : 0; },
-      says: function (r) { return words(r); } }
-  ];
-  function elseWords() { return { 0: T("else.st_0"), 1: T("else.st_1"), 2: T("else.st_2"), 3: T("else.st_3") }; }
-  /* Off the list since 26 Dec 2026 (Khayyam: a new game takes the place of the weakest): Who Gets What. Its page works for anyone with a link, and the days played there still
-     count in the site's streak and are shown where they were; nothing else reads this list. */
-  var RETIRED = [
+      says: function (r) { return words(r); } },
     { id: "who-gets-what", key: "gets", name: T("game.gets.name"), href: "who-gets-what/", start: "2026-10-08",
       pitch: T("game.gets.pitch"),
       score: function (r) { return r.y; }, wins: "low",
@@ -507,7 +532,7 @@
       g.pitch = T("game." + g.key + ".pitch");
       if (g.id === "your-call") g.stampWords = { 3: T("stamp.same_call") };
       if (g.id === "long-lost-cousin") g.stampWords = { 3: T("stamp.found_it") };
-      if (g.id === "who-else") g.stampWords = elseWords();
+      if (g.id === "who-else") g.stampWords = elseWords(); else if (g.pts) g.stampWords = nightWords();
     });
   }
 
@@ -988,6 +1013,9 @@
     club: '<circle cx="7" cy="7" r="4.4"/><circle cx="7" cy="7" r="1" fill="currentColor" stroke="none"/>',
     apart: '<circle cx="7" cy="7" r="4.4"/><path d="M7 4.6V7l1.9 1.2"/>',
     "else": '<path d="M3 4h.01M7 4h.01M11 4h.01M5 7h.01M11 7h.01M3 10h.01M11 10h.01" stroke-width="2.2"/><circle cx="7.6" cy="8.6" r="1.9" fill="currentColor"/>',
+    paint: '<path d="M2.5 4l4-1.5v3.7L3 7.5zM8 2.7l3.5.8v4L8 7zM3 9l3.5-1v3.5L3.5 11.5zM8 8.5l3.5.5-.8 2.5L8 11.5z" fill="currentColor" stroke="none"/>',
+    owls: '<circle cx="4.6" cy="6.6" r="2.3"/><circle cx="9.4" cy="6.6" r="2.3"/><path d="M7 9.2v1.600"/>',
+    local: '<path d="M2.5 3h9v6H7l-2.5 2.5V9h-2z"/>',
     every: '<path d="M1.8 7h2.6L6 4l2 6 1.5-3h2.7"/>',
     o24: '<circle cx="7" cy="7" r="2.2"/><path d="M7 1.8v1.4M7 10.8v1.4M1.8 7h1.4M10.8 7h1.4"/>',
     altitude: '<path d="M1.8 11l3.6-6.2L8 9l1.4-2 2.8 4z"/>',
@@ -1015,10 +1043,10 @@
      ------------------------------------------------------------------ */
   /* the versions of the files this script asks for by itself: r/site-workshop/stamp.py writes them, never by hand */
   var FILES = {
-    "assets/js/wall.js": "c28c81d4b1",
-    "assets/js/twelve.js": "df9b4d668d",
-    "assets/js/points.js": "2cc2493e5f",
-    "assets/js/world.js": "9e114a39c1",
+    "assets/js/wall.js": "649c23b04e",
+    "assets/js/twelve.js": "fe26c9de0c",
+    "assets/js/points.js": "e398b6306e",
+    "assets/js/world.js": "0234cc52d6",
     "assets/js/said.js": "5d6cde48e4"
   };
   var asked = {};
@@ -1561,9 +1589,9 @@
       var pick = function () {
         var D = window.TURNSOUT_DATA && window.TURNSOUT_DATA[HUND], list = D && (D.questions || D.puzzles);
         if (!list || !list.length) return "";
-        var mine = window.LG_PUZZLES && window.LG_PUZZLES[HUND] && window.LG_PUZZLES[HUND][day];
+        var at = (day < 87 ? day - 1 : 86 + (day - 87) * 5) % list.length, q = list[at];             /* five questions a day since day 87 (100-of-us.js, FIVE) */
+        var mine = window.LG_PUZZLES && window.LG_PUZZLES[HUND] && window.LG_PUZZLES[HUND][at + 1];
         if (mine && typeof mine.q === "string" && mine.q) return mine.q;
-        var q = list[(day - 1) % list.length];
         return lang === "en" && q && typeof q.q === "string" ? q.q : "";
       };
       var load = function (src, then) {
@@ -2030,7 +2058,7 @@
   }
   /* each game's colour on the picture, the same as the light colours in logicers.css */
   var PIC = { hundred: "#2D4FC4", call: "#6A45CC", cousin: "#CF4327", club: "#BE3A82", apart: "#7A5034",
-              "else": "#005E16", every: "#C40045", o24: "#0A5666", energy: "#A55200" };
+              "else": "#005E16", paint: "#0A5666", owls: "#A55200", local: "#C40045", every: "#C40045", o24: "#0A5666", energy: "#A55200" };
   function rrect(c, x, y, w, h, r) {
     c.beginPath();
     c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r);

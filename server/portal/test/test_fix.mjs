@@ -224,9 +224,9 @@ test("F7. Logicers' own: their one line, as Logicers says it in each language; t
   await e.DB.prepare("UPDATE games SET line = '' WHERE source = 'logicers'").run();
   await syncLogicers(e);
   assert.equal((await one(e, "SELECT line FROM games WHERE id = 'lg-club-es'")).line, LG_LINES.es.club);
-  const ins = (await get(e, "/es/g/lg-energy/play/")).text;
-  assert.match(ins, /<span class="in-coin is-lg"><svg class="in-lg"[^>]*><use href="[^"]*#lg-energy"><\/use><\/svg><\/span><span class="in-name-t">La misma energía/);
-  assert.match(ins, /<span class="in-wait-c t\d+ is-lg"><svg class="in-wait-lg"[^>]*><use href="[^"]*#lg-energy">/);
+  const ins = (await get(e, "/es/g/lg-paint/play/")).text;
+  assert.match(ins, /<span class="in-coin is-lg"><svg class="in-lg"[^>]*><use href="[^"]*#lg-paint"><\/use><\/svg><\/span><span class="in-name-t">Pinta el mapa/);
+  assert.match(ins, /<span class="in-wait-c t\d+ is-lg"><svg class="in-wait-lg"[^>]*><use href="[^"]*#lg-paint">/);
 });
 
 /* ==== F8 ==== */

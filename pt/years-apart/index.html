@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title data-s="apart.page_title">Anos de distância: um jogo diário sobre distâncias no tempo | Logicers</title>
+<title data-s="apart.page_title">Anos de distância: um jogo diário sobre quando as coisas aconteceram | Logicers</title>
 <link rel="canonical" href="https://logicers.com/pt/years-apart/">
 <link rel="alternate" hreflang="en" href="https://logicers.com/years-apart/">
 <link rel="alternate" hreflang="it" href="https://logicers.com/it/years-apart/">
@@ -14,7 +14,7 @@
 <link rel="alternate" hreflang="fr" href="https://logicers.com/fr/years-apart/">
 <link rel="alternate" hreflang="x-default" href="https://logicers.com/years-apart/">
 <link rel="alternate" type="application/json+oembed" href="https://by.logicers.com/oembed?url=https%3A%2F%2Flogicers.com%2Fpt%2Fyears-apart%2F&amp;format=json">
-<meta name="description" content="Dois acontecimentos reais e um terceiro que aconteceu entre eles. Deslize até onde você acha que ele cai e veja os anos e a distância de verdade." data-s-content="apart.page_desc">
+<meta name="description" content="Uma linha de um acontecimento antigo até outro mais recente, e mais cinco no meio. Arraste cada um até o ano em que você acha que aconteceu e veja os anos de verdade." data-s-content="apart.page_desc">
 <meta name="alldle-verify" content="Fp4zw6-nHYlCe9Jt7A9yd2mGkMpeVucS">
 <meta name="alldle-verify" content="IQCUUNgiDf4cmuD-1J4hBQUnkcdTouKB">
 <meta name="alldle-verify" content="OIvqAvl7Lhitf_wc1FK6Pddj1IL5a10l">
@@ -23,7 +23,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Logicers">
 <meta property="og:title" content="Anos de distância" data-s-content="game.apart.name">
-<meta property="og:description" content="Dois acontecimentos reais, um no meio. Em que ponto da linha ele cai?" data-s-content="apart.og_desc">
+<meta property="og:description" content="Cinco acontecimentos reais numa linha. Quando foi cada um?" data-s-content="apart.og_desc">
 <meta property="og:url" content="https://logicers.com/pt/years-apart/">
 <meta property="og:image" content="https://logicers.com/assets/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -36,12 +36,13 @@
 <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png?v=8975c19930">
 <link rel="manifest" href="../../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Logicers">
-<link rel="stylesheet" href="../../assets/css/logicers.css?v=1a99cff03c">
-<script src="../../assets/lang/pt.js?v=5235a502c3"></script>
-<script src="../../assets/js/lang.js?v=e83e17961b"></script>
-<link rel="stylesheet" href="../../years-apart/years-apart.css?v=e26677a0b1">
+<link rel="stylesheet" href="../../assets/css/logicers.css?v=9a1c8e4789">
+<script src="../../assets/lang/pt.js?v=76856bab88"></script>
+<script src="../../assets/js/lang.js?v=b8abd49a1f"></script>
+<link rel="stylesheet" href="../../who-else/who-else.css?v=c3d2f027fb">
+<link rel="stylesheet" href="../../assets/css/night-games.css?v=e61741cd5b">
 </head>
-<body class="game" data-g="apart">
+<body class="game we-page" data-g="apart" data-phase="load">
 
 <header class="bar">
   <a class="wordmark" href="../../pt/">Logicers</a>
@@ -52,59 +53,36 @@
   </div>
 </header>
 
-<main class="wrap play" id="app">
-  <p class="meta"><b data-s="game.apart.name">Anos de distância</b> <span id="day-label"></span></p>
-  <p class="notice" id="notice" hidden></p>
-  <h1 class="ya-q" id="question" data-s="apart.where_falls">Onde ele cai?</h1>
-
-  <section class="panel ya-mat" id="panel" aria-labelledby="question">
-    <div class="ya-ends">
-      <p class="ya-end" id="end-l"><small data-s="apart.from">De</small><span class="ya-end-t" id="left-t"></span><span class="ya-year" id="left-y" hidden></span></p>
-      <p class="ya-end r" id="end-r"><small data-s="apart.to">Até</small><span class="ya-end-t" id="right-t"></span><span class="ya-year" id="right-y" hidden></span></p>
-    </div>
-    <div class="ya-board" id="board">
-      <svg class="ya-ruler" id="ruler" aria-hidden="true" focusable="false"></svg>
-      <div class="ya-pin" id="pin" aria-hidden="true" hidden></div>
-      <svg class="ya-string" id="string" aria-hidden="true" focusable="false"><path id="string-path" d=""/></svg>
-      <div class="ya-cursor" id="cursor" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i aria-hidden="true"></i></div>
-      <div class="ya-tag" id="tag"><span class="ya-tag-t" id="tag-t"></span><span class="ya-tag-y" id="tag-y" hidden></span></div>
-    </div>
-    <div class="verdict ya-verdict" id="verdict" hidden>
-      <p class="offby" id="offby" aria-live="polite"></p>
+<main class="we" id="app" data-phase="load">
+  <section class="we-say" id="say" aria-live="polite" aria-busy="true">
+    <i id="verdict" hidden></i>
+    <p class="notice" id="notice" hidden></p>
+    <p class="we-over" id="over"></p>
+    <h1 id="head" data-s="game.apart.name">Anos de distância</h1>
+    <p class="we-line" id="line" data-s="game.apart.pitch">Cinco acontecimentos numa linha. Quando foi cada um?</p>
+    <p class="we-note" id="note" role="status"></p>
+    <div class="ng-row hu-b"><button class="ng-b solid" id="lock" type="button" data-s="hund.lock_in">Confirmar</button></div>
+    <label class="sr-only" for="range" data-s="apart.range_label">Quando aconteceu. Use as setas e depois o botão de confirmar.</label><input class="sr-only" id="range" type="range" min="0" max="1000" step="5" value="500">
+    <button class="we-go" id="go" type="button" data-s="site.play">Jogar</button>
+    <div class="we-acts" id="acts" hidden>
+      <button class="we-go" id="share" type="button" data-s="site.share">Compartilhar</button>
+      <a class="we-second" id="practice" href="../../pt/years-apart/" hidden data-s="site.practice">Treinar</a>
     </div>
   </section>
-
-  <p class="ya-hint" id="hint" data-s="apart.hint">Deslize pela régua até onde você acha que ele cai.</p>
-  <div class="actions reserve" id="guess-actions">
-    <button class="btn solid" id="btn-measure" type="button" data-s="apart.measure">Medir</button>
-  </div>
-
-  <section class="after" id="after" hidden>
-    <p class="friend" id="friend" hidden></p>
-    <p class="sentence" id="sentence"></p>
-    <ul class="ya-sources" id="sources" aria-label="Fontes" data-s-aria-label="apart.sources_aria"></ul>
-
-    <div class="actions">
-      <button class="btn solid" id="share" type="button" data-s="site.share">Compartilhar</button>
-      <button class="btn ghost" type="button" data-open="dlg-practice" data-s="site.practice">Treinar</button>
-    </div>
-
-    <p class="next" id="next"></p>
-  </section>
+  <section class="ng-field ya" id="field"><div class="ya-l"></div></section>
+  <section class="we-mine" id="mine" hidden><ul id="list"></ul><p class="next" id="next"></p></section>
 </main>
+<section class="wrap after we-after" id="after" hidden></section>
 
 <dialog id="dlg-help" aria-labelledby="help-title">
   <div class="sheet">
     <button class="chip round close" type="button" data-close aria-label="Fechar" data-s-aria-label="site.close">×</button>
     <h2 id="help-title" data-s="site.how_to_play">Como jogar</h2>
     <ol>
-      <li data-s="apart.help_1">Uma régua vai de um acontecimento real a outro: o mais antigo à esquerda, o mais recente à direita.</li>
-      <li data-s="apart.help_2">Um terceiro acontecimento aconteceu em algum ponto do meio. Deslize até onde você acha que ele cai e toque em Medir.</li>
-      <li data-s="apart.help_3">Os anos aparecem e você vê quantos anos de diferença teve.</li>
+      <li data-s="apart.help_1">A linha vai de um acontecimento antigo, em cima, até um mais recente, embaixo. Ela está em escala.</li>
+      <li data-s="apart.help_2">Arraste cada um dos cinco acontecimentos até o ano em que você acha que ele aconteceu. O ano acompanha o seu dedo.</li>
+      <li data-s="apart.help_3">Quanto mais perto, mais pontos: até 20 por acontecimento, 100 no total. Cada um fica na linha e ajuda no próximo.</li>
     </ol>
-    <p data-s="apart.help_daily">Uma linha por dia, a mesma para todo mundo. Uma nova chega à meia-noite.</p>
-    <h3 data-s="apart.help_years_h">Os anos</h3>
-    <p class="quiet" data-s="apart.help_years">Ficam escondidos até você medir. Um ano marcado como “cerca de” não é conhecido com exatidão; uma data assim só é usada quando quase não muda a resposta.</p>
     <h3 data-s="apart.help_dates_h">De onde vêm as datas</h3>
     <p class="quiet" data-s="apart.help_dates">Cada data é conferida em duas fontes, com link embaixo da resposta.</p>
     <h3 data-s="site.your_privacy">Sua privacidade</h3>
@@ -121,21 +99,10 @@
       <div class="stat"><b id="st-played">0</b><span data-s="site.days_played">dias jogados</span></div>
       <div class="stat"><b id="st-streak">0</b><span data-s="site.streak_now">sequência agora</span></div>
       <div class="stat"><b id="st-best">0</b><span data-s="site.best_streak">melhor sequência</span></div>
-      <div class="stat"><b id="st-avg">0%</b><span data-s="apart.avg_off">da linha de diferença, em média</span></div>
+      <div class="stat"><b id="st-avg">0</b><span data-s="else.avg">pontos, em média</span></div>
     </div>
-    <p class="album-empty" id="album-empty" data-s="apart.album_empty">Meça a linha de hoje para ganhar seu primeiro carimbo.</p>
+    <p class="album-empty" id="album-empty" data-s="apart.album_empty">Jogue a linha de hoje para ganhar seu primeiro carimbo.</p>
     <div class="album" id="album"></div>
-  </div>
-</dialog>
-
-<dialog id="dlg-practice" aria-labelledby="practice-title">
-  <div class="sheet">
-    <button class="chip round close" type="button" data-close aria-label="Fechar" data-s-aria-label="site.close">×</button>
-    <h2 id="practice-title" data-s="site.practice">Treinar</h2>
-    <p class="quiet" data-s="apart.practice_lede">A linha de ontem. O treino não conta para a sua sequência nem para o seu álbum.</p>
-    <p class="quiet" id="practice-empty" hidden data-s="site.practice_empty">Ainda não há nada para treinar. Volte amanhã.</p>
-    <ul class="days" id="practice-list"></ul>
-    <div class="actions" id="practice-back" hidden><a class="btn solid" href="../../pt/years-apart/" data-s="apart.back_today">Voltar para a linha de hoje</a></div>
   </div>
 </dialog>
 
@@ -144,7 +111,7 @@
     <button class="chip round close" type="button" data-close aria-label="Fechar" data-s-aria-label="site.close">×</button>
     <h2 id="share-title" data-s="site.share_title">Compartilhe seu resultado</h2>
     <p class="quiet" data-s="site.share_lede">Envie o link junto com a imagem, para seus amigos poderem tocar nele.</p>
-    <img class="shot" id="share-img" alt="Seu resultado em imagem. Ela mostra os três acontecimentos e quantos anos de diferença você teve, mas não onde cai o do meio." data-s-alt="apart.share_alt">
+    <img class="shot" id="share-img" alt="Seu resultado em uma imagem: seus pontos e a linha com seus cinco palpites. Nunca mostra os anos de verdade." data-s-alt="apart.share_alt">
     <div class="actions">
       <a class="btn solid" id="share-save" download="years-apart.png" data-s="share.save">Salvar imagem</a>
       <button class="btn ghost" id="share-copy" type="button" data-s="site.copy_link">Copiar link</button>
@@ -157,12 +124,14 @@
 
 <script src="../../years-apart/puzzles.js"></script>
 <script src="../../assets/lang/pt/years-apart.js?v=c33178da43"></script>
-<script src="../../assets/js/turnsout.js?v=e53af80f76"></script>
-<script src="../../assets/js/duel.js?v=b6e2ca6d86"></script>
-<script src="../../assets/js/rooms.js?v=3b25a23a77"></script>
-<script src="../../assets/js/points.js?v=2cc2493e5f"></script>
-<script src="../../assets/js/world.js?v=9e114a39c1"></script>
+<script src="../../years-apart/lines.js?v=9a1118e07f"></script>
+<script src="../../assets/js/turnsout.js?v=b3e9407720"></script>
+<script src="../../assets/js/duel.js?v=414206a225"></script>
+<script src="../../assets/js/rooms.js?v=ca632e0b56"></script>
+<script src="../../assets/js/points.js?v=e398b6306e"></script>
+<script src="../../assets/js/world.js?v=0234cc52d6"></script>
 <script src="../../assets/js/said.js?v=5d6cde48e4"></script>
-<script src="../../years-apart/years-apart.js?v=9a0854a753"></script>
+<script src="../../assets/js/night.js?v=dbe658fc71"></script>
+<script src="../../years-apart/years-apart.js?v=55415454d7"></script>
 </body>
 </html>
