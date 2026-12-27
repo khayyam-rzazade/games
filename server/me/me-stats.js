@@ -30,13 +30,13 @@
      base id for the word games (the live server keeps them per language, altitude-en ...; a day counts once). */
   var DAILY = [
     { id: "else", page: "who-else", start: "2026-12-26", name: "Who Else?" },
-    { id: "paint", page: "paint-the-map", start: "2026-12-28", name: "Paint the Map" },
-    { id: "owls", page: "night-owls", start: "2026-12-28", name: "Night Owls" },
+    { id: "paint", page: "paint-the-map", start: "2026-12-27", name: "Paint the Map" },
+    { id: "owls", page: "night-owls", start: "2026-12-27", name: "Night Owls" },
     { id: "hundred", page: "100-of-us", start: "2026-10-03", name: "100 of Us" },
     { id: "club", page: "the-club", start: "2026-10-04", name: "The Club" },
     { id: "cousin", page: "long-lost-cousin", start: "2026-10-04", name: "Long Lost Cousin" },
     { id: "call", page: "your-call", start: "2026-10-03", name: "Your Call" },
-    { id: "local", page: "like-a-local", start: "2026-12-28", name: "Like a Local" },
+    { id: "local", page: "like-a-local", start: "2026-12-27", name: "Like a Local" },
     { id: "apart", page: "years-apart", start: "2026-10-05", name: "Years Apart" },
     { id: "gets", page: "who-gets-what", start: "2026-10-08", name: "Who Gets What", old: true },
     { id: "energy", page: "same-energy", start: "2026-10-10", name: "Same Energy", old: true },
