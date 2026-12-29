@@ -43,9 +43,8 @@
   }
   function save() { N.keep({ st: st.slice(), s: S.s, h: S.h }); }
   function tap(i) {
-    if (N.at === "start") { begin(); return; }
     if (N.at !== "ask") return;
-    if (given[i]) { note.textContent = T("paint.given", { region: M.n[i] }); return; }
+    N.begun(); if (given[i]) { note.textContent = T("paint.given", { region: M.n[i] }); return; }
     if (st[i] === pick) st[i] = -1; else { st[i] = pick; S.s++; }
     paint(); save();
     note.textContent = clash(i) ? T("paint.touches") : M.n[i];
@@ -64,12 +63,11 @@
   }
   /* a hint: first a region painted wrong, then one whose neighbours already leave it a single colour, then any */
   function hint() {
-    if (N.at !== "ask") return; var all = st.map(function (v, i) { return i; }), wrong = all.filter(function (i) { return st[i] >= 0 && st[i] !== +D[1][i]; }), free = all.filter(function (i) { return st[i] < 0; });
+    if (N.at !== "ask") return; N.begun(); var all = st.map(function (v, i) { return i; }), wrong = all.filter(function (i) { return st[i] >= 0 && st[i] !== +D[1][i]; }), free = all.filter(function (i) { return st[i] < 0; });
     var sure = free.filter(function (i) { var s = {}; M.a[i].forEach(function (j) { if (st[j] >= 0) s[st[j]] = 1; }); return Object.keys(s).length === 3; }), i = wrong.concat(sure, free)[0];
     if (i === undefined) return; st[i] = +D[1][i]; S.h++; paint(); save(); note.textContent = M.n[i]; done();
   }
-  function begin() { N.phase("ask"); $("over").textContent = ""; $("head").textContent = country(D[0]); line.textContent = T("paint.rule"); line.classList.add("ng-keep"); note.textContent = ""; paint(); save(); }
-  $("go").addEventListener("click", function () { if (N.at === "start") begin(); });
+  function begin(first) { N.phase("ask"); $("over").textContent = ""; $("head").textContent = country(D[0]); line.textContent = T("paint.rule"); line.classList.add("ng-keep"); note.textContent = ""; paint(); if (!first) save(); }
   $("hint").addEventListener("click", hint);
   svg.addEventListener("click", function (e) {      // a finger beside a small region means the nearest one
     var i = P.indexOf(e.target); if (i >= 0) { tap(i); return; }
@@ -83,8 +81,8 @@
     var r = N.had, g = N.run(); M = m; D[2].forEach(function (i) { given[i] = 1; }); open = M.n.length - D[2].length;
     st = M.n.map(function (n, i) { return given[i] ? +D[1][i] : -1; }); build(); N.ready();
     if (r) { st = r.m.length === st.length ? r.m.split("").map(Number) : D[1].split("").map(Number); paint(); line.classList.add("ng-keep"); end(r, false); }
-    else if (g && Array.isArray(g.st) && g.st.length === st.length) { st = g.st; S.s = g.s | 0; S.h = g.h | 0; begin(); }
-    else { N.start({ note: "" }); paint(); }
+    else if (g && Array.isArray(g.st) && g.st.length === st.length) { st = g.st; S.s = g.s | 0; S.h = g.h | 0; N.begun(true); begin(); }
+    else begin(true);                                  // straight to the map (29 Dec 2026): one tap less
   }).catch(N.broken);
   window.PaintTheMap = { now: function () { return { at: N.at, st: st, s: S.s, h: S.h, open: open, day: N.day, c: D && D[0] }; }, answer: function () { return D[1]; }, tap: tap, pick: function (v) { pick = v; paint(); }, given: function () { return given; }, worth: worth, N: N };
 })();

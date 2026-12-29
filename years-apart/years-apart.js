@@ -63,7 +63,7 @@
     N.end(r, fresh, { line: T("apart.from_to", { a: EV[r.l[0]].y, b: EV[r.l[1]].y }), note: "", rows: r.e.map(function (k, i) { var s = (DATA.events[k].src || [])[0]; return { t: EV[k].t, s: EV[k].y, n: r.p[i], href: s && s.url, from: s && s.name }; }) });
   }
   lockB.addEventListener("click", lock);
-  go.addEventListener("click", function () { if (N.soon()) return; if (N.at === "start") ask(); else if (N.at === "seen") { if (S.i < 4) { S.i++; ask(); } else end(result(), true); } });
+  go.addEventListener("click", function () { if (N.soon()) return; if (N.at === "start") { N.begun(); ask(); } else if (N.at === "seen") { if (S.i < 4) { S.i++; if (S.i === 2) N.half(); ask(); } else end(result(), true); } });
   L = lineOf(N.day); N.ready(); var u = N.run(), r = N.had;
   if (r) end(r, false);
   else if (u && Array.isArray(u.g) && Array.isArray(u.p) && u.i >= 0 && u.i < 5) { S = { i: u.i, g: u.g, p: u.p }; if (S.p.length > S.i) seen(false); else ask(); }

@@ -111,7 +111,7 @@ window.NightGame = function (O) {
 
   /* ---------------- the page ---------------- */
   document.addEventListener("visibilitychange", function () {                 // a new day while the page is open, never in the middle of a game
-    if (document.visibilityState === "visible" && !practice && day === today && (N.at === "start" || N.at === "end") && Math.max(1, TO.dayNumber(G.start)) !== today && (!window.location.search || embed)) window.location.reload();
+    if (document.visibilityState === "visible" && !practice && day === today && (N.at === "start" || N.at === "end" || !begun) && Math.max(1, TO.dayNumber(G.start)) !== today && (!window.location.search || embed)) window.location.reload();
   });
   var had = slot(TO.game(O.id))[day], notice = $("notice");
   if (!valid(had)) had = null;
@@ -120,6 +120,11 @@ window.NightGame = function (O) {
   TO.wireDialogs(); TO.fixLocalLinks();
   function ready() { $("say").removeAttribute("aria-busy"); chip(); }
   function start(o) { phase("start"); over.textContent = T("site.day_n", { n: day }) + (practice ? T("site.practice_suffix") : ""); head.textContent = o && o.head || T("game." + G.key + ".name"); line.textContent = o && o.line || T("game." + G.key + ".pitch"); note.textContent = o && o.note || ""; go.textContent = T("site.play"); }
+
+  /* the first hand on today's game, and its middle: counted once each, so that it can be seen where people leave (29 Dec 2026) */
+  var begun = !!run(), marks = {};                    // a game going on after a reload has begun
+  function mark(name) { if (practice || had || marks[name]) return; marks[name] = 1; TO.count(O.id + "/" + name); }
+  N.begun = function (again) { if (!begun && !again) mark("started"); begun = true; }; N.half = function () { mark("half"); };
 
   var held = 0; N.hold = function () { held = Date.now(); }; N.soon = function () { return Date.now() - held < 380; };          // the button that comes up under the finger waits a moment
   N.G = G; N.T = T; N.LG = LG; N.TO = TO; N.$ = $; N.el = el; N.whole = whole; N.lang = LG.lang; N.today = today; N.day = day; N.practice = practice; N.friend = friend; N.had = had; N.embed = embed; N.still = still; N.app = app; N.r = had; N.at = "load";

@@ -43,7 +43,7 @@
     W[k].classList.add("no"); S.x++; lives(); if (S.x < LIVES) N.keep({ i: S.i, n: S.n - got, m: S.x, l: 1 }); if (window.navigator.vibrate) { try { window.navigator.vibrate(30); } catch (e) { /* no matter */ } }
     if (S.x >= LIVES) { busy = true; Object.keys(lit).forEach(function (j) { if (!W[j].classList.contains("on")) W[j].classList.add("was"); }); finish(1500); }
   }
-  function next() { busy = true; owl.setAttribute("data-eyes", "open"); line.textContent = T("owls.right"); if (S.i >= 7) finish(850); else wait = window.setTimeout(function () { S.i++; look(); }, 850); }
+  function next() { busy = true; owl.setAttribute("data-eyes", "open"); line.textContent = T("owls.right"); if (S.i >= 7) finish(850); else wait = window.setTimeout(function () { S.i++; if (S.i === 4) N.half(); look(); }, 850); }
   function finish(ms) {                               // kept at once: a reload gives no second try
     var r = { y: S.n >= ALL ? 100 - 2 * S.x : Math.min(99, Math.round(100 * S.n / ALL)), n: S.n, x: S.x, w: S.x >= LIVES ? S.i : 8 }; N.store(r); wait = window.setTimeout(function () { end(r, true); }, ms);
   }
@@ -52,7 +52,7 @@
     W.forEach(function (b) { b.disabled = true; }); line.classList.remove("no-t"); $("lives").hidden = true; owl.setAttribute("data-eyes", "open");
     N.end(r, fresh, { line: found(r), note: r.w > 7 ? T("owls.nights_all") : T("owls.nights", { n: r.w + 1 }) });
   }
-  $("go").addEventListener("click", function () { if (N.at === "start") look(); });
+  $("go").addEventListener("click", function () { if (N.at === "start") { N.begun(); look(); } });
   var g = N.run(); N.ready(); owl.setAttribute("data-eyes", "open");
   if (N.had) end(N.had, false);
   else if (g && g.i >= 0 && g.i < 8 && (g.m | 0) < LIVES) { S = { i: g.i | 0, n: g.n | 0, x: g.m | 0 }; look(!!g.l); }

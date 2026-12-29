@@ -439,7 +439,7 @@
       done: function (r) { return !!r && whole(r.y) && r.y >= 0 && r.y <= 100 && num(r.n); },
       tier: function (r) { return r.y >= 80 ? 3 : r.y >= 60 ? 2 : r.y >= 35 ? 1 : 0; }, stampWords: nightWords(), noStamp: true, pts: true,
       says: function (r) { return T("else.says", { n: r.y }); } },
-    { id: "100-of-us", key: "hundred", name: T("game.hundred.name"), href: "100-of-us/", start: "2026-10-03",      /* five questions a day since 28 Dec 2026: { y: 0 to 100, q, g, p }; before, one: { g, a } */
+    { id: "100-of-us", key: "hundred", name: T("game.hundred.name"), href: "100-of-us/", start: "2026-10-03",      /* three questions a day since 31 Dec 2026 (five on 28 to 30 Dec): { y: 0 to 100, q, g, p }; before, one: { g, a } */
       pitch: T("game.hundred.pitch"),
       score: function (r) { return Array.isArray(r.p) ? 100 - r.y : Math.abs(r.g - r.a); }, wins: "low",
       ok: function (v) { return whole(v) && v >= 0 && v <= 100; },
@@ -1075,11 +1075,17 @@
       return { id: w.id, key: w.key, name: T("game." + w.key + ".name") || w.name, pitch: T("game." + w.key + ".pitch"), href: w.href, word: true, done: wordDone(w), mins: w.mins };
     }));
   }
-  /* the first of the twelve not played yet; `not` = the id of a game that is not to be it */
+  /* The first of the twelve not played yet; `not` = the id of a game that is not to be it. While nothing is played it is the wall's first. Once one is, the quick games come
+     first (29 Dec 2026): most people arrive at 100 of Us from a list of games, and with a long game after it 49 in 100 went on, before the new games 79. */
+  var AFTER = ["hundred", "club", "cousin", "call", "owls", "else", "apart", "paint", "local"];
   function chainNext(list, not) {
-    for (var i = 0; i < list.length; i++) if (!list[i].done && list[i].id !== not) return list[i];
-    return null;
+    var left = list.filter(function (g) { return !g.done && g.id !== not; });
+    if (!not && left.length === list.length) return list[0];
+    for (var i = 0; i < AFTER.length; i++) for (var j = 0; j < left.length; j++) if (left[j].key === AFTER[i]) return left[j];
+    return left[0] || null;
   }
+  /* how long a game takes, as the button says it: a promise, so change it with the game (29 Dec 2026: until then it said 15 seconds for all) */
+  var TAKES = { cousin: "fin.about_15s", hundred: "fin.about_30s", club: "fin.about_30s", call: "fin.about_30s", owls: "site.one_min", apart: "site.one_min", "else": "site.two_min", paint: "site.two_min", local: "site.two_min" };
   function placeOf(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return i; return -1; }
   var before = null, fell = {};                       // what was played already when this page opened; the boxes that fell on this page
   function noteBefore() { try { before = {}; chain().forEach(function (g) { before[g.id] = g.done; }); } catch (e) { before = {}; } dayMark(); }
@@ -1166,7 +1172,7 @@
     a.setAttribute("data-g", next.key);
     a.insertAdjacentHTML("beforeend", PLAY);
     t.appendChild(el("span", "", label || T("end.next_game")));
-    t.appendChild(el("small", "", next.word ? T(next.mins === 2 ? "site.two_min" : "site.one_min") : T("fin.about_15s")));
+    t.appendChild(el("small", "", T(next.word ? (next.mins === 2 ? "site.two_min" : "site.one_min") : TAKES[next.key] || "site.one_min")));
     a.appendChild(t);
     a.addEventListener("click", function () { count_("onward-sheet/" + (next.word ? "word-" : "") + next.id); });
     return a;
@@ -1589,7 +1595,7 @@
       var pick = function () {
         var D = window.TURNSOUT_DATA && window.TURNSOUT_DATA[HUND], list = D && (D.questions || D.puzzles);
         if (!list || !list.length) return "";
-        var at = (day < 87 ? day - 1 : 86 + (day - 87) * 5) % list.length, q = list[at];             /* five questions a day since day 87 (100-of-us.js, FIVE) */
+        var at = (day < 87 ? day - 1 : 86 + (Math.min(day, 90) - 87) * 5 + Math.max(0, day - 90) * 3) % list.length, q = list[at];             /* five questions a day from day 87, three from day 90 (100-of-us.js, FIVE and THREE) */
         var mine = window.LG_PUZZLES && window.LG_PUZZLES[HUND] && window.LG_PUZZLES[HUND][at + 1];
         if (mine && typeof mine.q === "string" && mine.q) return mine.q;
         return lang === "en" && q && typeof q.q === "string" ? q.q : "";

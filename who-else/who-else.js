@@ -374,7 +374,7 @@
   });
   go.addEventListener("click", function () {
     if (Date.now() - answered < 350) return;          // the Enter that sent the answer is not the one that goes on
-    if (S.phase === "start") { S.i = 0; S.got = []; ask(); } else if (S.phase === "seen") { if (S.i < 4) { S.i++; ask(); } else end(true); }
+    if (S.phase === "start") { S.i = 0; S.got = []; if (!practice) TO.count("who-else/started"); ask(); } else if (S.phase === "seen") { if (S.i < 4) { S.i++; if (S.i === 2 && !practice) TO.count("who-else/half"); ask(); } else end(true); }
   });
   sky.addEventListener("click", function (e) {
     var b = e.target.closest ? e.target.closest(".ct") : null, c, l; if (!b || S.phase !== "seen") return; c = b.dataset.c;

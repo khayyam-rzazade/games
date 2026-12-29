@@ -29,27 +29,27 @@ export const OUR_GAMES = {
  "100-of-us": {
   "en": {
    "title": "100 of Us",
-   "desc": "Of 100 people in the world, how many…? Five questions a day."
+   "desc": "Of 100 people in the world, how many…? Three questions a day."
   },
   "es": {
    "title": "El mundo en 100",
-   "desc": "De 100 personas en el mundo, ¿cuántas…? Cinco preguntas al día."
+   "desc": "De 100 personas en el mundo, ¿cuántas…? Tres preguntas al día."
   },
   "fr": {
    "title": "Le monde en 100",
-   "desc": "Sur 100 personnes dans le monde, combien… ? Cinq questions par jour."
+   "desc": "Sur 100 personnes dans le monde, combien… ? Trois questions par jour."
   },
   "it": {
    "title": "100 di noi",
-   "desc": "Su 100 persone nel mondo, quante…? Cinque domande al giorno."
+   "desc": "Su 100 persone nel mondo, quante…? Tre domande al giorno."
   },
   "pt": {
    "title": "O mundo em 100",
-   "desc": "De cada 100 pessoas no mundo, quantas…? Cinco perguntas por dia."
+   "desc": "De cada 100 pessoas no mundo, quantas…? Três perguntas por dia."
   },
   "tr": {
    "title": "100 Kişi",
-   "desc": "Dünyadaki 100 kişiden kaçı…? Günde beş soru."
+   "desc": "Dünyadaki 100 kişiden kaçı…? Günde üç soru."
   }
  },
  "your-call": {
@@ -211,7 +211,7 @@ export const OUR_GAMES = {
  "paint-the-map": {
   "en": {
    "title": "Paint the Map",
-   "desc": "One real country a day, four colours. No two neighbours may match."
+   "desc": "One real country a day, four colours. Neighbours never share a colour."
   },
   "es": {
    "title": "Pinta el mapa",

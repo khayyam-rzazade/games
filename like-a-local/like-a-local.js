@@ -87,7 +87,7 @@
     note.textContent = T("else.not_on_list", { word: v }); word.classList.remove("no"); void word.offsetWidth; word.classList.add("no"); word.select();
   });
   $("skip").addEventListener("click", function () { if (own) sent(null); });
-  go.addEventListener("click", function () { if (Date.now() - answered < 350) return; if (N.at === "start") ask(); else if (N.at === "seen") { if (S.i < 4) { S.i++; ask(); } else me(); } });
+  go.addEventListener("click", function () { if (Date.now() - answered < 350) return; if (N.at === "start") { N.begun(); ask(); } else if (N.at === "seen") { if (S.i < 4) { S.i++; if (S.i === 2) N.half(); ask(); } else me(); } });
   function pad(n) { return ("00" + n).slice(-3); }
   N.twice(function () { return N.json("days/index.json").then(function (x) { return N.json("days/" + pad((N.day - 1) % Math.max(1, x.days | 0) + 1) + ".json"); }); }).then(function (d) {
     Q = { c: d.c, q: d.q.map(read), me: read(d.me) }; L = shape(d.c); N.ready(); var r = N.had, u = N.run();
