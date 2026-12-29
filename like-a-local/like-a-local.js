@@ -1,6 +1,7 @@
 /* Like a Local: each day you are in one of six countries; five questions; say what most people there would say first (27 Dec 2026).
    days/001.json ...: { day, c country, q: [{ id, t: { en ... }, a: [[id, name or { en ... }, [other spellings], how many in 100 there would say it first]] }], me: { id, t, a } };
-   days/index.json says how many there are, after the last the first comes again. Points of an answer: 20 times its number, over the number of that country's first answer.
+   days/index.json says how many there are, after the last the first comes again. Points of an answer: 20 times the root of (its number, over the number of that country's first answer):
+   a quarter as many people give 10 points, not 5 (28 Dec 2026: the first day's players had 28 of 100 on average).
    After the five comes one more, without points: what would you say first yourself? It is counted by country at the live server (Who Else?'s count, the question's id with "me-" before it):
    real first answers, for correcting the estimates of both games. Never who gave it.
    Kept (TurnsOut, "like-a-local"): results[day] = { y, a [answer ids], p [points], c country }, run = { i, a, p, e }, told = the last day whose own answer was sent. */
@@ -54,7 +55,7 @@
   }
   function answer(x) {
     if (N.at !== "ask" || own) return; window.clearInterval(tick); word.blur(); answered = Date.now();
-    var top = best(Q.q[S.i])[0].n; S.a[S.i] = x ? x.id : null; S.p[S.i] = x && x.n ? Math.max(1, Math.round(20 * x.n / top)) : 0;
+    var top = best(Q.q[S.i])[0].n; S.a[S.i] = x ? x.id : null; S.p[S.i] = x && x.n ? Math.max(1, Math.round(20 * Math.sqrt(x.n / top))) : 0;
     if (S.i === 4) store(); else save(); seen(true);
   }
   function seen(first) {

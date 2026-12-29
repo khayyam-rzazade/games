@@ -476,7 +476,7 @@
       score: function (r) { return r.y; }, wins: "high",
       ok: function (v) { return whole(v) && v >= 0 && v <= 100; },
       done: function (r) { return !!r && whole(r.y) && r.y >= 0 && r.y <= 100 && Array.isArray(r.a); },
-      tier: function (r) { return r.y >= 80 ? 3 : r.y >= 60 ? 2 : r.y >= 35 ? 1 : 0; }, stampWords: nightWords(), noStamp: true, pts: true,
+      tier: function (r) { return r.y >= 70 ? 3 : r.y >= 45 ? 2 : r.y >= 25 ? 1 : 0; }, stampWords: nightWords(), noStamp: true, pts: true,
       says: function (r) { return T("else.says", { n: r.y }); } },
     { id: "years-apart", key: "apart", name: T("game.apart.name"), href: "years-apart/", start: "2026-10-05",      /* five events a day since 28 Dec 2026: { y: 0 to 100, e, g, p, l }; before, one: { g, a, y years off } */
       pitch: T("game.apart.pitch"),

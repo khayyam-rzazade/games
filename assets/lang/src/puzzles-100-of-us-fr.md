@@ -2,7 +2,7 @@
 
 The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by day) were moved here on 29 October 2026 by claude/logicers-data/scripts/migrate_overlays.py, word for word, under the id of the puzzle each day played; nothing else changed. New puzzles go under their own heading, as in the English doc, with their id in the key. The doubts of the first batch stay in section U of claude/logicers-strings-fr.md.
 
-## The puzzles of 100 of Us (151 of 151 translated)
+## The puzzles of 100 of Us (375 of 375 translated)
 
 #### 1/151 · `live-india` · day 1 (3 Oct 2026), 152 (3 Mar 2027), 303 (1 Aug 2027), 454 (30 Dec 2027) … · every 151 days
 
@@ -909,6 +909,1352 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 - `p.100-of-us.home-internet-ken.q` — Sur 100 personnes au Kenya, combien utilisent Internet ?
 - `p.100-of-us.home-internet-ken.sentence` — Les 65 autres n’ont pas utilisé Internet au cours des trois derniers mois.
 - `p.100-of-us.home-internet-ken.stamp` — au Kenya utilisent Internet
+
+## The questions of 28 December 2026 (224 more)
+
+#### 152 · `health-diabetes-pak`
+
+- `p.100-of-us.health-diabetes-pak.q` — Sur 100 adultes au Pakistan, combien ont du diabète ?
+- `p.100-of-us.health-diabetes-pak.sentence` — Dans le monde entier, c’est environ 11.
+- `p.100-of-us.health-diabetes-pak.stamp` — adultes au Pakistan ont du diabète
+
+#### 153 · `school-degree-tur`
+
+- `p.100-of-us.school-degree-tur.q` — Sur 100 personnes de 25 ans ou plus en Turquie, combien ont un diplôme universitaire ?
+- `p.100-of-us.school-degree-tur.sentence` — Donc environ 76 n’en ont pas.
+- `p.100-of-us.school-degree-tur.stamp` — personnes de 25 ans ou plus en Turquie ont un diplôme universitaire
+
+#### 154 · `live-over-100-million`
+
+- `p.100-of-us.live-over-100-million.q` — Sur 100 personnes dans le monde, combien vivent dans un pays de plus de 100 millions d’habitants ?
+- `p.100-of-us.live-over-100-million.sentence` — Il n’y a que 16 pays de cette taille.
+- `p.100-of-us.live-over-100-million.stamp` — vivent dans un pays de plus de 100 millions d’habitants
+
+#### 155 · `work-women-active-ita`
+
+- `p.100-of-us.work-women-active-ita.q` — Sur 100 femmes en Italie, combien ont un emploi ou en cherchent un ?
+- `p.100-of-us.work-women-active-ita.sentence` — Les femmes de 15 ans ou plus. Dans le monde entier, c’est environ 49.
+- `p.100-of-us.work-women-active-ita.stamp` — femmes en Italie ont un emploi ou en cherchent un
+
+#### 156 · `home-big-city-usa`
+
+- `p.100-of-us.home-big-city-usa.q` — Sur 100 personnes aux États-Unis, combien vivent dans une ville de plus d’un million d’habitants ?
+- `p.100-of-us.home-big-city-usa.sentence` — La banlieue est comptée avec la ville.
+- `p.100-of-us.home-big-city-usa.stamp` — aux États-Unis vivent dans une ville de plus d’un million d’habitants
+
+#### 157 · `teach-primary-ind`
+
+- `p.100-of-us.teach-primary-ind.q` — Sur 100 enseignants à l’école primaire en Inde, combien sont des femmes ?
+- `p.100-of-us.teach-primary-ind.sentence` — Donc environ 41 sont des hommes.
+- `p.100-of-us.teach-primary-ind.stamp` — enseignants à l’école primaire en Inde sont des femmes
+
+#### 158 · `people-65-tha`
+
+- `p.100-of-us.people-65-tha.q` — Sur 100 personnes en Thaïlande, combien ont 65 ans ou plus ?
+- `p.100-of-us.people-65-tha.sentence` — Les 84 autres ont moins de 65 ans.
+- `p.100-of-us.people-65-tha.stamp` — en Thaïlande ont 65 ans ou plus
+
+#### 159 · `youth-neither-deu`
+
+- `p.100-of-us.youth-neither-deu.q` — Sur 100 jeunes en Allemagne, combien ne sont ni à l’école, ni au travail, ni en formation ?
+- `p.100-of-us.youth-neither-deu.sentence` — « Jeunes » veut dire de 15 à 24 ans.
+- `p.100-of-us.youth-neither-deu.stamp` — jeunes en Allemagne ne sont ni à l’école, ni au travail, ni en formation
+
+#### 160 · `work-industry-vnm`
+
+- `p.100-of-us.work-industry-vnm.q` — Sur 100 personnes qui travaillent au Vietnam, combien sont dans l’industrie, comme les usines et la construction ?
+- `p.100-of-us.work-industry-vnm.sentence` — L’industrie, c’est les mines, les usines, la construction, ainsi que la production d’énergie et d’eau.
+- `p.100-of-us.work-industry-vnm.stamp` — sont dans l’industrie au Vietnam
+
+#### 161 · `home-soap`
+
+- `p.100-of-us.home-soap.q` — Sur 100 personnes dans le monde, combien ont du savon et de l’eau à la maison pour se laver les mains ?
+- `p.100-of-us.home-soap.sentence` — Donc environ 22 n’en ont pas.
+- `p.100-of-us.home-soap.stamp` — dans le monde ont du savon et de l’eau à la maison
+
+#### 162 · `health-tobacco-men-ind`
+
+- `p.100-of-us.health-tobacco-men-ind.q` — Sur 100 hommes en Inde, combien consomment du tabac ?
+- `p.100-of-us.health-tobacco-men-ind.sentence` — Dans le monde entier, c’est environ 33.
+- `p.100-of-us.health-tobacco-men-ind.stamp` — hommes en Inde consomment du tabac
+
+#### 163 · `people-ministers-zaf`
+
+- `p.100-of-us.people-ministers-zaf.q` — Sur 100 ministres en Afrique du Sud, combien sont des femmes ?
+- `p.100-of-us.people-ministers-zaf.sentence` — Compté en 2025. Dans le monde entier, c’est environ 22.
+- `p.100-of-us.people-ministers-zaf.stamp` — ministres en Afrique du Sud sont des femmes
+
+#### 164 · `work-boss-ita`
+
+- `p.100-of-us.work-boss-ita.q` — Sur 100 entreprises en Italie, combien ont une femme à leur tête ?
+- `p.100-of-us.work-boss-ita.sentence` — Les entreprises d’au moins cinq salariés. Dans le monde entier, c’est environ 20.
+- `p.100-of-us.work-boss-ita.stamp` — entreprises en Italie ont une femme à leur tête
+
+#### 165 · `work-short-week-nld`
+
+- `p.100-of-us.work-short-week-nld.q` — Sur 100 personnes qui travaillent aux Pays-Bas, combien travaillent moins de 35 heures par semaine ?
+- `p.100-of-us.work-short-week-nld.sentence` — Les 38 autres travaillent 35 heures ou plus.
+- `p.100-of-us.work-short-week-nld.stamp` — travaillent moins de 35 heures par semaine aux Pays-Bas
+
+#### 166 · `work-women-active-irn`
+
+- `p.100-of-us.work-women-active-irn.q` — Sur 100 femmes en Iran, combien ont un emploi ou en cherchent un ?
+- `p.100-of-us.work-women-active-irn.sentence` — Les femmes de 15 ans ou plus. Dans le monde entier, c’est environ 49.
+- `p.100-of-us.work-women-active-irn.stamp` — femmes en Iran ont un emploi ou en cherchent un
+
+#### 167 · `people-children-cod`
+
+- `p.100-of-us.people-children-cod.q` — Sur 100 personnes en République démocratique du Congo, combien sont des enfants de moins de 15 ans ?
+- `p.100-of-us.people-children-cod.sentence` — On compte tout le monde, des nouveau-nés aux jeunes de 14 ans.
+- `p.100-of-us.people-children-cod.stamp` — en République démocratique du Congo sont des enfants de moins de 15 ans
+
+#### 168 · `teach-university-gha`
+
+- `p.100-of-us.teach-university-gha.q` — Sur 100 profs d’université au Ghana, combien sont des femmes ?
+- `p.100-of-us.teach-university-gha.sentence` — Donc environ 75 sont des hommes.
+- `p.100-of-us.teach-university-gha.stamp` — profs d’université au Ghana sont des femmes
+
+#### 169 · `people-65-mex`
+
+- `p.100-of-us.people-65-mex.q` — Sur 100 personnes au Mexique, combien ont 65 ans ou plus ?
+- `p.100-of-us.people-65-mex.sentence` — Les 91 autres ont moins de 65 ans.
+- `p.100-of-us.people-65-mex.stamp` — au Mexique ont 65 ans ou plus
+
+#### 170 · `home-city-pol`
+
+- `p.100-of-us.home-city-pol.q` — Sur 100 personnes en Pologne, combien vivent en ville ?
+- `p.100-of-us.home-city-pol.sentence` — Les 40 autres vivent à la campagne.
+- `p.100-of-us.home-city-pol.stamp` — en Pologne vivent en ville
+
+#### 171 · `people-parliament-tur`
+
+- `p.100-of-us.people-parliament-tur.q` — Sur 100 parlementaires en Turquie, combien sont des femmes ?
+- `p.100-of-us.people-parliament-tur.sentence` — Donc les hommes occupent environ 80 sièges sur 100 dans sa chambre basse ou unique.
+- `p.100-of-us.people-parliament-tur.stamp` — parlementaires en Turquie sont des femmes
+
+#### 172 · `teach-secondary-mex`
+
+- `p.100-of-us.teach-secondary-mex.q` — Sur 100 profs de collège et de lycée au Mexique, combien sont des femmes ?
+- `p.100-of-us.teach-secondary-mex.sentence` — Donc environ 46 sont des hommes.
+- `p.100-of-us.teach-secondary-mex.stamp` — profs de collège et de lycée au Mexique sont des femmes
+
+#### 173 · `work-women-usa`
+
+- `p.100-of-us.work-women-usa.q` — Sur 100 personnes actives aux États-Unis, combien sont des femmes ?
+- `p.100-of-us.work-women-usa.sentence` — La population active compte toutes les personnes qui ont un emploi ou en cherchent un.
+- `p.100-of-us.work-women-usa.stamp` — personnes actives aux États-Unis sont des femmes
+
+#### 174 · `people-born-abroad-sau`
+
+- `p.100-of-us.people-born-abroad-sau.q` — Sur 100 personnes en Arabie saoudite, combien sont nées dans un autre pays ?
+- `p.100-of-us.people-born-abroad-sau.sentence` — Dans le monde entier, c’est seulement environ 4.
+- `p.100-of-us.people-born-abroad-sau.stamp` — en Arabie saoudite sont nées dans un autre pays
+
+#### 175 · `home-largest-city-bra`
+
+- `p.100-of-us.home-largest-city-bra.q` — Sur 100 personnes qui vivent en ville au Brésil, combien vivent à São Paulo ?
+- `p.100-of-us.home-largest-city-bra.sentence` — La banlieue de São Paulo est comptée avec la ville.
+- `p.100-of-us.home-largest-city-bra.stamp` — citadins au Brésil vivent à São Paulo
+
+#### 176 · `teach-primary`
+
+- `p.100-of-us.teach-primary.q` — Sur 100 enseignants à l’école primaire dans le monde, combien sont des femmes ?
+- `p.100-of-us.teach-primary.sentence` — Donc environ 30 sont des hommes.
+- `p.100-of-us.teach-primary.stamp` — enseignants à l’école primaire dans le monde sont des femmes
+
+#### 177 · `money-account-ita`
+
+- `p.100-of-us.money-account-ita.q` — Sur 100 adultes en Italie, combien ont un compte en banque ou un compte d’argent mobile ?
+- `p.100-of-us.money-account-ita.sentence` — Un compte d’argent mobile se trouve sur un téléphone, sans besoin d’agence bancaire.
+- `p.100-of-us.money-account-ita.stamp` — adultes en Italie ont un compte en banque ou d’argent mobile
+
+#### 178 · `work-self-usa`
+
+- `p.100-of-us.work-self-usa.q` — Sur 100 personnes qui travaillent aux États-Unis, combien travaillent à leur compte ?
+- `p.100-of-us.work-self-usa.sentence` — Cela comprend les personnes qui aident dans un commerce ou une ferme de famille sans être payées.
+- `p.100-of-us.work-self-usa.stamp` — travaillent à leur compte aux États-Unis
+
+#### 179 · `health-tobacco-men-chn`
+
+- `p.100-of-us.health-tobacco-men-chn.q` — Sur 100 hommes en Chine, combien consomment du tabac ?
+- `p.100-of-us.health-tobacco-men-chn.sentence` — Dans le monde entier, c’est environ 33.
+- `p.100-of-us.health-tobacco-men-chn.stamp` — hommes en Chine consomment du tabac
+
+#### 180 · `people-ministers-mex`
+
+- `p.100-of-us.people-ministers-mex.q` — Sur 100 ministres au Mexique, combien sont des femmes ?
+- `p.100-of-us.people-ministers-mex.sentence` — Compté en 2025. Dans le monde entier, c’est environ 22.
+- `p.100-of-us.people-ministers-mex.stamp` — ministres au Mexique sont des femmes
+
+#### 181 · `live-south-of-sahara`
+
+- `p.100-of-us.live-south-of-sahara.q` — Sur 100 personnes dans le monde, combien vivent en Afrique au sud du Sahara ?
+- `p.100-of-us.live-south-of-sahara.sentence` — Le Nigeria est le pays le plus peuplé là-bas.
+- `p.100-of-us.live-south-of-sahara.stamp` — vivent en Afrique au sud du Sahara
+
+#### 182 · `people-children-kor`
+
+- `p.100-of-us.people-children-kor.q` — Sur 100 personnes en Corée du Sud, combien sont des enfants de moins de 15 ans ?
+- `p.100-of-us.people-children-kor.sentence` — On compte tout le monde, des nouveau-nés aux jeunes de 14 ans.
+- `p.100-of-us.people-children-kor.stamp` — en Corée du Sud sont des enfants de moins de 15 ans
+
+#### 183 · `work-women-tur`
+
+- `p.100-of-us.work-women-tur.q` — Sur 100 personnes actives en Turquie, combien sont des femmes ?
+- `p.100-of-us.work-women-tur.sentence` — La population active compte toutes les personnes qui ont un emploi ou en cherchent un.
+- `p.100-of-us.work-women-tur.stamp` — personnes actives en Turquie sont des femmes
+
+#### 184 · `work-boss-deu`
+
+- `p.100-of-us.work-boss-deu.q` — Sur 100 entreprises en Allemagne, combien ont une femme à leur tête ?
+- `p.100-of-us.work-boss-deu.sentence` — Les entreprises d’au moins cinq salariés. Dans le monde entier, c’est environ 20.
+- `p.100-of-us.work-boss-deu.stamp` — entreprises en Allemagne ont une femme à leur tête
+
+#### 185 · `teach-primary-ita`
+
+- `p.100-of-us.teach-primary-ita.q` — Sur 100 enseignants à l’école primaire en Italie, combien sont des femmes ?
+- `p.100-of-us.teach-primary-ita.sentence` — Donc environ 6 sont des hommes.
+- `p.100-of-us.teach-primary-ita.stamp` — enseignants à l’école primaire en Italie sont des femmes
+
+#### 186 · `home-cooking-lka`
+
+- `p.100-of-us.home-cooking-lka.q` — Sur 100 personnes au Sri Lanka, combien cuisinent avec un combustible propre, comme le gaz ou l’électricité ?
+- `p.100-of-us.home-cooking-lka.sentence` — Les 69 autres cuisinent avec des combustibles comme le bois, le charbon de bois ou le charbon.
+- `p.100-of-us.home-cooking-lka.stamp` — au Sri Lanka cuisinent avec un combustible propre
+
+#### 187 · `home-largest-city-fra`
+
+- `p.100-of-us.home-largest-city-fra.q` — Sur 100 personnes qui vivent en ville en France, combien vivent à Paris ?
+- `p.100-of-us.home-largest-city-fra.sentence` — La banlieue de Paris est comptée avec la ville.
+- `p.100-of-us.home-largest-city-fra.stamp` — citadins en France vivent à Paris
+
+#### 188 · `babies-china`
+
+- `p.100-of-us.babies-china.q` — Sur 100 bébés qui naissent dans le monde, combien naissent en Chine ?
+- `p.100-of-us.babies-china.sentence` — Environ 17 personnes sur 100 y vivent.
+- `p.100-of-us.babies-china.stamp` — bébés naissent en Chine
+
+#### 189 · `work-services-chn`
+
+- `p.100-of-us.work-services-chn.q` — Sur 100 personnes qui travaillent en Chine, combien sont dans les services, comme les magasins, les écoles et les bureaux ?
+- `p.100-of-us.work-services-chn.sentence` — Les services couvrent le commerce, les transports, les hôtels, l’enseignement, la santé et le travail de bureau.
+- `p.100-of-us.work-services-chn.stamp` — sont dans les services en Chine
+
+#### 190 · `money-830-ind`
+
+- `p.100-of-us.money-830-ind.q` — Sur 100 personnes en Inde, combien vivent avec moins de 8,30 dollars par jour ?
+- `p.100-of-us.money-830-ind.sentence` — Les dollars sont ajustés selon ce que l’argent permet d’acheter sur place.
+- `p.100-of-us.money-830-ind.stamp` — en Inde vivent avec moins de 8,30 dollars par jour
+
+#### 191 · `home-soap-nga`
+
+- `p.100-of-us.home-soap-nga.q` — Sur 100 personnes au Nigeria, combien ont du savon et de l’eau à la maison pour se laver les mains ?
+- `p.100-of-us.home-soap-nga.sentence` — Donc environ 69 n’en ont pas.
+- `p.100-of-us.home-soap-nga.stamp` — au Nigeria ont du savon et de l’eau à la maison
+
+#### 192 · `long-girls-jpn`
+
+- `p.100-of-us.long-girls-jpn.q` — Sur 100 filles nées aujourd’hui au Japon, combien vivront jusqu’à 65 ans ?
+- `p.100-of-us.long-girls-jpn.sentence` — Calculé avec les risques d’aujourd’hui. Dans le monde entier, c’est environ 83.
+- `p.100-of-us.long-girls-jpn.stamp` — filles nées au Japon vivront jusqu’à 65 ans
+
+#### 193 · `long-boys-rus`
+
+- `p.100-of-us.long-boys-rus.q` — Sur 100 garçons nés aujourd’hui en Russie, combien vivront jusqu’à 65 ans ?
+- `p.100-of-us.long-boys-rus.sentence` — Calculé avec les risques d’aujourd’hui. Dans le monde entier, c’est environ 74.
+- `p.100-of-us.long-boys-rus.stamp` — garçons nés en Russie vivront jusqu’à 65 ans
+
+#### 194 · `work-self-ind`
+
+- `p.100-of-us.work-self-ind.q` — Sur 100 personnes qui travaillent en Inde, combien travaillent à leur compte ?
+- `p.100-of-us.work-self-ind.sentence` — Cela comprend les personnes qui aident dans un commerce ou une ferme de famille sans être payées.
+- `p.100-of-us.work-self-ind.stamp` — travaillent à leur compte en Inde
+
+#### 195 · `live-monarchy`
+
+- `p.100-of-us.live-monarchy.q` — Sur 100 personnes dans le monde, combien vivent dans un pays avec un roi, une reine ou un autre monarque ?
+- `p.100-of-us.live-monarchy.sentence` — Le Japon a un empereur, et le Canada a le même roi que les Britanniques.
+- `p.100-of-us.live-monarchy.stamp` — vivent dans un pays avec un monarque
+
+#### 196 · `work-short-week-gbr`
+
+- `p.100-of-us.work-short-week-gbr.q` — Sur 100 personnes qui travaillent au Royaume-Uni, combien travaillent moins de 35 heures par semaine ?
+- `p.100-of-us.work-short-week-gbr.sentence` — Les 58 autres travaillent 35 heures ou plus.
+- `p.100-of-us.work-short-week-gbr.stamp` — travaillent moins de 35 heures par semaine au Royaume-Uni
+
+#### 197 · `health-tobacco-women`
+
+- `p.100-of-us.health-tobacco-women.q` — Sur 100 femmes dans le monde, combien consomment du tabac ?
+- `p.100-of-us.health-tobacco-women.sentence` — Cigarettes, chicha et tabac à chiquer comptent tous.
+- `p.100-of-us.health-tobacco-women.stamp` — femmes dans le monde consomment du tabac
+
+#### 198 · `home-largest-city-jpn`
+
+- `p.100-of-us.home-largest-city-jpn.q` — Sur 100 personnes qui vivent en ville au Japon, combien vivent à Tokyo ?
+- `p.100-of-us.home-largest-city-jpn.sentence` — La banlieue de Tokyo est comptée avec la ville.
+- `p.100-of-us.home-largest-city-jpn.stamp` — citadins au Japon vivent à Tokyo
+
+#### 199 · `teach-primary-tur`
+
+- `p.100-of-us.teach-primary-tur.q` — Sur 100 enseignants à l’école primaire en Turquie, combien sont des femmes ?
+- `p.100-of-us.teach-primary-tur.sentence` — Donc environ 34 sont des hommes.
+- `p.100-of-us.teach-primary-tur.stamp` — enseignants à l’école primaire en Turquie sont des femmes
+
+#### 200 · `home-city-lka`
+
+- `p.100-of-us.home-city-lka.q` — Sur 100 personnes au Sri Lanka, combien vivent en ville ?
+- `p.100-of-us.home-city-lka.sentence` — Les 80 autres vivent à la campagne.
+- `p.100-of-us.home-city-lka.stamp` — au Sri Lanka vivent en ville
+
+#### 201 · `school-degree-irl`
+
+- `p.100-of-us.school-degree-irl.q` — Sur 100 personnes de 25 ans ou plus en Irlande, combien ont un diplôme universitaire ?
+- `p.100-of-us.school-degree-irl.sentence` — Donc environ 58 n’en ont pas.
+- `p.100-of-us.school-degree-irl.stamp` — personnes de 25 ans ou plus en Irlande ont un diplôme universitaire
+
+#### 202 · `people-born-abroad-sgp`
+
+- `p.100-of-us.people-born-abroad-sgp.q` — Sur 100 personnes à Singapour, combien sont nées dans un autre pays ?
+- `p.100-of-us.people-born-abroad-sgp.sentence` — Dans le monde entier, c’est seulement environ 4.
+- `p.100-of-us.people-born-abroad-sgp.stamp` — à Singapour sont nées dans un autre pays
+
+#### 203 · `long-boys`
+
+- `p.100-of-us.long-boys.q` — Sur 100 garçons nés aujourd’hui dans le monde, combien vivront jusqu’à 65 ans ?
+- `p.100-of-us.long-boys.sentence` — Calculé avec les risques d’aujourd’hui à chaque âge.
+- `p.100-of-us.long-boys.stamp` — garçons nés dans le monde vivront jusqu’à 65 ans
+
+#### 204 · `work-women-active-isl`
+
+- `p.100-of-us.work-women-active-isl.q` — Sur 100 femmes en Islande, combien ont un emploi ou en cherchent un ?
+- `p.100-of-us.work-women-active-isl.sentence` — Les femmes de 15 ans ou plus. Dans le monde entier, c’est environ 49.
+- `p.100-of-us.work-women-active-isl.stamp` — femmes en Islande ont un emploi ou en cherchent un
+
+#### 205 · `work-industry-tur`
+
+- `p.100-of-us.work-industry-tur.q` — Sur 100 personnes qui travaillent en Turquie, combien sont dans l’industrie, comme les usines et la construction ?
+- `p.100-of-us.work-industry-tur.sentence` — L’industrie, c’est les mines, les usines, la construction, ainsi que la production d’énergie et d’eau.
+- `p.100-of-us.work-industry-tur.stamp` — sont dans l’industrie en Turquie
+
+#### 206 · `people-65-egy`
+
+- `p.100-of-us.people-65-egy.q` — Sur 100 personnes en Égypte, combien ont 65 ans ou plus ?
+- `p.100-of-us.people-65-egy.sentence` — Les 95 autres ont moins de 65 ans.
+- `p.100-of-us.people-65-egy.stamp` — en Égypte ont 65 ans ou plus
+
+#### 207 · `health-food-per`
+
+- `p.100-of-us.health-food-per.q` — Sur 100 personnes au Pérou, combien ne sont pas sûres d’avoir toujours assez de bonne nourriture ?
+- `p.100-of-us.health-food-per.sentence` — À un moment de l’année, l’argent a manqué pour ça.
+- `p.100-of-us.health-food-per.stamp` — au Pérou ne sont pas sûres d’avoir toujours assez de bonne nourriture
+
+#### 208 · `work-managers-phl`
+
+- `p.100-of-us.work-managers-phl.q` — Sur 100 managers aux Philippines, combien sont des femmes ?
+- `p.100-of-us.work-managers-phl.sentence` — On compte les chefs intermédiaires et les grands patrons.
+- `p.100-of-us.work-managers-phl.stamp` — managers aux Philippines sont des femmes
+
+#### 209 · `work-short-week-usa`
+
+- `p.100-of-us.work-short-week-usa.q` — Sur 100 personnes qui travaillent aux États-Unis, combien travaillent moins de 35 heures par semaine ?
+- `p.100-of-us.work-short-week-usa.sentence` — Les 73 autres travaillent 35 heures ou plus.
+- `p.100-of-us.work-short-week-usa.stamp` — travaillent moins de 35 heures par semaine aux États-Unis
+
+#### 210 · `teach-primary-chn`
+
+- `p.100-of-us.teach-primary-chn.q` — Sur 100 enseignants à l’école primaire en Chine, combien sont des femmes ?
+- `p.100-of-us.teach-primary-chn.sentence` — Donc environ 25 sont des hommes.
+- `p.100-of-us.teach-primary-chn.stamp` — enseignants à l’école primaire en Chine sont des femmes
+
+#### 211 · `people-children-tur`
+
+- `p.100-of-us.people-children-tur.q` — Sur 100 personnes en Turquie, combien sont des enfants de moins de 15 ans ?
+- `p.100-of-us.people-children-tur.sentence` — On compte tout le monde, des nouveau-nés aux jeunes de 14 ans.
+- `p.100-of-us.people-children-tur.stamp` — en Turquie sont des enfants de moins de 15 ans
+
+#### 212 · `live-three-biggest`
+
+- `p.100-of-us.live-three-biggest.q` — Sur 100 personnes dans le monde, combien vivent en Inde, en Chine ou aux États-Unis ?
+- `p.100-of-us.live-three-biggest.sentence` — Les trois pays les plus peuplés.
+- `p.100-of-us.live-three-biggest.stamp` — vivent en Inde, en Chine ou aux États-Unis
+
+#### 213 · `work-industry-gbr`
+
+- `p.100-of-us.work-industry-gbr.q` — Sur 100 personnes qui travaillent au Royaume-Uni, combien sont dans l’industrie, comme les usines et la construction ?
+- `p.100-of-us.work-industry-gbr.sentence` — L’industrie, c’est les mines, les usines, la construction, ainsi que la production d’énergie et d’eau.
+- `p.100-of-us.work-industry-gbr.stamp` — sont dans l’industrie au Royaume-Uni
+
+#### 214 · `home-largest-city-tur`
+
+- `p.100-of-us.home-largest-city-tur.q` — Sur 100 personnes qui vivent en ville en Turquie, combien vivent à Istanbul ?
+- `p.100-of-us.home-largest-city-tur.sentence` — La banlieue d’Istanbul est comptée avec la ville.
+- `p.100-of-us.home-largest-city-tur.stamp` — citadins en Turquie vivent à Istanbul
+
+#### 215 · `people-born-abroad-qat`
+
+- `p.100-of-us.people-born-abroad-qat.q` — Sur 100 personnes au Qatar, combien sont nées dans un autre pays ?
+- `p.100-of-us.people-born-abroad-qat.sentence` — Dans le monde entier, c’est seulement environ 4.
+- `p.100-of-us.people-born-abroad-qat.stamp` — au Qatar sont nées dans un autre pays
+
+#### 216 · `work-youth-jobless-swe`
+
+- `p.100-of-us.work-youth-jobless-swe.q` — Sur 100 jeunes en Suède qui veulent travailler, combien n’ont pas d’emploi ?
+- `p.100-of-us.work-youth-jobless-swe.sentence` — « Jeunes » veut dire de 15 à 24 ans. Dans le monde entier, c’est environ 13.
+- `p.100-of-us.work-youth-jobless-swe.stamp` — jeunes en Suède qui veulent travailler n’ont pas d’emploi
+
+#### 217 · `children-africa`
+
+- `p.100-of-us.children-africa.q` — Sur 100 enfants de moins de 15 ans dans le monde, combien vivent en Afrique ?
+- `p.100-of-us.children-africa.sentence` — Seules environ 19 personnes sur 100 y vivent.
+- `p.100-of-us.children-africa.stamp` — enfants de moins de 15 ans vivent en Afrique
+
+#### 218 · `health-tobacco-men-bra`
+
+- `p.100-of-us.health-tobacco-men-bra.q` — Sur 100 hommes au Brésil, combien consomment du tabac ?
+- `p.100-of-us.health-tobacco-men-bra.sentence` — Dans le monde entier, c’est environ 33.
+- `p.100-of-us.health-tobacco-men-bra.stamp` — hommes au Brésil consomment du tabac
+
+#### 219 · `long-boys-tur`
+
+- `p.100-of-us.long-boys-tur.q` — Sur 100 garçons nés aujourd’hui en Turquie, combien vivront jusqu’à 65 ans ?
+- `p.100-of-us.long-boys-tur.sentence` — Calculé avec les risques d’aujourd’hui. Dans le monde entier, c’est environ 74.
+- `p.100-of-us.long-boys-tur.stamp` — garçons nés en Turquie vivront jusqu’à 65 ans
+
+#### 220 · `work-self-ita`
+
+- `p.100-of-us.work-self-ita.q` — Sur 100 personnes qui travaillent en Italie, combien travaillent à leur compte ?
+- `p.100-of-us.work-self-ita.sentence` — Cela comprend les personnes qui aident dans un commerce ou une ferme de famille sans être payées.
+- `p.100-of-us.work-self-ita.stamp` — travaillent à leur compte en Italie
+
+#### 221 · `home-big-city`
+
+- `p.100-of-us.home-big-city.q` — Sur 100 personnes dans le monde, combien vivent dans une ville de plus d’un million d’habitants ?
+- `p.100-of-us.home-big-city.sentence` — La banlieue est comptée avec la ville.
+- `p.100-of-us.home-big-city.stamp` — dans le monde vivent dans une ville de plus d’un million d’habitants
+
+#### 222 · `school-finished-ita`
+
+- `p.100-of-us.school-finished-ita.q` — Sur 100 personnes de 25 ans ou plus en Italie, combien ont terminé le lycée ?
+- `p.100-of-us.school-finished-ita.sentence` — Le lycée, c’est l’école jusqu’à environ 18 ans.
+- `p.100-of-us.school-finished-ita.stamp` — personnes de 25 ans ou plus en Italie ont terminé le lycée
+
+#### 223 · `school-degree-fra`
+
+- `p.100-of-us.school-degree-fra.q` — Sur 100 personnes de 25 ans ou plus en France, combien ont un diplôme universitaire ?
+- `p.100-of-us.school-degree-fra.sentence` — Donc environ 75 n’en ont pas.
+- `p.100-of-us.school-degree-fra.stamp` — personnes de 25 ans ou plus en France ont un diplôme universitaire
+
+#### 224 · `death-illness-nga`
+
+- `p.100-of-us.death-illness-nga.q` — Sur 100 décès au Nigeria, combien viennent de maladies qui ne s’attrapent pas, comme les maladies du cœur ?
+- `p.100-of-us.death-illness-nga.sentence` — Dans le monde entier, c’est environ 74.
+- `p.100-of-us.death-illness-nga.stamp` — décès au Nigeria viennent de maladies qui ne s’attrapent pas
+
+#### 225 · `live-latin-america`
+
+- `p.100-of-us.live-latin-america.q` — Sur 100 personnes dans le monde, combien vivent en Amérique latine ou dans les Caraïbes ?
+- `p.100-of-us.live-latin-america.sentence` — Le Brésil est le plus peuplé là-bas, puis le Mexique.
+- `p.100-of-us.live-latin-america.stamp` — vivent en Amérique latine ou dans les Caraïbes
+
+#### 226 · `money-830-col`
+
+- `p.100-of-us.money-830-col.q` — Sur 100 personnes en Colombie, combien vivent avec moins de 8,30 dollars par jour ?
+- `p.100-of-us.money-830-col.sentence` — Les dollars sont ajustés selon ce que l’argent permet d’acheter sur place.
+- `p.100-of-us.money-830-col.stamp` — en Colombie vivent avec moins de 8,30 dollars par jour
+
+#### 227 · `health-tobacco-men-tur`
+
+- `p.100-of-us.health-tobacco-men-tur.q` — Sur 100 hommes en Turquie, combien consomment du tabac ?
+- `p.100-of-us.health-tobacco-men-tur.sentence` — Dans le monde entier, c’est environ 33.
+- `p.100-of-us.health-tobacco-men-tur.stamp` — hommes en Turquie consomment du tabac
+
+#### 228 · `people-born-abroad-usa`
+
+- `p.100-of-us.people-born-abroad-usa.q` — Sur 100 personnes aux États-Unis, combien sont nées dans un autre pays ?
+- `p.100-of-us.people-born-abroad-usa.sentence` — Dans le monde entier, c’est seulement environ 4.
+- `p.100-of-us.people-born-abroad-usa.stamp` — aux États-Unis sont nées dans un autre pays
+
+#### 229 · `old-china`
+
+- `p.100-of-us.old-china.q` — Sur 100 personnes de 65 ans ou plus dans le monde, combien vivent en Chine ?
+- `p.100-of-us.old-china.sentence` — Environ 17 personnes sur 100, tous âges confondus, y vivent.
+- `p.100-of-us.old-china.stamp` — personnes de 65 ans ou plus vivent en Chine
+
+#### 230 · `teach-primary-sen`
+
+- `p.100-of-us.teach-primary-sen.q` — Sur 100 enseignants à l’école primaire au Sénégal, combien sont des femmes ?
+- `p.100-of-us.teach-primary-sen.sentence` — Donc environ 64 sont des hommes.
+- `p.100-of-us.teach-primary-sen.stamp` — enseignants à l’école primaire au Sénégal sont des femmes
+
+#### 231 · `people-ministers-fin`
+
+- `p.100-of-us.people-ministers-fin.q` — Sur 100 ministres en Finlande, combien sont des femmes ?
+- `p.100-of-us.people-ministers-fin.sentence` — Compté en 2025. Dans le monde entier, c’est environ 22.
+- `p.100-of-us.people-ministers-fin.stamp` — ministres en Finlande sont des femmes
+
+#### 232 · `live-spanish`
+
+- `p.100-of-us.live-spanish.q` — Sur 100 personnes dans le monde, combien vivent dans un pays où l’espagnol est une langue officielle ?
+- `p.100-of-us.live-spanish.sentence` — Le Mexique est le plus peuplé de ces pays.
+- `p.100-of-us.live-spanish.stamp` — vivent là où l’espagnol est une langue officielle
+
+#### 233 · `work-women-active-tur`
+
+- `p.100-of-us.work-women-active-tur.q` — Sur 100 femmes en Turquie, combien ont un emploi ou en cherchent un ?
+- `p.100-of-us.work-women-active-tur.sentence` — Les femmes de 15 ans ou plus. Dans le monde entier, c’est environ 49.
+- `p.100-of-us.work-women-active-tur.stamp` — femmes en Turquie ont un emploi ou en cherchent un
+
+#### 234 · `money-account-phl`
+
+- `p.100-of-us.money-account-phl.q` — Sur 100 adultes aux Philippines, combien ont un compte en banque ou un compte d’argent mobile ?
+- `p.100-of-us.money-account-phl.sentence` — Un compte d’argent mobile se trouve sur un téléphone, sans besoin d’agence bancaire.
+- `p.100-of-us.money-account-phl.stamp` — adultes aux Philippines ont un compte en banque ou d’argent mobile
+
+#### 235 · `work-youth-jobless`
+
+- `p.100-of-us.work-youth-jobless.q` — Sur 100 jeunes dans le monde qui veulent travailler, combien n’ont pas d’emploi ?
+- `p.100-of-us.work-youth-jobless.sentence` — « Jeunes » veut dire de 15 à 24 ans.
+- `p.100-of-us.work-youth-jobless.stamp` — jeunes dans le monde qui veulent travailler n’ont pas d’emploi
+
+#### 236 · `school-degree-bra`
+
+- `p.100-of-us.school-degree-bra.q` — Sur 100 personnes de 25 ans ou plus au Brésil, combien ont un diplôme universitaire ?
+- `p.100-of-us.school-degree-bra.sentence` — Donc environ 83 n’en ont pas.
+- `p.100-of-us.school-degree-bra.stamp` — personnes de 25 ans ou plus au Brésil ont un diplôme universitaire
+
+#### 237 · `internet-china`
+
+- `p.100-of-us.internet-china.q` — Sur 100 personnes qui utilisent Internet dans le monde, combien vivent en Chine ?
+- `p.100-of-us.internet-china.sentence` — Aucun pays n’a plus d’internautes.
+- `p.100-of-us.internet-china.stamp` — internautes vivent en Chine
+
+#### 238 · `school-finished-usa`
+
+- `p.100-of-us.school-finished-usa.q` — Sur 100 personnes de 25 ans ou plus aux États-Unis, combien ont terminé le lycée ?
+- `p.100-of-us.school-finished-usa.sentence` — Le lycée, c’est l’école jusqu’à environ 18 ans.
+- `p.100-of-us.school-finished-usa.stamp` — personnes de 25 ans ou plus aux États-Unis ont terminé le lycée
+
+#### 239 · `long-girls-nga`
+
+- `p.100-of-us.long-girls-nga.q` — Sur 100 filles nées aujourd’hui au Nigeria, combien vivront jusqu’à 65 ans ?
+- `p.100-of-us.long-girls-nga.sentence` — Calculé avec les risques d’aujourd’hui. Dans le monde entier, c’est environ 83.
+- `p.100-of-us.long-girls-nga.stamp` — filles nées au Nigeria vivront jusqu’à 65 ans
+
+#### 240 · `dark-south-of-sahara`
+
+- `p.100-of-us.dark-south-of-sahara.q` — Sur 100 personnes sans électricité à la maison dans le monde, combien vivent en Afrique au sud du Sahara ?
+- `p.100-of-us.dark-south-of-sahara.sentence` — Seules environ 16 personnes sur 100 y vivent.
+- `p.100-of-us.dark-south-of-sahara.stamp` — personnes sans électricité vivent en Afrique au sud du Sahara
+
+#### 241 · `home-largest-city-per`
+
+- `p.100-of-us.home-largest-city-per.q` — Sur 100 personnes qui vivent en ville au Pérou, combien vivent à Lima ?
+- `p.100-of-us.home-largest-city-per.sentence` — La banlieue de Lima est comptée avec la ville.
+- `p.100-of-us.home-largest-city-per.stamp` — citadins au Pérou vivent à Lima
+
+#### 242 · `school-read-eth`
+
+- `p.100-of-us.school-read-eth.q` — Sur 100 adultes en Éthiopie, combien savent lire et écrire ?
+- `p.100-of-us.school-read-eth.sentence` — Ici, « adultes » veut dire toutes les personnes de 15 ans ou plus.
+- `p.100-of-us.school-read-eth.stamp` — adultes en Éthiopie savent lire et écrire
+
+#### 243 · `people-born-abroad-aus`
+
+- `p.100-of-us.people-born-abroad-aus.q` — Sur 100 personnes en Australie, combien sont nées dans un autre pays ?
+- `p.100-of-us.people-born-abroad-aus.sentence` — Dans le monde entier, c’est seulement environ 4.
+- `p.100-of-us.people-born-abroad-aus.stamp` — en Australie sont nées dans un autre pays
+
+#### 244 · `work-managers-jpn`
+
+- `p.100-of-us.work-managers-jpn.q` — Sur 100 managers au Japon, combien sont des femmes ?
+- `p.100-of-us.work-managers-jpn.sentence` — On compte les chefs intermédiaires et les grands patrons.
+- `p.100-of-us.work-managers-jpn.stamp` — managers au Japon sont des femmes
+
+#### 245 · `people-ministers-tur`
+
+- `p.100-of-us.people-ministers-tur.q` — Sur 100 ministres en Turquie, combien sont des femmes ?
+- `p.100-of-us.people-ministers-tur.sentence` — Compté en 2025. Dans le monde entier, c’est environ 22.
+- `p.100-of-us.people-ministers-tur.stamp` — ministres en Turquie sont des femmes
+
+#### 246 · `youth-neither-bra`
+
+- `p.100-of-us.youth-neither-bra.q` — Sur 100 jeunes au Brésil, combien ne sont ni à l’école, ni au travail, ni en formation ?
+- `p.100-of-us.youth-neither-bra.sentence` — « Jeunes » veut dire de 15 à 24 ans.
+- `p.100-of-us.youth-neither-bra.stamp` — jeunes au Brésil ne sont ni à l’école, ni au travail, ni en formation
+
+#### 247 · `home-internet-tur`
+
+- `p.100-of-us.home-internet-tur.q` — Sur 100 personnes en Turquie, combien utilisent Internet ?
+- `p.100-of-us.home-internet-tur.sentence` — Les 10 autres n’ont pas utilisé Internet au cours des trois derniers mois.
+- `p.100-of-us.home-internet-tur.stamp` — en Turquie utilisent Internet
+
+#### 248 · `money-830-bra`
+
+- `p.100-of-us.money-830-bra.q` — Sur 100 personnes au Brésil, combien vivent avec moins de 8,30 dollars par jour ?
+- `p.100-of-us.money-830-bra.sentence` — Les dollars sont ajustés selon ce que l’argent permet d’acheter sur place.
+- `p.100-of-us.money-830-bra.stamp` — au Brésil vivent avec moins de 8,30 dollars par jour
+
+#### 249 · `long-boys-usa`
+
+- `p.100-of-us.long-boys-usa.q` — Sur 100 garçons nés aujourd’hui aux États-Unis, combien vivront jusqu’à 65 ans ?
+- `p.100-of-us.long-boys-usa.sentence` — Calculé avec les risques d’aujourd’hui. Dans le monde entier, c’est environ 74.
+- `p.100-of-us.long-boys-usa.stamp` — garçons nés aux États-Unis vivront jusqu’à 65 ans
+
+#### 250 · `work-services-ind`
+
+- `p.100-of-us.work-services-ind.q` — Sur 100 personnes qui travaillent en Inde, combien sont dans les services, comme les magasins, les écoles et les bureaux ?
+- `p.100-of-us.work-services-ind.sentence` — Les services couvrent le commerce, les transports, les hôtels, l’enseignement, la santé et le travail de bureau.
+- `p.100-of-us.work-services-ind.stamp` — sont dans les services en Inde
+
+#### 251 · `work-farming-tha`
+
+- `p.100-of-us.work-farming-tha.q` — Sur 100 personnes qui travaillent en Thaïlande, combien travaillent dans l’agriculture ?
+- `p.100-of-us.work-farming-tha.sentence` — Ici, l’agriculture comprend aussi la sylviculture et la pêche.
+- `p.100-of-us.work-farming-tha.stamp` — travaillent dans l’agriculture en Thaïlande
+
+#### 252 · `work-managers-ita`
+
+- `p.100-of-us.work-managers-ita.q` — Sur 100 managers en Italie, combien sont des femmes ?
+- `p.100-of-us.work-managers-ita.sentence` — On compte les chefs intermédiaires et les grands patrons.
+- `p.100-of-us.work-managers-ita.stamp` — managers en Italie sont des femmes
+
+#### 253 · `work-short-week-deu`
+
+- `p.100-of-us.work-short-week-deu.q` — Sur 100 personnes qui travaillent en Allemagne, combien travaillent moins de 35 heures par semaine ?
+- `p.100-of-us.work-short-week-deu.sentence` — Les 56 autres travaillent 35 heures ou plus.
+- `p.100-of-us.work-short-week-deu.stamp` — travaillent moins de 35 heures par semaine en Allemagne
+
+#### 254 · `home-city-usa`
+
+- `p.100-of-us.home-city-usa.q` — Sur 100 personnes aux États-Unis, combien vivent en ville ?
+- `p.100-of-us.home-city-usa.sentence` — Les 20 autres vivent à la campagne.
+- `p.100-of-us.home-city-usa.stamp` — aux États-Unis vivent en ville
+
+#### 255 · `people-children-fra`
+
+- `p.100-of-us.people-children-fra.q` — Sur 100 personnes en France, combien sont des enfants de moins de 15 ans ?
+- `p.100-of-us.people-children-fra.sentence` — On compte tout le monde, des nouveau-nés aux jeunes de 14 ans.
+- `p.100-of-us.people-children-fra.stamp` — en France sont des enfants de moins de 15 ans
+
+#### 256 · `work-youth-jobless-zaf`
+
+- `p.100-of-us.work-youth-jobless-zaf.q` — Sur 100 jeunes en Afrique du Sud qui veulent travailler, combien n’ont pas d’emploi ?
+- `p.100-of-us.work-youth-jobless-zaf.sentence` — « Jeunes » veut dire de 15 à 24 ans. Dans le monde entier, c’est environ 13.
+- `p.100-of-us.work-youth-jobless-zaf.stamp` — jeunes en Afrique du Sud qui veulent travailler n’ont pas d’emploi
+
+#### 257 · `poor-south-of-sahara`
+
+- `p.100-of-us.poor-south-of-sahara.q` — Sur 100 personnes qui vivent avec moins de 3 dollars par jour dans le monde, combien vivent en Afrique au sud du Sahara ?
+- `p.100-of-us.poor-south-of-sahara.sentence` — Les dollars sont ajustés selon ce que l’argent permet d’acheter dans chaque pays.
+- `p.100-of-us.poor-south-of-sahara.stamp` — personnes avec moins de 3 dollars par jour vivent en Afrique au sud du Sahara
+
+#### 258 · `teach-university-gbr`
+
+- `p.100-of-us.teach-university-gbr.q` — Sur 100 profs d’université au Royaume-Uni, combien sont des femmes ?
+- `p.100-of-us.teach-university-gbr.sentence` — Donc environ 52 sont des hommes.
+- `p.100-of-us.teach-university-gbr.stamp` — profs d’université au Royaume-Uni sont des femmes
+
+#### 259 · `school-finished-tur`
+
+- `p.100-of-us.school-finished-tur.q` — Sur 100 personnes de 25 ans ou plus en Turquie, combien ont terminé le lycée ?
+- `p.100-of-us.school-finished-tur.sentence` — Le lycée, c’est l’école jusqu’à environ 18 ans.
+- `p.100-of-us.school-finished-tur.stamp` — personnes de 25 ans ou plus en Turquie ont terminé le lycée
+
+#### 260 · `home-big-city-ind`
+
+- `p.100-of-us.home-big-city-ind.q` — Sur 100 personnes en Inde, combien vivent dans une ville de plus d’un million d’habitants ?
+- `p.100-of-us.home-big-city-ind.sentence` — La banlieue est comptée avec la ville.
+- `p.100-of-us.home-big-city-ind.stamp` — en Inde vivent dans une ville de plus d’un million d’habitants
+
+#### 261 · `teach-secondary`
+
+- `p.100-of-us.teach-secondary.q` — Sur 100 profs de collège et de lycée dans le monde, combien sont des femmes ?
+- `p.100-of-us.teach-secondary.sentence` — Donc environ 44 sont des hommes.
+- `p.100-of-us.teach-secondary.stamp` — profs de collège et de lycée dans le monde sont des femmes
+
+#### 262 · `countryside-india`
+
+- `p.100-of-us.countryside-india.q` — Sur 100 personnes qui vivent à la campagne dans le monde, combien vivent en Inde ?
+- `p.100-of-us.countryside-india.sentence` — En Inde même, environ 64 personnes sur 100 vivent à la campagne.
+- `p.100-of-us.countryside-india.stamp` — personnes à la campagne vivent en Inde
+
+#### 263 · `home-soap-eth`
+
+- `p.100-of-us.home-soap-eth.q` — Sur 100 personnes en Éthiopie, combien ont du savon et de l’eau à la maison pour se laver les mains ?
+- `p.100-of-us.home-soap-eth.sentence` — Donc environ 94 n’en ont pas.
+- `p.100-of-us.home-soap-eth.stamp` — en Éthiopie ont du savon et de l’eau à la maison
+
+#### 264 · `health-food-ken`
+
+- `p.100-of-us.health-food-ken.q` — Sur 100 personnes au Kenya, combien ne sont pas sûres d’avoir toujours assez de bonne nourriture ?
+- `p.100-of-us.health-food-ken.sentence` — À un moment de l’année, l’argent a manqué pour ça.
+- `p.100-of-us.health-food-ken.stamp` — au Kenya ne sont pas sûres d’avoir toujours assez de bonne nourriture
+
+#### 265 · `work-farming-tur`
+
+- `p.100-of-us.work-farming-tur.q` — Sur 100 personnes qui travaillent en Turquie, combien travaillent dans l’agriculture ?
+- `p.100-of-us.work-farming-tur.sentence` — Ici, l’agriculture comprend aussi la sylviculture et la pêche.
+- `p.100-of-us.work-farming-tur.stamp` — travaillent dans l’agriculture en Turquie
+
+#### 266 · `health-tobacco-women-fra`
+
+- `p.100-of-us.health-tobacco-women-fra.q` — Sur 100 femmes en France, combien consomment du tabac ?
+- `p.100-of-us.health-tobacco-women-fra.sentence` — Dans le monde entier, c’est environ 7.
+- `p.100-of-us.health-tobacco-women-fra.stamp` — femmes en France consomment du tabac
+
+#### 267 · `live-no-coast`
+
+- `p.100-of-us.live-no-coast.q` — Sur 100 personnes dans le monde, combien vivent dans un pays sans accès à la mer ?
+- `p.100-of-us.live-no-coast.sentence` — L’Éthiopie est le plus peuplé de ces pays.
+- `p.100-of-us.live-no-coast.stamp` — vivent dans un pays sans accès à la mer
+
+#### 268 · `work-short-week-tur`
+
+- `p.100-of-us.work-short-week-tur.q` — Sur 100 personnes qui travaillent en Turquie, combien travaillent moins de 35 heures par semaine ?
+- `p.100-of-us.work-short-week-tur.sentence` — Les 76 autres travaillent 35 heures ou plus.
+- `p.100-of-us.work-short-week-tur.stamp` — travaillent moins de 35 heures par semaine en Turquie
+
+#### 269 · `home-largest-city-gbr`
+
+- `p.100-of-us.home-largest-city-gbr.q` — Sur 100 personnes qui vivent en ville au Royaume-Uni, combien vivent à Londres ?
+- `p.100-of-us.home-largest-city-gbr.sentence` — La banlieue de Londres est comptée avec la ville.
+- `p.100-of-us.home-largest-city-gbr.stamp` — citadins au Royaume-Uni vivent à Londres
+
+#### 270 · `home-internet-bgd`
+
+- `p.100-of-us.home-internet-bgd.q` — Sur 100 personnes au Bangladesh, combien utilisent Internet ?
+- `p.100-of-us.home-internet-bgd.sentence` — Les 47 autres n’ont pas utilisé Internet au cours des trois derniers mois.
+- `p.100-of-us.home-internet-bgd.stamp` — au Bangladesh utilisent Internet
+
+#### 271 · `work-managers-ind`
+
+- `p.100-of-us.work-managers-ind.q` — Sur 100 managers en Inde, combien sont des femmes ?
+- `p.100-of-us.work-managers-ind.sentence` — On compte les chefs intermédiaires et les grands patrons.
+- `p.100-of-us.work-managers-ind.stamp` — managers en Inde sont des femmes
+
+#### 272 · `health-food-usa`
+
+- `p.100-of-us.health-food-usa.q` — Sur 100 personnes aux États-Unis, combien ne sont pas sûres d’avoir toujours assez de bonne nourriture ?
+- `p.100-of-us.health-food-usa.sentence` — À un moment de l’année, l’argent a manqué pour ça.
+- `p.100-of-us.health-food-usa.stamp` — aux États-Unis ne sont pas sûres d’avoir toujours assez de bonne nourriture
+
+#### 273 · `home-city-ita`
+
+- `p.100-of-us.home-city-ita.q` — Sur 100 personnes en Italie, combien vivent en ville ?
+- `p.100-of-us.home-city-ita.sentence` — Les 30 autres vivent à la campagne.
+- `p.100-of-us.home-city-ita.stamp` — en Italie vivent en ville
+
+#### 274 · `health-diabetes-egy`
+
+- `p.100-of-us.health-diabetes-egy.q` — Sur 100 adultes en Égypte, combien ont du diabète ?
+- `p.100-of-us.health-diabetes-egy.sentence` — Dans le monde entier, c’est environ 11.
+- `p.100-of-us.health-diabetes-egy.stamp` — adultes en Égypte ont du diabète
+
+#### 275 · `school-finished-gbr`
+
+- `p.100-of-us.school-finished-gbr.q` — Sur 100 personnes de 25 ans ou plus au Royaume-Uni, combien ont terminé le lycée ?
+- `p.100-of-us.school-finished-gbr.sentence` — Le lycée, c’est l’école jusqu’à environ 18 ans.
+- `p.100-of-us.school-finished-gbr.stamp` — personnes de 25 ans ou plus au Royaume-Uni ont terminé le lycée
+
+#### 276 · `youth-neither-ind`
+
+- `p.100-of-us.youth-neither-ind.q` — Sur 100 jeunes en Inde, combien ne sont ni à l’école, ni au travail, ni en formation ?
+- `p.100-of-us.youth-neither-ind.sentence` — « Jeunes » veut dire de 15 à 24 ans.
+- `p.100-of-us.youth-neither-ind.stamp` — jeunes en Inde ne sont ni à l’école, ni au travail, ni en formation
+
+#### 277 · `work-managers-usa`
+
+- `p.100-of-us.work-managers-usa.q` — Sur 100 managers aux États-Unis, combien sont des femmes ?
+- `p.100-of-us.work-managers-usa.sentence` — On compte les chefs intermédiaires et les grands patrons.
+- `p.100-of-us.work-managers-usa.stamp` — managers aux États-Unis sont des femmes
+
+#### 278 · `home-big-city-tur`
+
+- `p.100-of-us.home-big-city-tur.q` — Sur 100 personnes en Turquie, combien vivent dans une ville de plus d’un million d’habitants ?
+- `p.100-of-us.home-big-city-tur.sentence` — La banlieue est comptée avec la ville.
+- `p.100-of-us.home-big-city-tur.stamp` — en Turquie vivent dans une ville de plus d’un million d’habitants
+
+#### 279 · `health-tobacco-men`
+
+- `p.100-of-us.health-tobacco-men.q` — Sur 100 hommes dans le monde, combien consomment du tabac ?
+- `p.100-of-us.health-tobacco-men.sentence` — Cigarettes, chicha et tabac à chiquer comptent tous.
+- `p.100-of-us.health-tobacco-men.stamp` — hommes dans le monde consomment du tabac
+
+#### 280 · `people-children-ita`
+
+- `p.100-of-us.people-children-ita.q` — Sur 100 personnes en Italie, combien sont des enfants de moins de 15 ans ?
+- `p.100-of-us.people-children-ita.sentence` — On compte tout le monde, des nouveau-nés aux jeunes de 14 ans.
+- `p.100-of-us.people-children-ita.stamp` — en Italie sont des enfants de moins de 15 ans
+
+#### 281 · `work-women-active-mdg`
+
+- `p.100-of-us.work-women-active-mdg.q` — Sur 100 femmes à Madagascar, combien ont un emploi ou en cherchent un ?
+- `p.100-of-us.work-women-active-mdg.sentence` — Les femmes de 15 ans ou plus. Dans le monde entier, c’est environ 49.
+- `p.100-of-us.work-women-active-mdg.stamp` — femmes à Madagascar ont un emploi ou en cherchent un
+
+#### 282 · `home-internet-ita`
+
+- `p.100-of-us.home-internet-ita.q` — Sur 100 personnes en Italie, combien utilisent Internet ?
+- `p.100-of-us.home-internet-ita.sentence` — Les 10 autres n’ont pas utilisé Internet au cours des trois derniers mois.
+- `p.100-of-us.home-internet-ita.stamp` — en Italie utilisent Internet
+
+#### 283 · `teach-university-phl`
+
+- `p.100-of-us.teach-university-phl.q` — Sur 100 profs d’université aux Philippines, combien sont des femmes ?
+- `p.100-of-us.teach-university-phl.sentence` — Donc environ 49 sont des hommes.
+- `p.100-of-us.teach-university-phl.stamp` — profs d’université aux Philippines sont des femmes
+
+#### 284 · `internet-india`
+
+- `p.100-of-us.internet-india.q` — Sur 100 personnes qui utilisent Internet dans le monde, combien vivent en Inde ?
+- `p.100-of-us.internet-india.sentence` — Seule la Chine compte plus d’internautes.
+- `p.100-of-us.internet-india.stamp` — internautes vivent en Inde
+
+#### 285 · `home-largest-city-tha`
+
+- `p.100-of-us.home-largest-city-tha.q` — Sur 100 personnes qui vivent en ville en Thaïlande, combien vivent à Bangkok ?
+- `p.100-of-us.home-largest-city-tha.sentence` — La banlieue de Bangkok est comptée avec la ville.
+- `p.100-of-us.home-largest-city-tha.stamp` — citadins en Thaïlande vivent à Bangkok
+
+#### 286 · `long-girls`
+
+- `p.100-of-us.long-girls.q` — Sur 100 filles nées aujourd’hui dans le monde, combien vivront jusqu’à 65 ans ?
+- `p.100-of-us.long-girls.sentence` — Calculé avec les risques d’aujourd’hui à chaque âge.
+- `p.100-of-us.long-girls.stamp` — filles nées dans le monde vivront jusqu’à 65 ans
+
+#### 287 · `babies-africa`
+
+- `p.100-of-us.babies-africa.q` — Sur 100 bébés qui naissent dans le monde, combien naissent en Afrique ?
+- `p.100-of-us.babies-africa.sentence` — Seules environ 19 personnes sur 100 y vivent.
+- `p.100-of-us.babies-africa.stamp` — bébés naissent en Afrique
+
+#### 288 · `money-830`
+
+- `p.100-of-us.money-830.q` — Sur 100 personnes dans le monde, combien vivent avec moins de 8,30 dollars par jour ?
+- `p.100-of-us.money-830.sentence` — Les dollars sont ajustés selon ce que l’argent permet d’acheter dans chaque pays.
+- `p.100-of-us.money-830.stamp` — dans le monde vivent avec moins de 8,30 dollars par jour
+
+#### 289 · `school-degree-ita`
+
+- `p.100-of-us.school-degree-ita.q` — Sur 100 personnes de 25 ans ou plus en Italie, combien ont un diplôme universitaire ?
+- `p.100-of-us.school-degree-ita.sentence` — Donc environ 82 n’en ont pas.
+- `p.100-of-us.school-degree-ita.stamp` — personnes de 25 ans ou plus en Italie ont un diplôme universitaire
+
+#### 290 · `home-big-city-aus`
+
+- `p.100-of-us.home-big-city-aus.q` — Sur 100 personnes en Australie, combien vivent dans une ville de plus d’un million d’habitants ?
+- `p.100-of-us.home-big-city-aus.sentence` — La banlieue est comptée avec la ville.
+- `p.100-of-us.home-big-city-aus.stamp` — en Australie vivent dans une ville de plus d’un million d’habitants
+
+#### 291 · `work-boss-bra`
+
+- `p.100-of-us.work-boss-bra.q` — Sur 100 entreprises au Brésil, combien ont une femme à leur tête ?
+- `p.100-of-us.work-boss-bra.sentence` — Les entreprises d’au moins cinq salariés. Dans le monde entier, c’est environ 20.
+- `p.100-of-us.work-boss-bra.stamp` — entreprises au Brésil ont une femme à leur tête
+
+#### 292 · `live-g7`
+
+- `p.100-of-us.live-g7.q` — Sur 100 personnes dans le monde, combien vivent dans un des pays du G7 ?
+- `p.100-of-us.live-g7.sentence` — Les États-Unis, le Canada, le Royaume-Uni, la France, l’Allemagne, l’Italie et le Japon.
+- `p.100-of-us.live-g7.stamp` — vivent dans un pays du G7
+
+#### 293 · `people-parliament-usa`
+
+- `p.100-of-us.people-parliament-usa.q` — Sur 100 parlementaires aux États-Unis, combien sont des femmes ?
+- `p.100-of-us.people-parliament-usa.sentence` — Donc les hommes occupent environ 71 sièges sur 100 dans sa chambre basse ou unique.
+- `p.100-of-us.people-parliament-usa.stamp` — parlementaires aux États-Unis sont des femmes
+
+#### 294 · `home-internet-phl`
+
+- `p.100-of-us.home-internet-phl.q` — Sur 100 personnes aux Philippines, combien utilisent Internet ?
+- `p.100-of-us.home-internet-phl.sentence` — Les 33 autres n’ont pas utilisé Internet au cours des trois derniers mois.
+- `p.100-of-us.home-internet-phl.stamp` — aux Philippines utilisent Internet
+
+#### 295 · `work-youth-jobless-esp`
+
+- `p.100-of-us.work-youth-jobless-esp.q` — Sur 100 jeunes en Espagne qui veulent travailler, combien n’ont pas d’emploi ?
+- `p.100-of-us.work-youth-jobless-esp.sentence` — « Jeunes » veut dire de 15 à 24 ans. Dans le monde entier, c’est environ 13.
+- `p.100-of-us.work-youth-jobless-esp.stamp` — jeunes en Espagne qui veulent travailler n’ont pas d’emploi
+
+#### 296 · `work-farming-pol`
+
+- `p.100-of-us.work-farming-pol.q` — Sur 100 personnes qui travaillent en Pologne, combien travaillent dans l’agriculture ?
+- `p.100-of-us.work-farming-pol.sentence` — Ici, l’agriculture comprend aussi la sylviculture et la pêche.
+- `p.100-of-us.work-farming-pol.stamp` — travaillent dans l’agriculture en Pologne
+
+#### 297 · `old-europe`
+
+- `p.100-of-us.old-europe.q` — Sur 100 personnes de 65 ans ou plus dans le monde, combien vivent en Europe ?
+- `p.100-of-us.old-europe.sentence` — Seules environ 9 personnes sur 100, tous âges confondus, y vivent.
+- `p.100-of-us.old-europe.stamp` — personnes de 65 ans ou plus vivent en Europe
+
+#### 298 · `people-born-abroad-swe`
+
+- `p.100-of-us.people-born-abroad-swe.q` — Sur 100 personnes en Suède, combien sont nées dans un autre pays ?
+- `p.100-of-us.people-born-abroad-swe.sentence` — Dans le monde entier, c’est seulement environ 4.
+- `p.100-of-us.people-born-abroad-swe.stamp` — en Suède sont nées dans un autre pays
+
+#### 299 · `death-injury-tur`
+
+- `p.100-of-us.death-injury-tur.q` — Sur 100 décès en Turquie, combien viennent d’une blessure, comme un accident de la route ou une chute ?
+- `p.100-of-us.death-injury-tur.sentence` — Dans le monde entier, c’est environ 8.
+- `p.100-of-us.death-injury-tur.stamp` — décès en Turquie viennent d’une blessure
+
+#### 300 · `school-read-tza`
+
+- `p.100-of-us.school-read-tza.q` — Sur 100 adultes en Tanzanie, combien savent lire et écrire ?
+- `p.100-of-us.school-read-tza.sentence` — Ici, « adultes » veut dire toutes les personnes de 15 ans ou plus.
+- `p.100-of-us.school-read-tza.stamp` — adultes en Tanzanie savent lire et écrire
+
+#### 301 · `work-women-active`
+
+- `p.100-of-us.work-women-active.q` — Sur 100 femmes dans le monde, combien ont un emploi ou en cherchent un ?
+- `p.100-of-us.work-women-active.sentence` — Les femmes de 15 ans ou plus. Pour les hommes, c’est environ 73.
+- `p.100-of-us.work-women-active.stamp` — femmes dans le monde ont un emploi ou en cherchent un
+
+#### 302 · `work-youth-jobless-deu`
+
+- `p.100-of-us.work-youth-jobless-deu.q` — Sur 100 jeunes en Allemagne qui veulent travailler, combien n’ont pas d’emploi ?
+- `p.100-of-us.work-youth-jobless-deu.sentence` — « Jeunes » veut dire de 15 à 24 ans. Dans le monde entier, c’est environ 13.
+- `p.100-of-us.work-youth-jobless-deu.stamp` — jeunes en Allemagne qui veulent travailler n’ont pas d’emploi
+
+#### 303 · `work-services-usa`
+
+- `p.100-of-us.work-services-usa.q` — Sur 100 personnes qui travaillent aux États-Unis, combien sont dans les services, comme les magasins, les écoles et les bureaux ?
+- `p.100-of-us.work-services-usa.sentence` — Les services couvrent le commerce, les transports, les hôtels, l’enseignement, la santé et le travail de bureau.
+- `p.100-of-us.work-services-usa.stamp` — sont dans les services aux États-Unis
+
+#### 304 · `city-china`
+
+- `p.100-of-us.city-china.q` — Sur 100 personnes qui vivent en ville dans le monde, combien vivent en Chine ?
+- `p.100-of-us.city-china.sentence` — Aucun pays n’a plus de citadins.
+- `p.100-of-us.city-china.stamp` — citadins vivent en Chine
+
+#### 305 · `school-degree-ind`
+
+- `p.100-of-us.school-degree-ind.q` — Sur 100 personnes de 25 ans ou plus en Inde, combien ont un diplôme universitaire ?
+- `p.100-of-us.school-degree-ind.sentence` — Donc environ 85 n’en ont pas.
+- `p.100-of-us.school-degree-ind.stamp` — personnes de 25 ans ou plus en Inde ont un diplôme universitaire
+
+#### 306 · `teach-secondary-rus`
+
+- `p.100-of-us.teach-secondary-rus.q` — Sur 100 profs de collège et de lycée en Russie, combien sont des femmes ?
+- `p.100-of-us.teach-secondary-rus.sentence` — Donc environ 15 sont des hommes.
+- `p.100-of-us.teach-secondary-rus.stamp` — profs de collège et de lycée en Russie sont des femmes
+
+#### 307 · `live-commonwealth`
+
+- `p.100-of-us.live-commonwealth.q` — Sur 100 personnes dans le monde, combien vivent dans un pays du Commonwealth ?
+- `p.100-of-us.live-commonwealth.sentence` — Il compte 56 pays, la plupart autrefois dirigés par les Britanniques. L’Inde est le plus grand.
+- `p.100-of-us.live-commonwealth.stamp` — vivent dans le Commonwealth
+
+#### 308 · `work-self-grc`
+
+- `p.100-of-us.work-self-grc.q` — Sur 100 personnes qui travaillent en Grèce, combien travaillent à leur compte ?
+- `p.100-of-us.work-self-grc.sentence` — Cela comprend les personnes qui aident dans un commerce ou une ferme de famille sans être payées.
+- `p.100-of-us.work-self-grc.stamp` — travaillent à leur compte en Grèce
+
+#### 309 · `teach-university-ita`
+
+- `p.100-of-us.teach-university-ita.q` — Sur 100 profs d’université en Italie, combien sont des femmes ?
+- `p.100-of-us.teach-university-ita.sentence` — Donc environ 60 sont des hommes.
+- `p.100-of-us.teach-university-ita.stamp` — profs d’université en Italie sont des femmes
+
+#### 310 · `long-girls-rus`
+
+- `p.100-of-us.long-girls-rus.q` — Sur 100 filles nées aujourd’hui en Russie, combien vivront jusqu’à 65 ans ?
+- `p.100-of-us.long-girls-rus.sentence` — Calculé avec les risques d’aujourd’hui. Dans le monde entier, c’est environ 83.
+- `p.100-of-us.long-girls-rus.stamp` — filles nées en Russie vivront jusqu’à 65 ans
+
+#### 311 · `work-boss-kor`
+
+- `p.100-of-us.work-boss-kor.q` — Sur 100 entreprises en Corée du Sud, combien ont une femme à leur tête ?
+- `p.100-of-us.work-boss-kor.sentence` — Les entreprises d’au moins cinq salariés. Dans le monde entier, c’est environ 20.
+- `p.100-of-us.work-boss-kor.stamp` — entreprises en Corée du Sud ont une femme à leur tête
+
+#### 312 · `work-women-active-ind`
+
+- `p.100-of-us.work-women-active-ind.q` — Sur 100 femmes en Inde, combien ont un emploi ou en cherchent un ?
+- `p.100-of-us.work-women-active-ind.sentence` — Les femmes de 15 ans ou plus. Dans le monde entier, c’est environ 49.
+- `p.100-of-us.work-women-active-ind.stamp` — femmes en Inde ont un emploi ou en cherchent un
+
+#### 313 · `school-read-sen`
+
+- `p.100-of-us.school-read-sen.q` — Sur 100 adultes au Sénégal, combien savent lire et écrire ?
+- `p.100-of-us.school-read-sen.sentence` — Ici, « adultes » veut dire toutes les personnes de 15 ans ou plus.
+- `p.100-of-us.school-read-sen.stamp` — adultes au Sénégal savent lire et écrire
+
+#### 314 · `death-illness-egy`
+
+- `p.100-of-us.death-illness-egy.q` — Sur 100 décès en Égypte, combien viennent de maladies qui ne s’attrapent pas, comme les maladies du cœur ?
+- `p.100-of-us.death-illness-egy.sentence` — Dans le monde entier, c’est environ 74.
+- `p.100-of-us.death-illness-egy.stamp` — décès en Égypte viennent de maladies qui ne s’attrapent pas
+
+#### 315 · `home-internet-cod`
+
+- `p.100-of-us.home-internet-cod.q` — Sur 100 personnes en République démocratique du Congo, combien utilisent Internet ?
+- `p.100-of-us.home-internet-cod.sentence` — Les 80 autres n’ont pas utilisé Internet au cours des trois derniers mois.
+- `p.100-of-us.home-internet-cod.stamp` — en République démocratique du Congo utilisent Internet
+
+#### 316 · `school-degree-usa`
+
+- `p.100-of-us.school-degree-usa.q` — Sur 100 personnes de 25 ans ou plus aux États-Unis, combien ont un diplôme universitaire ?
+- `p.100-of-us.school-degree-usa.sentence` — Donc environ 61 n’en ont pas.
+- `p.100-of-us.school-degree-usa.stamp` — personnes de 25 ans ou plus aux États-Unis ont un diplôme universitaire
+
+#### 317 · `health-tobacco-men-idn`
+
+- `p.100-of-us.health-tobacco-men-idn.q` — Sur 100 hommes en Indonésie, combien consomment du tabac ?
+- `p.100-of-us.health-tobacco-men-idn.sentence` — Dans le monde entier, c’est environ 33.
+- `p.100-of-us.health-tobacco-men-idn.stamp` — hommes en Indonésie consomment du tabac
+
+#### 318 · `home-largest-city-egy`
+
+- `p.100-of-us.home-largest-city-egy.q` — Sur 100 personnes qui vivent en ville en Égypte, combien vivent au Caire ?
+- `p.100-of-us.home-largest-city-egy.sentence` — La banlieue du Caire est comptée avec la ville.
+- `p.100-of-us.home-largest-city-egy.stamp` — citadins en Égypte vivent au Caire
+
+#### 319 · `live-mediterranean`
+
+- `p.100-of-us.live-mediterranean.q` — Sur 100 personnes dans le monde, combien vivent dans un pays au bord de la mer Méditerranée ?
+- `p.100-of-us.live-mediterranean.sentence` — L’Égypte, la Turquie et la France sont les plus peuplés de ces pays.
+- `p.100-of-us.live-mediterranean.stamp` — vivent dans un pays au bord de la Méditerranée
+
+#### 320 · `people-parliament-ita`
+
+- `p.100-of-us.people-parliament-ita.q` — Sur 100 parlementaires en Italie, combien sont des femmes ?
+- `p.100-of-us.people-parliament-ita.sentence` — Donc les hommes occupent environ 67 sièges sur 100 dans sa chambre basse ou unique.
+- `p.100-of-us.people-parliament-ita.stamp` — parlementaires en Italie sont des femmes
+
+#### 321 · `work-boss-tha`
+
+- `p.100-of-us.work-boss-tha.q` — Sur 100 entreprises en Thaïlande, combien ont une femme à leur tête ?
+- `p.100-of-us.work-boss-tha.sentence` — Les entreprises d’au moins cinq salariés. Dans le monde entier, c’est environ 20.
+- `p.100-of-us.work-boss-tha.stamp` — entreprises en Thaïlande ont une femme à leur tête
+
+#### 322 · `home-cooking-mex`
+
+- `p.100-of-us.home-cooking-mex.q` — Sur 100 personnes au Mexique, combien cuisinent avec un combustible propre, comme le gaz ou l’électricité ?
+- `p.100-of-us.home-cooking-mex.sentence` — Les 12 autres cuisinent avec des combustibles comme le bois, le charbon de bois ou le charbon.
+- `p.100-of-us.home-cooking-mex.stamp` — au Mexique cuisinent avec un combustible propre
+
+#### 323 · `people-65-grc`
+
+- `p.100-of-us.people-65-grc.q` — Sur 100 personnes en Grèce, combien ont 65 ans ou plus ?
+- `p.100-of-us.people-65-grc.sentence` — Les 76 autres ont moins de 65 ans.
+- `p.100-of-us.people-65-grc.stamp` — en Grèce ont 65 ans ou plus
+
+#### 324 · `health-diabetes`
+
+- `p.100-of-us.health-diabetes.q` — Sur 100 adultes dans le monde, combien ont du diabète ?
+- `p.100-of-us.health-diabetes.sentence` — Avec le diabète, il y a trop de sucre dans le sang.
+- `p.100-of-us.health-diabetes.stamp` — adultes dans le monde ont du diabète
+
+#### 325 · `children-india`
+
+- `p.100-of-us.children-india.q` — Sur 100 enfants de moins de 15 ans dans le monde, combien vivent en Inde ?
+- `p.100-of-us.children-india.sentence` — Aucun pays n’a plus d’enfants.
+- `p.100-of-us.children-india.stamp` — enfants de moins de 15 ans vivent en Inde
+
+#### 326 · `school-finished-vnm`
+
+- `p.100-of-us.school-finished-vnm.q` — Sur 100 personnes de 25 ans ou plus au Vietnam, combien ont terminé le lycée ?
+- `p.100-of-us.school-finished-vnm.sentence` — Le lycée, c’est l’école jusqu’à environ 18 ans.
+- `p.100-of-us.school-finished-vnm.stamp` — personnes de 25 ans ou plus au Vietnam ont terminé le lycée
+
+#### 327 · `long-boys-zaf`
+
+- `p.100-of-us.long-boys-zaf.q` — Sur 100 garçons nés aujourd’hui en Afrique du Sud, combien vivront jusqu’à 65 ans ?
+- `p.100-of-us.long-boys-zaf.sentence` — Calculé avec les risques d’aujourd’hui. Dans le monde entier, c’est environ 74.
+- `p.100-of-us.long-boys-zaf.stamp` — garçons nés en Afrique du Sud vivront jusqu’à 65 ans
+
+#### 328 · `work-boss`
+
+- `p.100-of-us.work-boss.q` — Sur 100 entreprises dans le monde, combien ont une femme à leur tête ?
+- `p.100-of-us.work-boss.sentence` — Les entreprises d’au moins cinq salariés.
+- `p.100-of-us.work-boss.stamp` — entreprises dans le monde ont une femme à leur tête
+
+#### 329 · `people-ministers-jpn`
+
+- `p.100-of-us.people-ministers-jpn.q` — Sur 100 ministres au Japon, combien sont des femmes ?
+- `p.100-of-us.people-ministers-jpn.sentence` — Compté en 2025. Dans le monde entier, c’est environ 22.
+- `p.100-of-us.people-ministers-jpn.stamp` — ministres au Japon sont des femmes
+
+#### 330 · `home-soap-ind`
+
+- `p.100-of-us.home-soap-ind.q` — Sur 100 personnes en Inde, combien ont du savon et de l’eau à la maison pour se laver les mains ?
+- `p.100-of-us.home-soap-ind.sentence` — Donc environ 10 n’en ont pas.
+- `p.100-of-us.home-soap-ind.stamp` — en Inde ont du savon et de l’eau à la maison
+
+#### 331 · `death-injury-mex`
+
+- `p.100-of-us.death-injury-mex.q` — Sur 100 décès au Mexique, combien viennent d’une blessure, comme un accident de la route ou une chute ?
+- `p.100-of-us.death-injury-mex.sentence` — Dans le monde entier, c’est environ 8.
+- `p.100-of-us.death-injury-mex.stamp` — décès au Mexique viennent d’une blessure
+
+#### 332 · `money-account-egy`
+
+- `p.100-of-us.money-account-egy.q` — Sur 100 adultes en Égypte, combien ont un compte en banque ou un compte d’argent mobile ?
+- `p.100-of-us.money-account-egy.sentence` — Un compte d’argent mobile se trouve sur un téléphone, sans besoin d’agence bancaire.
+- `p.100-of-us.money-account-egy.stamp` — adultes en Égypte ont un compte en banque ou d’argent mobile
+
+#### 333 · `home-largest-city-arg`
+
+- `p.100-of-us.home-largest-city-arg.q` — Sur 100 personnes qui vivent en ville en Argentine, combien vivent à Buenos Aires ?
+- `p.100-of-us.home-largest-city-arg.sentence` — La banlieue de Buenos Aires est comptée avec la ville.
+- `p.100-of-us.home-largest-city-arg.stamp` — citadins en Argentine vivent à Buenos Aires
+
+#### 334 · `teach-university-rus`
+
+- `p.100-of-us.teach-university-rus.q` — Sur 100 profs d’université en Russie, combien sont des femmes ?
+- `p.100-of-us.teach-university-rus.sentence` — Donc environ 34 sont des hommes.
+- `p.100-of-us.teach-university-rus.stamp` — profs d’université en Russie sont des femmes
+
+#### 335 · `youth-neither-ita`
+
+- `p.100-of-us.youth-neither-ita.q` — Sur 100 jeunes en Italie, combien ne sont ni à l’école, ni au travail, ni en formation ?
+- `p.100-of-us.youth-neither-ita.sentence` — « Jeunes » veut dire de 15 à 24 ans.
+- `p.100-of-us.youth-neither-ita.stamp` — jeunes en Italie ne sont ni à l’école, ni au travail, ni en formation
+
+#### 336 · `money-830-chn`
+
+- `p.100-of-us.money-830-chn.q` — Sur 100 personnes en Chine, combien vivent avec moins de 8,30 dollars par jour ?
+- `p.100-of-us.money-830-chn.sentence` — Les dollars sont ajustés selon ce que l’argent permet d’acheter sur place.
+- `p.100-of-us.money-830-chn.stamp` — en Chine vivent avec moins de 8,30 dollars par jour
+
+#### 337 · `people-65-tur`
+
+- `p.100-of-us.people-65-tur.q` — Sur 100 personnes en Turquie, combien ont 65 ans ou plus ?
+- `p.100-of-us.people-65-tur.sentence` — Les 89 autres ont moins de 65 ans.
+- `p.100-of-us.people-65-tur.stamp` — en Turquie ont 65 ans ou plus
+
+#### 338 · `home-big-city-jpn`
+
+- `p.100-of-us.home-big-city-jpn.q` — Sur 100 personnes au Japon, combien vivent dans une ville de plus d’un million d’habitants ?
+- `p.100-of-us.home-big-city-jpn.sentence` — La banlieue est comptée avec la ville.
+- `p.100-of-us.home-big-city-jpn.stamp` — au Japon vivent dans une ville de plus d’un million d’habitants
+
+#### 339 · `death-illness`
+
+- `p.100-of-us.death-illness.q` — Sur 100 décès dans le monde, combien viennent de maladies qui ne s’attrapent pas, comme les maladies du cœur ?
+- `p.100-of-us.death-illness.sentence` — Les maladies du cœur arrivent en tête, puis le cancer.
+- `p.100-of-us.death-illness.stamp` — décès dans le monde viennent de maladies qui ne s’attrapent pas
+
+#### 340 · `live-drive-left`
+
+- `p.100-of-us.live-drive-left.q` — Sur 100 personnes dans le monde, combien vivent dans un pays où l’on roule à gauche ?
+- `p.100-of-us.live-drive-left.sentence` — L’Inde, l’Indonésie, le Pakistan et le Japon en font partie.
+- `p.100-of-us.live-drive-left.stamp` — vivent là où l’on roule à gauche
+
+#### 341 · `teach-primary-bra`
+
+- `p.100-of-us.teach-primary-bra.q` — Sur 100 enseignants à l’école primaire au Brésil, combien sont des femmes ?
+- `p.100-of-us.teach-primary-bra.sentence` — Donc environ 11 sont des hommes.
+- `p.100-of-us.teach-primary-bra.stamp` — enseignants à l’école primaire au Brésil sont des femmes
+
+#### 342 · `work-women-active-vnm`
+
+- `p.100-of-us.work-women-active-vnm.q` — Sur 100 femmes au Vietnam, combien ont un emploi ou en cherchent un ?
+- `p.100-of-us.work-women-active-vnm.sentence` — Les femmes de 15 ans ou plus. Dans le monde entier, c’est environ 49.
+- `p.100-of-us.work-women-active-vnm.stamp` — femmes au Vietnam ont un emploi ou en cherchent un
+
+#### 343 · `people-ministers-ita`
+
+- `p.100-of-us.people-ministers-ita.q` — Sur 100 ministres en Italie, combien sont des femmes ?
+- `p.100-of-us.people-ministers-ita.sentence` — Compté en 2025. Dans le monde entier, c’est environ 22.
+- `p.100-of-us.people-ministers-ita.stamp` — ministres en Italie sont des femmes
+
+#### 344 · `health-diabetes-usa`
+
+- `p.100-of-us.health-diabetes-usa.q` — Sur 100 adultes aux États-Unis, combien ont du diabète ?
+- `p.100-of-us.health-diabetes-usa.sentence` — Dans le monde entier, c’est environ 11.
+- `p.100-of-us.health-diabetes-usa.stamp` — adultes aux États-Unis ont du diabète
+
+#### 345 · `home-largest-city-mex`
+
+- `p.100-of-us.home-largest-city-mex.q` — Sur 100 personnes qui vivent en ville au Mexique, combien vivent à Mexico ?
+- `p.100-of-us.home-largest-city-mex.sentence` — La banlieue de Mexico est comptée avec la ville.
+- `p.100-of-us.home-largest-city-mex.stamp` — citadins au Mexique vivent à Mexico
+
+#### 346 · `people-parliament-sen`
+
+- `p.100-of-us.people-parliament-sen.q` — Sur 100 parlementaires au Sénégal, combien sont des femmes ?
+- `p.100-of-us.people-parliament-sen.sentence` — Donc les hommes occupent environ 59 sièges sur 100 dans sa chambre basse ou unique.
+- `p.100-of-us.people-parliament-sen.stamp` — parlementaires au Sénégal sont des femmes
+
+#### 347 · `work-youth-jobless-ind`
+
+- `p.100-of-us.work-youth-jobless-ind.q` — Sur 100 jeunes en Inde qui veulent travailler, combien n’ont pas d’emploi ?
+- `p.100-of-us.work-youth-jobless-ind.sentence` — « Jeunes » veut dire de 15 à 24 ans. Dans le monde entier, c’est environ 13.
+- `p.100-of-us.work-youth-jobless-ind.stamp` — jeunes en Inde qui veulent travailler n’ont pas d’emploi
+
+#### 348 · `health-food`
+
+- `p.100-of-us.health-food.q` — Sur 100 personnes dans le monde, combien ne sont pas sûres d’avoir toujours assez de bonne nourriture ?
+- `p.100-of-us.health-food.sentence` — À un moment de l’année, l’argent a manqué pour ça.
+- `p.100-of-us.health-food.stamp` — dans le monde ne sont pas sûres d’avoir toujours assez de bonne nourriture
+
+#### 349 · `long-boys-ita`
+
+- `p.100-of-us.long-boys-ita.q` — Sur 100 garçons nés aujourd’hui en Italie, combien vivront jusqu’à 65 ans ?
+- `p.100-of-us.long-boys-ita.sentence` — Calculé avec les risques d’aujourd’hui. Dans le monde entier, c’est environ 74.
+- `p.100-of-us.long-boys-ita.stamp` — garçons nés en Italie vivront jusqu’à 65 ans
+
+#### 350 · `school-degree-chn`
+
+- `p.100-of-us.school-degree-chn.q` — Sur 100 personnes de 25 ans ou plus en Chine, combien ont un diplôme universitaire ?
+- `p.100-of-us.school-degree-chn.sentence` — Donc environ 92 n’en ont pas.
+- `p.100-of-us.school-degree-chn.stamp` — personnes de 25 ans ou plus en Chine ont un diplôme universitaire
+
+#### 351 · `school-finished-prt`
+
+- `p.100-of-us.school-finished-prt.q` — Sur 100 personnes de 25 ans ou plus au Portugal, combien ont terminé le lycée ?
+- `p.100-of-us.school-finished-prt.sentence` — Le lycée, c’est l’école jusqu’à environ 18 ans.
+- `p.100-of-us.school-finished-prt.stamp` — personnes de 25 ans ou plus au Portugal ont terminé le lycée
+
+#### 352 · `work-women-sau`
+
+- `p.100-of-us.work-women-sau.q` — Sur 100 personnes actives en Arabie saoudite, combien sont des femmes ?
+- `p.100-of-us.work-women-sau.sentence` — La population active compte toutes les personnes qui ont un emploi ou en cherchent un.
+- `p.100-of-us.work-women-sau.stamp` — personnes actives en Arabie saoudite sont des femmes
+
+#### 353 · `work-self-bra`
+
+- `p.100-of-us.work-self-bra.q` — Sur 100 personnes qui travaillent au Brésil, combien travaillent à leur compte ?
+- `p.100-of-us.work-self-bra.sentence` — Cela comprend les personnes qui aident dans un commerce ou une ferme de famille sans être payées.
+- `p.100-of-us.work-self-bra.stamp` — travaillent à leur compte au Brésil
+
+#### 354 · `home-city-tur`
+
+- `p.100-of-us.home-city-tur.q` — Sur 100 personnes en Turquie, combien vivent en ville ?
+- `p.100-of-us.home-city-tur.sentence` — Les 11 autres vivent à la campagne.
+- `p.100-of-us.home-city-tur.stamp` — en Turquie vivent en ville
+
+#### 355 · `youth-neither-zaf`
+
+- `p.100-of-us.youth-neither-zaf.q` — Sur 100 jeunes en Afrique du Sud, combien ne sont ni à l’école, ni au travail, ni en formation ?
+- `p.100-of-us.youth-neither-zaf.sentence` — « Jeunes » veut dire de 15 à 24 ans.
+- `p.100-of-us.youth-neither-zaf.stamp` — jeunes en Afrique du Sud ne sont ni à l’école, ni au travail, ni en formation
+
+#### 356 · `home-largest-city-kor`
+
+- `p.100-of-us.home-largest-city-kor.q` — Sur 100 personnes qui vivent en ville en Corée du Sud, combien vivent à Séoul ?
+- `p.100-of-us.home-largest-city-kor.sentence` — La banlieue de Séoul est comptée avec la ville.
+- `p.100-of-us.home-largest-city-kor.stamp` — citadins en Corée du Sud vivent à Séoul
+
+#### 357 · `long-boys-mex`
+
+- `p.100-of-us.long-boys-mex.q` — Sur 100 garçons nés aujourd’hui au Mexique, combien vivront jusqu’à 65 ans ?
+- `p.100-of-us.long-boys-mex.sentence` — Calculé avec les risques d’aujourd’hui. Dans le monde entier, c’est environ 74.
+- `p.100-of-us.long-boys-mex.stamp` — garçons nés au Mexique vivront jusqu’à 65 ans
+
+#### 358 · `home-cooking-gha`
+
+- `p.100-of-us.home-cooking-gha.q` — Sur 100 personnes au Ghana, combien cuisinent avec un combustible propre, comme le gaz ou l’électricité ?
+- `p.100-of-us.home-cooking-gha.sentence` — Les 65 autres cuisinent avec des combustibles comme le bois, le charbon de bois ou le charbon.
+- `p.100-of-us.home-cooking-gha.stamp` — au Ghana cuisinent avec un combustible propre
+
+#### 359 · `people-parliament-chn`
+
+- `p.100-of-us.people-parliament-chn.q` — Sur 100 parlementaires en Chine, combien sont des femmes ?
+- `p.100-of-us.people-parliament-chn.sentence` — Donc les hommes occupent environ 73 sièges sur 100 dans sa chambre basse ou unique.
+- `p.100-of-us.people-parliament-chn.stamp` — parlementaires en Chine sont des femmes
+
+#### 360 · `work-managers-swe`
+
+- `p.100-of-us.work-managers-swe.q` — Sur 100 managers en Suède, combien sont des femmes ?
+- `p.100-of-us.work-managers-swe.sentence` — On compte les chefs intermédiaires et les grands patrons.
+- `p.100-of-us.work-managers-swe.stamp` — managers en Suède sont des femmes
+
+#### 361 · `teach-secondary-mar`
+
+- `p.100-of-us.teach-secondary-mar.q` — Sur 100 profs de collège et de lycée au Maroc, combien sont des femmes ?
+- `p.100-of-us.teach-secondary-mar.sentence` — Donc environ 60 sont des hommes.
+- `p.100-of-us.teach-secondary-mar.stamp` — profs de collège et de lycée au Maroc sont des femmes
+
+#### 362 · `work-farming-mdg`
+
+- `p.100-of-us.work-farming-mdg.q` — Sur 100 personnes qui travaillent à Madagascar, combien travaillent dans l’agriculture ?
+- `p.100-of-us.work-farming-mdg.sentence` — Ici, l’agriculture comprend aussi la sylviculture et la pêche.
+- `p.100-of-us.work-farming-mdg.stamp` — travaillent dans l’agriculture à Madagascar
+
+#### 363 · `long-girls-ind`
+
+- `p.100-of-us.long-girls-ind.q` — Sur 100 filles nées aujourd’hui en Inde, combien vivront jusqu’à 65 ans ?
+- `p.100-of-us.long-girls-ind.sentence` — Calculé avec les risques d’aujourd’hui. Dans le monde entier, c’est environ 83.
+- `p.100-of-us.long-girls-ind.stamp` — filles nées en Inde vivront jusqu’à 65 ans
+
+#### 364 · `people-born-abroad-che`
+
+- `p.100-of-us.people-born-abroad-che.q` — Sur 100 personnes en Suisse, combien sont nées dans un autre pays ?
+- `p.100-of-us.people-born-abroad-che.sentence` — Dans le monde entier, c’est seulement environ 4.
+- `p.100-of-us.people-born-abroad-che.stamp` — en Suisse sont nées dans un autre pays
+
+#### 365 · `home-largest-city-grc`
+
+- `p.100-of-us.home-largest-city-grc.q` — Sur 100 personnes qui vivent en ville en Grèce, combien vivent à Athènes ?
+- `p.100-of-us.home-largest-city-grc.sentence` — La banlieue d’Athènes est comptée avec la ville.
+- `p.100-of-us.home-largest-city-grc.stamp` — citadins en Grèce vivent à Athènes
+
+#### 366 · `live-under-50-million`
+
+- `p.100-of-us.live-under-50-million.q` — Sur 100 personnes dans le monde, combien vivent dans un pays de moins de 50 millions d’habitants ?
+- `p.100-of-us.live-under-50-million.sentence` — La plupart des pays sont aussi petits que ça.
+- `p.100-of-us.live-under-50-million.stamp` — vivent dans un pays de moins de 50 millions d’habitants
+
+#### 367 · `work-boss-jpn`
+
+- `p.100-of-us.work-boss-jpn.q` — Sur 100 entreprises au Japon, combien ont une femme à leur tête ?
+- `p.100-of-us.work-boss-jpn.sentence` — Les entreprises d’au moins cinq salariés. Dans le monde entier, c’est environ 20.
+- `p.100-of-us.work-boss-jpn.stamp` — entreprises au Japon ont une femme à leur tête
+
+#### 368 · `people-ministers`
+
+- `p.100-of-us.people-ministers.q` — Sur 100 ministres dans le monde, combien sont des femmes ?
+- `p.100-of-us.people-ministers.sentence` — Compté en 2025.
+- `p.100-of-us.people-ministers.stamp` — ministres dans le monde sont des femmes
+
+#### 369 · `money-420`
+
+- `p.100-of-us.money-420.q` — Sur 100 personnes dans le monde, combien vivent avec moins de 4,20 dollars par jour ?
+- `p.100-of-us.money-420.sentence` — Les dollars sont ajustés selon ce que l’argent permet d’acheter dans chaque pays.
+- `p.100-of-us.money-420.stamp` — dans le monde vivent avec moins de 4,20 dollars par jour
+
+#### 370 · `home-big-city-gbr`
+
+- `p.100-of-us.home-big-city-gbr.q` — Sur 100 personnes au Royaume-Uni, combien vivent dans une ville de plus d’un million d’habitants ?
+- `p.100-of-us.home-big-city-gbr.sentence` — La banlieue est comptée avec la ville.
+- `p.100-of-us.home-big-city-gbr.stamp` — au Royaume-Uni vivent dans une ville de plus d’un million d’habitants
+
+#### 371 · `money-830-phl`
+
+- `p.100-of-us.money-830-phl.q` — Sur 100 personnes aux Philippines, combien vivent avec moins de 8,30 dollars par jour ?
+- `p.100-of-us.money-830-phl.sentence` — Les dollars sont ajustés selon ce que l’argent permet d’acheter sur place.
+- `p.100-of-us.money-830-phl.stamp` — aux Philippines vivent avec moins de 8,30 dollars par jour
+
+#### 372 · `work-self-nga`
+
+- `p.100-of-us.work-self-nga.q` — Sur 100 personnes qui travaillent au Nigeria, combien travaillent à leur compte ?
+- `p.100-of-us.work-self-nga.sentence` — Cela comprend les personnes qui aident dans un commerce ou une ferme de famille sans être payées.
+- `p.100-of-us.work-self-nga.stamp` — travaillent à leur compte au Nigeria
+
+#### 373 · `youth-neither-tur`
+
+- `p.100-of-us.youth-neither-tur.q` — Sur 100 jeunes en Turquie, combien ne sont ni à l’école, ni au travail, ni en formation ?
+- `p.100-of-us.youth-neither-tur.sentence` — « Jeunes » veut dire de 15 à 24 ans.
+- `p.100-of-us.youth-neither-tur.stamp` — jeunes en Turquie ne sont ni à l’école, ni au travail, ni en formation
+
+#### 374 · `death-injury`
+
+- `p.100-of-us.death-injury.q` — Sur 100 décès dans le monde, combien viennent d’une blessure, comme un accident de la route ou une chute ?
+- `p.100-of-us.death-injury.sentence` — La violence est aussi comptée ici.
+- `p.100-of-us.death-injury.stamp` — décès dans le monde viennent d’une blessure
+
+#### 375 · `people-born-abroad-ita`
+
+- `p.100-of-us.people-born-abroad-ita.q` — Sur 100 personnes en Italie, combien sont nées dans un autre pays ?
+- `p.100-of-us.people-born-abroad-ita.sentence` — Dans le monde entier, c’est seulement environ 4.
+- `p.100-of-us.people-born-abroad-ita.stamp` — en Italie sont nées dans un autre pays
 
 ## U. Doubts for Khayyam
 

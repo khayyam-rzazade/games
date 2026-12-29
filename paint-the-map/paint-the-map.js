@@ -1,7 +1,9 @@
 /* Paint the Map: one real country a day, four colours; two regions that touch never have the same one (27 Dec 2026). Every map can be solved by thinking alone: the regions given
    at the start and the number left of each colour lead to one answer (r/night-games-workshop/paint/make_maps.py proves it for each day).
    days.json: { days: [[country, the colours of its regions "0312...", [the regions given]]] }, after the last day the first comes again. maps/xx.json: { w, h, n names, d paths,
-   a who touches whom, c [x, y, room] of each region }. Points: 100, less 3 for every stroke too many and 10 for every hint, never under 10.
+   a who touches whom, c [x, y, room] of each region }. Points: 100; strokes too many cost up to 40 in all (all 40 when they are twice
+   the regions there were to colour), hints up to 90 in all (all 90 when every region was a hint), never under 10: who solves it alone always has 60 or more (28 Dec 2026; on the first day it
+   was 3 a stroke and 10 a hint, and half of the players ended at 10).
    Kept (TurnsOut, "paint-the-map"): results[day] = { y, c country, s strokes too many, h hints, m the colours }, run = { st, s, h }. */
 (function () {
   "use strict";
@@ -49,10 +51,11 @@
     note.textContent = clash(i) ? T("paint.touches") : M.n[i];
     done();
   }
+  function worth(extra, hints) { return Math.max(10, Math.round(100 - 40 * Math.min(1, extra / (2 * open)) - 90 * hints / open)); }
   function done() {
     if (st.some(function (v) { return v < 0; }) || st.some(function (v, i) { return clash(i); })) return;
     if ([0, 1, 2, 3].some(function (v) { return left(v) !== 0; })) { note.textContent = T("paint.too_many"); return; }
-    var extra = Math.max(0, S.s - (open - S.h)), r = { y: Math.max(10, 100 - 3 * extra - 10 * S.h), c: D[0], s: extra, h: S.h, m: st.join("") };
+    var extra = Math.max(0, S.s - (open - S.h)), r = { y: worth(extra, S.h), c: D[0], s: extra, h: S.h, m: st.join("") };
     N.store(r); N.phase("seen"); note.textContent = ""; line.textContent = T("paint.solved"); $("go").hidden = true;
     window.setTimeout(function () { $("go").hidden = false; end(r, true); }, N.still ? 300 : 1100);
   }
@@ -83,5 +86,5 @@
     else if (g && Array.isArray(g.st) && g.st.length === st.length) { st = g.st; S.s = g.s | 0; S.h = g.h | 0; begin(); }
     else { N.start({ note: "" }); paint(); }
   }).catch(N.broken);
-  window.PaintTheMap = { now: function () { return { at: N.at, st: st, s: S.s, h: S.h, open: open, day: N.day, c: D && D[0] }; }, answer: function () { return D[1]; }, tap: tap, pick: function (v) { pick = v; paint(); }, given: function () { return given; }, N: N };
+  window.PaintTheMap = { now: function () { return { at: N.at, st: st, s: S.s, h: S.h, open: open, day: N.day, c: D && D[0] }; }, answer: function () { return D[1]; }, tap: tap, pick: function (v) { pick = v; paint(); }, given: function () { return given; }, worth: worth, N: N };
 })();

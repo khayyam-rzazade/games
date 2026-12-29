@@ -758,6 +758,1126 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "q": "Sur 100 personnes au Kenya, combien utilisent Internet ?",
   "sentence": "Les 65 autres n’ont pas utilisé Internet au cours des trois derniers mois.",
   "stamp": "au Kenya utilisent Internet"
+ },
+ "health-diabetes-pak": {
+  "q": "Sur 100 adultes au Pakistan, combien ont du diabète ?",
+  "sentence": "Dans le monde entier, c’est environ 11.",
+  "stamp": "adultes au Pakistan ont du diabète"
+ },
+ "school-degree-tur": {
+  "q": "Sur 100 personnes de 25 ans ou plus en Turquie, combien ont un diplôme universitaire ?",
+  "sentence": "Donc environ 76 n’en ont pas.",
+  "stamp": "personnes de 25 ans ou plus en Turquie ont un diplôme universitaire"
+ },
+ "live-over-100-million": {
+  "q": "Sur 100 personnes dans le monde, combien vivent dans un pays de plus de 100 millions d’habitants ?",
+  "sentence": "Il n’y a que 16 pays de cette taille.",
+  "stamp": "vivent dans un pays de plus de 100 millions d’habitants"
+ },
+ "work-women-active-ita": {
+  "q": "Sur 100 femmes en Italie, combien ont un emploi ou en cherchent un ?",
+  "sentence": "Les femmes de 15 ans ou plus. Dans le monde entier, c’est environ 49.",
+  "stamp": "femmes en Italie ont un emploi ou en cherchent un"
+ },
+ "home-big-city-usa": {
+  "q": "Sur 100 personnes aux États-Unis, combien vivent dans une ville de plus d’un million d’habitants ?",
+  "sentence": "La banlieue est comptée avec la ville.",
+  "stamp": "aux États-Unis vivent dans une ville de plus d’un million d’habitants"
+ },
+ "teach-primary-ind": {
+  "q": "Sur 100 enseignants à l’école primaire en Inde, combien sont des femmes ?",
+  "sentence": "Donc environ 41 sont des hommes.",
+  "stamp": "enseignants à l’école primaire en Inde sont des femmes"
+ },
+ "people-65-tha": {
+  "q": "Sur 100 personnes en Thaïlande, combien ont 65 ans ou plus ?",
+  "sentence": "Les 84 autres ont moins de 65 ans.",
+  "stamp": "en Thaïlande ont 65 ans ou plus"
+ },
+ "youth-neither-deu": {
+  "q": "Sur 100 jeunes en Allemagne, combien ne sont ni à l’école, ni au travail, ni en formation ?",
+  "sentence": "« Jeunes » veut dire de 15 à 24 ans.",
+  "stamp": "jeunes en Allemagne ne sont ni à l’école, ni au travail, ni en formation"
+ },
+ "work-industry-vnm": {
+  "q": "Sur 100 personnes qui travaillent au Vietnam, combien sont dans l’industrie, comme les usines et la construction ?",
+  "sentence": "L’industrie, c’est les mines, les usines, la construction, ainsi que la production d’énergie et d’eau.",
+  "stamp": "sont dans l’industrie au Vietnam"
+ },
+ "home-soap": {
+  "q": "Sur 100 personnes dans le monde, combien ont du savon et de l’eau à la maison pour se laver les mains ?",
+  "sentence": "Donc environ 22 n’en ont pas.",
+  "stamp": "dans le monde ont du savon et de l’eau à la maison"
+ },
+ "health-tobacco-men-ind": {
+  "q": "Sur 100 hommes en Inde, combien consomment du tabac ?",
+  "sentence": "Dans le monde entier, c’est environ 33.",
+  "stamp": "hommes en Inde consomment du tabac"
+ },
+ "people-ministers-zaf": {
+  "q": "Sur 100 ministres en Afrique du Sud, combien sont des femmes ?",
+  "sentence": "Compté en 2025. Dans le monde entier, c’est environ 22.",
+  "stamp": "ministres en Afrique du Sud sont des femmes"
+ },
+ "work-boss-ita": {
+  "q": "Sur 100 entreprises en Italie, combien ont une femme à leur tête ?",
+  "sentence": "Les entreprises d’au moins cinq salariés. Dans le monde entier, c’est environ 20.",
+  "stamp": "entreprises en Italie ont une femme à leur tête"
+ },
+ "work-short-week-nld": {
+  "q": "Sur 100 personnes qui travaillent aux Pays-Bas, combien travaillent moins de 35 heures par semaine ?",
+  "sentence": "Les 38 autres travaillent 35 heures ou plus.",
+  "stamp": "travaillent moins de 35 heures par semaine aux Pays-Bas"
+ },
+ "work-women-active-irn": {
+  "q": "Sur 100 femmes en Iran, combien ont un emploi ou en cherchent un ?",
+  "sentence": "Les femmes de 15 ans ou plus. Dans le monde entier, c’est environ 49.",
+  "stamp": "femmes en Iran ont un emploi ou en cherchent un"
+ },
+ "people-children-cod": {
+  "q": "Sur 100 personnes en République démocratique du Congo, combien sont des enfants de moins de 15 ans ?",
+  "sentence": "On compte tout le monde, des nouveau-nés aux jeunes de 14 ans.",
+  "stamp": "en République démocratique du Congo sont des enfants de moins de 15 ans"
+ },
+ "teach-university-gha": {
+  "q": "Sur 100 profs d’université au Ghana, combien sont des femmes ?",
+  "sentence": "Donc environ 75 sont des hommes.",
+  "stamp": "profs d’université au Ghana sont des femmes"
+ },
+ "people-65-mex": {
+  "q": "Sur 100 personnes au Mexique, combien ont 65 ans ou plus ?",
+  "sentence": "Les 91 autres ont moins de 65 ans.",
+  "stamp": "au Mexique ont 65 ans ou plus"
+ },
+ "home-city-pol": {
+  "q": "Sur 100 personnes en Pologne, combien vivent en ville ?",
+  "sentence": "Les 40 autres vivent à la campagne.",
+  "stamp": "en Pologne vivent en ville"
+ },
+ "people-parliament-tur": {
+  "q": "Sur 100 parlementaires en Turquie, combien sont des femmes ?",
+  "sentence": "Donc les hommes occupent environ 80 sièges sur 100 dans sa chambre basse ou unique.",
+  "stamp": "parlementaires en Turquie sont des femmes"
+ },
+ "teach-secondary-mex": {
+  "q": "Sur 100 profs de collège et de lycée au Mexique, combien sont des femmes ?",
+  "sentence": "Donc environ 46 sont des hommes.",
+  "stamp": "profs de collège et de lycée au Mexique sont des femmes"
+ },
+ "work-women-usa": {
+  "q": "Sur 100 personnes actives aux États-Unis, combien sont des femmes ?",
+  "sentence": "La population active compte toutes les personnes qui ont un emploi ou en cherchent un.",
+  "stamp": "personnes actives aux États-Unis sont des femmes"
+ },
+ "people-born-abroad-sau": {
+  "q": "Sur 100 personnes en Arabie saoudite, combien sont nées dans un autre pays ?",
+  "sentence": "Dans le monde entier, c’est seulement environ 4.",
+  "stamp": "en Arabie saoudite sont nées dans un autre pays"
+ },
+ "home-largest-city-bra": {
+  "q": "Sur 100 personnes qui vivent en ville au Brésil, combien vivent à São Paulo ?",
+  "sentence": "La banlieue de São Paulo est comptée avec la ville.",
+  "stamp": "citadins au Brésil vivent à São Paulo"
+ },
+ "teach-primary": {
+  "q": "Sur 100 enseignants à l’école primaire dans le monde, combien sont des femmes ?",
+  "sentence": "Donc environ 30 sont des hommes.",
+  "stamp": "enseignants à l’école primaire dans le monde sont des femmes"
+ },
+ "money-account-ita": {
+  "q": "Sur 100 adultes en Italie, combien ont un compte en banque ou un compte d’argent mobile ?",
+  "sentence": "Un compte d’argent mobile se trouve sur un téléphone, sans besoin d’agence bancaire.",
+  "stamp": "adultes en Italie ont un compte en banque ou d’argent mobile"
+ },
+ "work-self-usa": {
+  "q": "Sur 100 personnes qui travaillent aux États-Unis, combien travaillent à leur compte ?",
+  "sentence": "Cela comprend les personnes qui aident dans un commerce ou une ferme de famille sans être payées.",
+  "stamp": "travaillent à leur compte aux États-Unis"
+ },
+ "health-tobacco-men-chn": {
+  "q": "Sur 100 hommes en Chine, combien consomment du tabac ?",
+  "sentence": "Dans le monde entier, c’est environ 33.",
+  "stamp": "hommes en Chine consomment du tabac"
+ },
+ "people-ministers-mex": {
+  "q": "Sur 100 ministres au Mexique, combien sont des femmes ?",
+  "sentence": "Compté en 2025. Dans le monde entier, c’est environ 22.",
+  "stamp": "ministres au Mexique sont des femmes"
+ },
+ "live-south-of-sahara": {
+  "q": "Sur 100 personnes dans le monde, combien vivent en Afrique au sud du Sahara ?",
+  "sentence": "Le Nigeria est le pays le plus peuplé là-bas.",
+  "stamp": "vivent en Afrique au sud du Sahara"
+ },
+ "people-children-kor": {
+  "q": "Sur 100 personnes en Corée du Sud, combien sont des enfants de moins de 15 ans ?",
+  "sentence": "On compte tout le monde, des nouveau-nés aux jeunes de 14 ans.",
+  "stamp": "en Corée du Sud sont des enfants de moins de 15 ans"
+ },
+ "work-women-tur": {
+  "q": "Sur 100 personnes actives en Turquie, combien sont des femmes ?",
+  "sentence": "La population active compte toutes les personnes qui ont un emploi ou en cherchent un.",
+  "stamp": "personnes actives en Turquie sont des femmes"
+ },
+ "work-boss-deu": {
+  "q": "Sur 100 entreprises en Allemagne, combien ont une femme à leur tête ?",
+  "sentence": "Les entreprises d’au moins cinq salariés. Dans le monde entier, c’est environ 20.",
+  "stamp": "entreprises en Allemagne ont une femme à leur tête"
+ },
+ "teach-primary-ita": {
+  "q": "Sur 100 enseignants à l’école primaire en Italie, combien sont des femmes ?",
+  "sentence": "Donc environ 6 sont des hommes.",
+  "stamp": "enseignants à l’école primaire en Italie sont des femmes"
+ },
+ "home-cooking-lka": {
+  "q": "Sur 100 personnes au Sri Lanka, combien cuisinent avec un combustible propre, comme le gaz ou l’électricité ?",
+  "sentence": "Les 69 autres cuisinent avec des combustibles comme le bois, le charbon de bois ou le charbon.",
+  "stamp": "au Sri Lanka cuisinent avec un combustible propre"
+ },
+ "home-largest-city-fra": {
+  "q": "Sur 100 personnes qui vivent en ville en France, combien vivent à Paris ?",
+  "sentence": "La banlieue de Paris est comptée avec la ville.",
+  "stamp": "citadins en France vivent à Paris"
+ },
+ "babies-china": {
+  "q": "Sur 100 bébés qui naissent dans le monde, combien naissent en Chine ?",
+  "sentence": "Environ 17 personnes sur 100 y vivent.",
+  "stamp": "bébés naissent en Chine"
+ },
+ "work-services-chn": {
+  "q": "Sur 100 personnes qui travaillent en Chine, combien sont dans les services, comme les magasins, les écoles et les bureaux ?",
+  "sentence": "Les services couvrent le commerce, les transports, les hôtels, l’enseignement, la santé et le travail de bureau.",
+  "stamp": "sont dans les services en Chine"
+ },
+ "money-830-ind": {
+  "q": "Sur 100 personnes en Inde, combien vivent avec moins de 8,30 dollars par jour ?",
+  "sentence": "Les dollars sont ajustés selon ce que l’argent permet d’acheter sur place.",
+  "stamp": "en Inde vivent avec moins de 8,30 dollars par jour"
+ },
+ "home-soap-nga": {
+  "q": "Sur 100 personnes au Nigeria, combien ont du savon et de l’eau à la maison pour se laver les mains ?",
+  "sentence": "Donc environ 69 n’en ont pas.",
+  "stamp": "au Nigeria ont du savon et de l’eau à la maison"
+ },
+ "long-girls-jpn": {
+  "q": "Sur 100 filles nées aujourd’hui au Japon, combien vivront jusqu’à 65 ans ?",
+  "sentence": "Calculé avec les risques d’aujourd’hui. Dans le monde entier, c’est environ 83.",
+  "stamp": "filles nées au Japon vivront jusqu’à 65 ans"
+ },
+ "long-boys-rus": {
+  "q": "Sur 100 garçons nés aujourd’hui en Russie, combien vivront jusqu’à 65 ans ?",
+  "sentence": "Calculé avec les risques d’aujourd’hui. Dans le monde entier, c’est environ 74.",
+  "stamp": "garçons nés en Russie vivront jusqu’à 65 ans"
+ },
+ "work-self-ind": {
+  "q": "Sur 100 personnes qui travaillent en Inde, combien travaillent à leur compte ?",
+  "sentence": "Cela comprend les personnes qui aident dans un commerce ou une ferme de famille sans être payées.",
+  "stamp": "travaillent à leur compte en Inde"
+ },
+ "live-monarchy": {
+  "q": "Sur 100 personnes dans le monde, combien vivent dans un pays avec un roi, une reine ou un autre monarque ?",
+  "sentence": "Le Japon a un empereur, et le Canada a le même roi que les Britanniques.",
+  "stamp": "vivent dans un pays avec un monarque"
+ },
+ "work-short-week-gbr": {
+  "q": "Sur 100 personnes qui travaillent au Royaume-Uni, combien travaillent moins de 35 heures par semaine ?",
+  "sentence": "Les 58 autres travaillent 35 heures ou plus.",
+  "stamp": "travaillent moins de 35 heures par semaine au Royaume-Uni"
+ },
+ "health-tobacco-women": {
+  "q": "Sur 100 femmes dans le monde, combien consomment du tabac ?",
+  "sentence": "Cigarettes, chicha et tabac à chiquer comptent tous.",
+  "stamp": "femmes dans le monde consomment du tabac"
+ },
+ "home-largest-city-jpn": {
+  "q": "Sur 100 personnes qui vivent en ville au Japon, combien vivent à Tokyo ?",
+  "sentence": "La banlieue de Tokyo est comptée avec la ville.",
+  "stamp": "citadins au Japon vivent à Tokyo"
+ },
+ "teach-primary-tur": {
+  "q": "Sur 100 enseignants à l’école primaire en Turquie, combien sont des femmes ?",
+  "sentence": "Donc environ 34 sont des hommes.",
+  "stamp": "enseignants à l’école primaire en Turquie sont des femmes"
+ },
+ "home-city-lka": {
+  "q": "Sur 100 personnes au Sri Lanka, combien vivent en ville ?",
+  "sentence": "Les 80 autres vivent à la campagne.",
+  "stamp": "au Sri Lanka vivent en ville"
+ },
+ "school-degree-irl": {
+  "q": "Sur 100 personnes de 25 ans ou plus en Irlande, combien ont un diplôme universitaire ?",
+  "sentence": "Donc environ 58 n’en ont pas.",
+  "stamp": "personnes de 25 ans ou plus en Irlande ont un diplôme universitaire"
+ },
+ "people-born-abroad-sgp": {
+  "q": "Sur 100 personnes à Singapour, combien sont nées dans un autre pays ?",
+  "sentence": "Dans le monde entier, c’est seulement environ 4.",
+  "stamp": "à Singapour sont nées dans un autre pays"
+ },
+ "long-boys": {
+  "q": "Sur 100 garçons nés aujourd’hui dans le monde, combien vivront jusqu’à 65 ans ?",
+  "sentence": "Calculé avec les risques d’aujourd’hui à chaque âge.",
+  "stamp": "garçons nés dans le monde vivront jusqu’à 65 ans"
+ },
+ "work-women-active-isl": {
+  "q": "Sur 100 femmes en Islande, combien ont un emploi ou en cherchent un ?",
+  "sentence": "Les femmes de 15 ans ou plus. Dans le monde entier, c’est environ 49.",
+  "stamp": "femmes en Islande ont un emploi ou en cherchent un"
+ },
+ "work-industry-tur": {
+  "q": "Sur 100 personnes qui travaillent en Turquie, combien sont dans l’industrie, comme les usines et la construction ?",
+  "sentence": "L’industrie, c’est les mines, les usines, la construction, ainsi que la production d’énergie et d’eau.",
+  "stamp": "sont dans l’industrie en Turquie"
+ },
+ "people-65-egy": {
+  "q": "Sur 100 personnes en Égypte, combien ont 65 ans ou plus ?",
+  "sentence": "Les 95 autres ont moins de 65 ans.",
+  "stamp": "en Égypte ont 65 ans ou plus"
+ },
+ "health-food-per": {
+  "q": "Sur 100 personnes au Pérou, combien ne sont pas sûres d’avoir toujours assez de bonne nourriture ?",
+  "sentence": "À un moment de l’année, l’argent a manqué pour ça.",
+  "stamp": "au Pérou ne sont pas sûres d’avoir toujours assez de bonne nourriture"
+ },
+ "work-managers-phl": {
+  "q": "Sur 100 managers aux Philippines, combien sont des femmes ?",
+  "sentence": "On compte les chefs intermédiaires et les grands patrons.",
+  "stamp": "managers aux Philippines sont des femmes"
+ },
+ "work-short-week-usa": {
+  "q": "Sur 100 personnes qui travaillent aux États-Unis, combien travaillent moins de 35 heures par semaine ?",
+  "sentence": "Les 73 autres travaillent 35 heures ou plus.",
+  "stamp": "travaillent moins de 35 heures par semaine aux États-Unis"
+ },
+ "teach-primary-chn": {
+  "q": "Sur 100 enseignants à l’école primaire en Chine, combien sont des femmes ?",
+  "sentence": "Donc environ 25 sont des hommes.",
+  "stamp": "enseignants à l’école primaire en Chine sont des femmes"
+ },
+ "people-children-tur": {
+  "q": "Sur 100 personnes en Turquie, combien sont des enfants de moins de 15 ans ?",
+  "sentence": "On compte tout le monde, des nouveau-nés aux jeunes de 14 ans.",
+  "stamp": "en Turquie sont des enfants de moins de 15 ans"
+ },
+ "live-three-biggest": {
+  "q": "Sur 100 personnes dans le monde, combien vivent en Inde, en Chine ou aux États-Unis ?",
+  "sentence": "Les trois pays les plus peuplés.",
+  "stamp": "vivent en Inde, en Chine ou aux États-Unis"
+ },
+ "work-industry-gbr": {
+  "q": "Sur 100 personnes qui travaillent au Royaume-Uni, combien sont dans l’industrie, comme les usines et la construction ?",
+  "sentence": "L’industrie, c’est les mines, les usines, la construction, ainsi que la production d’énergie et d’eau.",
+  "stamp": "sont dans l’industrie au Royaume-Uni"
+ },
+ "home-largest-city-tur": {
+  "q": "Sur 100 personnes qui vivent en ville en Turquie, combien vivent à Istanbul ?",
+  "sentence": "La banlieue d’Istanbul est comptée avec la ville.",
+  "stamp": "citadins en Turquie vivent à Istanbul"
+ },
+ "people-born-abroad-qat": {
+  "q": "Sur 100 personnes au Qatar, combien sont nées dans un autre pays ?",
+  "sentence": "Dans le monde entier, c’est seulement environ 4.",
+  "stamp": "au Qatar sont nées dans un autre pays"
+ },
+ "work-youth-jobless-swe": {
+  "q": "Sur 100 jeunes en Suède qui veulent travailler, combien n’ont pas d’emploi ?",
+  "sentence": "« Jeunes » veut dire de 15 à 24 ans. Dans le monde entier, c’est environ 13.",
+  "stamp": "jeunes en Suède qui veulent travailler n’ont pas d’emploi"
+ },
+ "children-africa": {
+  "q": "Sur 100 enfants de moins de 15 ans dans le monde, combien vivent en Afrique ?",
+  "sentence": "Seules environ 19 personnes sur 100 y vivent.",
+  "stamp": "enfants de moins de 15 ans vivent en Afrique"
+ },
+ "health-tobacco-men-bra": {
+  "q": "Sur 100 hommes au Brésil, combien consomment du tabac ?",
+  "sentence": "Dans le monde entier, c’est environ 33.",
+  "stamp": "hommes au Brésil consomment du tabac"
+ },
+ "long-boys-tur": {
+  "q": "Sur 100 garçons nés aujourd’hui en Turquie, combien vivront jusqu’à 65 ans ?",
+  "sentence": "Calculé avec les risques d’aujourd’hui. Dans le monde entier, c’est environ 74.",
+  "stamp": "garçons nés en Turquie vivront jusqu’à 65 ans"
+ },
+ "work-self-ita": {
+  "q": "Sur 100 personnes qui travaillent en Italie, combien travaillent à leur compte ?",
+  "sentence": "Cela comprend les personnes qui aident dans un commerce ou une ferme de famille sans être payées.",
+  "stamp": "travaillent à leur compte en Italie"
+ },
+ "home-big-city": {
+  "q": "Sur 100 personnes dans le monde, combien vivent dans une ville de plus d’un million d’habitants ?",
+  "sentence": "La banlieue est comptée avec la ville.",
+  "stamp": "dans le monde vivent dans une ville de plus d’un million d’habitants"
+ },
+ "school-finished-ita": {
+  "q": "Sur 100 personnes de 25 ans ou plus en Italie, combien ont terminé le lycée ?",
+  "sentence": "Le lycée, c’est l’école jusqu’à environ 18 ans.",
+  "stamp": "personnes de 25 ans ou plus en Italie ont terminé le lycée"
+ },
+ "school-degree-fra": {
+  "q": "Sur 100 personnes de 25 ans ou plus en France, combien ont un diplôme universitaire ?",
+  "sentence": "Donc environ 75 n’en ont pas.",
+  "stamp": "personnes de 25 ans ou plus en France ont un diplôme universitaire"
+ },
+ "death-illness-nga": {
+  "q": "Sur 100 décès au Nigeria, combien viennent de maladies qui ne s’attrapent pas, comme les maladies du cœur ?",
+  "sentence": "Dans le monde entier, c’est environ 74.",
+  "stamp": "décès au Nigeria viennent de maladies qui ne s’attrapent pas"
+ },
+ "live-latin-america": {
+  "q": "Sur 100 personnes dans le monde, combien vivent en Amérique latine ou dans les Caraïbes ?",
+  "sentence": "Le Brésil est le plus peuplé là-bas, puis le Mexique.",
+  "stamp": "vivent en Amérique latine ou dans les Caraïbes"
+ },
+ "money-830-col": {
+  "q": "Sur 100 personnes en Colombie, combien vivent avec moins de 8,30 dollars par jour ?",
+  "sentence": "Les dollars sont ajustés selon ce que l’argent permet d’acheter sur place.",
+  "stamp": "en Colombie vivent avec moins de 8,30 dollars par jour"
+ },
+ "health-tobacco-men-tur": {
+  "q": "Sur 100 hommes en Turquie, combien consomment du tabac ?",
+  "sentence": "Dans le monde entier, c’est environ 33.",
+  "stamp": "hommes en Turquie consomment du tabac"
+ },
+ "people-born-abroad-usa": {
+  "q": "Sur 100 personnes aux États-Unis, combien sont nées dans un autre pays ?",
+  "sentence": "Dans le monde entier, c’est seulement environ 4.",
+  "stamp": "aux États-Unis sont nées dans un autre pays"
+ },
+ "old-china": {
+  "q": "Sur 100 personnes de 65 ans ou plus dans le monde, combien vivent en Chine ?",
+  "sentence": "Environ 17 personnes sur 100, tous âges confondus, y vivent.",
+  "stamp": "personnes de 65 ans ou plus vivent en Chine"
+ },
+ "teach-primary-sen": {
+  "q": "Sur 100 enseignants à l’école primaire au Sénégal, combien sont des femmes ?",
+  "sentence": "Donc environ 64 sont des hommes.",
+  "stamp": "enseignants à l’école primaire au Sénégal sont des femmes"
+ },
+ "people-ministers-fin": {
+  "q": "Sur 100 ministres en Finlande, combien sont des femmes ?",
+  "sentence": "Compté en 2025. Dans le monde entier, c’est environ 22.",
+  "stamp": "ministres en Finlande sont des femmes"
+ },
+ "live-spanish": {
+  "q": "Sur 100 personnes dans le monde, combien vivent dans un pays où l’espagnol est une langue officielle ?",
+  "sentence": "Le Mexique est le plus peuplé de ces pays.",
+  "stamp": "vivent là où l’espagnol est une langue officielle"
+ },
+ "work-women-active-tur": {
+  "q": "Sur 100 femmes en Turquie, combien ont un emploi ou en cherchent un ?",
+  "sentence": "Les femmes de 15 ans ou plus. Dans le monde entier, c’est environ 49.",
+  "stamp": "femmes en Turquie ont un emploi ou en cherchent un"
+ },
+ "money-account-phl": {
+  "q": "Sur 100 adultes aux Philippines, combien ont un compte en banque ou un compte d’argent mobile ?",
+  "sentence": "Un compte d’argent mobile se trouve sur un téléphone, sans besoin d’agence bancaire.",
+  "stamp": "adultes aux Philippines ont un compte en banque ou d’argent mobile"
+ },
+ "work-youth-jobless": {
+  "q": "Sur 100 jeunes dans le monde qui veulent travailler, combien n’ont pas d’emploi ?",
+  "sentence": "« Jeunes » veut dire de 15 à 24 ans.",
+  "stamp": "jeunes dans le monde qui veulent travailler n’ont pas d’emploi"
+ },
+ "school-degree-bra": {
+  "q": "Sur 100 personnes de 25 ans ou plus au Brésil, combien ont un diplôme universitaire ?",
+  "sentence": "Donc environ 83 n’en ont pas.",
+  "stamp": "personnes de 25 ans ou plus au Brésil ont un diplôme universitaire"
+ },
+ "internet-china": {
+  "q": "Sur 100 personnes qui utilisent Internet dans le monde, combien vivent en Chine ?",
+  "sentence": "Aucun pays n’a plus d’internautes.",
+  "stamp": "internautes vivent en Chine"
+ },
+ "school-finished-usa": {
+  "q": "Sur 100 personnes de 25 ans ou plus aux États-Unis, combien ont terminé le lycée ?",
+  "sentence": "Le lycée, c’est l’école jusqu’à environ 18 ans.",
+  "stamp": "personnes de 25 ans ou plus aux États-Unis ont terminé le lycée"
+ },
+ "long-girls-nga": {
+  "q": "Sur 100 filles nées aujourd’hui au Nigeria, combien vivront jusqu’à 65 ans ?",
+  "sentence": "Calculé avec les risques d’aujourd’hui. Dans le monde entier, c’est environ 83.",
+  "stamp": "filles nées au Nigeria vivront jusqu’à 65 ans"
+ },
+ "dark-south-of-sahara": {
+  "q": "Sur 100 personnes sans électricité à la maison dans le monde, combien vivent en Afrique au sud du Sahara ?",
+  "sentence": "Seules environ 16 personnes sur 100 y vivent.",
+  "stamp": "personnes sans électricité vivent en Afrique au sud du Sahara"
+ },
+ "home-largest-city-per": {
+  "q": "Sur 100 personnes qui vivent en ville au Pérou, combien vivent à Lima ?",
+  "sentence": "La banlieue de Lima est comptée avec la ville.",
+  "stamp": "citadins au Pérou vivent à Lima"
+ },
+ "school-read-eth": {
+  "q": "Sur 100 adultes en Éthiopie, combien savent lire et écrire ?",
+  "sentence": "Ici, « adultes » veut dire toutes les personnes de 15 ans ou plus.",
+  "stamp": "adultes en Éthiopie savent lire et écrire"
+ },
+ "people-born-abroad-aus": {
+  "q": "Sur 100 personnes en Australie, combien sont nées dans un autre pays ?",
+  "sentence": "Dans le monde entier, c’est seulement environ 4.",
+  "stamp": "en Australie sont nées dans un autre pays"
+ },
+ "work-managers-jpn": {
+  "q": "Sur 100 managers au Japon, combien sont des femmes ?",
+  "sentence": "On compte les chefs intermédiaires et les grands patrons.",
+  "stamp": "managers au Japon sont des femmes"
+ },
+ "people-ministers-tur": {
+  "q": "Sur 100 ministres en Turquie, combien sont des femmes ?",
+  "sentence": "Compté en 2025. Dans le monde entier, c’est environ 22.",
+  "stamp": "ministres en Turquie sont des femmes"
+ },
+ "youth-neither-bra": {
+  "q": "Sur 100 jeunes au Brésil, combien ne sont ni à l’école, ni au travail, ni en formation ?",
+  "sentence": "« Jeunes » veut dire de 15 à 24 ans.",
+  "stamp": "jeunes au Brésil ne sont ni à l’école, ni au travail, ni en formation"
+ },
+ "home-internet-tur": {
+  "q": "Sur 100 personnes en Turquie, combien utilisent Internet ?",
+  "sentence": "Les 10 autres n’ont pas utilisé Internet au cours des trois derniers mois.",
+  "stamp": "en Turquie utilisent Internet"
+ },
+ "money-830-bra": {
+  "q": "Sur 100 personnes au Brésil, combien vivent avec moins de 8,30 dollars par jour ?",
+  "sentence": "Les dollars sont ajustés selon ce que l’argent permet d’acheter sur place.",
+  "stamp": "au Brésil vivent avec moins de 8,30 dollars par jour"
+ },
+ "long-boys-usa": {
+  "q": "Sur 100 garçons nés aujourd’hui aux États-Unis, combien vivront jusqu’à 65 ans ?",
+  "sentence": "Calculé avec les risques d’aujourd’hui. Dans le monde entier, c’est environ 74.",
+  "stamp": "garçons nés aux États-Unis vivront jusqu’à 65 ans"
+ },
+ "work-services-ind": {
+  "q": "Sur 100 personnes qui travaillent en Inde, combien sont dans les services, comme les magasins, les écoles et les bureaux ?",
+  "sentence": "Les services couvrent le commerce, les transports, les hôtels, l’enseignement, la santé et le travail de bureau.",
+  "stamp": "sont dans les services en Inde"
+ },
+ "work-farming-tha": {
+  "q": "Sur 100 personnes qui travaillent en Thaïlande, combien travaillent dans l’agriculture ?",
+  "sentence": "Ici, l’agriculture comprend aussi la sylviculture et la pêche.",
+  "stamp": "travaillent dans l’agriculture en Thaïlande"
+ },
+ "work-managers-ita": {
+  "q": "Sur 100 managers en Italie, combien sont des femmes ?",
+  "sentence": "On compte les chefs intermédiaires et les grands patrons.",
+  "stamp": "managers en Italie sont des femmes"
+ },
+ "work-short-week-deu": {
+  "q": "Sur 100 personnes qui travaillent en Allemagne, combien travaillent moins de 35 heures par semaine ?",
+  "sentence": "Les 56 autres travaillent 35 heures ou plus.",
+  "stamp": "travaillent moins de 35 heures par semaine en Allemagne"
+ },
+ "home-city-usa": {
+  "q": "Sur 100 personnes aux États-Unis, combien vivent en ville ?",
+  "sentence": "Les 20 autres vivent à la campagne.",
+  "stamp": "aux États-Unis vivent en ville"
+ },
+ "people-children-fra": {
+  "q": "Sur 100 personnes en France, combien sont des enfants de moins de 15 ans ?",
+  "sentence": "On compte tout le monde, des nouveau-nés aux jeunes de 14 ans.",
+  "stamp": "en France sont des enfants de moins de 15 ans"
+ },
+ "work-youth-jobless-zaf": {
+  "q": "Sur 100 jeunes en Afrique du Sud qui veulent travailler, combien n’ont pas d’emploi ?",
+  "sentence": "« Jeunes » veut dire de 15 à 24 ans. Dans le monde entier, c’est environ 13.",
+  "stamp": "jeunes en Afrique du Sud qui veulent travailler n’ont pas d’emploi"
+ },
+ "poor-south-of-sahara": {
+  "q": "Sur 100 personnes qui vivent avec moins de 3 dollars par jour dans le monde, combien vivent en Afrique au sud du Sahara ?",
+  "sentence": "Les dollars sont ajustés selon ce que l’argent permet d’acheter dans chaque pays.",
+  "stamp": "personnes avec moins de 3 dollars par jour vivent en Afrique au sud du Sahara"
+ },
+ "teach-university-gbr": {
+  "q": "Sur 100 profs d’université au Royaume-Uni, combien sont des femmes ?",
+  "sentence": "Donc environ 52 sont des hommes.",
+  "stamp": "profs d’université au Royaume-Uni sont des femmes"
+ },
+ "school-finished-tur": {
+  "q": "Sur 100 personnes de 25 ans ou plus en Turquie, combien ont terminé le lycée ?",
+  "sentence": "Le lycée, c’est l’école jusqu’à environ 18 ans.",
+  "stamp": "personnes de 25 ans ou plus en Turquie ont terminé le lycée"
+ },
+ "home-big-city-ind": {
+  "q": "Sur 100 personnes en Inde, combien vivent dans une ville de plus d’un million d’habitants ?",
+  "sentence": "La banlieue est comptée avec la ville.",
+  "stamp": "en Inde vivent dans une ville de plus d’un million d’habitants"
+ },
+ "teach-secondary": {
+  "q": "Sur 100 profs de collège et de lycée dans le monde, combien sont des femmes ?",
+  "sentence": "Donc environ 44 sont des hommes.",
+  "stamp": "profs de collège et de lycée dans le monde sont des femmes"
+ },
+ "countryside-india": {
+  "q": "Sur 100 personnes qui vivent à la campagne dans le monde, combien vivent en Inde ?",
+  "sentence": "En Inde même, environ 64 personnes sur 100 vivent à la campagne.",
+  "stamp": "personnes à la campagne vivent en Inde"
+ },
+ "home-soap-eth": {
+  "q": "Sur 100 personnes en Éthiopie, combien ont du savon et de l’eau à la maison pour se laver les mains ?",
+  "sentence": "Donc environ 94 n’en ont pas.",
+  "stamp": "en Éthiopie ont du savon et de l’eau à la maison"
+ },
+ "health-food-ken": {
+  "q": "Sur 100 personnes au Kenya, combien ne sont pas sûres d’avoir toujours assez de bonne nourriture ?",
+  "sentence": "À un moment de l’année, l’argent a manqué pour ça.",
+  "stamp": "au Kenya ne sont pas sûres d’avoir toujours assez de bonne nourriture"
+ },
+ "work-farming-tur": {
+  "q": "Sur 100 personnes qui travaillent en Turquie, combien travaillent dans l’agriculture ?",
+  "sentence": "Ici, l’agriculture comprend aussi la sylviculture et la pêche.",
+  "stamp": "travaillent dans l’agriculture en Turquie"
+ },
+ "health-tobacco-women-fra": {
+  "q": "Sur 100 femmes en France, combien consomment du tabac ?",
+  "sentence": "Dans le monde entier, c’est environ 7.",
+  "stamp": "femmes en France consomment du tabac"
+ },
+ "live-no-coast": {
+  "q": "Sur 100 personnes dans le monde, combien vivent dans un pays sans accès à la mer ?",
+  "sentence": "L’Éthiopie est le plus peuplé de ces pays.",
+  "stamp": "vivent dans un pays sans accès à la mer"
+ },
+ "work-short-week-tur": {
+  "q": "Sur 100 personnes qui travaillent en Turquie, combien travaillent moins de 35 heures par semaine ?",
+  "sentence": "Les 76 autres travaillent 35 heures ou plus.",
+  "stamp": "travaillent moins de 35 heures par semaine en Turquie"
+ },
+ "home-largest-city-gbr": {
+  "q": "Sur 100 personnes qui vivent en ville au Royaume-Uni, combien vivent à Londres ?",
+  "sentence": "La banlieue de Londres est comptée avec la ville.",
+  "stamp": "citadins au Royaume-Uni vivent à Londres"
+ },
+ "home-internet-bgd": {
+  "q": "Sur 100 personnes au Bangladesh, combien utilisent Internet ?",
+  "sentence": "Les 47 autres n’ont pas utilisé Internet au cours des trois derniers mois.",
+  "stamp": "au Bangladesh utilisent Internet"
+ },
+ "work-managers-ind": {
+  "q": "Sur 100 managers en Inde, combien sont des femmes ?",
+  "sentence": "On compte les chefs intermédiaires et les grands patrons.",
+  "stamp": "managers en Inde sont des femmes"
+ },
+ "health-food-usa": {
+  "q": "Sur 100 personnes aux États-Unis, combien ne sont pas sûres d’avoir toujours assez de bonne nourriture ?",
+  "sentence": "À un moment de l’année, l’argent a manqué pour ça.",
+  "stamp": "aux États-Unis ne sont pas sûres d’avoir toujours assez de bonne nourriture"
+ },
+ "home-city-ita": {
+  "q": "Sur 100 personnes en Italie, combien vivent en ville ?",
+  "sentence": "Les 30 autres vivent à la campagne.",
+  "stamp": "en Italie vivent en ville"
+ },
+ "health-diabetes-egy": {
+  "q": "Sur 100 adultes en Égypte, combien ont du diabète ?",
+  "sentence": "Dans le monde entier, c’est environ 11.",
+  "stamp": "adultes en Égypte ont du diabète"
+ },
+ "school-finished-gbr": {
+  "q": "Sur 100 personnes de 25 ans ou plus au Royaume-Uni, combien ont terminé le lycée ?",
+  "sentence": "Le lycée, c’est l’école jusqu’à environ 18 ans.",
+  "stamp": "personnes de 25 ans ou plus au Royaume-Uni ont terminé le lycée"
+ },
+ "youth-neither-ind": {
+  "q": "Sur 100 jeunes en Inde, combien ne sont ni à l’école, ni au travail, ni en formation ?",
+  "sentence": "« Jeunes » veut dire de 15 à 24 ans.",
+  "stamp": "jeunes en Inde ne sont ni à l’école, ni au travail, ni en formation"
+ },
+ "work-managers-usa": {
+  "q": "Sur 100 managers aux États-Unis, combien sont des femmes ?",
+  "sentence": "On compte les chefs intermédiaires et les grands patrons.",
+  "stamp": "managers aux États-Unis sont des femmes"
+ },
+ "home-big-city-tur": {
+  "q": "Sur 100 personnes en Turquie, combien vivent dans une ville de plus d’un million d’habitants ?",
+  "sentence": "La banlieue est comptée avec la ville.",
+  "stamp": "en Turquie vivent dans une ville de plus d’un million d’habitants"
+ },
+ "health-tobacco-men": {
+  "q": "Sur 100 hommes dans le monde, combien consomment du tabac ?",
+  "sentence": "Cigarettes, chicha et tabac à chiquer comptent tous.",
+  "stamp": "hommes dans le monde consomment du tabac"
+ },
+ "people-children-ita": {
+  "q": "Sur 100 personnes en Italie, combien sont des enfants de moins de 15 ans ?",
+  "sentence": "On compte tout le monde, des nouveau-nés aux jeunes de 14 ans.",
+  "stamp": "en Italie sont des enfants de moins de 15 ans"
+ },
+ "work-women-active-mdg": {
+  "q": "Sur 100 femmes à Madagascar, combien ont un emploi ou en cherchent un ?",
+  "sentence": "Les femmes de 15 ans ou plus. Dans le monde entier, c’est environ 49.",
+  "stamp": "femmes à Madagascar ont un emploi ou en cherchent un"
+ },
+ "home-internet-ita": {
+  "q": "Sur 100 personnes en Italie, combien utilisent Internet ?",
+  "sentence": "Les 10 autres n’ont pas utilisé Internet au cours des trois derniers mois.",
+  "stamp": "en Italie utilisent Internet"
+ },
+ "teach-university-phl": {
+  "q": "Sur 100 profs d’université aux Philippines, combien sont des femmes ?",
+  "sentence": "Donc environ 49 sont des hommes.",
+  "stamp": "profs d’université aux Philippines sont des femmes"
+ },
+ "internet-india": {
+  "q": "Sur 100 personnes qui utilisent Internet dans le monde, combien vivent en Inde ?",
+  "sentence": "Seule la Chine compte plus d’internautes.",
+  "stamp": "internautes vivent en Inde"
+ },
+ "home-largest-city-tha": {
+  "q": "Sur 100 personnes qui vivent en ville en Thaïlande, combien vivent à Bangkok ?",
+  "sentence": "La banlieue de Bangkok est comptée avec la ville.",
+  "stamp": "citadins en Thaïlande vivent à Bangkok"
+ },
+ "long-girls": {
+  "q": "Sur 100 filles nées aujourd’hui dans le monde, combien vivront jusqu’à 65 ans ?",
+  "sentence": "Calculé avec les risques d’aujourd’hui à chaque âge.",
+  "stamp": "filles nées dans le monde vivront jusqu’à 65 ans"
+ },
+ "babies-africa": {
+  "q": "Sur 100 bébés qui naissent dans le monde, combien naissent en Afrique ?",
+  "sentence": "Seules environ 19 personnes sur 100 y vivent.",
+  "stamp": "bébés naissent en Afrique"
+ },
+ "money-830": {
+  "q": "Sur 100 personnes dans le monde, combien vivent avec moins de 8,30 dollars par jour ?",
+  "sentence": "Les dollars sont ajustés selon ce que l’argent permet d’acheter dans chaque pays.",
+  "stamp": "dans le monde vivent avec moins de 8,30 dollars par jour"
+ },
+ "school-degree-ita": {
+  "q": "Sur 100 personnes de 25 ans ou plus en Italie, combien ont un diplôme universitaire ?",
+  "sentence": "Donc environ 82 n’en ont pas.",
+  "stamp": "personnes de 25 ans ou plus en Italie ont un diplôme universitaire"
+ },
+ "home-big-city-aus": {
+  "q": "Sur 100 personnes en Australie, combien vivent dans une ville de plus d’un million d’habitants ?",
+  "sentence": "La banlieue est comptée avec la ville.",
+  "stamp": "en Australie vivent dans une ville de plus d’un million d’habitants"
+ },
+ "work-boss-bra": {
+  "q": "Sur 100 entreprises au Brésil, combien ont une femme à leur tête ?",
+  "sentence": "Les entreprises d’au moins cinq salariés. Dans le monde entier, c’est environ 20.",
+  "stamp": "entreprises au Brésil ont une femme à leur tête"
+ },
+ "live-g7": {
+  "q": "Sur 100 personnes dans le monde, combien vivent dans un des pays du G7 ?",
+  "sentence": "Les États-Unis, le Canada, le Royaume-Uni, la France, l’Allemagne, l’Italie et le Japon.",
+  "stamp": "vivent dans un pays du G7"
+ },
+ "people-parliament-usa": {
+  "q": "Sur 100 parlementaires aux États-Unis, combien sont des femmes ?",
+  "sentence": "Donc les hommes occupent environ 71 sièges sur 100 dans sa chambre basse ou unique.",
+  "stamp": "parlementaires aux États-Unis sont des femmes"
+ },
+ "home-internet-phl": {
+  "q": "Sur 100 personnes aux Philippines, combien utilisent Internet ?",
+  "sentence": "Les 33 autres n’ont pas utilisé Internet au cours des trois derniers mois.",
+  "stamp": "aux Philippines utilisent Internet"
+ },
+ "work-youth-jobless-esp": {
+  "q": "Sur 100 jeunes en Espagne qui veulent travailler, combien n’ont pas d’emploi ?",
+  "sentence": "« Jeunes » veut dire de 15 à 24 ans. Dans le monde entier, c’est environ 13.",
+  "stamp": "jeunes en Espagne qui veulent travailler n’ont pas d’emploi"
+ },
+ "work-farming-pol": {
+  "q": "Sur 100 personnes qui travaillent en Pologne, combien travaillent dans l’agriculture ?",
+  "sentence": "Ici, l’agriculture comprend aussi la sylviculture et la pêche.",
+  "stamp": "travaillent dans l’agriculture en Pologne"
+ },
+ "old-europe": {
+  "q": "Sur 100 personnes de 65 ans ou plus dans le monde, combien vivent en Europe ?",
+  "sentence": "Seules environ 9 personnes sur 100, tous âges confondus, y vivent.",
+  "stamp": "personnes de 65 ans ou plus vivent en Europe"
+ },
+ "people-born-abroad-swe": {
+  "q": "Sur 100 personnes en Suède, combien sont nées dans un autre pays ?",
+  "sentence": "Dans le monde entier, c’est seulement environ 4.",
+  "stamp": "en Suède sont nées dans un autre pays"
+ },
+ "death-injury-tur": {
+  "q": "Sur 100 décès en Turquie, combien viennent d’une blessure, comme un accident de la route ou une chute ?",
+  "sentence": "Dans le monde entier, c’est environ 8.",
+  "stamp": "décès en Turquie viennent d’une blessure"
+ },
+ "school-read-tza": {
+  "q": "Sur 100 adultes en Tanzanie, combien savent lire et écrire ?",
+  "sentence": "Ici, « adultes » veut dire toutes les personnes de 15 ans ou plus.",
+  "stamp": "adultes en Tanzanie savent lire et écrire"
+ },
+ "work-women-active": {
+  "q": "Sur 100 femmes dans le monde, combien ont un emploi ou en cherchent un ?",
+  "sentence": "Les femmes de 15 ans ou plus. Pour les hommes, c’est environ 73.",
+  "stamp": "femmes dans le monde ont un emploi ou en cherchent un"
+ },
+ "work-youth-jobless-deu": {
+  "q": "Sur 100 jeunes en Allemagne qui veulent travailler, combien n’ont pas d’emploi ?",
+  "sentence": "« Jeunes » veut dire de 15 à 24 ans. Dans le monde entier, c’est environ 13.",
+  "stamp": "jeunes en Allemagne qui veulent travailler n’ont pas d’emploi"
+ },
+ "work-services-usa": {
+  "q": "Sur 100 personnes qui travaillent aux États-Unis, combien sont dans les services, comme les magasins, les écoles et les bureaux ?",
+  "sentence": "Les services couvrent le commerce, les transports, les hôtels, l’enseignement, la santé et le travail de bureau.",
+  "stamp": "sont dans les services aux États-Unis"
+ },
+ "city-china": {
+  "q": "Sur 100 personnes qui vivent en ville dans le monde, combien vivent en Chine ?",
+  "sentence": "Aucun pays n’a plus de citadins.",
+  "stamp": "citadins vivent en Chine"
+ },
+ "school-degree-ind": {
+  "q": "Sur 100 personnes de 25 ans ou plus en Inde, combien ont un diplôme universitaire ?",
+  "sentence": "Donc environ 85 n’en ont pas.",
+  "stamp": "personnes de 25 ans ou plus en Inde ont un diplôme universitaire"
+ },
+ "teach-secondary-rus": {
+  "q": "Sur 100 profs de collège et de lycée en Russie, combien sont des femmes ?",
+  "sentence": "Donc environ 15 sont des hommes.",
+  "stamp": "profs de collège et de lycée en Russie sont des femmes"
+ },
+ "live-commonwealth": {
+  "q": "Sur 100 personnes dans le monde, combien vivent dans un pays du Commonwealth ?",
+  "sentence": "Il compte 56 pays, la plupart autrefois dirigés par les Britanniques. L’Inde est le plus grand.",
+  "stamp": "vivent dans le Commonwealth"
+ },
+ "work-self-grc": {
+  "q": "Sur 100 personnes qui travaillent en Grèce, combien travaillent à leur compte ?",
+  "sentence": "Cela comprend les personnes qui aident dans un commerce ou une ferme de famille sans être payées.",
+  "stamp": "travaillent à leur compte en Grèce"
+ },
+ "teach-university-ita": {
+  "q": "Sur 100 profs d’université en Italie, combien sont des femmes ?",
+  "sentence": "Donc environ 60 sont des hommes.",
+  "stamp": "profs d’université en Italie sont des femmes"
+ },
+ "long-girls-rus": {
+  "q": "Sur 100 filles nées aujourd’hui en Russie, combien vivront jusqu’à 65 ans ?",
+  "sentence": "Calculé avec les risques d’aujourd’hui. Dans le monde entier, c’est environ 83.",
+  "stamp": "filles nées en Russie vivront jusqu’à 65 ans"
+ },
+ "work-boss-kor": {
+  "q": "Sur 100 entreprises en Corée du Sud, combien ont une femme à leur tête ?",
+  "sentence": "Les entreprises d’au moins cinq salariés. Dans le monde entier, c’est environ 20.",
+  "stamp": "entreprises en Corée du Sud ont une femme à leur tête"
+ },
+ "work-women-active-ind": {
+  "q": "Sur 100 femmes en Inde, combien ont un emploi ou en cherchent un ?",
+  "sentence": "Les femmes de 15 ans ou plus. Dans le monde entier, c’est environ 49.",
+  "stamp": "femmes en Inde ont un emploi ou en cherchent un"
+ },
+ "school-read-sen": {
+  "q": "Sur 100 adultes au Sénégal, combien savent lire et écrire ?",
+  "sentence": "Ici, « adultes » veut dire toutes les personnes de 15 ans ou plus.",
+  "stamp": "adultes au Sénégal savent lire et écrire"
+ },
+ "death-illness-egy": {
+  "q": "Sur 100 décès en Égypte, combien viennent de maladies qui ne s’attrapent pas, comme les maladies du cœur ?",
+  "sentence": "Dans le monde entier, c’est environ 74.",
+  "stamp": "décès en Égypte viennent de maladies qui ne s’attrapent pas"
+ },
+ "home-internet-cod": {
+  "q": "Sur 100 personnes en République démocratique du Congo, combien utilisent Internet ?",
+  "sentence": "Les 80 autres n’ont pas utilisé Internet au cours des trois derniers mois.",
+  "stamp": "en République démocratique du Congo utilisent Internet"
+ },
+ "school-degree-usa": {
+  "q": "Sur 100 personnes de 25 ans ou plus aux États-Unis, combien ont un diplôme universitaire ?",
+  "sentence": "Donc environ 61 n’en ont pas.",
+  "stamp": "personnes de 25 ans ou plus aux États-Unis ont un diplôme universitaire"
+ },
+ "health-tobacco-men-idn": {
+  "q": "Sur 100 hommes en Indonésie, combien consomment du tabac ?",
+  "sentence": "Dans le monde entier, c’est environ 33.",
+  "stamp": "hommes en Indonésie consomment du tabac"
+ },
+ "home-largest-city-egy": {
+  "q": "Sur 100 personnes qui vivent en ville en Égypte, combien vivent au Caire ?",
+  "sentence": "La banlieue du Caire est comptée avec la ville.",
+  "stamp": "citadins en Égypte vivent au Caire"
+ },
+ "live-mediterranean": {
+  "q": "Sur 100 personnes dans le monde, combien vivent dans un pays au bord de la mer Méditerranée ?",
+  "sentence": "L’Égypte, la Turquie et la France sont les plus peuplés de ces pays.",
+  "stamp": "vivent dans un pays au bord de la Méditerranée"
+ },
+ "people-parliament-ita": {
+  "q": "Sur 100 parlementaires en Italie, combien sont des femmes ?",
+  "sentence": "Donc les hommes occupent environ 67 sièges sur 100 dans sa chambre basse ou unique.",
+  "stamp": "parlementaires en Italie sont des femmes"
+ },
+ "work-boss-tha": {
+  "q": "Sur 100 entreprises en Thaïlande, combien ont une femme à leur tête ?",
+  "sentence": "Les entreprises d’au moins cinq salariés. Dans le monde entier, c’est environ 20.",
+  "stamp": "entreprises en Thaïlande ont une femme à leur tête"
+ },
+ "home-cooking-mex": {
+  "q": "Sur 100 personnes au Mexique, combien cuisinent avec un combustible propre, comme le gaz ou l’électricité ?",
+  "sentence": "Les 12 autres cuisinent avec des combustibles comme le bois, le charbon de bois ou le charbon.",
+  "stamp": "au Mexique cuisinent avec un combustible propre"
+ },
+ "people-65-grc": {
+  "q": "Sur 100 personnes en Grèce, combien ont 65 ans ou plus ?",
+  "sentence": "Les 76 autres ont moins de 65 ans.",
+  "stamp": "en Grèce ont 65 ans ou plus"
+ },
+ "health-diabetes": {
+  "q": "Sur 100 adultes dans le monde, combien ont du diabète ?",
+  "sentence": "Avec le diabète, il y a trop de sucre dans le sang.",
+  "stamp": "adultes dans le monde ont du diabète"
+ },
+ "children-india": {
+  "q": "Sur 100 enfants de moins de 15 ans dans le monde, combien vivent en Inde ?",
+  "sentence": "Aucun pays n’a plus d’enfants.",
+  "stamp": "enfants de moins de 15 ans vivent en Inde"
+ },
+ "school-finished-vnm": {
+  "q": "Sur 100 personnes de 25 ans ou plus au Vietnam, combien ont terminé le lycée ?",
+  "sentence": "Le lycée, c’est l’école jusqu’à environ 18 ans.",
+  "stamp": "personnes de 25 ans ou plus au Vietnam ont terminé le lycée"
+ },
+ "long-boys-zaf": {
+  "q": "Sur 100 garçons nés aujourd’hui en Afrique du Sud, combien vivront jusqu’à 65 ans ?",
+  "sentence": "Calculé avec les risques d’aujourd’hui. Dans le monde entier, c’est environ 74.",
+  "stamp": "garçons nés en Afrique du Sud vivront jusqu’à 65 ans"
+ },
+ "work-boss": {
+  "q": "Sur 100 entreprises dans le monde, combien ont une femme à leur tête ?",
+  "sentence": "Les entreprises d’au moins cinq salariés.",
+  "stamp": "entreprises dans le monde ont une femme à leur tête"
+ },
+ "people-ministers-jpn": {
+  "q": "Sur 100 ministres au Japon, combien sont des femmes ?",
+  "sentence": "Compté en 2025. Dans le monde entier, c’est environ 22.",
+  "stamp": "ministres au Japon sont des femmes"
+ },
+ "home-soap-ind": {
+  "q": "Sur 100 personnes en Inde, combien ont du savon et de l’eau à la maison pour se laver les mains ?",
+  "sentence": "Donc environ 10 n’en ont pas.",
+  "stamp": "en Inde ont du savon et de l’eau à la maison"
+ },
+ "death-injury-mex": {
+  "q": "Sur 100 décès au Mexique, combien viennent d’une blessure, comme un accident de la route ou une chute ?",
+  "sentence": "Dans le monde entier, c’est environ 8.",
+  "stamp": "décès au Mexique viennent d’une blessure"
+ },
+ "money-account-egy": {
+  "q": "Sur 100 adultes en Égypte, combien ont un compte en banque ou un compte d’argent mobile ?",
+  "sentence": "Un compte d’argent mobile se trouve sur un téléphone, sans besoin d’agence bancaire.",
+  "stamp": "adultes en Égypte ont un compte en banque ou d’argent mobile"
+ },
+ "home-largest-city-arg": {
+  "q": "Sur 100 personnes qui vivent en ville en Argentine, combien vivent à Buenos Aires ?",
+  "sentence": "La banlieue de Buenos Aires est comptée avec la ville.",
+  "stamp": "citadins en Argentine vivent à Buenos Aires"
+ },
+ "teach-university-rus": {
+  "q": "Sur 100 profs d’université en Russie, combien sont des femmes ?",
+  "sentence": "Donc environ 34 sont des hommes.",
+  "stamp": "profs d’université en Russie sont des femmes"
+ },
+ "youth-neither-ita": {
+  "q": "Sur 100 jeunes en Italie, combien ne sont ni à l’école, ni au travail, ni en formation ?",
+  "sentence": "« Jeunes » veut dire de 15 à 24 ans.",
+  "stamp": "jeunes en Italie ne sont ni à l’école, ni au travail, ni en formation"
+ },
+ "money-830-chn": {
+  "q": "Sur 100 personnes en Chine, combien vivent avec moins de 8,30 dollars par jour ?",
+  "sentence": "Les dollars sont ajustés selon ce que l’argent permet d’acheter sur place.",
+  "stamp": "en Chine vivent avec moins de 8,30 dollars par jour"
+ },
+ "people-65-tur": {
+  "q": "Sur 100 personnes en Turquie, combien ont 65 ans ou plus ?",
+  "sentence": "Les 89 autres ont moins de 65 ans.",
+  "stamp": "en Turquie ont 65 ans ou plus"
+ },
+ "home-big-city-jpn": {
+  "q": "Sur 100 personnes au Japon, combien vivent dans une ville de plus d’un million d’habitants ?",
+  "sentence": "La banlieue est comptée avec la ville.",
+  "stamp": "au Japon vivent dans une ville de plus d’un million d’habitants"
+ },
+ "death-illness": {
+  "q": "Sur 100 décès dans le monde, combien viennent de maladies qui ne s’attrapent pas, comme les maladies du cœur ?",
+  "sentence": "Les maladies du cœur arrivent en tête, puis le cancer.",
+  "stamp": "décès dans le monde viennent de maladies qui ne s’attrapent pas"
+ },
+ "live-drive-left": {
+  "q": "Sur 100 personnes dans le monde, combien vivent dans un pays où l’on roule à gauche ?",
+  "sentence": "L’Inde, l’Indonésie, le Pakistan et le Japon en font partie.",
+  "stamp": "vivent là où l’on roule à gauche"
+ },
+ "teach-primary-bra": {
+  "q": "Sur 100 enseignants à l’école primaire au Brésil, combien sont des femmes ?",
+  "sentence": "Donc environ 11 sont des hommes.",
+  "stamp": "enseignants à l’école primaire au Brésil sont des femmes"
+ },
+ "work-women-active-vnm": {
+  "q": "Sur 100 femmes au Vietnam, combien ont un emploi ou en cherchent un ?",
+  "sentence": "Les femmes de 15 ans ou plus. Dans le monde entier, c’est environ 49.",
+  "stamp": "femmes au Vietnam ont un emploi ou en cherchent un"
+ },
+ "people-ministers-ita": {
+  "q": "Sur 100 ministres en Italie, combien sont des femmes ?",
+  "sentence": "Compté en 2025. Dans le monde entier, c’est environ 22.",
+  "stamp": "ministres en Italie sont des femmes"
+ },
+ "health-diabetes-usa": {
+  "q": "Sur 100 adultes aux États-Unis, combien ont du diabète ?",
+  "sentence": "Dans le monde entier, c’est environ 11.",
+  "stamp": "adultes aux États-Unis ont du diabète"
+ },
+ "home-largest-city-mex": {
+  "q": "Sur 100 personnes qui vivent en ville au Mexique, combien vivent à Mexico ?",
+  "sentence": "La banlieue de Mexico est comptée avec la ville.",
+  "stamp": "citadins au Mexique vivent à Mexico"
+ },
+ "people-parliament-sen": {
+  "q": "Sur 100 parlementaires au Sénégal, combien sont des femmes ?",
+  "sentence": "Donc les hommes occupent environ 59 sièges sur 100 dans sa chambre basse ou unique.",
+  "stamp": "parlementaires au Sénégal sont des femmes"
+ },
+ "work-youth-jobless-ind": {
+  "q": "Sur 100 jeunes en Inde qui veulent travailler, combien n’ont pas d’emploi ?",
+  "sentence": "« Jeunes » veut dire de 15 à 24 ans. Dans le monde entier, c’est environ 13.",
+  "stamp": "jeunes en Inde qui veulent travailler n’ont pas d’emploi"
+ },
+ "health-food": {
+  "q": "Sur 100 personnes dans le monde, combien ne sont pas sûres d’avoir toujours assez de bonne nourriture ?",
+  "sentence": "À un moment de l’année, l’argent a manqué pour ça.",
+  "stamp": "dans le monde ne sont pas sûres d’avoir toujours assez de bonne nourriture"
+ },
+ "long-boys-ita": {
+  "q": "Sur 100 garçons nés aujourd’hui en Italie, combien vivront jusqu’à 65 ans ?",
+  "sentence": "Calculé avec les risques d’aujourd’hui. Dans le monde entier, c’est environ 74.",
+  "stamp": "garçons nés en Italie vivront jusqu’à 65 ans"
+ },
+ "school-degree-chn": {
+  "q": "Sur 100 personnes de 25 ans ou plus en Chine, combien ont un diplôme universitaire ?",
+  "sentence": "Donc environ 92 n’en ont pas.",
+  "stamp": "personnes de 25 ans ou plus en Chine ont un diplôme universitaire"
+ },
+ "school-finished-prt": {
+  "q": "Sur 100 personnes de 25 ans ou plus au Portugal, combien ont terminé le lycée ?",
+  "sentence": "Le lycée, c’est l’école jusqu’à environ 18 ans.",
+  "stamp": "personnes de 25 ans ou plus au Portugal ont terminé le lycée"
+ },
+ "work-women-sau": {
+  "q": "Sur 100 personnes actives en Arabie saoudite, combien sont des femmes ?",
+  "sentence": "La population active compte toutes les personnes qui ont un emploi ou en cherchent un.",
+  "stamp": "personnes actives en Arabie saoudite sont des femmes"
+ },
+ "work-self-bra": {
+  "q": "Sur 100 personnes qui travaillent au Brésil, combien travaillent à leur compte ?",
+  "sentence": "Cela comprend les personnes qui aident dans un commerce ou une ferme de famille sans être payées.",
+  "stamp": "travaillent à leur compte au Brésil"
+ },
+ "home-city-tur": {
+  "q": "Sur 100 personnes en Turquie, combien vivent en ville ?",
+  "sentence": "Les 11 autres vivent à la campagne.",
+  "stamp": "en Turquie vivent en ville"
+ },
+ "youth-neither-zaf": {
+  "q": "Sur 100 jeunes en Afrique du Sud, combien ne sont ni à l’école, ni au travail, ni en formation ?",
+  "sentence": "« Jeunes » veut dire de 15 à 24 ans.",
+  "stamp": "jeunes en Afrique du Sud ne sont ni à l’école, ni au travail, ni en formation"
+ },
+ "home-largest-city-kor": {
+  "q": "Sur 100 personnes qui vivent en ville en Corée du Sud, combien vivent à Séoul ?",
+  "sentence": "La banlieue de Séoul est comptée avec la ville.",
+  "stamp": "citadins en Corée du Sud vivent à Séoul"
+ },
+ "long-boys-mex": {
+  "q": "Sur 100 garçons nés aujourd’hui au Mexique, combien vivront jusqu’à 65 ans ?",
+  "sentence": "Calculé avec les risques d’aujourd’hui. Dans le monde entier, c’est environ 74.",
+  "stamp": "garçons nés au Mexique vivront jusqu’à 65 ans"
+ },
+ "home-cooking-gha": {
+  "q": "Sur 100 personnes au Ghana, combien cuisinent avec un combustible propre, comme le gaz ou l’électricité ?",
+  "sentence": "Les 65 autres cuisinent avec des combustibles comme le bois, le charbon de bois ou le charbon.",
+  "stamp": "au Ghana cuisinent avec un combustible propre"
+ },
+ "people-parliament-chn": {
+  "q": "Sur 100 parlementaires en Chine, combien sont des femmes ?",
+  "sentence": "Donc les hommes occupent environ 73 sièges sur 100 dans sa chambre basse ou unique.",
+  "stamp": "parlementaires en Chine sont des femmes"
+ },
+ "work-managers-swe": {
+  "q": "Sur 100 managers en Suède, combien sont des femmes ?",
+  "sentence": "On compte les chefs intermédiaires et les grands patrons.",
+  "stamp": "managers en Suède sont des femmes"
+ },
+ "teach-secondary-mar": {
+  "q": "Sur 100 profs de collège et de lycée au Maroc, combien sont des femmes ?",
+  "sentence": "Donc environ 60 sont des hommes.",
+  "stamp": "profs de collège et de lycée au Maroc sont des femmes"
+ },
+ "work-farming-mdg": {
+  "q": "Sur 100 personnes qui travaillent à Madagascar, combien travaillent dans l’agriculture ?",
+  "sentence": "Ici, l’agriculture comprend aussi la sylviculture et la pêche.",
+  "stamp": "travaillent dans l’agriculture à Madagascar"
+ },
+ "long-girls-ind": {
+  "q": "Sur 100 filles nées aujourd’hui en Inde, combien vivront jusqu’à 65 ans ?",
+  "sentence": "Calculé avec les risques d’aujourd’hui. Dans le monde entier, c’est environ 83.",
+  "stamp": "filles nées en Inde vivront jusqu’à 65 ans"
+ },
+ "people-born-abroad-che": {
+  "q": "Sur 100 personnes en Suisse, combien sont nées dans un autre pays ?",
+  "sentence": "Dans le monde entier, c’est seulement environ 4.",
+  "stamp": "en Suisse sont nées dans un autre pays"
+ },
+ "home-largest-city-grc": {
+  "q": "Sur 100 personnes qui vivent en ville en Grèce, combien vivent à Athènes ?",
+  "sentence": "La banlieue d’Athènes est comptée avec la ville.",
+  "stamp": "citadins en Grèce vivent à Athènes"
+ },
+ "live-under-50-million": {
+  "q": "Sur 100 personnes dans le monde, combien vivent dans un pays de moins de 50 millions d’habitants ?",
+  "sentence": "La plupart des pays sont aussi petits que ça.",
+  "stamp": "vivent dans un pays de moins de 50 millions d’habitants"
+ },
+ "work-boss-jpn": {
+  "q": "Sur 100 entreprises au Japon, combien ont une femme à leur tête ?",
+  "sentence": "Les entreprises d’au moins cinq salariés. Dans le monde entier, c’est environ 20.",
+  "stamp": "entreprises au Japon ont une femme à leur tête"
+ },
+ "people-ministers": {
+  "q": "Sur 100 ministres dans le monde, combien sont des femmes ?",
+  "sentence": "Compté en 2025.",
+  "stamp": "ministres dans le monde sont des femmes"
+ },
+ "money-420": {
+  "q": "Sur 100 personnes dans le monde, combien vivent avec moins de 4,20 dollars par jour ?",
+  "sentence": "Les dollars sont ajustés selon ce que l’argent permet d’acheter dans chaque pays.",
+  "stamp": "dans le monde vivent avec moins de 4,20 dollars par jour"
+ },
+ "home-big-city-gbr": {
+  "q": "Sur 100 personnes au Royaume-Uni, combien vivent dans une ville de plus d’un million d’habitants ?",
+  "sentence": "La banlieue est comptée avec la ville.",
+  "stamp": "au Royaume-Uni vivent dans une ville de plus d’un million d’habitants"
+ },
+ "money-830-phl": {
+  "q": "Sur 100 personnes aux Philippines, combien vivent avec moins de 8,30 dollars par jour ?",
+  "sentence": "Les dollars sont ajustés selon ce que l’argent permet d’acheter sur place.",
+  "stamp": "aux Philippines vivent avec moins de 8,30 dollars par jour"
+ },
+ "work-self-nga": {
+  "q": "Sur 100 personnes qui travaillent au Nigeria, combien travaillent à leur compte ?",
+  "sentence": "Cela comprend les personnes qui aident dans un commerce ou une ferme de famille sans être payées.",
+  "stamp": "travaillent à leur compte au Nigeria"
+ },
+ "youth-neither-tur": {
+  "q": "Sur 100 jeunes en Turquie, combien ne sont ni à l’école, ni au travail, ni en formation ?",
+  "sentence": "« Jeunes » veut dire de 15 à 24 ans.",
+  "stamp": "jeunes en Turquie ne sont ni à l’école, ni au travail, ni en formation"
+ },
+ "death-injury": {
+  "q": "Sur 100 décès dans le monde, combien viennent d’une blessure, comme un accident de la route ou une chute ?",
+  "sentence": "La violence est aussi comptée ici.",
+  "stamp": "décès dans le monde viennent d’une blessure"
+ },
+ "people-born-abroad-ita": {
+  "q": "Sur 100 personnes en Italie, combien sont nées dans un autre pays ?",
+  "sentence": "Dans le monde entier, c’est seulement environ 4.",
+  "stamp": "en Italie sont nées dans un autre pays"
  }
 };
   var D = window.TURNSOUT_DATA && window.TURNSOUT_DATA["100-of-us"], list = D && (D.puzzles || D.questions), days = {};

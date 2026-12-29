@@ -2,7 +2,7 @@
 
 The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by day) were moved here on 29 October 2026 by claude/logicers-data/scripts/migrate_overlays.py, word for word, under the id of the puzzle each day played; nothing else changed. New puzzles go under their own heading, as in the English doc, with their id in the key. The doubts of the first batch stay in section U of claude/logicers-strings-tr.md.
 
-## The puzzles of 100 of Us (151 of 151 translated)
+## The puzzles of 100 of Us (375 of 375 translated)
 
 #### 1/151 · `live-india` · day 1 (3 Oct 2026), 152 (3 Mar 2027), 303 (1 Aug 2027), 454 (30 Dec 2027) … · every 151 days
 
@@ -909,6 +909,1352 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.100-of-us.home-internet-ken.q` — Kenya'daki 100 kişiden kaçı internet kullanıyor?
 - `p.100-of-us.home-internet-ken.sentence` — Diğer 65 kişi son üç ayda internete hiç girmedi.
 - `p.100-of-us.home-internet-ken.stamp` — Kenya'da internet kullanıyor
+
+## The questions of 28 December 2026 (224 more)
+
+#### 152 · `health-diabetes-pak`
+
+- `p.100-of-us.health-diabetes-pak.q` — Pakistan'daki 100 yetişkinden kaçında diyabet var?
+- `p.100-of-us.health-diabetes-pak.sentence` — Dünyanın tamamında bu sayı yaklaşık 11.
+- `p.100-of-us.health-diabetes-pak.stamp` — Pakistan'da yetişkinlerde diyabet var
+
+#### 153 · `school-degree-tur`
+
+- `p.100-of-us.school-degree-tur.q` — Türkiye'deki 25 yaş ve üzeri 100 kişiden kaçının üniversite diploması var?
+- `p.100-of-us.school-degree-tur.sentence` — Yani yaklaşık 76 kişinin diploması yok.
+- `p.100-of-us.school-degree-tur.stamp` — Türkiye'de 25 yaş ve üzerindekilerin üniversite diploması var
+
+#### 154 · `live-over-100-million`
+
+- `p.100-of-us.live-over-100-million.q` — Dünyadaki 100 kişiden kaçı nüfusu 100 milyondan fazla olan bir ülkede yaşıyor?
+- `p.100-of-us.live-over-100-million.sentence` — Böyle yalnızca 16 ülke var.
+- `p.100-of-us.live-over-100-million.stamp` — nüfusu 100 milyondan fazla olan bir ülkede yaşıyor
+
+#### 155 · `work-women-active-ita`
+
+- `p.100-of-us.work-women-active-ita.q` — İtalya'daki 100 kadından kaçı çalışıyor ya da iş arıyor?
+- `p.100-of-us.work-women-active-ita.sentence` — 15 yaş ve üzeri kadınlar. Dünyanın tamamında bu sayı yaklaşık 49.
+- `p.100-of-us.work-women-active-ita.stamp` — İtalya'da kadınlar çalışıyor ya da iş arıyor
+
+#### 156 · `home-big-city-usa`
+
+- `p.100-of-us.home-big-city-usa.q` — Amerika Birleşik Devletleri'ndeki 100 kişiden kaçı nüfusu bir milyondan fazla olan bir şehirde yaşıyor?
+- `p.100-of-us.home-big-city-usa.sentence` — Şehrin çevresindeki kasabalar da şehirden sayılıyor.
+- `p.100-of-us.home-big-city-usa.stamp` — ABD'de nüfusu bir milyondan fazla olan bir şehirde yaşıyor
+
+#### 157 · `teach-primary-ind`
+
+- `p.100-of-us.teach-primary-ind.q` — Hindistan'daki 100 ilkokul öğretmeninden kaçı kadın?
+- `p.100-of-us.teach-primary-ind.sentence` — Yani yaklaşık 41 kişi erkek.
+- `p.100-of-us.teach-primary-ind.stamp` — Hindistan'da ilkokul öğretmenleri kadın
+
+#### 158 · `people-65-tha`
+
+- `p.100-of-us.people-65-tha.q` — Tayland'daki 100 kişiden kaçı 65 yaşında ya da daha büyük?
+- `p.100-of-us.people-65-tha.sentence` — Diğer 84 kişi 65 yaşından küçük.
+- `p.100-of-us.people-65-tha.stamp` — Tayland'da 65 yaş ve üzeri
+
+#### 159 · `youth-neither-deu`
+
+- `p.100-of-us.youth-neither-deu.q` — Almanya'daki 100 gençten kaçı ne okulda ne işte ne de meslek eğitiminde?
+- `p.100-of-us.youth-neither-deu.sentence` — Genç, 15 ile 24 yaş arası demektir.
+- `p.100-of-us.youth-neither-deu.stamp` — Almanya'da gençler ne okulda ne işte ne de meslek eğitiminde
+
+#### 160 · `work-industry-vnm`
+
+- `p.100-of-us.work-industry-vnm.q` — Vietnam'daki 100 çalışandan kaçı fabrika ve inşaat gibi sanayi işlerinde çalışıyor?
+- `p.100-of-us.work-industry-vnm.sentence` — Sanayi; madenciliği, fabrikaları, inşaatı, enerji ve su sağlamayı kapsar.
+- `p.100-of-us.work-industry-vnm.stamp` — Vietnam'da sanayide çalışıyor
+
+#### 161 · `home-soap`
+
+- `p.100-of-us.home-soap.q` — Dünyadaki 100 kişiden kaçının evinde ellerini yıkamak için sabun ve su var?
+- `p.100-of-us.home-soap.sentence` — Yani yaklaşık 22 kişinin evinde yok.
+- `p.100-of-us.home-soap.stamp` — dünyada evinde sabun ve su var
+
+#### 162 · `health-tobacco-men-ind`
+
+- `p.100-of-us.health-tobacco-men-ind.q` — Hindistan'daki 100 erkekten kaçı tütün kullanıyor?
+- `p.100-of-us.health-tobacco-men-ind.sentence` — Dünyanın tamamında bu sayı yaklaşık 33.
+- `p.100-of-us.health-tobacco-men-ind.stamp` — Hindistan'da erkekler tütün kullanıyor
+
+#### 163 · `people-ministers-zaf`
+
+- `p.100-of-us.people-ministers-zaf.q` — Güney Afrika'daki 100 bakandan kaçı kadın?
+- `p.100-of-us.people-ministers-zaf.sentence` — 2025 yılında sayıldı. Dünyanın tamamında bu sayı yaklaşık 22.
+- `p.100-of-us.people-ministers-zaf.stamp` — Güney Afrika'da bakanlar kadın
+
+#### 164 · `work-boss-ita`
+
+- `p.100-of-us.work-boss-ita.q` — İtalya'daki 100 şirketin kaçında en üst yönetici kadın?
+- `p.100-of-us.work-boss-ita.sentence` — En az beş çalışanı olan şirketler sayıldı. Dünyanın tamamında bu sayı yaklaşık 20.
+- `p.100-of-us.work-boss-ita.stamp` — İtalya'da şirketlerde en üst yönetici kadın
+
+#### 165 · `work-short-week-nld`
+
+- `p.100-of-us.work-short-week-nld.q` — Hollanda'daki 100 çalışandan kaçı haftada 35 saatten az çalışıyor?
+- `p.100-of-us.work-short-week-nld.sentence` — Diğer 38 kişi 35 saat ya da daha fazla çalışıyor.
+- `p.100-of-us.work-short-week-nld.stamp` — Hollanda'da haftada 35 saatten az çalışıyor
+
+#### 166 · `work-women-active-irn`
+
+- `p.100-of-us.work-women-active-irn.q` — İran'daki 100 kadından kaçı çalışıyor ya da iş arıyor?
+- `p.100-of-us.work-women-active-irn.sentence` — 15 yaş ve üzeri kadınlar. Dünyanın tamamında bu sayı yaklaşık 49.
+- `p.100-of-us.work-women-active-irn.stamp` — İran'da kadınlar çalışıyor ya da iş arıyor
+
+#### 167 · `people-children-cod`
+
+- `p.100-of-us.people-children-cod.q` — Demokratik Kongo Cumhuriyeti'ndeki 100 kişiden kaçı 15 yaşından küçük çocuk?
+- `p.100-of-us.people-children-cod.sentence` — Yenidoğan bebeklerden 14 yaşındakilere kadar herkes buna dahildir.
+- `p.100-of-us.people-children-cod.stamp` — Demokratik Kongo Cumhuriyeti'nde 15 yaşından küçük çocuk
+
+#### 168 · `teach-university-gha`
+
+- `p.100-of-us.teach-university-gha.q` — Gana'daki 100 üniversite hocasından kaçı kadın?
+- `p.100-of-us.teach-university-gha.sentence` — Yani yaklaşık 75 kişi erkek.
+- `p.100-of-us.teach-university-gha.stamp` — Gana'da üniversite hocaları kadın
+
+#### 169 · `people-65-mex`
+
+- `p.100-of-us.people-65-mex.q` — Meksika'daki 100 kişiden kaçı 65 yaşında ya da daha büyük?
+- `p.100-of-us.people-65-mex.sentence` — Diğer 91 kişi 65 yaşından küçük.
+- `p.100-of-us.people-65-mex.stamp` — Meksika'da 65 yaş ve üzeri
+
+#### 170 · `home-city-pol`
+
+- `p.100-of-us.home-city-pol.q` — Polonya'daki 100 kişiden kaçı kasabada ya da şehirde yaşıyor?
+- `p.100-of-us.home-city-pol.sentence` — Diğer 40 kişi kırsal bölgelerde yaşıyor.
+- `p.100-of-us.home-city-pol.stamp` — Polonya'da kasabada ya da şehirde yaşıyor
+
+#### 171 · `people-parliament-tur`
+
+- `p.100-of-us.people-parliament-tur.q` — Türkiye'deki 100 milletvekilinden kaçı kadın?
+- `p.100-of-us.people-parliament-tur.sentence` — Yani alt mecliste (tek meclis varsa o mecliste) her 100 sandalyenin yaklaşık 80'ini erkekler tutuyor.
+- `p.100-of-us.people-parliament-tur.stamp` — Türkiye'de milletvekilleri kadın
+
+#### 172 · `teach-secondary-mex`
+
+- `p.100-of-us.teach-secondary-mex.q` — Meksika'daki 100 ortaokul ve lise öğretmeninden kaçı kadın?
+- `p.100-of-us.teach-secondary-mex.sentence` — Yani yaklaşık 46 kişi erkek.
+- `p.100-of-us.teach-secondary-mex.stamp` — Meksika'da ortaokul ve lise öğretmenleri kadın
+
+#### 173 · `work-women-usa`
+
+- `p.100-of-us.work-women-usa.q` — Amerika Birleşik Devletleri'nin çalışan nüfusundaki 100 kişiden kaçı kadın?
+- `p.100-of-us.work-women-usa.sentence` — Çalışan nüfus, işi olan ya da iş arayan herkesi sayar.
+- `p.100-of-us.work-women-usa.stamp` — ABD'de çalışanlar kadın
+
+#### 174 · `people-born-abroad-sau`
+
+- `p.100-of-us.people-born-abroad-sau.q` — Suudi Arabistan'daki 100 kişiden kaçı başka bir ülkede doğdu?
+- `p.100-of-us.people-born-abroad-sau.sentence` — Dünyanın tamamında bu sayı yalnızca 4 kadar.
+- `p.100-of-us.people-born-abroad-sau.stamp` — Suudi Arabistan'da başka bir ülkede doğmuş
+
+#### 175 · `home-largest-city-bra`
+
+- `p.100-of-us.home-largest-city-bra.q` — Brezilya'daki kasaba ve şehirlerde yaşayan 100 kişiden kaçı São Paulo'da yaşıyor?
+- `p.100-of-us.home-largest-city-bra.sentence` — São Paulo'nun çevresindeki kasabalar da buna dahildir.
+- `p.100-of-us.home-largest-city-bra.stamp` — Brezilya'da şehirde oturanlar São Paulo'da yaşıyor
+
+#### 176 · `teach-primary`
+
+- `p.100-of-us.teach-primary.q` — Dünyadaki 100 ilkokul öğretmeninden kaçı kadın?
+- `p.100-of-us.teach-primary.sentence` — Yani yaklaşık 30 kişi erkek.
+- `p.100-of-us.teach-primary.stamp` — dünyada ilkokul öğretmenleri kadın
+
+#### 177 · `money-account-ita`
+
+- `p.100-of-us.money-account-ita.q` — İtalya'daki 100 yetişkinden kaçının banka ya da mobil para hesabı var?
+- `p.100-of-us.money-account-ita.sentence` — Mobil para hesabı telefonda durur; banka şubesine gerek yoktur.
+- `p.100-of-us.money-account-ita.stamp` — İtalya'da banka ya da mobil para hesabı var
+
+#### 178 · `work-self-usa`
+
+- `p.100-of-us.work-self-usa.q` — Amerika Birleşik Devletleri'ndeki 100 çalışandan kaçı kendi hesabına çalışıyor?
+- `p.100-of-us.work-self-usa.sentence` — Maaş almadan aile işinde ya da çiftlikte yardım edenler de buna dahildir.
+- `p.100-of-us.work-self-usa.stamp` — ABD'de kendi hesabına çalışıyor
+
+#### 179 · `health-tobacco-men-chn`
+
+- `p.100-of-us.health-tobacco-men-chn.q` — Çin'deki 100 erkekten kaçı tütün kullanıyor?
+- `p.100-of-us.health-tobacco-men-chn.sentence` — Dünyanın tamamında bu sayı yaklaşık 33.
+- `p.100-of-us.health-tobacco-men-chn.stamp` — Çin'de erkekler tütün kullanıyor
+
+#### 180 · `people-ministers-mex`
+
+- `p.100-of-us.people-ministers-mex.q` — Meksika'daki 100 bakandan kaçı kadın?
+- `p.100-of-us.people-ministers-mex.sentence` — 2025 yılında sayıldı. Dünyanın tamamında bu sayı yaklaşık 22.
+- `p.100-of-us.people-ministers-mex.stamp` — Meksika'da bakanlar kadın
+
+#### 181 · `live-south-of-sahara`
+
+- `p.100-of-us.live-south-of-sahara.q` — Dünyadaki 100 kişiden kaçı Sahra Çölü'nün güneyindeki Afrika'da yaşıyor?
+- `p.100-of-us.live-south-of-sahara.sentence` — Orada en kalabalık ülke Nijerya.
+- `p.100-of-us.live-south-of-sahara.stamp` — Sahra'nın güneyindeki Afrika'da yaşıyor
+
+#### 182 · `people-children-kor`
+
+- `p.100-of-us.people-children-kor.q` — Güney Kore'deki 100 kişiden kaçı 15 yaşından küçük çocuk?
+- `p.100-of-us.people-children-kor.sentence` — Yenidoğan bebeklerden 14 yaşındakilere kadar herkes buna dahildir.
+- `p.100-of-us.people-children-kor.stamp` — Güney Kore'de 15 yaşından küçük çocuk
+
+#### 183 · `work-women-tur`
+
+- `p.100-of-us.work-women-tur.q` — Türkiye'nin çalışan nüfusundaki 100 kişiden kaçı kadın?
+- `p.100-of-us.work-women-tur.sentence` — Çalışan nüfus, işi olan ya da iş arayan herkesi sayar.
+- `p.100-of-us.work-women-tur.stamp` — Türkiye'de çalışanlar kadın
+
+#### 184 · `work-boss-deu`
+
+- `p.100-of-us.work-boss-deu.q` — Almanya'daki 100 şirketin kaçında en üst yönetici kadın?
+- `p.100-of-us.work-boss-deu.sentence` — En az beş çalışanı olan şirketler sayıldı. Dünyanın tamamında bu sayı yaklaşık 20.
+- `p.100-of-us.work-boss-deu.stamp` — Almanya'da şirketlerde en üst yönetici kadın
+
+#### 185 · `teach-primary-ita`
+
+- `p.100-of-us.teach-primary-ita.q` — İtalya'daki 100 ilkokul öğretmeninden kaçı kadın?
+- `p.100-of-us.teach-primary-ita.sentence` — Yani yaklaşık 6 kişi erkek.
+- `p.100-of-us.teach-primary-ita.stamp` — İtalya'da ilkokul öğretmenleri kadın
+
+#### 186 · `home-cooking-lka`
+
+- `p.100-of-us.home-cooking-lka.q` — Sri Lanka'daki 100 kişiden kaçı gaz ya da elektrik gibi temiz yakıtla yemek pişiriyor?
+- `p.100-of-us.home-cooking-lka.sentence` — Diğer 69 kişi odun, odun kömürü ya da kömür gibi yakıtlarla pişiriyor.
+- `p.100-of-us.home-cooking-lka.stamp` — Sri Lanka'da temiz yakıtla yemek pişiriyor
+
+#### 187 · `home-largest-city-fra`
+
+- `p.100-of-us.home-largest-city-fra.q` — Fransa'daki kasaba ve şehirlerde yaşayan 100 kişiden kaçı Paris'te yaşıyor?
+- `p.100-of-us.home-largest-city-fra.sentence` — Paris'in çevresindeki kasabalar da buna dahildir.
+- `p.100-of-us.home-largest-city-fra.stamp` — Fransa'da şehirde oturanlar Paris'te yaşıyor
+
+#### 188 · `babies-china`
+
+- `p.100-of-us.babies-china.q` — Dünyada doğan 100 bebekten kaçı Çin'de doğuyor?
+- `p.100-of-us.babies-china.sentence` — Her 100 kişiden 17 kadarı orada yaşıyor.
+- `p.100-of-us.babies-china.stamp` — bebekler Çin'de doğuyor
+
+#### 189 · `work-services-chn`
+
+- `p.100-of-us.work-services-chn.q` — Çin'deki 100 çalışandan kaçı mağaza, okul ve ofis gibi hizmet işlerinde çalışıyor?
+- `p.100-of-us.work-services-chn.sentence` — Hizmetler; ticareti, ulaşımı, otelleri, öğretmenliği, sağlık hizmetini ve ofis işlerini kapsar.
+- `p.100-of-us.work-services-chn.stamp` — Çin'de hizmet işlerinde çalışıyor
+
+#### 190 · `money-830-ind`
+
+- `p.100-of-us.money-830-ind.q` — Hindistan'daki 100 kişiden kaçı günde 8,30 dolardan az parayla yaşıyor?
+- `p.100-of-us.money-830-ind.sentence` — Dolar tutarı, o ülkede paranın satın alabildiği şeye göre ayarlanmıştır.
+- `p.100-of-us.money-830-ind.stamp` — Hindistan'da günde 8,30 dolardan azla yaşıyor
+
+#### 191 · `home-soap-nga`
+
+- `p.100-of-us.home-soap-nga.q` — Nijerya'daki 100 kişiden kaçının evinde ellerini yıkamak için sabun ve su var?
+- `p.100-of-us.home-soap-nga.sentence` — Yani yaklaşık 69 kişinin evinde yok.
+- `p.100-of-us.home-soap-nga.stamp` — Nijerya'da evinde sabun ve su var
+
+#### 192 · `long-girls-jpn`
+
+- `p.100-of-us.long-girls-jpn.q` — Bugün Japonya'da doğan 100 kız bebekten kaçı 65 yaşını görecek?
+- `p.100-of-us.long-girls-jpn.sentence` — Bugünkü risklere göre hesaplandı. Dünyanın tamamında bu sayı yaklaşık 83.
+- `p.100-of-us.long-girls-jpn.stamp` — Japonya'da doğan kız bebekler 65 yaşını görecek
+
+#### 193 · `long-boys-rus`
+
+- `p.100-of-us.long-boys-rus.q` — Bugün Rusya'da doğan 100 erkek bebekten kaçı 65 yaşını görecek?
+- `p.100-of-us.long-boys-rus.sentence` — Bugünkü risklere göre hesaplandı. Dünyanın tamamında bu sayı yaklaşık 74.
+- `p.100-of-us.long-boys-rus.stamp` — Rusya'da doğan erkek bebekler 65 yaşını görecek
+
+#### 194 · `work-self-ind`
+
+- `p.100-of-us.work-self-ind.q` — Hindistan'daki 100 çalışandan kaçı kendi hesabına çalışıyor?
+- `p.100-of-us.work-self-ind.sentence` — Maaş almadan aile işinde ya da çiftlikte yardım edenler de buna dahildir.
+- `p.100-of-us.work-self-ind.stamp` — Hindistan'da kendi hesabına çalışıyor
+
+#### 195 · `live-monarchy`
+
+- `p.100-of-us.live-monarchy.q` — Dünyadaki 100 kişiden kaçı kralı, kraliçesi ya da başka bir hükümdarı olan bir ülkede yaşıyor?
+- `p.100-of-us.live-monarchy.sentence` — Japonya'nın bir imparatoru var; Kanada'nın kralı ise İngiltere'ninkiyle aynı.
+- `p.100-of-us.live-monarchy.stamp` — hükümdarı olan bir ülkede yaşıyor
+
+#### 196 · `work-short-week-gbr`
+
+- `p.100-of-us.work-short-week-gbr.q` — Birleşik Krallık'taki 100 çalışandan kaçı haftada 35 saatten az çalışıyor?
+- `p.100-of-us.work-short-week-gbr.sentence` — Diğer 58 kişi 35 saat ya da daha fazla çalışıyor.
+- `p.100-of-us.work-short-week-gbr.stamp` — Birleşik Krallık'ta haftada 35 saatten az çalışıyor
+
+#### 197 · `health-tobacco-women`
+
+- `p.100-of-us.health-tobacco-women.q` — Dünyadaki 100 kadından kaçı tütün kullanıyor?
+- `p.100-of-us.health-tobacco-women.sentence` — Sigara, nargile ve çiğnenen tütün, hepsi sayılıyor.
+- `p.100-of-us.health-tobacco-women.stamp` — dünyada kadınlar tütün kullanıyor
+
+#### 198 · `home-largest-city-jpn`
+
+- `p.100-of-us.home-largest-city-jpn.q` — Japonya'daki kasaba ve şehirlerde yaşayan 100 kişiden kaçı Tokyo'da yaşıyor?
+- `p.100-of-us.home-largest-city-jpn.sentence` — Tokyo'nun çevresindeki kasabalar da buna dahildir.
+- `p.100-of-us.home-largest-city-jpn.stamp` — Japonya'da şehirde oturanlar Tokyo'da yaşıyor
+
+#### 199 · `teach-primary-tur`
+
+- `p.100-of-us.teach-primary-tur.q` — Türkiye'deki 100 ilkokul öğretmeninden kaçı kadın?
+- `p.100-of-us.teach-primary-tur.sentence` — Yani yaklaşık 34 kişi erkek.
+- `p.100-of-us.teach-primary-tur.stamp` — Türkiye'de ilkokul öğretmenleri kadın
+
+#### 200 · `home-city-lka`
+
+- `p.100-of-us.home-city-lka.q` — Sri Lanka'daki 100 kişiden kaçı kasabada ya da şehirde yaşıyor?
+- `p.100-of-us.home-city-lka.sentence` — Diğer 80 kişi kırsal bölgelerde yaşıyor.
+- `p.100-of-us.home-city-lka.stamp` — Sri Lanka'da kasabada ya da şehirde yaşıyor
+
+#### 201 · `school-degree-irl`
+
+- `p.100-of-us.school-degree-irl.q` — İrlanda'daki 25 yaş ve üzeri 100 kişiden kaçının üniversite diploması var?
+- `p.100-of-us.school-degree-irl.sentence` — Yani yaklaşık 58 kişinin diploması yok.
+- `p.100-of-us.school-degree-irl.stamp` — İrlanda'da 25 yaş ve üzerindekilerin üniversite diploması var
+
+#### 202 · `people-born-abroad-sgp`
+
+- `p.100-of-us.people-born-abroad-sgp.q` — Singapur'daki 100 kişiden kaçı başka bir ülkede doğdu?
+- `p.100-of-us.people-born-abroad-sgp.sentence` — Dünyanın tamamında bu sayı yalnızca 4 kadar.
+- `p.100-of-us.people-born-abroad-sgp.stamp` — Singapur'da başka bir ülkede doğmuş
+
+#### 203 · `long-boys`
+
+- `p.100-of-us.long-boys.q` — Bugün dünyada doğan 100 erkek bebekten kaçı 65 yaşını görecek?
+- `p.100-of-us.long-boys.sentence` — Her yaşta bugünkü riskler hesaba katıldı.
+- `p.100-of-us.long-boys.stamp` — dünyada doğan erkek bebekler 65 yaşını görecek
+
+#### 204 · `work-women-active-isl`
+
+- `p.100-of-us.work-women-active-isl.q` — İzlanda'daki 100 kadından kaçı çalışıyor ya da iş arıyor?
+- `p.100-of-us.work-women-active-isl.sentence` — 15 yaş ve üzeri kadınlar. Dünyanın tamamında bu sayı yaklaşık 49.
+- `p.100-of-us.work-women-active-isl.stamp` — İzlanda'da kadınlar çalışıyor ya da iş arıyor
+
+#### 205 · `work-industry-tur`
+
+- `p.100-of-us.work-industry-tur.q` — Türkiye'deki 100 çalışandan kaçı fabrika ve inşaat gibi sanayi işlerinde çalışıyor?
+- `p.100-of-us.work-industry-tur.sentence` — Sanayi; madenciliği, fabrikaları, inşaatı, enerji ve su sağlamayı kapsar.
+- `p.100-of-us.work-industry-tur.stamp` — Türkiye'de sanayide çalışıyor
+
+#### 206 · `people-65-egy`
+
+- `p.100-of-us.people-65-egy.q` — Mısır'daki 100 kişiden kaçı 65 yaşında ya da daha büyük?
+- `p.100-of-us.people-65-egy.sentence` — Diğer 95 kişi 65 yaşından küçük.
+- `p.100-of-us.people-65-egy.stamp` — Mısır'da 65 yaş ve üzeri
+
+#### 207 · `health-food-per`
+
+- `p.100-of-us.health-food-per.q` — Peru'daki 100 kişiden kaçı her zaman yeterli ve iyi yiyecek bulacağından emin olamıyor?
+- `p.100-of-us.health-food-per.sentence` — Yılın bir döneminde buna yetecek para yoktu.
+- `p.100-of-us.health-food-per.stamp` — Peru'da her zaman yeterli ve iyi yiyecek bulacağından emin olamıyor
+
+#### 208 · `work-managers-phl`
+
+- `p.100-of-us.work-managers-phl.q` — Filipinler'deki 100 yöneticiden kaçı kadın?
+- `p.100-of-us.work-managers-phl.sentence` — Orta ve üst düzey yöneticiler sayılıyor.
+- `p.100-of-us.work-managers-phl.stamp` — Filipinler'de yöneticiler kadın
+
+#### 209 · `work-short-week-usa`
+
+- `p.100-of-us.work-short-week-usa.q` — Amerika Birleşik Devletleri'ndeki 100 çalışandan kaçı haftada 35 saatten az çalışıyor?
+- `p.100-of-us.work-short-week-usa.sentence` — Diğer 73 kişi 35 saat ya da daha fazla çalışıyor.
+- `p.100-of-us.work-short-week-usa.stamp` — ABD'de haftada 35 saatten az çalışıyor
+
+#### 210 · `teach-primary-chn`
+
+- `p.100-of-us.teach-primary-chn.q` — Çin'deki 100 ilkokul öğretmeninden kaçı kadın?
+- `p.100-of-us.teach-primary-chn.sentence` — Yani yaklaşık 25 kişi erkek.
+- `p.100-of-us.teach-primary-chn.stamp` — Çin'de ilkokul öğretmenleri kadın
+
+#### 211 · `people-children-tur`
+
+- `p.100-of-us.people-children-tur.q` — Türkiye'deki 100 kişiden kaçı 15 yaşından küçük çocuk?
+- `p.100-of-us.people-children-tur.sentence` — Yenidoğan bebeklerden 14 yaşındakilere kadar herkes buna dahildir.
+- `p.100-of-us.people-children-tur.stamp` — Türkiye'de 15 yaşından küçük çocuk
+
+#### 212 · `live-three-biggest`
+
+- `p.100-of-us.live-three-biggest.q` — Dünyadaki 100 kişiden kaçı Hindistan, Çin ya da Amerika Birleşik Devletleri'nde yaşıyor?
+- `p.100-of-us.live-three-biggest.sentence` — Nüfusu en kalabalık üç ülke.
+- `p.100-of-us.live-three-biggest.stamp` — Hindistan, Çin ya da ABD'de yaşıyor
+
+#### 213 · `work-industry-gbr`
+
+- `p.100-of-us.work-industry-gbr.q` — Birleşik Krallık'taki 100 çalışandan kaçı fabrika ve inşaat gibi sanayi işlerinde çalışıyor?
+- `p.100-of-us.work-industry-gbr.sentence` — Sanayi; madenciliği, fabrikaları, inşaatı, enerji ve su sağlamayı kapsar.
+- `p.100-of-us.work-industry-gbr.stamp` — Birleşik Krallık'ta sanayide çalışıyor
+
+#### 214 · `home-largest-city-tur`
+
+- `p.100-of-us.home-largest-city-tur.q` — Türkiye'deki kasaba ve şehirlerde yaşayan 100 kişiden kaçı İstanbul'da yaşıyor?
+- `p.100-of-us.home-largest-city-tur.sentence` — İstanbul'un çevresindeki kasabalar da buna dahildir.
+- `p.100-of-us.home-largest-city-tur.stamp` — Türkiye'de şehirde oturanlar İstanbul'da yaşıyor
+
+#### 215 · `people-born-abroad-qat`
+
+- `p.100-of-us.people-born-abroad-qat.q` — Katar'daki 100 kişiden kaçı başka bir ülkede doğdu?
+- `p.100-of-us.people-born-abroad-qat.sentence` — Dünyanın tamamında bu sayı yalnızca 4 kadar.
+- `p.100-of-us.people-born-abroad-qat.stamp` — Katar'da başka bir ülkede doğmuş
+
+#### 216 · `work-youth-jobless-swe`
+
+- `p.100-of-us.work-youth-jobless-swe.q` — İsveç'teki çalışmak isteyen 100 gençten kaçının işi yok?
+- `p.100-of-us.work-youth-jobless-swe.sentence` — Genç, 15 ile 24 yaş arası demektir. Dünyanın tamamında bu sayı yaklaşık 13.
+- `p.100-of-us.work-youth-jobless-swe.stamp` — İsveç'te çalışmak isteyen gençlerin işi yok
+
+#### 217 · `children-africa`
+
+- `p.100-of-us.children-africa.q` — Dünyadaki 15 yaşından küçük 100 çocuktan kaçı Afrika'da yaşıyor?
+- `p.100-of-us.children-africa.sentence` — Oysa her 100 kişiden yalnızca 19 kadarı orada yaşıyor.
+- `p.100-of-us.children-africa.stamp` — 15 yaşından küçük çocuklar Afrika'da yaşıyor
+
+#### 218 · `health-tobacco-men-bra`
+
+- `p.100-of-us.health-tobacco-men-bra.q` — Brezilya'daki 100 erkekten kaçı tütün kullanıyor?
+- `p.100-of-us.health-tobacco-men-bra.sentence` — Dünyanın tamamında bu sayı yaklaşık 33.
+- `p.100-of-us.health-tobacco-men-bra.stamp` — Brezilya'da erkekler tütün kullanıyor
+
+#### 219 · `long-boys-tur`
+
+- `p.100-of-us.long-boys-tur.q` — Bugün Türkiye'de doğan 100 erkek bebekten kaçı 65 yaşını görecek?
+- `p.100-of-us.long-boys-tur.sentence` — Bugünkü risklere göre hesaplandı. Dünyanın tamamında bu sayı yaklaşık 74.
+- `p.100-of-us.long-boys-tur.stamp` — Türkiye'de doğan erkek bebekler 65 yaşını görecek
+
+#### 220 · `work-self-ita`
+
+- `p.100-of-us.work-self-ita.q` — İtalya'daki 100 çalışandan kaçı kendi hesabına çalışıyor?
+- `p.100-of-us.work-self-ita.sentence` — Maaş almadan aile işinde ya da çiftlikte yardım edenler de buna dahildir.
+- `p.100-of-us.work-self-ita.stamp` — İtalya'da kendi hesabına çalışıyor
+
+#### 221 · `home-big-city`
+
+- `p.100-of-us.home-big-city.q` — Dünyadaki 100 kişiden kaçı nüfusu bir milyondan fazla olan bir şehirde yaşıyor?
+- `p.100-of-us.home-big-city.sentence` — Şehrin çevresindeki kasabalar da şehirden sayılıyor.
+- `p.100-of-us.home-big-city.stamp` — dünyada nüfusu bir milyondan fazla olan bir şehirde yaşıyor
+
+#### 222 · `school-finished-ita`
+
+- `p.100-of-us.school-finished-ita.q` — İtalya'daki 25 yaş ve üzeri 100 kişiden kaçı liseyi bitirdi?
+- `p.100-of-us.school-finished-ita.sentence` — Lise, yaklaşık 18 yaşına kadar gidilen okuldur.
+- `p.100-of-us.school-finished-ita.stamp` — İtalya'da 25 yaş ve üzerindekiler liseyi bitirmiş
+
+#### 223 · `school-degree-fra`
+
+- `p.100-of-us.school-degree-fra.q` — Fransa'daki 25 yaş ve üzeri 100 kişiden kaçının üniversite diploması var?
+- `p.100-of-us.school-degree-fra.sentence` — Yani yaklaşık 75 kişinin diploması yok.
+- `p.100-of-us.school-degree-fra.stamp` — Fransa'da 25 yaş ve üzerindekilerin üniversite diploması var
+
+#### 224 · `death-illness-nga`
+
+- `p.100-of-us.death-illness-nga.q` — Nijerya'daki 100 ölümden kaçı kalp hastalığı gibi bulaşmayan hastalıklardan oluyor?
+- `p.100-of-us.death-illness-nga.sentence` — Dünyanın tamamında bu sayı yaklaşık 74.
+- `p.100-of-us.death-illness-nga.stamp` — Nijerya'da ölümler bulaşmayan hastalıklardan oluyor
+
+#### 225 · `live-latin-america`
+
+- `p.100-of-us.live-latin-america.q` — Dünyadaki 100 kişiden kaçı Latin Amerika'da ya da Karayipler'de yaşıyor?
+- `p.100-of-us.live-latin-america.sentence` — Orada en kalabalık ülke Brezilya, sonra Meksika.
+- `p.100-of-us.live-latin-america.stamp` — Latin Amerika'da ya da Karayipler'de yaşıyor
+
+#### 226 · `money-830-col`
+
+- `p.100-of-us.money-830-col.q` — Kolombiya'daki 100 kişiden kaçı günde 8,30 dolardan az parayla yaşıyor?
+- `p.100-of-us.money-830-col.sentence` — Dolar tutarı, o ülkede paranın satın alabildiği şeye göre ayarlanmıştır.
+- `p.100-of-us.money-830-col.stamp` — Kolombiya'da günde 8,30 dolardan azla yaşıyor
+
+#### 227 · `health-tobacco-men-tur`
+
+- `p.100-of-us.health-tobacco-men-tur.q` — Türkiye'deki 100 erkekten kaçı tütün kullanıyor?
+- `p.100-of-us.health-tobacco-men-tur.sentence` — Dünyanın tamamında bu sayı yaklaşık 33.
+- `p.100-of-us.health-tobacco-men-tur.stamp` — Türkiye'de erkekler tütün kullanıyor
+
+#### 228 · `people-born-abroad-usa`
+
+- `p.100-of-us.people-born-abroad-usa.q` — Amerika Birleşik Devletleri'ndeki 100 kişiden kaçı başka bir ülkede doğdu?
+- `p.100-of-us.people-born-abroad-usa.sentence` — Dünyanın tamamında bu sayı yalnızca 4 kadar.
+- `p.100-of-us.people-born-abroad-usa.stamp` — ABD'de başka bir ülkede doğmuş
+
+#### 229 · `old-china`
+
+- `p.100-of-us.old-china.q` — Dünyadaki 65 yaş ve üzeri 100 kişiden kaçı Çin'de yaşıyor?
+- `p.100-of-us.old-china.sentence` — Her yaştan 100 kişinin 17 kadarı orada yaşıyor.
+- `p.100-of-us.old-china.stamp` — 65 yaş ve üzerindekiler Çin'de yaşıyor
+
+#### 230 · `teach-primary-sen`
+
+- `p.100-of-us.teach-primary-sen.q` — Senegal'deki 100 ilkokul öğretmeninden kaçı kadın?
+- `p.100-of-us.teach-primary-sen.sentence` — Yani yaklaşık 64 kişi erkek.
+- `p.100-of-us.teach-primary-sen.stamp` — Senegal'de ilkokul öğretmenleri kadın
+
+#### 231 · `people-ministers-fin`
+
+- `p.100-of-us.people-ministers-fin.q` — Finlandiya'daki 100 bakandan kaçı kadın?
+- `p.100-of-us.people-ministers-fin.sentence` — 2025 yılında sayıldı. Dünyanın tamamında bu sayı yaklaşık 22.
+- `p.100-of-us.people-ministers-fin.stamp` — Finlandiya'da bakanlar kadın
+
+#### 232 · `live-spanish`
+
+- `p.100-of-us.live-spanish.q` — Dünyadaki 100 kişiden kaçı İspanyolcanın resmi dil olduğu bir ülkede yaşıyor?
+- `p.100-of-us.live-spanish.sentence` — Bu ülkelerin en kalabalığı Meksika.
+- `p.100-of-us.live-spanish.stamp` — İspanyolcanın resmi dil olduğu bir ülkede yaşıyor
+
+#### 233 · `work-women-active-tur`
+
+- `p.100-of-us.work-women-active-tur.q` — Türkiye'deki 100 kadından kaçı çalışıyor ya da iş arıyor?
+- `p.100-of-us.work-women-active-tur.sentence` — 15 yaş ve üzeri kadınlar. Dünyanın tamamında bu sayı yaklaşık 49.
+- `p.100-of-us.work-women-active-tur.stamp` — Türkiye'de kadınlar çalışıyor ya da iş arıyor
+
+#### 234 · `money-account-phl`
+
+- `p.100-of-us.money-account-phl.q` — Filipinler'deki 100 yetişkinden kaçının banka ya da mobil para hesabı var?
+- `p.100-of-us.money-account-phl.sentence` — Mobil para hesabı telefonda durur; banka şubesine gerek yoktur.
+- `p.100-of-us.money-account-phl.stamp` — Filipinler'de banka ya da mobil para hesabı var
+
+#### 235 · `work-youth-jobless`
+
+- `p.100-of-us.work-youth-jobless.q` — Dünyadaki çalışmak isteyen 100 gençten kaçının işi yok?
+- `p.100-of-us.work-youth-jobless.sentence` — Genç, 15 ile 24 yaş arası demektir.
+- `p.100-of-us.work-youth-jobless.stamp` — dünyada çalışmak isteyen gençlerin işi yok
+
+#### 236 · `school-degree-bra`
+
+- `p.100-of-us.school-degree-bra.q` — Brezilya'daki 25 yaş ve üzeri 100 kişiden kaçının üniversite diploması var?
+- `p.100-of-us.school-degree-bra.sentence` — Yani yaklaşık 83 kişinin diploması yok.
+- `p.100-of-us.school-degree-bra.stamp` — Brezilya'da 25 yaş ve üzerindekilerin üniversite diploması var
+
+#### 237 · `internet-china`
+
+- `p.100-of-us.internet-china.q` — Dünyada internet kullanan 100 kişiden kaçı Çin'de yaşıyor?
+- `p.100-of-us.internet-china.sentence` — Hiçbir ülkede bundan çok internet kullanan yok.
+- `p.100-of-us.internet-china.stamp` — internet kullananlar Çin'de yaşıyor
+
+#### 238 · `school-finished-usa`
+
+- `p.100-of-us.school-finished-usa.q` — Amerika Birleşik Devletleri'ndeki 25 yaş ve üzeri 100 kişiden kaçı liseyi bitirdi?
+- `p.100-of-us.school-finished-usa.sentence` — Lise, yaklaşık 18 yaşına kadar gidilen okuldur.
+- `p.100-of-us.school-finished-usa.stamp` — ABD'de 25 yaş ve üzerindekiler liseyi bitirmiş
+
+#### 239 · `long-girls-nga`
+
+- `p.100-of-us.long-girls-nga.q` — Bugün Nijerya'da doğan 100 kız bebekten kaçı 65 yaşını görecek?
+- `p.100-of-us.long-girls-nga.sentence` — Bugünkü risklere göre hesaplandı. Dünyanın tamamında bu sayı yaklaşık 83.
+- `p.100-of-us.long-girls-nga.stamp` — Nijerya'da doğan kız bebekler 65 yaşını görecek
+
+#### 240 · `dark-south-of-sahara`
+
+- `p.100-of-us.dark-south-of-sahara.q` — Dünyada evinde elektrik olmayan 100 kişiden kaçı Sahra'nın güneyindeki Afrika'da yaşıyor?
+- `p.100-of-us.dark-south-of-sahara.sentence` — Oysa her 100 kişiden yalnızca 16 kadarı orada yaşıyor.
+- `p.100-of-us.dark-south-of-sahara.stamp` — elektriği olmayanlar Sahra'nın güneyindeki Afrika'da yaşıyor
+
+#### 241 · `home-largest-city-per`
+
+- `p.100-of-us.home-largest-city-per.q` — Peru'daki kasaba ve şehirlerde yaşayan 100 kişiden kaçı Lima'da yaşıyor?
+- `p.100-of-us.home-largest-city-per.sentence` — Lima'nın çevresindeki kasabalar da buna dahildir.
+- `p.100-of-us.home-largest-city-per.stamp` — Peru'da şehirde oturanlar Lima'da yaşıyor
+
+#### 242 · `school-read-eth`
+
+- `p.100-of-us.school-read-eth.q` — Etiyopya'daki 100 yetişkinden kaçı okuyup yazabiliyor?
+- `p.100-of-us.school-read-eth.sentence` — Burada yetişkin, 15 yaşında ya da daha büyük herkes demektir.
+- `p.100-of-us.school-read-eth.stamp` — Etiyopya'da yetişkinler okuyup yazabiliyor
+
+#### 243 · `people-born-abroad-aus`
+
+- `p.100-of-us.people-born-abroad-aus.q` — Avustralya'daki 100 kişiden kaçı başka bir ülkede doğdu?
+- `p.100-of-us.people-born-abroad-aus.sentence` — Dünyanın tamamında bu sayı yalnızca 4 kadar.
+- `p.100-of-us.people-born-abroad-aus.stamp` — Avustralya'da başka bir ülkede doğmuş
+
+#### 244 · `work-managers-jpn`
+
+- `p.100-of-us.work-managers-jpn.q` — Japonya'daki 100 yöneticiden kaçı kadın?
+- `p.100-of-us.work-managers-jpn.sentence` — Orta ve üst düzey yöneticiler sayılıyor.
+- `p.100-of-us.work-managers-jpn.stamp` — Japonya'da yöneticiler kadın
+
+#### 245 · `people-ministers-tur`
+
+- `p.100-of-us.people-ministers-tur.q` — Türkiye'deki 100 bakandan kaçı kadın?
+- `p.100-of-us.people-ministers-tur.sentence` — 2025 yılında sayıldı. Dünyanın tamamında bu sayı yaklaşık 22.
+- `p.100-of-us.people-ministers-tur.stamp` — Türkiye'de bakanlar kadın
+
+#### 246 · `youth-neither-bra`
+
+- `p.100-of-us.youth-neither-bra.q` — Brezilya'daki 100 gençten kaçı ne okulda ne işte ne de meslek eğitiminde?
+- `p.100-of-us.youth-neither-bra.sentence` — Genç, 15 ile 24 yaş arası demektir.
+- `p.100-of-us.youth-neither-bra.stamp` — Brezilya'da gençler ne okulda ne işte ne de meslek eğitiminde
+
+#### 247 · `home-internet-tur`
+
+- `p.100-of-us.home-internet-tur.q` — Türkiye'deki 100 kişiden kaçı internet kullanıyor?
+- `p.100-of-us.home-internet-tur.sentence` — Diğer 10 kişi son üç ayda internete hiç girmedi.
+- `p.100-of-us.home-internet-tur.stamp` — Türkiye'de internet kullanıyor
+
+#### 248 · `money-830-bra`
+
+- `p.100-of-us.money-830-bra.q` — Brezilya'daki 100 kişiden kaçı günde 8,30 dolardan az parayla yaşıyor?
+- `p.100-of-us.money-830-bra.sentence` — Dolar tutarı, o ülkede paranın satın alabildiği şeye göre ayarlanmıştır.
+- `p.100-of-us.money-830-bra.stamp` — Brezilya'da günde 8,30 dolardan azla yaşıyor
+
+#### 249 · `long-boys-usa`
+
+- `p.100-of-us.long-boys-usa.q` — Bugün ABD'de doğan 100 erkek bebekten kaçı 65 yaşını görecek?
+- `p.100-of-us.long-boys-usa.sentence` — Bugünkü risklere göre hesaplandı. Dünyanın tamamında bu sayı yaklaşık 74.
+- `p.100-of-us.long-boys-usa.stamp` — ABD'de doğan erkek bebekler 65 yaşını görecek
+
+#### 250 · `work-services-ind`
+
+- `p.100-of-us.work-services-ind.q` — Hindistan'daki 100 çalışandan kaçı mağaza, okul ve ofis gibi hizmet işlerinde çalışıyor?
+- `p.100-of-us.work-services-ind.sentence` — Hizmetler; ticareti, ulaşımı, otelleri, öğretmenliği, sağlık hizmetini ve ofis işlerini kapsar.
+- `p.100-of-us.work-services-ind.stamp` — Hindistan'da hizmet işlerinde çalışıyor
+
+#### 251 · `work-farming-tha`
+
+- `p.100-of-us.work-farming-tha.q` — Tayland'daki 100 çalışandan kaçı tarımda çalışıyor?
+- `p.100-of-us.work-farming-tha.sentence` — Burada tarım, ormancılığı ve balıkçılığı da kapsar.
+- `p.100-of-us.work-farming-tha.stamp` — Tayland'da tarımda çalışıyor
+
+#### 252 · `work-managers-ita`
+
+- `p.100-of-us.work-managers-ita.q` — İtalya'daki 100 yöneticiden kaçı kadın?
+- `p.100-of-us.work-managers-ita.sentence` — Orta ve üst düzey yöneticiler sayılıyor.
+- `p.100-of-us.work-managers-ita.stamp` — İtalya'da yöneticiler kadın
+
+#### 253 · `work-short-week-deu`
+
+- `p.100-of-us.work-short-week-deu.q` — Almanya'daki 100 çalışandan kaçı haftada 35 saatten az çalışıyor?
+- `p.100-of-us.work-short-week-deu.sentence` — Diğer 56 kişi 35 saat ya da daha fazla çalışıyor.
+- `p.100-of-us.work-short-week-deu.stamp` — Almanya'da haftada 35 saatten az çalışıyor
+
+#### 254 · `home-city-usa`
+
+- `p.100-of-us.home-city-usa.q` — Amerika Birleşik Devletleri'ndeki 100 kişiden kaçı kasabada ya da şehirde yaşıyor?
+- `p.100-of-us.home-city-usa.sentence` — Diğer 20 kişi kırsal bölgelerde yaşıyor.
+- `p.100-of-us.home-city-usa.stamp` — ABD'de kasabada ya da şehirde yaşıyor
+
+#### 255 · `people-children-fra`
+
+- `p.100-of-us.people-children-fra.q` — Fransa'daki 100 kişiden kaçı 15 yaşından küçük çocuk?
+- `p.100-of-us.people-children-fra.sentence` — Yenidoğan bebeklerden 14 yaşındakilere kadar herkes buna dahildir.
+- `p.100-of-us.people-children-fra.stamp` — Fransa'da 15 yaşından küçük çocuk
+
+#### 256 · `work-youth-jobless-zaf`
+
+- `p.100-of-us.work-youth-jobless-zaf.q` — Güney Afrika'daki çalışmak isteyen 100 gençten kaçının işi yok?
+- `p.100-of-us.work-youth-jobless-zaf.sentence` — Genç, 15 ile 24 yaş arası demektir. Dünyanın tamamında bu sayı yaklaşık 13.
+- `p.100-of-us.work-youth-jobless-zaf.stamp` — Güney Afrika'da çalışmak isteyen gençlerin işi yok
+
+#### 257 · `poor-south-of-sahara`
+
+- `p.100-of-us.poor-south-of-sahara.q` — Dünyada günde 3 dolardan az parayla yaşayan 100 kişiden kaçı Sahra'nın güneyindeki Afrika'da yaşıyor?
+- `p.100-of-us.poor-south-of-sahara.sentence` — Dolar tutarı, her ülkede paranın satın alabildiği şeye göre ayarlanmıştır.
+- `p.100-of-us.poor-south-of-sahara.stamp` — günde 3 dolardan azla yaşayanlar Sahra'nın güneyindeki Afrika'da yaşıyor
+
+#### 258 · `teach-university-gbr`
+
+- `p.100-of-us.teach-university-gbr.q` — Birleşik Krallık'taki 100 üniversite hocasından kaçı kadın?
+- `p.100-of-us.teach-university-gbr.sentence` — Yani yaklaşık 52 kişi erkek.
+- `p.100-of-us.teach-university-gbr.stamp` — Birleşik Krallık'ta üniversite hocaları kadın
+
+#### 259 · `school-finished-tur`
+
+- `p.100-of-us.school-finished-tur.q` — Türkiye'deki 25 yaş ve üzeri 100 kişiden kaçı liseyi bitirdi?
+- `p.100-of-us.school-finished-tur.sentence` — Lise, yaklaşık 18 yaşına kadar gidilen okuldur.
+- `p.100-of-us.school-finished-tur.stamp` — Türkiye'de 25 yaş ve üzerindekiler liseyi bitirmiş
+
+#### 260 · `home-big-city-ind`
+
+- `p.100-of-us.home-big-city-ind.q` — Hindistan'daki 100 kişiden kaçı nüfusu bir milyondan fazla olan bir şehirde yaşıyor?
+- `p.100-of-us.home-big-city-ind.sentence` — Şehrin çevresindeki kasabalar da şehirden sayılıyor.
+- `p.100-of-us.home-big-city-ind.stamp` — Hindistan'da nüfusu bir milyondan fazla olan bir şehirde yaşıyor
+
+#### 261 · `teach-secondary`
+
+- `p.100-of-us.teach-secondary.q` — Dünyadaki 100 ortaokul ve lise öğretmeninden kaçı kadın?
+- `p.100-of-us.teach-secondary.sentence` — Yani yaklaşık 44 kişi erkek.
+- `p.100-of-us.teach-secondary.stamp` — dünyada ortaokul ve lise öğretmenleri kadın
+
+#### 262 · `countryside-india`
+
+- `p.100-of-us.countryside-india.q` — Dünyada kırsal bölgelerde yaşayan 100 kişiden kaçı Hindistan'da yaşıyor?
+- `p.100-of-us.countryside-india.sentence` — Hindistan'ın kendisinde her 100 kişiden yaklaşık 64'ü kırsal bölgelerde yaşıyor.
+- `p.100-of-us.countryside-india.stamp` — kırsalda yaşayanlar Hindistan'da yaşıyor
+
+#### 263 · `home-soap-eth`
+
+- `p.100-of-us.home-soap-eth.q` — Etiyopya'daki 100 kişiden kaçının evinde ellerini yıkamak için sabun ve su var?
+- `p.100-of-us.home-soap-eth.sentence` — Yani yaklaşık 94 kişinin evinde yok.
+- `p.100-of-us.home-soap-eth.stamp` — Etiyopya'da evinde sabun ve su var
+
+#### 264 · `health-food-ken`
+
+- `p.100-of-us.health-food-ken.q` — Kenya'daki 100 kişiden kaçı her zaman yeterli ve iyi yiyecek bulacağından emin olamıyor?
+- `p.100-of-us.health-food-ken.sentence` — Yılın bir döneminde buna yetecek para yoktu.
+- `p.100-of-us.health-food-ken.stamp` — Kenya'da her zaman yeterli ve iyi yiyecek bulacağından emin olamıyor
+
+#### 265 · `work-farming-tur`
+
+- `p.100-of-us.work-farming-tur.q` — Türkiye'deki 100 çalışandan kaçı tarımda çalışıyor?
+- `p.100-of-us.work-farming-tur.sentence` — Burada tarım, ormancılığı ve balıkçılığı da kapsar.
+- `p.100-of-us.work-farming-tur.stamp` — Türkiye'de tarımda çalışıyor
+
+#### 266 · `health-tobacco-women-fra`
+
+- `p.100-of-us.health-tobacco-women-fra.q` — Fransa'daki 100 kadından kaçı tütün kullanıyor?
+- `p.100-of-us.health-tobacco-women-fra.sentence` — Dünyanın tamamında bu sayı yaklaşık 7.
+- `p.100-of-us.health-tobacco-women-fra.stamp` — Fransa'da kadınlar tütün kullanıyor
+
+#### 267 · `live-no-coast`
+
+- `p.100-of-us.live-no-coast.q` — Dünyadaki 100 kişiden kaçı denize kıyısı olmayan bir ülkede yaşıyor?
+- `p.100-of-us.live-no-coast.sentence` — Bu ülkelerin en kalabalığı Etiyopya.
+- `p.100-of-us.live-no-coast.stamp` — denize kıyısı olmayan bir ülkede yaşıyor
+
+#### 268 · `work-short-week-tur`
+
+- `p.100-of-us.work-short-week-tur.q` — Türkiye'deki 100 çalışandan kaçı haftada 35 saatten az çalışıyor?
+- `p.100-of-us.work-short-week-tur.sentence` — Diğer 76 kişi 35 saat ya da daha fazla çalışıyor.
+- `p.100-of-us.work-short-week-tur.stamp` — Türkiye'de haftada 35 saatten az çalışıyor
+
+#### 269 · `home-largest-city-gbr`
+
+- `p.100-of-us.home-largest-city-gbr.q` — Birleşik Krallık'taki kasaba ve şehirlerde yaşayan 100 kişiden kaçı Londra'da yaşıyor?
+- `p.100-of-us.home-largest-city-gbr.sentence` — Londra'nın çevresindeki kasabalar da buna dahildir.
+- `p.100-of-us.home-largest-city-gbr.stamp` — Birleşik Krallık'ta şehirde oturanlar Londra'da yaşıyor
+
+#### 270 · `home-internet-bgd`
+
+- `p.100-of-us.home-internet-bgd.q` — Bangladeş'teki 100 kişiden kaçı internet kullanıyor?
+- `p.100-of-us.home-internet-bgd.sentence` — Diğer 47 kişi son üç ayda internete hiç girmedi.
+- `p.100-of-us.home-internet-bgd.stamp` — Bangladeş'te internet kullanıyor
+
+#### 271 · `work-managers-ind`
+
+- `p.100-of-us.work-managers-ind.q` — Hindistan'daki 100 yöneticiden kaçı kadın?
+- `p.100-of-us.work-managers-ind.sentence` — Orta ve üst düzey yöneticiler sayılıyor.
+- `p.100-of-us.work-managers-ind.stamp` — Hindistan'da yöneticiler kadın
+
+#### 272 · `health-food-usa`
+
+- `p.100-of-us.health-food-usa.q` — Amerika Birleşik Devletleri'ndeki 100 kişiden kaçı her zaman yeterli ve iyi yiyecek bulacağından emin olamıyor?
+- `p.100-of-us.health-food-usa.sentence` — Yılın bir döneminde buna yetecek para yoktu.
+- `p.100-of-us.health-food-usa.stamp` — ABD'de her zaman yeterli ve iyi yiyecek bulacağından emin olamıyor
+
+#### 273 · `home-city-ita`
+
+- `p.100-of-us.home-city-ita.q` — İtalya'daki 100 kişiden kaçı kasabada ya da şehirde yaşıyor?
+- `p.100-of-us.home-city-ita.sentence` — Diğer 30 kişi kırsal bölgelerde yaşıyor.
+- `p.100-of-us.home-city-ita.stamp` — İtalya'da kasabada ya da şehirde yaşıyor
+
+#### 274 · `health-diabetes-egy`
+
+- `p.100-of-us.health-diabetes-egy.q` — Mısır'daki 100 yetişkinden kaçında diyabet var?
+- `p.100-of-us.health-diabetes-egy.sentence` — Dünyanın tamamında bu sayı yaklaşık 11.
+- `p.100-of-us.health-diabetes-egy.stamp` — Mısır'da yetişkinlerde diyabet var
+
+#### 275 · `school-finished-gbr`
+
+- `p.100-of-us.school-finished-gbr.q` — Birleşik Krallık'taki 25 yaş ve üzeri 100 kişiden kaçı liseyi bitirdi?
+- `p.100-of-us.school-finished-gbr.sentence` — Lise, yaklaşık 18 yaşına kadar gidilen okuldur.
+- `p.100-of-us.school-finished-gbr.stamp` — Birleşik Krallık'ta 25 yaş ve üzerindekiler liseyi bitirmiş
+
+#### 276 · `youth-neither-ind`
+
+- `p.100-of-us.youth-neither-ind.q` — Hindistan'daki 100 gençten kaçı ne okulda ne işte ne de meslek eğitiminde?
+- `p.100-of-us.youth-neither-ind.sentence` — Genç, 15 ile 24 yaş arası demektir.
+- `p.100-of-us.youth-neither-ind.stamp` — Hindistan'da gençler ne okulda ne işte ne de meslek eğitiminde
+
+#### 277 · `work-managers-usa`
+
+- `p.100-of-us.work-managers-usa.q` — Amerika Birleşik Devletleri'ndeki 100 yöneticiden kaçı kadın?
+- `p.100-of-us.work-managers-usa.sentence` — Orta ve üst düzey yöneticiler sayılıyor.
+- `p.100-of-us.work-managers-usa.stamp` — ABD'de yöneticiler kadın
+
+#### 278 · `home-big-city-tur`
+
+- `p.100-of-us.home-big-city-tur.q` — Türkiye'deki 100 kişiden kaçı nüfusu bir milyondan fazla olan bir şehirde yaşıyor?
+- `p.100-of-us.home-big-city-tur.sentence` — Şehrin çevresindeki kasabalar da şehirden sayılıyor.
+- `p.100-of-us.home-big-city-tur.stamp` — Türkiye'de nüfusu bir milyondan fazla olan bir şehirde yaşıyor
+
+#### 279 · `health-tobacco-men`
+
+- `p.100-of-us.health-tobacco-men.q` — Dünyadaki 100 erkekten kaçı tütün kullanıyor?
+- `p.100-of-us.health-tobacco-men.sentence` — Sigara, nargile ve çiğnenen tütün, hepsi sayılıyor.
+- `p.100-of-us.health-tobacco-men.stamp` — dünyada erkekler tütün kullanıyor
+
+#### 280 · `people-children-ita`
+
+- `p.100-of-us.people-children-ita.q` — İtalya'daki 100 kişiden kaçı 15 yaşından küçük çocuk?
+- `p.100-of-us.people-children-ita.sentence` — Yenidoğan bebeklerden 14 yaşındakilere kadar herkes buna dahildir.
+- `p.100-of-us.people-children-ita.stamp` — İtalya'da 15 yaşından küçük çocuk
+
+#### 281 · `work-women-active-mdg`
+
+- `p.100-of-us.work-women-active-mdg.q` — Madagaskar'daki 100 kadından kaçı çalışıyor ya da iş arıyor?
+- `p.100-of-us.work-women-active-mdg.sentence` — 15 yaş ve üzeri kadınlar. Dünyanın tamamında bu sayı yaklaşık 49.
+- `p.100-of-us.work-women-active-mdg.stamp` — Madagaskar'da kadınlar çalışıyor ya da iş arıyor
+
+#### 282 · `home-internet-ita`
+
+- `p.100-of-us.home-internet-ita.q` — İtalya'daki 100 kişiden kaçı internet kullanıyor?
+- `p.100-of-us.home-internet-ita.sentence` — Diğer 10 kişi son üç ayda internete hiç girmedi.
+- `p.100-of-us.home-internet-ita.stamp` — İtalya'da internet kullanıyor
+
+#### 283 · `teach-university-phl`
+
+- `p.100-of-us.teach-university-phl.q` — Filipinler'deki 100 üniversite hocasından kaçı kadın?
+- `p.100-of-us.teach-university-phl.sentence` — Yani yaklaşık 49 kişi erkek.
+- `p.100-of-us.teach-university-phl.stamp` — Filipinler'de üniversite hocaları kadın
+
+#### 284 · `internet-india`
+
+- `p.100-of-us.internet-india.q` — Dünyada internet kullanan 100 kişiden kaçı Hindistan'da yaşıyor?
+- `p.100-of-us.internet-india.sentence` — Yalnızca Çin'de daha çok internet kullanan var.
+- `p.100-of-us.internet-india.stamp` — internet kullananlar Hindistan'da yaşıyor
+
+#### 285 · `home-largest-city-tha`
+
+- `p.100-of-us.home-largest-city-tha.q` — Tayland'daki kasaba ve şehirlerde yaşayan 100 kişiden kaçı Bangkok'ta yaşıyor?
+- `p.100-of-us.home-largest-city-tha.sentence` — Bangkok'un çevresindeki kasabalar da buna dahildir.
+- `p.100-of-us.home-largest-city-tha.stamp` — Tayland'da şehirde oturanlar Bangkok'ta yaşıyor
+
+#### 286 · `long-girls`
+
+- `p.100-of-us.long-girls.q` — Bugün dünyada doğan 100 kız bebekten kaçı 65 yaşını görecek?
+- `p.100-of-us.long-girls.sentence` — Her yaşta bugünkü riskler hesaba katıldı.
+- `p.100-of-us.long-girls.stamp` — dünyada doğan kız bebekler 65 yaşını görecek
+
+#### 287 · `babies-africa`
+
+- `p.100-of-us.babies-africa.q` — Dünyada doğan 100 bebekten kaçı Afrika'da doğuyor?
+- `p.100-of-us.babies-africa.sentence` — Oysa her 100 kişiden yalnızca 19 kadarı orada yaşıyor.
+- `p.100-of-us.babies-africa.stamp` — bebekler Afrika'da doğuyor
+
+#### 288 · `money-830`
+
+- `p.100-of-us.money-830.q` — Dünyadaki 100 kişiden kaçı günde 8,30 dolardan az parayla yaşıyor?
+- `p.100-of-us.money-830.sentence` — Dolar tutarı, her ülkede paranın satın alabildiği şeye göre ayarlanmıştır.
+- `p.100-of-us.money-830.stamp` — dünyada günde 8,30 dolardan azla yaşıyor
+
+#### 289 · `school-degree-ita`
+
+- `p.100-of-us.school-degree-ita.q` — İtalya'daki 25 yaş ve üzeri 100 kişiden kaçının üniversite diploması var?
+- `p.100-of-us.school-degree-ita.sentence` — Yani yaklaşık 82 kişinin diploması yok.
+- `p.100-of-us.school-degree-ita.stamp` — İtalya'da 25 yaş ve üzerindekilerin üniversite diploması var
+
+#### 290 · `home-big-city-aus`
+
+- `p.100-of-us.home-big-city-aus.q` — Avustralya'daki 100 kişiden kaçı nüfusu bir milyondan fazla olan bir şehirde yaşıyor?
+- `p.100-of-us.home-big-city-aus.sentence` — Şehrin çevresindeki kasabalar da şehirden sayılıyor.
+- `p.100-of-us.home-big-city-aus.stamp` — Avustralya'da nüfusu bir milyondan fazla olan bir şehirde yaşıyor
+
+#### 291 · `work-boss-bra`
+
+- `p.100-of-us.work-boss-bra.q` — Brezilya'daki 100 şirketin kaçında en üst yönetici kadın?
+- `p.100-of-us.work-boss-bra.sentence` — En az beş çalışanı olan şirketler sayıldı. Dünyanın tamamında bu sayı yaklaşık 20.
+- `p.100-of-us.work-boss-bra.stamp` — Brezilya'da şirketlerde en üst yönetici kadın
+
+#### 292 · `live-g7`
+
+- `p.100-of-us.live-g7.q` — Dünyadaki 100 kişiden kaçı G7 ülkelerinden birinde yaşıyor?
+- `p.100-of-us.live-g7.sentence` — Amerika Birleşik Devletleri, Kanada, Birleşik Krallık, Fransa, Almanya, İtalya ve Japonya.
+- `p.100-of-us.live-g7.stamp` — bir G7 ülkesinde yaşıyor
+
+#### 293 · `people-parliament-usa`
+
+- `p.100-of-us.people-parliament-usa.q` — Amerika Birleşik Devletleri'ndeki 100 milletvekilinden kaçı kadın?
+- `p.100-of-us.people-parliament-usa.sentence` — Yani alt mecliste (tek meclis varsa o mecliste) her 100 sandalyenin yaklaşık 71'ini erkekler tutuyor.
+- `p.100-of-us.people-parliament-usa.stamp` — ABD'de milletvekilleri kadın
+
+#### 294 · `home-internet-phl`
+
+- `p.100-of-us.home-internet-phl.q` — Filipinler'deki 100 kişiden kaçı internet kullanıyor?
+- `p.100-of-us.home-internet-phl.sentence` — Diğer 33 kişi son üç ayda internete hiç girmedi.
+- `p.100-of-us.home-internet-phl.stamp` — Filipinler'de internet kullanıyor
+
+#### 295 · `work-youth-jobless-esp`
+
+- `p.100-of-us.work-youth-jobless-esp.q` — İspanya'daki çalışmak isteyen 100 gençten kaçının işi yok?
+- `p.100-of-us.work-youth-jobless-esp.sentence` — Genç, 15 ile 24 yaş arası demektir. Dünyanın tamamında bu sayı yaklaşık 13.
+- `p.100-of-us.work-youth-jobless-esp.stamp` — İspanya'da çalışmak isteyen gençlerin işi yok
+
+#### 296 · `work-farming-pol`
+
+- `p.100-of-us.work-farming-pol.q` — Polonya'daki 100 çalışandan kaçı tarımda çalışıyor?
+- `p.100-of-us.work-farming-pol.sentence` — Burada tarım, ormancılığı ve balıkçılığı da kapsar.
+- `p.100-of-us.work-farming-pol.stamp` — Polonya'da tarımda çalışıyor
+
+#### 297 · `old-europe`
+
+- `p.100-of-us.old-europe.q` — Dünyadaki 65 yaş ve üzeri 100 kişiden kaçı Avrupa'da yaşıyor?
+- `p.100-of-us.old-europe.sentence` — Oysa her yaştan 100 kişinin yalnızca 9 kadarı orada yaşıyor.
+- `p.100-of-us.old-europe.stamp` — 65 yaş ve üzerindekiler Avrupa'da yaşıyor
+
+#### 298 · `people-born-abroad-swe`
+
+- `p.100-of-us.people-born-abroad-swe.q` — İsveç'teki 100 kişiden kaçı başka bir ülkede doğdu?
+- `p.100-of-us.people-born-abroad-swe.sentence` — Dünyanın tamamında bu sayı yalnızca 4 kadar.
+- `p.100-of-us.people-born-abroad-swe.stamp` — İsveç'te başka bir ülkede doğmuş
+
+#### 299 · `death-injury-tur`
+
+- `p.100-of-us.death-injury-tur.q` — Türkiye'deki 100 ölümden kaçı trafik kazası ya da düşme gibi bir yaralanma yüzünden oluyor?
+- `p.100-of-us.death-injury-tur.sentence` — Dünyanın tamamında bu sayı yaklaşık 8.
+- `p.100-of-us.death-injury-tur.stamp` — Türkiye'de ölümler yaralanma yüzünden oluyor
+
+#### 300 · `school-read-tza`
+
+- `p.100-of-us.school-read-tza.q` — Tanzanya'daki 100 yetişkinden kaçı okuyup yazabiliyor?
+- `p.100-of-us.school-read-tza.sentence` — Burada yetişkin, 15 yaşında ya da daha büyük herkes demektir.
+- `p.100-of-us.school-read-tza.stamp` — Tanzanya'da yetişkinler okuyup yazabiliyor
+
+#### 301 · `work-women-active`
+
+- `p.100-of-us.work-women-active.q` — Dünyadaki 100 kadından kaçı çalışıyor ya da iş arıyor?
+- `p.100-of-us.work-women-active.sentence` — 15 yaş ve üzeri kadınlar. Erkeklerde bu sayı yaklaşık 73.
+- `p.100-of-us.work-women-active.stamp` — dünyada kadınlar çalışıyor ya da iş arıyor
+
+#### 302 · `work-youth-jobless-deu`
+
+- `p.100-of-us.work-youth-jobless-deu.q` — Almanya'daki çalışmak isteyen 100 gençten kaçının işi yok?
+- `p.100-of-us.work-youth-jobless-deu.sentence` — Genç, 15 ile 24 yaş arası demektir. Dünyanın tamamında bu sayı yaklaşık 13.
+- `p.100-of-us.work-youth-jobless-deu.stamp` — Almanya'da çalışmak isteyen gençlerin işi yok
+
+#### 303 · `work-services-usa`
+
+- `p.100-of-us.work-services-usa.q` — Amerika Birleşik Devletleri'ndeki 100 çalışandan kaçı mağaza, okul ve ofis gibi hizmet işlerinde çalışıyor?
+- `p.100-of-us.work-services-usa.sentence` — Hizmetler; ticareti, ulaşımı, otelleri, öğretmenliği, sağlık hizmetini ve ofis işlerini kapsar.
+- `p.100-of-us.work-services-usa.stamp` — ABD'de hizmet işlerinde çalışıyor
+
+#### 304 · `city-china`
+
+- `p.100-of-us.city-china.q` — Dünyadaki kasaba ve şehirlerde yaşayan 100 kişiden kaçı Çin'de yaşıyor?
+- `p.100-of-us.city-china.sentence` — Hiçbir ülkede şehirde oturan bu kadar çok insan yok.
+- `p.100-of-us.city-china.stamp` — şehirde oturanlar Çin'de yaşıyor
+
+#### 305 · `school-degree-ind`
+
+- `p.100-of-us.school-degree-ind.q` — Hindistan'daki 25 yaş ve üzeri 100 kişiden kaçının üniversite diploması var?
+- `p.100-of-us.school-degree-ind.sentence` — Yani yaklaşık 85 kişinin diploması yok.
+- `p.100-of-us.school-degree-ind.stamp` — Hindistan'da 25 yaş ve üzerindekilerin üniversite diploması var
+
+#### 306 · `teach-secondary-rus`
+
+- `p.100-of-us.teach-secondary-rus.q` — Rusya'daki 100 ortaokul ve lise öğretmeninden kaçı kadın?
+- `p.100-of-us.teach-secondary-rus.sentence` — Yani yaklaşık 15 kişi erkek.
+- `p.100-of-us.teach-secondary-rus.stamp` — Rusya'da ortaokul ve lise öğretmenleri kadın
+
+#### 307 · `live-commonwealth`
+
+- `p.100-of-us.live-commonwealth.q` — Dünyadaki 100 kişiden kaçı İngiliz Milletler Topluluğu'ndaki bir ülkede yaşıyor?
+- `p.100-of-us.live-commonwealth.sentence` — Toplulukta 56 ülke var; çoğu bir zamanlar İngiltere'nin yönetimindeydi. En büyüğü Hindistan.
+- `p.100-of-us.live-commonwealth.stamp` — İngiliz Milletler Topluluğu'nda yaşıyor
+
+#### 308 · `work-self-grc`
+
+- `p.100-of-us.work-self-grc.q` — Yunanistan'daki 100 çalışandan kaçı kendi hesabına çalışıyor?
+- `p.100-of-us.work-self-grc.sentence` — Maaş almadan aile işinde ya da çiftlikte yardım edenler de buna dahildir.
+- `p.100-of-us.work-self-grc.stamp` — Yunanistan'da kendi hesabına çalışıyor
+
+#### 309 · `teach-university-ita`
+
+- `p.100-of-us.teach-university-ita.q` — İtalya'daki 100 üniversite hocasından kaçı kadın?
+- `p.100-of-us.teach-university-ita.sentence` — Yani yaklaşık 60 kişi erkek.
+- `p.100-of-us.teach-university-ita.stamp` — İtalya'da üniversite hocaları kadın
+
+#### 310 · `long-girls-rus`
+
+- `p.100-of-us.long-girls-rus.q` — Bugün Rusya'da doğan 100 kız bebekten kaçı 65 yaşını görecek?
+- `p.100-of-us.long-girls-rus.sentence` — Bugünkü risklere göre hesaplandı. Dünyanın tamamında bu sayı yaklaşık 83.
+- `p.100-of-us.long-girls-rus.stamp` — Rusya'da doğan kız bebekler 65 yaşını görecek
+
+#### 311 · `work-boss-kor`
+
+- `p.100-of-us.work-boss-kor.q` — Güney Kore'deki 100 şirketin kaçında en üst yönetici kadın?
+- `p.100-of-us.work-boss-kor.sentence` — En az beş çalışanı olan şirketler sayıldı. Dünyanın tamamında bu sayı yaklaşık 20.
+- `p.100-of-us.work-boss-kor.stamp` — Güney Kore'de şirketlerde en üst yönetici kadın
+
+#### 312 · `work-women-active-ind`
+
+- `p.100-of-us.work-women-active-ind.q` — Hindistan'daki 100 kadından kaçı çalışıyor ya da iş arıyor?
+- `p.100-of-us.work-women-active-ind.sentence` — 15 yaş ve üzeri kadınlar. Dünyanın tamamında bu sayı yaklaşık 49.
+- `p.100-of-us.work-women-active-ind.stamp` — Hindistan'da kadınlar çalışıyor ya da iş arıyor
+
+#### 313 · `school-read-sen`
+
+- `p.100-of-us.school-read-sen.q` — Senegal'deki 100 yetişkinden kaçı okuyup yazabiliyor?
+- `p.100-of-us.school-read-sen.sentence` — Burada yetişkin, 15 yaşında ya da daha büyük herkes demektir.
+- `p.100-of-us.school-read-sen.stamp` — Senegal'de yetişkinler okuyup yazabiliyor
+
+#### 314 · `death-illness-egy`
+
+- `p.100-of-us.death-illness-egy.q` — Mısır'daki 100 ölümden kaçı kalp hastalığı gibi bulaşmayan hastalıklardan oluyor?
+- `p.100-of-us.death-illness-egy.sentence` — Dünyanın tamamında bu sayı yaklaşık 74.
+- `p.100-of-us.death-illness-egy.stamp` — Mısır'da ölümler bulaşmayan hastalıklardan oluyor
+
+#### 315 · `home-internet-cod`
+
+- `p.100-of-us.home-internet-cod.q` — Demokratik Kongo Cumhuriyeti'ndeki 100 kişiden kaçı internet kullanıyor?
+- `p.100-of-us.home-internet-cod.sentence` — Diğer 80 kişi son üç ayda internete hiç girmedi.
+- `p.100-of-us.home-internet-cod.stamp` — Demokratik Kongo Cumhuriyeti'nde internet kullanıyor
+
+#### 316 · `school-degree-usa`
+
+- `p.100-of-us.school-degree-usa.q` — Amerika Birleşik Devletleri'ndeki 25 yaş ve üzeri 100 kişiden kaçının üniversite diploması var?
+- `p.100-of-us.school-degree-usa.sentence` — Yani yaklaşık 61 kişinin diploması yok.
+- `p.100-of-us.school-degree-usa.stamp` — ABD'de 25 yaş ve üzerindekilerin üniversite diploması var
+
+#### 317 · `health-tobacco-men-idn`
+
+- `p.100-of-us.health-tobacco-men-idn.q` — Endonezya'daki 100 erkekten kaçı tütün kullanıyor?
+- `p.100-of-us.health-tobacco-men-idn.sentence` — Dünyanın tamamında bu sayı yaklaşık 33.
+- `p.100-of-us.health-tobacco-men-idn.stamp` — Endonezya'da erkekler tütün kullanıyor
+
+#### 318 · `home-largest-city-egy`
+
+- `p.100-of-us.home-largest-city-egy.q` — Mısır'daki kasaba ve şehirlerde yaşayan 100 kişiden kaçı Kahire'de yaşıyor?
+- `p.100-of-us.home-largest-city-egy.sentence` — Kahire'nin çevresindeki kasabalar da buna dahildir.
+- `p.100-of-us.home-largest-city-egy.stamp` — Mısır'da şehirde oturanlar Kahire'de yaşıyor
+
+#### 319 · `live-mediterranean`
+
+- `p.100-of-us.live-mediterranean.q` — Dünyadaki 100 kişiden kaçı Akdeniz'e kıyısı olan bir ülkede yaşıyor?
+- `p.100-of-us.live-mediterranean.sentence` — Bu ülkelerin en kalabalıkları Mısır, Türkiye ve Fransa.
+- `p.100-of-us.live-mediterranean.stamp` — Akdeniz'e kıyısı olan bir ülkede yaşıyor
+
+#### 320 · `people-parliament-ita`
+
+- `p.100-of-us.people-parliament-ita.q` — İtalya'daki 100 milletvekilinden kaçı kadın?
+- `p.100-of-us.people-parliament-ita.sentence` — Yani alt mecliste (tek meclis varsa o mecliste) her 100 sandalyenin yaklaşık 67'sini erkekler tutuyor.
+- `p.100-of-us.people-parliament-ita.stamp` — İtalya'da milletvekilleri kadın
+
+#### 321 · `work-boss-tha`
+
+- `p.100-of-us.work-boss-tha.q` — Tayland'daki 100 şirketin kaçında en üst yönetici kadın?
+- `p.100-of-us.work-boss-tha.sentence` — En az beş çalışanı olan şirketler sayıldı. Dünyanın tamamında bu sayı yaklaşık 20.
+- `p.100-of-us.work-boss-tha.stamp` — Tayland'da şirketlerde en üst yönetici kadın
+
+#### 322 · `home-cooking-mex`
+
+- `p.100-of-us.home-cooking-mex.q` — Meksika'daki 100 kişiden kaçı gaz ya da elektrik gibi temiz yakıtla yemek pişiriyor?
+- `p.100-of-us.home-cooking-mex.sentence` — Diğer 12 kişi odun, odun kömürü ya da kömür gibi yakıtlarla pişiriyor.
+- `p.100-of-us.home-cooking-mex.stamp` — Meksika'da temiz yakıtla yemek pişiriyor
+
+#### 323 · `people-65-grc`
+
+- `p.100-of-us.people-65-grc.q` — Yunanistan'daki 100 kişiden kaçı 65 yaşında ya da daha büyük?
+- `p.100-of-us.people-65-grc.sentence` — Diğer 76 kişi 65 yaşından küçük.
+- `p.100-of-us.people-65-grc.stamp` — Yunanistan'da 65 yaş ve üzeri
+
+#### 324 · `health-diabetes`
+
+- `p.100-of-us.health-diabetes.q` — Dünyadaki 100 yetişkinden kaçında diyabet var?
+- `p.100-of-us.health-diabetes.sentence` — Diyabette kanda çok fazla şeker olur.
+- `p.100-of-us.health-diabetes.stamp` — dünyada yetişkinlerde diyabet var
+
+#### 325 · `children-india`
+
+- `p.100-of-us.children-india.q` — Dünyadaki 15 yaşından küçük 100 çocuktan kaçı Hindistan'da yaşıyor?
+- `p.100-of-us.children-india.sentence` — Hiçbir ülkede bundan çok çocuk yok.
+- `p.100-of-us.children-india.stamp` — 15 yaşından küçük çocuklar Hindistan'da yaşıyor
+
+#### 326 · `school-finished-vnm`
+
+- `p.100-of-us.school-finished-vnm.q` — Vietnam'daki 25 yaş ve üzeri 100 kişiden kaçı liseyi bitirdi?
+- `p.100-of-us.school-finished-vnm.sentence` — Lise, yaklaşık 18 yaşına kadar gidilen okuldur.
+- `p.100-of-us.school-finished-vnm.stamp` — Vietnam'da 25 yaş ve üzerindekiler liseyi bitirmiş
+
+#### 327 · `long-boys-zaf`
+
+- `p.100-of-us.long-boys-zaf.q` — Bugün Güney Afrika'da doğan 100 erkek bebekten kaçı 65 yaşını görecek?
+- `p.100-of-us.long-boys-zaf.sentence` — Bugünkü risklere göre hesaplandı. Dünyanın tamamında bu sayı yaklaşık 74.
+- `p.100-of-us.long-boys-zaf.stamp` — Güney Afrika'da doğan erkek bebekler 65 yaşını görecek
+
+#### 328 · `work-boss`
+
+- `p.100-of-us.work-boss.q` — Dünyadaki 100 şirketin kaçında en üst yönetici kadın?
+- `p.100-of-us.work-boss.sentence` — En az beş çalışanı olan şirketler sayıldı.
+- `p.100-of-us.work-boss.stamp` — dünyada şirketlerde en üst yönetici kadın
+
+#### 329 · `people-ministers-jpn`
+
+- `p.100-of-us.people-ministers-jpn.q` — Japonya'daki 100 bakandan kaçı kadın?
+- `p.100-of-us.people-ministers-jpn.sentence` — 2025 yılında sayıldı. Dünyanın tamamında bu sayı yaklaşık 22.
+- `p.100-of-us.people-ministers-jpn.stamp` — Japonya'da bakanlar kadın
+
+#### 330 · `home-soap-ind`
+
+- `p.100-of-us.home-soap-ind.q` — Hindistan'daki 100 kişiden kaçının evinde ellerini yıkamak için sabun ve su var?
+- `p.100-of-us.home-soap-ind.sentence` — Yani yaklaşık 10 kişinin evinde yok.
+- `p.100-of-us.home-soap-ind.stamp` — Hindistan'da evinde sabun ve su var
+
+#### 331 · `death-injury-mex`
+
+- `p.100-of-us.death-injury-mex.q` — Meksika'daki 100 ölümden kaçı trafik kazası ya da düşme gibi bir yaralanma yüzünden oluyor?
+- `p.100-of-us.death-injury-mex.sentence` — Dünyanın tamamında bu sayı yaklaşık 8.
+- `p.100-of-us.death-injury-mex.stamp` — Meksika'da ölümler yaralanma yüzünden oluyor
+
+#### 332 · `money-account-egy`
+
+- `p.100-of-us.money-account-egy.q` — Mısır'daki 100 yetişkinden kaçının banka ya da mobil para hesabı var?
+- `p.100-of-us.money-account-egy.sentence` — Mobil para hesabı telefonda durur; banka şubesine gerek yoktur.
+- `p.100-of-us.money-account-egy.stamp` — Mısır'da banka ya da mobil para hesabı var
+
+#### 333 · `home-largest-city-arg`
+
+- `p.100-of-us.home-largest-city-arg.q` — Arjantin'deki kasaba ve şehirlerde yaşayan 100 kişiden kaçı Buenos Aires'te yaşıyor?
+- `p.100-of-us.home-largest-city-arg.sentence` — Buenos Aires'in çevresindeki kasabalar da buna dahildir.
+- `p.100-of-us.home-largest-city-arg.stamp` — Arjantin'de şehirde oturanlar Buenos Aires'te yaşıyor
+
+#### 334 · `teach-university-rus`
+
+- `p.100-of-us.teach-university-rus.q` — Rusya'daki 100 üniversite hocasından kaçı kadın?
+- `p.100-of-us.teach-university-rus.sentence` — Yani yaklaşık 34 kişi erkek.
+- `p.100-of-us.teach-university-rus.stamp` — Rusya'da üniversite hocaları kadın
+
+#### 335 · `youth-neither-ita`
+
+- `p.100-of-us.youth-neither-ita.q` — İtalya'daki 100 gençten kaçı ne okulda ne işte ne de meslek eğitiminde?
+- `p.100-of-us.youth-neither-ita.sentence` — Genç, 15 ile 24 yaş arası demektir.
+- `p.100-of-us.youth-neither-ita.stamp` — İtalya'da gençler ne okulda ne işte ne de meslek eğitiminde
+
+#### 336 · `money-830-chn`
+
+- `p.100-of-us.money-830-chn.q` — Çin'deki 100 kişiden kaçı günde 8,30 dolardan az parayla yaşıyor?
+- `p.100-of-us.money-830-chn.sentence` — Dolar tutarı, o ülkede paranın satın alabildiği şeye göre ayarlanmıştır.
+- `p.100-of-us.money-830-chn.stamp` — Çin'de günde 8,30 dolardan azla yaşıyor
+
+#### 337 · `people-65-tur`
+
+- `p.100-of-us.people-65-tur.q` — Türkiye'deki 100 kişiden kaçı 65 yaşında ya da daha büyük?
+- `p.100-of-us.people-65-tur.sentence` — Diğer 89 kişi 65 yaşından küçük.
+- `p.100-of-us.people-65-tur.stamp` — Türkiye'de 65 yaş ve üzeri
+
+#### 338 · `home-big-city-jpn`
+
+- `p.100-of-us.home-big-city-jpn.q` — Japonya'daki 100 kişiden kaçı nüfusu bir milyondan fazla olan bir şehirde yaşıyor?
+- `p.100-of-us.home-big-city-jpn.sentence` — Şehrin çevresindeki kasabalar da şehirden sayılıyor.
+- `p.100-of-us.home-big-city-jpn.stamp` — Japonya'da nüfusu bir milyondan fazla olan bir şehirde yaşıyor
+
+#### 339 · `death-illness`
+
+- `p.100-of-us.death-illness.q` — Dünyadaki 100 ölümden kaçı kalp hastalığı gibi bulaşmayan hastalıklardan oluyor?
+- `p.100-of-us.death-illness.sentence` — İlk sırada kalp hastalıkları, sonra kanser geliyor.
+- `p.100-of-us.death-illness.stamp` — dünyada ölümler bulaşmayan hastalıklardan oluyor
+
+#### 340 · `live-drive-left`
+
+- `p.100-of-us.live-drive-left.q` — Dünyadaki 100 kişiden kaçı trafiğin soldan aktığı bir ülkede yaşıyor?
+- `p.100-of-us.live-drive-left.sentence` — Hindistan, Endonezya, Pakistan ve Japonya da bunlardan.
+- `p.100-of-us.live-drive-left.stamp` — trafiğin soldan aktığı bir ülkede yaşıyor
+
+#### 341 · `teach-primary-bra`
+
+- `p.100-of-us.teach-primary-bra.q` — Brezilya'daki 100 ilkokul öğretmeninden kaçı kadın?
+- `p.100-of-us.teach-primary-bra.sentence` — Yani yaklaşık 11 kişi erkek.
+- `p.100-of-us.teach-primary-bra.stamp` — Brezilya'da ilkokul öğretmenleri kadın
+
+#### 342 · `work-women-active-vnm`
+
+- `p.100-of-us.work-women-active-vnm.q` — Vietnam'daki 100 kadından kaçı çalışıyor ya da iş arıyor?
+- `p.100-of-us.work-women-active-vnm.sentence` — 15 yaş ve üzeri kadınlar. Dünyanın tamamında bu sayı yaklaşık 49.
+- `p.100-of-us.work-women-active-vnm.stamp` — Vietnam'da kadınlar çalışıyor ya da iş arıyor
+
+#### 343 · `people-ministers-ita`
+
+- `p.100-of-us.people-ministers-ita.q` — İtalya'daki 100 bakandan kaçı kadın?
+- `p.100-of-us.people-ministers-ita.sentence` — 2025 yılında sayıldı. Dünyanın tamamında bu sayı yaklaşık 22.
+- `p.100-of-us.people-ministers-ita.stamp` — İtalya'da bakanlar kadın
+
+#### 344 · `health-diabetes-usa`
+
+- `p.100-of-us.health-diabetes-usa.q` — Amerika Birleşik Devletleri'ndeki 100 yetişkinden kaçında diyabet var?
+- `p.100-of-us.health-diabetes-usa.sentence` — Dünyanın tamamında bu sayı yaklaşık 11.
+- `p.100-of-us.health-diabetes-usa.stamp` — ABD'de yetişkinlerde diyabet var
+
+#### 345 · `home-largest-city-mex`
+
+- `p.100-of-us.home-largest-city-mex.q` — Meksika'daki kasaba ve şehirlerde yaşayan 100 kişiden kaçı Meksiko'da yaşıyor?
+- `p.100-of-us.home-largest-city-mex.sentence` — Meksiko'nun çevresindeki kasabalar da buna dahildir.
+- `p.100-of-us.home-largest-city-mex.stamp` — Meksika'da şehirde oturanlar Meksiko'da yaşıyor
+
+#### 346 · `people-parliament-sen`
+
+- `p.100-of-us.people-parliament-sen.q` — Senegal'deki 100 milletvekilinden kaçı kadın?
+- `p.100-of-us.people-parliament-sen.sentence` — Yani alt mecliste (tek meclis varsa o mecliste) her 100 sandalyenin yaklaşık 59'unu erkekler tutuyor.
+- `p.100-of-us.people-parliament-sen.stamp` — Senegal'de milletvekilleri kadın
+
+#### 347 · `work-youth-jobless-ind`
+
+- `p.100-of-us.work-youth-jobless-ind.q` — Hindistan'daki çalışmak isteyen 100 gençten kaçının işi yok?
+- `p.100-of-us.work-youth-jobless-ind.sentence` — Genç, 15 ile 24 yaş arası demektir. Dünyanın tamamında bu sayı yaklaşık 13.
+- `p.100-of-us.work-youth-jobless-ind.stamp` — Hindistan'da çalışmak isteyen gençlerin işi yok
+
+#### 348 · `health-food`
+
+- `p.100-of-us.health-food.q` — Dünyadaki 100 kişiden kaçı her zaman yeterli ve iyi yiyecek bulacağından emin olamıyor?
+- `p.100-of-us.health-food.sentence` — Yılın bir döneminde buna yetecek para yoktu.
+- `p.100-of-us.health-food.stamp` — dünyada her zaman yeterli ve iyi yiyecek bulacağından emin olamıyor
+
+#### 349 · `long-boys-ita`
+
+- `p.100-of-us.long-boys-ita.q` — Bugün İtalya'da doğan 100 erkek bebekten kaçı 65 yaşını görecek?
+- `p.100-of-us.long-boys-ita.sentence` — Bugünkü risklere göre hesaplandı. Dünyanın tamamında bu sayı yaklaşık 74.
+- `p.100-of-us.long-boys-ita.stamp` — İtalya'da doğan erkek bebekler 65 yaşını görecek
+
+#### 350 · `school-degree-chn`
+
+- `p.100-of-us.school-degree-chn.q` — Çin'deki 25 yaş ve üzeri 100 kişiden kaçının üniversite diploması var?
+- `p.100-of-us.school-degree-chn.sentence` — Yani yaklaşık 92 kişinin diploması yok.
+- `p.100-of-us.school-degree-chn.stamp` — Çin'de 25 yaş ve üzerindekilerin üniversite diploması var
+
+#### 351 · `school-finished-prt`
+
+- `p.100-of-us.school-finished-prt.q` — Portekiz'deki 25 yaş ve üzeri 100 kişiden kaçı liseyi bitirdi?
+- `p.100-of-us.school-finished-prt.sentence` — Lise, yaklaşık 18 yaşına kadar gidilen okuldur.
+- `p.100-of-us.school-finished-prt.stamp` — Portekiz'de 25 yaş ve üzerindekiler liseyi bitirmiş
+
+#### 352 · `work-women-sau`
+
+- `p.100-of-us.work-women-sau.q` — Suudi Arabistan'ın çalışan nüfusundaki 100 kişiden kaçı kadın?
+- `p.100-of-us.work-women-sau.sentence` — Çalışan nüfus, işi olan ya da iş arayan herkesi sayar.
+- `p.100-of-us.work-women-sau.stamp` — Suudi Arabistan'da çalışanlar kadın
+
+#### 353 · `work-self-bra`
+
+- `p.100-of-us.work-self-bra.q` — Brezilya'daki 100 çalışandan kaçı kendi hesabına çalışıyor?
+- `p.100-of-us.work-self-bra.sentence` — Maaş almadan aile işinde ya da çiftlikte yardım edenler de buna dahildir.
+- `p.100-of-us.work-self-bra.stamp` — Brezilya'da kendi hesabına çalışıyor
+
+#### 354 · `home-city-tur`
+
+- `p.100-of-us.home-city-tur.q` — Türkiye'deki 100 kişiden kaçı kasabada ya da şehirde yaşıyor?
+- `p.100-of-us.home-city-tur.sentence` — Diğer 11 kişi kırsal bölgelerde yaşıyor.
+- `p.100-of-us.home-city-tur.stamp` — Türkiye'de kasabada ya da şehirde yaşıyor
+
+#### 355 · `youth-neither-zaf`
+
+- `p.100-of-us.youth-neither-zaf.q` — Güney Afrika'daki 100 gençten kaçı ne okulda ne işte ne de meslek eğitiminde?
+- `p.100-of-us.youth-neither-zaf.sentence` — Genç, 15 ile 24 yaş arası demektir.
+- `p.100-of-us.youth-neither-zaf.stamp` — Güney Afrika'da gençler ne okulda ne işte ne de meslek eğitiminde
+
+#### 356 · `home-largest-city-kor`
+
+- `p.100-of-us.home-largest-city-kor.q` — Güney Kore'deki kasaba ve şehirlerde yaşayan 100 kişiden kaçı Seul'de yaşıyor?
+- `p.100-of-us.home-largest-city-kor.sentence` — Seul'ün çevresindeki kasabalar da buna dahildir.
+- `p.100-of-us.home-largest-city-kor.stamp` — Güney Kore'de şehirde oturanlar Seul'de yaşıyor
+
+#### 357 · `long-boys-mex`
+
+- `p.100-of-us.long-boys-mex.q` — Bugün Meksika'da doğan 100 erkek bebekten kaçı 65 yaşını görecek?
+- `p.100-of-us.long-boys-mex.sentence` — Bugünkü risklere göre hesaplandı. Dünyanın tamamında bu sayı yaklaşık 74.
+- `p.100-of-us.long-boys-mex.stamp` — Meksika'da doğan erkek bebekler 65 yaşını görecek
+
+#### 358 · `home-cooking-gha`
+
+- `p.100-of-us.home-cooking-gha.q` — Gana'daki 100 kişiden kaçı gaz ya da elektrik gibi temiz yakıtla yemek pişiriyor?
+- `p.100-of-us.home-cooking-gha.sentence` — Diğer 65 kişi odun, odun kömürü ya da kömür gibi yakıtlarla pişiriyor.
+- `p.100-of-us.home-cooking-gha.stamp` — Gana'da temiz yakıtla yemek pişiriyor
+
+#### 359 · `people-parliament-chn`
+
+- `p.100-of-us.people-parliament-chn.q` — Çin'deki 100 milletvekilinden kaçı kadın?
+- `p.100-of-us.people-parliament-chn.sentence` — Yani alt mecliste (tek meclis varsa o mecliste) her 100 sandalyenin yaklaşık 73'ünü erkekler tutuyor.
+- `p.100-of-us.people-parliament-chn.stamp` — Çin'de milletvekilleri kadın
+
+#### 360 · `work-managers-swe`
+
+- `p.100-of-us.work-managers-swe.q` — İsveç'teki 100 yöneticiden kaçı kadın?
+- `p.100-of-us.work-managers-swe.sentence` — Orta ve üst düzey yöneticiler sayılıyor.
+- `p.100-of-us.work-managers-swe.stamp` — İsveç'te yöneticiler kadın
+
+#### 361 · `teach-secondary-mar`
+
+- `p.100-of-us.teach-secondary-mar.q` — Fas'taki 100 ortaokul ve lise öğretmeninden kaçı kadın?
+- `p.100-of-us.teach-secondary-mar.sentence` — Yani yaklaşık 60 kişi erkek.
+- `p.100-of-us.teach-secondary-mar.stamp` — Fas'ta ortaokul ve lise öğretmenleri kadın
+
+#### 362 · `work-farming-mdg`
+
+- `p.100-of-us.work-farming-mdg.q` — Madagaskar'daki 100 çalışandan kaçı tarımda çalışıyor?
+- `p.100-of-us.work-farming-mdg.sentence` — Burada tarım, ormancılığı ve balıkçılığı da kapsar.
+- `p.100-of-us.work-farming-mdg.stamp` — Madagaskar'da tarımda çalışıyor
+
+#### 363 · `long-girls-ind`
+
+- `p.100-of-us.long-girls-ind.q` — Bugün Hindistan'da doğan 100 kız bebekten kaçı 65 yaşını görecek?
+- `p.100-of-us.long-girls-ind.sentence` — Bugünkü risklere göre hesaplandı. Dünyanın tamamında bu sayı yaklaşık 83.
+- `p.100-of-us.long-girls-ind.stamp` — Hindistan'da doğan kız bebekler 65 yaşını görecek
+
+#### 364 · `people-born-abroad-che`
+
+- `p.100-of-us.people-born-abroad-che.q` — İsviçre'deki 100 kişiden kaçı başka bir ülkede doğdu?
+- `p.100-of-us.people-born-abroad-che.sentence` — Dünyanın tamamında bu sayı yalnızca 4 kadar.
+- `p.100-of-us.people-born-abroad-che.stamp` — İsviçre'de başka bir ülkede doğmuş
+
+#### 365 · `home-largest-city-grc`
+
+- `p.100-of-us.home-largest-city-grc.q` — Yunanistan'daki kasaba ve şehirlerde yaşayan 100 kişiden kaçı Atina'da yaşıyor?
+- `p.100-of-us.home-largest-city-grc.sentence` — Atina'nın çevresindeki kasabalar da buna dahildir.
+- `p.100-of-us.home-largest-city-grc.stamp` — Yunanistan'da şehirde oturanlar Atina'da yaşıyor
+
+#### 366 · `live-under-50-million`
+
+- `p.100-of-us.live-under-50-million.q` — Dünyadaki 100 kişiden kaçı nüfusu 50 milyondan az olan bir ülkede yaşıyor?
+- `p.100-of-us.live-under-50-million.sentence` — Ülkelerin çoğu bu kadar küçük.
+- `p.100-of-us.live-under-50-million.stamp` — nüfusu 50 milyondan az olan bir ülkede yaşıyor
+
+#### 367 · `work-boss-jpn`
+
+- `p.100-of-us.work-boss-jpn.q` — Japonya'daki 100 şirketin kaçında en üst yönetici kadın?
+- `p.100-of-us.work-boss-jpn.sentence` — En az beş çalışanı olan şirketler sayıldı. Dünyanın tamamında bu sayı yaklaşık 20.
+- `p.100-of-us.work-boss-jpn.stamp` — Japonya'da şirketlerde en üst yönetici kadın
+
+#### 368 · `people-ministers`
+
+- `p.100-of-us.people-ministers.q` — Dünyadaki 100 bakandan kaçı kadın?
+- `p.100-of-us.people-ministers.sentence` — 2025 yılında sayıldı.
+- `p.100-of-us.people-ministers.stamp` — dünyada bakanlar kadın
+
+#### 369 · `money-420`
+
+- `p.100-of-us.money-420.q` — Dünyadaki 100 kişiden kaçı günde 4,20 dolardan az parayla yaşıyor?
+- `p.100-of-us.money-420.sentence` — Dolar tutarı, her ülkede paranın satın alabildiği şeye göre ayarlanmıştır.
+- `p.100-of-us.money-420.stamp` — dünyada günde 4,20 dolardan azla yaşıyor
+
+#### 370 · `home-big-city-gbr`
+
+- `p.100-of-us.home-big-city-gbr.q` — Birleşik Krallık'taki 100 kişiden kaçı nüfusu bir milyondan fazla olan bir şehirde yaşıyor?
+- `p.100-of-us.home-big-city-gbr.sentence` — Şehrin çevresindeki kasabalar da şehirden sayılıyor.
+- `p.100-of-us.home-big-city-gbr.stamp` — Birleşik Krallık'ta nüfusu bir milyondan fazla olan bir şehirde yaşıyor
+
+#### 371 · `money-830-phl`
+
+- `p.100-of-us.money-830-phl.q` — Filipinler'deki 100 kişiden kaçı günde 8,30 dolardan az parayla yaşıyor?
+- `p.100-of-us.money-830-phl.sentence` — Dolar tutarı, o ülkede paranın satın alabildiği şeye göre ayarlanmıştır.
+- `p.100-of-us.money-830-phl.stamp` — Filipinler'de günde 8,30 dolardan azla yaşıyor
+
+#### 372 · `work-self-nga`
+
+- `p.100-of-us.work-self-nga.q` — Nijerya'daki 100 çalışandan kaçı kendi hesabına çalışıyor?
+- `p.100-of-us.work-self-nga.sentence` — Maaş almadan aile işinde ya da çiftlikte yardım edenler de buna dahildir.
+- `p.100-of-us.work-self-nga.stamp` — Nijerya'da kendi hesabına çalışıyor
+
+#### 373 · `youth-neither-tur`
+
+- `p.100-of-us.youth-neither-tur.q` — Türkiye'deki 100 gençten kaçı ne okulda ne işte ne de meslek eğitiminde?
+- `p.100-of-us.youth-neither-tur.sentence` — Genç, 15 ile 24 yaş arası demektir.
+- `p.100-of-us.youth-neither-tur.stamp` — Türkiye'de gençler ne okulda ne işte ne de meslek eğitiminde
+
+#### 374 · `death-injury`
+
+- `p.100-of-us.death-injury.q` — Dünyadaki 100 ölümden kaçı trafik kazası ya da düşme gibi bir yaralanma yüzünden oluyor?
+- `p.100-of-us.death-injury.sentence` — Şiddet olayları da buna dahildir.
+- `p.100-of-us.death-injury.stamp` — dünyada ölümler yaralanma yüzünden oluyor
+
+#### 375 · `people-born-abroad-ita`
+
+- `p.100-of-us.people-born-abroad-ita.q` — İtalya'daki 100 kişiden kaçı başka bir ülkede doğdu?
+- `p.100-of-us.people-born-abroad-ita.sentence` — Dünyanın tamamında bu sayı yalnızca 4 kadar.
+- `p.100-of-us.people-born-abroad-ita.stamp` — İtalya'da başka bir ülkede doğmuş
 
 ## U. Doubts for Khayyam
 

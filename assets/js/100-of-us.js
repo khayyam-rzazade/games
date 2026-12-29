@@ -1,11 +1,11 @@
 /* 100 of Us: how many of 100 people in the world? Press and hold to count people (a tap adds one; holding and sliding sideways changes the number), lock in, see how it really is.
    Since 28 Dec 2026 five questions a day (assets/js/night.js has the shared part); until then one: those results, { g, a, id }, stay in the album as they were.
    Day 87 (28 Dec 2026) begins with question 87, the first nobody has played, and each day takes the next five; after the last the first comes again.
-   Points of an answer: 20 at the right number, 16 when 3 off, 11 when 8 off, 5 when 20 off. Kept: results[day] = { y, q [ids], g [guesses], p [points] }, run = { i, g, p }. */
+   Points of an answer: 20 at the right number, 18 when 3 off, 15 when 8 off, 9 when 20 off, 4 when 40 off (28 Dec 2026: the first day's players had 32 of 100 on average). Kept: results[day] = { y, q [ids], g [guesses], p [points] }, run = { i, g, p }. */
 (function () {
   "use strict";
   var DATA = (window.TURNSOUT_DATA || {})["100-of-us"], FIVE = 87, S = { i: 0, g: [], p: [] }, Q = [], byId = {}, figs = [], count = 0;
-  function worth(off) { return Math.round(20 * Math.exp(-off / 14)); }
+  function worth(off) { return Math.round(20 * Math.exp(-off / 25)); }
   var N = window.NightGame && window.NightGame({
     id: "100-of-us", p: "hund", from: 87, valid: function (r) { return Array.isArray(r.q) && r.q.length === 5 && Array.isArray(r.g) && Array.isArray(r.p) && r.q.every(function (id) { return DATA.questions.some(function (x) { return x.id === id; }); }); }, old: function (r) { return !!r && typeof r.g === "number" && typeof r.a === "number"; },
     title: function (r) { return T("hund.off_avg", { n: avg(r) }); }, text: function (r) { return T("hund.share5", { n: N.day, score: T("else.says", { n: r.y }), off: T("hund.off_avg", { n: avg(r) }) }); },
