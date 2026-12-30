@@ -13,7 +13,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 2/151 · `live-high-income` · day 2 (4 Oct 2026), 153 (4 Mar 2027), 304 (2 Aug 2027), 455 (31 Dec 2027) … · every 151 days · pt batch 2 (29 Oct 2026)
 
 - `p.100-of-us.live-high-income.q` — De cada 100 pessoas no mundo, quantas vivem em um país de renda alta?
-- `p.100-of-us.live-high-income.sentence` — Renda alta é o grupo dos países mais ricos do Banco Mundial.
+- `p.100-of-us.live-high-income.sentence` — Renda alta é o grupo dos países mais ricos, segundo o Banco Mundial.
 - `p.100-of-us.live-high-income.stamp` — vivem em país de renda alta
 
 #### 3/151 · `live-africa` · day 3 (5 Oct 2026), 154 (5 Mar 2027), 305 (3 Aug 2027), 456 (1 Jan 2028) … · every 151 days · pt batch 2 (29 Oct 2026)
@@ -37,7 +37,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 6/151 · `live-india-china` · day 6 (8 Oct 2026), 157 (8 Mar 2027), 308 (6 Aug 2027), 459 (4 Jan 2028) … · every 151 days · pt batch 2 (29 Oct 2026)
 
 - `p.100-of-us.live-india-china.q` — De cada 100 pessoas no mundo, quantas vivem na Índia ou na China?
-- `p.100-of-us.live-india-china.sentence` — Mais de uma em cada três pessoas vive só nesses dois países.
+- `p.100-of-us.live-india-china.sentence` — Só nesses dois países vive mais de uma em cada três pessoas.
 - `p.100-of-us.live-india-china.stamp` — vivem na Índia ou na China
 
 #### 7/151 · `live-americas` · day 7 (9 Oct 2026), 158 (9 Mar 2027), 309 (7 Aug 2027), 460 (5 Jan 2028) … · every 151 days · pt batch 2 (29 Oct 2026)
@@ -49,7 +49,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 8/151 · `live-low-income` · day 8 (10 Oct 2026), 159 (10 Mar 2027), 310 (8 Aug 2027), 461 (6 Jan 2028) … · every 151 days · pt batch 2 (29 Oct 2026)
 
 - `p.100-of-us.live-low-income.q` — De cada 100 pessoas no mundo, quantas vivem em um país de renda baixa?
-- `p.100-of-us.live-low-income.sentence` — Renda baixa é o grupo dos países mais pobres do Banco Mundial.
+- `p.100-of-us.live-low-income.sentence` — Renda baixa é o grupo dos países mais pobres, segundo o Banco Mundial.
 - `p.100-of-us.live-low-income.stamp` — vivem em país de renda baixa
 
 #### 9/151 · `live-europe` · day 9 (11 Oct 2026), 160 (11 Mar 2027), 311 (9 Aug 2027), 462 (7 Jan 2028) … · every 151 days · pt batch 2 (29 Oct 2026)
@@ -199,7 +199,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 33/151 · `home-slum` · day 33 (4 Nov 2026), 184 (4 Apr 2027), 335 (2 Sep 2027), 486 (31 Jan 2028) … · every 151 days · from day 33 of the first batch
 
 - `p.100-of-us.home-slum.q` — De cada 100 pessoas que moram nas cidades do mundo, quantas vivem em moradias precárias?
-- `p.100-of-us.home-slum.sentence` — Uma moradia precária não tem pelo menos uma coisa básica, como água limpa, banheiro, espaço suficiente ou paredes firmes.
+- `p.100-of-us.home-slum.sentence` — Em uma moradia precária falta pelo menos uma coisa básica, como água limpa, banheiro, espaço suficiente ou paredes firmes.
 - `p.100-of-us.home-slum.stamp` — moradores de cidades em moradias precárias
 
 #### 34/151 · `health-tobacco` · day 34 (5 Nov 2026), 185 (5 Apr 2027), 336 (3 Sep 2027), 487 (1 Feb 2028) … · every 151 days · from day 34 of the first batch
@@ -217,7 +217,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 36/151 · `people-parliament-fra` · day 36 (7 Nov 2026), 187 (7 Apr 2027), 338 (5 Sep 2027), 489 (3 Feb 2028) … · every 151 days · pt batch 2 (29 Oct 2026)
 
 - `p.100-of-us.people-parliament-fra.q` — De cada 100 parlamentares na França, quantos são mulheres?
-- `p.100-of-us.people-parliament-fra.sentence` — Então os homens ocupam cerca de 64 de cada 100 cadeiras na câmara baixa ou única do país.
+- `p.100-of-us.people-parliament-fra.sentence` — Então os homens ocupam cerca de 64 de cada 100 cadeiras na câmara baixa do país.
 - `p.100-of-us.people-parliament-fra.stamp` — parlamentares na França são mulheres
 
 #### 37/151 · `home-internet-bra` · day 37 (8 Nov 2026), 188 (8 Apr 2027), 339 (6 Sep 2027), 490 (4 Feb 2028) … · every 151 days · pt batch 2 (29 Oct 2026)
@@ -349,7 +349,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 58/151 · `people-parliament-jpn` · day 58 (29 Nov 2026), 209 (29 Apr 2027), 360 (27 Sep 2027), 511 (25 Feb 2028) … · every 151 days · pt batch 2 (29 Oct 2026)
 
 - `p.100-of-us.people-parliament-jpn.q` — De cada 100 parlamentares no Japão, quantos são mulheres?
-- `p.100-of-us.people-parliament-jpn.sentence` — Então os homens ocupam cerca de 84 de cada 100 cadeiras na câmara baixa ou única do país.
+- `p.100-of-us.people-parliament-jpn.sentence` — Então os homens ocupam cerca de 84 de cada 100 cadeiras na câmara baixa do país.
 - `p.100-of-us.people-parliament-jpn.stamp` — parlamentares no Japão são mulheres
 
 #### 59/151 · `home-electricity-nga` · day 59 (30 Nov 2026), 210 (30 Apr 2027), 361 (28 Sep 2027), 512 (26 Feb 2028) … · every 151 days · pt batch 2 (29 Oct 2026)
@@ -403,7 +403,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 67/151 · `people-parliament-gbr` · day 67 (8 Dec 2026), 218 (8 May 2027), 369 (6 Oct 2027), 520 (5 Mar 2028) … · every 151 days · pt batch 2 (29 Oct 2026)
 
 - `p.100-of-us.people-parliament-gbr.q` — De cada 100 parlamentares no Reino Unido, quantos são mulheres?
-- `p.100-of-us.people-parliament-gbr.sentence` — Então os homens ocupam cerca de 60 de cada 100 cadeiras na câmara baixa ou única do país.
+- `p.100-of-us.people-parliament-gbr.sentence` — Então os homens ocupam cerca de 60 de cada 100 cadeiras na câmara baixa do país.
 - `p.100-of-us.people-parliament-gbr.stamp` — parlamentares no Reino Unido são mulheres
 
 #### 68/151 · `home-cooking-nga` · day 68 (9 Dec 2026), 219 (9 May 2027), 370 (7 Oct 2027), 521 (6 Mar 2028) … · every 151 days · pt batch 2 (29 Oct 2026)
@@ -463,7 +463,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 77/151 · `people-parliament-ind` · day 77 (18 Dec 2026), 228 (18 May 2027), 379 (16 Oct 2027), 530 (15 Mar 2028) … · every 151 days · pt batch 2 (29 Oct 2026)
 
 - `p.100-of-us.people-parliament-ind.q` — De cada 100 parlamentares na Índia, quantos são mulheres?
-- `p.100-of-us.people-parliament-ind.sentence` — Então os homens ocupam cerca de 86 de cada 100 cadeiras na câmara baixa ou única do país.
+- `p.100-of-us.people-parliament-ind.sentence` — Então os homens ocupam cerca de 86 de cada 100 cadeiras na câmara baixa do país.
 - `p.100-of-us.people-parliament-ind.stamp` — parlamentares na Índia são mulheres
 
 #### 78/151 · `health-measles-mdg` · day 78 (19 Dec 2026), 229 (19 May 2027), 380 (17 Oct 2027), 531 (16 Mar 2028) … · every 151 days · pt batch 2 (29 Oct 2026)
@@ -517,7 +517,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 86/151 · `people-parliament-can` · day 86 (27 Dec 2026), 237 (27 May 2027), 388 (25 Oct 2027), 539 (24 Mar 2028) … · every 151 days · pt batch 2 (29 Oct 2026)
 
 - `p.100-of-us.people-parliament-can.q` — De cada 100 parlamentares no Canadá, quantos são mulheres?
-- `p.100-of-us.people-parliament-can.sentence` — Então os homens ocupam cerca de 70 de cada 100 cadeiras na câmara baixa ou única do país.
+- `p.100-of-us.people-parliament-can.sentence` — Então os homens ocupam cerca de 70 de cada 100 cadeiras na câmara baixa do país.
 - `p.100-of-us.people-parliament-can.stamp` — parlamentares no Canadá são mulheres
 
 #### 87/151 · `home-city-nga` · day 87 (28 Dec 2026), 238 (28 May 2027), 389 (26 Oct 2027), 540 (25 Mar 2028) … · every 151 days · pt batch 2 (29 Oct 2026)
@@ -583,7 +583,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 97/151 · `people-parliament-nzl` · day 97 (7 Jan 2027), 248 (7 Jun 2027), 399 (5 Nov 2027), 550 (4 Apr 2028) … · every 151 days · pt batch 2 (29 Oct 2026)
 
 - `p.100-of-us.people-parliament-nzl.q` — De cada 100 parlamentares na Nova Zelândia, quantos são mulheres?
-- `p.100-of-us.people-parliament-nzl.sentence` — Então os homens ocupam cerca de 54 de cada 100 cadeiras na câmara baixa ou única do país.
+- `p.100-of-us.people-parliament-nzl.sentence` — Então os homens ocupam cerca de 54 de cada 100 cadeiras no parlamento do país.
 - `p.100-of-us.people-parliament-nzl.stamp` — parlamentares na Nova Zelândia são mulheres
 
 #### 98/151 · `home-city-egy` · day 98 (8 Jan 2027), 249 (8 Jun 2027), 400 (6 Nov 2027), 551 (5 Apr 2028) … · every 151 days · pt batch 2 (29 Oct 2026)
@@ -643,7 +643,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 107/151 · `people-parliament-esp` · day 107 (17 Jan 2027), 258 (17 Jun 2027), 409 (15 Nov 2027), 560 (14 Apr 2028) … · every 151 days · pt batch 2 (29 Oct 2026)
 
 - `p.100-of-us.people-parliament-esp.q` — De cada 100 parlamentares na Espanha, quantos são mulheres?
-- `p.100-of-us.people-parliament-esp.sentence` — Então os homens ocupam cerca de 56 de cada 100 cadeiras na câmara baixa ou única do país.
+- `p.100-of-us.people-parliament-esp.sentence` — Então os homens ocupam cerca de 56 de cada 100 cadeiras na câmara baixa do país.
 - `p.100-of-us.people-parliament-esp.stamp` — parlamentares na Espanha são mulheres
 
 #### 108/151 · `home-toilet-nga` · day 108 (18 Jan 2027), 259 (18 Jun 2027), 410 (16 Nov 2027), 561 (15 Apr 2028) … · every 151 days · pt batch 2 (29 Oct 2026)
@@ -697,7 +697,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 116/151 · `people-parliament-zaf` · day 116 (26 Jan 2027), 267 (26 Jun 2027), 418 (24 Nov 2027), 569 (23 Apr 2028) … · every 151 days · pt batch 2 (29 Oct 2026)
 
 - `p.100-of-us.people-parliament-zaf.q` — De cada 100 parlamentares na África do Sul, quantos são mulheres?
-- `p.100-of-us.people-parliament-zaf.sentence` — Então os homens ocupam cerca de 55 de cada 100 cadeiras na câmara baixa ou única do país.
+- `p.100-of-us.people-parliament-zaf.sentence` — Então os homens ocupam cerca de 55 de cada 100 cadeiras na câmara baixa do país.
 - `p.100-of-us.people-parliament-zaf.stamp` — parlamentares na África do Sul são mulheres
 
 #### 117/151 · `home-cooking-idn` · day 117 (27 Jan 2027), 268 (27 Jun 2027), 419 (25 Nov 2027), 570 (24 Apr 2028) … · every 151 days · pt batch 2 (29 Oct 2026)
@@ -763,7 +763,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 127/151 · `people-parliament-swe` · day 127 (6 Feb 2027), 278 (7 Jul 2027), 429 (5 Dec 2027), 580 (4 May 2028) … · every 151 days · pt batch 2 (29 Oct 2026)
 
 - `p.100-of-us.people-parliament-swe.q` — De cada 100 parlamentares na Suécia, quantos são mulheres?
-- `p.100-of-us.people-parliament-swe.sentence` — Então os homens ocupam cerca de 55 de cada 100 cadeiras na câmara baixa ou única do país.
+- `p.100-of-us.people-parliament-swe.sentence` — Então os homens ocupam cerca de 55 de cada 100 cadeiras no parlamento do país.
 - `p.100-of-us.people-parliament-swe.stamp` — parlamentares na Suécia são mulheres
 
 #### 128/151 · `school-read-egy` · day 128 (7 Feb 2027), 279 (8 Jul 2027), 430 (6 Dec 2027), 581 (5 May 2028) … · every 151 days · pt batch 2 (29 Oct 2026)
@@ -829,7 +829,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 138/151 · `people-parliament-mex` · day 138 (17 Feb 2027), 289 (18 Jul 2027), 440 (16 Dec 2027), 591 (15 May 2028) … · every 151 days · pt batch 2 (29 Oct 2026)
 
 - `p.100-of-us.people-parliament-mex.q` — De cada 100 parlamentares no México, quantos são mulheres?
-- `p.100-of-us.people-parliament-mex.sentence` — Então os homens ocupam cerca de 50 de cada 100 cadeiras na câmara baixa ou única do país.
+- `p.100-of-us.people-parliament-mex.sentence` — Então os homens ocupam cerca de 50 de cada 100 cadeiras na câmara baixa do país.
 - `p.100-of-us.people-parliament-mex.stamp` — parlamentares no México são mulheres
 
 #### 139/151 · `health-measles-nga` · day 139 (18 Feb 2027), 290 (19 Jul 2027), 441 (17 Dec 2027), 592 (16 May 2028) … · every 151 days · pt batch 2 (29 Oct 2026)
@@ -889,7 +889,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 148/151 · `people-parliament-rwa` · day 148 (27 Feb 2027), 299 (28 Jul 2027), 450 (26 Dec 2027), 601 (25 May 2028) … · every 151 days · pt batch 2 (29 Oct 2026)
 
 - `p.100-of-us.people-parliament-rwa.q` — De cada 100 parlamentares em Ruanda, quantos são mulheres?
-- `p.100-of-us.people-parliament-rwa.sentence` — Então os homens ocupam cerca de 36 de cada 100 cadeiras na câmara baixa ou única do país.
+- `p.100-of-us.people-parliament-rwa.sentence` — Então os homens ocupam cerca de 36 de cada 100 cadeiras na câmara baixa do país.
 - `p.100-of-us.people-parliament-rwa.stamp` — parlamentares em Ruanda são mulheres
 
 #### 149/151 · `home-city-pak` · day 149 (28 Feb 2027), 300 (29 Jul 2027), 451 (27 Dec 2027), 602 (26 May 2028) … · every 151 days · pt batch 2 (29 Oct 2026)
@@ -1029,7 +1029,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 171 · `people-parliament-tur`
 
 - `p.100-of-us.people-parliament-tur.q` — De cada 100 parlamentares na Turquia, quantos são mulheres?
-- `p.100-of-us.people-parliament-tur.sentence` — Então os homens ocupam cerca de 80 de cada 100 cadeiras na câmara baixa ou única do país.
+- `p.100-of-us.people-parliament-tur.sentence` — Então os homens ocupam cerca de 80 de cada 100 cadeiras no parlamento do país.
 - `p.100-of-us.people-parliament-tur.stamp` — parlamentares na Turquia são mulheres
 
 #### 172 · `teach-secondary-mex`
@@ -1761,7 +1761,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 293 · `people-parliament-usa`
 
 - `p.100-of-us.people-parliament-usa.q` — De cada 100 parlamentares nos Estados Unidos, quantos são mulheres?
-- `p.100-of-us.people-parliament-usa.sentence` — Então os homens ocupam cerca de 71 de cada 100 cadeiras na câmara baixa ou única do país.
+- `p.100-of-us.people-parliament-usa.sentence` — Então os homens ocupam cerca de 71 de cada 100 cadeiras na câmara baixa do país.
 - `p.100-of-us.people-parliament-usa.stamp` — parlamentares nos Estados Unidos são mulheres
 
 #### 294 · `home-internet-phl`
@@ -1923,7 +1923,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 320 · `people-parliament-ita`
 
 - `p.100-of-us.people-parliament-ita.q` — De cada 100 parlamentares na Itália, quantos são mulheres?
-- `p.100-of-us.people-parliament-ita.sentence` — Então os homens ocupam cerca de 67 de cada 100 cadeiras na câmara baixa ou única do país.
+- `p.100-of-us.people-parliament-ita.sentence` — Então os homens ocupam cerca de 67 de cada 100 cadeiras na câmara baixa do país.
 - `p.100-of-us.people-parliament-ita.stamp` — parlamentares na Itália são mulheres
 
 #### 321 · `work-boss-tha`
@@ -2079,7 +2079,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 346 · `people-parliament-sen`
 
 - `p.100-of-us.people-parliament-sen.q` — De cada 100 parlamentares no Senegal, quantos são mulheres?
-- `p.100-of-us.people-parliament-sen.sentence` — Então os homens ocupam cerca de 59 de cada 100 cadeiras na câmara baixa ou única do país.
+- `p.100-of-us.people-parliament-sen.sentence` — Então os homens ocupam cerca de 59 de cada 100 cadeiras no parlamento do país.
 - `p.100-of-us.people-parliament-sen.stamp` — parlamentares no Senegal são mulheres
 
 #### 347 · `work-youth-jobless-ind`
@@ -2157,7 +2157,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 359 · `people-parliament-chn`
 
 - `p.100-of-us.people-parliament-chn.q` — De cada 100 parlamentares na China, quantos são mulheres?
-- `p.100-of-us.people-parliament-chn.sentence` — Então os homens ocupam cerca de 73 de cada 100 cadeiras na câmara baixa ou única do país.
+- `p.100-of-us.people-parliament-chn.sentence` — Então os homens ocupam cerca de 73 de cada 100 cadeiras no parlamento do país.
 - `p.100-of-us.people-parliament-chn.stamp` — parlamentares na China são mulheres
 
 #### 360 · `work-managers-swe`

@@ -38,7 +38,7 @@
 <meta name="apple-mobile-web-app-title" content="Logicers">
 <link rel="stylesheet" href="../assets/css/logicers.css?v=9a1c8e4789">
 <link rel="stylesheet" href="../assets/css/wall.css?v=7477f0e42e">
-<script src="../assets/lang/tr.js?v=b79dcf621a"></script>
+<script src="../assets/lang/tr.js?v=2afb327a66"></script>
 <script src="../assets/js/lang.js?v=b8abd49a1f"></script>
 <style>
 /* The home's first screen and the calm part under it are in assets/css/wall.css and logicers.css since 23 Dec 2026 (the wall of twelve).
@@ -181,6 +181,7 @@ body.home .foot-note .foot-games { padding: 0 22px; text-decoration: none; color
 .xp-go { color: #0A0C1A; }
 </style>
 <noscript><style>.lg-line { display: flex; } #lg-line { display: flex; } #dlg-build { display: block; position: static; width: auto; max-width: 440px; max-height: none; margin: 28px auto 0; box-shadow: inset 0 0 0 1.5px var(--line); } #dlg-build .close { display: none; }</style></noscript>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://logicers.com/#org","name":"Logicers","url":"https://logicers.com/","logo":"https://logicers.com/assets/img/icon-512.png","founder":{"@id":"https://thekhayyam.com/#me"}},{"@type":"Person","@id":"https://thekhayyam.com/#me","name":"Khayyam Rzazade","jobTitle":"Political scientist","url":"https://thekhayyam.com","image":"https://logicers.com/assets/img/khayyam.jpg"}]}</script>
 </head>
 <body class="home">
 
@@ -194,7 +195,7 @@ body.home .foot-note .foot-games { padding: 0 22px; text-decoration: none; color
 <div class="site-bar">
   <a class="logo" href="../tr/" aria-label="Logicers, ana sayfa" data-s-aria-label="site.home_aria"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6.2" r="4.1"/><circle cx="5.3" cy="17.8" r="4.1"/><circle cx="18.7" cy="17.8" r="4.1"/></svg><span class="word">Logicers</span></a>
   <div class="tools">
-    <button class="chip streak" type="button" data-open="dlg-streak" aria-label="Serin" data-s-aria-label="site.streak_aria"><svg class="flame" viewBox="0 0 20 20" aria-hidden="true"><path d="M10.4 1.6c.5 3-1.2 4.3-2.6 5.9C6.3 9.2 5 10.8 5 13a5 5 0 0 0 10 0c0-1.7-.7-3.2-1.5-4.3-.3 1-.9 1.7-1.7 2.1.5-3.4-.2-6.8-1.4-9.2z"/></svg><span data-s="site.streak_0b">Seri <b id="streak-n">0</b></span></button>
+    <button class="chip streak" type="button" data-open="dlg-streak" aria-label="Günlük serin" data-s-aria-label="site.streak_aria"><svg class="flame" viewBox="0 0 20 20" aria-hidden="true"><path d="M10.4 1.6c.5 3-1.2 4.3-2.6 5.9C6.3 9.2 5 10.8 5 13a5 5 0 0 0 10 0c0-1.7-.7-3.2-1.5-4.3-.3 1-.9 1.7-1.7 2.1.5-3.4-.2-6.8-1.4-9.2z"/></svg><span data-s="site.streak_0b">Seri <b id="streak-n">0</b></span></button>
     <button class="chip lg-chip" type="button" id="lg-chip" hidden>EN</button>
     <button class="chip round" type="button" id="intro-q" aria-haspopup="dialog" aria-label="Bana Logicers'ı göster" data-s-aria-label="intro.show_me">?</button>
   </div>
@@ -277,7 +278,7 @@ body.home .foot-note .foot-games { padding: 0 22px; text-decoration: none; color
 
 <footer class="foot-note">
   <p class="foot-top"><a class="foot-games" href="../tr/games/" data-s="end.all_games">Tüm oyunlar</a></p>
-  <p class="made-by"><a href="https://thekhayyam.com" target="_blank" rel="noopener noreferrer" data-s="home.made_by">Khayyam yaptı. Benim hakkımda daha fazlası →</a></p>
+  <p class="made-by"><a href="https://thekhayyam.com" target="_blank" rel="noopener noreferrer" data-s="home.made_by">Khayyam Rzazade yaptı. Benim hakkımda daha fazlası →</a></p>
   <p class="msg-line"><button class="msg-link" type="button" data-msg="home" data-s="msg.read">Sana yazdığım mesajı oku →</button></p>
   <p class="msg-line"><a class="msg-link" href="https://play.logicers.com/tr/" data-s="home.play_more">Türkçe günlük oyunlar →</a></p>
   <p class="mail" data-s="home.mail">Soru, hata ya da fikir mi var? Bana yaz: <b>khayyam@logicers.com</b></p>
@@ -314,7 +315,7 @@ body.home .foot-note .foot-games { padding: 0 22px; text-decoration: none; color
 <dialog id="dlg-streak" aria-labelledby="streak-title">
   <div class="sheet">
     <button class="chip round close" type="button" data-close aria-label="Kapat" data-s-aria-label="site.close">×</button>
-    <h2 id="streak-title" data-s="site.streak_aria">Serin</h2>
+    <h2 id="streak-title" data-s="site.streak_aria">Günlük serin</h2>
     <p id="streak-line"></p>
     <ul class="rows" id="streak-rows"></ul>
     <p class="quiet" data-s="home.streak_lede">Seri, üst üste oynadığın günleri sayar. Yanlış bir cevap onu hiçbir zaman bozmaz. Her şey yalnızca bu tarayıcıda saklanır.</p>
@@ -326,6 +327,8 @@ body.home .foot-note .foot-games { padding: 0 22px; text-decoration: none; color
     <button class="chip round close" type="button" data-close aria-label="Kapat" data-s-aria-label="site.close">×</button>
     <h2 id="about-title" data-s="home.about_h">Logicers hakkında</h2>
     <p data-s="home.about_lede">Günde bir kez, herkes için aynı küçük oyunlar. Her biri sana dünya hakkında doğru bir şey bırakır.</p>
+    <!-- who makes it (30 Dec 2026) -->
+    <div class="about-me" style="display:flex;align-items:center;gap:14px;margin:14px 0"><img src="../assets/img/khayyam.jpg" alt="Khayyam Rzazade" width="72" height="72" loading="lazy" style="flex:none;width:72px;height:72px;border-radius:50%;object-fit:cover"><p style="margin:0"><span data-s="home.me">Merhaba, ben Khayyam Rzazade. Bir bilim insanıyım; siyaseti inceleyenlerden. Logicers'ı tek başıma yapıyorum.</span> <a href="https://thekhayyam.com" target="_blank" rel="noopener noreferrer" data-s="home.me_more">Benim hakkımda daha fazlası →</a></p></div>
     <p class="mail" data-s="home.mail">Soru, hata ya da fikir mi var? Bana yaz: <b>khayyam@logicers.com</b></p>
     <!-- The installable app (11 Oct 2026). Offered here only, never by itself: the frame keeps the browser's own
          install offer quiet and shows the button below when the browser allows it (turnsout.js, TO.app). -->
@@ -350,7 +353,7 @@ body.home .foot-note .foot-games { padding: 0 22px; text-decoration: none; color
     <p class="quiet" data-s="home.rooms_lede">Bir oda, ortak bir tabloyu paylaşan 2 ila 50 kişidir. Bir üye günlük bir oyunu bitirdiğinde telefonu oyunu, puanı, tahmini, günü ve seçtiği adı küçük sunucumuza gönderir. Hiçbir odada olmayan biri için hiçbir şey gönderilmez. Bu ayı ve geçen ayı saklarız. 60 gün kimsenin oynamadığı oda silinir. Ayrılmak sana ait her şeyi siler ve odayı kuran kişi odayı silebilir. <a href="../tr/room/">Oda kur ya da katıl</a>.</p>
     </div>
     <h3 data-s="home.world_h">Dünya sayıları</h3>
-    <p class="quiet" data-s="home.world_lede">“Dünyada bugün” seni kıtanla ve ülkenle karşılaştırır; <a href="../tr/world/">Dünya tablosu</a> ise ülkeleri sıralar. Bitirilen her günlük oyun, oyunu, ne kadar yaklaştığını ve tek sayılı oyunlarda tahmini küçük sunucumuza gönderir. Ülken bağlantından okunur ve yalnızca sayılar saklanır: adres yok, seni tanıtan hiçbir şey yok; tahmin yalnızca iki ya da daha fazla tahminin ortalaması olarak saklanır. Sayılar 75 gün sonra silinir. Sonuçlarını, Dünya tablosu sayfasındaki <b>?</b> işaretinin altından dışarıda bırakabilirsin.</p>
+    <p class="quiet" data-s="home.world_lede">“Dünyada bugün” seni kıtanla ve ülkenle karşılaştırır; <a href="../tr/world/">Dünya tablosu</a> ise ülkeleri sıralar. Bitirilen her günlük oyun, oyunu, ne kadar yaklaştığını ve tek sayılı oyunlarda tahmini küçük sunucumuza gönderir. Ülken bağlantından okunur ve yalnızca sayılar saklanır: adres yok, seni tanıtan hiçbir şey yok; tahmin yalnızca iki ya da daha fazla tahminin ortalaması olarak saklanır. Sayılar 75 gün sonra silinir. Yalnızca dünyanın her soruya verdiği ortalama cevap kalır; o da senin hakkında bir şey söylemez. Sonuçlarını, Dünya tablosu sayfasındaki <b>?</b> işaretinin altından dışarıda bırakabilirsin.</p>
     <h3 data-s="home.said_h">Oyuncular ne dedi</h3>
     <p class="quiet" data-s="home.said_lede">Günün oyunları bittiğinde seni ne şaşırttığını anlatan tek bir satır yazabilirsin. Khayyam, gösterilmeden önce onu okur ve ülkenin bayrağıyla birlikte görünür. Bir ad ve bir “Ben bir…” (öğrenci, öğretmen…) de ekleyebilirsin; ikisi de isteğe bağlıdır ve yalnızca yazdıysan ve Khayyam geçmesine izin verirse satırınla birlikte görünür. Yalnızca başkalarının görmesini istediğin şeyi yaz. Geçmesine izin verdiği bir satır bir yıl saklanır; diğerleri bir ay içinde silinir. Saklanan şeyler yalnızca satır, onunla yazdıkların, ülken ve tarihtir. Satırının kaldırılmasını istersen khayyam@logicers.com adresine yaz.</p>
     <h3 data-s="home.live_h">Canlı oyunlar</h3>

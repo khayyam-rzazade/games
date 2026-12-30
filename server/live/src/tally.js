@@ -43,6 +43,7 @@
 import { DurableObject } from "cloudflare:workers";
 import "./points.js";
 import { ElseCount } from "./else.js";
+import { GuessCount } from "./guess.js";
 
 const P = globalThis.LogicersPoints;
 const KEEP_DAYS = 75;               // a date's counts are deleted this many days after it
@@ -123,6 +124,7 @@ export class Tally extends DurableObject {
     this.summed = {};               // kind -> { at, data }
     this.dated = false;
     this.answers = null;            // Who Else?'s count of answers (else.js), only in the one object named "else"
+    this.guesses = null;            // 100 of Us: the world's guesses, question by question (guess.js), only in the one object named "guess"
   }
 
   /* Who Else? (26 Dec 2026): how often each answer was given in each country; else.js says what is kept */
@@ -130,6 +132,11 @@ export class Tally extends DurableObject {
   async elseAdd(o) { return this.elseOf().add(o); }
   async elsePlayers(c) { return this.elseOf().players(c); }
   async elseRead(o) { return this.elseOf().read(o); }
+
+  /* 100 of Us (30 Dec 2026): how many guesses each question got and their sum; guess.js says what is kept */
+  guessOf() { return this.guesses || (this.guesses = new GuessCount(this.sql)); }
+  async guessAdd(o) { return this.guessOf().add(o); }
+  async guessRead() { return this.guessOf().read(); }
 
   /* the date's alarm, once: everything of this date goes KEEP_DAYS days after it */
   async date(d) {

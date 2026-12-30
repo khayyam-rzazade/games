@@ -11,7 +11,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Kuşlar yaşayan dinozorlardır; bu yüzden bir tavuk, T. rex'e herhangi bir timsahtan ya da kertenkeleden daha yakındır."
  },
  "termite": {
-  "fact": "Termitler karınca değildir. Sosyal hâle gelmiş hamamböcekleridir."
+  "fact": "Termitler karınca değildir. Sosyal hâle gelmiş hamam böcekleridir."
  },
  "hyena": {
   "fact": "Sırtlanlar köpeğe benzer, ama etoburların kedi tarafında yer alır; kediler, misk kedileri ve firavun fareleriyle aynı gruptadır."
@@ -26,10 +26,10 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Kırmızı panda ayı değildir. Rakunlar, gelincikler ve kokarcalarla aynı gruba girer. Dev panda ise gerçek bir ayıdır."
  },
  "mushroom": {
-  "fact": "Mantarlar bitkilerden çok hayvanlara yakındır. Bir mantar senin uzak kuzenindir, meşenin değil."
+  "fact": "Mantarlar bitkilerden çok hayvanlara yakındır. Bir mantar, meşeden çok sana akrabadır."
  },
  "bat": {
-  "fact": "Yarasalar uçan fareler değildir. Atların, kedilerin, köpeklerin ve balinaların grubuna girer. Fareler ise maymunların ve bizim de bulunduğumuz öbür büyük dalda yer alır."
+  "fact": "Yarasalar uçan fareler değildir. Atların, kedilerin, köpeklerin ve balinaların grubuna girer. Fareler ise maymunlarla bizim de bulunduğumuz öbür büyük dalda yer alır."
  },
  "turtle": {
   "fact": "Genom çalışmaları kaplumbağaları kertenkelelerin değil, timsahların ve kuşların yanına yerleştiriyor. Yolların ayrılması yaklaşık 255 milyon yıl öncesine dayanıyor."
@@ -38,13 +38,13 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "At nalı yengeçleri yengeç değildir. Örümceklerin ve akreplerin akrabasıdır."
  },
  "falcon": {
-  "fact": "Genom çalışmaları doğanları şahinlerden ve kartallardan uzaklaştırdı. En yakın akrabaları papağanlar ve ötücü kuşlardır."
+  "fact": "Genom çalışmaları, doğanların şahin ve kartallardan ayrı bir dalda olduğunu gösterdi. En yakın akrabaları papağanlar ve ötücü kuşlardır."
  },
  "firefly": {
-  "fact": "Ateşböcekleri sinek değildir. Uğurböcekleri gibi kınkanatlı böceklerdir."
+  "fact": "Ateş böcekleri sinek değildir. Uğur böcekleri gibi kınkanatlı böceklerdir."
  },
  "anteater": {
-  "fact": "Karıncayiyenler ve tembel hayvanlar yakın akrabadır. Pangolin pullu karıncayiyen, ekidna da dikenli karıncayiyen diye anılır, ama ikisi de yakın akraba değildir."
+  "fact": "Karıncayiyenler ve tembel hayvanlar yakın akrabadır. Pangolin pullu karıncayiyen, ekidna da dikenli karıncayiyen diye anılır, ama ikisi de onların yakın akrabası değildir."
  },
  "centipede": {
   "fact": "Çıyanlar ve kırkayaklar yakın akrabadır. İkisinin de çok sayıda bacağı vardır ve ikisi de böcek değildir."
@@ -53,28 +53,28 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Yerdomuzu, filleri, deniz ineklerini ve damanları da içeren Afrika kökenli bir gruba girer. Domuzlarla yakın akraba değildir."
  },
  "triceratops": {
-  "fact": "Triceratops bir dinozordu ve kuşlar yaşayan dinozorlardır. Kaplumbağalar başka bir daldan gelen sürüngenlerdir; gergedanın boynuzu ise yalnızca bir benzerlik."
+  "fact": "Triceratops bir dinozordu ve kuşlar yaşayan dinozorlardır. Kaplumbağalar başka bir daldan gelen sürüngenlerdir; gergedanın boynuzu ise yalnızca görünüşte benzer."
  },
  "seal": {
-  "fact": "Fokların ve morsların ikisi de yüzgeçayaklıdır. Köpeğimsi etoburlardır, bu yüzden sırada köpek gelir. Yunuslar denize kendi başlarına geri döndü."
+  "fact": "Foklar da morslar da yüzgeçayaklıdır. Köpeğimsi etoburlardır, bu yüzden sırada köpek gelir. Yunuslar denize ayrı bir yoldan geri döndü."
  },
  "octopus": {
   "fact": "Ahtapot, salyangoz gibi bir yumuşakçadır."
  },
  "penguin": {
-  "fact": "Penguenin yaşayan en yakın akrabaları albatroslar ve fırtınakuşlarıdır. İki hat yaklaşık 60 milyon yıl önce ayrıldı. Deniz papağanları yalnızca penguenlere benzer."
+  "fact": "Penguenin yaşayan en yakın akrabaları albatroslar ve fırtınakuşlarıdır. İki hat yaklaşık 60 milyon yıl önce ayrıldı. Deniz papağanları penguenlere yalnızca görünüşte benzer."
  },
  "meerkat": {
-  "fact": "Mirketler firavun faresi gibi hayvanlardandır ve etoburların kedi tarafında yer alır. Ayılar köpek tarafındadır; mirketler gibi dik duran çayır köpekleri ise kemirgendir."
+  "fact": "Mirketler firavun faresi ailesindendir ve etoburların kedi tarafında yer alır. Ayılar köpek tarafındadır; mirketler gibi dik duran çayır köpekleri ise kemirgendir."
  },
  "ant": {
-  "fact": "Karıncalar yaban arılarından evrildi ve yaban arıları ile arılarla aynı gruba girer. Termitler hamamböceklerinin akrabasıdır."
+  "fact": "Karıncalar yaban arılarından evrildi; yaban arıları ve arılarla aynı gruba girer. Termitler hamam böceklerinin akrabasıdır."
  },
  "beaver": {
   "fact": "Kunduz, fare gibi bir kemirgendir. Tavşanlar kemirgen değildir ama kemirgenlerin en yakın akrabasıdır. Su samurları etoburdur."
  },
  "axolotl": {
-  "fact": "Aksolot bir semenderdir ve semenderler, kurbağalar gibi iki yaşamlılardır. Kertenkeleler sürüngendir."
+  "fact": "Aksolotl bir semenderdir ve semenderler, kurbağalar gibi iki yaşamlılardır. Kertenkeleler sürüngendir."
  },
  "camel": {
   "fact": "Develer ve lamalar aynı ailedendir. Lamalar, Güney Amerika'nın develeridir."
@@ -86,46 +86,46 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Tukanlar ağaçkakanlarla aynı takımdandır. Boynuzgagalar büyük gagalarını ayrı bir yoldan geliştirdi."
  },
  "porcupine": {
-  "fact": "Oklu kirpiler, kobayın koluna ait kemirgenlerdir. Fareler başka bir koldan kemirgenlerdir; kirpiler ise dikenlerini ayrı bir yoldan geliştirdi."
+  "fact": "Oklu kirpiler, kobayla aynı daldan kemirgenlerdir. Fareler başka bir daldan kemirgenlerdir; kirpiler ise dikenlerini ayrı bir yoldan geliştirdi."
  },
  "mantis": {
-  "fact": "Peygamber devesinin en yakın akrabaları hamamböcekleri ve termitlerdir."
+  "fact": "Peygamber devesinin en yakın akrabaları hamam böcekleri ve termitlerdir."
  },
  "narwhal": {
-  "fact": "Narval ve beluga, kendi balina ailelerinin yaşayan tek iki üyesidir."
+  "fact": "Narval ve beluga, kendi balina ailelerinin yaşayan son iki üyesidir."
  },
  "velociraptor": {
   "fact": "Velociraptor'un tüyleri vardı ve kuşların yakın akrabasıydı."
  },
  "orca": {
-  "fact": "Orka, yunus ailesinin en büyük üyesidir."
+  "fact": "Orka, yani katil balina, yunus ailesinin en büyük üyesidir."
  },
  "flea": {
   "fact": "Pireler, bitlerden çok sineklere yakındır. Sonra kelebekler gelir: pireler ve sinekler gibi onlar da pupa evresinden geçer. Bitler geçmez."
  },
  "pangolin": {
-  "fact": "Pangolinin yaşayan en yakın akrabaları kedi gibi etoburlardır. Atlar yakındaki bir koldadır. Pulları yalnızca armadillonun zırhına benzer."
+  "fact": "Pangolinin yaşayan en yakın akrabaları kedi gibi etoburlardır. Atlar yakın bir daldadır. Pangolinin pulları armadillonun zırhına yalnızca görünüşte benzer."
  },
  "barnacle": {
-  "fact": "Sülükayaklılar midye gibi kabuklu deniz canlılarına benzer, ama yengeçlerin akrabası olan kabuklulardır. Örümcekler başka eklembacaklılardır, midyeler ise yumuşakça."
+  "fact": "Sülükayaklılar midyeye benzer, ama kabuklulardandır, yani yengeçlerin akrabasıdır. Örümcekler ayrı bir eklembacaklı grubudur, midyeler ise yumuşakçadır."
  },
  "kiwi": {
-  "fact": "Eski kemiklerden alınan DNA, kivinin en yakın akrabalarının Yeni Zelanda'nın moası değil, Madagaskar'ın dev fil kuşları olduğunu gösterdi."
+  "fact": "Eski kemiklerden alınan DNA, kivi kuşunun en yakın akrabalarının Yeni Zelanda'nın moası değil, Madagaskar'ın dev fil kuşları olduğunu gösterdi."
  },
  "snake": {
   "fact": "Yılanlar kertenkelelerle aynı takıma aittir. Bir yılan, kısacası çok değişmiş bir kertenkeledir."
  },
  "deer": {
-  "fact": "Geyikler ve inekler ikisi de geviş getiren hayvanlardır. Bir domuz bile geyiğe attan daha yakındır."
+  "fact": "Geyikler de inekler de geviş getiren hayvanlardır. Bir domuz bile geyiğe attan daha yakındır."
  },
  "scorpion": {
-  "fact": "Akrepler örümcekler gibi örümceksilerdir. Istakozlar yalnızca benzer görünür."
+  "fact": "Akrepler de örümcekler gibi örümceğimsilerdir. Istakozlar yalnızca benzer görünür."
  },
  "otter": {
-  "fact": "Su samurları gelincik ailesindendir. Foklar başka etoburlardır, kunduzlar ise kemirgendir."
+  "fact": "Su samurları gelincikler gibi sansargillerdendir. Foklar başka bir etobur grubudur, kunduzlar ise kemirgendir."
  },
  "stegosaurus": {
-  "fact": "Stegosaurus ve Triceratops ikisi de kuş kalçalı dinozorlardandı. T. rex öbür büyük daldan geldi."
+  "fact": "Stegosaurus da Triceratops da kuş kalçalı dinozorlardandı. T. rex öbür büyük daldan geldi."
  },
  "giant_panda": {
   "fact": "Dev panda gerçek bir ayıdır. Kırmızı panda öyle değil: rakunlar ve gelincikler grubuna girer."
@@ -134,13 +134,13 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Denizkestaneleri ve denizyıldızları aynı gruptadır. Bir kirpi bile denizkestanesine denizanasından daha yakındır."
  },
  "swallow": {
-  "fact": "Kırlangıçlar serçeler gibi ötücü kuşlardır ve papağanlar ötücü kuşların en yakın akrabasıdır. Ebabiller yalnızca kırlangıca benzer."
+  "fact": "Kırlangıçlar serçeler gibi ötücü kuşlardır. Papağanlar ötücü kuşların yakın akrabasıdır. Ebabiller kırlangıca yalnızca görünüşte benzer."
  },
  "tomato": {
-  "fact": "Domates ve patates aynı cinse aittir. Acı biberler de aynı ailededir: patlıcangillerde. Mantarlar ise hiç bitki değildir."
+  "fact": "Domates ve patates aynı cinse aittir. Acı biberler de aynı ailededir: patlıcangillerde. Mantarlar ise bitki bile değildir."
  },
  "guinea_pig": {
-  "fact": "Yaşayan en büyük kemirgen olan kapibara, kobayın ailesindendir. Tavşanlar hiç kemirgen değildir."
+  "fact": "Yaşayan en büyük kemirgen olan kapibara, kobayın ailesindendir. Tavşanlar kemirgen bile değildir."
  },
  "bee": {
   "fact": "Arılar yaban arılarından evrildi."
@@ -152,28 +152,28 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "İhtiyozorlar denizde yaşayan sürüngenlerdi. Yunusa benzeyen biçimleri ayrı bir yoldan gelişti: birbirine benzeyen hayvanların klasik bir örneği."
  },
  "thylacine": {
-  "fact": "Tazmanya kaplanı, kanguru gibi keseli bir hayvandı. Yalnızca bir kurda benziyordu. Ornitorenk de Avustralya'da yaşar, ama yumurtlar."
+  "fact": "Tazmanya kaplanı, kanguru gibi keseli bir hayvandı. Kurda yalnızca görünüşte benziyordu. Ornitorenk de Avustralya'da yaşar, ama yumurtlar."
  },
  "whale_shark": {
   "fact": "Balina köpekbalığı bir köpekbalığıdır. Balinalar memelidir ve bir balina, herhangi bir köpekbalığından çok ton balığına yakındır."
  },
  "ostrich": {
-  "fact": "Devekuşları ve emular, kivileri ve nandu kuşlarını da içeren eski bir kuş dalında yer alır."
+  "fact": "Devekuşları ve emular, kivi kuşlarını ve nanduları da içeren eski bir kuş dalında yer alır."
  },
  "tapir": {
   "fact": "Tapirler biraz domuza benzer, ama atların ve gergedanların grubundandır."
  },
  "tick": {
-  "fact": "Keneler böcek değil, örümcekler gibi örümceksilerdir."
+  "fact": "Keneler böcek değil, örümcekler gibi örümceğimsilerdir."
  },
  "mammoth": {
   "fact": "Eski DNA, tüylü mamutun Afrika filinden çok Asya filine yakın olduğunu gösteriyor. Mastodonlar ayrı, daha eski bir aileye aitti."
  },
  "dimetrodon": {
-  "fact": "Dimetrodon dinozor değildi. Memelilere uzanan hatta aittir; bu yüzden bir köpeğe T. rex'ten ya da bir tavuktan daha yakındır."
+  "fact": "Dimetrodon dinozor değildi. Memelilere uzanan soydandır; bu yüzden T. rex'ten ya da tavuktan çok köpeğe yakındır."
  },
  "armadillo": {
-  "fact": "Armadillolar tembel hayvanlar ve karıncayiyenlerle aynı gruptadır. Pangolin de zırh giyer, ama kedilerin ve diğer etoburların grubuna girer."
+  "fact": "Armadillolar tembel hayvanlar ve karıncayiyenlerle aynı gruptadır. Pangolin de zırh giyer, ama kedilere ve diğer etoburlara daha yakındır."
  },
  "woodlouse": {
   "fact": "Tespih böcekleri karada yaşayan kabuklulardır; karides ve yengeçlerin akrabasıdır."
@@ -185,7 +185,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Yılan balıkları somon gibi kemikli balıklardır. Taşemenler yılan balığına benzer, ama çok daha eski bir daldan gelen çenesiz balıklardır. Bir kurbağa bile yılan balığına taşemenden daha yakındır."
  },
  "duck": {
-  "fact": "Ördekler ve tavuklar birbirine yakındır: ördekgiller ile tavukgiller kuşların eski bir dalını oluşturur. Sakarmekeler yalnızca ördeğe benzer."
+  "fact": "Ördekler ve tavuklar birbirine yakındır: ördekgiller ile tavukgiller kuşların eski bir dalını oluşturur. Sakarmekeler ördeğe yalnızca görünüşte benzer."
  },
  "dolphin": {
   "fact": "Yunuslar ve balinalar, inekleri, domuzları ve su aygırlarını içeren toynaklı kara memelilerinden gelir. Atlar da toynaklıdır, ama başka bir daldan."
@@ -224,7 +224,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Akciğerli balıklar, dört bacaklı bütün hayvanların yaşayan en yakın akrabasıdır; bu yüzden bir akciğerli balık, bir somondan çok ineğe yakındır. Ortak atalarının yaşadığı zamandan bu yana yaklaşık 420 milyon yıl geçti."
  },
  "mouse": {
-  "fact": "Kemirgenler ve primatlar aynı dalı paylaşır; bu yüzden bir fare sana sivrifareden daha yakındır. Ortak atalarının yaşadığı zamandan bu yana yaklaşık 90 milyon yıl geçti."
+  "fact": "Kemirgenler ve primatlar aynı dalı paylaşır; bu yüzden bir fare sivrifareden çok sana yakındır. Ortak atalarının yaşadığı zamandan bu yana yaklaşık 90 milyon yıl geçti."
  },
  "dodo": {
   "fact": "Dodo uçamayan dev bir güvercindi. Yaşayan en yakın akrabası Nikobar güvercinidir."
@@ -233,7 +233,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Mamutlar fillerle aynı ailedendi. Sırada manatiler gelir: deniz inekleri fillerin yakın akrabasıdır. Su aygırları yalnızca akraba gibi görünür."
  },
  "pterodactyl": {
-  "fact": "Pterosaurlar uçan sürüngenlerdi ve dinozorların en yakın akrabasıydı; kuşlar ise dinozordur. Yarasalar uçmayı ayrı bir yoldan öğrendi."
+  "fact": "Pterodaktiller uçan sürüngenlerdi ve dinozorların yakın akrabasıydı; kuşlar ise dinozordur. Yarasalar uçmayı ayrı bir yoldan öğrendi."
  },
  "earthworm": {
   "fact": "Sülükler yer solucanlarının yakın akrabasıdır."
@@ -242,13 +242,13 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Sivrifare fareye benzer ama kemirgen değildir. Kirpilerle ve köstebeklerle aynı gruba girer; yarasalar bile ona farelerden daha yakındır."
  },
  "horse": {
-  "fact": "Atlar, gergedanlar ve tapirler tek tırnaklı toynaklı memelilerdir. İnekler ve develer çift tırnaklıdır; onlar başka bir daldadır."
+  "fact": "Atlar, gergedanlar ve tapirler tek toynaklı memelilerdir. İnekler ve develer çift toynaklıdır; onlar başka bir daldadır."
  },
  "crane": {
   "fact": "Turnalar balıkçıllara benzese de, sakarmeke gibi su tavuklarıyla aynı gruba girer. Balıkçıllar başka bir kuş grubundandır."
  },
  "wolf": {
-  "fact": "Foklar köpeğimsi etoburlardır; bu yüzden bir kurt, kedi tarafında olan sırtlandan çok foka yakındır. Tazmanya kaplanı yalnızca kurda benzeyen keseli bir hayvandı."
+  "fact": "Foklar köpeğimsi etoburlardır; bu yüzden bir kurt, kedi tarafında olan sırtlandan çok foka yakındır. Tazmanya kaplanı, kurda yalnızca görünüşte benzeyen keseli bir hayvandı."
  },
  "tuna": {
   "fact": "Ton balıkları ve denizatları hiç benzemese de kemikli balıkların aynı grubundandır. Somonlar başka bir dalda, yılan balıkları ise daha eski bir dalda yer alır."
@@ -257,28 +257,28 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Ornitorengin ördeğe benzeyen bir gagası ve kunduzunkine benzeyen bir kuyruğu vardır, ama bir memelidir. Ekidnalarla birlikte yumurtlayan tek yaşayan memelidir."
  },
  "lizard": {
-  "fact": "Kertenkeleler ve kuşlar ikisi de sürüngendir; bu yüzden bir kertenkele köpekten çok tavuğa yakındır. Semenderler kurbağalar gibi iki yaşamlılardır."
+  "fact": "Kertenkeleler de kuşlar da sürüngendir; bu yüzden bir kertenkele köpekten çok tavuğa yakındır. Semenderler kurbağalar gibi iki yaşamlılardır."
  },
  "manatee": {
-  "fact": "Manatiler, yerdomuzları ve fillerle birlikte Afrotheria denen bir memeli grubuna aittir. Morslar ve yunuslar başka bir gruptadır; deniz inekleri onlara benzemeyi ayrı bir yoldan geliştirdi."
+  "fact": "Manatiler, yerdomuzları ve fillerle birlikte Afrotheria denen bir memeli grubuna aittir. Morslar ve yunuslar başka bir gruptadır; deniz inekleri onlara ayrı bir yoldan benzer hâle geldi."
  },
  "housefly": {
-  "fact": "Sinekler, kelebekler ve arıların hepsi pupa evresinden geçer; arılar ilk ayrılandır. Yusufçuk sinek değildir ve pupa evresi de yoktur."
+  "fact": "Sinekler, kelebekler ve arıların hepsi pupa evresinden geçer; ilk ayrılan arılar oldu. Yusufçuk sinek değildir ve pupa evresi de yoktur."
  },
  "lobster": {
-  "fact": "Böcekler ve kabuklular eklembacaklıların aynı dalını oluşturur; bu yüzden bir ıstakoz, akrepten çok bir kınkanatlı böceğe yakındır. Akrepler örümceksilerdir."
+  "fact": "Böcekler ve kabuklular eklembacaklıların aynı dalını oluşturur; bu yüzden bir ıstakoz, akrepten çok bir kınkanatlı böceğe yakındır. Akrepler örümceğimsilerdir."
  },
  "apple": {
   "fact": "Elma ağacı ve meşe ağacı, çiçekli bitkilerin büyük bir grubu olan rosidlere aittir. Domates de çiçekli bir bitkidir. Karayosununun çiçeği yoktur."
  },
  "pig": {
-  "fact": "Domuzlar ve su aygırları çift tırnaklı toynaklılardır. Atların parmak sayısı tektir, ama aynı büyük daldadırlar. Tavşanlar başka bir daldadır."
+  "fact": "Domuzlar ve su aygırları çift toynaklı memelilerdir. Atlar tek toynaklıdır, ama aynı büyük daldadır. Tavşanlar başka bir daldadır."
  },
  "millipede": {
-  "fact": "Kırkayaklar ve çıyanlar çok bacaklıdır. Tespih böcekleri kabuklu, yani başka eklembacaklılardır. Yer solucanları ise hiç eklembacaklı değildir."
+  "fact": "Kırkayaklar ve çıyanlar çok bacaklılardandır. Tespih böcekleri de eklembacaklıdır, ama kabuklulardandır. Yer solucanları ise eklembacaklı bile değildir."
  },
  "mastodon": {
-  "fact": "Mastodonlar ve mamutlar ikisi de fillerin akrabasıydı. Damanlar fillerin küçük Afrikalı kuzenleridir. Gergedanlar yalnızca akraba gibi görünür."
+  "fact": "Mastodonlar da mamutlar da fillerin akrabasıydı. Damanlar fillerin küçük Afrikalı kuzenleridir. Gergedanlar yalnızca akraba gibi görünür."
  },
  "great_white": {
   "fact": "Köpekbalıkları ve vatozlar yakın akrabadır; iskeletleri kıkırdaktandır. Yunuslar köpekbalığına benzer ama memelidir. Ahtapotun hiç omurgası yoktur."
@@ -287,76 +287,76 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Boynuzgagalar ve tukanlar kara kuşlarının aynı grubundandır. Papağanlar başka bir daldan kara kuşlarıdır. Tavuklar daha uzaktadır."
  },
  "chili": {
-  "fact": "Acı biberler ve domatesler ikisi de patlıcangillerdir. Meşeler de çiçekli bitkilerdir. Karayosununun hiç çiçeği yoktur."
+  "fact": "Acı biber de domates de patlıcangillerdendir. Meşeler de çiçekli bitkilerdir. Karayosununun hiç çiçeği yoktur."
  },
  "salamander": {
-  "fact": "Aksolot bir semenderdir. Kurbağalar semenderlerin en yakın akrabalarıdır. Kertenkeleler semendere benzer, ama sürüngendir."
+  "fact": "Aksolotl bir semenderdir. Kurbağalar semenderlerin en yakın akrabalarıdır. Kertenkeleler semendere benzer, ama sürüngendir."
  },
  "heron": {
-  "fact": "Balıkçıllar ve leylekler su kuşlarının büyük grubunda yer alır. Turnalar yalnızca balıkçıla benzer: su tavuklarıyla aynı gruptandır. Devekuşları daha da uzaktadır."
+  "fact": "Balıkçıllar ve leylekler su kuşlarının büyük grubunda yer alır. Turnalar balıkçıla yalnızca görünüşte benzer: su tavuklarıyla aynı gruptandır. Devekuşları daha da uzaktadır."
  },
  "sponge": {
-  "fact": "Süngerler mercanlar gibi hayvandır. Mantarlar, bitkilerden çok hayvanlara yakın olan mantar grubundandır. Karayosunu bir bitkidir."
+  "fact": "Süngerler mercanlar gibi hayvandır. Mantarlar ise bitkilerden çok hayvanlara yakındır. Karayosunu bir bitkidir."
  },
  "moth": {
   "fact": "Güveler ve kelebekler böceklerin aynı takımına aittir. Sinekler de pupa evresinden geçerek büyür. Yusufçuklar daha eski bir daldır."
  },
  "orangutan": {
-  "fact": "Orangutanlar ve insanlar, goriller ve şempanzelerle birlikte büyük insansı maymunlardır. Maymunlar primattır ama insansı maymun değildir. Tembel hayvanlar yalnızca ağaçlardaki yaşamı paylaşır."
+  "fact": "Orangutanlar ve insanlar, goriller ve şempanzelerle birlikte büyük insansı maymunlardır. Öteki maymunlar primattır ama insansı maymun değildir. Tembel hayvanın orangutana tek benzerliği ağaçta yaşamasıdır."
  },
  "eagle": {
-  "fact": "Kartallar ve ağaçkakanlar ikisi de kara kuşudur; kuşların büyük bir dalıdır. Balıkçıllar su kuşlarındandır. Tavuklar daha da önce ayrıldı."
+  "fact": "Kartallar da ağaçkakanlar da kuşların büyük bir dalı olan kara kuşlarındandır. Balıkçıllar su kuşlarındandır. Tavuklar daha da önce ayrıldı."
  },
  "leech": {
-  "fact": "Sülükler yer solucanlarının yakın akrabasıdır. Salyangozlar hayvanların aynı büyük dalına girer. Yılanlar yalnızca solucana benzer."
+  "fact": "Sülükler yer solucanlarının yakın akrabasıdır. Salyangozlar hayvanların aynı büyük dalına girer. Yılanlar solucana yalnızca görünüşte benzer."
  },
  "dog": {
   "fact": "Foklar köpeğimsi etoburlardır; bu yüzden köpeğe sırtlandan daha yakındır. Sırtlanlar kedi tarafındadır, bu yüzden sırtlan ve kedi berabere."
  },
  "shrimp": {
-  "fact": "Karidesler ve ıstakozlar ikisi de on ayaklı kabuklulardır. Tespih böcekleri de kabuklulardır, ama başka bir daldan. Akrepler örümceklerin akrabasıdır, kabuklu değil."
+  "fact": "Karidesler de ıstakozlar da on ayaklı kabuklulardır. Tespih böcekleri de kabuklulardır, ama başka bir daldan. Akrepler örümceklerin akrabasıdır, kabuklu değil."
  },
  "whale": {
-  "fact": "Balinalar inekler gibi çift tırnaklı toynaklı memelilerdir. Foklar memelilerin aynı büyük dalındadır. Tavşanlar öbüründe yer alır."
+  "fact": "Balinalar inekler gibi çift toynaklı memelilerdir. Foklar memelilerin aynı büyük dalındadır. Tavşanlar öbüründe yer alır."
  },
  "parrot": {
-  "fact": "Papağanlar, serçe gibi ötücü kuşların en yakın akrabasıdır. Sırada doğanlar gelir. Tukanlar yalnızca parlak gagayı paylaşır."
+  "fact": "Papağanlar, serçe gibi ötücü kuşların en yakın akrabasıdır. Sırada doğan kuşları gelir. Tukanlarla tek ortak yanları parlak gagalarıdır."
  },
  "oak": {
-  "fact": "Meşe ve patates ikisi de çiçekli bitkidir. Karayosunu çiçeksiz bir bitkidir. Mantarlar hiç bitki değildir."
+  "fact": "Meşe de patates de çiçekli bitkidir. Karayosunu çiçeksiz bir bitkidir. Mantarlar bitki bile değildir."
  },
  "beetle": {
-  "fact": "Ateşböcekleri kınkanatlı böceklerdir. Hamamböcekleri yalnızca kınkanatlı böceklere benzeyen böceklerdir. Örümcekler hiç böcek değildir."
+  "fact": "Ateş böcekleri kınkanatlı böceklerdir. Hamam böcekleri ise kınkanatlılara yalnızca görünüşte benzer. Örümcekler böcek bile değildir."
  },
  "coral": {
-  "fact": "Mercanlar ve denizanaları ikisi de knidlidir. Bizim gibi hayvanlar onların bir sonraki en yakın akrabasıdır. Süngerler ikisinden de önce ayrıldı."
+  "fact": "Mercanlar da denizanaları da sölenterdir. Onlardan sonra en yakın akraba, bizim gibi hayvanlardır. Süngerler ikisinden de önce ayrıldı."
  },
  "hedgehog": {
-  "fact": "Kirpiler ve sivrifareler köstebeklerle birlikte doğal bir grup oluşturur. Oklu kirpiler yalnızca dikenleri paylaşır: onlar kemirgendir. Ekidnalar yumurtlayan memelilerdir."
+  "fact": "Kirpiler ve sivrifareler köstebeklerle birlikte doğal bir grup oluşturur. Oklu kirpilerle tek ortak yanları dikenleridir: onlar kemirgendir. Ekidnalar yumurtlayan memelilerdir."
  },
  "grasshopper": {
-  "fact": "Çekirgeler ve hamamböcekleri böceklerin aynı dalındandır. Kelebekler de kanatlarını geriye katlayabilir. Yusufçuklar katlayamaz."
+  "fact": "Çekirgeler ve hamam böcekleri böceklerin aynı dalındandır. Kelebekler de kanatlarını geriye katlayabilir. Yusufçuklar katlayamaz."
  },
  "stork": {
-  "fact": "Leylekler ve penguenler su kuşlarının aynı grubundandır. Flamingolar ise batağanlarla birlikte anılır. Devekuşları daha da uzaktır."
+  "fact": "Leylekler ve penguenler su kuşlarının aynı grubundandır. Flamingolar ise batağanlarla aynı gruptadır. Devekuşları daha da uzaktır."
  },
  "frog": {
   "fact": "Kurbağalar ve semenderler birbirinin en yakın akrabasıdır. Kertenkeleler ve insanlar başka bir daldandır, bu yüzden ikisi de eşit uzaklıktadır."
  },
  "llama": {
-  "fact": "Balinalar lamalar gibi çift tırnaklı toynaklı memelilerdir; bu yüzden tek tırnaklı atlardan daha yakın akrabadır. Kangurular keselidir."
+  "fact": "Balinalar lamalar gibi çift toynaklı memelilerdir; bu yüzden lamaya tek toynaklı atlardan daha yakındır. Kangurular keselidir."
  },
  "spider": {
-  "fact": "Örümcekler ve akrepler ikisi de örümceksidir. Karıncalar gibi böcekler kabukluların içinde yer alır, bu yüzden karınca ve yengeç berabere."
+  "fact": "Örümcekler de akrepler de örümceğimsidir. Karıncalar gibi böcekler kabukluların içinde yer alır, bu yüzden karınca ve yengeç berabere."
  },
  "starfish": {
   "fact": "Denizyıldızları ve insanlar hayvanların aynı büyük dalındadır. Yengeçler öbür büyük daldadır. Denizanaları ikisinden de önce ayrıldı."
  },
  "cat": {
-  "fact": "Kediler ve köpekler ikisi de etoburdur. Pullarıyla birlikte pangolin, memelilerin aynı büyük dalına girer. Tavşanlar bir başkasındadır."
+  "fact": "Kediler de köpekler de etoburdur. Pullu pangolin de memelilerin aynı büyük dalına girer. Tavşanlar başka bir daldadır."
  },
  "elephant_bird": {
-  "fact": "Dev fil kuşu küçük kiviye en yakındı. Devekuşu daha önce ayrıldı. Tavuklar kuşların başka bir dalındandır."
+  "fact": "Dev fil kuşu küçük kivi kuşuna en yakındı. Devekuşu daha önce ayrıldı. Tavuklar kuşların başka bir dalındandır."
  },
  "rabbit": {
   "fact": "Tavşanlar kemirgen değildir, ama kobay gibi kemirgenler onların en yakın akrabasıdır. İnsan aynı büyük dalda yer alır. Kangurular keselidir."
@@ -368,13 +368,13 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Albatroslar ve penguenler su kuşlarının büyük grubundandır. Kartallar kara kuşudur. Ördekler kuşların daha eski bir dalındadır."
  },
  "walrus": {
-  "fact": "Mors, foklar ve deniz aslanlarıyla birlikte anılır. Ayılar da köpeğimsi etoburdur, bu yüzden yalnızca benzer görünen manatilerden daha yakındır."
+  "fact": "Morslar, foklar ve deniz aslanları aynı gruptadır. Ayılar da köpeğimsi etoburdur, bu yüzden yalnızca benzer görünen manatilerden daha yakındır."
  },
  "lamprey": {
   "fact": "Taşemen çenesiz bir balıktır, ama somon gibi omurgalıdır. Sülükler omurgasız solucanlardır. Denizanaları daha da uzaktadır."
  },
  "moss": {
-  "fact": "Karayosunu ve elma ağacı ikisi de bitkidir. Mantarlar ve insanlar birbirine herhangi bir bitkiden daha yakındır, bu yüzden berabere."
+  "fact": "Karayosunu da elma ağacı da bitkidir. Mantarlar ve insanlar birbirine herhangi bir bitkiden daha yakındır, bu yüzden berabere."
  },
  "dragonfly": {
   "fact": "Yusufçuk, sinek gibi bir böcektir. Böcekler kabukluların içinde yer alır, bu yüzden sırada yengeç gelir. Örümcekler başka bir daldadır."
@@ -383,70 +383,70 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Çayır köpeği köpek değildir. Fare gibi bir kemirgen olan yer sincabıdır. Mirketler etoburdur, kangurular ise keselidir."
  },
  "sparrow": {
-  "fact": "Burada serçeler ve papağanlar birbirinin en yakın akrabasıdır. Kartallar da kara kuşudur. Sinekkuşları ebabillerle birlikte anılır."
+  "fact": "Burada serçeler ve papağanlar birbirinin en yakın akrabasıdır. Kartallar da kara kuşudur. Sinekkuşları ebabillerle aynı gruptadır."
  },
  "raccoon": {
   "fact": "Rakunlar ve gelincikler yakın akrabadır. Kırmızı panda da aynı geniş gruba girer. Ayılar başka bir daldan etoburlardır."
  },
  "chicken": {
-  "fact": "Tavuklar ve ördekler kuşların erken bir dalında birlikte durur. Güvercinler ana daldadır. T. rex bir dinozordu, ama yalnızca uzak bir kuzen."
+  "fact": "Tavuklar ve ördekler kuşların eski bir dalında birlikte yer alır. Güvercinler ana daldadır. T. rex bir dinozordu, ama yalnızca uzak bir kuzen."
  },
  "salmon": {
-  "fact": "Somon ve ton balığı ikisi de ışın yüzgeçli balıktır. Akciğerli balıklar da kemikli balıktır, ama etli yüzgeçlidir. Köpekbalıklarının iskeleti kıkırdaktandır."
+  "fact": "Somon da ton balığı da ışın yüzgeçli balıktır. Akciğerli balıklar da kemikli balıktır, ama etli yüzgeçlidir. Köpekbalıklarının iskeleti kıkırdaktandır."
  },
  "kangaroo": {
   "fact": "Kangurular ve koalalar keselilerin aynı takımındandır. Tazmanya kaplanı başka bir takımdan keseliydi. Fareler keseli değildir."
  },
  "louse": {
-  "fact": "Bitler ve pireler ikisi de kanatsız böcektir. Keneler de ısırır, ama örümceksilerdir. Yer solucanları hiç eklembacaklı değildir."
+  "fact": "Bitler de pireler de kanatsız böcektir. Keneler de ısırır, ama örümceğimsilerdir. Yer solucanları eklembacaklı bile değildir."
  },
  "iguana": {
-  "fact": "İguanalar ve Komodo ejderleri ikisi de kertenkeledir. Timsahlar başka bir daldan sürüngenlerdir. Semenderler yalnızca kertenkeleye benzer: iki yaşamlıdırlar."
+  "fact": "İguanalar da Komodo ejderleri de kertenkeledir. Timsahlar başka bir daldan sürüngenlerdir. Semenderler kertenkeleye yalnızca görünüşte benzer: iki yaşamlıdırlar."
  },
  "capybara": {
-  "fact": "Kapibaralar ve oklu kirpiler kemirgenlerin aynı dalındandır. Fareler başka bir daldan kemirgenlerdir. Domuzlar hiç kemirgen değildir."
+  "fact": "Kapibaralar ve oklu kirpiler kemirgenlerin aynı dalındandır. Fareler başka bir daldan kemirgenlerdir. Domuzlar kemirgen bile değildir."
  },
  "cockroach": {
-  "fact": "Termitler, koloniler hâlinde yaşayan bir tür hamamböceğidir. Peygamber develeri onların yakın akrabasıdır. Kınkanatlı böcekler yalnızca hamamböceğine benzer."
+  "fact": "Termitler, koloniler hâlinde yaşayan bir tür hamam böceğidir. Peygamber develeri onların yakın akrabasıdır. Kınkanatlı böcekler hamam böceğine yalnızca görünüşte benzer."
  },
  "mussel": {
-  "fact": "Midyeler ve ahtapotlar ikisi de yumuşakçadır. Sülükayaklılar da kayalarda kabuk içinde yaşar, ama onlar kabuklulardır. Mercanlar daha da uzaktadır."
+  "fact": "Midyeler de ahtapotlar da yumuşakçadır. Sülükayaklılar da kayalarda kabuk içinde yaşar, ama yengeçlerin akrabasıdır. Mercanlar daha da uzaktadır."
  },
  "turkey": {
-  "fact": "Hindiler ve tavuklar tavukgillerin aynı ailesindendir. Ördekler yanlarındaki ördekgillerdir. Devekuşları kuşların daha eski bir dalındandır."
+  "fact": "Hindiler ve tavuklar aynı aileden, tavukgillerdendir. Ördekler ise komşu dal olan ördekgillerdendir. Devekuşları kuşların daha eski bir dalındandır."
  },
  "potato": {
-  "fact": "Patates ve acı biber ikisi de patlıcangildir. Elmalar başka bir aileden çiçekli bitkilerdir. Mantarlar hiç bitki değildir."
+  "fact": "Patates de acı biber de patlıcangillerdendir. Elmalar başka bir aileden çiçekli bitkilerdir. Mantarlar bitki bile değildir."
  },
  "cow": {
-  "fact": "İnekler ve geyikler geviş getiren hayvanların aynı grubundandır. Develer de çift tırnaklıdır ama başka bir daldadır. Atlar tek tırnaklıdır."
+  "fact": "İnekler ve geyikler geviş getiren hayvanların aynı grubundandır. Develer de çift toynaklıdır ama başka bir daldadır. Atlar tek toynaklıdır."
  },
  "ray": {
   "fact": "Vatozlar köpekbalıklarının yakın akrabasıdır: ikisinin de iskeleti kıkırdaktandır. Somonlar kemikli balıktır. Ahtapotun hiç omurgası yoktur."
  },
  "ladybird": {
-  "fact": "Uğurböcekleri kınkanatlı böceklerdir. Kınkanatlı böcekler ve kelebekler pupa evresinden geçerek büyür; hamamböcekleri geçmez. Keneler hiç böcek değildir."
+  "fact": "Uğur böcekleri kınkanatlı böceklerdir. Kınkanatlı böcekler ve kelebekler pupa evresinden geçerek büyür; hamam böcekleri geçmez. Keneler böcek bile değildir."
  },
  "rhino": {
-  "fact": "Gergedanlar ve tapirler birbirinin en yakın akrabasıdır. Atlar da tek tırnaklı toynaklı memelidir. Filler yalnızca akraba gibi görünür."
+  "fact": "Gergedanlar ve tapirler birbirinin en yakın akrabasıdır. Atlar da tek toynaklı memelidir. Filler yalnızca akraba gibi görünür."
  },
  "coot": {
   "fact": "Sakarmekeler ve turnalar kuşların aynı takımındandır. Balıkçıllar başka bir gruptandır. Ördekler daha eski bir daldadır."
  },
  "gorilla": {
-  "fact": "Goriller, şempanzeler ve insanlar insansı maymunların yakın bir grubunu oluşturur. Orangutanlar daha önce ayrıldı. Maymunlar hiç insansı maymun değildir."
+  "fact": "Goriller, şempanzeler ve insanlar insansı maymunların yakın bir grubunu oluşturur. Orangutanlar daha önce ayrıldı. Öteki maymunlar ise insansı maymun değildir."
  },
  "squid": {
-  "fact": "Kalamarlar ve ahtapotlar ikisi de kafadan bacaklıdır. Salyangozlar da yumuşakçadır, ama başka bir sınıftandır. Denizanaları hiç yumuşakça değildir."
+  "fact": "Kalamarlar da ahtapotlar da kafadan bacaklıdır. Salyangozlar da yumuşakçadır, ama başka bir sınıftandır. Denizanaları yumuşakça bile değildir."
  },
  "wasp": {
   "fact": "Karıncalar ve yaban arıları, arılarla birlikte böceklerin aynı takımındandır. Sinekler de pupa evresinden geçerek büyür. Çekirgeler geçmez."
  },
  "flying_squirrel": {
-  "fact": "Uçan sincaplar ve çayır köpekleri ikisi de sincap ailesindendir. Fareler de kemirgendir. Şeker planörü yalnızca benzer görünür: keselidir."
+  "fact": "Uçan sincaplar da çayır köpekleri de sincap ailesindendir. Fareler de kemirgendir. Şeker planörü yalnızca benzer görünür: keselidir."
  },
  "emu": {
-  "fact": "Kivi, emuya devekuşundan daha yakındır: devekuşları önce ayrıldı. Hindiler tamamen farklı bir daldadır."
+  "fact": "Kivi kuşu, emuya devekuşundan daha yakındır: devekuşları önce ayrıldı. Hindiler tamamen farklı bir daldadır."
  }
 };
   var D = window.TURNSOUT_DATA && window.TURNSOUT_DATA["long-lost-cousin"], list = D && (D.puzzles || D.questions), days = {};
@@ -522,10 +522,10 @@ window.LG_PUZZLES["long-lost-cousin.things"] = {
   "bare": "yaban arısı"
  },
  "cockroach": {
-  "name": "Hamamböceği",
-  "the": "hamamböceği",
-  "of": "hamamböceğinin",
-  "bare": "hamamböceği"
+  "name": "Hamam böceği",
+  "the": "hamam böceği",
+  "of": "hamam böceğinin",
+  "bare": "hamam böceği"
  },
  "hyena": {
   "name": "Sırtlan",
@@ -710,7 +710,7 @@ window.LG_PUZZLES["long-lost-cousin.things"] = {
  "falcon": {
   "name": "Doğan",
   "the": "doğan",
-  "of": "doğanın",
+  "of": "doğan kuşunun",
   "bare": "doğan"
  },
  "eagle": {
@@ -726,10 +726,10 @@ window.LG_PUZZLES["long-lost-cousin.things"] = {
   "bare": "papağan"
  },
  "firefly": {
-  "name": "Ateşböceği",
-  "the": "ateşböceği",
-  "of": "ateşböceğinin",
-  "bare": "ateşböceği"
+  "name": "Ateş böceği",
+  "the": "ateş böceği",
+  "of": "ateş böceğinin",
+  "bare": "ateş böceği"
  },
  "dragonfly": {
   "name": "Yusufçuk",
@@ -744,10 +744,10 @@ window.LG_PUZZLES["long-lost-cousin.things"] = {
   "bare": "sinek"
  },
  "ladybird": {
-  "name": "Uğurböceği",
-  "the": "uğurböceği",
-  "of": "uğurböceğinin",
-  "bare": "uğurböceği"
+  "name": "Uğur böceği",
+  "the": "uğur böceği",
+  "of": "uğur böceğinin",
+  "bare": "uğur böceği"
  },
  "anteater": {
   "name": "Karıncayiyen",
@@ -918,10 +918,10 @@ window.LG_PUZZLES["long-lost-cousin.things"] = {
   "bare": "tavşan"
  },
  "axolotl": {
-  "name": "Aksolot",
-  "the": "aksolot",
-  "of": "aksolotun",
-  "bare": "aksolot"
+  "name": "Aksolotl",
+  "the": "aksolotl",
+  "of": "aksolotlun",
+  "bare": "aksolotl"
  },
  "eel": {
   "name": "Yılan balığı",
@@ -1086,10 +1086,10 @@ window.LG_PUZZLES["long-lost-cousin.things"] = {
   "bare": "midye"
  },
  "kiwi": {
-  "name": "Kivi",
-  "the": "kivi",
-  "of": "kivinin",
-  "bare": "kivi"
+  "name": "Kivi kuşu",
+  "the": "kivi kuşu",
+  "of": "kivi kuşunun",
+  "bare": "kivi kuşu"
  },
  "elephant_bird": {
   "name": "Fil kuşu",

@@ -105,7 +105,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 - `p.the-club.eponyms.door3` — Nachos
 - `p.the-club.eponyms.door4` — Robot
 - `p.the-club.eponyms.door5` — Ketchup
-- `p.the-club.eponyms.fact` — Each is named after a real person. Nachos carry the nickname of Ignacio 'Nacho' Anaya, the Mexican restaurant man said to have made them first.
+- `p.the-club.eponyms.fact` — Each is named after a real person. Nachos carry the nickname of Ignacio 'Nacho' Anaya, the Mexican head waiter said to have made them first.
 
 #### 6/148 · `volcanoes` · day 6 (9 Oct 2026), 154 (6 Mar 2027), 302 (1 Aug 2027), 450 (27 Dec 2027) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
@@ -121,7 +121,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 - `p.the-club.volcanoes.door3` — Krakatoa
 - `p.the-club.volcanoes.door4` — K2
 - `p.the-club.volcanoes.door5` — Mount St Helens
-- `p.the-club.volcanoes.fact` — They are all volcanoes. So is Kilimanjaro, the highest mountain in Africa.
+- `p.the-club.volcanoes.fact` — They are all volcanoes. Kilimanjaro is also the highest mountain in Africa.
 
 #### 7/148 · `apes` · day 7 (10 Oct 2026), 155 (7 Mar 2027), 303 (2 Aug 2027), 451 (28 Dec 2027) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
@@ -489,7 +489,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 - `p.the-club.andersen.door3` — The Princess and the Pea
 - `p.the-club.andersen.door4` — Pinocchio
 - `p.the-club.andersen.door5` — Hansel and Gretel
-- `p.the-club.andersen.fact` — Hans Christian Andersen made up each of these tales. Cinderella and Snow White are old folk tales that others wrote down.
+- `p.the-club.andersen.fact` — Hans Christian Andersen wrote each of these tales. Cinderella and Snow White are old folk tales that others wrote down.
 
 #### 30/148 · `roman-emperors` · day 30 (2 Nov 2026), 178 (30 Mar 2027), 326 (25 Aug 2027), 474 (20 Jan 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
@@ -553,7 +553,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 - `p.the-club.high-capitals.door3` — La Paz
 - `p.the-club.high-capitals.door4` — Nairobi
 - `p.the-club.high-capitals.door5` — Santiago
-- `p.the-club.high-capitals.fact` — Each lies more than 2,000 metres above the sea. La Paz, at about 3,600 metres, is the highest capital in the world.
+- `p.the-club.high-capitals.fact` — Each lies more than 2,000 metres above the sea. La Paz, at about 3,600 metres, is the highest seat of government in the world.
 
 #### 34/148 · `no-bones` · day 34 (6 Nov 2026), 182 (3 Apr 2027), 330 (29 Aug 2027), 478 (24 Jan 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
@@ -601,7 +601,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 - `p.the-club.berries.door3` — Blueberry
 - `p.the-club.berries.door4` — Cherry
 - `p.the-club.berries.door5` — Avocado
-- `p.the-club.berries.fact` — To a botanist a banana is a berry and a strawberry is not. A true berry grows from a single flower and keeps its seeds in the flesh.
+- `p.the-club.berries.fact` — To a botanist a banana is a berry and a strawberry is not. A true berry grows from one ovary in one flower and keeps its seeds in the flesh.
 
 #### 37/148 · `africa` · day 37 (9 Nov 2026), 185 (6 Apr 2027), 333 (1 Sep 2027), 481 (27 Jan 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
@@ -729,7 +729,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 - `p.the-club.months.door3` — September
 - `p.the-club.months.door4` — November
 - `p.the-club.months.door5` — December
-- `p.the-club.months.fact` — Each has 31 days. July and August both do: one is named after Julius Caesar, the next after Augustus.
+- `p.the-club.months.fact` — Each has 31 days. July and August both do: one is named after Julius Caesar, the other after Augustus.
 
 #### 45/148 · `former-capitals` · day 45 (17 Nov 2026), 193 (14 Apr 2027), 341 (9 Sep 2027), 489 (4 Feb 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
@@ -767,7 +767,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 
 - `p.the-club.equator.sign` — The equator crosses them
 - `p.the-club.equator.stamp` — On the equator
-- `p.the-club.equator.in1` — Ecuador
+- `p.the-club.equator.in1` — Somalia
 - `p.the-club.equator.in2` — Kenya
 - `p.the-club.equator.in3` — Indonesia
 - `p.the-club.equator.out1` — Peru
@@ -777,7 +777,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 - `p.the-club.equator.door3` — Uganda
 - `p.the-club.equator.door4` — Malaysia
 - `p.the-club.equator.door5` — Colombia
-- `p.the-club.equator.fact` — The equator runs through all of them. Ecuador is even named after it: ecuador is Spanish for equator.
+- `p.the-club.equator.fact` — The equator runs through all of them. It also crosses Ecuador, which is named after it: ecuador is Spanish for equator.
 
 #### 48/148 · `climacteric` · day 48 (20 Nov 2026), 196 (17 Apr 2027), 344 (12 Sep 2027), 492 (7 Feb 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
@@ -1033,7 +1033,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 - `p.the-club.italian-cheeses.door3` — Pecorino Romano
 - `p.the-club.italian-cheeses.door4` — Gouda
 - `p.the-club.italian-cheeses.door5` — Camembert
-- `p.the-club.italian-cheeses.fact` — All are cheeses from Italy. Parmigiano-Reggiano, the real Parmesan, may only be made in designated regions of Italy.
+- `p.the-club.italian-cheeses.fact` — All are cheeses from Italy. Parmigiano-Reggiano, the real Parmesan, may only be made in one part of northern Italy.
 
 #### 64/148 · `eight-thousanders` · day 64 (6 Dec 2026), 212 (3 May 2027), 360 (28 Sep 2027), 508 (23 Feb 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
@@ -1273,7 +1273,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 - `p.the-club.si-units.door3` — Ampere
 - `p.the-club.si-units.door4` — Watt
 - `p.the-club.si-units.door5` — Hour
-- `p.the-club.si-units.fact` — They are SI base units. There are seven, and the SI's derived units are defined from them. The kilogram is one; the gram is not.
+- `p.the-club.si-units.fact` — They are SI base units. There are seven, and all other SI units are built from them. The kilogram is one; the gram is not.
 
 #### 79/148 · `real-fish` · day 79 (21 Dec 2026), 227 (18 May 2027), 375 (13 Oct 2027), 523 (9 Mar 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
@@ -1604,12 +1604,12 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 - `p.the-club.palms.in3` — Açaí
 - `p.the-club.palms.out1` — Banana
 - `p.the-club.palms.out2` — Pineapple
-- `p.the-club.palms.door1` — Palm oil
+- `p.the-club.palms.door1` — Rattan
 - `p.the-club.palms.door2` — Mango
 - `p.the-club.palms.door3` — Betel nut
 - `p.the-club.palms.door4` — Olive
 - `p.the-club.palms.door5` — Papaya
-- `p.the-club.palms.fact` — Coconuts, dates, açaí, palm oil and betel nuts all come from palms. A banana plant is not a palm: it is a giant herb.
+- `p.the-club.palms.fact` — Coconuts, dates, açaí, rattan and betel nuts all come from palms. A banana plant is not a palm: it is a giant herb.
 
 #### 100/148 · `mughals` · day 100 (11 Jan 2027), 248 (8 Jun 2027), 396 (3 Nov 2027), 544 (30 Mar 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
@@ -1641,23 +1641,23 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 - `p.the-club.energy-units.door3` — British thermal unit
 - `p.the-club.energy-units.door4` — Newton
 - `p.the-club.energy-units.door5` — Ohm
-- `p.the-club.energy-units.fact` — Each measures energy. The watt measures power, and the kilowatt-hour on a power bill is a unit of energy.
+- `p.the-club.energy-units.fact` — Each measures energy. The watt measures power, and the kilowatt-hour on an electricity bill is a unit of energy.
 
 #### 102/148 · `bears` · day 102 (13 Jan 2027), 250 (10 Jun 2027), 398 (5 Nov 2027), 546 (1 Apr 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
 - `p.the-club.bears.sign` — They are bears
 - `p.the-club.bears.stamp` — Bears
-- `p.the-club.bears.in1` — Grizzly bear
+- `p.the-club.bears.in1` — Grizzly
 - `p.the-club.bears.in2` — Polar bear
-- `p.the-club.bears.in3` — Sun bear
+- `p.the-club.bears.in3` — Giant panda
 - `p.the-club.bears.out1` — Koala
 - `p.the-club.bears.out2` — Red panda
-- `p.the-club.bears.door1` — Giant panda
+- `p.the-club.bears.door1` — Sun bear
 - `p.the-club.bears.door2` — Water bear
 - `p.the-club.bears.door3` — Spectacled bear
 - `p.the-club.bears.door4` — Wolverine
 - `p.the-club.bears.door5` — Sloth bear
-- `p.the-club.bears.fact` — They are all bears, and so is the giant panda. The koala is a marsupial; the red panda and the tiny water bear are not bears either.
+- `p.the-club.bears.fact` — They are all bears, the giant panda included. The koala is a marsupial; the red panda and the tiny water bear are not bears either.
 
 #### 103/148 · `brass` · day 103 (14 Jan 2027), 251 (11 Jun 2027), 399 (6 Nov 2027), 547 (2 Apr 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
@@ -1689,7 +1689,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 - `p.the-club.french-official.door3` — Haiti
 - `p.the-club.french-official.door4` — Egypt
 - `p.the-club.french-official.door5` — Switzerland
-- `p.the-club.french-official.fact` — French is an official language by law in each. Algeria and Tunisia use it widely, but not as a legal official language.
+- `p.the-club.french-official.fact` — French is an official language by law in each. Algeria and Tunisia use it widely, but there it is not official by law.
 
 #### 105/148 · `onion-family` · day 105 (16 Jan 2027), 253 (13 Jun 2027), 401 (8 Nov 2027), 549 (4 Apr 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
@@ -1881,7 +1881,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 - `p.the-club.latin-dances.door3` — Bachata
 - `p.the-club.latin-dances.door4` — Tarantella
 - `p.the-club.latin-dances.door5` — Rumba
-- `p.the-club.latin-dances.fact` — All began in Latin America: the tango by the Río de la Plata, the samba in Brazil, merengue in the Dominican Republic.
+- `p.the-club.latin-dances.fact` — All began in Latin America: the tango by the Río de la Plata, the samba in Brazil and the merengue in the Dominican Republic.
 
 #### 117/148 · `arachnids` · day 117 (28 Jan 2027), 265 (25 Jun 2027), 413 (20 Nov 2027), 561 (16 Apr 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
@@ -1901,7 +1901,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 
 #### 118/148 · `red-white-flags` · day 118 (29 Jan 2027), 266 (26 Jun 2027), 414 (21 Nov 2027), 562 (17 Apr 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
-- `p.the-club.red-white-flags.sign` — Flag only red and white
+- `p.the-club.red-white-flags.sign` — Flags of red and white only
 - `p.the-club.red-white-flags.stamp` — Red and white flags
 - `p.the-club.red-white-flags.in1` — Japan
 - `p.the-club.red-white-flags.in2` — Poland
@@ -1920,16 +1920,16 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 - `p.the-club.soy.sign` — Made from soybeans
 - `p.the-club.soy.stamp` — Soy foods
 - `p.the-club.soy.in1` — Tofu
-- `p.the-club.soy.in2` — Soy sauce
+- `p.the-club.soy.in2` — Edamame
 - `p.the-club.soy.in3` — Miso
 - `p.the-club.soy.out1` — Hummus
 - `p.the-club.soy.out2` — Peanut butter
 - `p.the-club.soy.door1` — Tempeh
 - `p.the-club.soy.door2` — Polenta
-- `p.the-club.soy.door3` — Edamame
+- `p.the-club.soy.door3` — Tamari
 - `p.the-club.soy.door4` — Couscous
 - `p.the-club.soy.door5` — Natto
-- `p.the-club.soy.fact` — Tofu, tempeh, miso and natto all start as soybeans. Hummus is made from chickpeas, and polenta from cornmeal.
+- `p.the-club.soy.fact` — Tofu, tempeh, miso, natto and tamari all start as soybeans. Hummus is made from chickpeas, and polenta from cornmeal.
 
 #### 120/148 · `hindi-words` · day 120 (31 Jan 2027), 268 (28 Jun 2027), 416 (23 Nov 2027), 564 (19 Apr 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
@@ -1977,7 +1977,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 - `p.the-club.primates.door3` — Marmoset
 - `p.the-club.primates.door4` — Meerkat
 - `p.the-club.primates.door5` — Aye-aye
-- `p.the-club.primates.fact` — They are all primates, the order of lemurs, tarsiers, monkeys, apes and humans. The aye-aye is a lemur.
+- `p.the-club.primates.fact` — They are all primates, the group of lemurs, tarsiers, monkeys, apes and humans. The aye-aye is a lemur.
 
 #### 123/148 · `divided-islands` · day 123 (3 Feb 2027), 271 (1 Jul 2027), 419 (26 Nov 2027), 567 (22 Apr 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
@@ -2121,7 +2121,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 - `p.the-club.austen.door3` — Mansfield Park
 - `p.the-club.austen.door4` — Little Women
 - `p.the-club.austen.door5` — Northanger Abbey
-- `p.the-club.austen.fact` — Jane Austen wrote six novels, and these are among them. Jane Eyre and Wuthering Heights are by the Brontë sisters.
+- `p.the-club.austen.fact` — Jane Austen wrote six novels, and these are all six. Jane Eyre and Wuthering Heights are by the Brontë sisters.
 
 #### 132/148 · `simple-machines` · day 132 (12 Feb 2027), 280 (10 Jul 2027), 428 (5 Dec 2027), 576 (1 May 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
@@ -2169,7 +2169,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 - `p.the-club.bones.door3` — Stapes
 - `p.the-club.bones.door4` — Cornea
 - `p.the-club.bones.door5` — Vertebra
-- `p.the-club.bones.fact` — They are all bones, among the 206 of an adult skeleton. The stapes, deep inside the ear, is one of them.
+- `p.the-club.bones.fact` — They are all bones, among the 206 in an adult skeleton. The stapes, deep inside the ear, is one of them.
 
 #### 135/148 · `deserts` · day 135 (15 Feb 2027), 283 (13 Jul 2027), 431 (8 Dec 2027), 579 (4 May 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
@@ -2297,7 +2297,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 - `p.the-club.dutch-words.door3` — Easel
 - `p.the-club.dutch-words.door4` — Bagel
 - `p.the-club.dutch-words.door5` — Landscape
-- `p.the-club.dutch-words.fact` — All came into English from Dutch: cookie from koekje, little cake, and boss from baas, a master.
+- `p.the-club.dutch-words.fact` — All came into English from Dutch: cookie from koekje, 'little cake', and boss from baas, 'master'.
 
 #### 143/148 · `halogens` · day 143 (23 Feb 2027), 291 (21 Jul 2027), 439 (16 Dec 2027), 587 (12 May 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 

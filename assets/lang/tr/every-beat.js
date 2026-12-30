@@ -425,7 +425,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "note": "Hafif bir bezle sarılı, sessiz ve rahat, uyanık 24 yetişkin kaz (Kaya ve Çenesiz, 2018): 103 ila 203, ortalama 142. Resimde aynı aileden bir yeşilbaş ördek görünüyor."
  },
  "axolotl-rest": {
-  "face": "Aksolot",
+  "face": "Aksolotl",
   "label": "dinlenirken",
   "sentence": "20 °C'lik suda dinlenen bir aksolotun kalbi dakikada yalnızca yaklaşık 25 kez atar; 10 °C'de yaklaşık 13.",
   "note": "Bir hamakta sakinleşmiş, uyuşturulmamış aksolotlar (Dittrich ve ark., Metabolites, 2026): 20 °C'de 24,9, 10 °C'de 13,1. Ortak yazarlı 2022 tarihli bir çalışma: 22, sıcaklık belirtilmemiş."

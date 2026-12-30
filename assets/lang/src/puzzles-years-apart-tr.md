@@ -388,13 +388,13 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.years-apart.event.caesar.t` — Jül Sezar öldürülüyor
 - `p.years-apart.event.caesar.y` — MÖ 44
 - `p.years-apart.event.caesar.stamp` — Sezar'ın son günü
-- `p.years-apart.event.pompeii.t` — Vezüv Pompei'yi gömüyor
+- `p.years-apart.event.pompeii.t` — Vezüv Pompei'yi küllere gömüyor
 - `p.years-apart.event.pompeii.y` — MS 79
 - `p.years-apart.event.pompeii.stamp` — Pompei gömülüyor
 - `p.years-apart.event.berlin-wall.t` — Berlin Duvarı yıkılıyor
 - `p.years-apart.event.berlin-wall.y` — 1989
 - `p.years-apart.event.berlin-wall.stamp` — Duvar yıkılıyor
-- `p.years-apart.event.google.t` — Google şirket haline geliyor
+- `p.years-apart.event.google.t` — Google şirket hâline geliyor
 - `p.years-apart.event.google.y` — 1998
 - `p.years-apart.event.google.stamp` — Google
 - `p.years-apart.event.wright.t` — Wright kardeşlerin ilk motorlu uçuşu
@@ -402,7 +402,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.years-apart.event.wright.stamp` — İlk uçuş
 - `p.years-apart.event.titanic.t` — Titanik batıyor
 - `p.years-apart.event.titanic.y` — 1912
-- `p.years-apart.event.titanic.stamp` — Titanik
+- `p.years-apart.event.titanic.stamp` — Titanik batıyor
 - `p.years-apart.event.waterloo.t` — Waterloo Savaşı
 - `p.years-apart.event.waterloo.y` — 1815
 - `p.years-apart.event.waterloo.stamp` — Waterloo
@@ -417,7 +417,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.years-apart.event.tutankhamun.stamp` — Tutankamon'un mezarı
 - `p.years-apart.event.nintendo.t` — Nintendo iskambil kâğıdı yapmak için kuruluyor
 - `p.years-apart.event.nintendo.y` — 1889
-- `p.years-apart.event.nintendo.stamp` — Nintendo başlıyor
+- `p.years-apart.event.nintendo.stamp` — Nintendo kuruluyor
 - `p.years-apart.event.gagarin.t` — Gagarin uzaya çıkan ilk insan oluyor
 - `p.years-apart.event.gagarin.y` — 1961
 - `p.years-apart.event.gagarin.stamp` — Uzayda Gagarin
@@ -436,7 +436,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.years-apart.event.fire-london.t` — Büyük Londra Yangını
 - `p.years-apart.event.fire-london.y` — 1666
 - `p.years-apart.event.fire-london.stamp` — Büyük Londra Yangını
-- `p.years-apart.event.bastille.t` — Bastille'in basılması
+- `p.years-apart.event.bastille.t` — Bastille Baskını
 - `p.years-apart.event.bastille.y` — 1789
 - `p.years-apart.event.bastille.stamp` — Bastille
 - `p.years-apart.event.olympia.t` — İlk kayıtlı Olimpiyat Oyunları
@@ -472,9 +472,9 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.years-apart.event.meiji.t` — Japonya imparatoru yeniden iktidara geliyor
 - `p.years-apart.event.meiji.y` — 1868
 - `p.years-apart.event.meiji.stamp` — Meiji Restorasyonu
-- `p.years-apart.event.railway.t` — İlk halka açık yolcu demiryolu açılıyor
+- `p.years-apart.event.railway.t` — Halka açık ilk buharlı demiryolu açılıyor
 - `p.years-apart.event.railway.y` — 1825
-- `p.years-apart.event.railway.stamp` — İlk demiryolu
+- `p.years-apart.event.railway.stamp` — Buharlı demiryolu
 - `p.years-apart.event.rome-falls.t` — Batı Roma'nın son imparatoru tahttan indiriliyor
 - `p.years-apart.event.rome-falls.y` — MS 476
 - `p.years-apart.event.rome-falls.stamp` — Roma'nın son imparatoru
@@ -498,7 +498,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.years-apart.event.qin.stamp` — Çin'in ilk imparatoru
 - `p.years-apart.event.gama.t` — Vasco da Gama denizden Hindistan'a ulaşıyor
 - `p.years-apart.event.gama.y` — 1498
-- `p.years-apart.event.gama.stamp` — Gama Hindistan'da
+- `p.years-apart.event.gama.stamp` — Da Gama Hindistan'da
 - `p.years-apart.event.cortes.t` — Cortés Aztek başkentine giriyor
 - `p.years-apart.event.cortes.y` — 1519
 - `p.years-apart.event.cortes.stamp` — Cortés Tenochtitlan'da
@@ -523,7 +523,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.years-apart.event.world-cup.t` — İlk futbol Dünya Kupası başlıyor
 - `p.years-apart.event.world-cup.y` — 1930
 - `p.years-apart.event.world-cup.stamp` — İlk Dünya Kupası
-- `p.years-apart.event.first-fleet.t` — İlk Filo Sydney Koyu'na varıyor
+- `p.years-apart.event.first-fleet.t` — İlk Filo Sidney Koyu'na varıyor
 - `p.years-apart.event.first-fleet.y` — 1788
 - `p.years-apart.event.first-fleet.stamp` — İlk Filo
 - `p.years-apart.event.india.t` — Hindistan bağımsız oluyor
@@ -532,24 +532,24 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.years-apart.event.east-india.t` — Doğu Hindistan Şirketi kraliyet iznini alıyor
 - `p.years-apart.event.east-india.y` — 1600
 - `p.years-apart.event.east-india.stamp` — Doğu Hindistan Şirketi
-- `p.years-apart.event.dna.t` — DNA'nın çift sarmalı yayımlanıyor
+- `p.years-apart.event.dna.t` — DNA'nın çift sarmal yapısı yayımlanıyor
 - `p.years-apart.event.dna.y` — 1953
 - `p.years-apart.event.dna.stamp` — Çift sarmal
 - `p.years-apart.event.eiffel.t` — Eyfel Kulesi tamamlanıyor
 - `p.years-apart.event.eiffel.y` — 1889
 - `p.years-apart.event.eiffel.stamp` — Eyfel Kulesi
-- `p.years-apart.event.everest.t` — Hillary ve Tenzing Everest'in tepesine ulaşıyor
+- `p.years-apart.event.everest.t` — Hillary ve Tenzing Everest'in zirvesine ulaşıyor
 - `p.years-apart.event.everest.y` — 1953
-- `p.years-apart.event.everest.stamp` — Everest'in tepesi
+- `p.years-apart.event.everest.stamp` — Everest'in zirvesi
 - `p.years-apart.event.amundsen.t` — Amundsen Güney Kutbu'na ulaşıyor
 - `p.years-apart.event.amundsen.y` — 1911
 - `p.years-apart.event.amundsen.stamp` — Güney Kutbu
-- `p.years-apart.event.opera-house.t` — Sydney Opera Binası resmen açılıyor
+- `p.years-apart.event.opera-house.t` — Sidney Opera Binası resmen açılıyor
 - `p.years-apart.event.opera-house.y` — 1973
-- `p.years-apart.event.opera-house.stamp` — Sydney Opera Binası
-- `p.years-apart.event.terracotta.t` — Çiftçiler Terracotta Ordusu'nu buluyor
+- `p.years-apart.event.opera-house.stamp` — Sidney Opera Binası
+- `p.years-apart.event.terracotta.t` — Çiftçiler Terakota Ordusu'nu buluyor
 - `p.years-apart.event.terracotta.y` — 1974
-- `p.years-apart.event.terracotta.stamp` — Terracotta Ordusu
+- `p.years-apart.event.terracotta.stamp` — Terakota Ordusu
 - `p.years-apart.event.vikings.t` — Vikingler Newfoundland'da odun kesiyor
 - `p.years-apart.event.vikings.y` — 1021
 - `p.years-apart.event.vikings.stamp` — Amerika'da Vikingler

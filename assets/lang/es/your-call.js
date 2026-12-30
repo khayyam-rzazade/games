@@ -22,7 +22,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "pov": "El apartheid ha terminado y tu partido ha ganado las primeras elecciones libres. Bajo el antiguo régimen, miles de personas fueron torturadas y asesinadas. Eres el presidente de Sudáfrica.",
   "short": "Mandela",
   "did": "El gobierno de Mandela creó la Comisión de la Verdad y la Reconciliación. Podía dar amnistía a quienes contaran toda la verdad sobre sus delitos políticos.",
-  "next": "Las audiencias fueron públicas y se transmitieron ampliamente. Más de 21 000 víctimas dieron su testimonio y más de 7000 personas pidieron amnistía.",
+  "next": "Las audiencias fueron públicas y tuvieron mucha difusión. Más de 21 000 víctimas dieron su testimonio y más de 7000 personas pidieron amnistía.",
   "stamp": "La comisión de la verdad de Sudáfrica",
   "choices": [
    "Llevar a los culpables a juicio",
@@ -53,7 +53,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "choices": [
    "Firmar la paz, por dura que sea",
    "Dejar de combatir sin firmar nada",
-   "Seguir luchando como guerra revolucionaria"
+   "Seguir luchando en una guerra revolucionaria"
   ]
  },
  "1936-abdication": {
@@ -61,7 +61,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "pov": "Quieres casarte con una estadounidense que ya se ha casado dos veces. Tu gobierno y la Iglesia dicen que no puede ser reina. Eres el rey del Reino Unido.",
   "short": "Eduardo",
   "did": "Eduardo firmó su abdicación el 10 de diciembre de 1936. Su hermano menor se convirtió en el rey Jorge VI.",
-  "next": "Su reinado había durado 327 días. Recibió el título de duque de Windsor y se casó con Wallis Simpson en Francia el 3 de junio de 1937.",
+  "next": "Su reinado había durado menos de once meses. Recibió el título de duque de Windsor y se casó con Wallis Simpson en Francia el 3 de junio de 1937.",
   "stamp": "Eduardo VIII renuncia al trono",
   "choices": [
    "Casarte con ella y hacerla reina",
@@ -73,8 +73,8 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "place": "París",
   "pov": "La fiebre amarilla está acabando con tu ejército en el Caribe, y la guerra con Gran Bretaña está cerca. Los enviados de Estados Unidos quieren comprar un solo puerto de tu enorme territorio de Luisiana: Nueva Orleans. Eres el gobernante de Francia.",
   "short": "Napoleón",
-  "did": "Napoleón ofreció a los sorprendidos enviados toda Luisiana por 15 millones de dólares. El tratado se firmó el 30 de abril de 1803.",
-  "next": "Estados Unidos ganó 828 000 millas cuadradas y casi duplicó su tamaño. Los enviados solo tenían permiso para gastar hasta 10 millones de dólares, y por mucha menos tierra.",
+  "did": "Napoleón ofreció a los sorprendidos enviados toda Luisiana, y acordaron un precio de 15 millones de dólares. El tratado se firmó el 30 de abril de 1803.",
+  "next": "Estados Unidos ganó 2,1 millones de kilómetros cuadrados y casi duplicó su tamaño. Los enviados solo tenían permiso para gastar hasta 10 millones de dólares, y por mucha menos tierra.",
   "stamp": "Napoleón vende Luisiana",
   "choices": [
    "Negarte y conservar el territorio",
@@ -103,8 +103,8 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "next": "La emergencia duró 21 meses, y unas 110 000 personas fueron arrestadas. En enero de 1977 convocó elecciones y las perdió.",
   "stamp": "La Emergencia en la India",
   "choices": [
-   "Dimitir",
-   "Seguir en el cargo y recurrir la sentencia",
+   "Renunciar",
+   "Seguir en el cargo y apelar la sentencia",
    "Declarar el estado de emergencia"
   ]
  },
@@ -123,14 +123,14 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "1948-costa-rica-army": {
   "place": "San José",
-  "pov": "Lideraste un levantamiento y ganaste una guerra civil que duró dos meses. Ahora presides la junta de gobierno y debes decidir qué hacer con el ejército. Eres el líder de Costa Rica.",
+  "pov": "Lideraste un levantamiento y ganaste una guerra civil de seis semanas. Ahora presides la junta de gobierno y debes decidir qué hacer con el ejército. Eres el líder de Costa Rica.",
   "short": "Figueres",
   "did": "El 1 de diciembre de 1948 Figueres abolió el ejército. En una ceremonia en San José, rompió un muro con un mazo, como gesto simbólico.",
   "next": "La prohibición se incluyó en la Constitución en 1949, el año en que Figueres entregó el poder al presidente electo. Costa Rica sigue sin tener un ejército permanente.",
   "stamp": "Costa Rica elimina su ejército",
   "choices": [
    "Abolir el ejército",
-   "Mantener el ejército bajo oficiales leales",
+   "Mantener el ejército con oficiales leales",
    "Reducir el ejército y recortar su presupuesto"
   ]
  },
@@ -139,7 +139,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "pov": "A tu país le queda moneda extranjera para unas tres semanas de importaciones y está a pocas semanas de no poder pagar sus deudas. Acabas de asumir el cargo. Eres el primer ministro de la India.",
   "short": "Rao",
   "did": "Rao nombró ministro de Finanzas a Manmohan Singh. En julio de 1991 devaluaron la rupia dos veces en tres días y pusieron fin a las licencias industriales en todos los sectores salvo 18.",
-  "next": "Singh presentó su primer presupuesto el 24 de julio de 1991. La economía de la India, de 266 000 millones de dólares en 1991, ha crecido desde entonces hasta más de 4 billones.",
+  "next": "Singh presentó su primer presupuesto el 24 de julio de 1991. La economía de la India, de 266 000 millones de dólares en 1991, ha crecido desde entonces hasta unos 4 billones.",
   "stamp": "La India abre su economía",
   "choices": [
    "Recortar importaciones y mantener controles",
@@ -164,7 +164,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "place": "Etiopía",
   "pov": "Una potencia europea afirma que un tratado que firmaste convierte a tu país en su protectorado. Tu propio ejemplar, escrito en tu propia lengua, no dice nada de eso. Eres el emperador de Etiopía.",
   "short": "Menelik",
-  "did": "Menelik rechazó esa afirmación y en 1893 declaró anulado todo el tratado. Fuerzas italianas avanzaron hacia Etiopía y el 1 de marzo de 1896 su ejército las derrotó en Adua.",
+  "did": "Menelik rechazó esa afirmación y en 1893 declaró anulado todo el tratado. Fuerzas italianas entraron en Etiopía, y el 1 de marzo de 1896 el ejército de Menelik las derrotó en Adua.",
   "next": "En octubre de 1896 Italia firmó el Tratado de Adís Abeba y reconoció la independencia de Etiopía. Etiopía siguió siendo uno de los pocos países independientes de África.",
   "stamp": "Etiopía rechaza el dominio italiano",
   "choices": [
@@ -188,7 +188,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "1971-gold": {
   "place": "Washington",
-  "pov": "Gobiernos extranjeros tienen más dólares de los que tú tienes en oro, y pueden cambiar esos dólares por oro a un precio fijo. Cada vez más gobiernos piden ese cambio. Eres el presidente de Estados Unidos.",
+  "pov": "Gobiernos extranjeros tienen más dólares de los que tu oro puede cubrir, y pueden cambiar esos dólares por oro a un precio fijo. Cada vez más gobiernos piden ese cambio. Eres el presidente de Estados Unidos.",
   "short": "Nixon",
   "did": "El 15 de agosto de 1971 Nixon anunció que los dólares ya no se podrían convertir en oro. También congeló los sueldos y los precios durante 90 días.",
   "next": "Un acuerdo unos meses después intentó mantener fijos los tipos de cambio, pero el sistema acabó pronto. En 1973 las principales monedas ya flotaban frente al dólar.",
@@ -216,18 +216,18 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "place": "Singapur",
   "pov": "La gente pega chicles usados en los botones de los ascensores, en las cerraduras y en los sensores de las puertas de los trenes, lo que interrumpe el servicio. Limpiarlos sale muy caro. Eres el primer ministro de Singapur.",
   "short": "Goh",
-  "did": "En enero de 1992 Goh decidió prohibir los chicles. Vender chicles pasó a ser una infracción, con multas de hasta 2000 dólares de Singapur.",
+  "did": "En enero de 1992 Goh prohibió los chicles. Vender chicles pasó a ser una infracción, con multas de hasta 2000 dólares de Singapur.",
   "next": "La prohibición de la venta sigue vigente. Desde 2004 hay una excepción para los chicles dentales y de nicotina, que venden los farmacéuticos.",
   "stamp": "Singapur prohíbe los chicles",
   "choices": [
    "Prohibir la venta de chicles",
    "Multar a quienes tiran basura",
-   "Lanzar una campaña de educación pública"
+   "Hacer una campaña para educar a la gente"
   ]
  },
  "1956-suez": {
   "place": "El Cairo",
-  "pov": "Estados Unidos acaba de retirar su dinero para tu gran presa. Una empresa británica y francesa es dueña del canal que cruza tu país y lo administra. Eres el presidente de Egipto.",
+  "pov": "Estados Unidos acaba de retirar su oferta de ayudarte a pagar tu gran presa. Una empresa británica y francesa es dueña del canal que cruza tu país y lo administra. Eres el presidente de Egipto.",
   "short": "Nasser",
   "did": "El 26 de julio de 1956 Nasser anunció la nacionalización de la Compañía del Canal de Suez. Una semana antes, Estados Unidos había retirado su ayuda para la presa.",
   "next": "Israel, Gran Bretaña y Francia invadieron Egipto ese otoño, pero se retiraron bajo una fuerte presión. El canal siguió siendo egipcio, y la crisis reforzó la posición de Nasser.",
@@ -242,7 +242,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "place": "Roma",
   "pov": "El calendario se ha desfasado diez días respecto al Sol, y la fecha de la Pascua se va corriendo con él. Tus expertos no se ponen de acuerdo sobre cómo quitar esos diez días. Eres el papa.",
   "short": "Gregorio XIII",
-  "did": "Gregorio XIII ordenó quitar diez días de una sola vez. Donde se adoptó su calendario, al jueves 4 de octubre de 1582 le siguió el viernes 15 de octubre.",
+  "did": "Gregorio XIII ordenó quitar diez días de una sola vez. Donde le obedecieron enseguida, al jueves 4 de octubre de 1582 le siguió el viernes 15 de octubre.",
   "next": "España, Portugal, Italia y Polonia hicieron el cambio en 1582. Gran Bretaña esperó hasta 1752, Rusia hasta 1918 y Grecia hasta 1923.",
   "stamp": "Diez días desaparecen en octubre",
   "choices": [
@@ -253,10 +253,10 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "1980-olympics": {
   "place": "Washington",
-  "pov": "La Unión Soviética ha invadido Afganistán e ignora tu exigencia de retirarse. Dentro de unos meses será la anfitriona de los Juegos Olímpicos de Verano, en Moscú. Eres el presidente de Estados Unidos.",
+  "pov": "La Unión Soviética ha invadido Afganistán e ignora tu exigencia de que se retire. Dentro de unos meses será la anfitriona de los Juegos Olímpicos de Verano, en Moscú. Eres el presidente de Estados Unidos.",
   "short": "Carter",
-  "did": "Carter fijó el 20 de febrero de 1980 como plazo para que los soviéticos se retiraran. Al pasar la fecha, el 21 de marzo anunció que Estados Unidos boicotearía los Juegos.",
-  "next": "Más de 60 países se sumaron al boicot, pero Gran Bretaña y Francia no lo hicieron. Después, la Unión Soviética y sus aliados no participaron en los Juegos de 1984 en Los Ángeles.",
+  "did": "Carter fijó el 20 de febrero de 1980 como plazo para que los soviéticos se retiraran. Vencido el plazo, el 21 de marzo anunció que Estados Unidos boicotearía los Juegos.",
+  "next": "Más de 60 países se sumaron al boicot, pero Gran Bretaña y Francia no lo hicieron. Después, la Unión Soviética y la mayoría de sus aliados no participaron en los Juegos de 1984 en Los Ángeles.",
   "stamp": "El boicot a los Juegos de Moscú",
   "choices": [
    "Mantener a tu equipo fuera de los Juegos",
@@ -266,9 +266,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "1990-de-klerk": {
   "place": "Ciudad del Cabo",
-  "pov": "La violencia crece y tu país corre el riesgo de una guerra civil racial. El principal movimiento de liberación está prohibido y su líder está en la cárcel desde 1963. Eres el presidente de Sudáfrica.",
+  "pov": "La violencia crece y tu país corre el riesgo de una guerra civil racial. El principal movimiento de liberación está prohibido y su líder está en la cárcel desde 1962. Eres el presidente de Sudáfrica.",
   "short": "De Klerk",
-  "did": "El 2 de febrero de 1990 De Klerk anunció ante el Parlamento que el Congreso Nacional Africano (ANC) y otros partidos prohibidos serían legalizados. Nelson Mandela salió en libertad una semana después.",
+  "did": "El 2 de febrero de 1990 De Klerk anunció ante el Parlamento que el Congreso Nacional Africano (ANC) y otros partidos prohibidos serían legalizados. Nelson Mandela salió en libertad nueve días después.",
   "next": "Los dos recibieron juntos el Premio Nobel de la Paz en 1993. En 1994 el ANC ganó las primeras elecciones abiertas a todos, y Mandela fue presidente, con De Klerk como uno de sus vicepresidentes.",
   "stamp": "De Klerk libera a Mandela",
   "choices": [
@@ -279,7 +279,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "1905-norway-king": {
   "place": "Copenhague",
-  "pov": "Noruega acaba de dejar su unión con Suecia, y su gobierno te ofrece la corona. Pero los noruegos todavía discuten si quieren un rey. Eres el príncipe danés que han elegido.",
+  "pov": "Noruega acaba de romper su unión con Suecia, y su gobierno te ofrece la corona. Pero los noruegos todavía discuten si quieren un rey. Eres el príncipe danés que han elegido.",
   "short": "Carlos",
   "did": "El príncipe Carlos dijo que solo aceptaría si los noruegos lo aprobaban en un referéndum. En noviembre de 1905, el 79 % votó a favor de una monarquía.",
   "next": "El Parlamento lo eligió rey el 18 de noviembre de 1905, y él adoptó el antiguo nombre nórdico de Haakon. Reinó como Haakon VII hasta su muerte en 1957.",
@@ -292,7 +292,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "1948-berlin-airlift": {
   "place": "Washington",
-  "pov": "Las fuerzas soviéticas han cortado todas las carreteras, vías de tren y canales que llevan a Berlín Occidental, muy adentro de su zona. Sus habitantes dependen de ti para tener comida y carbón. Eres el presidente de Estados Unidos.",
+  "pov": "Las fuerzas soviéticas han cortado todas las carreteras, vías de tren y canales que llevan a Berlín Occidental, muy dentro de su zona. Sus habitantes dependen de ti para tener comida y carbón. Eres el presidente de Estados Unidos.",
   "short": "Truman",
   "did": "El gobierno de Truman decidió quedarse y abastecer Berlín Occidental por aire. El puente aéreo empezó el 26 de junio de 1948.",
   "next": "Cuando terminó, los aviones habían hecho 278 228 vuelos y habían llevado más de 2,3 millones de toneladas. La Unión Soviética levantó el bloqueo en mayo de 1949.",
@@ -305,7 +305,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "1698-beard-tax": {
   "place": "Moscú",
-  "pov": "Acabas de volver de una gran embajada en el extranjero y quieres modernizar tu país. Tus nobles llevan barba, como esperan la tradición y la Iglesia. Eres el zar de Rusia.",
+  "pov": "Acabas de volver de un gran viaje diplomático por el extranjero y quieres modernizar tu país. Tus nobles llevan barba, como esperan la tradición y la Iglesia. Eres el zar de Rusia.",
   "short": "Pedro el Grande",
   "did": "En 1698 Pedro creó un impuesto a la barba, y los hombres que lo pagaban tenían que llevar una ficha. Además, él mismo afeitó la barba de algunos de sus invitados.",
   "next": "Los comerciantes ricos pagaban hasta 100 rublos al año. Muchos se resistieron, y el impuesto duró hasta que Catalina la Grande lo abolió en 1772.",
@@ -318,10 +318,10 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "1957-little-rock": {
   "place": "Washington",
-  "pov": "El gobernador de Arkansas usó la Guardia Nacional para impedir que nueve estudiantes negros entraran en una escuela secundaria para blancos. Ahora una multitud de 400 personas los amenaza en la escuela. Eres el presidente de Estados Unidos.",
+  "pov": "El gobernador de Arkansas usó la Guardia Nacional para impedir que nueve estudiantes negros entraran en una escuela secundaria para blancos. Ahora una multitud de más de 1000 personas los amenaza en la escuela. Eres el presidente de Estados Unidos.",
   "short": "Eisenhower",
   "did": "Eisenhower puso a la Guardia Nacional de Arkansas bajo mando federal y envió al ejército. El 25 de septiembre de 1957 los nueve entraron en la escuela, escoltados por la 101.ª División Aerotransportada.",
-  "next": "Las tropas se quedaron todo el año, y en mayo de 1958 Ernest Green se convirtió en el primer graduado negro de la escuela. Ese septiembre el gobernador cerró las escuelas secundarias de Little Rock antes que integrarlas.",
+  "next": "Las tropas se quedaron todo el año, y en mayo de 1958 Ernest Green se convirtió en el primer graduado negro de la escuela. En septiembre el gobernador cerró las secundarias de Little Rock para que no estudiaran juntos blancos y negros.",
   "stamp": "Tropas a Little Rock",
   "choices": [
    "Enviar tropas federales a la escuela",
@@ -331,10 +331,10 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "1977-sadat": {
   "place": "El Cairo",
-  "pov": "Israel ocupa la península del Sinaí, en tu país, desde 1967. En 1973 fuiste a la guerra para recuperarla. Ahora quieres la paz, y la tierra. Eres el presidente de Egipto.",
+  "pov": "Israel ocupa la península del Sinaí, en tu país, desde 1967. En 1973 fuiste a la guerra para recuperarla. Ahora quieres la paz, y tu territorio. Eres el presidente de Egipto.",
   "short": "Sadat",
-  "did": "Sadat voló a Israel, el primer líder árabe en hacer una visita oficial. El 20 de noviembre de 1977 habló ante la Knéset en Jerusalén y propuso la paz.",
-  "next": "Egipto e Israel firmaron un tratado de paz en 1979, y Sadat y Begin recibieron el Premio Nobel de la Paz. En 1981 Sadat fue asesinado durante un desfile en El Cairo.",
+  "did": "Sadat voló a Israel: fue el primer líder árabe en visitarlo oficialmente. El 20 de noviembre de 1977 habló ante la Knéset en Jerusalén y propuso la paz.",
+  "next": "Sadat y Begin, el primer ministro de Israel, ganaron el Premio Nobel de la Paz de 1978, y en 1979 llegó el tratado de paz. En 1981 Sadat fue asesinado durante un desfile en El Cairo.",
   "stamp": "Sadat viaja a Jerusalén",
   "choices": [
    "Ir a Jerusalén y hablar ante Israel",
@@ -357,7 +357,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "1973-carfree": {
   "place": "La Haya",
-  "pov": "Los países productores de petróleo boicotean a tu país porque apoyó a Israel en la guerra de Yom Kipur. Debes reducir el uso de petróleo con rapidez. Eres el primer ministro de los Países Bajos.",
+  "pov": "Los países árabes productores de petróleo boicotean a tu país porque apoyó a Israel en la guerra de Yom Kipur. Debes reducir el uso de petróleo con rapidez. Eres el primer ministro de los Países Bajos.",
   "short": "Den Uyl",
   "did": "El gobierno de Den Uyl prohibió conducir los domingos y racionó el combustible. Solo podían conducir los trabajadores esenciales, los médicos y los servicios de emergencia.",
   "next": "En las autopistas vacías la gente iba en bicicleta, montaba a caballo e incluso hacía picnics. En la televisión Den Uyl dijo que las cosas nunca volverían a ser como antes.",
@@ -370,14 +370,14 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "1930-salt": {
   "place": "Ahmedabad",
-  "pov": "Planeas una desobediencia civil contra el dominio británico y debes elegir el primer objetivo. Un colega quiere un boicot a los impuestos sobre la tierra. La ley británica prohíbe a los indios recoger o vender sal. Eres el líder del movimiento.",
+  "pov": "Planeas una campaña de desobediencia civil contra el dominio británico y debes elegir el primer objetivo. Un colega quiere un boicot a los impuestos sobre la tierra. La ley británica prohíbe a los indios recoger o vender sal. Eres el líder del movimiento.",
   "short": "Gandhi",
-  "did": "Gandhi salió el 12 de marzo de 1930 con 78 seguidores y caminó 240 millas hasta el mar, en Dandi. El 6 de abril rompió allí la ley de la sal.",
-  "next": "Millones de personas rompieron las leyes de la sal, y más de 60 000 fueron arrestadas. Gandhi fue encarcelado en mayo, pero en 1931 negoció con el virrey.",
+  "did": "Gandhi salió el 12 de marzo de 1930 con 78 seguidores y caminó unos 385 km hasta el mar, en Dandi. El 6 de abril desobedeció allí la ley de la sal.",
+  "next": "Millones de personas desobedecieron las leyes de la sal, y más de 60 000 fueron arrestadas. Gandhi fue encarcelado en mayo, pero en 1931 negoció con el virrey.",
   "stamp": "La marcha de la sal de Gandhi",
   "choices": [
    "Negarte a pagar el impuesto sobre la tierra",
-   "Romper la ley de la sal en público",
+   "Desobedecer la ley de la sal en público",
    "Hablar primero con el virrey"
   ]
  },
@@ -385,7 +385,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "place": "Annapolis",
   "pov": "Llevas ocho años lejos de casa al mando del ejército, y la primavera pasada acabaste con la conspiración de Newburgh. La guerra ha terminado. Eres el comandante en jefe del Ejército Continental.",
   "short": "Washington",
-  "did": "El 23 de diciembre de 1783 Washington devolvió su cargo al Congreso en Annapolis. Al día siguiente estaba en casa, en Mount Vernon, en su primera Navidad en ocho años.",
+  "did": "El 23 de diciembre de 1783 Washington entregó su cargo al Congreso en Annapolis. Al día siguiente ya estaba en Mount Vernon para pasar en casa su primera Navidad en ocho años.",
   "next": "Se dice que el rey Jorge III comentó que, si hacía eso, sería el hombre más grande del mundo. Más tarde Washington fue elegido por unanimidad primer presidente.",
   "stamp": "Washington vuelve a casa",
   "choices": [
@@ -424,7 +424,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "place": "París",
   "pov": "Cinco años después de la Segunda Guerra Mundial, Francia debe decidir cómo convivir con Alemania Occidental. El carbón y el acero son los materiales más importantes para fabricar armas. Eres el ministro de Asuntos Exteriores de Francia.",
   "short": "Schuman",
-  "did": "El 9 de mayo de 1950 Schuman propuso poner la producción francesa y alemana occidental de carbón y acero bajo una sola autoridad. Había preparado el plan con Jean Monnet.",
+  "did": "El 9 de mayo de 1950 Schuman propuso poner la producción de carbón y acero de Francia y Alemania Occidental bajo una sola autoridad. Había preparado el plan con Jean Monnet.",
   "next": "La idea era que un país sin control sobre el carbón y el acero no podía hacer una guerra. En 1951 seis países firmaron el tratado que lo puso en práctica.",
   "stamp": "Europa une el carbón y el acero",
   "choices": [
@@ -435,13 +435,13 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "1986-marcos": {
   "place": "Manila",
-  "pov": "Te declararon ganador de unas elecciones anticipadas manchadas por el fraude. Dos altos cargos han desertado, y más de dos millones de personas protestan en Manila. Eres el presidente de Filipinas.",
+  "pov": "Te declararon ganador de unas elecciones anticipadas manchadas por el fraude. Dos altos funcionarios han desertado, y más de dos millones de personas protestan en Manila. Eres el presidente de Filipinas.",
   "short": "Marcos",
-  "did": "«Mi orden es no atacar», dijo Marcos. Hacia la medianoche del 25 de febrero de 1986 su familia salió del palacio en un helicóptero de Estados Unidos.",
-  "next": "Un senador estadounidense le había aconsejado «cortar, y cortar limpiamente». Marcos llegó a Hawái el 26 de febrero.",
+  "did": "«Mi orden es no atacar», dijo Marcos. La noche del 25 de febrero de 1986 él y su familia salieron del palacio en un helicóptero de Estados Unidos.",
+  "next": "Un senador estadounidense le había aconsejado «cortar por lo sano». Marcos llegó a Hawái el 26 de febrero.",
   "stamp": "El poder del pueblo en Manila",
   "choices": [
-   "Ordenar a las tropas que los despejen",
+   "Ordenar a las tropas que los dispersen",
    "No disparar y salir del país",
    "No disparar y quedarte en el palacio"
   ]
@@ -451,7 +451,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "pov": "Unos 3,5 millones de personas, una quinta parte de tu población, se han ido al Oeste, y en Berlín la frontera sigue abierta. Eres el líder de Alemania Oriental.",
   "short": "Ulbricht",
   "did": "El 13 de agosto de 1961 los berlineses despertaron y vieron que, por orden de Ulbricht, durante la noche había aparecido una valla de alambre de púas. Después se convirtió en el Muro de Berlín.",
-  "next": "Solo dos meses antes había dicho que nadie tenía intención de construir un muro. Estuvo en pie hasta el 9 de noviembre de 1989.",
+  "next": "Solo dos meses antes había dicho que nadie tenía intención de construir un muro. El muro estuvo en pie hasta el 9 de noviembre de 1989.",
   "stamp": "Se levanta el Muro de Berlín",
   "choices": [
    "Cerrar la frontera con una barrera",
@@ -465,7 +465,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "short": "Lincoln",
   "did": "El 6 de abril de 1861 Lincoln anunció que enviaría al fuerte solo provisiones. No irían hombres, armas ni municiones, a menos que el intento encontrara resistencia.",
   "next": "Los cañones confederados abrieron fuego a las 4:30 de la mañana del 12 de abril, y el fuerte se rindió al día siguiente. Entonces Lincoln pidió 75 000 voluntarios.",
-  "stamp": "Lincoln abastece el Fuerte Sumter",
+  "stamp": "Lincoln envía comida a Fort Sumter",
   "choices": [
    "Retirar la guarnición",
    "Enviar buques de guerra y refuerzos",
@@ -474,7 +474,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "1922-rome": {
   "place": "Roma",
-  "pov": "Miles de fascistas armados marchan sobre tu capital y exigen que su líder sea nombrado primer ministro. Tu gobierno te pide que firmes el estado de sitio. Eres el rey de Italia.",
+  "pov": "Miles de fascistas armados marchan sobre tu capital y exigen que su líder sea nombrado primer ministro. Tu gobierno te pide que firmes el decreto de estado de sitio. Eres el rey de Italia.",
   "short": "Víctor Manuel",
   "did": "Víctor Manuel se negó a firmar la orden. El 30 de octubre de 1922 nombró primer ministro a Mussolini.",
   "next": "En un discurso del 3 de enero de 1925, Mussolini asumió la responsabilidad del asesinato de un líder socialista. Ese discurso se considera el comienzo de su dictadura.",
@@ -487,14 +487,14 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "1998-malaysia": {
   "place": "Kuala Lumpur",
-  "pov": "Los especuladores han hecho caer en picado tu moneda, el dinero extranjero ha huido y tu bolsa ha perdido más de tres cuartas partes de su valor. El FMI tiene sus propias recomendaciones. Eres el primer ministro de Malasia.",
+  "pov": "Los especuladores han hundido tu moneda, el dinero extranjero ha huido y tu bolsa ha perdido más de tres cuartas partes de su valor. El FMI tiene sus propias recomendaciones. Eres el primer ministro de Malasia.",
   "short": "Mahathir",
   "did": "Mahathir desafió al FMI. En septiembre de 1998 fijó el ringgit en 3,80 por dólar estadounidense, prohibió operar con él en el extranjero e introdujo controles de capital.",
   "next": "Ese mismo mes destituyó a su ministro de Finanzas, Anwar Ibrahim. Malasia salió de la crisis más rápido que sus vecinos del Sudeste Asiático.",
   "stamp": "Los controles de capital de Malasia",
   "choices": [
    "Seguir las recomendaciones del FMI",
-   "Fijar la moneda y controlar los capitales",
+   "Fijar el cambio y controlar los capitales",
    "Dejar flotar la moneda y esperar"
   ]
  },
@@ -502,7 +502,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "place": "Río de Janeiro",
   "pov": "La Constitución de Brasil de 1891 decía que la capital debía trasladarse de Río de Janeiro a un lugar cercano al centro del país. Nunca se hizo. Eres el nuevo presidente de Brasil.",
   "short": "Kubitschek",
-  "did": "Cumpliendo una promesa de campaña, Kubitschek empezó a construir Brasilia al asumir el cargo en enero de 1956. Se construyó en 41 meses y se inauguró el 21 de abril de 1960.",
+  "did": "Cumpliendo una promesa de campaña, Kubitschek puso en marcha el proyecto al asumir el cargo en 1956. Brasilia se construyó en 41 meses y se inauguró el 21 de abril de 1960.",
   "next": "Lúcio Costa planificó la ciudad y Oscar Niemeyer diseñó la mayoría de sus edificios públicos. Brasilia fue declarada Patrimonio de la Humanidad en 1987.",
   "stamp": "Brasil construye Brasilia",
   "choices": [
@@ -512,7 +512,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   ]
  },
  "1215-magna-carta": {
-  "place": "Runnymede",
+  "place": "Inglaterra",
   "pov": "Un grupo de tus barones se ha rebelado. Dicen que gobiernas a tu antojo, cometes delitos e impones castigos enormes e injustos, y han presentado sus exigencias. Eres el rey de Inglaterra.",
   "short": "Juan sin Tierra",
   "did": "El 15 de junio de 1215 Juan se reunió con los barones en Runnymede, a orillas del Támesis, y selló su acuerdo. Pasó a conocerse como la Carta Magna.",
@@ -532,7 +532,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "next": "El sindicato perdió su reconocimiento oficial en octubre. Más tarde, grandes empresas privadas siguieron su ejemplo y contrataron reemplazos para los huelguistas.",
   "stamp": "Reagan despide a los controladores",
   "choices": [
-   "Despedir a los huelguistas que sigan sin volver",
+   "Despedir a los huelguistas que no vuelvan",
    "Subirles el sueldo para acabar con la huelga",
    "Dejar que se encarguen los tribunales"
   ]
@@ -579,10 +579,10 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "1951-iran-oil": {
   "place": "Teherán",
-  "pov": "Una compañía británica tiene el derecho exclusivo sobre el petróleo de Irán, y desde 1914 el gobierno británico es dueño de la mayor parte de ella. Eres un miembro destacado del Parlamento de Irán.",
+  "pov": "Una compañía británica tiene el derecho exclusivo sobre el petróleo de Irán, y desde 1914 el gobierno británico es dueño de la mayor parte de la compañía. Eres un miembro destacado del Parlamento de Irán.",
   "short": "Mosaddeq",
-  "did": "En marzo de 1951 Mosaddeq nacionalizó la Anglo-Iranian Oil Company y canceló su concesión. En abril el Parlamento lo nombró primer ministro.",
-  "next": "Gran Bretaña bloqueó el petróleo de Irán, y la producción casi se detuvo. En agosto de 1953 un golpe de Estado apoyado por la CIA lo derrocó, y murió bajo arresto domiciliario en 1967.",
+  "did": "En marzo de 1951 Mosaddeq logró que el Parlamento nacionalizara la Anglo-Iranian Oil Company y cancelara su concesión. En abril el Parlamento lo nombró primer ministro.",
+  "next": "Gran Bretaña bloqueó el petróleo de Irán, y la producción casi se detuvo. En agosto de 1953 un golpe de Estado apoyado por la CIA derrocó a Mosaddeq, y este murió bajo arresto domiciliario en 1967.",
   "stamp": "Irán nacionaliza su petróleo",
   "choices": [
    "Nacionalizar la compañía petrolera",
@@ -598,7 +598,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "next": "Thabo Mbeki lo sucedió el 16 de junio de 1999. Mandela siguió trabajando a través de sus fundaciones y murió en Johannesburgo el 5 de diciembre de 2013.",
   "stamp": "Mandela deja la presidencia",
   "choices": [
-   "Presentarte a un segundo mandato",
+   "Buscar un segundo mandato",
    "Cambiar las reglas y seguir",
    "Dejar el cargo después de un mandato"
   ]
@@ -608,7 +608,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "pov": "Tres semanas después de que tu ejército derribara un avión de pasajeros coreano, la pantalla muestra «LANZAMIENTO»: los satélites informan de un misil estadounidense y, después, de otros cuatro. Eres el oficial de guardia del centro soviético de alerta temprana.",
   "short": "Petrov",
   "did": "Petrov informó de que la alerta era una falsa alarma. Le habían enseñado que un ataque estadounidense incluiría cientos de misiles, y el radar terrestre no mostraba nada.",
-  "next": "Tenía razón: la luz del sol sobre nubes altas había engañado a los satélites. Petrov no recibió ninguna recompensa, y en 2013 le dieron el Premio de la Paz de Dresde.",
+  "next": "Tenía razón: la luz del sol sobre nubes altas había engañado a los satélites. Petrov no recibió entonces ninguna recompensa, pero en 2013 le dieron el Premio de la Paz de Dresde.",
   "stamp": "La falsa alarma de Petrov",
   "choices": [
    "Informar de un ataque nuclear",
@@ -634,17 +634,17 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "pov": "Llevas 15 años gobernando. En un plebiscito sobre si te quedabas ocho años más, ganó el No. Un proyecto de decreto te daría poderes de emergencia. Eres el gobernante militar de Chile.",
   "short": "Pinochet",
   "did": "Se dice que Pinochet pensó en quedarse, pero el comandante de la fuerza aérea reconoció que había ganado el No y rechazó de plano el decreto. Sin el respaldo de la junta, Pinochet aceptó el resultado.",
-  "next": "Patricio Aylwin ganó las elecciones de diciembre de 1989 y asumió el cargo el 11 de marzo de 1990. Pinochet siguió al frente del ejército hasta 1998, cuando fue arrestado en Londres.",
+  "next": "Patricio Aylwin ganó las elecciones de diciembre de 1989 y asumió el cargo el 11 de marzo de 1990. Pinochet siguió al frente del ejército hasta marzo de 1998; en octubre fue arrestado en Londres.",
   "stamp": "Chile vota No",
   "choices": [
    "Aceptar el resultado",
    "Usar los poderes de emergencia para quedarte",
-   "Convocar una nueva votación al año siguiente"
+   "Convocar otra votación el año que viene"
   ]
  },
  "1914-belgium": {
   "place": "Bruselas",
-  "pov": "Alemania exige paso libre para sus ejércitos por tu país neutral para atacar Francia. Si aceptas, promete dejarlo todo como estaba al terminar la guerra. Eres el rey de los belgas.",
+  "pov": "Alemania exige paso libre para sus ejércitos por tu país neutral para atacar Francia. Si aceptas, promete que, tras la guerra, lo dejará todo como estaba. Eres el rey de los belgas.",
   "short": "Alberto",
   "did": "El 3 de agosto de 1914 el gobierno de Alberto se negó, y calificó la amenaza de violación flagrante del derecho internacional. Al día siguiente las tropas alemanas invadieron el país.",
   "next": "La invasión hizo que Gran Bretaña entrara en la guerra. Para noviembre de 1914, la mayor parte de Bélgica estaba bajo ocupación alemana.",
@@ -672,8 +672,8 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "place": "Pekín",
   "pov": "Millones de tus súbditos son adictos al opio que venden comerciantes británicos. Algunos funcionarios dicen que deberías cobrar impuestos a ese comercio y sacarle provecho. Eres el emperador de China.",
   "short": "Daoguang",
-  "did": "Daoguang decidió detener el comercio y envió a Lin Zexu a Cantón. Lin confiscó unas 20 000 cajas a los comerciantes británicos y, desde el 3 de junio de 1839, las destruyó.",
-  "next": "Gran Bretaña usó lo hecho por Lin como motivo para la guerra. La Primera Guerra del Opio duró hasta 1842 y obligó a China a abrirse al comercio exterior.",
+  "did": "Daoguang decidió detener el comercio y envió a Lin Zexu a Cantón. Lin confiscó unas 20 000 cajas a los comerciantes británicos y, a partir del 3 de junio de 1839, las destruyó.",
+  "next": "Gran Bretaña usó lo que hizo Lin como motivo para la guerra. La Primera Guerra del Opio duró hasta 1842 y obligó a China a abrirse al comercio exterior.",
   "stamp": "China destruye el opio",
   "choices": [
    "Legalizar el comercio de opio y cobrarle impuestos",
@@ -711,7 +711,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "place": "San Petersburgo",
   "pov": "La derrota en la guerra de Crimea ha mostrado lo débil que es tu país. Más de 20 millones de tus súbditos son siervos, que no son libres. Eres el emperador de Rusia.",
   "short": "Alejandro II",
-  "did": "El 3 de marzo de 1861 Alejandro liberó a los siervos mediante un manifiesto. Dijo que era mejor que la libertad llegara desde arriba que esperar a que viniera desde abajo.",
+  "did": "El 3 de marzo de 1861 Alejandro liberó a los siervos mediante un manifiesto. Ya en 1856 había dicho que era mejor acabar con la servidumbre desde arriba que esperar a que acabara desde abajo.",
   "next": "Los campesinos tenían que pagar por sus tierras durante 49 años, y en muchos lugares hubo disturbios. En 1881 unos revolucionarios asesinaron a Alejandro.",
   "stamp": "Rusia libera a sus siervos",
   "choices": [
@@ -722,7 +722,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "1938-oil": {
   "place": "Ciudad de México",
-  "pov": "Las petroleras extranjeras se niegan a obedecer a tu Corte Suprema, que les ha ordenado subir los sueldos de sus trabajadores y mejorar sus condiciones. Dicen que eso las llevaría a la quiebra. Eres el presidente de México.",
+  "pov": "Las petroleras extranjeras se niegan a obedecer a tu Suprema Corte, que les ha ordenado subir los sueldos de sus trabajadores y mejorar sus condiciones. Dicen que eso las llevaría a la quiebra. Eres el presidente de México.",
   "short": "Cárdenas",
   "did": "El 18 de marzo de 1938 Cárdenas expropió casi todas las compañías petroleras extranjeras. Cinco días después, 200 000 personas se manifestaron en su apoyo, según la prensa.",
   "next": "En junio de 1938 creó la compañía petrolera estatal, Pemex. En 1942 México aceptó pagar a las empresas estadounidenses unos 29 millones de dólares como indemnización.",
@@ -734,7 +734,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   ]
  },
  "1077-canossa": {
-  "place": "Canossa",
+  "place": "Alemania",
   "pov": "Has roto con el papa. Él te ha excomulgado, y tus príncipes juran no reconocerte si no se levanta la excomunión en el plazo de un año. Eres el rey de Alemania.",
   "short": "Enrique",
   "did": "Enrique fue al castillo de Canossa, donde estaba el papa, y esperó tres días ante la puerta como penitente. El 28 de enero de 1077 el papa lo absolvió.",
@@ -742,7 +742,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "Enrique IV en Canossa",
   "choices": [
    "Combatir a los príncipes que te desafían",
-   "Ir al papa y pedirle perdón",
+   "Ir a ver al papa y pedirle perdón",
    "Reemplazar al papa por uno propio"
   ]
  },
@@ -761,9 +761,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "1848-denmark": {
   "place": "Copenhague",
-  "pov": "Llevas dos meses como rey y ya enfrentas peticiones de una constitución. Ahora una multitudinaria reunión en la capital exige un nuevo gobierno que incluya a los liberales. Eres el rey de Dinamarca.",
+  "pov": "Llevas dos meses como rey y ya te piden una constitución. Ahora una reunión multitudinaria en la capital exige un nuevo gobierno que incluya a los liberales. Eres el rey de Dinamarca.",
   "short": "Federico",
-  "did": "Al día siguiente Federico aceptó la exigencia, y con ella el fin del gobierno absoluto. El 5 de junio de 1849 Dinamarca se dio su primera constitución libre.",
+  "did": "El 21 de marzo de 1848 Federico aceptó la exigencia, y con ella el fin del gobierno absoluto. El 5 de junio de 1849 Dinamarca se dio su primera constitución libre.",
   "next": "La constitución creó un parlamento e hizo de Dinamarca una monarquía constitucional. Federico se convirtió en uno de sus reyes más queridos.",
   "stamp": "Dinamarca acaba con el poder absoluto",
   "choices": [
@@ -781,7 +781,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "Guinea vota no",
   "choices": [
    "Hacer campaña por el sí y seguir con Francia",
-   "Dejar que la gente vote sin consejos",
+   "Dejar votar a la gente sin recomendar nada",
    "Hacer campaña por el no y la independencia"
   ]
  },
@@ -821,15 +821,15 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "Brasil acaba con la esclavitud",
   "choices": [
    "Abolir la esclavitud de inmediato",
-   "Liberar a los esclavos poco a poco, mediante pago",
+   "Liberar a los esclavos poco a poco, pagando a los dueños",
    "Dejarlo para cuando vuelva el emperador"
   ]
  },
  "1956-speech": {
   "place": "Moscú",
-  "pov": "Bajo Stalin, ya fallecido, las purgas llevaron a la tortura y la ejecución de miembros inocentes del partido, y aun así hay un culto a su alrededor. Hoy termina el congreso de tu partido. Eres el líder del partido soviético.",
+  "pov": "En tiempos de Stalin, ya muerto, las purgas llevaron a la tortura y la ejecución de miembros inocentes del partido, y aun así a Stalin se le sigue rindiendo culto. Hoy termina el congreso de tu partido. Eres el líder del Partido Comunista soviético.",
   "short": "Jrushchov",
-  "did": "El 25 de febrero de 1956, en una sesión a puertas cerradas, Jrushchov condenó las purgas de Stalin y el culto a su persona. El discurso debía mantenerse en secreto.",
+  "did": "El 25 de febrero de 1956, en una sesión a puerta cerrada, Jrushchov condenó las purgas de Stalin y el culto a su persona. El discurso debía mantenerse en secreto.",
   "next": "Una copia llegó a Occidente y fue enviada al New York Times. Ese año estallaron protestas en Polonia y Hungría, y en Hungría intervinieron las tropas soviéticas.",
   "stamp": "Jrushchov denuncia a Stalin",
   "choices": [
@@ -840,10 +840,10 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "1854-japan": {
   "place": "Edo",
-  "pov": "Los buques de guerra estadounidenses han vuelto en busca de una respuesta: quieren puertos para abastecerse y protección para los marineros náufragos. Tus señores están divididos casi a partes iguales. Eres el jefe del consejo del shogun.",
+  "pov": "Los buques de guerra estadounidenses han vuelto en busca de una respuesta: quieren puertos para abastecerse y protección para los marineros náufragos. Tus señores feudales están divididos casi a partes iguales. Eres el jefe del consejo del shogun.",
   "short": "Abe",
   "did": "El enviado de Abe firmó la Convención de Kanagawa el 31 de marzo de 1854. Japón abrió dos puertos, Shimoda y Hakodate, pero el tratado no daba derecho a comerciar.",
-  "next": "Abe se vio obligado a renunciar en 1855. En 1858 llegó un verdadero tratado comercial con Estados Unidos, y en 1868 el emperador tomó formalmente el control de Japón.",
+  "next": "Abe dejó el puesto más alto en 1855. En 1858 llegó un verdadero tratado comercial con Estados Unidos, y en 1868 el emperador tomó formalmente el control de Japón.",
   "stamp": "Japón abre dos puertos",
   "choices": [
    "Negarte y prepararte para luchar",
@@ -855,7 +855,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "place": "Riad",
   "pov": "Egipto ha entrado en guerra con Israel, y Estados Unidos está reabasteciendo al ejército israelí. El petróleo de tu reino se vende en mercados de todo el mundo. Eres el rey de Arabia Saudita.",
   "short": "Faisal",
-  "did": "Faisal retiró el petróleo saudita de los mercados mundiales y fue la principal fuerza detrás del embargo petrolero árabe contra Estados Unidos.",
+  "did": "Faisal redujo la producción de petróleo saudita, dejó de venderlo a Estados Unidos y fue la principal fuerza detrás del embargo petrolero árabe.",
   "next": "Cuando terminó el embargo en marzo de 1974, el precio del petróleo había subido de 3 dólares el barril a casi 12. Faisal fue asesinado un año después.",
   "stamp": "El embargo petrolero árabe",
   "choices": [
@@ -866,13 +866,13 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "1812-moscow": {
   "place": "Fili",
-  "pov": "Napoleón ha ganado una sangrienta batalla en Borodinó y marcha hacia Moscú. Tus generales están divididos: luchar otra vez antes de llegar a la ciudad, o retirarse. Eres el comandante del ejército ruso.",
+  "pov": "Napoleón ha ganado una sangrienta batalla en Borodinó y marcha hacia Moscú. Tus generales están divididos: luchar otra vez a las puertas de la ciudad, o retirarse. Eres el comandante del ejército ruso.",
   "short": "Kutúzov",
   "did": "En un consejo de guerra en la aldea de Fili, el 13 de septiembre de 1812, Kutúzov decidió abandonar Moscú. Con la pérdida de Moscú, dijo, Rusia no estaba perdida.",
-  "next": "El ejército francés entró en Moscú, pero salió de ella el 19 de octubre. De unos 600 000 hombres, solo unas decenas de miles lograron escapar de Rusia para diciembre.",
+  "next": "El ejército francés entró en Moscú, pero la abandonó el 19 de octubre. De los cerca de 600 000 invasores, solo unas decenas de miles lograron escapar de Rusia para diciembre.",
   "stamp": "Kutúzov cede Moscú",
   "choices": [
-   "Librar otra batalla antes de Moscú",
+   "Librar otra batalla a las puertas de Moscú",
    "Ceder Moscú para salvar al ejército",
    "Pedir a Napoleón condiciones de paz"
   ]
@@ -881,12 +881,12 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "place": "Washington",
   "pov": "Tu predecesor renunció hace un mes por el escándalo de Watergate. Puede enfrentarse a cargos penales, y el país está profundamente dividido. Eres el presidente de Estados Unidos.",
   "short": "Ford",
-  "did": "El 8 de septiembre de 1974 Ford concedió a Richard Nixon un indulto «pleno, libre y absoluto» por cualquier delito que hubiera cometido en el cargo.",
+  "did": "El 8 de septiembre de 1974 Ford concedió a Richard Nixon un indulto «pleno, libre y absoluto» por cualquier delito que pudiera haber cometido en el cargo.",
   "next": "Su índice de aprobación bajó del 71 % al 50 %, y perdió por poco las elecciones de 1976. En 2001 recibió el Premio Perfiles del Coraje por el indulto.",
   "stamp": "Ford indulta a Nixon",
   "choices": [
    "Indultarlo después de un juicio",
-   "Dejar que los tribunales sigan su curso",
+   "Dejar que la justicia siga su curso",
    "Indultarlo por completo"
   ]
  },
@@ -905,10 +905,10 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "1985-nuclear-free": {
   "place": "Wellington",
-  "pov": "Fuiste elegido con una política de país libre de armas nucleares. Ahora tu principal aliado quiere enviar un buque de guerra, pero no quiere confirmar ni negar que tenga capacidad nuclear. Eres el primer ministro de Nueva Zelanda.",
+  "pov": "Ganaste las elecciones prometiendo un país sin armas nucleares. Ahora tu principal aliado quiere enviar un buque de guerra, pero no quiere decir si lleva armas nucleares. Eres el primer ministro de Nueva Zelanda.",
   "short": "Lange",
   "did": "El 4 de febrero de 1985 el gobierno dijo que no. Lange afirmó que la llegada del buque se vería como una rendición, fuera cual fuera la verdad sobre su armamento.",
-  "next": "Estados Unidos puso fin a su garantía de seguridad a Nueva Zelanda. En 1987 una ley declaró libres de armas nucleares el territorio y el mar de Nueva Zelanda.",
+  "next": "Estados Unidos suspendió su garantía de seguridad a Nueva Zelanda. En 1987 una ley declaró libres de armas nucleares el territorio y el mar de Nueva Zelanda.",
   "stamp": "Nueva Zelanda sin armas nucleares",
   "choices": [
    "Dejar que el buque visite el país",
@@ -933,12 +933,12 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "place": "Kaunas",
   "pov": "Refugiados judíos que huyen de la persecución se amontonan frente a tu consulado y suplican visas de tránsito. Tu ministerio en Tokio ordena dar visas solo a quienes tengan papeles para un destino final. Eres el vicecónsul de Japón en Lituania.",
   "short": "Sugihara",
-  "did": "Sugihara escribió las visas a mano de todos modos, según se dice de 18 a 20 horas al día. Del 18 de julio al 28 de agosto de 1940 emitió más de 2100 de ellas.",
-  "next": "Muchos refugiados cruzaron la Unión Soviética y viajaron en barco a Kobe, en Japón. En 1984 Yad Vashem nombró a Sugihara Justo entre las Naciones.",
+  "did": "Sugihara escribió las visas a mano de todos modos, según se dice, de 18 a 20 horas al día. Del 18 de julio al 28 de agosto de 1940 emitió más de 2100.",
+  "next": "Muchos refugiados cruzaron la Unión Soviética y viajaron en barco a Japón; muchos se quedaron un tiempo en Kobe. En 1984 Yad Vashem, en Israel, nombró a Sugihara Justo entre las Naciones.",
   "stamp": "Las visas de Sugihara",
   "choices": [
    "Seguir las normas del ministerio",
-   "Escribir visas para todos los que las pidan",
+   "Dar visas a todos los que las pidan",
    "Volver a preguntar a Tokio y esperar"
   ]
  },
@@ -946,7 +946,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "place": "Tel Aviv",
   "pov": "El mandato británico en Palestina termina en pocos días. Los estados árabes amenazan con atacar, y Estados Unidos propone una tregua en vez de la independencia inmediata. Eres el jefe de la Agencia Judía.",
   "short": "Ben Gurión",
-  "did": "El 12 de mayo de 1948 la Administración del Pueblo votó a favor de la independencia, con seis de los diez miembros presentes a favor. El 14 de mayo Ben Gurión proclamó el Estado de Israel en Tel Aviv.",
+  "did": "El 12 de mayo de 1948 la Administración del Pueblo votó por la independencia, con seis de los diez miembros presentes a favor. El 14 de mayo Ben Gurión proclamó el Estado de Israel en Tel Aviv.",
   "next": "Estados Unidos lo reconoció once minutos después de la medianoche. El 15 de mayo fuerzas de Egipto, Transjordania, Irak y Siria entraron en el antiguo mandato.",
   "stamp": "Israel declara su independencia",
   "choices": [
@@ -957,13 +957,13 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "1995-bogota-mimes": {
   "place": "Bogotá",
-  "pov": "Las calles de tu ciudad son caóticas y peligrosas, con unas 1300 muertes de tráfico al año. Sus 2000 policías de tránsito tienen fama de aceptar sobornos. Eres el nuevo alcalde de Bogotá.",
+  "pov": "Las calles de tu ciudad son caóticas y peligrosas, con unas 1300 muertes al año en accidentes de tránsito. Sus 2000 policías de tránsito tienen fama de aceptar sobornos. Eres el nuevo alcalde de Bogotá.",
   "short": "Mockus",
-  "did": "Mockus disolvió la policía de tránsito. En su lugar, 20 mimos seguían a los peatones que rompían las reglas para cruzar, y el plan fue tan popular que se capacitó a otros 400.",
-  "next": "También repartió 350 000 tarjetas con el pulgar arriba y el pulgar abajo para que los ciudadanos juzgaran la conducta de los demás. Las muertes de tráfico bajaron en más de la mitad, a unas 600 al año.",
+  "did": "Mockus disolvió la policía de tránsito. En su lugar, 20 mimos seguían a los peatones que no respetaban las reglas al cruzar, y el plan fue tan popular que se capacitó a otros 400.",
+  "next": "También repartió 350 000 tarjetas con el pulgar arriba y el pulgar abajo para que los ciudadanos juzgaran la conducta de los demás. Las muertes en accidentes de tránsito bajaron en más de la mitad, a unas 600 al año.",
   "stamp": "Los mimos del tráfico de Bogotá",
   "choices": [
-   "Cerrar la policía de tránsito y enviar mimos",
+   "Disolver la policía de tránsito y usar mimos",
    "Reentrenar a la policía y subirle el sueldo",
    "Contratar más policías y subir las multas"
   ]
@@ -996,7 +996,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "1928-alphabet": {
   "place": "Ankara",
-  "pov": "El turco se ha escrito con letras árabes durante más de 1000 años, pero estas no permiten distinguir algunas de sus vocales. Tu comisión propone pasar a las letras latinas en cinco años. Eres el presidente de Turquía.",
+  "pov": "El turco se ha escrito con letras árabes durante siglos, pero estas no muestran con claridad todas sus vocales. Tu comisión propone pasar a las letras latinas en cinco años. Eres el presidente de Turquía.",
   "short": "Atatürk",
   "did": "Atatürk consideró que cinco años eran demasiados y redujo la transición a tres meses. El nuevo alfabeto se convirtió en ley el 1 de noviembre de 1928.",
   "next": "Desde el 1 de enero de 1929 fue obligatorio en todas las comunicaciones públicas. Atatürk recorrió el país explicándolo, y la alfabetización aumentó mucho.",
@@ -1024,7 +1024,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "place": "Londres",
   "pov": "Desde hace años el papa se niega a anular tu matrimonio con Catalina de Aragón, que no te ha dado ningún hijo varón. Deseas con desesperación un heredero varón. Eres el rey de Inglaterra.",
   "short": "Enrique",
-  "did": "Enrique hizo que el Parlamento trasladara la autoridad religiosa del papa a la Corona. El 3 de noviembre de 1534 el Parlamento aprobó el Acta de Supremacía, que lo hacía jefe supremo de la Iglesia de Inglaterra.",
+  "did": "Enrique hizo que el Parlamento trasladara la autoridad religiosa del papa a la Corona. A finales de 1534 el Parlamento aprobó el Acta de Supremacía, que lo hacía jefe supremo de la Iglesia de Inglaterra.",
   "next": "La Corona se hizo con el control de la riqueza y los edificios de la antigua Iglesia. Su hija católica, María I, derogó la ley en 1554.",
   "stamp": "Enrique VIII rompe con Roma",
   "choices": [
@@ -1038,7 +1038,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "pov": "Tras un año de huelgas por sueldos sin pagar, una conferencia nacional se ha declarado soberana y ha elegido un nuevo primer ministro. Algunos de tus oficiales se oponen. Eres el presidente de Benín.",
   "short": "Kérékou",
   "did": "Kérékou lo llamó «golpe civil», pero no actuó contra la conferencia. Siguió como presidente, pero perdió la mayor parte de su poder.",
-  "next": "Perdió las elecciones con varios partidos de marzo de 1991 ante su primer ministro, Nicéphore Soglo, y dejó el cargo. En 1996 volvió a ganar la presidencia en unas elecciones libres.",
+  "next": "Perdió las elecciones multipartidistas de marzo de 1991 ante su primer ministro, Nicéphore Soglo, y dejó el cargo. En 1996 volvió a ganar la presidencia en unas elecciones libres.",
   "stamp": "La conferencia nacional de Benín",
   "choices": [
    "Enviar tropas a disolver la conferencia",
@@ -1051,7 +1051,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "pov": "Tu difunto padre envió grandes flotas del tesoro al extranjero seis veces desde 1405. Mucha gente ha abandonado sus hogares por los altos impuestos y las exigencias del Estado. Eres el nuevo emperador de China.",
   "short": "Hongxi",
   "did": "El 7 de septiembre de 1424, el día en que subió al trono, Hongxi puso fin formalmente a los largos viajes dirigidos por Zheng He.",
-  "next": "Hongxi murió en mayo de 1425. Un viaje más zarpó bajo su hijo, el emperador Xuande, y en 1433 los viajes terminaron para siempre.",
+  "next": "Hongxi murió en mayo de 1425. Hubo un viaje más en tiempos de su hijo, el emperador Xuande, y en 1433 los viajes terminaron para siempre.",
   "stamp": "Las flotas del tesoro se detienen",
   "choices": [
    "Poner fin a los viajes",
@@ -1063,8 +1063,8 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "place": "Múnich",
   "pov": "Hitler exige los Sudetes, una región de Checoslovaquia donde viven tres millones de personas, en su mayoría de origen alemán. Ha dado a Checoslovaquia un plazo: cederla o enfrentarse a la guerra. Eres el primer ministro británico.",
   "short": "Chamberlain",
-  "did": "Hacia la 1:30 de la madrugada del 30 de septiembre de 1938, Chamberlain firmó el Acuerdo de Múnich con Hitler, Mussolini y el francés Daladier, que entregaba los Sudetes a Hitler. No estaba presente ningún representante checo.",
-  "next": "De vuelta en casa lo llamó «paz para nuestro tiempo». En marzo de 1939 las tropas alemanas ocuparon el resto de Checoslovaquia.",
+  "did": "Hacia la 1:30 de la madrugada del 30 de septiembre de 1938, Chamberlain firmó con Hitler, Mussolini y el francés Daladier el Acuerdo de Múnich, que entregaba los Sudetes a Hitler. Ningún representante checo participó en las conversaciones.",
+  "next": "De vuelta en casa lo llamó «paz para nuestro tiempo». En marzo de 1939 las tropas alemanas ocuparon las tierras checas.",
   "stamp": "El Acuerdo de Múnich",
   "choices": [
    "Aceptar que Hitler se quede con esa región",
@@ -1093,7 +1093,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "next": "Sentó un precedente para trazar los estados según el idioma. En 1956 el Parlamento aprobó la Ley de Reorganización de los Estados, que preveía 14 estados y seis territorios de la Unión.",
   "stamp": "Un estado para quienes hablan telugu",
   "choices": [
-   "Mantenerte firme: ningún estado trazado por idioma",
+   "Mantenerte firme: nada de estados por idioma",
    "Aceptar un estado telugu propio",
    "Pedir primero a una comisión que lo estudie"
   ]
@@ -1142,7 +1142,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "pov": "Un plan para cerrar a los coches seis cuadras de la calle principal de tu ciudad lleva años bloqueado por los comerciantes. El jefe de obras públicas dice que se necesitan cuatro meses. Eres el alcalde de Curitiba.",
   "short": "Lerner",
   "did": "Lerner ordenó hacer la obra en 48 horas. El 20 de mayo de 1972 se cerró al tráfico de coches una parte de la calle, y la pavimentación se hizo ese fin de semana.",
-  "next": "Cuando un club de automovilistas planeó entrar en ella con coches antiguos, los trabajadores de la ciudad desplegaron papel y dieron pinturas a los niños que pasaban. En pocos días, los comerciantes querían que se ampliara la zona sin coches.",
+  "next": "Cuando un club de automovilistas planeó entrar en la calle con coches antiguos, los empleados municipales desplegaron papel y dieron pinturas a los niños que pasaban. En pocos días, los comerciantes querían que se ampliara la zona sin coches.",
   "stamp": "Curitiba, una calle para la gente",
   "choices": [
    "Esperar a que los comerciantes estén de acuerdo",
@@ -1167,7 +1167,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "place": "Timbu",
   "pov": "Tu país es estable y vive en paz. Un decreto real de 1953 te da poder absoluto, y un borrador de constitución traería la democracia parlamentaria. Eres el rey de Bután y tienes 50 años.",
   "short": "Jigme Singye",
-  "did": "En diciembre de 2005 dijo ante una multitud de 8000 personas en Trashiyangtse que el príncipe heredero asumiría el trono en 2008. «¿Por qué esperar a una revolución?», preguntó.",
+  "did": "En diciembre de 2005 el rey dijo ante una multitud de 8000 personas en Trashiyangtse que el príncipe heredero asumiría el trono en 2008. «¿Por qué esperar a una revolución?», preguntó.",
   "next": "Al final abdicó en favor de su hijo antes de lo previsto, el 9 de diciembre de 2006. Las primeras elecciones democráticas de Bután llegaron en 2008.",
   "stamp": "El rey de Bután se aparta",
   "choices": [
@@ -1191,9 +1191,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "1564-jizya": {
   "place": "Agra",
-  "pov": "Desde el siglo XI, los gobernantes musulmanes de la India cobran a los no musulmanes la yizia, un impuesto que se paga en lugar del servicio militar. En 1562 te casaste con la hija de un rajá. Eres el emperador mogol.",
+  "pov": "Desde hace siglos, los gobernantes musulmanes de la India cobran a los no musulmanes la yizia, un impuesto que se paga en lugar del servicio militar. En 1562 te casaste con la hija de un rajá hindú. Eres el emperador mogol.",
   "short": "Akbar",
-  "did": "En 1564 Akbar abolió la yizia. También puso fin al impuesto sobre los peregrinos y a la conversión forzosa al islam de los prisioneros de guerra.",
+  "did": "En 1564 Akbar abolió la yizia. Ya había suprimido el impuesto sobre los peregrinos, y puso fin a la conversión forzosa al islam de los prisioneros de guerra.",
   "next": "En 1679 un emperador posterior, Aurangzeb, volvió a imponer la yizia, una medida muy criticada por muchos gobernantes hindúes y funcionarios de la corte mogol.",
   "stamp": "Akbar suprime la yizia",
   "choices": [
@@ -1207,7 +1207,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "pov": "En las elecciones de junio de 1992, los eslovacos votaron por un populista que quiere una confederación, con ejército, banco nacional y política exterior propios para Eslovaquia. La mayoría de la gente quiere un Estado común. Eres el primer ministro checo.",
   "short": "Klaus",
   "did": "Klaus y Mečiar acordaron disolver el Estado común sin referéndum. Firmaron el acuerdo en la Villa Tugendhat, en Brno, el 26 de agosto de 1992.",
-  "next": "El presidente Václav Havel, que había luchado contra la división, dimitió. Checoslovaquia dejó de existir el 1 de enero de 1993, cuando nació la República Checa independiente.",
+  "next": "El presidente Václav Havel, contrario a la división, había renunciado en julio. Checoslovaquia dejó de existir el 1 de enero de 1993, cuando nació la República Checa independiente.",
   "stamp": "La división de Checoslovaquia",
   "choices": [
    "Aceptar una confederación más flexible",
@@ -1220,10 +1220,10 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "pov": "El Comando de la ONU negocia con los comunistas un armisticio al que tú te opones. Miles de prisioneros de guerra anticomunistas están retenidos en campos de todo tu país. Eres el presidente de Corea del Sur.",
   "short": "Rhee",
   "did": "El 18 de junio de 1953 Rhee, bajo su propia responsabilidad, ordenó a la policía militar que liberara a los prisioneros anticomunistas.",
-  "next": "La liberación conmocionó a Estados Unidos, a la ONU y al bando comunista. Rhee se negó a firmar el armisticio, lo que llevó a un tratado de defensa mutua con Estados Unidos.",
+  "next": "La liberación conmocionó a Estados Unidos, a la ONU y al bando comunista. Rhee nunca firmó el armisticio, pero consiguió un tratado de defensa mutua con Estados Unidos.",
   "stamp": "Rhee libera a los prisioneros",
   "choices": [
-   "Dejarlos al procedimiento del armisticio",
+   "Dejar que el armisticio decida su suerte",
    "Ordenar a tu policía militar que los libere",
    "Rechazar el armisticio y seguir luchando solo"
   ]
@@ -1232,8 +1232,8 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "place": "Varsovia",
   "pov": "El sindicato Solidaridad encabeza la oposición política al régimen comunista. El Kremlin, descontento, amenaza con una intervención armada. Eres el militar que dirige el gobierno de Polonia.",
   "short": "Jaruzelski",
-  "did": "El 13 de diciembre de 1981 Jaruzelski anunció la ley marcial en un discurso televisado. Solidaridad fue declarada ilegal y la mayoría de sus dirigentes fueron internados.",
-  "next": "Varios mineros murieron en la mina de carbón Wujek, y la ley marcial duró hasta julio de 1983. Jaruzelski creía que, sin ella, una intervención militar era inevitable.",
+  "did": "El 13 de diciembre de 1981 Jaruzelski anunció la ley marcial en un discurso televisado. Solidaridad fue suspendida y la mayoría de sus dirigentes fueron encarcelados.",
+  "next": "Mataron a varios mineros en la mina de carbón Wujek, y la ley marcial duró hasta julio de 1983. Jaruzelski siempre insistió en que había evitado una invasión soviética.",
   "stamp": "Ley marcial en Polonia",
   "choices": [
    "Buscar un acuerdo con Solidaridad",
@@ -1246,7 +1246,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "pov": "Tu país acaba de lograr la independencia. Estados Unidos solo pagará 620 millones de dólares por los daños de la guerra si los estadounidenses obtienen los mismos derechos que los filipinos sobre los recursos naturales del país. Eres el presidente de Filipinas.",
   "short": "Roxas",
   "did": "Roxas aceptó. Con seis miembros de la izquierdista Alianza Democrática privados de sus escaños en la Cámara, el 18 de septiembre logró que el Congreso aprobara la enmienda.",
-  "next": "En 1947 un plebiscito la aprobó, aunque solo participó el 40 % del electorado. Los críticos vieron en la cláusula de paridad una rendición inexcusable de la soberanía nacional.",
+  "next": "En 1947 un plebiscito la aprobó, aunque solo participó el 40 % del electorado. Los críticos vieron en la cláusula de paridad una entrega inexcusable de la soberanía nacional.",
   "stamp": "Roxas acepta la paridad",
   "choices": [
    "Aceptar y reformar la Constitución",
@@ -1268,21 +1268,21 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   ]
  },
  "2000-pyongyang": {
-  "place": "Pionyang",
+  "place": "Seúl",
   "pov": "Tu Política del Sol busca el acercamiento con Corea del Norte. Las conversaciones con el Norte abren el camino al primer encuentro entre los dos líderes desde la división de Corea. Eres el presidente de Corea del Sur.",
   "short": "Kim Dae-jung",
   "did": "Kim Dae-jung viajó a Pionyang para la cumbre del 13 al 15 de junio de 2000, y allí lo recibió Kim Jong-il. Acordaron trabajar por la reunificación, los reencuentros de familias y la cooperación económica.",
-  "next": "Kim Dae-jung ganó el Premio Nobel de la Paz el 13 de octubre de 2000. Tres años después se supo que Corea del Sur había pagado en secreto al Norte para que asistiera a la cumbre.",
+  "next": "Kim Dae-jung ganó el Premio Nobel de la Paz el 13 de octubre de 2000. Tres años después se supo que Corea del Sur había pagado en secreto al Norte para que celebrara la cumbre.",
   "stamp": "La primera cumbre intercoreana",
   "choices": [
    "Insistir en que el líder del Norte venga a Seúl",
-   "Exigir diálogo nuclear antes de toda cumbre",
+   "Exigir diálogo nuclear antes de cualquier cumbre",
    "Viajar a Pionyang y reunirte con Kim Jong-il"
   ]
  },
  "1982-falklands": {
   "place": "Londres",
-  "pov": "El 2 de abril de 1982 fuerzas argentinas ocuparon Puerto Stanley, la capital de las islas Malvinas, un territorio británico situado a 8000 millas de distancia, en el Atlántico Sur. Eres la primera ministra británica.",
+  "pov": "El 2 de abril de 1982 fuerzas argentinas ocuparon Puerto Stanley, la capital de las islas Malvinas, un territorio británico situado a casi 13 000 km de distancia, en el Atlántico Sur. Eres la primera ministra británica.",
   "short": "Thatcher",
   "did": "Tras una reunión de emergencia del gabinete, Thatcher envió una fuerza naval a recuperar las islas; el 5 de abril ya estaba en camino. Llegó a contar con 44 buques de guerra.",
   "next": "Argentina se rindió el 14 de junio de 1982, tras 74 días. La guerra costó la vida a 649 militares argentinos, 255 británicos y 3 habitantes de las islas.",
@@ -1297,9 +1297,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "place": "Edo",
   "pov": "En 1637 campesinos cristianos se sublevaron en Shimabara, y miles de personas murieron. Desde 1636 el comercio portugués está limitado a Dejima, en Nagasaki. Eres el shogun de Japón.",
   "short": "Iemitsu",
-  "did": "En 1639 el gobierno de Iemitsu expulsó a los portugueses y prohibió sus barcos. Solo unos pocos comerciantes holandeses pudieron quedarse, en la diminuta isla de Dejima.",
+  "did": "En 1639 el gobierno de Iemitsu expulsó a los portugueses y prohibió sus barcos. Solo unos pocos comerciantes holandeses pudieron quedarse, y en 1641 los trasladaron a la diminuta isla de Dejima.",
   "next": "En 1640 Macao envió emisarios para reabrir el comercio; cuatro embajadores y 57 de sus acompañantes y tripulantes fueron ejecutados.",
-  "stamp": "Japón prohíbe a los portugueses",
+  "stamp": "Japón expulsa a los portugueses",
   "choices": [
    "Seguir comerciando, bajo estricta vigilancia",
    "Prohibir los barcos portugueses en Japón",
@@ -1308,10 +1308,10 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "2003-iraq-vote": {
   "place": "Londres",
-  "pov": "No has conseguido una segunda resolución de la ONU sobre Irak. Muchos en tu propio partido se oponen a la guerra, y una ministra ha dicho que dimitirá por ello. Eres el primer ministro británico.",
+  "pov": "No has conseguido una segunda resolución de la ONU sobre Irak. Muchos en tu propio partido se oponen a la guerra, y una ministra ha dicho que renunciará por ello. Eres el primer ministro británico.",
   "short": "Blair",
   "did": "Blair sometió la guerra a votación en la Cámara de los Comunes el 18 de marzo de 2003, y dijo que un voto a favor de retirar las tropas lo apartaría también a él del cargo. La moción se aprobó por 412 votos contra 149.",
-  "next": "Robin Cook dimitió del gobierno en señal de protesta. La campaña británica en Irak, la Operación Telic, empezó un día después de la votación.",
+  "next": "Robin Cook había renunciado al gobierno en protesta el día anterior. La campaña británica en Irak, la Operación Telic, empezó menos de dos días después de la votación.",
   "stamp": "Gran Bretaña va a la guerra",
   "choices": [
    "Esperar el respaldo de la ONU antes de cualquier guerra",
@@ -1361,7 +1361,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "2003-congestion-charge": {
   "place": "Londres",
-  "pov": "El tráfico de Londres avanza a paso de tortuga, a una media de 12 millas por hora, y su transporte sufre una falta crónica de dinero. Eres el alcalde de Londres.",
+  "pov": "El tráfico del centro de Londres avanza a paso de tortuga, a unos 16 km por hora, y al transporte de la ciudad siempre le falta dinero. Eres el alcalde de Londres.",
   "short": "Livingstone",
   "did": "Livingstone hizo que los conductores pagaran 5 libras por circular por el centro de Londres, de lunes a viernes, de 7:00 a 18:30. El cobro empezó el 17 de febrero de 2003.",
   "next": "El tráfico bajó un 25 % en la primera semana y los autobuses iban adelantados respecto al horario. El alcalde de París organizó una visita a Londres para estudiar el sistema.",
@@ -1382,7 +1382,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "choices": [
    "Darle una tumba modesta y seguir adelante",
    "Honrarla con una mezquita y obras de caridad",
-   "Construirle la tumba más bella jamás vista"
+   "Construirle una tumba enorme y muy cara"
   ]
  },
  "1968-prague": {
@@ -1390,7 +1390,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "pov": "El gobierno comunista de Checoslovaquia ha puesto fin a la censura e impulsa reformas. Las negociaciones no han logrado frenarlas, y temes que otros Estados satélite las imiten. Eres el líder soviético.",
   "short": "Brézhnev",
   "did": "Brézhnev siguió adelante. En la noche del 20 de agosto de 1968, 250 000 soldados del Pacto de Varsovia y 2000 tanques entraron en Checoslovaquia, y Dubček fue llevado a Moscú.",
-  "next": "La invasión causó la muerte de 137 checos y eslovacos. En abril de 1969 Dubček fue apartado del poder, y Moscú reclamó el derecho a intervenir dondequiera que peligrara el régimen comunista.",
+  "next": "La invasión causó la muerte de 137 checos y eslovacos. Ese otoño Moscú reclamó el derecho a intervenir dondequiera que peligrara el régimen comunista, y en abril de 1969 Dubček fue apartado del poder.",
   "stamp": "Los soviéticos invaden Checoslovaquia",
   "choices": [
    "Enviar tropas del Pacto de Varsovia",
@@ -1402,8 +1402,8 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "place": "Brasilia",
   "pov": "La inflación ha derrotado a una serie de planes para controlarla; los anteriores se basaban en congelar precios y salarios. Eres el ministro de Finanzas de Brasil.",
   "short": "Cardoso",
-  "did": "El equipo de Cardoso creó una unidad de cuenta que no era dinero de verdad, la URV, equivalente a cerca de 1 dólar estadounidense. Los precios fijados en URV se convirtieron después a una moneda nueva, el real, el 1 de julio de 1994.",
-  "next": "A diferencia de los planes anteriores, no recurrió a una congelación general de precios y salarios. A finales de 1996, según algunas mediciones, la inflación se acercaba a situarse por debajo del 20 % anual.",
+  "did": "El equipo de Cardoso creó la URV, una unidad que solo servía para poner precios, no como dinero, y que valía cerca de 1 dólar estadounidense. Los precios fijados en URV se convirtieron después a una moneda nueva, el real, el 1 de julio de 1994.",
+  "next": "A diferencia de los planes anteriores, no recurrió a una congelación general de precios y salarios. A finales de 1996, según algunas mediciones, la inflación había bajado a menos del 20 % anual.",
   "stamp": "El Plan Real",
   "choices": [
    "Volver a congelar precios y salarios",
@@ -1416,7 +1416,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "pov": "Te convertiste en rey tras el asesinato de tu predecesor, pero eres protestante. Soldados españoles y un pueblo fervientemente católico defienden París, y no puedes romper sus murallas. Eres el rey de Francia.",
   "short": "Enrique",
   "did": "El 25 de julio de 1593, en Saint-Denis, Enrique renunció formalmente a su fe protestante. En pocas semanas, el apoyo a la Liga Católica se desvaneció.",
-  "next": "Fue coronado en Chartres el 17 de febrero de 1594, y París se rindió el 22 de marzo. En 1598 su Edicto de Nantes concedió a los protestantes una tolerancia limitada.",
+  "next": "Fue coronado en Chartres el 27 de febrero de 1594, y París se rindió el 22 de marzo. En 1598 su Edicto de Nantes concedió a los protestantes cierta libertad religiosa.",
   "stamp": "Enrique IV se hace católico",
   "choices": [
    "Seguir sitiando París hasta que se rinda",
@@ -1441,8 +1441,8 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "place": "Moscú",
   "pov": "Comunistas de línea dura intentan tomar el poder y retienen al presidente soviético en su dacha. Las tropas entran en Moscú, y estás en la lista de arrestos de la KGB. Eres el presidente de Rusia.",
   "short": "Yeltsin",
-  "did": "Yeltsin fue a la Casa Blanca rusa, se subió a un tanque y leyó un llamamiento al pueblo. En él calificaba los hechos de intento de golpe de Estado y pedía una huelga nacional.",
-  "next": "La multitud levantó barricadas alrededor de la Casa Blanca, y tres hombres murieron. El golpe se derrumbó en dos días; el 25 de diciembre dimitió Gorbachov.",
+  "did": "Yeltsin fue a la Casa Blanca, la sede del Parlamento ruso, se subió a un tanque y leyó un llamamiento al pueblo. En él calificaba los hechos de intento de golpe de Estado y pedía una huelga nacional.",
+  "next": "La multitud levantó barricadas alrededor de la Casa Blanca, y tres hombres murieron. El golpe fracasó en menos de tres días; el 25 de diciembre renunció el presidente soviético Gorbachov.",
   "stamp": "Yeltsin sobre el tanque",
   "choices": [
    "Esconderte en tu dacha a las afueras de Moscú",
@@ -1452,7 +1452,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "1810-cry-of-dolores": {
   "place": "Dolores",
-  "pov": "La conspiración por la independencia a la que te has unido ha sido delatada a los españoles, y varios de sus miembros han sido arrestados. Te avisan de que huyas. Eres el cura párroco de Dolores.",
+  "pov": "La conspiración por la independencia a la que te has unido ha sido delatada a los españoles, y varios de sus miembros han sido arrestados. Te aconsejan que huyas. Eres el cura párroco de Dolores.",
   "short": "Hidalgo",
   "did": "Hidalgo decidió actuar de inmediato. Hacia las 2:30 de la madrugada del 16 de septiembre de 1810 hizo repicar las campanas de la iglesia e instó a sus feligreses a sublevarse.",
   "next": "Con miles de indígenas y mestizos a su lado, tomó Guanajuato; derrotado en enero de 1811, fue capturado y fusilado. El 16 de septiembre es hoy el Día de la Independencia de México.",
@@ -1472,19 +1472,19 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "Austria elige la neutralidad",
   "choices": [
    "Rechazar y esperar una oferta mejor",
-   "Aceptar ser neutral y acabar la ocupación",
+   "Aceptar ser neutral para acabar con la ocupación",
    "Buscar un lugar en la alianza occidental"
   ]
  },
  "1971-7-march": {
   "place": "Daca",
-  "pov": "Tu partido ganó 167 de los 169 escaños de Pakistán Oriental, pero el presidente de Pakistán ha aplazado la toma de posesión de tu gobierno. Muchos te piden abiertamente que declares la independencia. Eres el líder de la Liga Awami.",
+  "pov": "Tu partido ganó 167 de los 169 escaños de Pakistán Oriental, pero el presidente de Pakistán ha aplazado la primera reunión del nuevo parlamento. Muchos te piden abiertamente que declares la independencia. Eres el líder de la Liga Awami.",
   "short": "Mujib",
   "did": "El 7 de marzo de 1971, ante más de un millón de personas en Daca, Mujib dijo que esta vez la lucha era por la independencia. Pero no hizo una declaración directa y puso condiciones, como el fin de la ley marcial.",
   "next": "El 25 de marzo de 1971 el ejército de Pakistán lanzó la Operación Searchlight y arrestó a Mujib; siguió la Guerra de Liberación.",
   "stamp": "El discurso del 7 de marzo",
   "choices": [
-   "Declarar ya la independencia de Pakistán",
+   "Declarar ya la independencia",
    "Llamar a la lucha, pero sin declarar nada",
    "Suspender las protestas y esperar a negociar"
   ]
@@ -1507,12 +1507,12 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "pov": "Tailandia debe unos 105 000 millones de dólares al extranjero, pero solo tiene 25 500 millones en reservas. Los especuladores no dejan de atacar la paridad fija del baht con el dólar. Eres el nuevo ministro de Finanzas de Tailandia.",
   "short": "Thanong",
   "did": "El 2 de julio de 1997 Thanong y el Banco de Tailandia pusieron fin a la paridad con el dólar estadounidense, que duraba desde hacía décadas. El baht pasó a flotar de forma controlada, con su valor fijado por las fuerzas del mercado.",
-  "next": "El baht se desplomó de 25 a 56 por dólar antes de estabilizarse en torno a 40. Thanong aceptó un rescate del FMI en agosto y dimitió en octubre.",
+  "next": "El baht se desplomó de 25 a 56 por dólar antes de estabilizarse en torno a 40. Thanong aceptó un rescate del FMI en agosto y renunció en octubre.",
   "stamp": "Tailandia deja flotar el baht",
   "choices": [
    "Seguir defendiendo la paridad con el dólar",
    "Dejar flotar el baht y que decida el mercado",
-   "Devaluar el baht a un nuevo tipo fijo"
+   "Devaluar el baht y fijar un nuevo cambio"
   ]
  },
  "1940-war-cabinet": {
@@ -1534,7 +1534,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "short": "Eva Perón",
   "did": "Eva Perón lanzó una campaña activa a favor del sufragio femenino. El proyecto de ley del gobierno, impulsado por ella, fue aprobado por el Congreso el 9 de septiembre de 1947 y se convirtió en la Ley 13.010 el 23 de septiembre.",
   "next": "En 1951 las mujeres votaron por primera vez en unas elecciones nacionales, y más del 90 % de las mujeres inscritas en el padrón electoral participó.",
-  "stamp": "Las argentinas ganan el voto",
+  "stamp": "Las argentinas logran el voto",
   "choices": [
    "Hacer tú misma campaña pública por el voto",
    "Dejarlo en manos de tu marido y del Congreso",
@@ -1558,12 +1558,12 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "place": "Santa Fe",
   "pov": "Granada ha caído. Un marino te pide que apoyes un viaje hacia el oeste, hasta las Indias. Tus expertos lo consideran poco creíble; él quiere títulos y la décima parte de las riquezas. Eres la reina de Castilla.",
   "short": "Isabel",
-  "did": "Convencida por el escribano del rey, Luis de Santángel, Isabel envió a un guardia real a buscar a Colón para que volviera. El 17 de abril de 1492 los monarcas firmaron las Capitulaciones de Santa Fe.",
+  "did": "Convencida por Luis de Santángel, encargado de las cuentas del rey, Isabel envió a un guardia real a buscar a Colón para que volviera. El 17 de abril de 1492 los monarcas firmaron las Capitulaciones de Santa Fe.",
   "next": "Colón zarpó de Palos de la Frontera el 3 de agosto de 1492 con tres barcos. Llegó a América el 12 de octubre.",
   "stamp": "Isabel apoya a Colón",
   "choices": [
    "Rechazarlo, como aconsejan tus expertos",
-   "Apoyar el viaje y conceder sus condiciones",
+   "Apoyar el viaje y aceptar sus condiciones",
    "Apoyarlo, pero rechazar sus exigencias"
   ]
  },
@@ -1586,7 +1586,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "pov": "En el 221 a. C. tus ejércitos completaron la conquista de los otros seis grandes estados chinos. Ahora debes mantener unido el nuevo imperio. Eres el gobernante de Qin.",
   "short": "Qin Shi Huang",
   "did": "Junto con su ministro Li Si, Qin Shi Huang convirtió la escritura de sello de Qin en el estándar oficial y sustituyó las monedas de los estados por la Ban Liang. También se unificaron los pesos y las medidas.",
-  "next": "Hasta los ejes de los carros recibieron una longitud única, para encajar en las huellas de los caminos. Gobernó hasta su muerte, en el 210 a. C.; después su dinastía fue derrocada y reemplazada por los Han.",
+  "next": "Hasta los ejes de los carros debían medir lo mismo, para encajar en los surcos de los caminos. El emperador gobernó hasta su muerte, en el 210 a. C.; después su dinastía fue derrocada y reemplazada por los Han.",
   "stamp": "Una escritura, una moneda",
   "choices": [
    "Dejar que cada antiguo estado siga a su manera",
@@ -1625,7 +1625,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "pov": "Tu victoria electoral ha conmocionado a la élite blanca. Te han presentado como un radical que lo nacionalizaría todo. Estás a punto de formar gobierno. Eres el primer ministro electo de Zimbabue.",
   "short": "Mugabe",
   "did": "Mugabe pidió unidad: «Convirtamos las espadas en arados». Nombró ministros a dos blancos, David Smith y Denis Norman, en el gabinete que juró el cargo el 19 de abril de 1980.",
-  "next": "También nombró a Peter Walls, antiguo jefe del ejército rodesiano, aunque Walls salió antes de que acabara el año. Años después, Mugabe se apoderó de granjas de blancos sin indemnización.",
+  "next": "También puso al mando de las nuevas fuerzas armadas a Peter Walls, antiguo jefe del ejército rodesiano, aunque Walls se fue antes de que acabara el año. Años después, Mugabe se apoderó de granjas de blancos sin indemnización.",
   "stamp": "La reconciliación de Mugabe",
   "choices": [
    "Formar un gabinete solo con tu partido",
@@ -1650,11 +1650,11 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "place": "Nueva Delhi",
   "pov": "Debes entregar el poder a los indios antes del 30 de junio de 1948 y evitar la partición. Los disturbios entre comunidades religiosas arrasan Delhi y Bombay, y la Liga Musulmana exige Pakistán. Eres el virrey de la India.",
   "short": "Mountbatten",
-  "did": "Mountbatten concluyó que ya no era posible una India unida. El 3 de junio de 1947 anunció que el poder pasaría a dos gobiernos, el de la India y el de Pakistán, un año antes de lo previsto.",
+  "did": "Mountbatten concluyó que ya no era posible una India unida. El 3 de junio de 1947 anunció que el poder pasaría a dos gobiernos, el de la India y el de Pakistán, diez meses antes de lo previsto.",
   "next": "La partición entró en vigor el 15 de agosto de 1947, y las fronteras se dieron a conocer dos días después. Se cree que más de 15 millones de personas migraron a través de ellas.",
   "stamp": "Se adelanta la partición",
   "choices": [
-   "Esperar a junio de 1948 y a una India unida",
+   "Mantener la fecha de 1948 y una India unida",
    "Dividir la India y entregar el poder antes",
    "Mantener el dominio británico hasta que vuelva el orden"
   ]
@@ -1663,13 +1663,13 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "place": "Washington",
   "pov": "Julio de 1862. Has redactado una proclama que libera a los esclavos de los estados en rebelión. Los ejércitos de la Unión acaban de sufrir reveses en Virginia. Eres el presidente de Estados Unidos.",
   "short": "Lincoln",
-  "did": "Seward le sugirió esperar una victoria de la Unión, y Lincoln la retuvo. Tras Antietam, publicó una proclama preliminar el 22 de septiembre de 1862.",
+  "did": "Seward le sugirió esperar una victoria de la Unión, y Lincoln esperó. Tras Antietam, publicó una proclama preliminar el 22 de septiembre de 1862.",
   "next": "La proclama definitiva, del 1 de enero de 1863, se aplicó solo a las zonas en rebelión, no a estados fronterizos como Maryland. La esclavitud terminó legalmente con la 13.ª Enmienda en diciembre de 1865.",
   "stamp": "La Proclamación de Emancipación",
   "choices": [
    "Publicar la proclama de inmediato",
    "Esperar una victoria de la Unión para publicarla",
-   "Archivarla y mantener leales a los estados fronterizos"
+   "Archivarla para mantener leales a los estados fronterizos"
   ]
  },
  "1963-oau": {
@@ -1687,35 +1687,35 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "1990-batmonkh": {
   "place": "Ulán Bator",
-  "pov": "Unos huelguistas de hambre en la plaza de Sujbaatar exigen que tu gobierno dimita. Te piden que firmes un decreto para reprimir a los manifestantes. Eres el líder de la Mongolia comunista.",
+  "pov": "Unos huelguistas de hambre en la plaza de Sujbaatar exigen que tu gobierno renuncie. Se te pide que firmes un decreto para reprimir a los manifestantes. Eres el líder de la Mongolia comunista.",
   "short": "Batmönkh",
-  "did": "Batmönkh se negó: «Los pocos mongoles que somos aún no hemos llegado al punto de hacernos sangrar la nariz unos a otros». El 9 de marzo de 1990 dimitió el Politburó que él encabezaba.",
-  "next": "El 10 de mayo de 1990 el parlamento declaró que en julio se celebrarían elecciones libres con varios partidos. El antiguo partido gobernante ganó casi tres cuartas partes de los escaños.",
-  "stamp": "Los líderes de Mongolia dimiten",
+  "did": "Batmönkh se negó: «Los pocos mongoles que somos aún no hemos llegado al punto de hacernos sangrar la nariz unos a otros». El 9 de marzo de 1990 renunció el Politburó que él encabezaba.",
+  "next": "El 10 de mayo de 1990 el parlamento declaró que en julio se celebrarían elecciones libres con varios partidos. El antiguo partido gobernante ganó una clara mayoría de los escaños.",
+  "stamp": "Los líderes de Mongolia renuncian",
   "choices": [
    "Firmar el decreto y despejar la plaza",
    "Negociar con los huelguistas y seguir en el poder",
-   "Rechazar la fuerza y dimitir con el Politburó"
+   "Rechazar la fuerza y renunciar con el Politburó"
   ]
  },
  "1967-nasser-resigns": {
   "place": "El Cairo",
   "pov": "Una guerra con Israel que empezó hace cuatro días ha terminado en una derrota para tus fuerzas armadas. Esta noche hablarás a la nación. Eres el presidente de Egipto.",
   "short": "Nasser",
-  "did": "El 9 de junio de 1967 Nasser asumió toda la responsabilidad de la derrota y dimitió como presidente. Multitudes salieron a la calle para apoyarlo.",
-  "next": "El gabinete y la Asamblea Nacional se negaron a aceptar la dimisión, y Nasser la retiró. El 19 de junio pasó a ser también primer ministro.",
-  "stamp": "Nasser dimite y se queda",
+  "did": "El 9 de junio de 1967 Nasser asumió toda la responsabilidad de la derrota y renunció a la presidencia. Multitudes salieron a la calle para apoyarlo.",
+  "next": "El gabinete y la Asamblea Nacional se negaron a aceptar la renuncia, y Nasser la retiró. El 19 de junio pasó a ser también primer ministro.",
+  "stamp": "Nasser renuncia y se queda",
   "choices": [
-   "Asumir la culpa y dimitir",
+   "Asumir la culpa y renunciar",
    "Seguir en el cargo y cambiar a tus generales",
    "Seguir en el cargo y prometer contraatacar"
   ]
  },
  "1983-rigueur": {
   "place": "París",
-  "pov": "Tu política de estímulo ha agravado rápidamente los déficits presupuestario y comercial. El franco ha sido devaluado dos veces, y la izquierda acaba de perder las elecciones locales. Eres el presidente de Francia.",
+  "pov": "Tu política de estímulo ha agravado rápidamente los déficits presupuestario y comercial. El franco ha sido devaluado dos veces dentro del Sistema Monetario Europeo (SME), y la izquierda acaba de perder las elecciones locales. Eres el presidente de Francia.",
   "short": "Mitterrand",
-  "did": "En marzo de 1983 Mitterrand mantuvo el franco en el Sistema Monetario Europeo e hizo el «tournant de la rigueur», el giro hacia la austeridad. Subieron los impuestos y los salarios dejaron de estar ligados a los precios.",
+  "did": "En marzo de 1983 Mitterrand mantuvo el franco en el Sistema Monetario Europeo (SME) y pasó a una política de austeridad: menos gasto público. Subieron los impuestos, y los salarios dejaron de estar ligados a los precios.",
   "next": "El primer ministro Mauroy y el ministro de Finanzas Jacques Delors llevaron a cabo un drástico plan de austeridad. La izquierda nunca asumió políticamente ese giro y prefirió llamarlo un «paréntesis».",
   "stamp": "El giro de austeridad de Mitterrand",
   "choices": [
@@ -1741,7 +1741,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "place": "Bonn",
   "pov": "Alemania Oriental va a adoptar el marco alemán. En el mercado negro, un marco alemán costaba entre cinco y diez marcos orientales, pero los alemanes orientales exigen el cambio uno por uno. Eres el canciller de Alemania Occidental.",
   "short": "Kohl",
-  "did": "Contra el consejo de los principales economistas, el gobierno de Kohl cambió uno por uno los sueldos, los salarios, las pensiones y los alquileres. Los ahorros se cambiaron uno por uno hasta un límite de entre 2000 y 6000 marcos, según la edad.",
+  "did": "Contra el consejo de los principales economistas, el gobierno de Kohl cambió a razón de uno por uno los sueldos, las pensiones y los alquileres. También los ahorros, hasta un límite de entre 2000 y 6000 marcos, según la edad.",
   "next": "El marco alemán llegó a Alemania Oriental el 1 de julio de 1990. Muchas empresas de Alemania Oriental ya no pudieron competir, y siguieron cierres y despidos masivos.",
   "stamp": "Un marco por un marco oriental",
   "choices": [
@@ -1752,23 +1752,23 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "1977-hunting-ban": {
   "place": "Nairobi",
-  "pov": "La fauna de tu país, antes incontable, está disminuyendo, y los cazadores furtivos matan elefantes y rinocerontes en gran número. Cazadores profesionales con licencia siguen llevando de safari a clientes que pagan. Eres el presidente de Kenia.",
+  "pov": "La fauna de tu país, antes abundantísima, está disminuyendo, y los cazadores furtivos matan elefantes y rinocerontes en gran número. Cazadores profesionales con licencia siguen llevando de safari a clientes que pagan. Eres el presidente de Kenia.",
   "short": "Kenyatta",
   "did": "En mayo de 1977 el gobierno de Kenyatta prohibió toda la caza deportiva, sin plazo para terminar los safaris. Muchos de los 106 cazadores con licencia de Kenia se enteraron por los guardas de caza, en pleno campo.",
-  "next": "En diciembre Kenyatta prohibió también que las tiendas de recuerdos vendieran trofeos y productos de caza. Los cazadores furtivos se desataron, y la población de elefantes de Kenia cayó drásticamente entre 1973 y 2013.",
+  "next": "En diciembre Kenyatta prohibió también que las tiendas de recuerdos vendieran trofeos y productos de caza. Los cazadores furtivos se desataron, y el número de elefantes bajó muchísimo en los años siguientes.",
   "stamp": "Kenia prohíbe la caza",
   "choices": [
    "Prohibir de golpe toda la caza deportiva",
    "Mantener la caza con licencia y combatir a los furtivos",
-   "Prohibir la venta de trofeos y productos de caza"
+   "Prohibir solo la venta de trofeos de caza"
   ]
  },
  "1840-waitangi": {
-  "place": "Waitangi",
+  "place": "Nueva Zelanda",
   "pov": "Llegan cada vez más colonos británicos a Nueva Zelanda, algunos de ellos indisciplinados, y Francia parece interesada en anexionarla. Debes asegurar la soberanía británica. Eres el nuevo teniente gobernador británico.",
   "short": "Hobson",
   "did": "Hobson hizo redactar un tratado en pocos días. El 6 de febrero de 1840, en Waitangi, lo firmaron unos 40 jefes; a cada uno le dijo: «He iwi tahi tātou», «Somos un solo pueblo».",
-  "next": "En total firmaron unos 540 jefes, y la soberanía británica se proclamó el 21 de mayo de 1840. El texto maorí había traducido «soberanía» como «kawanatanga» (gobierno).",
+  "next": "En total firmaron unos 540 jefes, y la soberanía británica se proclamó el 21 de mayo de 1840. El texto maorí había traducido «soberanía» como «kāwanatanga» (gobierno).",
   "stamp": "El Tratado de Waitangi",
   "choices": [
    "Firmar un tratado con los jefes maoríes",
@@ -1780,8 +1780,8 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "place": "Washington",
   "pov": "Las fuerzas de la coalición han entrado en la ciudad de Kuwait y las tropas iraquíes huyen. Una división estadounidense está a menos de 250 km de Bagdad. Eres el presidente de Estados Unidos.",
   "short": "Bush",
-  "did": "El 28 de febrero de 1991 Bush anunció un alto el fuego, declarando libre a Kuwait y derrotado al ejército iraquí. Nunca había tenido la intención de derrocar a Sadam Huseín.",
-  "next": "La guerra terrestre había durado unas 100 horas. La decisión siguió siendo polémica: Sadam solo fue derrocado en 2003, cuando el presidente era el hijo de Bush.",
+  "did": "El 27 de febrero de 1991 Bush anunció un alto el fuego, declarando libre a Kuwait y derrotado al ejército iraquí. Nunca había tenido la intención de derrocar a Sadam Huseín.",
+  "next": "La guerra terrestre había durado unas 100 horas. La decisión siguió siendo polémica: Sadam no fue derrocado hasta 2003, cuando el presidente era el hijo de Bush.",
   "stamp": "Bush detiene la guerra del Golfo",
   "choices": [
    "Avanzar hasta Bagdad y derrocar a Sadam",
@@ -1793,7 +1793,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "place": "Seúl",
   "pov": "Las protestas a favor de la democracia se extienden por Corea del Sur. El 10 de junio tu partido te designó para suceder al presidente, y los Juegos Olímpicos de Seúl de 1988 se acercan. Eres el candidato del partido en el poder.",
   "short": "Roh",
-  "did": "El 29 de junio de 1987 Roh aceptó la exigencia de elecciones presidenciales directas. También prometió liberar a los presos políticos, entre ellos el líder de la oposición Kim Dae-jung.",
+  "did": "El 29 de junio de 1987 Roh aceptó la exigencia de elecciones presidenciales directas. También prometió liberar a los presos políticos y devolver sus derechos al líder de la oposición Kim Dae-jung.",
   "next": "En octubre, el 94,4 % de los votantes aprobó una nueva constitución. Con el voto de la oposición dividido, Roh fue elegido presidente con el 36,6 % de los votos.",
   "stamp": "La declaración del 29 de junio",
   "choices": [
@@ -1804,14 +1804,14 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "2001-argentina-default": {
   "place": "Buenos Aires",
-  "pov": "Los disturbios han obligado al presidente a dimitir. El Congreso te ha nombrado presidente interino hasta que haya elecciones. El FMI se ha negado a darte 1300 millones de dólares de ayuda; la deuda es de 132 000 millones de dólares. Eres el presidente de Argentina.",
+  "pov": "Los disturbios han obligado al presidente a renunciar. El Congreso te ha nombrado presidente interino hasta que haya elecciones. El FMI se ha negado a darte 1300 millones de dólares de ayuda; la deuda es de 132 000 millones de dólares. Eres el presidente de Argentina.",
   "short": "Rodríguez Saá",
   "did": "Al asumir el cargo, el 23 de diciembre de 2001, Rodríguez Saá anunció que el Estado suspendería los pagos de la deuda externa. Dijo que mantendría el peso a la par con el dólar, uno a uno.",
-  "next": "La moratoria sobre 132 000 millones de dólares fue calificada como la mayor cesación de pagos de un país soberano. Sin el apoyo de su partido peronista, dimitió al cabo de una semana.",
+  "next": "La suspensión fue calificada como la mayor cesación de pagos de un país soberano. Sin el apoyo de su partido peronista, Rodríguez Saá renunció al cabo de una semana.",
   "stamp": "Argentina deja de pagar",
   "choices": [
    "Dejar de pagar la deuda externa",
-   "Pagar y buscar otro acuerdo con el FMI",
+   "Seguir pagando y buscar otro acuerdo con el FMI",
    "Poner fin a la paridad de un peso por un dólar"
   ]
  },
@@ -1843,7 +1843,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "1967-referendum": {
   "place": "Canberra",
-  "pov": "Tu Constitución dice que los aborígenes no se contarán en la población e impide que tu Parlamento haga leyes para ellos. Hay activistas que quieren cambiarlo. Eres el primer ministro de Australia.",
+  "pov": "Tu Constitución dice que los aborígenes no se contarán en la población e impide que tu Parlamento haga leyes especiales para ellos. Hay activistas que quieren cambiarlo. Eres el primer ministro de Australia.",
   "short": "Holt",
   "did": "El 22 de febrero de 1967 el gabinete de Holt decidió celebrar un referéndum sobre ambos cambios. El Parlamento aprobó el proyecto por unanimidad, así que no hubo una campaña oficial por el «No».",
   "next": "El 27 de mayo de 1967, el 90,77 % de los votantes dijo que sí, con mayorías en todos los estados. El Parlamento pudo legislar para los aborígenes, y estos pasaron a contarse en la población.",
@@ -1859,7 +1859,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "pov": "Cañoneras francesas han remontado el río a la fuerza hasta Bangkok. Francia exige todo el territorio al este del Mekong y tres millones de francos. Gran Bretaña no ayudará. Eres el rey de Siam.",
   "short": "Chulalongkorn",
   "did": "Siam se sometió por completo a las condiciones francesas. Chulalongkorn cedió a Francia todos los territorios laosianos al este del Mekong, y el 3 de octubre de 1893 se firmó un tratado.",
-  "next": "Francia ocupó Chantaburi hasta 1907. Chulalongkorn siguió haciendo concesiones territoriales a Occidente, con la esperanza de que Siam pudiera conservar su independencia en conjunto.",
+  "next": "Francia ocupó Chantaburi hasta 1905. Chulalongkorn siguió haciendo concesiones territoriales a Occidente, con la esperanza de que Siam siguiera siendo un país independiente.",
   "stamp": "Siam renuncia a Laos",
   "choices": [
    "Seguir luchando y defender Bangkok",
@@ -1876,7 +1876,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "Noche electoral en México",
   "choices": [
    "Esperar a que termine el conteo oficial",
-   "Hablar por televisión y reconocer al ganador",
+   "Hablar ya por televisión y reconocer al ganador",
    "Dejar que tu candidato reconozca antes la derrota"
   ]
  },
@@ -1884,7 +1884,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "place": "Londres",
   "pov": "El fuego ha destruido unas 13 000 casas de tu capital, y la catedral de San Pablo. Christopher Wren y otros proponen una ciudad nueva, de calles anchas trazadas en cuadrícula. Eres el rey de Inglaterra.",
   "short": "Carlos",
-  "did": "Carlos había alentado planes radicales, pero pagar a los propietarios por una remodelación completa resultó poco realista. Gran parte del antiguo trazado de las calles se recreó, con calles más anchas.",
+  "did": "Carlos había alentado planes radicales, pero indemnizar a los propietarios para rehacerlo todo resultó poco realista. Gran parte del antiguo trazado de las calles se recreó, con calles más anchas.",
   "next": "Los edificios nuevos debían ser de ladrillo o de piedra, no de madera. La mayor parte de la reconstrucción privada estaba terminada en 1671, y Wren diseñó 51 iglesias nuevas.",
   "stamp": "Londres tras el Gran Incendio",
   "choices": [
@@ -1897,7 +1897,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "place": "Amán",
   "pov": "Grupos palestinos armados se han apoderado de la ciudad de Irbid y piden abiertamente tu derrocamiento. En tu territorio han hecho explotar aviones de pasajeros secuestrados. Eres el rey de Jordania.",
   "short": "Hussein",
-  "did": "Hussein formó un gobierno de ley marcial y en septiembre de 1970 ordenó al ejército atacar. Este golpeó el cuartel general de los fedayines en Amán.",
+  "did": "Hussein formó un gobierno militar y en septiembre de 1970 ordenó al ejército entrar en acción. Las tropas atacaron el cuartel general de los combatientes palestinos en Amán.",
   "next": "Tanques sirios entraron en Jordania el 18 de septiembre; el 22 la situación había cambiado. El 27 de septiembre se firmó un alto el fuego en El Cairo, y en julio de 1971 el rey expulsó a los últimos combatientes.",
   "stamp": "Septiembre Negro en Jordania",
   "choices": [
@@ -1911,7 +1911,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "pov": "Los planes de desarrollo de tu país dependen en gran medida de la ayuda exterior y del apoyo de fuera. Tu partido gobernante debe fijar ahora el rumbo para los próximos años. Eres el presidente de Tanzania.",
   "short": "Nyerere",
   "did": "El 5 de febrero de 1967 Nyerere promulgó la Declaración de Arusha: socialismo y autosuficiencia. Normas estrictas limitaban hasta dónde podían enriquecerse los dirigentes.",
-  "next": "Los bancos, los recursos naturales y las principales industrias fueron nacionalizados de inmediato. Desde 1973 se trasladó a la gente, a menudo por la fuerza, a aldeas ujamaa: según la cuenta de Nyerere, a más de siete millones en junio de 1975.",
+  "next": "Los bancos, los recursos naturales y las principales industrias fueron nacionalizados de inmediato. Desde 1973 se trasladó a la gente, a menudo por la fuerza, a aldeas ujamaa: según Nyerere, a más de siete millones hasta junio de 1975.",
   "stamp": "La Declaración de Arusha",
   "choices": [
    "Buscar más ayuda e inversión extranjeras",
@@ -1927,7 +1927,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "next": "El Tribunal Superior falló por 4 votos contra 3 a favor del gobierno federal, y Tasmania tuvo que abandonar la presa. Los planes nunca se han retomado.",
   "stamp": "Hawke frena la presa Franklin",
   "choices": [
-   "Dejárselo a Tasmania, un asunto estatal",
+   "Dejárselo a Tasmania: es asunto estatal",
    "Detener la presa con una ley federal",
    "Ofrecer dinero a Tasmania para que desista"
   ]
@@ -1936,9 +1936,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "place": "Washington",
   "pov": "Más de un millón de estadounidenses negros sirvieron en la Segunda Guerra Mundial, en fuerzas segregadas. Los senadores del Sur amenazan con bloquear con discursos interminables tus propuestas de derechos civiles. Eres el presidente de Estados Unidos.",
   "short": "Truman",
-  "did": "El 26 de julio de 1948 Truman firmó la Orden Ejecutiva 9981. Declaraba «igualdad de trato y de oportunidades para todas las personas en las fuerzas armadas».",
+  "did": "El 26 de julio de 1948 Truman firmó la Orden Ejecutiva 9981. Proclamaba la «igualdad de trato y de oportunidades para todas las personas en las fuerzas armadas».",
   "next": "Los militares se resistieron al principio, pero al terminar la guerra de Corea casi todas las fuerzas estaban integradas. La última unidad compuesta solo por negros se disolvió en septiembre de 1954.",
-  "stamp": "Se integran las fuerzas armadas",
+  "stamp": "Fin de la segregación militar",
   "choices": [
    "Seguir presionando al Congreso por una ley",
    "Dejar que lo decidan los militares",
@@ -1963,7 +1963,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "pov": "Tras años de lucha de clases masiva, el Partido Comunista debe elegir su tarea principal. Su Comité Central se reúne en Pekín en diciembre de 1978. Eres el líder en ascenso del partido.",
   "short": "Deng",
   "did": "El pleno del 18 al 22 de diciembre de 1978 declaró que la lucha de clases masiva había terminado en lo esencial, e hizo de la modernización socialista el centro de la labor del partido.",
-  "next": "Marcó el inicio de la política de reforma y apertura. Se considera ampliamente el momento en que Deng se convirtió en el máximo dirigente de China, en lugar de Hua Guofeng.",
+  "next": "Marcó el inicio de la política de reforma y apertura. Muchos lo ven como el momento en que Deng se convirtió en el máximo dirigente de China, en lugar de Hua Guofeng.",
   "stamp": "Reforma y apertura de China",
   "choices": [
    "Mantener la lucha de clases como tarea principal",
@@ -1975,7 +1975,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "place": "Túnez",
   "pov": "El derecho de familia de tu país, recién independizado, permite a un hombre tener hasta cuatro esposas y divorciarse de su mujer con solo decirlo tres veces. Eres el primer ministro de Túnez.",
   "short": "Burguiba",
-  "did": "Bajo Burguiba, el Código del Estatuto Personal se promulgó el 13 de agosto de 1956. Abolió la poligamia y el repudio: el divorcio solo podía darse ya ante un tribunal.",
+  "did": "Bajo Burguiba, el Código del Estatuto Personal se promulgó el 13 de agosto de 1956. Abolió la poligamia y el repudio: desde entonces, solo un tribunal podía conceder el divorcio.",
   "next": "Los imanes que predicaron contra el Código fueron arrestados, y los jueces que firmaron una fetua en su contra fueron casi todos destituidos o jubilados. Entró en vigor el 1 de enero de 1957.",
   "stamp": "Túnez prohíbe la poligamia",
   "choices": [
@@ -2001,12 +2001,12 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "place": "Tiflis",
   "pov": "Manifestantes que dicen que las elecciones parlamentarias fueron fraudulentas han irrumpido en el parlamento con rosas. Declaraste el estado de emergencia, pero unidades de élite del ejército se niegan a respaldarte. Eres el presidente de Georgia.",
   "short": "Shevardnadze",
-  "did": "En la tarde del 23 de noviembre de 2003, tras reunirse con los líderes de la oposición Saakashvili y Zhvania, Shevardnadze anunció su dimisión.",
-  "next": "La presidenta del parlamento, Nino Burjanadze, asumió como presidenta interina. El 4 de enero de 2004 Saakashvili, sin rivales, fue elegido presidente con el 96,2 % de los votos.",
+  "did": "En la tarde del 23 de noviembre de 2003, tras reunirse con los líderes de la oposición Saakashvili y Zhvania, Shevardnadze anunció su renuncia.",
+  "next": "La presidenta del parlamento, Nino Burjanadze, asumió como presidenta interina. El 4 de enero de 2004 Saakashvili, sin ningún rival serio, fue elegido presidente con el 96,2 % de los votos.",
   "stamp": "La Revolución de las Rosas",
   "choices": [
    "Ordenar a la policía leal que despeje las calles",
-   "Dimitir y entregar el poder",
+   "Renunciar y entregar el poder",
    "Prometer nuevas elecciones, pero seguir en el cargo"
   ]
  },
@@ -2027,7 +2027,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "place": "Salisbury",
   "pov": "Gran Bretaña no concederá la independencia a tu país sin un camino hacia el gobierno de la mayoría negra. Los blancos, alrededor del 5 % de la población, tienen el poder. Londres ofrece una Comisión Real. Eres el primer ministro de Rodesia.",
   "short": "Smith",
-  "did": "El 11 de noviembre de 1965 Smith y su gabinete declararon la independencia de Gran Bretaña. Gran Bretaña la calificó de ilegal y buscó sanciones en lugar de usar la fuerza; ningún país la reconoció.",
+  "did": "El 11 de noviembre de 1965 Smith y su gabinete declararon a Rodesia independiente de Gran Bretaña. Londres calificó la declaración de ilegal y buscó sanciones en lugar de usar la fuerza; ningún país la reconoció.",
   "next": "Rodesia se declaró república en 1970, mientras crecía una guerra de guerrillas. La declaración fue revocada por el Acuerdo de Lancaster House de 1979, y Zimbabue se independizó en 1980.",
   "stamp": "Rodesia rompe con Gran Bretaña",
   "choices": [
@@ -2040,12 +2040,12 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "place": "Washington",
   "pov": "Tus científicos acaban de probar un nuevo tipo de bomba. Japón sigue luchando y se planea una invasión del país. Eres el presidente de Estados Unidos.",
   "short": "Truman",
-  "did": "Truman dejó que siguiera adelante: su diario dice que el arma debía usarse contra Japón antes del 10 de agosto. El 6 de agosto de 1945 el Enola Gay la lanzó sobre Hiroshima.",
-  "next": "Mató de 90 000 a 166 000 personas en Hiroshima, cerca de la mitad el primer día. Después de que una segunda bomba cayera sobre Nagasaki el 9 de agosto, Japón anunció su rendición.",
+  "did": "Truman dejó que el plan siguiera adelante: su diario dice que el arma debía usarse contra Japón antes del 10 de agosto. El 6 de agosto de 1945 el Enola Gay la lanzó sobre Hiroshima.",
+  "next": "La bomba mató a entre 90 000 y 166 000 personas hasta finales de 1945, cerca de la mitad el primer día. Después de que una segunda bomba cayera sobre Nagasaki el 9 de agosto, Japón anunció su rendición.",
   "stamp": "Truman y la bomba atómica",
   "choices": [
    "Usarla contra una ciudad sin aviso especial",
-   "Demostrarla primero donde no viva nadie",
+   "Mostrar antes su poder donde no viva nadie",
    "Reservarla e invadir según lo planeado"
   ]
  },
@@ -2053,7 +2053,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "place": "Río de Janeiro",
   "pov": "Unos conspiradores han dado un golpe de Estado, han arrestado a tu primer ministro y han proclamado la república. Políticos y jefes militares te sugieren maneras de aplastar la rebelión. Eres el emperador de Brasil.",
   "short": "Pedro II",
-  "did": "Pedro II descartó todas las sugerencias para sofocar la rebelión. Sin querer provocar un conflicto civil, aceptó el exilio sin resistencia.",
+  "did": "Pedro II descartó todas las sugerencias para sofocar la rebelión. Como no quería provocar un conflicto civil, aceptó el exilio sin resistencia.",
   "next": "Al mediodía del 17 de noviembre de 1889 él y su familia partieron en barco rumbo al exilio en Europa. Murió en París el 5 de diciembre de 1891.",
   "stamp": "El emperador de Brasil se exilia",
   "choices": [
@@ -2064,10 +2064,10 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "1984-snap-election": {
   "place": "Wellington",
-  "pov": "Es año electoral y tu mayoría es pequeña. Uno de tus diputados no te apoyará en el proyecto de ley antinuclear de la oposición. Eres el primer ministro de Nueva Zelanda.",
+  "pov": "Es año electoral y tu mayoría es pequeña. Uno de tus diputados no te apoyará contra el proyecto de ley antinuclear de la oposición. Eres el primer ministro de Nueva Zelanda.",
   "short": "Muldoon",
   "did": "En la noche del 14 de junio de 1984 Muldoon anunció elecciones anticipadas por la televisión nacional. Se celebraron un mes después, el 14 de julio.",
-  "next": "El Partido Laborista, liderado por David Lange, ganó 56 de los 95 escaños; el Partido Nacional solo obtuvo 37. Muldoon se negó al principio a devaluar el dólar, lo que provocó una crisis constitucional.",
+  "next": "El Partido Laborista, liderado por David Lange, ganó 56 de los 95 escaños; el Partido Nacional solo obtuvo 37. Muldoon se negó al principio a devaluar su moneda, lo que provocó una crisis constitucional.",
   "stamp": "Las elecciones anticipadas de Muldoon",
   "choices": [
    "Seguir gobernando aunque pierdas esa votación",
@@ -2085,7 +2085,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "choices": [
    "Hacer de Ankara la capital",
    "Mantener Estambul como capital",
-   "Dejar Ankara solo por ahora"
+   "Seguir en Ankara solo por ahora"
   ]
  },
  "1989-martial-law-beijing": {
@@ -2093,7 +2093,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "pov": "Estudiantes en huelga de hambre protestan en la plaza de Tiananmén. Los cinco miembros del Comité Permanente del partido no logran ponerse de acuerdo sobre cómo responder. Eres el dirigente que tiene la última palabra en China.",
   "short": "Deng",
   "did": "El 17 de mayo de 1989 Deng dijo a los cinco miembros del Comité Permanente que era hora de llamar al ejército para imponer la ley marcial. A primera hora del 20 de mayo, Li Peng la anunció.",
-  "next": "Los manifestantes bloquearon a muchas unidades con barricadas en las calles. Deng ordenó que empezara el uso de la fuerza en la noche del 3 de junio; murieron cientos de personas, si no más.",
+  "next": "Los manifestantes bloquearon a muchas unidades con barricadas en las calles. Deng ordenó empezar a usar la fuerza la noche del 3 de junio; murieron cientos de personas, si no más.",
   "stamp": "Ley marcial en Pekín",
   "choices": [
    "Buscar una salida conciliadora mediante el diálogo",
@@ -2105,7 +2105,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "place": "Belgrado",
   "pov": "Partidos comunistas de la Unión Soviética y sus aliados se reúnen en Bucarest para condenar la «política poco amistosa» de tu partido hacia la Unión Soviética. Tu partido está invitado. Eres el líder de Yugoslavia.",
   "short": "Tito",
-  "did": "El partido de Tito se negó a asistir. Cuando la Oficina condenó a sus dirigentes el 28 de junio de 1948, el partido yugoslavo rechazó la crítica.",
+  "did": "El partido de Tito se negó a asistir. Cuando la Oficina de Información condenó a sus dirigentes el 28 de junio de 1948, el partido yugoslavo rechazó la crítica.",
   "next": "La resolución dejó al partido yugoslavo fuera de las filas de la Oficina de Información. Pedía a los «elementos sanos» del partido que reemplazaran a sus dirigentes.",
   "stamp": "Tito desafía al Cominform",
   "choices": [
@@ -2118,8 +2118,8 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "place": "Buenos Aires",
   "pov": "Acaba de terminar el régimen militar iniciado en 1976. La junta saliente había aprobado una ley que le concedía una amnistía a sí misma. Eres el nuevo presidente de Argentina.",
   "short": "Alfonsín",
-  "did": "El 13 de diciembre de 1983 Alfonsín firmó el Decreto 158, que ordenaba procesar a los nueve oficiales de las tres primeras juntas. El 29 de diciembre el Congreso anuló la ley de autoamnistía.",
-  "next": "Cuando un tribunal militar se negó a juzgarlos, lo hizo un tribunal civil, desde abril de 1985. Videla y Massera recibieron cadena perpetua; Carlos Menem indultó después a los condenados.",
+  "did": "El 13 de diciembre de 1983 Alfonsín firmó el Decreto 158, que ordenaba procesar a los nueve oficiales de las tres primeras juntas. El 22 de diciembre el Congreso anuló la ley de autoamnistía.",
+  "next": "Cuando un tribunal militar se negó a juzgarlos, lo hizo un tribunal civil, a partir de abril de 1985. Videla y Massera recibieron cadena perpetua; Carlos Menem indultó después a los condenados.",
   "stamp": "El juicio a las juntas",
   "choices": [
    "Respetar la amnistía y mirar hacia adelante",
@@ -2132,12 +2132,12 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "pov": "En 1869 los señores feudales de Japón entregaron sus tierras al emperador, pero sobreviven 261 dominios, aún dirigidos por sus antiguos señores como gobernadores. Eres un destacado reformador del nuevo gobierno de Japón.",
   "short": "Ōkubo",
   "did": "En agosto de 1871 Ōkubo, con la ayuda de Saigō Takamori, impuso un edicto imperial que abolía los dominios. Los reemplazaron prefecturas bajo el gobierno de Tokio.",
-  "next": "Los antiguos señores pasaron a ser una nobleza con pensión que vivía en Tokio, y el Estado asumió las deudas de los dominios. En 1874 sus estipendios se convirtieron en bonos del gobierno.",
-  "stamp": "Los dominios pasan a prefecturas",
+  "next": "Los antiguos señores pasaron a ser una nobleza con pensión que vivía en Tokio, y el Estado asumió las deudas de los dominios. En 1876 sus pensiones se convirtieron en bonos del gobierno.",
+  "stamp": "Los dominios pasan a ser prefecturas",
   "choices": [
    "Dejar a los señores como gobernadores",
    "Abolir los dominios y crear prefecturas",
-   "Ir quitando los dominios durante muchos años"
+   "Eliminar los dominios poco a poco"
   ]
  },
  "1999-republic-referendum": {
@@ -2155,9 +2155,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "1972-nixon-china": {
   "place": "Washington",
-  "pov": "Tu país no tiene relaciones oficiales con la China comunista, pero Mao dice que le agradaría hablar contigo. La guerra de Vietnam se intensifica. Eres el presidente de Estados Unidos.",
+  "pov": "Tu país no tiene relaciones oficiales con la China comunista, pero Mao dice que le agradaría hablar contigo. La guerra de Vietnam se alarga sin fin. Eres el presidente de Estados Unidos.",
   "short": "Nixon",
-  "did": "Nixon anunció por televisión en directo el 15 de julio de 1971 que iría. Del 21 al 28 de febrero de 1972 visitó China y se reunió con Mao, el primer presidente estadounidense en hacerlo en ejercicio del cargo.",
+  "did": "Nixon anunció por televisión en directo el 15 de julio de 1971 que iría. Del 21 al 28 de febrero de 1972 visitó China y se reunió con Mao; fue el primer presidente estadounidense en ejercicio que lo hacía.",
   "next": "Nixon lo llamó «la semana que cambió el mundo». Estados Unidos dijo que retiraría de Taiwán sus tropas restantes, y las relaciones diplomáticas formales llegaron en 1979.",
   "stamp": "Nixon viaja a China",
   "choices": [
@@ -2189,7 +2189,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "choices": [
    "Devolverlos a Alemania Oriental",
    "Mantener cerrada la frontera por ahora",
-   "Abrir la frontera y dejarlos marchar"
+   "Abrir la frontera y dejarlos ir"
   ]
  }
 };

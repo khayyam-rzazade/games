@@ -151,7 +151,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "eponyms": {
   "sign": "Têm o nome de pessoas reais",
   "stamp": "Epônimos",
-  "fact": "Cada um tem o nome de uma pessoa real. Os nachos levam o apelido de Ignacio “Nacho” Anaya, o dono de restaurante mexicano que, segundo se diz, foi o primeiro a prepará-los.",
+  "fact": "Cada um tem o nome de uma pessoa real. Os nachos levam o apelido de Ignacio “Nacho” Anaya, que trabalhava em um restaurante no México e, segundo se diz, foi o primeiro a prepará-los.",
   "in": [
    "Sanduíche",
    "Diesel",
@@ -223,7 +223,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "apes": {
   "sign": "São antropoides",
   "stamp": "Antropoides",
-  "fact": "São antropoides, e não macacos comuns: eles não têm cauda. Nós, humanos, também somos antropoides.",
+  "fact": "São antropoides, e não macacos comuns: antropoides não têm cauda. Nós, humanos, também somos antropoides.",
   "in": [
    "Gorila",
    "Orangotango",
@@ -446,7 +446,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
    "Castor"
   ],
   "out": [
-   "Ouriço",
+   "Ouriço-europeu",
    "Morcego"
   ],
   "door": [
@@ -691,7 +691,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "viruses": {
   "sign": "São doenças causadas por vírus",
   "stamp": "Causadas por vírus",
-  "fact": "Um vírus causa cada uma delas. A malária vem de um parasita que os mosquitos transmitem; a cólera e a peste vêm de bactérias.",
+  "fact": "Todas são causadas por vírus. A malária vem de um parasita que os mosquitos transmitem; a cólera e a peste vêm de bactérias.",
   "in": [
    "Gripe",
    "Sarampo",
@@ -1015,7 +1015,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "andersen": {
   "sign": "Contos de H. C. Andersen",
   "stamp": "Contos de Andersen",
-  "fact": "Hans Christian Andersen inventou cada um destes contos. Cinderela e Branca de Neve são contos populares antigos que outras pessoas registraram por escrito.",
+  "fact": "Hans Christian Andersen escreveu cada um destes contos. Cinderela e Branca de Neve são contos populares antigos que outras pessoas registraram por escrito.",
   "in": [
    "A Pequena Sereia",
    "O Patinho Feio",
@@ -1143,7 +1143,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "Luta olímpica",
+    "Luta greco-romana",
     1
    ],
    [
@@ -1159,7 +1159,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "high-capitals": {
   "sign": "Ficam a mais de 2.000 metros de altitude",
   "stamp": "Capitais altas",
-  "fact": "Cada uma fica a mais de 2.000 metros acima do nível do mar. La Paz, a cerca de 3.600 metros, é a capital mais alta do mundo.",
+  "fact": "Cada uma fica a mais de 2.000 metros acima do nível do mar. La Paz, a cerca de 3.600 metros, é a sede de governo mais alta do mundo.",
   "in": [
    "Cidade do México",
    "Bogotá",
@@ -1259,7 +1259,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "Países Baixos",
+    "Holanda",
     1
    ]
   ]
@@ -1267,7 +1267,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "berries": {
   "sign": "Para um botânico, são bagas",
   "stamp": "Bagas verdadeiras",
-  "fact": "Para um botânico, a banana é uma baga e o morango não é. Uma baga verdadeira nasce de uma única flor e guarda as sementes dentro da polpa.",
+  "fact": "Para um botânico, a banana é uma baga e o morango não é. Uma baga verdadeira nasce de um só ovário de uma única flor e guarda as sementes dentro da polpa.",
   "in": [
    "Banana",
    "Uva",
@@ -1431,7 +1431,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "Maurício",
+    "Ilhas Maurício",
     1
    ],
    [
@@ -1555,7 +1555,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "months": {
   "sign": "Têm 31 dias",
   "stamp": "31 dias",
-  "fact": "Cada um tem 31 dias. Julho e agosto têm os dois: um leva o nome de Júlio César, o seguinte, o de Augusto.",
+  "fact": "Cada um tem 31 dias, até os vizinhos julho e agosto: um leva o nome de Júlio César, e o outro, o de Augusto.",
   "in": [
    "Janeiro",
    "Março",
@@ -1611,7 +1611,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "Carachi",
+    "Karachi",
     1
    ],
    [
@@ -1662,10 +1662,10 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "equator": {
   "sign": "A linha do equador passa por eles",
-  "stamp": "No equador",
-  "fact": "A linha do equador passa por todos eles. O Equador até leva o nome dela: “ecuador” é a palavra espanhola para equador.",
+  "stamp": "Linha do equador",
+  "fact": "A linha do equador passa por todos eles. Ela também corta o Equador, que tem o nome dela: “ecuador” é a palavra espanhola para equador.",
   "in": [
-   "Equador",
+   "Somália",
    "Quênia",
    "Indonésia"
   ],
@@ -1698,7 +1698,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "climacteric": {
   "sign": "Amadurecem depois de colhidas",
-  "stamp": "Amadurecem depois",
+  "stamp": "Amadurecem fora do pé",
   "fact": "Continuam amadurecendo depois de colhidas. Uvas, laranjas e abacaxis não amadurecem mais.",
   "in": [
    "Banana",
@@ -1770,7 +1770,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "flightless": {
   "sign": "Aves que não voam",
-  "stamp": "Aves sem voo",
+  "stamp": "Aves que não voam",
   "fact": "Nenhuma delas voa. O kakapo, da Nova Zelândia, é o único papagaio que não voa.",
   "in": [
    "Avestruz",
@@ -1879,7 +1879,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "dinosaurs": {
   "sign": "Eram dinossauros",
   "stamp": "Dinossauros",
-  "fact": "Eram dinossauros. Os pterodáctilos, os plesiossauros e os mosassauros não eram: eram outros répteis da mesma época.",
+  "fact": "Eram dinossauros. Os pterodátilos, os plesiossauros e os mosassauros não eram: eram outros répteis da mesma época.",
   "in": [
    "T. rex",
    "Triceratops",
@@ -1887,7 +1887,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   ],
   "out": [
    "Mosassauro",
-   "Pterodáctilo"
+   "Pterodátilo"
   ],
   "door": [
    [
@@ -2239,9 +2239,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "italian-cheeses": {
   "sign": "São queijos da Itália",
   "stamp": "Queijos italianos",
-  "fact": "Todos são queijos da Itália. O Parmigiano-Reggiano, o verdadeiro parmesão, só pode ser produzido em regiões determinadas da Itália.",
+  "fact": "Todos são queijos da Itália. O Parmigiano-Reggiano, o verdadeiro parmesão, só pode ser produzido em uma área do norte da Itália.",
   "in": [
-   "Mozarela",
+   "Muçarela",
    "Parmesão",
    "Gorgonzola"
   ],
@@ -2491,7 +2491,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "danube": {
   "sign": "O Danúbio passa por eles",
   "stamp": "No Danúbio",
-  "fact": "O Danúbio atravessa ou margeia dez países. Partes da República Tcheca, da Polônia, da Suíça e da Itália apenas drenam para ele.",
+  "fact": "O Danúbio atravessa ou margeia dez países. Partes da República Tcheca, da Polônia, da Suíça e da Itália só mandam água para ele.",
   "in": [
    "Alemanha",
    "Áustria",
@@ -2531,7 +2531,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "in": [
    "Judô",
    "Sumô",
-   "Kendo"
+   "Kendô"
   ],
   "out": [
    "Kung fu",
@@ -2539,7 +2539,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   ],
   "door": [
    [
-    "Aikido",
+    "Aikidô",
     1
    ],
    [
@@ -2707,7 +2707,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "southern-capitals": {
   "sign": "Ficam ao sul do equador",
   "stamp": "Ao sul do equador",
-  "fact": "Todas ficam ao sul do equador. Nairóbi está a 1°17′ ao sul dele, enquanto Campala, a capital de Uganda, está a 0°19′ ao norte.",
+  "fact": "Todas ficam ao sul do equador. Nairóbi está a 1°17′ ao sul dele, enquanto Kampala, a capital de Uganda, está a 0°19′ ao norte.",
   "in": [
    "Camberra",
    "Buenos Aires",
@@ -2723,7 +2723,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     1
    ],
    [
-    "Campala",
+    "Kampala",
     0
    ],
    [
@@ -2887,7 +2887,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "drupes": {
   "sign": "Para um botânico, são drupas",
   "stamp": "Drupas",
-  "fact": "São drupas: a semente fica dentro de uma casca dura, como uma pedra. O coco também é uma drupa, e sua casca dura é esse caroço.",
+  "fact": "São drupas: a semente fica dentro de um caroço duro como pedra. O coco também é uma drupa, e sua casca dura é esse caroço.",
   "in": [
    "Pêssego",
    "Cereja",
@@ -2923,7 +2923,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "andes": {
   "sign": "A cordilheira dos Andes passa por eles",
   "stamp": "Os Andes",
-  "fact": "A cordilheira dos Andes passa por todos eles. É a mais longa de qualquer continente e atravessa sete países.",
+  "fact": "A cordilheira dos Andes passa por todos eles. É a mais longa em terra firme e atravessa sete países.",
   "in": [
    "Chile",
    "Peru",
@@ -3059,7 +3059,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "Geco",
+    "Lagartixa",
     1
    ]
   ]
@@ -3067,7 +3067,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "us-presidents": {
   "sign": "Foram presidentes dos Estados Unidos",
   "stamp": "Presidentes dos EUA",
-  "fact": "Todos foram presidentes dos Estados Unidos: Washington o 1º, Jefferson o 3º e Lincoln o 16º. Franklin e Hamilton nunca foram.",
+  "fact": "Todos foram presidentes dos Estados Unidos: Washington, o 1º; Jefferson, o 3º; e Lincoln, o 16º. Franklin e Hamilton nunca foram.",
   "in": [
    "George Washington",
    "Abraham Lincoln",
@@ -3319,7 +3319,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "egg-layers": {
   "sign": "Põem ovos",
   "stamp": "Põem ovos",
-  "fact": "As pítons põem ovos, mas as jiboias dão à luz filhotes vivos. O ornitorrinco e o equidna são mamíferos que põem ovos.",
+  "fact": "As pítons põem ovos, mas as jiboias dão à luz filhotes vivos. O ornitorrinco e a equidna são mamíferos que põem ovos.",
   "in": [
    "Galinha",
    "Píton",
@@ -3535,7 +3535,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "palms": {
   "sign": "Vêm de palmeiras",
   "stamp": "De palmeiras",
-  "fact": "Cocos, tâmaras, açaí, óleo de palma e nozes-de-bétel vêm todos de palmeiras. A bananeira não é uma palmeira: é uma erva gigante.",
+  "fact": "Cocos, tâmaras, açaí, rattan e nozes-de-bétel vêm todos de palmeiras. A bananeira não é uma palmeira: é uma erva gigante.",
   "in": [
    "Coco",
    "Tâmaras",
@@ -3547,7 +3547,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   ],
   "door": [
    [
-    "Óleo de palma",
+    "Rattan",
     1
    ],
    [
@@ -3571,14 +3571,14 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "mughals": {
   "sign": "Foram imperadores mogóis",
   "stamp": "Imperadores mogóis",
-  "fact": "Foram os seis primeiros imperadores mogóis, de Babur, o fundador, a Aurangzeb. Asoka governou o Império Máuria muito antes.",
+  "fact": "Foram os seis primeiros imperadores mogóis, de Babur, o fundador, a Aurangzeb. Ashoka governou o Império Máuria muito antes.",
   "in": [
    "Akbar",
    "Babur",
    "Shah Jahan"
   ],
   "out": [
-   "Asoka",
+   "Ashoka",
    "Tipu Sultan"
   ],
   "door": [
@@ -3643,11 +3643,11 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "bears": {
   "sign": "São ursos",
   "stamp": "Ursos",
-  "fact": "São todos ursos, e o panda-gigante também. O coala é um marsupial, e nem o panda-vermelho nem o minúsculo urso-d'água são ursos.",
+  "fact": "São todos ursos, inclusive o panda-gigante. O coala é um marsupial, e nem o panda-vermelho nem o minúsculo urso-d'água são ursos.",
   "in": [
-   "Urso-grizzly",
+   "Grizzly",
    "Urso-polar",
-   "Urso-malaio"
+   "Panda-gigante"
   ],
   "out": [
    "Coala",
@@ -3655,7 +3655,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   ],
   "door": [
    [
-    "Panda-gigante",
+    "Urso-malaio",
     1
    ],
    [
@@ -3827,7 +3827,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "in": [
    "Lênin",
    "Stálin",
-   "Khrushchov"
+   "Kruschev"
   ],
   "out": [
    "Trótski",
@@ -3987,7 +3987,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "Quefir",
+    "Kefir",
     1
    ],
    [
@@ -4087,7 +4087,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   ],
   "door": [
    [
-    "Geotermia",
+    "Energia geotérmica",
     1
    ],
    [
@@ -4255,10 +4255,10 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "soy": {
   "sign": "Feitos de soja",
   "stamp": "Alimentos de soja",
-  "fact": "Tofu, tempeh, missô e natto começam todos como grãos de soja. O homus é feito de grão-de-bico, e a polenta, de fubá.",
+  "fact": "Tofu, tempeh, missô, natto e tamari começam todos como grãos de soja. O homus é feito de grão-de-bico, e a polenta, de fubá.",
   "in": [
    "Tofu",
-   "Molho de soja",
+   "Edamame",
    "Missô"
   ],
   "out": [
@@ -4275,7 +4275,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "Edamame",
+    "Tamari",
     1
    ],
    [
@@ -4363,7 +4363,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "primates": {
   "sign": "São primatas",
   "stamp": "Primatas",
-  "fact": "São todos primatas, a ordem que reúne lêmures, társios, macacos, grandes símios e seres humanos. O aie-aie é um lêmure.",
+  "fact": "São todos primatas, a ordem que reúne lêmures, társios, macacos, antropoides e seres humanos. O aie-aie é um lêmure.",
   "in": [
    "Lêmure",
    "Babuíno",
@@ -4531,7 +4531,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     1
    ],
    [
-    "Okapi",
+    "Ocapi",
     0
    ],
    [
@@ -4542,7 +4542,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "soviet-space": {
   "sign": "Enviados ao espaço pela URSS",
-  "stamp": "Espaço soviético",
+  "stamp": "A URSS no espaço",
   "fact": "A União Soviética enviou todos ao espaço: o primeiro satélite, o primeiro animal em órbita e o primeiro homem e a primeira mulher.",
   "in": [
    "Sputnik 1",
@@ -4687,7 +4687,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "austen": {
   "sign": "São romances de Jane Austen",
   "stamp": "Jane Austen",
-  "fact": "Jane Austen escreveu seis romances, e estes estão entre eles. Jane Eyre e O Morro dos Ventos Uivantes são das irmãs Brontë.",
+  "fact": "Jane Austen escreveu seis romances, e são exatamente estes. Jane Eyre e O Morro dos Ventos Uivantes são das irmãs Brontë.",
   "in": [
    "Orgulho e Preconceito",
    "Emma",
@@ -4723,7 +4723,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "simple-machines": {
   "sign": "São máquinas simples",
   "stamp": "Máquinas simples",
-  "fact": "São as máquinas simples clássicas: a alavanca, a roda e eixo, a polia, o plano inclinado, a cunha e o parafuso.",
+  "fact": "São as máquinas simples clássicas: a alavanca, a roda e o eixo, a polia, o plano inclinado, a cunha e o parafuso.",
   "in": [
    "Alavanca",
    "Polia",
@@ -4759,7 +4759,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "fungi": {
   "sign": "São fungos",
   "stamp": "Fungos",
-  "fact": "São todos fungos, como os bolores. A alga marinha e o nori são algas, e a espirulina é feita de cianobactérias.",
+  "fact": "São todos fungos, como os bolores. O nori é uma alga marinha, e a espirulina é feita de cianobactérias.",
   "in": [
    "Cogumelo",
    "Levedura",
@@ -4867,14 +4867,14 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "snakes": {
   "sign": "São cobras",
   "stamp": "Cobras",
-  "fact": "São todas cobras. O licranço é um lagarto sem patas, e a cecília, um anfíbio.",
+  "fact": "São todas cobras. A cobra-de-vidro é um lagarto sem patas, e a cobra-cega, um anfíbio.",
   "in": [
    "Naja",
    "Píton",
    "Cascavel"
   ],
   "out": [
-   "Licranço",
+   "Cobra-de-vidro",
    "Enguia"
   ],
   "door": [
@@ -4883,7 +4883,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     1
    ],
    [
-    "Cecília",
+    "Cobra-cega",
     0
    ],
    [
@@ -5083,7 +5083,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "dutch-words": {
   "sign": "Palavras inglesas que vêm do holandês",
   "stamp": "Do holandês",
-  "fact": "Todas chegaram ao inglês vindas do holandês: cookie vem de koekje, um bolinho, e boss vem de baas, um mestre.",
+  "fact": "Todas chegaram ao inglês vindas do holandês: cookie vem de koekje, um bolinho, e boss vem de baas, um patrão.",
   "in": [
    "Cookie",
    "Boss",
@@ -5195,7 +5195,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "in": [
    "Ana Bolena",
    "Catarina de Aragão",
-   "Joana Seymour"
+   "Jane Seymour"
   ],
   "out": [
    "Maria Tudor",
@@ -5215,7 +5215,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     1
    ],
    [
-    "Joana Grey",
+    "Jane Grey",
     0
    ],
    [
@@ -5227,7 +5227,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "amphibians": {
   "sign": "São anfíbios",
   "stamp": "Anfíbios",
-  "fact": "São todos anfíbios, e as cecílias, que não têm patas, também. Lagartos, gecos e crocodilos são répteis.",
+  "fact": "São todos anfíbios, até a cobra-cega, ou cecília, que não tem patas. Lagartos, lagartixas e crocodilos são répteis.",
   "in": [
    "Rã",
    "Sapo",
@@ -5243,7 +5243,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     1
    ],
    [
-    "Geco",
+    "Lagartixa",
     0
    ],
    [
@@ -5255,7 +5255,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "Cecília",
+    "Cobra-cega",
     1
    ]
   ]

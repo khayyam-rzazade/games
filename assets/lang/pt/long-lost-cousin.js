@@ -26,7 +26,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "O panda-vermelho não é um urso. Ele pertence ao grupo dos guaxinins, das doninhas e dos cangambás. O panda-gigante, esse sim, é um urso de verdade."
  },
  "mushroom": {
-  "fact": "Os fungos são mais próximos dos animais do que das plantas. O cogumelo é um primo distante de você, e não do carvalho."
+  "fact": "Os fungos são mais próximos dos animais do que das plantas. O cogumelo é um primo mais próximo seu do que do carvalho."
  },
  "bat": {
   "fact": "Morcegos não são ratos voadores. Eles fazem parte do grupo dos cavalos, gatos, cachorros e baleias. Os camundongos ficam no outro grande ramo, o dos macacos e o nosso."
@@ -44,13 +44,13 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Os vaga-lumes não são moscas. São besouros, como as joaninhas."
  },
  "anteater": {
-  "fact": "Os tamanduás e as preguiças são parentes próximos. Em inglês, o pangolim é chamado de “tamanduá escamoso” e a equidna de “tamanduá espinhoso”, mas nenhum dos dois é parente próximo."
+  "fact": "Os tamanduás e as preguiças são parentes próximos. Em inglês, o pangolim é chamado de “tamanduá escamoso” e a equidna, de “tamanduá espinhoso”, mas nenhum dos dois é parente próximo."
  },
  "centipede": {
   "fact": "As centopeias e os piolhos-de-cobra são parentes próximos. Os dois têm muitas patas, e nenhum deles é inseto."
  },
  "aardvark": {
-  "fact": "O porco-formigueiro pertence a um grupo africano que inclui os elefantes, as vacas-marinhas e os híraxes. Ele não é parente próximo dos porcos."
+  "fact": "O porco-formigueiro pertence a um grupo africano que inclui os elefantes, as vacas-marinhas e os hírax. Ele não é parente próximo dos porcos."
  },
  "triceratops": {
   "fact": "O Triceratops era um dinossauro, e as aves são dinossauros vivos. As tartarugas são répteis de outro ramo, e o chifre do rinoceronte só se parece com os dele."
@@ -86,7 +86,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Os tucanos fazem parte da mesma ordem dos pica-paus. Os calaus, aves da África e da Ásia, desenvolveram o bico grande por conta própria."
  },
  "porcupine": {
-  "fact": "Os porcos-espinhos são roedores do ramo do porquinho-da-índia. Os camundongos são roedores de outro ramo, e os ouriços, que comem insetos, desenvolveram os espinhos por conta própria."
+  "fact": "Os porcos-espinhos são roedores do ramo do porquinho-da-índia. Os camundongos são roedores de outro ramo, e os ouriços-europeus, que comem insetos, desenvolveram os espinhos por conta própria."
  },
  "mantis": {
   "fact": "Os parentes mais próximos do louva-a-deus são as baratas e os cupins."
@@ -101,7 +101,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "A orca, que muita gente chama de baleia, é a maior integrante da família dos golfinhos."
  },
  "flea": {
-  "fact": "As pulgas são mais próximas das moscas do que dos piolhos. As borboletas vêm em seguida: como as pulgas e as moscas, elas passam por uma pupa. Os piolhos, não."
+  "fact": "As pulgas são mais próximas das moscas do que dos piolhos. As borboletas vêm em seguida: como as pulgas e as moscas, elas passam pela fase de pupa. Os piolhos, não."
  },
  "pangolin": {
   "fact": "Os parentes vivos mais próximos do pangolim são os carnívoros, como os gatos. Os cavalos estão em um ramo vizinho. As escamas dele só lembram a armadura de um tatu."
@@ -131,10 +131,10 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "O panda-gigante é um urso de verdade. O panda-vermelho não é: ele pertence ao grupo dos guaxinins e das doninhas."
  },
  "sea_urchin": {
-  "fact": "Os ouriços-do-mar e as estrelas-do-mar fazem parte do mesmo grupo. Até o ouriço é mais próximo do ouriço-do-mar do que a água-viva."
+  "fact": "Os ouriços-do-mar e as estrelas-do-mar fazem parte do mesmo grupo. Até o ouriço-europeu é mais próximo do ouriço-do-mar do que a água-viva."
  },
  "swallow": {
-  "fact": "As andorinhas são aves canoras, como os pardais, e os parentes mais próximos das aves canoras são os papagaios. Os andorinhões só se parecem com as andorinhas."
+  "fact": "As andorinhas são aves canoras, como os pardais, e os papagaios são parentes próximos das aves canoras. Os andorinhões só se parecem com as andorinhas."
  },
  "tomato": {
   "fact": "O tomate e a batata pertencem ao mesmo gênero. As pimentas estão na mesma família, a das solanáceas. Os cogumelos nem são plantas."
@@ -146,10 +146,10 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "As abelhas evoluíram de vespas."
  },
  "sugar_glider": {
-  "fact": "O petauro-do-açúcar é um marsupial, da mesma ordem do coala. Os esquilos-voadores desenvolveram a membrana de planar por conta própria."
+  "fact": "O petauro-do-açúcar é um marsupial, da mesma ordem do coala. Os esquilos-voadores desenvolveram a membrana para planar por conta própria."
  },
  "ichthyosaur": {
-  "fact": "Os ictiossauros eram répteis do mar. O formato de golfinho deles evoluiu por conta própria: um caso clássico de aparências parecidas."
+  "fact": "Os ictiossauros eram répteis do mar. O formato de golfinho deles evoluiu por conta própria: um caso clássico de bichos que só se parecem por fora."
  },
  "thylacine": {
   "fact": "O tigre-da-tasmânia era um marsupial, como o canguru. Ele só se parecia com um lobo. O ornitorrinco também é australiano, mas bota ovos."
@@ -158,7 +158,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "O tubarão-baleia é um tubarão. As baleias são mamíferos, e uma baleia é mais próxima de um atum do que de qualquer tubarão."
  },
  "ostrich": {
-  "fact": "Os avestruzes e os emus ficam no mesmo ramo antigo das aves, o que também reúne os kiwis e as emas."
+  "fact": "Os avestruzes e os emus ficam no mesmo ramo antigo das aves, que também reúne os kiwis e as emas."
  },
  "tapir": {
   "fact": "As antas se parecem um pouco com porcos, mas pertencem ao grupo dos cavalos e dos rinocerontes."
@@ -173,7 +173,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "O Dimetrodon não era um dinossauro. Ele faz parte da linhagem que levou aos mamíferos, por isso é mais próximo de um cachorro do que do T. rex ou de uma galinha."
  },
  "armadillo": {
-  "fact": "Os tatus fazem parte do mesmo grupo das preguiças e dos tamanduás. O pangolim também tem armadura, mas pertence ao grupo dos gatos e de outros carnívoros."
+  "fact": "Os tatus fazem parte do mesmo grupo das preguiças e dos tamanduás. O pangolim também tem armadura, mas é mais próximo dos gatos e de outros carnívoros."
  },
  "woodlouse": {
   "fact": "Os tatuzinhos-de-jardim são crustáceos que vivem em terra firme, parentes dos camarões e dos caranguejos."
@@ -185,7 +185,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "As enguias são peixes ósseos, como o salmão. As lampreias parecem enguias, mas são peixes sem mandíbula, de um ramo muito mais antigo. Até uma rã é mais próxima da enguia."
  },
  "duck": {
-  "fact": "Patos e galinhas pertencem ao mesmo ramo antigo das aves: os anseriformes (como o pato) e os galiformes (como a galinha) formam um só grupo. As carquejas só se parecem com patos."
+  "fact": "Patos e galinhas são parentes: as aves do grupo do pato e as do grupo da galinha formam um só ramo antigo. Os galeirões só se parecem com patos."
  },
  "dolphin": {
   "fact": "Golfinhos e baleias descendem de mamíferos terrestres com casco, o grupo das vacas, dos porcos e dos hipopótamos. Os cavalos também têm casco, mas são de outro ramo."
@@ -218,7 +218,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "As lesmas são caracóis que perderam a concha. O polvo também é um molusco, e as minhocas pertencem a outro grupo."
  },
  "echidna": {
-  "fact": "A equidna e o ornitorrinco são os únicos mamíferos que botam ovos. Os ouriços e os porcos-espinhos desenvolveram os espinhos por conta própria."
+  "fact": "A equidna e o ornitorrinco são os únicos mamíferos que botam ovos. Os ouriços-europeus e os porcos-espinhos desenvolveram os espinhos por conta própria."
  },
  "lungfish": {
   "fact": "Os peixes-pulmonados são os parentes vivos mais próximos de todos os animais de quatro membros, por isso um peixe-pulmonado é mais próximo de uma vaca do que de um salmão. O ancestral comum deles viveu há cerca de 420 milhões de anos."
@@ -233,25 +233,25 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Os mamutes eram elefantes, da mesma família. Em seguida vêm os peixes-boi: as vacas-marinhas são parentes próximas dos elefantes. Os hipopótamos só parecem parentes."
  },
  "pterodactyl": {
-  "fact": "Os pterossauros eram répteis voadores e os parentes mais próximos dos dinossauros, e as aves são dinossauros. Os morcegos aprenderam a voar por conta própria."
+  "fact": "Os pterodátilos eram répteis voadores, parentes próximos dos dinossauros, e as aves são dinossauros. Os morcegos aprenderam a voar por conta própria."
  },
  "earthworm": {
   "fact": "As sanguessugas são parentes próximas das minhocas."
  },
  "shrew": {
-  "fact": "O musaranho parece um camundongo, mas não é roedor. Ele pertence ao grupo dos ouriços e das toupeiras, e até os morcegos são mais próximos dele do que os camundongos."
+  "fact": "O musaranho parece um camundongo, mas não é roedor. Ele pertence ao grupo dos ouriços-europeus e das toupeiras, e até os morcegos são mais próximos dele do que os camundongos."
  },
  "horse": {
-  "fact": "Cavalos, rinocerontes e antas são os mamíferos de casco com dedos ímpares. As vacas e os camelos têm dedos pares, de outro ramo."
+  "fact": "Cavalos, rinocerontes e antas são os mamíferos de casco com dedos ímpares. As vacas e os camelos têm dedos pares e são de outro ramo."
  },
  "crane": {
-  "fact": "Os grous podem parecer garças, mas pertencem ao mesmo grupo das saracuras, como a carqueja. As garças pertencem a outro grupo de aves."
+  "fact": "Os grous podem parecer garças, mas pertencem ao mesmo grupo das saracuras, como o galeirão. As garças pertencem a outro grupo de aves."
  },
  "wolf": {
   "fact": "As focas são carnívoros do lado dos cães, então o lobo é mais próximo da foca do que da hiena, que fica do lado dos gatos. O tigre-da-tasmânia era um marsupial que só se parecia com um lobo."
  },
  "tuna": {
-  "fact": "Atuns e cavalos-marinhos não se parecem em nada, mas pertencem ao mesmo grupo de peixes ósseos. Os salmões ficam em outro ramo, e as enguias em um ramo mais antigo."
+  "fact": "Atuns e cavalos-marinhos não se parecem em nada, mas pertencem ao mesmo grupo de peixes ósseos. Os salmões ficam em outro ramo, e as enguias, em um ramo mais antigo."
  },
  "platypus": {
   "fact": "O ornitorrinco tem bico de pato e cauda de castor, mas é um mamífero. Ele e as equidnas são os únicos mamíferos vivos que botam ovos."
@@ -260,10 +260,10 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Lagartos e aves são ambos répteis, então um lagarto é mais próximo de uma galinha do que de um cachorro. As salamandras são anfíbios, como as rãs."
  },
  "manatee": {
-  "fact": "Os peixes-boi fazem parte dos Afrotheria, um grupo de mamíferos que também inclui o porco-formigueiro e os elefantes. As morsas e os golfinhos pertencem a outro grupo, e as vacas-marinhas ficaram parecidas com eles por conta própria."
+  "fact": "Os peixes-boi fazem parte dos afrotérios, um grupo de mamíferos que também inclui o porco-formigueiro e os elefantes. As morsas e os golfinhos pertencem a outro grupo, e as vacas-marinhas ficaram parecidas com eles por conta própria."
  },
  "housefly": {
-  "fact": "As moscas, as borboletas e as abelhas passam por uma pupa, e as abelhas foram as primeiras a se separar. A libélula não é uma mosca e não tem fase de pupa."
+  "fact": "As moscas, as borboletas e as abelhas passam pela fase de pupa, e as abelhas foram as primeiras a se separar. A libélula não é uma mosca e não tem essa fase."
  },
  "lobster": {
   "fact": "Insetos e crustáceos formam um mesmo ramo dos artrópodes, então a lagosta é mais próxima de um besouro do que de um escorpião. Os escorpiões são aracnídeos."
@@ -278,7 +278,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Os piolhos-de-cobra e as centopeias são miriápodes. Os tatuzinhos-de-jardim são crustáceos, outros artrópodes. As minhocas nem são artrópodes."
  },
  "mastodon": {
-  "fact": "Mastodontes e mamutes eram parentes dos elefantes. Os híraxes são pequenos primos africanos dos elefantes. Os rinocerontes só parecem parentes."
+  "fact": "Mastodontes e mamutes eram parentes dos elefantes. Os hírax são pequenos primos africanos dos elefantes. Os rinocerontes só parecem parentes."
  },
  "great_white": {
   "fact": "Tubarões e arraias são parentes próximos, com esqueleto de cartilagem. Os golfinhos parecem tubarões, mas são mamíferos. O polvo não tem coluna vertebral nenhuma."
@@ -299,7 +299,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "As esponjas-do-mar são animais, como os corais. Os cogumelos são fungos, que são mais próximos dos animais do que das plantas. O musgo é uma planta."
  },
  "moth": {
-  "fact": "Mariposas e borboletas pertencem à mesma ordem de insetos. As moscas também se desenvolvem passando por uma pupa. As libélulas são um ramo mais antigo."
+  "fact": "Mariposas e borboletas pertencem à mesma ordem de insetos. As moscas também passam pela fase de pupa quando crescem. As libélulas são um ramo mais antigo."
  },
  "orangutan": {
   "fact": "Orangotangos e humanos são grandes primatas, assim como os gorilas e os chimpanzés. Os macacos são primatas, mas não são grandes primatas. As preguiças só têm em comum a vida nas árvores."
@@ -329,10 +329,10 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Os vaga-lumes são besouros. As baratas são insetos que só se parecem com besouros. As aranhas nem são insetos."
  },
  "coral": {
-  "fact": "Corais e águas-vivas são cnidários. Os animais como nós são os parentes mais próximos deles em seguida. As esponjas se separaram antes dos dois."
+  "fact": "Corais e águas-vivas são cnidários. Fora do próprio grupo, os parentes mais próximos deles são os animais como nós. As esponjas se separaram antes dos dois."
  },
  "hedgehog": {
-  "fact": "Os ouriços e os musaranhos formam um grupo natural, junto com as toupeiras. Os porcos-espinhos só têm os espinhos em comum: são roedores. As equidnas são mamíferos que botam ovos."
+  "fact": "Os ouriços-europeus e os musaranhos formam um grupo natural, junto com as toupeiras. Os porcos-espinhos só têm os espinhos em comum: são roedores. As equidnas são mamíferos que botam ovos."
  },
  "grasshopper": {
   "fact": "Gafanhotos e baratas pertencem ao mesmo ramo dos insetos. As borboletas também conseguem dobrar as asas para trás. As libélulas não conseguem."
@@ -356,7 +356,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Gatos e cachorros são carnívoros. O pangolim, com escamas e tudo, pertence ao mesmo grande ramo de mamíferos. Os coelhos pertencem a outro."
  },
  "elephant_bird": {
-  "fact": "A gigantesca ave-elefante era a mais próxima do pequeno kiwi. O avestruz se separou antes. As galinhas pertencem a outro ramo das aves."
+  "fact": "O parente mais próximo da gigantesca ave-elefante era o pequeno kiwi. O avestruz se separou antes. As galinhas pertencem a outro ramo das aves."
  },
  "rabbit": {
   "fact": "Os coelhos não são roedores, mas os roedores, como o porquinho-da-índia, são seus parentes mais próximos. Os humanos ficam no mesmo grande ramo. Os cangurus são marsupiais."
@@ -368,7 +368,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Albatrozes e pinguins fazem parte do grande grupo das aves aquáticas. As águias são aves terrestres. Os patos ficam em um ramo mais antigo das aves."
  },
  "walrus": {
-  "fact": "A morsa pertence ao grupo das focas e dos leões-marinhos. Os ursos também são carnívoros do lado dos cães, então estão mais perto do que os peixes-boi, que só parecem parentes."
+  "fact": "A morsa pertence ao grupo das focas e dos leões-marinhos. Os ursos também são carnívoros do lado dos cães, então são mais próximos dela do que os peixes-boi, que só parecem parentes."
  },
  "lamprey": {
   "fact": "A lampreia é um peixe sem mandíbula, mas é um vertebrado, como o salmão. As sanguessugas são vermes sem coluna vertebral. As águas-vivas estão ainda mais longe."
@@ -425,13 +425,13 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "As arraias são parentes próximas dos tubarões: ambos têm esqueleto de cartilagem. Os salmões são peixes ósseos. O polvo não tem coluna vertebral nenhuma."
  },
  "ladybird": {
-  "fact": "As joaninhas são besouros. Besouros e borboletas passam por uma pupa quando crescem; as baratas, não. Os carrapatos nem são insetos."
+  "fact": "As joaninhas são besouros. Besouros e borboletas passam pela fase de pupa quando crescem; as baratas, não. Os carrapatos nem são insetos."
  },
  "rhino": {
   "fact": "Rinocerontes e antas são os parentes mais próximos entre si. Os cavalos também são mamíferos de casco com dedos ímpares. Os elefantes só parecem parentes."
  },
  "coot": {
-  "fact": "As carquejas e os grous pertencem à mesma ordem de aves. As garças ficam em outro grupo. Os patos estão em um ramo mais antigo."
+  "fact": "Os galeirões e os grous pertencem à mesma ordem de aves. As garças ficam em outro grupo. Os patos estão em um ramo mais antigo."
  },
  "gorilla": {
   "fact": "Gorilas, chimpanzés e humanos formam um grupo próximo de grandes primatas. Os orangotangos se separaram antes. Os macacos nem são grandes primatas."
@@ -440,10 +440,10 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Lulas e polvos são cefalópodes. Os caracóis também são moluscos, mas de outra classe. As águas-vivas nem são moluscos."
  },
  "wasp": {
-  "fact": "Formigas e vespas pertencem à mesma ordem de insetos, junto com as abelhas. As moscas também passam por uma pupa quando crescem. Os gafanhotos, não."
+  "fact": "Formigas e vespas pertencem à mesma ordem de insetos, junto com as abelhas. As moscas também passam pela fase de pupa quando crescem. Os gafanhotos, não."
  },
  "flying_squirrel": {
-  "fact": "Os esquilos-voadores e os cães-da-pradaria são ambos da família dos esquilos. Os camundongos também são roedores. O petauro-do-açúcar só se parece com eles: é um marsupial."
+  "fact": "Os esquilos-voadores e os cães-da-pradaria são ambos da família dos esquilos. Os camundongos também são roedores. O petauro-do-açúcar só se parece com os esquilos-voadores: é um marsupial."
  },
  "emu": {
   "fact": "O kiwi é mais próximo do emu do que o avestruz: os avestruzes se separaram primeiro. Os perus ficam em um ramo totalmente diferente."
@@ -984,10 +984,10 @@ window.LG_PUZZLES["long-lost-cousin.things"] = {
   "bare": "porco-espinho"
  },
  "hedgehog": {
-  "name": "Ouriço",
-  "the": "o ouriço",
-  "of": "do ouriço",
-  "bare": "ouriço"
+  "name": "Ouriço-europeu",
+  "the": "o ouriço-europeu",
+  "of": "do ouriço-europeu",
+  "bare": "ouriço-europeu"
  },
  "guinea_pig": {
   "name": "Porquinho-da-índia",
@@ -1344,10 +1344,10 @@ window.LG_PUZZLES["long-lost-cousin.things"] = {
   "bare": "salmão"
  },
  "coot": {
-  "name": "Carqueja",
-  "the": "a carqueja",
-  "of": "da carqueja",
-  "bare": "carqueja"
+  "name": "Galeirão",
+  "the": "o galeirão",
+  "of": "do galeirão",
+  "bare": "galeirão"
  },
  "salamander": {
   "name": "Salamandra",
@@ -1440,10 +1440,10 @@ window.LG_PUZZLES["long-lost-cousin.things"] = {
   "bare": "peixe-boi"
  },
  "pterodactyl": {
-  "name": "Pterodáctilo",
-  "the": "o pterodáctilo",
-  "of": "do pterodáctilo",
-  "bare": "pterodáctilo"
+  "name": "Pterodátilo",
+  "the": "o pterodátilo",
+  "of": "do pterodátilo",
+  "bare": "pterodátilo"
  },
  "leech": {
   "name": "Sanguessuga",

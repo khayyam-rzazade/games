@@ -446,7 +446,7 @@ window.LG_PUZZLES["years-apart.events"] = {
  "columbus": {
   "t": "Cristóvão Colombo chega às Américas",
   "y": "1492",
-  "stamp": "Colombo chega"
+  "stamp": "Chegada de Colombo"
  },
  "rosetta": {
   "t": "A Pedra de Roseta é encontrada",
@@ -504,7 +504,7 @@ window.LG_PUZZLES["years-apart.events"] = {
   "stamp": "Primeiras Olimpíadas"
  },
  "hagia": {
-  "t": "A Santa Sofia fica pronta",
+  "t": "A Basílica de Santa Sofia fica pronta",
   "y": "537 d.C.",
   "stamp": "Santa Sofia"
  },
@@ -546,7 +546,7 @@ window.LG_PUZZLES["years-apart.events"] = {
  "tokugawa": {
   "t": "Tokugawa Ieyasu se torna xogum",
   "y": "1603",
-  "stamp": "Tokugawa xogum"
+  "stamp": "Xogum Tokugawa"
  },
  "meiji": {
   "t": "O imperador do Japão volta ao poder",
@@ -554,9 +554,9 @@ window.LG_PUZZLES["years-apart.events"] = {
   "stamp": "Restauração Meiji"
  },
  "railway": {
-  "t": "A primeira ferrovia pública de passageiros é inaugurada",
+  "t": "A primeira ferrovia pública a vapor é inaugurada",
   "y": "1825",
-  "stamp": "Primeira ferrovia"
+  "stamp": "Ferrovia a vapor"
  },
  "rome-falls": {
   "t": "O último imperador romano do Ocidente é deposto",
@@ -596,7 +596,7 @@ window.LG_PUZZLES["years-apart.events"] = {
  "gama": {
   "t": "Vasco da Gama chega à Índia por mar",
   "y": "1498",
-  "stamp": "Gama na Índia"
+  "stamp": "Vasco da Gama na Índia"
  },
  "cortes": {
   "t": "Hernán Cortés entra na capital asteca",

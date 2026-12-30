@@ -31,7 +31,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "live-india-china": {
   "q": "De 100 personas en el mundo, ¿cuántas viven en India o en China?",
-  "sentence": "Más de una de cada tres personas vive solo en estos dos países.",
+  "sentence": "En solo estos dos países vive más de una de cada tres personas.",
   "stamp": "viven en India o China"
  },
  "live-americas": {
@@ -71,7 +71,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-children": {
   "q": "De 100 personas en el mundo, ¿cuántas son niños menores de 15 años?",
-  "sentence": "Eso cuenta a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.",
+  "sentence": "Eso incluye a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.",
   "stamp": "son niños menores de 15 años"
  },
  "home-internet": {
@@ -82,7 +82,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "work-farming": {
   "q": "De 100 personas que trabajan en el mundo, ¿cuántas trabajan en la agricultura?",
   "sentence": "Aquí la agricultura incluye también el trabajo en los bosques y la pesca.",
-  "stamp": "personas trabajan en la agricultura"
+  "stamp": "trabajadores se dedican a la agricultura"
  },
  "school-read": {
   "q": "De 100 adultos en el mundo, ¿cuántos saben leer y escribir?",
@@ -95,9 +95,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "parlamentarios son mujeres"
  },
  "home-city": {
-  "q": "De 100 personas en el mundo, ¿cuántas viven en un pueblo o una ciudad?",
+  "q": "De 100 personas en el mundo, ¿cuántas viven en una ciudad, grande o pequeña?",
   "sentence": "Las otras 42 viven en el campo.",
-  "stamp": "viven en un pueblo o una ciudad"
+  "stamp": "viven en una ciudad, grande o pequeña"
  },
  "health-measles": {
   "q": "De 100 niños de un año en el mundo, ¿cuántos están vacunados contra el sarampión?",
@@ -121,12 +121,12 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "work-women": {
   "q": "De 100 personas de la fuerza laboral del mundo, ¿cuántas son mujeres?",
-  "sentence": "La fuerza laboral cuenta a todas las personas que tienen un empleo o lo buscan.",
+  "sentence": "La fuerza laboral incluye a todas las personas que tienen un empleo o lo buscan.",
   "stamp": "personas de la fuerza laboral son mujeres"
  },
  "home-toilet": {
   "q": "De 100 personas en el mundo, ¿cuántas tienen un baño seguro en casa?",
-  "sentence": "Seguro quiere decir un baño que no se comparte con otros hogares y cuyos desechos se eliminan o se tratan de forma segura.",
+  "sentence": "Un baño seguro no se comparte con otros hogares, y sus desechos se eliminan o se tratan de forma segura.",
   "stamp": "tienen un baño seguro en casa"
  },
  "money-account": {
@@ -136,13 +136,13 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "health-hunger": {
   "q": "De 100 personas en el mundo, ¿cuántas no tienen suficiente comida?",
-  "sentence": "No suficiente quiere decir muy pocas calorías para una vida normal y activa.",
+  "sentence": "Eso quiere decir muy pocas calorías para llevar una vida normal y activa.",
   "stamp": "no tienen suficiente comida"
  },
  "work-services": {
   "q": "De 100 personas que trabajan en el mundo, ¿cuántas trabajan en servicios, como tiendas, escuelas y oficinas?",
   "sentence": "Los servicios incluyen el comercio, el transporte, los hoteles, la enseñanza, la atención de la salud y el trabajo de oficina.",
-  "stamp": "personas trabajan en servicios"
+  "stamp": "trabajadores se dedican a los servicios"
  },
  "home-cooking": {
   "q": "De 100 personas en el mundo, ¿cuántas cocinan con combustibles limpios, como el gas o la electricidad?",
@@ -156,17 +156,17 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "health-births": {
   "q": "De 100 nacimientos en el mundo, ¿cuántos son atendidos por personal de salud capacitado?",
-  "sentence": "Capacitado quiere decir un médico, una enfermera o una partera.",
+  "sentence": "Personal capacitado es un médico, una enfermera o una partera.",
   "stamp": "nacimientos son atendidos por personal de salud capacitado"
  },
  "work-industry": {
   "q": "De 100 personas que trabajan en el mundo, ¿cuántas trabajan en la industria, como fábricas y construcción?",
   "sentence": "La industria incluye la minería, las fábricas, la construcción y el suministro de energía y agua.",
-  "stamp": "personas trabajan en la industria"
+  "stamp": "trabajadores se dedican a la industria"
  },
  "home-slum": {
-  "q": "De 100 personas que viven en los pueblos y ciudades del mundo, ¿cuántas viven en un asentamiento precario?",
-  "sentence": "Una vivienda de un asentamiento precario carece de al menos algo básico, como agua limpia, un baño, espacio suficiente o paredes firmes.",
+  "q": "De 100 personas que viven en las ciudades del mundo, ¿cuántas viven en un asentamiento precario?",
+  "sentence": "Una vivienda de un asentamiento precario carece de al menos una cosa básica, como agua limpia, un baño, espacio suficiente o paredes firmes.",
   "stamp": "habitantes de ciudades viven en un asentamiento precario"
  },
  "health-tobacco": {
@@ -177,11 +177,11 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "work-self": {
   "q": "De 100 personas que trabajan en el mundo, ¿cuántas trabajan por cuenta propia?",
   "sentence": "Eso incluye a quienes ayudan en un negocio o una granja de la familia sin cobrar un sueldo.",
-  "stamp": "personas trabajan por cuenta propia"
+  "stamp": "trabajadores trabajan por cuenta propia"
  },
  "people-parliament-fra": {
   "q": "De 100 parlamentarios en Francia, ¿cuántos son mujeres?",
-  "sentence": "Así que los hombres ocupan unos 64 de cada 100 escaños en su cámara baja o única.",
+  "sentence": "Así que los hombres ocupan unos 64 de cada 100 escaños en su cámara baja.",
   "stamp": "parlamentarios de Francia son mujeres"
  },
  "home-internet-bra": {
@@ -195,9 +195,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "personas en Rusia tienen 65 años o más"
  },
  "home-city-jpn": {
-  "q": "De 100 personas en Japón, ¿cuántas viven en un pueblo o una ciudad?",
+  "q": "De 100 personas en Japón, ¿cuántas viven en una ciudad, grande o pequeña?",
   "sentence": "Las otras 8 viven en el campo.",
-  "stamp": "personas en Japón viven en un pueblo o una ciudad"
+  "stamp": "personas en Japón viven en una ciudad, grande o pequeña"
  },
  "money-account-tur": {
   "q": "De 100 adultos en Turquía, ¿cuántos tienen una cuenta en un banco o de dinero móvil?",
@@ -206,13 +206,13 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-children-ken": {
   "q": "De 100 personas en Kenia, ¿cuántas son niños menores de 15 años?",
-  "sentence": "Eso cuenta a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.",
+  "sentence": "Eso incluye a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.",
   "stamp": "personas en Kenia son niños menores de 15 años"
  },
  "work-farming-chn": {
   "q": "De 100 personas que trabajan en China, ¿cuántas trabajan en la agricultura?",
   "sentence": "Aquí la agricultura incluye también el trabajo en los bosques y la pesca.",
-  "stamp": "personas en China trabajan en la agricultura"
+  "stamp": "trabajadores de China se dedican a la agricultura"
  },
  "home-cooking-ind": {
   "q": "De 100 personas en India, ¿cuántas cocinan con combustibles limpios, como el gas o la electricidad?",
@@ -236,7 +236,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "work-women-jpn": {
   "q": "De 100 personas de la fuerza laboral de Japón, ¿cuántas son mujeres?",
-  "sentence": "La fuerza laboral cuenta a todas las personas que tienen un empleo o lo buscan.",
+  "sentence": "La fuerza laboral incluye a todas las personas que tienen un empleo o lo buscan.",
   "stamp": "personas de la fuerza laboral de Japón son mujeres"
  },
  "home-water-eth": {
@@ -246,12 +246,12 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-bra": {
   "q": "De 100 parlamentarios en Brasil, ¿cuántos son mujeres?",
-  "sentence": "Así que los hombres ocupan unos 82 de cada 100 escaños en su cámara baja o única.",
+  "sentence": "Así que los hombres ocupan unos 82 de cada 100 escaños en su cámara baja.",
   "stamp": "parlamentarios de Brasil son mujeres"
  },
  "home-toilet-chn": {
   "q": "De 100 personas en China, ¿cuántas tienen un baño seguro en casa?",
-  "sentence": "Seguro quiere decir un baño que no se comparte con otros hogares y cuyos desechos se eliminan o se tratan de forma segura.",
+  "sentence": "Un baño seguro no se comparte con otros hogares, y sus desechos se eliminan o se tratan de forma segura.",
   "stamp": "personas en China tienen un baño seguro en casa"
  },
  "money-account-ken": {
@@ -270,18 +270,18 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "personas en Canadá tienen 65 años o más"
  },
  "home-city-vnm": {
-  "q": "De 100 personas en Vietnam, ¿cuántas viven en un pueblo o una ciudad?",
+  "q": "De 100 personas en Vietnam, ¿cuántas viven en una ciudad, grande o pequeña?",
   "sentence": "Las otras 61 viven en el campo.",
-  "stamp": "personas en Vietnam viven en un pueblo o una ciudad"
+  "stamp": "personas en Vietnam viven en una ciudad, grande o pequeña"
  },
  "work-farming-idn": {
   "q": "De 100 personas que trabajan en Indonesia, ¿cuántas trabajan en la agricultura?",
   "sentence": "Aquí la agricultura incluye también el trabajo en los bosques y la pesca.",
-  "stamp": "personas en Indonesia trabajan en la agricultura"
+  "stamp": "trabajadores de Indonesia se dedican a la agricultura"
  },
  "people-children-bra": {
   "q": "De 100 personas en Brasil, ¿cuántas son niños menores de 15 años?",
-  "sentence": "Eso cuenta a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.",
+  "sentence": "Eso incluye a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.",
   "stamp": "personas en Brasil son niños menores de 15 años"
  },
  "home-cooking-ken": {
@@ -291,7 +291,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-jpn": {
   "q": "De 100 parlamentarios en Japón, ¿cuántos son mujeres?",
-  "sentence": "Así que los hombres ocupan unos 84 de cada 100 escaños en su cámara baja o única.",
+  "sentence": "Así que los hombres ocupan unos 84 de cada 100 escaños en su cámara baja.",
   "stamp": "parlamentarios de Japón son mujeres"
  },
  "home-electricity-nga": {
@@ -320,14 +320,14 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "adultos en India tienen una cuenta en un banco o de dinero móvil"
  },
  "home-city-bgd": {
-  "q": "De 100 personas en Bangladés, ¿cuántas viven en un pueblo o una ciudad?",
+  "q": "De 100 personas en Bangladés, ¿cuántas viven en una ciudad, grande o pequeña?",
   "sentence": "Las otras 67 viven en el campo.",
-  "stamp": "personas en Bangladés viven en un pueblo o una ciudad"
+  "stamp": "personas en Bangladés viven en una ciudad, grande o pequeña"
  },
  "work-farming-bra": {
   "q": "De 100 personas que trabajan en Brasil, ¿cuántas trabajan en la agricultura?",
   "sentence": "Aquí la agricultura incluye también el trabajo en los bosques y la pesca.",
-  "stamp": "personas en Brasil trabajan en la agricultura"
+  "stamp": "trabajadores de Brasil se dedican a la agricultura"
  },
  "home-water-pak": {
   "q": "De 100 personas en Pakistán, ¿cuántas tienen agua potable segura en casa?",
@@ -336,7 +336,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-gbr": {
   "q": "De 100 parlamentarios en el Reino Unido, ¿cuántos son mujeres?",
-  "sentence": "Así que los hombres ocupan unos 60 de cada 100 escaños en su cámara baja o única.",
+  "sentence": "Así que los hombres ocupan unos 60 de cada 100 escaños en su cámara baja.",
   "stamp": "parlamentarios del Reino Unido son mujeres"
  },
  "home-cooking-nga": {
@@ -346,7 +346,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-children-deu": {
   "q": "De 100 personas en Alemania, ¿cuántas son niños menores de 15 años?",
-  "sentence": "Eso cuenta a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.",
+  "sentence": "Eso incluye a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.",
   "stamp": "personas en Alemania son niños menores de 15 años"
  },
  "home-electricity-eth": {
@@ -375,18 +375,18 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "adultos en Brasil tienen una cuenta en un banco o de dinero móvil"
  },
  "home-city-ken": {
-  "q": "De 100 personas en Kenia, ¿cuántas viven en un pueblo o una ciudad?",
+  "q": "De 100 personas en Kenia, ¿cuántas viven en una ciudad, grande o pequeña?",
   "sentence": "Las otras 68 viven en el campo.",
-  "stamp": "personas en Kenia viven en un pueblo o una ciudad"
+  "stamp": "personas en Kenia viven en una ciudad, grande o pequeña"
  },
  "work-farming-vnm": {
   "q": "De 100 personas que trabajan en Vietnam, ¿cuántas trabajan en la agricultura?",
   "sentence": "Aquí la agricultura incluye también el trabajo en los bosques y la pesca.",
-  "stamp": "personas en Vietnam trabajan en la agricultura"
+  "stamp": "trabajadores de Vietnam se dedican a la agricultura"
  },
  "people-parliament-ind": {
   "q": "De 100 parlamentarios en India, ¿cuántos son mujeres?",
-  "sentence": "Así que los hombres ocupan unos 86 de cada 100 escaños en su cámara baja o única.",
+  "sentence": "Así que los hombres ocupan unos 86 de cada 100 escaños en su cámara baja.",
   "stamp": "parlamentarios de India son mujeres"
  },
  "health-measles-mdg": {
@@ -396,7 +396,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "home-toilet-bra": {
   "q": "De 100 personas en Brasil, ¿cuántas tienen un baño seguro en casa?",
-  "sentence": "Seguro quiere decir un baño que no se comparte con otros hogares y cuyos desechos se eliminan o se tratan de forma segura.",
+  "sentence": "Un baño seguro no se comparte con otros hogares, y sus desechos se eliminan o se tratan de forma segura.",
   "stamp": "personas en Brasil tienen un baño seguro en casa"
  },
  "people-65-jpn": {
@@ -411,7 +411,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-children-ind": {
   "q": "De 100 personas en India, ¿cuántas son niños menores de 15 años?",
-  "sentence": "Eso cuenta a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.",
+  "sentence": "Eso incluye a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.",
   "stamp": "personas en India son niños menores de 15 años"
  },
  "home-internet-idn": {
@@ -421,7 +421,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "work-women-egy": {
   "q": "De 100 personas de la fuerza laboral de Egipto, ¿cuántas son mujeres?",
-  "sentence": "La fuerza laboral cuenta a todas las personas que tienen un empleo o lo buscan.",
+  "sentence": "La fuerza laboral incluye a todas las personas que tienen un empleo o lo buscan.",
   "stamp": "personas de la fuerza laboral de Egipto son mujeres"
  },
  "home-electricity-mdg": {
@@ -431,18 +431,18 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-can": {
   "q": "De 100 parlamentarios en Canadá, ¿cuántos son mujeres?",
-  "sentence": "Así que los hombres ocupan unos 70 de cada 100 escaños en su cámara baja o única.",
+  "sentence": "Así que los hombres ocupan unos 70 de cada 100 escaños en su cámara baja.",
   "stamp": "parlamentarios de Canadá son mujeres"
  },
  "home-city-nga": {
-  "q": "De 100 personas en Nigeria, ¿cuántas viven en un pueblo o una ciudad?",
+  "q": "De 100 personas en Nigeria, ¿cuántas viven en una ciudad, grande o pequeña?",
   "sentence": "Las otras 36 viven en el campo.",
-  "stamp": "personas en Nigeria viven en un pueblo o una ciudad"
+  "stamp": "personas en Nigeria viven en una ciudad, grande o pequeña"
  },
  "work-farming-eth": {
   "q": "De 100 personas que trabajan en Etiopía, ¿cuántas trabajan en la agricultura?",
   "sentence": "Aquí la agricultura incluye también el trabajo en los bosques y la pesca.",
-  "stamp": "personas en Etiopía trabajan en la agricultura"
+  "stamp": "trabajadores de Etiopía se dedican a la agricultura"
  },
  "home-water-bgd": {
   "q": "De 100 personas en Bangladés, ¿cuántas tienen agua potable segura en casa?",
@@ -466,7 +466,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-children-eth": {
   "q": "De 100 personas en Etiopía, ¿cuántas son niños menores de 15 años?",
-  "sentence": "Eso cuenta a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.",
+  "sentence": "Eso incluye a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.",
   "stamp": "personas en Etiopía son niños menores de 15 años"
  },
  "home-cooking-bgd": {
@@ -486,13 +486,13 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-nzl": {
   "q": "De 100 parlamentarios en Nueva Zelanda, ¿cuántos son mujeres?",
-  "sentence": "Así que los hombres ocupan unos 54 de cada 100 escaños en su cámara baja o única.",
+  "sentence": "Así que los hombres ocupan unos 54 de cada 100 escaños en su parlamento.",
   "stamp": "parlamentarios de Nueva Zelanda son mujeres"
  },
  "home-city-egy": {
-  "q": "De 100 personas en Egipto, ¿cuántas viven en un pueblo o una ciudad?",
+  "q": "De 100 personas en Egipto, ¿cuántas viven en una ciudad, grande o pequeña?",
   "sentence": "Las otras 57 viven en el campo.",
-  "stamp": "personas en Egipto viven en un pueblo o una ciudad"
+  "stamp": "personas en Egipto viven en una ciudad, grande o pequeña"
  },
  "people-65-ind": {
   "q": "De 100 personas en India, ¿cuántas tienen 65 años o más?",
@@ -502,7 +502,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "work-farming-ken": {
   "q": "De 100 personas que trabajan en Kenia, ¿cuántas trabajan en la agricultura?",
   "sentence": "Aquí la agricultura incluye también el trabajo en los bosques y la pesca.",
-  "stamp": "personas en Kenia trabajan en la agricultura"
+  "stamp": "trabajadores de Kenia se dedican a la agricultura"
  },
  "school-read-pak": {
   "q": "De 100 adultos en Pakistán, ¿cuántos saben leer y escribir?",
@@ -526,7 +526,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-children-chn": {
   "q": "De 100 personas en China, ¿cuántas son niños menores de 15 años?",
-  "sentence": "Eso cuenta a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.",
+  "sentence": "Eso incluye a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.",
   "stamp": "personas en China son niños menores de 15 años"
  },
  "home-cooking-mmr": {
@@ -536,23 +536,23 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-esp": {
   "q": "De 100 parlamentarios en España, ¿cuántos son mujeres?",
-  "sentence": "Así que los hombres ocupan unos 56 de cada 100 escaños en su cámara baja o única.",
+  "sentence": "Así que los hombres ocupan unos 56 de cada 100 escaños en su cámara baja.",
   "stamp": "parlamentarios de España son mujeres"
  },
  "home-toilet-nga": {
   "q": "De 100 personas en Nigeria, ¿cuántas tienen un baño seguro en casa?",
-  "sentence": "Seguro quiere decir un baño que no se comparte con otros hogares y cuyos desechos se eliminan o se tratan de forma segura.",
+  "sentence": "Un baño seguro no se comparte con otros hogares, y sus desechos se eliminan o se tratan de forma segura.",
   "stamp": "personas en Nigeria tienen un baño seguro en casa"
  },
  "work-farming-pak": {
   "q": "De 100 personas que trabajan en Pakistán, ¿cuántas trabajan en la agricultura?",
   "sentence": "Aquí la agricultura incluye también el trabajo en los bosques y la pesca.",
-  "stamp": "personas en Pakistán trabajan en la agricultura"
+  "stamp": "trabajadores de Pakistán se dedican a la agricultura"
  },
  "home-city-chn": {
-  "q": "De 100 personas en China, ¿cuántas viven en un pueblo o una ciudad?",
+  "q": "De 100 personas en China, ¿cuántas viven en una ciudad, grande o pequeña?",
   "sentence": "Las otras 34 viven en el campo.",
-  "stamp": "personas en China viven en un pueblo o una ciudad"
+  "stamp": "personas en China viven en una ciudad, grande o pequeña"
  },
  "people-65-deu": {
   "q": "De 100 personas en Alemania, ¿cuántas tienen 65 años o más?",
@@ -581,7 +581,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-zaf": {
   "q": "De 100 parlamentarios en Sudáfrica, ¿cuántos son mujeres?",
-  "sentence": "Así que los hombres ocupan unos 55 de cada 100 escaños en su cámara baja o única.",
+  "sentence": "Así que los hombres ocupan unos 55 de cada 100 escaños en su cámara baja.",
   "stamp": "parlamentarios de Sudáfrica son mujeres"
  },
  "home-cooking-idn": {
@@ -591,13 +591,13 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-children-pak": {
   "q": "De 100 personas en Pakistán, ¿cuántas son niños menores de 15 años?",
-  "sentence": "Eso cuenta a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.",
+  "sentence": "Eso incluye a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.",
   "stamp": "personas en Pakistán son niños menores de 15 años"
  },
  "home-city-deu": {
-  "q": "De 100 personas en Alemania, ¿cuántas viven en un pueblo o una ciudad?",
+  "q": "De 100 personas en Alemania, ¿cuántas viven en una ciudad, grande o pequeña?",
   "sentence": "Las otras 18 viven en el campo.",
-  "stamp": "personas en Alemania viven en un pueblo o una ciudad"
+  "stamp": "personas en Alemania viven en una ciudad, grande o pequeña"
  },
  "people-65-kor": {
   "q": "De 100 personas en Corea del Sur, ¿cuántas tienen 65 años o más?",
@@ -612,7 +612,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "work-farming-ind": {
   "q": "De 100 personas que trabajan en India, ¿cuántas trabajan en la agricultura?",
   "sentence": "Aquí la agricultura incluye también el trabajo en los bosques y la pesca.",
-  "stamp": "personas en India trabajan en la agricultura"
+  "stamp": "trabajadores de India se dedican a la agricultura"
  },
  "home-electricity-moz": {
   "q": "De 100 personas en Mozambique, ¿cuántas tienen electricidad en casa?",
@@ -631,12 +631,12 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "work-women-ind": {
   "q": "De 100 personas de la fuerza laboral de India, ¿cuántas son mujeres?",
-  "sentence": "La fuerza laboral cuenta a todas las personas que tienen un empleo o lo buscan.",
+  "sentence": "La fuerza laboral incluye a todas las personas que tienen un empleo o lo buscan.",
   "stamp": "personas de la fuerza laboral de India son mujeres"
  },
  "people-parliament-swe": {
   "q": "De 100 parlamentarios en Suecia, ¿cuántos son mujeres?",
-  "sentence": "Así que los hombres ocupan unos 55 de cada 100 escaños en su cámara baja o única.",
+  "sentence": "Así que los hombres ocupan unos 55 de cada 100 escaños en su parlamento.",
   "stamp": "parlamentarios de Suecia son mujeres"
  },
  "school-read-egy": {
@@ -645,9 +645,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "adultos en Egipto saben leer y escribir"
  },
  "home-city-eth": {
-  "q": "De 100 personas en Etiopía, ¿cuántas viven en un pueblo o una ciudad?",
+  "q": "De 100 personas en Etiopía, ¿cuántas viven en una ciudad, grande o pequeña?",
   "sentence": "Las otras 76 viven en el campo.",
-  "stamp": "personas en Etiopía viven en un pueblo o una ciudad"
+  "stamp": "personas en Etiopía viven en una ciudad, grande o pequeña"
  },
  "people-65-gbr": {
   "q": "De 100 personas en el Reino Unido, ¿cuántas tienen 65 años o más?",
@@ -661,12 +661,12 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-children-nga": {
   "q": "De 100 personas en Nigeria, ¿cuántas son niños menores de 15 años?",
-  "sentence": "Eso cuenta a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.",
+  "sentence": "Eso incluye a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.",
   "stamp": "personas en Nigeria son niños menores de 15 años"
  },
  "home-toilet-ind": {
   "q": "De 100 personas en India, ¿cuántas tienen un baño seguro en casa?",
-  "sentence": "Seguro quiere decir un baño que no se comparte con otros hogares y cuyos desechos se eliminan o se tratan de forma segura.",
+  "sentence": "Un baño seguro no se comparte con otros hogares, y sus desechos se eliminan o se tratan de forma segura.",
   "stamp": "personas en India tienen un baño seguro en casa"
  },
  "money-account-bgd": {
@@ -682,7 +682,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "work-farming-egy": {
   "q": "De 100 personas que trabajan en Egipto, ¿cuántas trabajan en la agricultura?",
   "sentence": "Aquí la agricultura incluye también el trabajo en los bosques y la pesca.",
-  "stamp": "personas en Egipto trabajan en la agricultura"
+  "stamp": "trabajadores de Egipto se dedican a la agricultura"
  },
  "home-internet-eth": {
   "q": "De 100 personas en Etiopía, ¿cuántas usan internet?",
@@ -691,7 +691,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-mex": {
   "q": "De 100 parlamentarios en México, ¿cuántos son mujeres?",
-  "sentence": "Así que los hombres ocupan unos 50 de cada 100 escaños en su cámara baja o única.",
+  "sentence": "Así que los hombres ocupan unos 50 de cada 100 escaños en su cámara baja.",
   "stamp": "parlamentarios de México son mujeres"
  },
  "health-measles-nga": {
@@ -700,9 +700,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "niños de un año en Nigeria están vacunados contra el sarampión"
  },
  "home-city-ind": {
-  "q": "De 100 personas en India, ¿cuántas viven en un pueblo o una ciudad?",
+  "q": "De 100 personas en India, ¿cuántas viven en una ciudad, grande o pequeña?",
   "sentence": "Las otras 64 viven en el campo.",
-  "stamp": "personas en India viven en un pueblo o una ciudad"
+  "stamp": "personas en India viven en una ciudad, grande o pequeña"
  },
  "people-65-fra": {
   "q": "De 100 personas en Francia, ¿cuántas tienen 65 años o más?",
@@ -726,13 +726,13 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-children-jpn": {
   "q": "De 100 personas en Japón, ¿cuántas son niños menores de 15 años?",
-  "sentence": "Eso cuenta a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.",
+  "sentence": "Eso incluye a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.",
   "stamp": "personas en Japón son niños menores de 15 años"
  },
  "work-farming-bgd": {
   "q": "De 100 personas que trabajan en Bangladés, ¿cuántas trabajan en la agricultura?",
   "sentence": "Aquí la agricultura incluye también el trabajo en los bosques y la pesca.",
-  "stamp": "personas en Bangladés trabajan en la agricultura"
+  "stamp": "trabajadores de Bangladés se dedican a la agricultura"
  },
  "home-electricity-ken": {
   "q": "De 100 personas en Kenia, ¿cuántas tienen electricidad en casa?",
@@ -741,13 +741,13 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-rwa": {
   "q": "De 100 parlamentarios en Ruanda, ¿cuántos son mujeres?",
-  "sentence": "Así que los hombres ocupan unos 36 de cada 100 escaños en su cámara baja o única.",
+  "sentence": "Así que los hombres ocupan unos 36 de cada 100 escaños en su cámara baja.",
   "stamp": "parlamentarios de Ruanda son mujeres"
  },
  "home-city-pak": {
-  "q": "De 100 personas en Pakistán, ¿cuántas viven en un pueblo o una ciudad?",
+  "q": "De 100 personas en Pakistán, ¿cuántas viven en una ciudad, grande o pequeña?",
   "sentence": "Las otras 60 viven en el campo.",
-  "stamp": "personas en Pakistán viven en un pueblo o una ciudad"
+  "stamp": "personas en Pakistán viven en una ciudad, grande o pequeña"
  },
  "people-65-ita": {
   "q": "De 100 personas en Italia, ¿cuántas tienen 65 años o más?",
@@ -856,7 +856,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-tur": {
   "q": "De 100 parlamentarios en Turquía, ¿cuántos son mujeres?",
-  "sentence": "Así que los hombres ocupan unos 80 de cada 100 escaños en su cámara baja o única.",
+  "sentence": "Así que los hombres ocupan unos 80 de cada 100 escaños en su parlamento.",
   "stamp": "parlamentarios de Turquía son mujeres"
  },
  "teach-secondary-mex": {
@@ -1466,7 +1466,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-usa": {
   "q": "De 100 parlamentarios en Estados Unidos, ¿cuántos son mujeres?",
-  "sentence": "Así que los hombres ocupan unos 71 de cada 100 escaños en su cámara baja o única.",
+  "sentence": "Así que los hombres ocupan unos 71 de cada 100 escaños en su cámara baja.",
   "stamp": "parlamentarios de Estados Unidos son mujeres"
  },
  "home-internet-phl": {
@@ -1601,7 +1601,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-ita": {
   "q": "De 100 parlamentarios en Italia, ¿cuántos son mujeres?",
-  "sentence": "Así que los hombres ocupan unos 67 de cada 100 escaños en su cámara baja o única.",
+  "sentence": "Así que los hombres ocupan unos 67 de cada 100 escaños en su cámara baja.",
   "stamp": "parlamentarios de Italia son mujeres"
  },
  "work-boss-tha": {
@@ -1731,7 +1731,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-sen": {
   "q": "De 100 parlamentarios en Senegal, ¿cuántos son mujeres?",
-  "sentence": "Así que los hombres ocupan unos 59 de cada 100 escaños en su cámara baja o única.",
+  "sentence": "Así que los hombres ocupan unos 59 de cada 100 escaños en su parlamento.",
   "stamp": "parlamentarios de Senegal son mujeres"
  },
  "work-youth-jobless-ind": {
@@ -1796,7 +1796,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-chn": {
   "q": "De 100 parlamentarios en China, ¿cuántos son mujeres?",
-  "sentence": "Así que los hombres ocupan unos 73 de cada 100 escaños en su cámara baja o única.",
+  "sentence": "Así que los hombres ocupan unos 73 de cada 100 escaños en su parlamento.",
   "stamp": "parlamentarios de China son mujeres"
  },
  "work-managers-swe": {

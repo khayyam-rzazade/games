@@ -70,9 +70,9 @@ window.LG_QUESTIONS = {
   "VAT": "KDV",
   "Wholesale": "Toptan",
   "Wires": "Şebeke",
-  "Vesuvius buries Pompeii": "Vezüv Pompei'yi gömüyor",
-  "The Sydney Opera House is officially opened": "Sydney Opera Binası resmen açılıyor",
-  "Kiwi": "Kivi",
+  "Vesuvius buries Pompeii": "Vezüv Pompei'yi küllere gömüyor",
+  "The Sydney Opera House is officially opened": "Sidney Opera Binası resmen açılıyor",
+  "Kiwi": "Kivi kuşu",
   "Turkey": "Hindi",
   "Ostrich": "Devekuşu",
   "Emu": "Emu",
@@ -98,7 +98,7 @@ window.LG_QUESTIONS = {
   "Constantinople falls to the Ottomans": "İstanbul'un fethi",
   "Guinea pig": "Kobay",
   "The first recorded Olympic Games": "İlk kayıtlı Olimpiyat Oyunları",
-  "The double helix of DNA is published": "DNA'nın çift sarmalı yayımlanıyor",
+  "DNA's double helix is revealed": "DNA'nın çift sarmal yapısı yayımlanıyor",
   "The Colosseum opens": "Kolezyum açılıyor",
   "Vasco da Gama reaches India by sea": "Vasco da Gama denizden Hindistan'a ulaşıyor",
   "Hedgehog": "Kirpi",
@@ -110,12 +110,12 @@ window.LG_QUESTIONS = {
   "Hyrax": "Daman",
   "Lizard": "Kertenkele",
   "Frog": "Kurbağa",
-  "Axolotl": "Aksolot",
+  "Axolotl": "Aksolotl",
   "Salamander": "Semender",
   "Magna Carta is sealed": "Magna Carta mühürleniyor",
-  "The storming of the Bastille": "Bastille'in basılması",
+  "The storming of the Bastille": "Bastille Baskını",
   "Koala": "Koala",
-  "Farmers find the Terracotta Army": "Çiftçiler Terracotta Ordusu'nu buluyor",
+  "Farmers find the Terracotta Army": "Çiftçiler Terakota Ordusu'nu buluyor",
   "The first football World Cup kicks off": "İlk futbol Dünya Kupası başlıyor",
   "Manatee": "Manati",
   "Mammoth": "Mamut",
@@ -125,7 +125,7 @@ window.LG_QUESTIONS = {
   "Cow": "İnek",
   "A 70 cl bottle of spirits": "70 cl'lik bir şişe sert içki",
   "Charlemagne is crowned emperor": "Şarlman imparator olarak taçlandırılıyor",
-  "The First Fleet arrives at Sydney Cove": "İlk Filo Sydney Koyu'na varıyor",
+  "The First Fleet arrives at Sydney Cove": "İlk Filo Sidney Koyu'na varıyor",
   "Vikings cut wood in Newfoundland": "Vikingler Newfoundland'da odun kesiyor",
   "The first iPhone goes on sale": "İlk iPhone satışa çıkıyor",
   "Alexander the Great dies": "Büyük İskender ölüyor",
@@ -162,8 +162,8 @@ window.LG_QUESTIONS = {
   "Pigeon": "Güvercin",
   "Dodo": "Dodo",
   "An iPhone 4": "Bir iPhone 4",
-  "Hillary and Tenzing reach the top of Everest": "Hillary ve Tenzing Everest'in tepesine ulaşıyor",
-  "Google becomes a company": "Google şirket haline geliyor",
+  "Hillary and Tenzing reach the top of Everest": "Hillary ve Tenzing Everest'in zirvesine ulaşıyor",
+  "Google becomes a company": "Google şirket hâline geliyor",
   "The Rosetta Stone is found": "Rosetta Taşı bulunuyor",
   "Julius Caesar is assassinated": "Jül Sezar öldürülüyor",
   "Bell is granted the telephone patent": "Bell telefon patentini alıyor",
@@ -195,7 +195,7 @@ window.LG_QUESTIONS = {
   "Dimetrodon": "Dimetrodon",
   "Ant": "Karınca",
   "Wasp": "Yaban arısı",
-  "Cockroach": "Hamamböceği",
+  "Cockroach": "Hamam böceği",
   "Termite": "Termit",
   "A year of gas and electricity": "Bir yıllık gaz ve elektrik",
   "Jellyfish": "Denizanası",
@@ -227,8 +227,8 @@ window.LG_QUESTIONS = {
  },
  "forms": {
   "Kiwi": {
-   "the": "kivi",
-   "of": "kivinin"
+   "the": "kivi kuşu",
+   "of": "kivi kuşunun"
   },
   "Turkey": {
    "the": "hindi",
@@ -319,8 +319,8 @@ window.LG_QUESTIONS = {
    "of": "kurbağanın"
   },
   "Axolotl": {
-   "the": "aksolot",
-   "of": "aksolotun"
+   "the": "aksolotl",
+   "of": "aksolotlun"
   },
   "Salamander": {
    "the": "semender",
@@ -483,8 +483,8 @@ window.LG_QUESTIONS = {
    "of": "yaban arısının"
   },
   "Cockroach": {
-   "the": "hamamböceği",
-   "of": "hamamböceğinin"
+   "the": "hamam böceği",
+   "of": "hamam böceğinin"
   },
   "Termite": {
    "the": "termit",

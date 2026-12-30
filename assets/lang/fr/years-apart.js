@@ -546,7 +546,7 @@ window.LG_PUZZLES["years-apart.events"] = {
  "tokugawa": {
   "t": "Tokugawa Ieyasu devient shogun",
   "y": "1603",
-  "stamp": "Tokugawa shogun"
+  "stamp": "Le shogun Tokugawa"
  },
  "meiji": {
   "t": "L’empereur du Japon retrouve le pouvoir",
@@ -554,9 +554,9 @@ window.LG_PUZZLES["years-apart.events"] = {
   "stamp": "Restauration de Meiji"
  },
  "railway": {
-  "t": "Le premier chemin de fer public pour voyageurs est inauguré",
+  "t": "Le premier chemin de fer public à vapeur est inauguré",
   "y": "1825",
-  "stamp": "Premier chemin de fer"
+  "stamp": "Chemin de fer à vapeur"
  },
  "rome-falls": {
   "t": "Le dernier empereur romain d’Occident est déposé",
@@ -596,7 +596,7 @@ window.LG_PUZZLES["years-apart.events"] = {
  "gama": {
   "t": "Vasco de Gama atteint l’Inde par la mer",
   "y": "1498",
-  "stamp": "De Gama en Inde"
+  "stamp": "Vasco de Gama en Inde"
  },
  "cortes": {
   "t": "Cortés entre dans la capitale aztèque",
@@ -654,7 +654,7 @@ window.LG_PUZZLES["years-apart.events"] = {
   "stamp": "Compagnie des Indes"
  },
  "dna": {
-  "t": "La double hélice de l’ADN est publiée",
+  "t": "La double hélice de l’ADN est décrite",
   "y": "1953",
   "stamp": "La double hélice"
  },

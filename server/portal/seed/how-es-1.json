@@ -1,0 +1,7 @@
+[
+{"slug": "kontra-geosplit", "how": "Mueves una línea sobre el mapa hasta que creas que hay la mitad a cada lado. La cifra puede ser, por ejemplo, el número de tiendas Apple. Tienes un solo intento y luego ves cuánto te has desviado y cómo quedas frente a los demás."},
+{"slug": "songtrivia", "how": "Eliges un artista, un género o una década y suenan diez canciones. Tienes 10 segundos y cuatro títulos para elegir, sin escribir nada. Cuanto antes aciertes, más puntos. No hace falta cuenta y puedes jugar con amigos."},
+{"slug": "dailygeo-capitales", "how": "Tienes ocho intentos. Cada capital que pruebas te dice si coinciden la moneda y el idioma, a cuántos kilómetros está, hacia dónde y cuánta gente vive allí. En el cuarto intento sale una pista más."},
+{"slug": "ln-palabra-oculta", "how": "Tienes seis intentos y puedes jugar con 5, 6 o 7 letras, cada nivel con su palabra. Celeste es letra en su sitio y amarillo, letra en otro lugar. Las tildes no hacen falta, pero la ñ sí cuenta. Los días pasados siguen abiertos."},
+{"slug": "ln-panal-de-letras", "how": "Cada palabra necesita la letra del centro y al menos cuatro letras, y puedes repetirlas. Las de cuatro valen 1 punto y las más largas, un punto por letra. Si usas las siete, son 10 puntos. Al llegar a la meta puedes parar o seguir."}
+]

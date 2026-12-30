@@ -364,7 +364,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.years-apart.event.cleopatra.t` — Muore Cleopatra
 - `p.years-apart.event.cleopatra.y` — 30 a.C.
 - `p.years-apart.event.cleopatra.stamp` — Muore Cleopatra
-- `p.years-apart.event.moon.t` — Apollo 11 sbarca sulla Luna
+- `p.years-apart.event.moon.t` — L'Apollo 11 sbarca sulla Luna
 - `p.years-apart.event.moon.y` — 1969
 - `p.years-apart.event.moon.stamp` — Sbarco sulla Luna
 - `p.years-apart.event.marathon.t` — La battaglia di Maratona
@@ -376,7 +376,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.years-apart.event.constantinople.t` — Costantinopoli cade in mano agli Ottomani
 - `p.years-apart.event.constantinople.y` — 1453
 - `p.years-apart.event.constantinople.stamp` — Cade Costantinopoli
-- `p.years-apart.event.magna.t` — Viene firmata la Magna Carta
+- `p.years-apart.event.magna.t` — Viene concessa la Magna Carta
 - `p.years-apart.event.magna.y` — 1215
 - `p.years-apart.event.magna.stamp` — Magna Carta
 - `p.years-apart.event.shakespeare.t` — Muore Shakespeare
@@ -472,12 +472,12 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.years-apart.event.meiji.t` — L'imperatore del Giappone torna al potere
 - `p.years-apart.event.meiji.y` — 1868
 - `p.years-apart.event.meiji.stamp` — Restaurazione Meiji
-- `p.years-apart.event.railway.t` — Apre la prima ferrovia pubblica per passeggeri
+- `p.years-apart.event.railway.t` — Apre la prima ferrovia pubblica a vapore
 - `p.years-apart.event.railway.y` — 1825
-- `p.years-apart.event.railway.stamp` — Prima ferrovia
+- `p.years-apart.event.railway.stamp` — Ferrovia a vapore
 - `p.years-apart.event.rome-falls.t` — Viene deposto l'ultimo imperatore romano d'Occidente
 - `p.years-apart.event.rome-falls.y` — 476 d.C.
-- `p.years-apart.event.rome-falls.stamp` — L'ultimo imperatore
+- `p.years-apart.event.rome-falls.stamp` — Ultimo imperatore romano
 - `p.years-apart.event.principia.t` — Newton pubblica i Principia
 - `p.years-apart.event.principia.y` — 1687
 - `p.years-apart.event.principia.stamp` — I Principia di Newton
@@ -529,10 +529,10 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.years-apart.event.india.t` — L'India diventa indipendente
 - `p.years-apart.event.india.y` — 1947
 - `p.years-apart.event.india.stamp` — Indipendenza dell'India
-- `p.years-apart.event.east-india.t` — La Compagnia inglese delle Indie Orientali ottiene la sua carta reale
+- `p.years-apart.event.east-india.t` — La Compagnia inglese delle Indie Orientali ottiene la concessione reale
 - `p.years-apart.event.east-india.y` — 1600
 - `p.years-apart.event.east-india.stamp` — Compagnia delle Indie
-- `p.years-apart.event.dna.t` — Viene pubblicata la doppia elica del DNA
+- `p.years-apart.event.dna.t` — Viene descritta la doppia elica del DNA
 - `p.years-apart.event.dna.y` — 1953
 - `p.years-apart.event.dna.stamp` — La doppia elica
 - `p.years-apart.event.eiffel.t` — Viene completata la Torre Eiffel

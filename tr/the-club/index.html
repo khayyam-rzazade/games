@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title data-s="club.page_title">Kulüp: günlük bir kuralı bulma oyunu | Logicers</title>
+<title data-s="club.page_title">Kulüp: günlük bir kural bulma oyunu | Logicers</title>
 <link rel="canonical" href="https://logicers.com/tr/the-club/">
 <link rel="alternate" hreflang="en" href="https://logicers.com/the-club/">
 <link rel="alternate" hreflang="it" href="https://logicers.com/it/the-club/">
@@ -14,7 +14,7 @@
 <link rel="alternate" hreflang="fr" href="https://logicers.com/fr/the-club/">
 <link rel="alternate" hreflang="x-default" href="https://logicers.com/the-club/">
 <link rel="alternate" type="application/json+oembed" href="https://by.logicers.com/oembed?url=https%3A%2F%2Flogicers.com%2Ftr%2Fthe-club%2F&amp;format=json">
-<meta name="description" content="Bazıları kulüpte, bazıları değil. Gizli kuralı bul ve başka kimin içeri gireceğine karar ver. Sonra kulübün tabelası tek bir gerçekle yanar." data-s-content="club.page_desc">
+<meta name="description" content="Bazıları kulüpte, bazıları değil. Gizli kuralı bul ve başka kimin içeri gireceğine karar ver. Sonra kulübün tabelası yanar ve sana gerçek bir bilgi verir." data-s-content="club.page_desc">
 <meta name="alldle-verify" content="mkKeMN-rbYrsTbEV-hII61j1xOzSKHCT">
 <meta name="alldle-verify" content="Fp4zw6-nHYlCe9Jt7A9yd2mGkMpeVucS">
 <meta name="alldle-verify" content="IQCUUNgiDf4cmuD-1J4hBQUnkcdTouKB">
@@ -37,7 +37,7 @@
 <link rel="manifest" href="../../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Logicers">
 <link rel="stylesheet" href="../../assets/css/logicers.css?v=9a1c8e4789">
-<script src="../../assets/lang/tr.js?v=b79dcf621a"></script>
+<script src="../../assets/lang/tr.js?v=2afb327a66"></script>
 <script src="../../assets/js/lang.js?v=b8abd49a1f"></script>
 <link rel="stylesheet" href="../../the-club/the-club.css?v=e24bd5cf00">
 </head>
@@ -113,8 +113,8 @@
     <h2 id="help-title" data-s="site.how_to_play">Nasıl oynanır</h2>
     <ol>
       <li data-s="club.help_1">Kulüpte kimin olduğuna, kimin olmadığına bak. Bunu tek bir gizli kural belirler.</li>
-      <li data-s="club.help_2">Beş kişi daha sırayla kapıya gelir. İçeri ya da Dışarı düğmesine dokun. Doğru bilip bilmediğini hemen görürsün; yani her cevap sana kural hakkında biraz daha bilgi verir.</li>
-      <li data-s="club.help_3">Beşinciden sonra kulübün tabelası kuralla yanar.</li>
+      <li data-s="club.help_2">Beş aday daha sırayla kapıya gelir. İçeri ya da Dışarı düğmesine dokun. Doğru bilip bilmediğini hemen görürsün; yani her cevap sana kural hakkında biraz daha bilgi verir.</li>
+      <li data-s="club.help_3">Beşinciden sonra kulübün tabelası yanar ve kuralı gösterir.</li>
     </ol>
     <p data-s="club.help_daily">Günde bir kulüp, herkes için aynı. Yenisi gece yarısı gelir.</p>
     <h3 data-s="club.help_rule_h">Kural</h3>
@@ -137,7 +137,7 @@
       <div class="stat"><b id="st-best">0</b><span data-s="site.best_streak">en iyi seri</span></div>
       <div class="stat"><b id="st-right">0</b><span data-s="club.right_calls">kapıda doğru karar</span></div>
     </div>
-    <p class="album-empty" id="album-empty" data-s="club.album_empty">İlk pulunu almak için bugünün kapısında dur.</p>
+    <p class="album-empty" id="album-empty" data-s="club.album_empty">İlk pulunu almak için bugünkü kulübün kapısına geç.</p>
     <div class="album" id="album"></div>
   </div>
 </dialog>
@@ -147,7 +147,7 @@
     <button class="chip round close" type="button" data-close aria-label="Kapat" data-s-aria-label="site.close">×</button>
     <h2 id="practice-title" data-s="site.practice">Alıştırma</h2>
     <p class="quiet" data-s="club.practice_lede">Dünün kulübü. Alıştırma serine ya da albümüne sayılmaz.</p>
-    <p class="quiet" id="practice-empty" hidden data-s="site.practice_empty">Henüz alıştırılacak bir şey yok. Yarın tekrar gel.</p>
+    <p class="quiet" id="practice-empty" hidden data-s="site.practice_empty">Henüz alıştırma yok. Yarın tekrar gel.</p>
     <ul class="days" id="practice-list"></ul>
     <div class="actions" id="practice-back" hidden><a class="btn solid" href="../../tr/the-club/" data-s="club.back_today">Bugünün kulübüne dön</a></div>
   </div>
@@ -170,7 +170,7 @@
 <noscript><p style="padding:18px" data-s="site.noscript">Bu oyunun çalışması için JavaScript gerekir.</p></noscript>
 
 <script src="../../the-club/puzzles.js"></script>
-<script src="../../assets/lang/tr/the-club.js?v=ec3addd983"></script>
+<script src="../../assets/lang/tr/the-club.js?v=66f78e9283"></script>
 <script src="../../assets/js/turnsout.js?v=68f55aa68e"></script>
 <script src="../../assets/js/duel.js?v=414206a225"></script>
 <script src="../../assets/js/rooms.js?v=ca632e0b56"></script>

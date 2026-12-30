@@ -590,6 +590,19 @@ img.tile-logo { background: var(--card); box-shadow: 0 0 0 1px var(--line); }
 @media (min-width: 1024px) { .main-about { padding-block-start: 48px; } .about h1.about-h { font-size: 48px; } }
 .about-a { color: var(--ink); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
+/* who makes this (30 Dec 2026): Khayyam's photo beside his two lines */
+.about-me { display: flex; align-items: center; gap: 18px; margin: 10px 0 0; }
+.about-me img { flex: none; inline-size: 96px; block-size: 96px; border-radius: 50%; object-fit: cover; }
+@media (max-width: 420px) { .about-me { align-items: flex-start; gap: 14px; } .about-me img { inline-size: 68px; block-size: 68px; } }
+/* a guide (30 Dec 2026), /en/guide/<id>/: Play's cards under short headings, the guide's line and what the game asks of you; and the way
+   to it from a game's page */
+.gd-h { margin-block: 40px 8px; font-size: 24px; font-weight: 500; letter-spacing: -0.015em; }
+.gd-items .gc .gc-l { display: block; -webkit-line-clamp: none; overflow: visible; }
+.gd-t { margin-block-start: 4px; font-size: 13px; line-height: 1.4; font-weight: 500; color: var(--ink); }
+.game-guide { margin-block-start: 14px; }
+.game-guide-a { display: inline-flex; align-items: center; min-block-size: 44px; padding-inline: 18px; border: 1.5px solid var(--line); border-radius: 999px; background: none; color: var(--ink); font-size: 14px; font-weight: 500; }
+.game-guide-a:hover { border-color: var(--ink); }
+
 /* ---- Playdle (29 Nov 2026), /playdle/: the directories of daily games, one hairline row each, the number large on the
    right; "To list a game" for makers, with its way in as a button (never a bare text link); Play Logicers marked "Ours". ---- */
 .main-pdl { padding-block-start: 28px; }

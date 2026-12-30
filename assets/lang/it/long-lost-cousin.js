@@ -23,10 +23,10 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "I parenti viventi più stretti del fenicottero sono gli svassi, piccoli uccelli tuffatori. Cicogne e aironi gli somigliano soltanto."
  },
  "red_panda": {
-  "fact": "Il panda rosso non è un orso. Appartiene al gruppo di procioni, donnole e puzzole. Il panda gigante è un vero orso."
+  "fact": "Il panda rosso non è un orso. Appartiene al gruppo di procioni, donnole e moffette. Il panda gigante è un vero orso."
  },
  "mushroom": {
-  "fact": "I funghi sono più vicini agli animali che alle piante. Un fungo è un tuo lontano cugino, non un cugino della quercia."
+  "fact": "I funghi sono più vicini agli animali che alle piante. Un fungo è un cugino più vicino a te che a una quercia."
  },
  "bat": {
   "fact": "I pipistrelli non sono topi volanti. Appartengono al gruppo di cavalli, gatti, cani e balene. I topi stanno sull'altro grande ramo, con le scimmie e con noi."
@@ -50,10 +50,10 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Centopiedi e millepiedi sono parenti stretti. Entrambi hanno molte zampe, e nessuno dei due è un insetto."
  },
  "aardvark": {
-  "fact": "L'oritteropo appartiene a un gruppo africano che comprende elefanti, sirenii e procavie. Non è strettamente imparentato con i maiali."
+  "fact": "L'oritteropo appartiene a un gruppo africano che comprende elefanti, lamantini e procavie. Non è strettamente imparentato con i maiali."
  },
  "triceratops": {
-  "fact": "Il Triceratops era un dinosauro, e gli uccelli sono dinosauri ancora viventi. Le tartarughe sono rettili di un altro ramo, e il corno del rinoceronte è solo una somiglianza."
+  "fact": "Il Triceratops era un dinosauro, e gli uccelli sono dinosauri ancora viventi. Le tartarughe sono rettili di un altro ramo, e il rinoceronte gli somiglia solo per il corno."
  },
  "seal": {
   "fact": "Foche e trichechi sono entrambi pinnipedi. Sono carnivori simili ai cani, quindi il cane viene subito dopo. I delfini sono tornati al mare per conto loro."
@@ -101,13 +101,13 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "L'orca è il membro più grande della famiglia dei delfini."
  },
  "flea": {
-  "fact": "Le pulci sono più vicine alle mosche che ai pidocchi. Le farfalle vengono dopo: come le pulci e le mosche, passano per una pupa. I pidocchi no."
+  "fact": "Le pulci sono più vicine alle mosche che ai pidocchi. Le farfalle vengono dopo: come le pulci e le mosche, hanno lo stadio di pupa. I pidocchi no."
  },
  "pangolin": {
   "fact": "I parenti viventi più stretti del pangolino sono i carnivori, come i gatti. I cavalli sono su un ramo vicino. Le sue squame somigliano soltanto all'armatura di un armadillo."
  },
  "barnacle": {
-  "fact": "I balani sembrano molluschi, ma sono crostacei, parenti dei granchi. I ragni sono altri artropodi, e le cozze sono molluschi."
+  "fact": "I denti di cane sembrano molluschi, ma sono crostacei, parenti dei granchi. I ragni sono parenti più lontani, e le cozze sono molluschi."
  },
  "kiwi": {
   "fact": "Il DNA di ossa antiche ha mostrato che i parenti più stretti del kiwi erano i giganteschi uccelli elefante del Madagascar, non i moa della Nuova Zelanda."
@@ -125,7 +125,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Le lontre appartengono alla famiglia delle donnole. Le foche sono altri carnivori, e i castori sono roditori."
  },
  "stegosaurus": {
-  "fact": "Lo Stegosaurus e il Triceratops appartenevano entrambi agli ornitischi, i dinosauri con il bacino da uccello. Il T. rex veniva dall'altro grande ramo."
+  "fact": "Lo stegosauro e il Triceratops appartenevano entrambi agli ornitischi, i dinosauri con il bacino da uccello. Il T. rex veniva dall'altro grande ramo."
  },
  "giant_panda": {
   "fact": "Il panda gigante è un vero orso. Il panda rosso no: appartiene al gruppo di procioni e donnole."
@@ -134,7 +134,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Ricci di mare e stelle marine appartengono allo stesso gruppo. Persino un riccio è più vicino a un riccio di mare di quanto lo sia una medusa."
  },
  "swallow": {
-  "fact": "Le rondini sono uccelli canori, come i passeri, e i pappagalli sono i parenti più stretti degli uccelli canori. I rondoni somigliano alle rondini soltanto all'apparenza."
+  "fact": "Le rondini sono uccelli canori, come i passeri. I pappagalli sono parenti stretti degli uccelli canori. I rondoni somigliano alle rondini soltanto all'apparenza."
  },
  "tomato": {
   "fact": "Pomodoro e patata appartengono allo stesso genere. I peperoncini sono nella stessa famiglia, le solanacee. I funghi non sono affatto piante."
@@ -173,7 +173,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Il Dimetrodon non era un dinosauro. Appartiene alla linea che portò ai mammiferi, quindi è più vicino a un cane che al T. rex o a un pollo."
  },
  "armadillo": {
-  "fact": "Gli armadilli appartengono al gruppo di bradipi e formichieri. Anche il pangolino porta un'armatura, ma appartiene al gruppo di gatti e altri carnivori."
+  "fact": "Gli armadilli appartengono al gruppo di bradipi e formichieri. Anche il pangolino porta un'armatura, ma è più vicino ai gatti e agli altri carnivori."
  },
  "woodlouse": {
   "fact": "I porcellini di terra sono crostacei che vivono sulla terraferma, parenti di gamberi e granchi."
@@ -209,7 +209,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "I rondoni sono i parenti più stretti dei colibrì. Le rondini somigliano ai rondoni ma sono uccelli canori."
  },
  "hyrax": {
-  "fact": "La procavia assomiglia a una cavia, ma i suoi parenti viventi più stretti sono gli elefanti e i sirenii. L'oritteropo viene dallo stesso gruppo africano."
+  "fact": "La procavia assomiglia a una cavia, ma i suoi parenti viventi più stretti sono gli elefanti e i lamantini. L'oritteropo viene dallo stesso gruppo africano."
  },
  "komodo": {
   "fact": "Il drago di Komodo e gli altri varani condividono un ramo con i serpenti. I coccodrilli sono più vicini agli uccelli."
@@ -230,10 +230,10 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Il dodo era un piccione gigante che non sapeva volare. Il suo parente vivente più stretto è il piccione di Nicobar."
  },
  "elephant": {
-  "fact": "I mammut erano elefanti, della stessa famiglia. Vengono poi i lamantini: i sirenii sono parenti stretti degli elefanti. Gli ippopotami ne hanno solo l'aspetto."
+  "fact": "I mammut erano elefanti, della stessa famiglia. Subito dopo vengono i lamantini, parenti stretti degli elefanti. Gli ippopotami somigliano loro soltanto nell'aspetto."
  },
  "pterodactyl": {
-  "fact": "Gli pterosauri erano rettili volanti e i parenti più stretti dei dinosauri, e gli uccelli sono dinosauri. I pipistrelli hanno imparato a volare per conto loro."
+  "fact": "Gli pterodattili erano rettili volanti, parenti stretti dei dinosauri, e gli uccelli sono dinosauri. I pipistrelli hanno imparato a volare per conto loro."
  },
  "earthworm": {
   "fact": "Le sanguisughe sono parenti strette dei lombrichi."
@@ -242,7 +242,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Un toporagno assomiglia a un topo ma non è un roditore. Appartiene al gruppo di ricci e talpe, e persino i pipistrelli gli sono più vicini dei topi."
  },
  "horse": {
-  "fact": "Cavalli, rinoceronti e tapiri sono i mammiferi con gli zoccoli e un numero dispari di dita. Mucche e cammelli ne hanno un numero pari, un ramo diverso."
+  "fact": "Cavalli, rinoceronti e tapiri sono i mammiferi con gli zoccoli e un numero dispari di dita. Mucche e cammelli ne hanno un numero pari: sono un ramo diverso."
  },
  "crane": {
   "fact": "Le gru possono sembrare aironi, ma appartengono allo stesso gruppo dei rallidi, come la folaga. Gli aironi appartengono a un altro gruppo di uccelli."
@@ -260,10 +260,10 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Lucertole e uccelli sono entrambi rettili, quindi una lucertola è più vicina a un pollo che a un cane. Le salamandre sono anfibi, come le rane."
  },
  "manatee": {
-  "fact": "I lamantini appartengono agli Afroteri, un gruppo di mammiferi che comprende oritteropi ed elefanti. Trichechi e delfini appartengono a un altro gruppo, e i sirenii hanno sviluppato per conto loro un aspetto simile al loro."
+  "fact": "I lamantini appartengono agli Afroteri, un gruppo di mammiferi che comprende oritteropi ed elefanti. Trichechi e delfini appartengono a un altro gruppo: i lamantini sono diventati simili a loro per conto proprio."
  },
  "housefly": {
-  "fact": "Mosche, farfalle e api passano tutte per una pupa, e le api si sono separate per prime. La libellula non è una mosca (in inglese si chiama «dragonfly», «mosca drago») e non ha lo stadio di pupa."
+  "fact": "Mosche, farfalle e api hanno tutte lo stadio di pupa, e le api si sono separate per prime. La libellula non è una mosca (in inglese si chiama «dragonfly», «mosca drago») e non ha lo stadio di pupa."
  },
  "lobster": {
   "fact": "Insetti e crostacei formano un unico ramo degli artropodi, quindi un'aragosta è più vicina a un coleottero che a uno scorpione. Gli scorpioni sono aracnidi."
@@ -272,7 +272,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Il melo e la quercia appartengono entrambi alle rosidi, un grande gruppo di piante con fiori. Anche i pomodori sono piante con fiori. Il muschio non ha fiori."
  },
  "pig": {
-  "fact": "Maiali e ippopotami sono entrambi mammiferi con gli zoccoli e un numero pari di dita. I cavalli hanno un numero dispari di dita, sullo stesso grande ramo. I conigli stanno su un altro."
+  "fact": "Maiali e ippopotami sono entrambi mammiferi con gli zoccoli e un numero pari di dita. I cavalli ne hanno un numero dispari, ma stanno sullo stesso grande ramo. I conigli stanno su un altro."
  },
  "millipede": {
   "fact": "Millepiedi e centopiedi sono entrambi miriapodi. I porcellini di terra sono crostacei, altri artropodi. I lombrichi non sono affatto artropodi."
@@ -299,10 +299,10 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Le spugne sono animali, come i coralli. I funghi sono più vicini agli animali di quanto lo siano le piante. Il muschio è una pianta."
  },
  "moth": {
-  "fact": "Falene e farfalle appartengono allo stesso ordine di insetti. Anche le mosche crescono passando per una pupa. Le libellule sono un ramo più antico."
+  "fact": "Falene e farfalle appartengono allo stesso ordine di insetti. Anche le mosche hanno lo stadio di pupa. Le libellule sono un ramo più antico."
  },
  "orangutan": {
-  "fact": "Oranghi ed esseri umani sono entrambi grandi scimmie antropomorfe, insieme a gorilla e scimpanzé. Le scimmie sono primati ma non antropomorfe. I bradipi condividono soltanto la vita sugli alberi."
+  "fact": "Oranghi ed esseri umani sono entrambi grandi scimmie antropomorfe, insieme a gorilla e scimpanzé. Le altre scimmie sono primati ma non antropomorfe. I bradipi hanno in comune con loro soltanto la vita sugli alberi."
  },
  "eagle": {
   "fact": "Aquile e picchi sono entrambi uccelli terrestri, un grande ramo di uccelli. Gli aironi appartengono agli uccelli acquatici. I polli si sono separati ancora prima."
@@ -314,7 +314,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Le foche sono carnivori simili ai cani, quindi sono più vicine al cane di quanto lo sia una iena. Le iene stanno dalla parte dei gatti, quindi iena e gatto sono pari."
  },
  "shrimp": {
-  "fact": "Gamberi e aragoste sono entrambi decapodi. Anche i porcellini di terra sono crostacei, ma di un altro ramo. Gli scorpioni sono parenti dei ragni, non dei crostacei."
+  "fact": "Gamberi e aragoste sono entrambi decapodi. Anche i porcellini di terra sono crostacei, ma di un altro ramo. Gli scorpioni sono parenti dei ragni e non sono crostacei."
  },
  "whale": {
   "fact": "Le balene sono mammiferi con gli zoccoli e un numero pari di dita, come le mucche. Le foche appartengono allo stesso grande ramo di mammiferi. I conigli stanno sull'altro."
@@ -329,7 +329,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Le lucciole sono coleotteri. Gli scarafaggi sono insetti che somigliano ai coleotteri soltanto all'apparenza. I ragni non sono affatto insetti."
  },
  "coral": {
-  "fact": "Coralli e meduse sono entrambi cnidari. Gli animali come noi sono i loro parenti più vicini subito dopo. Le spugne si sono separate prima di entrambi."
+  "fact": "Coralli e meduse sono entrambi cnidari. Subito dopo, i loro parenti più vicini sono gli animali come noi. Le spugne si sono separate prima di entrambi."
  },
  "hedgehog": {
   "fact": "Ricci e toporagni formano un unico gruppo naturale, insieme alle talpe. Gli istrici condividono con i ricci soltanto le spine: sono roditori. Le echidne sono mammiferi che depongono uova."
@@ -344,7 +344,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Rane e salamandre sono i parenti più stretti le une delle altre. Lucertole ed esseri umani appartengono a un altro ramo, quindi sono ugualmente lontani."
  },
  "llama": {
-  "fact": "Le balene sono mammiferi con gli zoccoli e un numero pari di dita, come i lama, quindi sono parenti più stretti dei cavalli, che ne hanno un numero dispari. I canguri sono marsupiali."
+  "fact": "Le balene appartengono al gruppo dei mammiferi con gli zoccoli e un numero pari di dita, come i lama, quindi sono più vicine ai lama di quanto lo siano i cavalli, che ne hanno un numero dispari. I canguri sono marsupiali."
  },
  "spider": {
   "fact": "Ragni e scorpioni sono entrambi aracnidi. Gli insetti come le formiche appartengono al gruppo dei crostacei, quindi formica e granchio sono pari."
@@ -356,13 +356,13 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Gatti e cani sono entrambi carnivori. Il pangolino, squame comprese, appartiene allo stesso grande ramo di mammiferi. I conigli appartengono a un altro."
  },
  "elephant_bird": {
-  "fact": "Il gigantesco uccello elefante era il più vicino al piccolo kiwi. Lo struzzo si separò prima. I polli appartengono a un altro ramo di uccelli."
+  "fact": "Il parente più stretto del gigantesco uccello elefante era il piccolo kiwi. Lo struzzo si separò prima. I polli appartengono a un altro ramo di uccelli."
  },
  "rabbit": {
   "fact": "I conigli non sono roditori, ma i roditori come la cavia sono i loro parenti più stretti. Gli esseri umani stanno sullo stesso grande ramo. I canguri sono marsupiali."
  },
  "crab": {
-  "fact": "Granchi e aragoste sono i decapodi che camminano. Anche i gamberi sono decapodi, ma nuotano. Il granchio a ferro di cavallo non è un granchio: è parente dei ragni."
+  "fact": "Granchi e aragoste sono i decapodi che camminano. Anche i gamberi sono decapodi, ma nuotano. Il limulo, o granchio a ferro di cavallo, non è un granchio: è parente dei ragni."
  },
  "albatross": {
   "fact": "Albatri e pinguini appartengono entrambi al grande gruppo degli uccelli acquatici. Le aquile sono uccelli terrestri. Le anatre stanno su un ramo di uccelli più antico."
@@ -377,13 +377,13 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Il muschio e il melo sono entrambi piante. Funghi ed esseri umani sono più vicini tra loro che a qualsiasi pianta, quindi sono pari."
  },
  "dragonfly": {
-  "fact": "La libellula è un insetto, come la mosca. Gli insetti appartengono al gruppo dei crostacei, quindi viene poi il granchio. I ragni stanno su un altro ramo."
+  "fact": "La libellula è un insetto, come la mosca. Gli insetti appartengono al gruppo dei crostacei, quindi subito dopo viene il granchio. I ragni stanno su un altro ramo."
  },
  "prairie_dog": {
   "fact": "Il cane della prateria non è un cane. È uno scoiattolo di terra, un roditore come il topo. I suricati sono carnivori, e i canguri sono marsupiali."
  },
  "sparrow": {
-  "fact": "Passeri e pappagalli sono i parenti più stretti l'uno dell'altro, qui. Anche le aquile sono uccelli terrestri. I colibrì appartengono al gruppo dei rondoni."
+  "fact": "Tra questi, passeri e pappagalli sono i parenti più stretti. Anche le aquile sono uccelli terrestri. I colibrì appartengono al gruppo dei rondoni."
  },
  "raccoon": {
   "fact": "Procioni e donnole sono parenti stretti. Il panda rosso appartiene allo stesso gruppo più ampio. Gli orsi sono carnivori di un altro ramo."
@@ -410,10 +410,10 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Le termiti sono una specie di scarafaggi che vivono in colonie. Le mantidi sono loro parenti strette. I coleotteri somigliano agli scarafaggi soltanto all'apparenza."
  },
  "mussel": {
-  "fact": "Cozze e polpi sono entrambi molluschi. Anche i balani vivono in gusci sugli scogli, ma sono crostacei. I coralli sono ancora più lontani."
+  "fact": "Cozze e polpi sono entrambi molluschi. Anche i denti di cane vivono in gusci sugli scogli, ma sono crostacei. I coralli sono ancora più lontani."
  },
  "turkey": {
-  "fact": "Tacchini e polli appartengono alla stessa famiglia di galliformi. Le anatre sono gli anseriformi, i loro vicini. Gli struzzi appartengono a un ramo di uccelli più antico."
+  "fact": "Tacchini e polli appartengono alla stessa famiglia di galliformi. Le anatre, che sono anseriformi, sono i loro vicini. Gli struzzi appartengono a un ramo di uccelli più antico."
  },
  "potato": {
   "fact": "Patate e peperoncini sono entrambi solanacee. Le mele sono piante con fiori di un'altra famiglia. I funghi non sono affatto piante."
@@ -425,7 +425,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Le razze sono parenti strette degli squali: entrambi hanno lo scheletro di cartilagine. I salmoni sono pesci ossei. Il polpo non ha affatto la colonna vertebrale."
  },
  "ladybird": {
-  "fact": "Le coccinelle sono coleotteri. Coleotteri e farfalle crescono passando per una pupa; gli scarafaggi no. Le zecche non sono affatto insetti."
+  "fact": "Le coccinelle sono coleotteri. Coleotteri e farfalle hanno lo stadio di pupa; gli scarafaggi no. Le zecche non sono affatto insetti."
  },
  "rhino": {
   "fact": "Rinoceronti e tapiri sono i parenti più stretti gli uni degli altri. Anche i cavalli sono mammiferi con gli zoccoli e un numero dispari di dita. Gli elefanti ne hanno solo l'aspetto."
@@ -434,13 +434,13 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Folaghe e gru appartengono allo stesso ordine di uccelli. Gli aironi appartengono a un altro gruppo. Le anatre stanno su un ramo più antico."
  },
  "gorilla": {
-  "fact": "Gorilla, scimpanzé ed esseri umani formano un unico gruppo ristretto di scimmie antropomorfe. Gli oranghi si sono separati prima. Le scimmie non sono affatto antropomorfe."
+  "fact": "Gorilla, scimpanzé ed esseri umani formano un unico gruppo ristretto di scimmie antropomorfe. Gli oranghi si sono separati prima. Le altre scimmie non sono affatto antropomorfe."
  },
  "squid": {
   "fact": "Calamari e polpi sono entrambi cefalopodi. Anche le chiocciole sono molluschi, ma di un'altra classe. Le meduse non sono affatto molluschi."
  },
  "wasp": {
-  "fact": "Formiche e vespe appartengono allo stesso ordine di insetti, insieme alle api. Anche le mosche crescono passando per una pupa. Le cavallette no."
+  "fact": "Formiche e vespe appartengono allo stesso ordine di insetti, insieme alle api. Anche le mosche hanno lo stadio di pupa. Le cavallette no."
  },
  "flying_squirrel": {
   "fact": "Gli scoiattoli volanti e i cani della prateria sono entrambi scoiattoli. Anche i topi sono roditori. Il petauro dello zucchero somiglia loro soltanto all'apparenza: è un marsupiale."
@@ -684,10 +684,10 @@ window.LG_PUZZLES["long-lost-cousin.things"] = {
   "bare": "rana"
  },
  "horseshoe_crab": {
-  "name": "Granchio a ferro di cavallo",
-  "the": "il granchio a ferro di cavallo",
-  "of": "del granchio a ferro di cavallo",
-  "bare": "granchio a ferro di cavallo"
+  "name": "Limulo",
+  "the": "il limulo",
+  "of": "del limulo",
+  "bare": "limulo"
  },
  "lobster": {
   "name": "Aragosta",
@@ -1074,10 +1074,10 @@ window.LG_PUZZLES["long-lost-cousin.things"] = {
   "bare": "armadillo"
  },
  "barnacle": {
-  "name": "Balano",
-  "the": "il balano",
-  "of": "del balano",
-  "bare": "balano"
+  "name": "Dente di cane",
+  "the": "il dente di cane",
+  "of": "del dente di cane",
+  "bare": "dente di cane"
  },
  "mussel": {
   "name": "Cozza",
@@ -1140,10 +1140,10 @@ window.LG_PUZZLES["long-lost-cousin.things"] = {
   "bare": "donnola"
  },
  "stegosaurus": {
-  "name": "Stegosaurus",
-  "the": "lo Stegosaurus",
-  "of": "dello Stegosaurus",
-  "bare": "Stegosaurus"
+  "name": "Stegosauro",
+  "the": "lo stegosauro",
+  "of": "dello stegosauro",
+  "bare": "stegosauro"
  },
  "polar_bear": {
   "name": "Orso polare",

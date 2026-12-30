@@ -145,9 +145,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "sont dans les services"
  },
  "home-cooking": {
-  "q": "Sur 100 personnes dans le monde, combien cuisinent avec un combustible propre, comme le gaz ou l’électricité ?",
+  "q": "Sur 100 personnes dans le monde, combien cuisinent avec une énergie propre, comme le gaz ou l’électricité ?",
   "sentence": "Les 26 autres cuisinent avec des combustibles comme le bois, le charbon de bois ou le charbon.",
-  "stamp": "cuisinent avec un combustible propre"
+  "stamp": "cuisinent avec une énergie propre"
  },
  "people-women": {
   "q": "Sur 100 personnes dans le monde, combien sont des femmes ou des filles ?",
@@ -181,7 +181,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-fra": {
   "q": "Sur 100 parlementaires en France, combien sont des femmes ?",
-  "sentence": "Donc les hommes occupent environ 64 sièges sur 100 dans sa chambre basse ou unique.",
+  "sentence": "Donc les hommes occupent environ 64 sièges sur 100 à l’Assemblée nationale.",
   "stamp": "parlementaires en France sont des femmes"
  },
  "home-internet-bra": {
@@ -215,9 +215,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "travaillent dans l’agriculture en Chine"
  },
  "home-cooking-ind": {
-  "q": "Sur 100 personnes en Inde, combien cuisinent avec un combustible propre, comme le gaz ou l’électricité ?",
+  "q": "Sur 100 personnes en Inde, combien cuisinent avec une énergie propre, comme le gaz ou l’électricité ?",
   "sentence": "Les 23 autres cuisinent avec des combustibles comme le bois, le charbon de bois ou le charbon.",
-  "stamp": "en Inde cuisinent avec un combustible propre"
+  "stamp": "en Inde cuisinent avec une énergie propre"
  },
  "health-measles-phl": {
   "q": "Sur 100 enfants d’un an aux Philippines, combien sont vaccinés contre la rougeole ?",
@@ -246,7 +246,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-bra": {
   "q": "Sur 100 parlementaires au Brésil, combien sont des femmes ?",
-  "sentence": "Donc les hommes occupent environ 82 sièges sur 100 dans sa chambre basse ou unique.",
+  "sentence": "Donc les hommes occupent environ 82 sièges sur 100 à la Chambre des députés.",
   "stamp": "parlementaires au Brésil sont des femmes"
  },
  "home-toilet-chn": {
@@ -285,13 +285,13 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "au Brésil sont des enfants de moins de 15 ans"
  },
  "home-cooking-ken": {
-  "q": "Sur 100 personnes au Kenya, combien cuisinent avec un combustible propre, comme le gaz ou l’électricité ?",
+  "q": "Sur 100 personnes au Kenya, combien cuisinent avec une énergie propre, comme le gaz ou l’électricité ?",
   "sentence": "Les 68 autres cuisinent avec des combustibles comme le bois, le charbon de bois ou le charbon.",
-  "stamp": "au Kenya cuisinent avec un combustible propre"
+  "stamp": "au Kenya cuisinent avec une énergie propre"
  },
  "people-parliament-jpn": {
   "q": "Sur 100 parlementaires au Japon, combien sont des femmes ?",
-  "sentence": "Donc les hommes occupent environ 84 sièges sur 100 dans sa chambre basse ou unique.",
+  "sentence": "Donc les hommes occupent environ 84 sièges sur 100 à la Chambre des représentants.",
   "stamp": "parlementaires au Japon sont des femmes"
  },
  "home-electricity-nga": {
@@ -336,13 +336,13 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-gbr": {
   "q": "Sur 100 parlementaires au Royaume-Uni, combien sont des femmes ?",
-  "sentence": "Donc les hommes occupent environ 60 sièges sur 100 dans sa chambre basse ou unique.",
+  "sentence": "Donc les hommes occupent environ 60 sièges sur 100 à la Chambre des communes.",
   "stamp": "parlementaires au Royaume-Uni sont des femmes"
  },
  "home-cooking-nga": {
-  "q": "Sur 100 personnes au Nigeria, combien cuisinent avec un combustible propre, comme le gaz ou l’électricité ?",
+  "q": "Sur 100 personnes au Nigeria, combien cuisinent avec une énergie propre, comme le gaz ou l’électricité ?",
   "sentence": "Les 74 autres cuisinent avec des combustibles comme le bois, le charbon de bois ou le charbon.",
-  "stamp": "au Nigeria cuisinent avec un combustible propre"
+  "stamp": "au Nigeria cuisinent avec une énergie propre"
  },
  "people-children-deu": {
   "q": "Sur 100 personnes en Allemagne, combien sont des enfants de moins de 15 ans ?",
@@ -386,7 +386,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-ind": {
   "q": "Sur 100 parlementaires en Inde, combien sont des femmes ?",
-  "sentence": "Donc les hommes occupent environ 86 sièges sur 100 dans sa chambre basse ou unique.",
+  "sentence": "Donc les hommes occupent environ 86 sièges sur 100 à la Lok Sabha, la chambre basse.",
   "stamp": "parlementaires en Inde sont des femmes"
  },
  "health-measles-mdg": {
@@ -405,9 +405,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "au Japon ont 65 ans ou plus"
  },
  "home-cooking-phl": {
-  "q": "Sur 100 personnes aux Philippines, combien cuisinent avec un combustible propre, comme le gaz ou l’électricité ?",
+  "q": "Sur 100 personnes aux Philippines, combien cuisinent avec une énergie propre, comme le gaz ou l’électricité ?",
   "sentence": "Les 40 autres cuisinent avec des combustibles comme le bois, le charbon de bois ou le charbon.",
-  "stamp": "aux Philippines cuisinent avec un combustible propre"
+  "stamp": "aux Philippines cuisinent avec une énergie propre"
  },
  "people-children-ind": {
   "q": "Sur 100 personnes en Inde, combien sont des enfants de moins de 15 ans ?",
@@ -431,7 +431,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-can": {
   "q": "Sur 100 parlementaires au Canada, combien sont des femmes ?",
-  "sentence": "Donc les hommes occupent environ 70 sièges sur 100 dans sa chambre basse ou unique.",
+  "sentence": "Donc les hommes occupent environ 70 sièges sur 100 à la Chambre des communes.",
   "stamp": "parlementaires au Canada sont des femmes"
  },
  "home-city-nga": {
@@ -470,9 +470,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "en Éthiopie sont des enfants de moins de 15 ans"
  },
  "home-cooking-bgd": {
-  "q": "Sur 100 personnes au Bangladesh, combien cuisinent avec un combustible propre, comme le gaz ou l’électricité ?",
+  "q": "Sur 100 personnes au Bangladesh, combien cuisinent avec une énergie propre, comme le gaz ou l’électricité ?",
   "sentence": "Les 72 autres cuisinent avec des combustibles comme le bois, le charbon de bois ou le charbon.",
-  "stamp": "au Bangladesh cuisinent avec un combustible propre"
+  "stamp": "au Bangladesh cuisinent avec une énergie propre"
  },
  "health-measles-pak": {
   "q": "Sur 100 enfants d’un an au Pakistan, combien sont vaccinés contre la rougeole ?",
@@ -486,7 +486,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-nzl": {
   "q": "Sur 100 parlementaires en Nouvelle-Zélande, combien sont des femmes ?",
-  "sentence": "Donc les hommes occupent environ 54 sièges sur 100 dans sa chambre basse ou unique.",
+  "sentence": "Donc les hommes occupent environ 54 sièges sur 100 au Parlement.",
   "stamp": "parlementaires en Nouvelle-Zélande sont des femmes"
  },
  "home-city-egy": {
@@ -530,13 +530,13 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "en Chine sont des enfants de moins de 15 ans"
  },
  "home-cooking-mmr": {
-  "q": "Sur 100 personnes en Birmanie, combien cuisinent avec un combustible propre, comme le gaz ou l’électricité ?",
+  "q": "Sur 100 personnes en Birmanie, combien cuisinent avec une énergie propre, comme le gaz ou l’électricité ?",
   "sentence": "Les 46 autres cuisinent avec des combustibles comme le bois, le charbon de bois ou le charbon.",
-  "stamp": "en Birmanie cuisinent avec un combustible propre"
+  "stamp": "en Birmanie cuisinent avec une énergie propre"
  },
  "people-parliament-esp": {
   "q": "Sur 100 parlementaires en Espagne, combien sont des femmes ?",
-  "sentence": "Donc les hommes occupent environ 56 sièges sur 100 dans sa chambre basse ou unique.",
+  "sentence": "Donc les hommes occupent environ 56 sièges sur 100 au Congrès des députés.",
   "stamp": "parlementaires en Espagne sont des femmes"
  },
  "home-toilet-nga": {
@@ -560,9 +560,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "en Allemagne ont 65 ans ou plus"
  },
  "home-electricity-hti": {
-  "q": "Sur 100 personnes à Haïti, combien ont l’électricité à la maison ?",
+  "q": "Sur 100 personnes en Haïti, combien ont l’électricité à la maison ?",
   "sentence": "Donc environ 46 sur 100 vivent encore sans électricité.",
-  "stamp": "à Haïti ont l’électricité à la maison"
+  "stamp": "en Haïti ont l’électricité à la maison"
  },
  "money-account-mex": {
   "q": "Sur 100 adultes au Mexique, combien ont un compte en banque ou un compte d’argent mobile ?",
@@ -581,13 +581,13 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-zaf": {
   "q": "Sur 100 parlementaires en Afrique du Sud, combien sont des femmes ?",
-  "sentence": "Donc les hommes occupent environ 55 sièges sur 100 dans sa chambre basse ou unique.",
+  "sentence": "Donc les hommes occupent environ 55 sièges sur 100 à l’Assemblée nationale.",
   "stamp": "parlementaires en Afrique du Sud sont des femmes"
  },
  "home-cooking-idn": {
-  "q": "Sur 100 personnes en Indonésie, combien cuisinent avec un combustible propre, comme le gaz ou l’électricité ?",
+  "q": "Sur 100 personnes en Indonésie, combien cuisinent avec une énergie propre, comme le gaz ou l’électricité ?",
   "sentence": "Les 9 autres cuisinent avec des combustibles comme le bois, le charbon de bois ou le charbon.",
-  "stamp": "en Indonésie cuisinent avec un combustible propre"
+  "stamp": "en Indonésie cuisinent avec une énergie propre"
  },
  "people-children-pak": {
   "q": "Sur 100 personnes au Pakistan, combien sont des enfants de moins de 15 ans ?",
@@ -636,7 +636,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-swe": {
   "q": "Sur 100 parlementaires en Suède, combien sont des femmes ?",
-  "sentence": "Donc les hommes occupent environ 55 sièges sur 100 dans sa chambre basse ou unique.",
+  "sentence": "Donc les hommes occupent environ 55 sièges sur 100 au Parlement.",
   "stamp": "parlementaires en Suède sont des femmes"
  },
  "school-read-egy": {
@@ -655,9 +655,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "au Royaume-Uni ont 65 ans ou plus"
  },
  "home-cooking-pak": {
-  "q": "Sur 100 personnes au Pakistan, combien cuisinent avec un combustible propre, comme le gaz ou l’électricité ?",
+  "q": "Sur 100 personnes au Pakistan, combien cuisinent avec une énergie propre, comme le gaz ou l’électricité ?",
   "sentence": "Les 45 autres cuisinent avec des combustibles comme le bois, le charbon de bois ou le charbon.",
-  "stamp": "au Pakistan cuisinent avec un combustible propre"
+  "stamp": "au Pakistan cuisinent avec une énergie propre"
  },
  "people-children-nga": {
   "q": "Sur 100 personnes au Nigeria, combien sont des enfants de moins de 15 ans ?",
@@ -691,7 +691,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-mex": {
   "q": "Sur 100 parlementaires au Mexique, combien sont des femmes ?",
-  "sentence": "Donc les hommes occupent environ 50 sièges sur 100 dans sa chambre basse ou unique.",
+  "sentence": "Donc les hommes occupent environ 50 sièges sur 100 à la Chambre des députés.",
   "stamp": "parlementaires au Mexique sont des femmes"
  },
  "health-measles-nga": {
@@ -720,9 +720,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "adultes en Indonésie ont un compte en banque ou d’argent mobile"
  },
  "home-cooking-eth": {
-  "q": "Sur 100 personnes en Éthiopie, combien cuisinent avec un combustible propre, comme le gaz ou l’électricité ?",
+  "q": "Sur 100 personnes en Éthiopie, combien cuisinent avec une énergie propre, comme le gaz ou l’électricité ?",
   "sentence": "Les 93 autres cuisinent avec des combustibles comme le bois, le charbon de bois ou le charbon.",
-  "stamp": "en Éthiopie cuisinent avec un combustible propre"
+  "stamp": "en Éthiopie cuisinent avec une énergie propre"
  },
  "people-children-jpn": {
   "q": "Sur 100 personnes au Japon, combien sont des enfants de moins de 15 ans ?",
@@ -741,7 +741,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-rwa": {
   "q": "Sur 100 parlementaires au Rwanda, combien sont des femmes ?",
-  "sentence": "Donc les hommes occupent environ 36 sièges sur 100 dans sa chambre basse ou unique.",
+  "sentence": "Donc les hommes occupent environ 36 sièges sur 100 à la Chambre des députés.",
   "stamp": "parlementaires au Rwanda sont des femmes"
  },
  "home-city-pak": {
@@ -856,7 +856,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-tur": {
   "q": "Sur 100 parlementaires en Turquie, combien sont des femmes ?",
-  "sentence": "Donc les hommes occupent environ 80 sièges sur 100 dans sa chambre basse ou unique.",
+  "sentence": "Donc les hommes occupent environ 80 sièges sur 100 au Parlement.",
   "stamp": "parlementaires en Turquie sont des femmes"
  },
  "teach-secondary-mex": {
@@ -1466,7 +1466,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-usa": {
   "q": "Sur 100 parlementaires aux États-Unis, combien sont des femmes ?",
-  "sentence": "Donc les hommes occupent environ 71 sièges sur 100 dans sa chambre basse ou unique.",
+  "sentence": "Donc les hommes occupent environ 71 sièges sur 100 à la Chambre des représentants.",
   "stamp": "parlementaires aux États-Unis sont des femmes"
  },
  "home-internet-phl": {
@@ -1601,7 +1601,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-ita": {
   "q": "Sur 100 parlementaires en Italie, combien sont des femmes ?",
-  "sentence": "Donc les hommes occupent environ 67 sièges sur 100 dans sa chambre basse ou unique.",
+  "sentence": "Donc les hommes occupent environ 67 sièges sur 100 à la Chambre des députés.",
   "stamp": "parlementaires en Italie sont des femmes"
  },
  "work-boss-tha": {
@@ -1731,7 +1731,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-sen": {
   "q": "Sur 100 parlementaires au Sénégal, combien sont des femmes ?",
-  "sentence": "Donc les hommes occupent environ 59 sièges sur 100 dans sa chambre basse ou unique.",
+  "sentence": "Donc les hommes occupent environ 59 sièges sur 100 à l’Assemblée nationale.",
   "stamp": "parlementaires au Sénégal sont des femmes"
  },
  "work-youth-jobless-ind": {
@@ -1796,7 +1796,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-chn": {
   "q": "Sur 100 parlementaires en Chine, combien sont des femmes ?",
-  "sentence": "Donc les hommes occupent environ 73 sièges sur 100 dans sa chambre basse ou unique.",
+  "sentence": "Donc les hommes occupent environ 73 sièges sur 100 à l’Assemblée nationale populaire.",
   "stamp": "parlementaires en Chine sont des femmes"
  },
  "work-managers-swe": {

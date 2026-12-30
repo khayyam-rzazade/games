@@ -38,7 +38,7 @@
 <meta name="apple-mobile-web-app-title" content="Logicers">
 <link rel="stylesheet" href="../assets/css/logicers.css?v=9a1c8e4789">
 <link rel="stylesheet" href="../assets/css/wall.css?v=7477f0e42e">
-<script src="../assets/lang/es.js?v=086649c796"></script>
+<script src="../assets/lang/es.js?v=c1ec242e99"></script>
 <script src="../assets/js/lang.js?v=b8abd49a1f"></script>
 <style>
 /* The home's first screen and the calm part under it are in assets/css/wall.css and logicers.css since 23 Dec 2026 (the wall of twelve).
@@ -181,6 +181,7 @@ body.home .foot-note .foot-games { padding: 0 22px; text-decoration: none; color
 .xp-go { color: #0A0C1A; }
 </style>
 <noscript><style>.lg-line { display: flex; } #lg-line { display: flex; } #dlg-build { display: block; position: static; width: auto; max-width: 440px; max-height: none; margin: 28px auto 0; box-shadow: inset 0 0 0 1.5px var(--line); } #dlg-build .close { display: none; }</style></noscript>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://logicers.com/#org","name":"Logicers","url":"https://logicers.com/","logo":"https://logicers.com/assets/img/icon-512.png","founder":{"@id":"https://thekhayyam.com/#me"}},{"@type":"Person","@id":"https://thekhayyam.com/#me","name":"Khayyam Rzazade","jobTitle":"Political scientist","url":"https://thekhayyam.com","image":"https://logicers.com/assets/img/khayyam.jpg"}]}</script>
 </head>
 <body class="home">
 
@@ -277,7 +278,7 @@ body.home .foot-note .foot-games { padding: 0 22px; text-decoration: none; color
 
 <footer class="foot-note">
   <p class="foot-top"><a class="foot-games" href="../es/games/" data-s="end.all_games">Todos los juegos</a></p>
-  <p class="made-by"><a href="https://thekhayyam.com" target="_blank" rel="noopener noreferrer" data-s="home.made_by">Hecho por Khayyam. Más sobre mí →</a></p>
+  <p class="made-by"><a href="https://thekhayyam.com" target="_blank" rel="noopener noreferrer" data-s="home.made_by">Hecho por Khayyam Rzazade. Más sobre mí →</a></p>
   <p class="msg-line"><button class="msg-link" type="button" data-msg="home" data-s="msg.read">Lee mi mensaje para ti →</button></p>
   <p class="msg-line"><a class="msg-link" href="https://play.logicers.com/es/" data-s="home.play_more">Juegos del día en español →</a></p>
   <p class="mail" data-s="home.mail">¿Una pregunta, un error o una idea? Escríbeme: <b>khayyam@logicers.com</b></p>
@@ -326,6 +327,8 @@ body.home .foot-note .foot-games { padding: 0 22px; text-decoration: none; color
     <button class="chip round close" type="button" data-close aria-label="Cerrar" data-s-aria-label="site.close">×</button>
     <h2 id="about-title" data-s="home.about_h">Sobre Logicers</h2>
     <p data-s="home.about_lede">Pequeños juegos, una vez al día, los mismos para todos. Cada uno te deja una cosa verdadera sobre el mundo.</p>
+    <!-- who makes it (30 Dec 2026) -->
+    <div class="about-me" style="display:flex;align-items:center;gap:14px;margin:14px 0"><img src="../assets/img/khayyam.jpg" alt="Khayyam Rzazade" width="72" height="72" loading="lazy" style="flex:none;width:72px;height:72px;border-radius:50%;object-fit:cover"><p style="margin:0"><span data-s="home.me">Hola, soy Khayyam Rzazade. Soy científico, de los que estudian la política. Creo Logicers por mi cuenta.</span> <a href="https://thekhayyam.com" target="_blank" rel="noopener noreferrer" data-s="home.me_more">Más sobre mí →</a></p></div>
     <p class="mail" data-s="home.mail">¿Una pregunta, un error o una idea? Escríbeme: <b>khayyam@logicers.com</b></p>
     <!-- The installable app (11 Oct 2026). Offered here only, never by itself: the frame keeps the browser's own
          install offer quiet and shows the button below when the browser allows it (turnsout.js, TO.app). -->
@@ -350,7 +353,7 @@ body.home .foot-note .foot-games { padding: 0 22px; text-decoration: none; color
     <p class="quiet" data-s="home.rooms_lede">Una sala son de 2 a 50 personas con una tabla compartida. Cuando un miembro termina un juego diario, su teléfono envía el juego, la puntuación, la respuesta, el día y el nombre elegido a nuestro pequeño servidor. Nada en absoluto para quien no está en ninguna sala. Guardamos este mes y el anterior. Una sala en la que nadie juega durante 60 días se borra. Salir borra todo lo tuyo, y quien creó la sala puede borrarla. <a href="../es/room/">Crea una sala o únete a una</a>.</p>
     </div>
     <h3 data-s="home.world_h">Los totales del mundo</h3>
-    <p class="quiet" data-s="home.world_lede">«El mundo hoy» te compara con tu continente y tu país, y la <a href="../es/world/">Clasificación mundial</a> ordena los países. Cada juego diario terminado envía a nuestro pequeño servidor el juego, qué diferencia tuviste y, en los juegos de un solo número, tu respuesta. El servidor lee tu país de tu conexión y guarda solo totales: ninguna dirección, nada que te identifique, y una respuesta solo como promedio de dos o más. Los totales se borran después de 75 días. Puedes dejar tus resultados fuera bajo el <b>?</b> de la página de la Clasificación mundial.</p>
+    <p class="quiet" data-s="home.world_lede">«El mundo hoy» te compara con tu continente y tu país, y la <a href="../es/world/">Clasificación mundial</a> ordena los países. Cada juego diario terminado envía a nuestro pequeño servidor el juego, qué diferencia tuviste y, en los juegos de un solo número, tu respuesta. El servidor lee tu país de tu conexión y guarda solo totales: ninguna dirección, nada que te identifique, y una respuesta solo como promedio de dos o más. Los totales se borran después de 75 días. Solo queda la respuesta media del mundo a cada pregunta, que no dice nada de ti. Puedes dejar tus resultados fuera bajo el <b>?</b> de la página de la Clasificación mundial.</p>
     <h3 data-s="home.said_h">Lo que dijeron los jugadores</h3>
     <p class="quiet" data-s="home.said_lede">Cuando terminan tus juegos del día, puedes escribir una línea sobre lo que te sorprendió. Khayyam la lee antes de que se publique, y sale con la bandera de tu país. También puedes añadir un nombre y un «Soy…» (estudiante, docente…); los dos son opcionales y salen con tu línea solo si los escribiste y él la deja pasar. Escribe solo lo que quieras que vean los demás. Una línea que deja pasar se guarda un año; las demás se borran en un mes. Solo se guardan la línea, lo que escribiste con ella, tu país y la fecha. Para que quiten la tuya, escribe a khayyam@logicers.com.</p>
     <h3 data-s="home.live_h">Juegos en vivo</h3>

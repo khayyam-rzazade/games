@@ -98,7 +98,7 @@ window.LG_QUESTIONS = {
   "Constantinople falls to the Ottomans": "Constantinople tombe aux mains des Ottomans",
   "Guinea pig": "Cochon d’Inde",
   "The first recorded Olympic Games": "Les premiers Jeux olympiques connus",
-  "The double helix of DNA is published": "La double hélice de l’ADN est publiée",
+  "DNA's double helix is revealed": "La double hélice de l’ADN est décrite",
   "The Colosseum opens": "Le Colisée ouvre ses portes",
   "Vasco da Gama reaches India by sea": "Vasco de Gama atteint l’Inde par la mer",
   "Hedgehog": "Hérisson",
@@ -138,7 +138,7 @@ window.LG_QUESTIONS = {
   "Orca": "Orque",
   "Asian elephant": "Éléphant d’Asie",
   "Cat": "Chat",
-  "Monkey": "Singe",
+  "Monkey": "Singe à queue",
   "Human": "Humain",
   "Dolphin": "Dauphin",
   "Rabbit": "Lapin",
@@ -375,8 +375,8 @@ window.LG_QUESTIONS = {
    "of": "du chat"
   },
   "Monkey": {
-   "the": "le singe",
-   "of": "du singe"
+   "the": "le singe à queue",
+   "of": "du singe à queue"
   },
   "Human": {
    "the": "l’humain",

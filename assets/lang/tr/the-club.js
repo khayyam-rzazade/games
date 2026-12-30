@@ -77,9 +77,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   ]
  },
  "rose-family": {
-  "sign": "Gül ailesindendirler",
-  "stamp": "Gül ailesi",
-  "fact": "Hepsi gül ailesindendir. Badem, şeftaliyle yakın akraba bir meyvenin çekirdeğidir.",
+  "sign": "Gülgillerdendirler",
+  "stamp": "Gülgiller",
+  "fact": "Hepsi gülgillerdendir. Badem, şeftaliyle yakın akraba bir meyvenin çekirdeğidir.",
   "in": [
    "Elma",
    "Kiraz",
@@ -115,7 +115,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "keratin": {
   "sign": "Keratinden yapılmışlardır",
   "stamp": "Keratin",
-  "fact": "Hepsi, saçının ve tırnağının maddesi olan keratinden yapılmıştır. Gergedan boynuzu da öyle; fil dişi ise bir diştir.",
+  "fact": "Hepsi, saçını ve tırnağını oluşturan keratinden yapılmıştır. Gergedan boynuzu da öyle; fil dişi ise adı üstünde, diştir.",
   "in": [
    "Saç",
    "Tırnak",
@@ -223,7 +223,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "apes": {
   "sign": "İnsansı maymunlardır",
   "stamp": "İnsansı maymunlar",
-  "fact": "Hepsi insansı maymundur, maymun değil: insansı maymunların kuyruğu yoktur. İnsanlar da insansı maymundur.",
+  "fact": "Hepsi insansı maymundur, sıradan maymun değil: insansı maymunların kuyruğu yoktur. İnsanlar da insansı maymundur.",
   "in": [
    "Goril",
    "Orangutan",
@@ -295,7 +295,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "nightshades": {
   "sign": "Patlıcangillerdendirler",
   "stamp": "Patlıcangiller",
-  "fact": "Hepsi aynı bitki ailesindendir: patlıcangiller. Patates ile tütün kuzendir; tatlı patates değildir.",
+  "fact": "Hepsi aynı bitki ailesindendir: patlıcangiller. Patates ile tütün kuzendir; tatlı patates ise onlardan değildir.",
   "in": [
    "Domates",
    "Patates",
@@ -355,7 +355,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     1
    ],
    [
-    "Halley Kometi",
+    "Halley Kuyruklu Yıldızı",
     0
    ],
    [
@@ -367,7 +367,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "mediterranean": {
   "sign": "Akdeniz'e kıyıları vardır",
   "stamp": "Akdeniz kıyısı",
-  "fact": "Her birinin Akdeniz'de kıyısı vardır. İspanya'nın hemen yanındaki Portekiz'in ise hiç yoktur.",
+  "fact": "Her birinin Akdeniz'e kıyısı vardır. İspanya'nın hemen yanındaki Portekiz'in ise hiç yoktur.",
   "in": [
    "İspanya",
    "Mısır",
@@ -439,7 +439,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "rodents": {
   "sign": "Kemirgendirler",
   "stamp": "Kemirgenler",
-  "fact": "Hepsi, sürekli uzayan ön dişleri olan kemirgenlerdir. En büyüğü kapibaradır; tavşan ise hiç kemirgen değildir.",
+  "fact": "Hepsi, sürekli uzayan ön dişleri olan kemirgenlerdir. En büyüğü kapibaradır; tavşan ise kemirgen bile değildir.",
   "in": [
    "Fare",
    "Sincap",
@@ -545,7 +545,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   ]
  },
  "van-gogh": {
-  "sign": "Van Gogh çizdi",
+  "sign": "Van Gogh'un tablolarıdır",
   "stamp": "Van Gogh",
   "fact": "Hepsini Vincent van Gogh yaptı. Patates Yiyenler'i 1885'te yaptı ve yalnızca beş yıl sonra öldü.",
   "in": [
@@ -567,7 +567,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "Arles'taki Yatak Odası",
+    "Arles'daki Yatak Odası",
     1
    ],
    [
@@ -583,7 +583,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "insects": {
   "sign": "Böcektirler",
   "stamp": "Böcekler",
-  "fact": "Hepsi böcektir ve altı bacağı vardır. Örümcekler, akrepler ve keneler sekiz bacaklıdır ve örümceksidir.",
+  "fact": "Hepsi altı bacaklı böceklerdir. Örümcekler, akrepler ve keneler sekiz bacaklıdır ve örümceğimsidir.",
   "in": [
    "Karınca",
    "Kelebek",
@@ -595,7 +595,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   ],
   "door": [
    [
-    "Uğur böceği",
+    "Çekirge",
     1
    ],
    [
@@ -619,10 +619,10 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "cabbage": {
   "sign": "Tek bir türdürler: yabani lahana",
   "stamp": "Yabani lahana",
-  "fact": "Hepsi tek bir türdür: yabani lahana. Çiftçiler onu yetiştirerek pek çok biçime dönüştürdü. Çin lahanası ise şalgamla aynı türdendir.",
+  "fact": "Hepsi tek bir türdür: yabani lahana. Çiftçiler onu yetiştirerek pek çok biçime dönüştürdü. Çin lahanası bunlardan değildir; şalgamla aynı türdendir.",
   "in": [
    "Lahana",
-   "Brüksel lahanası",
+   "Brokoli",
    "Karnabahar"
   ],
   "out": [
@@ -639,7 +639,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "Brokoli",
+    "Brüksel lahanası",
     1
    ],
    [
@@ -653,7 +653,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   ]
  },
  "arctic-circle": {
-  "sign": "Kuzey Kutup Dairesi'nden geçer",
+  "sign": "Kuzey Kutup Dairesi bunlardan geçer",
   "stamp": "Kutup Dairesi",
   "fact": "Kuzey Kutup Dairesi bunların her birinden geçer. Bu çizginin kuzeyinde, yaz ortasında güneş bütün gece gökyüzünde kalır.",
   "in": [
@@ -799,7 +799,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "botanical-fruits": {
   "sign": "Bir botanikçiye göre meyvedirler",
   "stamp": "Botanik meyveler",
-  "fact": "Bir botanikçiye göre hepsi meyvedir: her biri bir çiçekten büyür ve tohumları taşır. Ravent ise bir yaprak sapıdır.",
+  "fact": "Bir botanikçiye göre hepsi meyvedir: her biri bir çiçekten oluşur ve tohumları taşır. Ravent ise bir yaprak sapıdır.",
   "in": [
    "Domates",
    "Salatalık",
@@ -835,10 +835,10 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "stars": {
   "sign": "Yıldızdırlar",
   "stamp": "Yıldızlar",
-  "fact": "Hepsi yıldızdır. Güneş de öyle. Ondan sonra en yakın yıldız, yaklaşık dört ışık yılı uzaktaki Proxima Centauri'dir.",
+  "fact": "Hepsi yıldızdır. Güneş de öyle. Güneş'ten sonra bize en yakın yıldız, yaklaşık dört ışık yılı uzaktaki Proxima Centauri'dir.",
   "in": [
    "Sirius",
-   "Kutup Yıldızı",
+   "Polaris",
    "Betelgeuse"
   ],
   "out": [
@@ -859,7 +859,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     1
    ],
    [
-    "Halley Kometi",
+    "Halley Kuyruklu Yıldızı",
     0
    ],
    [
@@ -907,7 +907,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "molluscs": {
   "sign": "Yumuşakçalardır",
   "stamp": "Yumuşakçalar",
-  "fact": "Hepsi yumuşakçadır. Ahtapot, bahçe salyangozunun akrabasıdır; barnakıl ise yengeç gibi bir kabukludur.",
+  "fact": "Hepsi yumuşakçadır. Ahtapot, bahçe salyangozunun akrabasıdır; sülükayaklı ise yengeç gibi bir kabukludur.",
   "in": [
    "Ahtapot",
    "Salyangoz",
@@ -931,7 +931,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     1
    ],
    [
-    "Barnakıl",
+    "Sülükayaklı",
     0
    ],
    [
@@ -943,7 +943,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "legumes": {
   "sign": "Baklagillerdir",
   "stamp": "Baklagiller",
-  "fact": "Hepsi baklagildir: tohumları bir kılıf içinde büyüyen bezelye ailesinin bitkileri. Yerfıstığı da onlardan biridir: bir botanikçiye göre fındık değildir.",
+  "fact": "Hepsi baklagildir: bezelye ailesinden, tohumları kabuk içinde büyüyen bitkiler. Yer fıstığı da onlardandır: bir botanikçiye göre sert kabuklu yemiş değildir.",
   "in": [
    "Bezelye",
    "Mercimek",
@@ -955,7 +955,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   ],
   "door": [
    [
-    "Yerfıstığı",
+    "Yer fıstığı",
     1
    ],
    [
@@ -979,7 +979,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "alloys": {
   "sign": "Alaşımlardır",
   "stamp": "Alaşımlar",
-  "fact": "Hepsi alaşımdır, yani birlikte eritilmiş metallerdir. Bronz bakır ile kalaydır; pirinç bakır ile çinkodur.",
+  "fact": "Hepsi alaşımdır, yani birlikte eritilmiş metallerdir. Bronzda bakır ile kalay, pirinçte bakır ile çinko vardır.",
   "in": [
    "Çelik",
    "Bronz",
@@ -999,7 +999,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "Ayar gümüşü",
+    "925 ayar gümüş",
     1
    ],
    [
@@ -1015,7 +1015,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "andersen": {
   "sign": "H. C. Andersen masallarıdır",
   "stamp": "Andersen masalları",
-  "fact": "Hans Christian Andersen bu masalların her birini kendisi uydurdu. Külkedisi ve Pamuk Prenses, başkalarının yazıya döktüğü eski halk masallarıdır.",
+  "fact": "Hans Christian Andersen bu masalların hepsini kendisi yazdı. Külkedisi ve Pamuk Prenses, başkalarının yazıya döktüğü eski halk masallarıdır.",
   "in": [
    "Küçük Deniz Kızı",
    "Çirkin Ördek Yavrusu",
@@ -1075,7 +1075,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     1
    ],
    [
-    "Spartacus",
+    "Spartaküs",
     0
    ],
    [
@@ -1087,7 +1087,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "landlocked": {
   "sign": "Denize kıyıları yoktur",
   "stamp": "Denize kıyısı yok",
-  "fact": "Hiçbiri denize kıyısı olan bir ülke değil. 100 milyondan fazla nüfusuyla Etiyopya, kıyısı olmayan en kalabalık ülkedir.",
+  "fact": "Hiçbirinin denize kıyısı yok. 100 milyondan fazla nüfusuyla Etiyopya, kıyısı olmayan en kalabalık ülkedir.",
   "in": [
    "İsviçre",
    "Moğolistan",
@@ -1121,9 +1121,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   ]
  },
  "olympics-1896": {
-  "sign": "İlk modern Olimpiyatlar'da vardılar",
+  "sign": "İlk modern Olimpiyatlar'da yer aldılar",
   "stamp": "Atina 1896",
-  "fact": "Hepsi ilk modern Olimpiyatlar'da, Atina 1896'da yer aldı. Kürek de planlanmıştı ama kötü hava onu engelledi.",
+  "fact": "Hepsi ilk modern Olimpiyatlar'da, Atina 1896'da yer aldı. Kürek de planlanmıştı ama kötü hava yüzünden yapılamadı.",
   "in": [
    "Atletizm",
    "Yüzme",
@@ -1159,7 +1159,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "high-capitals": {
   "sign": "Yükseklikleri 2.000 metreden fazladır",
   "stamp": "Yüksek başkentler",
-  "fact": "Hepsi deniz seviyesinden 2.000 metreden daha yüksekte yer alır. Yaklaşık 3.600 metredeki La Paz, dünyanın en yüksek başkentidir.",
+  "fact": "Hepsinin denizden yüksekliği 2.000 metreyi aşar. Yaklaşık 3.600 metredeki La Paz, dünyanın en yüksekteki hükümet merkezidir.",
   "in": [
    "Meksiko",
    "Bogota",
@@ -1266,8 +1266,8 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "berries": {
   "sign": "Bir botanikçiye göre üzümsü meyvedirler",
-  "stamp": "Üzümsü meyveler",
-  "fact": "Bir botanikçiye göre muz bir üzümsü meyvedir, çilek değildir. Gerçek bir üzümsü meyve tek bir çiçekten oluşur ve tohumlarını etinin içinde taşır.",
+  "stamp": "Gerçek üzümsüler",
+  "fact": "Bir botanikçiye göre muz bir üzümsü meyvedir, çilek ise değildir. Gerçek bir üzümsü meyve, tek bir çiçeğin tek yumurtalığından oluşur ve tohumlarını etinin içinde taşır.",
   "in": [
    "Muz",
    "Üzüm",
@@ -1303,7 +1303,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "africa": {
   "sign": "Afrika'da doğada yaşarlar",
   "stamp": "Afrika'da doğada",
-  "fact": "Hepsi Afrika'da doğada yaşar. Kaplanlar yaşamaz: doğadaki kaplanlar Asya'da yaşar.",
+  "fact": "Hepsi Afrika'da doğada yaşar. Kaplanlar ise öyle değil: doğadaki kaplanlar Asya'da yaşar.",
   "in": [
    "Zebra",
    "Zürafa",
@@ -1338,8 +1338,8 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "portuguese": {
   "sign": "Resmî dil Portekizcedir",
-  "stamp": "Portekizce konuşulan",
-  "fact": "Her birinde resmî dil Portekizcedir. Yalnızca Brezilya'daki Portekizce konuşanlar, diğer bütün ülkelerdekilerin toplamından fazladır.",
+  "stamp": "Portekizce konuşulur",
+  "fact": "Her birinde resmî dil Portekizcedir. Tek başına Brezilya'da, diğer bütün ülkelerin toplamından fazla Portekizce konuşan vardır.",
   "in": [
    "Brezilya",
    "Portekiz",
@@ -1359,7 +1359,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "Yeşil Burun",
+    "Yeşil Burun Adaları",
     1
    ],
    [
@@ -1445,7 +1445,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   ]
  },
  "penguins": {
-  "sign": "Doğada penguenler yaşar",
+  "sign": "Yabani penguenler buralarda yaşar",
   "stamp": "Penguenlerin yurdu",
   "fact": "Doğadaki penguenler bunların hepsinde yaşar. Hiçbiri Kuzey Kutbu'nda yaşamaz: en kuzeydeki penguenler, ekvatorda, Galapagos'ta yaşar.",
   "in": [
@@ -1483,7 +1483,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "olympic-hosts": {
   "sign": "Yaz Olimpiyatları'na ev sahipliği yaptılar",
   "stamp": "Olimpiyat ev sahipleri",
-  "fact": "Her biri Yaz Olimpiyatları'na ev sahipliği yaptı. Paris ile Londra üçer kez yaptı.",
+  "fact": "Her biri Yaz Olimpiyatları'na ev sahipliği yaptı. Paris ile Londra bunu üçer kez yaptı.",
   "in": [
    "Tokyo",
    "Paris",
@@ -1555,7 +1555,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "months": {
   "sign": "31 gün çekerler",
   "stamp": "31 gün",
-  "fact": "Her birinde 31 gün var. Temmuz ile Ağustos'un ikisinde de var: İngilizcede (July, August) biri Jül Sezar'ın, bir sonraki Augustus'un adını taşır.",
+  "fact": "Her birinde 31 gün var. Temmuz da ağustos da öyle: İngilizcede (July, August) ilki Jül Sezar'ın, ikincisi Augustus'un adını taşır.",
   "in": [
    "Ocak",
    "Mart",
@@ -1663,9 +1663,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "equator": {
   "sign": "Ekvator bunlardan geçer",
   "stamp": "Ekvatorda",
-  "fact": "Ekvator bunların hepsinden geçer. Ekvador'un adı bile ondan geliyor: İspanyolcada ecuador, ekvator demek.",
+  "fact": "Ekvator bunların hepsinden geçer. Adını ondan alan Ekvador'dan da geçer: İspanyolcada ecuador, ekvator demek.",
   "in": [
-   "Ekvador",
+   "Somali",
    "Kenya",
    "Endonezya"
   ],
@@ -1735,9 +1735,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "below-sea-level": {
   "sign": "Deniz seviyesinin altındadırlar",
   "stamp": "Deniz seviyesinin altı",
-  "fact": "Hepsi deniz seviyesinin altındadır. 28 metre aşağıdaki Bakü, dünyanın en alçakta yer alan başkentidir.",
+  "fact": "Hepsi deniz seviyesinin altındadır. Denizden 28 metre alçakta olan Bakü, dünyanın en alçakta yer alan başkentidir.",
   "in": [
-   "Ölü Deniz",
+   "Lut Gölü",
    "Ölüm Vadisi",
    "Eriha"
   ],
@@ -1763,7 +1763,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "Celile Gölü",
+    "Taberiye Gölü",
     1
    ]
   ]
@@ -1951,7 +1951,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "underground": {
   "sign": "Toprağın altında yetişirler",
   "stamp": "Toprak altında",
-  "fact": "Hepsi toprağın altında büyür. Yerfıstığı da öyle: çiçek açtıktan sonra küçük bir sap toprağın içine doğru uzanır.",
+  "fact": "Hepsi toprağın altında büyür. Yer fıstığı da öyle: çiçek açtıktan sonra küçük bir sap toprağın içine doğru uzanır.",
   "in": [
    "Havuç",
    "Patates",
@@ -1963,7 +1963,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   ],
   "door": [
    [
-    "Yerfıstığı",
+    "Yer fıstığı",
     1
    ],
    [
@@ -2057,9 +2057,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   ]
  },
  "capitals": {
-  "sign": "Başkent şehirlerdir",
+  "sign": "Başkenttirler",
   "stamp": "Başkentler",
-  "fact": "Her biri bir başkenttir, ama şöhreti daha büyük bir şehir kazanır. Avustralya'nın başkenti Sidney değil, Canberra'dır.",
+  "fact": "Her biri başkenttir, ama daha büyük bir şehir ondan daha ünlüdür. Avustralya'nın başkenti Sidney değil, Canberra'dır.",
   "in": [
    "Canberra",
    "Ottawa",
@@ -2239,14 +2239,14 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "italian-cheeses": {
   "sign": "İtalya'nın peynirleridir",
   "stamp": "İtalyan peynirleri",
-  "fact": "Hepsi İtalya'dan gelen peynirlerdir. Gerçek Parmesan olan Parmigiano-Reggiano, yalnızca İtalya'nın belirlenmiş bölgelerinde yapılabilir.",
+  "fact": "Hepsi İtalya'dan gelen peynirlerdir. Gerçek Parmesan olan Parmigiano-Reggiano, yalnızca İtalya'nın kuzeyindeki belirli bir bölgede yapılabilir.",
   "in": [
    "Mozzarella",
    "Parmesan",
    "Gorgonzola"
   ],
   "out": [
-   "Cheddar",
+   "Çedar",
    "Brie"
   ],
   "door": [
@@ -2274,8 +2274,8 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "eight-thousanders": {
   "sign": "8.000 metreden yüksektirler",
-  "stamp": "Sekizbinlik zirveler",
-  "fact": "Her biri 8.000 metreden fazla yükselir. O yükseklikteki 14 dağın hepsi Asya'dadır: Himalayalar'da ve Karakurum'da.",
+  "stamp": "Sekiz binlik zirveler",
+  "fact": "Her biri 8.000 metreden yüksektir. Bu kadar yüksek 14 dağın hepsi Asya'dadır: Himalayalar'da ve Karakurum'da.",
   "in": [
    "Everest",
    "K2",
@@ -2313,7 +2313,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "Michelangelo",
   "fact": "Hepsini Michelangelo yaptı. Hem Adem'in Yaratılışı'nı hem de Son Yargı'yı Sistina Şapeli'nde resmetti.",
   "in": [
-   "David",
+   "Davut",
    "Pietà",
    "Adem'in Yaratılışı"
   ],
@@ -2383,7 +2383,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "crustaceans": {
   "sign": "Kabuklulardır",
   "stamp": "Kabuklular",
-  "fact": "Hepsi kabukludur. Karada yaşayan tespih böceği de öyle: bir izopottur, yengeçlerin ve ıstakozların akrabasıdır.",
+  "fact": "Hepsi kabukludur. Karada yaşayan tespih böceği de öyle: bir izopoddur, yengeçlerin ve ıstakozların akrabasıdır.",
   "in": [
    "Yengeç",
    "Istakoz",
@@ -2411,7 +2411,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "Barnakıl",
+    "Sülükayaklı",
     1
    ]
   ]
@@ -2419,7 +2419,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "roman-built": {
   "sign": "Antik Romalılar yaptı",
   "stamp": "Romalıların eseri",
-  "fact": "Hepsini antik Romalılar yaptı. Roma'daki Trevi Çeşmesi çok daha gençtir: 1762'de tamamlandı.",
+  "fact": "Hepsini antik Romalılar yaptı. Roma'daki Trevi Çeşmesi çok daha yenidir: 1762'de tamamlandı.",
   "in": [
    "Kolezyum",
    "Pantheon",
@@ -2491,7 +2491,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "danube": {
   "sign": "Tuna Nehri onlardan geçer",
   "stamp": "Tuna kıyısı",
-  "fact": "Tuna on ülkeden geçer ya da onların sınırı boyunca akar. Çekya, Polonya, İsviçre ve İtalya'nın bazı bölgelerinin suları ise yalnızca Tuna'ya karışır.",
+  "fact": "Tuna on ülkeden geçer ya da onların sınırı boyunca akar. Çekya, Polonya, İsviçre ve İtalya'dan geçmez; oralardan yalnızca bazı sular ona karışır.",
   "in": [
    "Almanya",
    "Avusturya",
@@ -2527,7 +2527,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "japan-martial": {
   "sign": "Japonya'dan çıkmışlardır",
   "stamp": "Japonya kökenli",
-  "fact": "Her biri Japonya'da ortaya çıktı. Taekwondo Kore'den, kung fu Çin'den, capoeira da Brezilya'dandır.",
+  "fact": "Her biri Japonya'da ortaya çıktı. Tekvando Kore'den, kung fu Çin'den, capoeira da Brezilya'dandır.",
   "in": [
    "Judo",
    "Sumo",
@@ -2543,7 +2543,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     1
    ],
    [
-    "Taekwondo",
+    "Tekvando",
     0
    ],
    [
@@ -2743,7 +2743,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "latin-alphabet": {
   "sign": "Latin harfleriyle yazılırlar",
   "stamp": "Latin alfabesi",
-  "fact": "Hepsi Latin alfabesiyle, yani şu an okuduğun harflerle yazılır. Türkçe ona 1928'de geçti.",
+  "fact": "Hepsi Latin alfabesiyle, yani şu an okuduğun harflerle yazılır. Türkçe bu alfabeye 1928'de geçti.",
   "in": [
    "Türkçe",
    "Vietnamca",
@@ -2779,7 +2779,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "si-units": {
   "sign": "SI temel birimleridir",
   "stamp": "SI temel birimleri",
-  "fact": "Bunlar SI'nin temel birimleridir. Yedi tane vardır ve SI'nin türetilmiş birimleri bunlardan tanımlanır. Kilogram bunlardan biridir; gram değildir.",
+  "fact": "Bunlar SI'nin temel birimleridir. Yedi tane vardır ve SI'nin türetilmiş birimleri bunlarla tanımlanır. Kilogram bunlardan biridir; gram değildir.",
   "in": [
    "Metre",
    "Saniye",
@@ -2818,8 +2818,8 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Bunlar balıktır. Denizyıldızı, denizanası ve mürekkepbalığı değildir: denizyıldızı bir derisidikenli, mürekkepbalığı bir yumuşakçadır.",
   "in": [
    "Denizatı",
-   "Köpekbalığı",
-   "Yılan balığı"
+   "Vatoz",
+   "Somon"
   ],
   "out": [
    "Yunus",
@@ -2831,7 +2831,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "Somon",
+    "Yılan balığı",
     1
    ],
    [
@@ -2839,7 +2839,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "Vatoz",
+    "Köpekbalığı",
     1
    ],
    [
@@ -2887,7 +2887,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "drupes": {
   "sign": "Bir botanikçiye göre sert çekirdeklidirler",
   "stamp": "Sert çekirdekliler",
-  "fact": "Hepsi sert çekirdeklidir: tohum, sert ve taşsı bir kabuğun içinde durur. Hindistan cevizi de öyledir ve sert kabuğu o taştır.",
+  "fact": "Hepsi sert çekirdeklidir: tohum, taş gibi sert bir kabuğun içindedir. Hindistan cevizi de öyle; sert kabuğu işte o çekirdektir.",
   "in": [
    "Şeftali",
    "Kiraz",
@@ -2923,7 +2923,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "andes": {
   "sign": "And Dağları onlardan geçer",
   "stamp": "And Dağları",
-  "fact": "And Dağları bunların her birinden geçer. Herhangi bir kıtadaki en uzun dağ silsilesidir ve yedi ülkeden geçer.",
+  "fact": "And Dağları bunların her birinden geçer. Karadaki en uzun sıradağlardır ve yedi ülkeden geçer.",
   "in": [
    "Şili",
    "Peru",
@@ -3059,7 +3059,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "Gekko",
+    "Geko",
     1
    ]
   ]
@@ -3067,7 +3067,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "us-presidents": {
   "sign": "ABD başkanıydılar",
   "stamp": "ABD başkanları",
-  "fact": "Her biri Amerika Birleşik Devletleri başkanıydı: Washington 1., Jefferson 3., Lincoln 16. Franklin ve Hamilton ise hiç olmadı.",
+  "fact": "Her biri ABD başkanıydı: Washington 1., Jefferson 3., Lincoln 16. başkandı. Franklin ve Hamilton ise hiç başkan olmadı.",
   "in": [
    "George Washington",
    "Abraham Lincoln",
@@ -3247,7 +3247,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "digestive": {
   "sign": "Sindirim sisteminin parçasıdırlar",
   "stamp": "Sindirim sistemi",
-  "fact": "Her biri sindirim sisteminin parçasıdır. Karaciğer safrayı üretir, safra kesesi onu depolar, pankreas da enzimleri ekler.",
+  "fact": "Her biri sindirim sisteminin parçasıdır. Karaciğer safrayı üretir, safra kesesi onu depolar, pankreas da enzim salgılar.",
   "in": [
    "Mide",
    "Karaciğer",
@@ -3319,7 +3319,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "egg-layers": {
   "sign": "Yumurtlarlar",
   "stamp": "Yumurtlayanlar",
-  "fact": "Pitonlar yumurtlar, ama boa yılanları canlı yavru doğurur. Ornitorenk ve dikenli karıncayiyen yumurtlayan memelilerdir.",
+  "fact": "Pitonlar yumurtlar, ama boa yılanları canlı yavru doğurur. Ornitorenk ve ekidna yumurtlayan memelilerdir.",
   "in": [
    "Tavuk",
    "Piton",
@@ -3331,7 +3331,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   ],
   "door": [
    [
-    "Dikenli karıncayiyen",
+    "Ekidna",
     1
    ],
    [
@@ -3463,7 +3463,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "from-wheat": {
   "sign": "Buğdaydan yapılırlar",
   "stamp": "Buğdaydan",
-  "fact": "Kuskus ve irmik makarnalık buğdaydan, bulgur kırılmış buğday tanelerinden, seitan ise buğday glütenden yapılır. Polenta mısır unudur.",
+  "fact": "Kuskus ve irmik makarnalık buğdaydan, bulgur kırılmış buğday tanelerinden, seitan ise buğday gluteninden yapılır. Polenta mısır unudur.",
   "in": [
    "Kuskus",
    "Bulgur",
@@ -3499,7 +3499,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "black-sea": {
   "sign": "Karadeniz kıyısındadırlar",
   "stamp": "Karadeniz",
-  "fact": "Altı ülkenin Karadeniz'de kıyısı var: Bulgaristan, Gürcistan, Romanya, Rusya, Türkiye ve Ukrayna.",
+  "fact": "Altı ülkenin Karadeniz'e kıyısı var: Bulgaristan, Gürcistan, Romanya, Rusya, Türkiye ve Ukrayna.",
   "in": [
    "Türkiye",
    "Ukrayna",
@@ -3535,7 +3535,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "palms": {
   "sign": "Palmiyelerden gelirler",
   "stamp": "Palmiyelerden",
-  "fact": "Hindistan cevizi, hurma, açai, palm yağı ve betel cevizi palmiyelerden gelir. Muz bitkisi palmiye değildir: dev bir ottur.",
+  "fact": "Hindistan cevizi, hurma, açai, rattan ve betel cevizi palmiyelerden gelir. Muz bitkisi palmiye değildir: dev bir ottur.",
   "in": [
    "Hindistan cevizi",
    "Hurma",
@@ -3547,7 +3547,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   ],
   "door": [
    [
-    "Palm yağı",
+    "Rattan",
     1
    ],
    [
@@ -3574,7 +3574,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Hepsi, kurucu Babür'den Evrengzib'e kadar gelen ilk altı Babürlü imparatordur. Aşoka, çok daha önce Maurya İmparatorluğu'nu yönetti.",
   "in": [
    "Ekber",
-   "Babür",
+   "Hümayun",
    "Şah Cihan"
   ],
   "out": [
@@ -3591,7 +3591,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "Hümayun",
+    "Babür",
     1
    ],
    [
@@ -3607,11 +3607,11 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "energy-units": {
   "sign": "Enerji birimleridir",
   "stamp": "Enerji birimleri",
-  "fact": "Her biri enerjiyi ölçer. Watt gücü ölçer; elektrik faturasındaki kilowatt saat ise bir enerji birimidir.",
+  "fact": "Her biri enerjiyi ölçer. Watt gücü ölçer; elektrik faturasındaki kilovatsaat ise bir enerji birimidir.",
   "in": [
    "Joule",
    "Kalori",
-   "Kilowatt saat"
+   "Kilovatsaat"
   ],
   "out": [
    "Watt",
@@ -3643,11 +3643,11 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "bears": {
   "sign": "Ayıdırlar",
   "stamp": "Ayılar",
-  "fact": "Hepsi ayıdır; dev panda da öyle. Koala keseli bir hayvandır; kırmızı panda ve minicik su ayısı da ayı değildir.",
+  "fact": "Dev panda da dahil hepsi ayıdır. Koala keseli bir hayvandır; kırmızı panda ve minicik su ayısı da ayı değildir.",
   "in": [
    "Boz ayı",
    "Kutup ayısı",
-   "Güneş ayısı"
+   "Dev panda"
   ],
   "out": [
    "Koala",
@@ -3655,7 +3655,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   ],
   "door": [
    [
-    "Dev panda",
+    "Güneş ayısı",
     1
    ],
    [
@@ -3714,7 +3714,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "french-official": {
   "sign": "Resmî dil Fransızcadır",
-  "stamp": "Fransızca konuşulan",
+  "stamp": "Fransızca konuşulur",
   "fact": "Fransızca bunların her birinde yasayla resmî dildir. Cezayir ve Tunus'ta yaygın kullanılır, ama yasal anlamda resmî dil değildir.",
   "in": [
    "Fransa",
@@ -3751,11 +3751,11 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "onion-family": {
   "sign": "Soğan ailesindendirler",
   "stamp": "Soğan ailesi",
-  "fact": "Soğan, sarımsak, pırasa, arpacık soğanı ve frenk soğanı aynı cinse, Allium'a aittir. Zencefil ve turp başka ailelerdendir.",
+  "fact": "Soğan, sarımsak, pırasa, şalot ve frenk soğanı aynı cinse, Allium'a aittir. Zencefil ve turp başka ailelerdendir.",
   "in": [
    "Soğan",
-   "Frenk soğanı",
-   "Arpacık soğanı"
+   "Pırasa",
+   "Şalot"
   ],
   "out": [
    "Zencefil",
@@ -3771,7 +3771,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "Pırasa",
+    "Frenk soğanı",
     1
    ],
    [
@@ -3785,8 +3785,8 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   ]
  },
  "horse-family": {
-  "sign": "At ailesindendirler",
-  "stamp": "At ailesi",
+  "sign": "Atgillerdendirler",
+  "stamp": "Atgiller",
   "fact": "Atlar, eşekler ve zebralar tek bir aile oluşturur. Kuagga bir zebra türüydü, onager de Asya'nın yaban eşeğidir.",
   "in": [
    "At",
@@ -3823,7 +3823,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "soviet-leaders": {
   "sign": "Sovyetler Birliği'ni yönettiler",
   "stamp": "Sovyet liderleri",
-  "fact": "Her biri Sovyetler Birliği'ni yönetti; Lenin'den Gorbaçov'a kadar. Yeltsin ondan sonra Rusya'yı yönetti, Troçki ise onu hiç yönetmedi.",
+  "fact": "Her biri Sovyetler Birliği'ni yönetti; Lenin'den Gorbaçov'a kadar. Yeltsin daha sonra Rusya'yı yönetti, Troçki ise Sovyetler'in başına hiç geçmedi.",
   "in": [
    "Lenin",
    "Stalin",
@@ -3883,7 +3883,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     1
    ],
    [
-    "Engelli koşu",
+    "3.000 metre engelli",
     0
    ],
    [
@@ -3931,10 +3931,10 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "weasel-family": {
   "sign": "Sansargillerdendirler",
   "stamp": "Sansargiller",
-  "fact": "Hepsi sansargillerdendir; kutup porsuğu ve bal porsuğu da öyle. Kokarcalar kendi ailelerine ayrıldı.",
+  "fact": "Hepsi sansargillerdendir; kutup porsuğu ve bal porsuğu da öyle. Kokarcalar ise artık ayrı bir aile sayılıyor.",
   "in": [
    "Su samuru",
-   "Ermin",
+   "Kakım",
    "Gelincik"
   ],
   "out": [
@@ -4111,7 +4111,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "assassinated": {
   "sign": "Suikastla öldürüldüler",
   "stamp": "Suikast kurbanları",
-  "fact": "Hepsi suikastla öldürüldü. Lenin, 1918'de vurulmaktan sağ kurtuldu ama 1924'te art arda inme geçirdikten sonra öldü.",
+  "fact": "Hepsi suikastla öldürüldü. Lenin 1918'de vuruldu ama sağ kurtuldu; art arda inme geçirdikten sonra 1924'te öldü.",
   "in": [
    "Abraham Lincoln",
    "Mahatma Gandi",
@@ -4139,7 +4139,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "Indira Gandi",
+    "İndira Gandi",
     1
    ]
   ]
@@ -4181,9 +4181,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   ]
  },
  "arachnids": {
-  "sign": "Örümceksidirler",
-  "stamp": "Örümceksiler",
-  "fact": "Hepsi örümceksidir; akarlar ve otbiçenler de öyle. Çıyanlar ve kırkayaklar çok bacaklılardır, karıncalar böcek, yengeçler ise kabuklu.",
+  "sign": "Örümceğimsilerdir",
+  "stamp": "Örümceğimsiler",
+  "fact": "Hepsi örümceğimsidir; akarlar ve otbiçenler de öyle. Çıyanlar ve kırkayaklar çok bacaklılardır, karıncalar böcek, yengeçler ise kabuklu.",
   "in": [
    "Örümcek",
    "Akrep",
@@ -4219,7 +4219,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "red-white-flags": {
   "sign": "Bayrakları yalnızca kırmızı ve beyazdır",
   "stamp": "Kırmızı-beyaz bayraklar",
-  "fact": "Her birinin bayrağında yalnızca kırmızı ve beyaz var. İtalya'nınkine yeşil eklenir, Çin'inkinde ise sarı yıldızlar vardır.",
+  "fact": "Her birinin bayrağında yalnızca kırmızı ve beyaz var. İtalya'nınkinde bir de yeşil, Çin'inkinde ise sarı yıldızlar vardır.",
   "in": [
    "Japonya",
    "Polonya",
@@ -4255,10 +4255,10 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "soy": {
   "sign": "Soya fasulyesinden yapılırlar",
   "stamp": "Soya yiyecekleri",
-  "fact": "Tofu, tempeh, miso ve natto soya fasulyesinden başlar. Humus nohuttan, polenta ise mısır unundan yapılır.",
+  "fact": "Tofu, tempeh, miso, natto ve tamari soya fasulyesinden yapılır. Humus nohuttan, polenta ise mısır unundan yapılır.",
   "in": [
    "Tofu",
-   "Soya sosu",
+   "Edamame",
    "Miso"
   ],
   "out": [
@@ -4275,7 +4275,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "Edamame",
+    "Tamari",
     1
    ],
    [
@@ -4363,7 +4363,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "primates": {
   "sign": "Primatlardır",
   "stamp": "Primatlar",
-  "fact": "Hepsi primattır: lemurları, tarsiyerleri, maymunları, insansı maymunları ve insanları kapsayan takım. Aye-aye bir lemurdur.",
+  "fact": "Hepsi primattır: lemurlar, tarsiyerler, maymunlar, insansı maymunlar ve insanlar bu gruptadır. Aye-aye bir lemurdur.",
   "in": [
    "Lemur",
    "Babun",
@@ -4402,7 +4402,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Her ada iki ya da daha çok ülke arasında paylaşılır. Borneo, Endonezya, Malezya ve Brunei arasında üçe bölünmüştür.",
   "in": [
    "Borneo",
-   "Hispaniola",
+   "Hispanyola",
    "Yeni Gine"
   ],
   "out": [
@@ -4542,7 +4542,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "soviet-space": {
   "sign": "SSCB onları uzaya gönderdi",
-  "stamp": "Sovyet uzayı",
+  "stamp": "Sovyetler uzayda",
   "fact": "Sovyetler Birliği hepsini uzaya gönderdi: ilk uyduyu, yörüngedeki ilk hayvanı, ilk erkeği ve ilk kadını.",
   "in": [
    "Sputnik 1",
@@ -4613,8 +4613,8 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   ]
  },
  "carrot-family": {
-  "sign": "Havuç ailesindendirler",
-  "stamp": "Havuç ailesi",
+  "sign": "Maydanozgillerdendirler",
+  "stamp": "Maydanozgiller",
   "fact": "Havuç, kereviz ve maydanoz aynı ailedendir; kişniş, kimyon ve rezene de öyle.",
   "in": [
    "Havuç",
@@ -4687,7 +4687,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "austen": {
   "sign": "Jane Austen'ın romanlarıdır",
   "stamp": "Jane Austen",
-  "fact": "Jane Austen altı roman yazdı ve bunlar onların arasındadır. Jane Eyre ve Uğultulu Tepeler, Brontë kardeşlerin eseridir.",
+  "fact": "Jane Austen altı roman yazdı ve altısı da burada. Jane Eyre ve Uğultulu Tepeler, Brontë kardeşlerin eseridir.",
   "in": [
    "Gurur ve Önyargı",
    "Emma",
@@ -4723,7 +4723,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "simple-machines": {
   "sign": "Basit makinelerdir",
   "stamp": "Basit makineler",
-  "fact": "Bunlar klasik basit makinelerdir: kaldıraç, tekerlek ve aks, makara, eğik düzlem, kama ve vida.",
+  "fact": "Bunlar klasik basit makinelerdir: kaldıraç, çıkrık, makara, eğik düzlem, kama ve vida.",
   "in": [
    "Kaldıraç",
    "Makara",
@@ -4751,7 +4751,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "Tekerlek ve aks",
+    "Çıkrık",
     1
    ]
   ]
@@ -4759,9 +4759,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "fungi": {
   "sign": "Mantarlardır",
   "stamp": "Mantarlar",
-  "fact": "Hepsi mantardır, küfler de öyle. Deniz yosunu ve nori yosundur, spirulina ise siyanobakterilerden yapılır.",
+  "fact": "Hepsi mantardır, küfler de öyle. Deniz yosunu ve nori birer algdir, spirulina ise siyanobakterilerden yapılır.",
   "in": [
-   "Şapkalı mantar",
+   "Şampinyon",
    "Maya",
    "Trüf"
   ],
@@ -4779,7 +4779,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "Horozmantarı",
+    "Kantarel",
     1
    ],
    [
@@ -4797,9 +4797,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "Kemikler",
   "fact": "Hepsi kemiktir; yetişkin bir iskeletteki 206 kemiğin arasındadır. Kulağın derinlerindeki üzengi kemiği bunlardan biridir.",
   "in": [
-   "Uyluk kemiği",
-   "Köprücük kemiği",
-   "Kaval kemiği"
+   "Femur",
+   "Klavikula",
+   "Tibia"
   ],
   "out": [
    "Tendon",
@@ -4811,7 +4811,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     1
    ],
    [
-    "Bağ",
+    "Eklem bağı",
     0
    ],
    [
@@ -4867,11 +4867,11 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "snakes": {
   "sign": "Yılandırlar",
   "stamp": "Yılanlar",
-  "fact": "Hepsi yılandır. Yılan kertenkele bacaksız bir kertenkeledir, caecilian ise bir iki yaşamlıdır.",
+  "fact": "Hepsi yılandır. Yılan kertenkele bacaksız bir kertenkeledir, sesilyen ise iki yaşamlıdır.",
   "in": [
    "Kobra",
    "Piton",
-   "Çıngıraklı yılan"
+   "Engerek"
   ],
   "out": [
    "Yılan kertenkele",
@@ -4883,7 +4883,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     1
    ],
    [
-    "Caecilian",
+    "Sesilyen",
     0
    ],
    [
@@ -4895,7 +4895,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "Engerek",
+    "Çıngıraklı yılan",
     1
    ]
   ]
@@ -4937,9 +4937,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   ]
  },
  "own-right": {
-  "sign": "Kendi hakkıyla hüküm sürdüler",
-  "stamp": "Kendi hakkıyla",
-  "fact": "Her biri kendi hakkıyla hüküm sürdü. Marie Antoinette, Anne Boleyn ve Joséphine yalnızca hükümdarların eşleri olarak kraliçe ya da imparatoriçeydi.",
+  "sign": "Kendi adlarına hüküm sürdüler",
+  "stamp": "Kendi adına",
+  "fact": "Her biri kendi adına hüküm sürdü. Marie Antoinette, Anne Boleyn ve Joséphine yalnızca hükümdarların eşleri olarak kraliçe ya da imparatoriçeydi.",
   "in": [
    "I. Elizabeth",
    "Kraliçe Victoria",
@@ -5190,7 +5190,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "henry-wives": {
   "sign": "VIII. Henry'nin eşleriydiler",
-  "stamp": "Henry'nin eşleri",
+  "stamp": "VIII. Henry'nin eşleri",
   "fact": "VIII. Henry'nin altı eşi vardı: 1509'daki Aragonlu Catherine'den 1543'teki Catherine Parr'a kadar. I. Mary ve I. Elizabeth onun kızlarıydı.",
   "in": [
    "Anne Boleyn",
@@ -5203,7 +5203,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   ],
   "door": [
    [
-    "Cleveli Anne",
+    "Clevesli Anne",
     1
    ],
    [
@@ -5227,7 +5227,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "amphibians": {
   "sign": "İki yaşamlılardır",
   "stamp": "İki yaşamlılar",
-  "fact": "Hepsi iki yaşamlıdır; bacaksız caecilian'lar da öyle. Kertenkeleler, gekkolar ve timsahlar sürüngendir.",
+  "fact": "Hepsi iki yaşamlıdır; bacaksız sesilyenler de öyle. Kertenkeleler, gekolar ve timsahlar sürüngendir.",
   "in": [
    "Kurbağa",
    "Kara kurbağası",
@@ -5243,7 +5243,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     1
    ],
    [
-    "Gekko",
+    "Geko",
     0
    ],
    [
@@ -5255,7 +5255,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "Caecilian",
+    "Sesilyen",
     1
    ]
   ]
@@ -5323,7 +5323,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     1
    ],
    [
-    "Yerfıstığı",
+    "Yer fıstığı",
     0
    ],
    [

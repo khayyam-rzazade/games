@@ -37,7 +37,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 #### 6/151 · `live-india-china` · day 6 (8 Oct 2026), 157 (8 Mar 2027), 308 (6 Aug 2027), 459 (4 Jan 2028) … · every 151 days · second batch
 
 - `p.100-of-us.live-india-china.q` — De 100 personas en el mundo, ¿cuántas viven en India o en China?
-- `p.100-of-us.live-india-china.sentence` — Más de una de cada tres personas vive solo en estos dos países.
+- `p.100-of-us.live-india-china.sentence` — En solo estos dos países vive más de una de cada tres personas.
 - `p.100-of-us.live-india-china.stamp` — viven en India o China
 
 #### 7/151 · `live-americas` · day 7 (9 Oct 2026), 158 (9 Mar 2027), 309 (7 Aug 2027), 460 (5 Jan 2028) … · every 151 days · second batch
@@ -85,7 +85,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 #### 14/151 · `people-children` · day 14 (16 Oct 2026), 165 (16 Mar 2027), 316 (14 Aug 2027), 467 (12 Jan 2028) … · every 151 days · second batch
 
 - `p.100-of-us.people-children.q` — De 100 personas en el mundo, ¿cuántas son niños menores de 15 años?
-- `p.100-of-us.people-children.sentence` — Eso cuenta a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.
+- `p.100-of-us.people-children.sentence` — Eso incluye a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.
 - `p.100-of-us.people-children.stamp` — son niños menores de 15 años
 
 #### 15/151 · `home-internet` · day 15 (17 Oct 2026), 166 (17 Mar 2027), 317 (15 Aug 2027), 468 (13 Jan 2028) … · every 151 days · second batch
@@ -98,7 +98,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 - `p.100-of-us.work-farming.q` — De 100 personas que trabajan en el mundo, ¿cuántas trabajan en la agricultura?
 - `p.100-of-us.work-farming.sentence` — Aquí la agricultura incluye también el trabajo en los bosques y la pesca.
-- `p.100-of-us.work-farming.stamp` — personas trabajan en la agricultura
+- `p.100-of-us.work-farming.stamp` — trabajadores se dedican a la agricultura
 
 #### 17/151 · `school-read` · day 17 (19 Oct 2026), 168 (19 Mar 2027), 319 (17 Aug 2027), 470 (15 Jan 2028) … · every 151 days · second batch
 
@@ -114,9 +114,9 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 #### 19/151 · `home-city` · day 19 (21 Oct 2026), 170 (21 Mar 2027), 321 (19 Aug 2027), 472 (17 Jan 2028) … · every 151 days · second batch
 
-- `p.100-of-us.home-city.q` — De 100 personas en el mundo, ¿cuántas viven en un pueblo o una ciudad?
+- `p.100-of-us.home-city.q` — De 100 personas en el mundo, ¿cuántas viven en una ciudad, grande o pequeña?
 - `p.100-of-us.home-city.sentence` — Las otras 42 viven en el campo.
-- `p.100-of-us.home-city.stamp` — viven en un pueblo o una ciudad
+- `p.100-of-us.home-city.stamp` — viven en una ciudad, grande o pequeña
 
 #### 20/151 · `health-measles` · day 20 (22 Oct 2026), 171 (22 Mar 2027), 322 (20 Aug 2027), 473 (18 Jan 2028) … · every 151 days · second batch
 
@@ -145,13 +145,13 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 #### 24/151 · `work-women` · day 24 (26 Oct 2026), 175 (26 Mar 2027), 326 (24 Aug 2027), 477 (22 Jan 2028) … · every 151 days · from day 24 of the first batch
 
 - `p.100-of-us.work-women.q` — De 100 personas de la fuerza laboral del mundo, ¿cuántas son mujeres?
-- `p.100-of-us.work-women.sentence` — La fuerza laboral cuenta a todas las personas que tienen un empleo o lo buscan.
+- `p.100-of-us.work-women.sentence` — La fuerza laboral incluye a todas las personas que tienen un empleo o lo buscan.
 - `p.100-of-us.work-women.stamp` — personas de la fuerza laboral son mujeres
 
 #### 25/151 · `home-toilet` · day 25 (27 Oct 2026), 176 (27 Mar 2027), 327 (25 Aug 2027), 478 (23 Jan 2028) … · every 151 days · from day 25 of the first batch
 
 - `p.100-of-us.home-toilet.q` — De 100 personas en el mundo, ¿cuántas tienen un baño seguro en casa?
-- `p.100-of-us.home-toilet.sentence` — Seguro quiere decir un baño que no se comparte con otros hogares y cuyos desechos se eliminan o se tratan de forma segura.
+- `p.100-of-us.home-toilet.sentence` — Un baño seguro no se comparte con otros hogares, y sus desechos se eliminan o se tratan de forma segura.
 - `p.100-of-us.home-toilet.stamp` — tienen un baño seguro en casa
 
 #### 26/151 · `money-account` · day 26 (28 Oct 2026), 177 (28 Mar 2027), 328 (26 Aug 2027), 479 (24 Jan 2028) … · every 151 days · from day 26 of the first batch
@@ -163,14 +163,14 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 #### 27/151 · `health-hunger` · day 27 (29 Oct 2026), 178 (29 Mar 2027), 329 (27 Aug 2027), 480 (25 Jan 2028) … · every 151 days · from day 27 of the first batch
 
 - `p.100-of-us.health-hunger.q` — De 100 personas en el mundo, ¿cuántas no tienen suficiente comida?
-- `p.100-of-us.health-hunger.sentence` — No suficiente quiere decir muy pocas calorías para una vida normal y activa.
+- `p.100-of-us.health-hunger.sentence` — Eso quiere decir muy pocas calorías para llevar una vida normal y activa.
 - `p.100-of-us.health-hunger.stamp` — no tienen suficiente comida
 
 #### 28/151 · `work-services` · day 28 (30 Oct 2026), 179 (30 Mar 2027), 330 (28 Aug 2027), 481 (26 Jan 2028) … · every 151 days · from day 28 of the first batch
 
 - `p.100-of-us.work-services.q` — De 100 personas que trabajan en el mundo, ¿cuántas trabajan en servicios, como tiendas, escuelas y oficinas?
 - `p.100-of-us.work-services.sentence` — Los servicios incluyen el comercio, el transporte, los hoteles, la enseñanza, la atención de la salud y el trabajo de oficina.
-- `p.100-of-us.work-services.stamp` — personas trabajan en servicios
+- `p.100-of-us.work-services.stamp` — trabajadores se dedican a los servicios
 
 #### 29/151 · `home-cooking` · day 29 (31 Oct 2026), 180 (31 Mar 2027), 331 (29 Aug 2027), 482 (27 Jan 2028) … · every 151 days · from day 29 of the first batch
 
@@ -187,19 +187,19 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 #### 31/151 · `health-births` · day 31 (2 Nov 2026), 182 (2 Apr 2027), 333 (31 Aug 2027), 484 (29 Jan 2028) … · every 151 days · from day 31 of the first batch
 
 - `p.100-of-us.health-births.q` — De 100 nacimientos en el mundo, ¿cuántos son atendidos por personal de salud capacitado?
-- `p.100-of-us.health-births.sentence` — Capacitado quiere decir un médico, una enfermera o una partera.
+- `p.100-of-us.health-births.sentence` — Personal capacitado es un médico, una enfermera o una partera.
 - `p.100-of-us.health-births.stamp` — nacimientos son atendidos por personal de salud capacitado
 
 #### 32/151 · `work-industry` · day 32 (3 Nov 2026), 183 (3 Apr 2027), 334 (1 Sep 2027), 485 (30 Jan 2028) … · every 151 days · from day 32 of the first batch
 
 - `p.100-of-us.work-industry.q` — De 100 personas que trabajan en el mundo, ¿cuántas trabajan en la industria, como fábricas y construcción?
 - `p.100-of-us.work-industry.sentence` — La industria incluye la minería, las fábricas, la construcción y el suministro de energía y agua.
-- `p.100-of-us.work-industry.stamp` — personas trabajan en la industria
+- `p.100-of-us.work-industry.stamp` — trabajadores se dedican a la industria
 
 #### 33/151 · `home-slum` · day 33 (4 Nov 2026), 184 (4 Apr 2027), 335 (2 Sep 2027), 486 (31 Jan 2028) … · every 151 days · from day 33 of the first batch
 
-- `p.100-of-us.home-slum.q` — De 100 personas que viven en los pueblos y ciudades del mundo, ¿cuántas viven en un asentamiento precario?
-- `p.100-of-us.home-slum.sentence` — Una vivienda de un asentamiento precario carece de al menos algo básico, como agua limpia, un baño, espacio suficiente o paredes firmes.
+- `p.100-of-us.home-slum.q` — De 100 personas que viven en las ciudades del mundo, ¿cuántas viven en un asentamiento precario?
+- `p.100-of-us.home-slum.sentence` — Una vivienda de un asentamiento precario carece de al menos una cosa básica, como agua limpia, un baño, espacio suficiente o paredes firmes.
 - `p.100-of-us.home-slum.stamp` — habitantes de ciudades viven en un asentamiento precario
 
 #### 34/151 · `health-tobacco` · day 34 (5 Nov 2026), 185 (5 Apr 2027), 336 (3 Sep 2027), 487 (1 Feb 2028) … · every 151 days · from day 34 of the first batch
@@ -212,12 +212,12 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 - `p.100-of-us.work-self.q` — De 100 personas que trabajan en el mundo, ¿cuántas trabajan por cuenta propia?
 - `p.100-of-us.work-self.sentence` — Eso incluye a quienes ayudan en un negocio o una granja de la familia sin cobrar un sueldo.
-- `p.100-of-us.work-self.stamp` — personas trabajan por cuenta propia
+- `p.100-of-us.work-self.stamp` — trabajadores trabajan por cuenta propia
 
 #### 36/151 · `people-parliament-fra` · day 36 (7 Nov 2026), 187 (7 Apr 2027), 338 (5 Sep 2027), 489 (3 Feb 2028) … · every 151 days · second batch
 
 - `p.100-of-us.people-parliament-fra.q` — De 100 parlamentarios en Francia, ¿cuántos son mujeres?
-- `p.100-of-us.people-parliament-fra.sentence` — Así que los hombres ocupan unos 64 de cada 100 escaños en su cámara baja o única.
+- `p.100-of-us.people-parliament-fra.sentence` — Así que los hombres ocupan unos 64 de cada 100 escaños en su cámara baja.
 - `p.100-of-us.people-parliament-fra.stamp` — parlamentarios de Francia son mujeres
 
 #### 37/151 · `home-internet-bra` · day 37 (8 Nov 2026), 188 (8 Apr 2027), 339 (6 Sep 2027), 490 (4 Feb 2028) … · every 151 days · second batch
@@ -234,9 +234,9 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 #### 39/151 · `home-city-jpn` · day 39 (10 Nov 2026), 190 (10 Apr 2027), 341 (8 Sep 2027), 492 (6 Feb 2028) … · every 151 days · second batch
 
-- `p.100-of-us.home-city-jpn.q` — De 100 personas en Japón, ¿cuántas viven en un pueblo o una ciudad?
+- `p.100-of-us.home-city-jpn.q` — De 100 personas en Japón, ¿cuántas viven en una ciudad, grande o pequeña?
 - `p.100-of-us.home-city-jpn.sentence` — Las otras 8 viven en el campo.
-- `p.100-of-us.home-city-jpn.stamp` — personas en Japón viven en un pueblo o una ciudad
+- `p.100-of-us.home-city-jpn.stamp` — personas en Japón viven en una ciudad, grande o pequeña
 
 #### 40/151 · `money-account-tur` · day 40 (11 Nov 2026), 191 (11 Apr 2027), 342 (9 Sep 2027), 493 (7 Feb 2028) … · every 151 days · second batch
 
@@ -247,14 +247,14 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 #### 41/151 · `people-children-ken` · day 41 (12 Nov 2026), 192 (12 Apr 2027), 343 (10 Sep 2027), 494 (8 Feb 2028) … · every 151 days · second batch
 
 - `p.100-of-us.people-children-ken.q` — De 100 personas en Kenia, ¿cuántas son niños menores de 15 años?
-- `p.100-of-us.people-children-ken.sentence` — Eso cuenta a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.
+- `p.100-of-us.people-children-ken.sentence` — Eso incluye a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.
 - `p.100-of-us.people-children-ken.stamp` — personas en Kenia son niños menores de 15 años
 
 #### 42/151 · `work-farming-chn` · day 42 (13 Nov 2026), 193 (13 Apr 2027), 344 (11 Sep 2027), 495 (9 Feb 2028) … · every 151 days · second batch
 
 - `p.100-of-us.work-farming-chn.q` — De 100 personas que trabajan en China, ¿cuántas trabajan en la agricultura?
 - `p.100-of-us.work-farming-chn.sentence` — Aquí la agricultura incluye también el trabajo en los bosques y la pesca.
-- `p.100-of-us.work-farming-chn.stamp` — personas en China trabajan en la agricultura
+- `p.100-of-us.work-farming-chn.stamp` — trabajadores de China se dedican a la agricultura
 
 #### 43/151 · `home-cooking-ind` · day 43 (14 Nov 2026), 194 (14 Apr 2027), 345 (12 Sep 2027), 496 (10 Feb 2028) … · every 151 days · second batch
 
@@ -283,7 +283,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 #### 47/151 · `work-women-jpn` · day 47 (18 Nov 2026), 198 (18 Apr 2027), 349 (16 Sep 2027), 500 (14 Feb 2028) … · every 151 days · second batch
 
 - `p.100-of-us.work-women-jpn.q` — De 100 personas de la fuerza laboral de Japón, ¿cuántas son mujeres?
-- `p.100-of-us.work-women-jpn.sentence` — La fuerza laboral cuenta a todas las personas que tienen un empleo o lo buscan.
+- `p.100-of-us.work-women-jpn.sentence` — La fuerza laboral incluye a todas las personas que tienen un empleo o lo buscan.
 - `p.100-of-us.work-women-jpn.stamp` — personas de la fuerza laboral de Japón son mujeres
 
 #### 48/151 · `home-water-eth` · day 48 (19 Nov 2026), 199 (19 Apr 2027), 350 (17 Sep 2027), 501 (15 Feb 2028) … · every 151 days · second batch
@@ -295,13 +295,13 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 #### 49/151 · `people-parliament-bra` · day 49 (20 Nov 2026), 200 (20 Apr 2027), 351 (18 Sep 2027), 502 (16 Feb 2028) … · every 151 days · second batch
 
 - `p.100-of-us.people-parliament-bra.q` — De 100 parlamentarios en Brasil, ¿cuántos son mujeres?
-- `p.100-of-us.people-parliament-bra.sentence` — Así que los hombres ocupan unos 82 de cada 100 escaños en su cámara baja o única.
+- `p.100-of-us.people-parliament-bra.sentence` — Así que los hombres ocupan unos 82 de cada 100 escaños en su cámara baja.
 - `p.100-of-us.people-parliament-bra.stamp` — parlamentarios de Brasil son mujeres
 
 #### 50/151 · `home-toilet-chn` · day 50 (21 Nov 2026), 201 (21 Apr 2027), 352 (19 Sep 2027), 503 (17 Feb 2028) … · every 151 days · second batch
 
 - `p.100-of-us.home-toilet-chn.q` — De 100 personas en China, ¿cuántas tienen un baño seguro en casa?
-- `p.100-of-us.home-toilet-chn.sentence` — Seguro quiere decir un baño que no se comparte con otros hogares y cuyos desechos se eliminan o se tratan de forma segura.
+- `p.100-of-us.home-toilet-chn.sentence` — Un baño seguro no se comparte con otros hogares, y sus desechos se eliminan o se tratan de forma segura.
 - `p.100-of-us.home-toilet-chn.stamp` — personas en China tienen un baño seguro en casa
 
 #### 51/151 · `money-account-ken` · day 51 (22 Nov 2026), 202 (22 Apr 2027), 353 (20 Sep 2027), 504 (18 Feb 2028) … · every 151 days · second batch
@@ -324,20 +324,20 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 #### 54/151 · `home-city-vnm` · day 54 (25 Nov 2026), 205 (25 Apr 2027), 356 (23 Sep 2027), 507 (21 Feb 2028) … · every 151 days · second batch
 
-- `p.100-of-us.home-city-vnm.q` — De 100 personas en Vietnam, ¿cuántas viven en un pueblo o una ciudad?
+- `p.100-of-us.home-city-vnm.q` — De 100 personas en Vietnam, ¿cuántas viven en una ciudad, grande o pequeña?
 - `p.100-of-us.home-city-vnm.sentence` — Las otras 61 viven en el campo.
-- `p.100-of-us.home-city-vnm.stamp` — personas en Vietnam viven en un pueblo o una ciudad
+- `p.100-of-us.home-city-vnm.stamp` — personas en Vietnam viven en una ciudad, grande o pequeña
 
 #### 55/151 · `work-farming-idn` · day 55 (26 Nov 2026), 206 (26 Apr 2027), 357 (24 Sep 2027), 508 (22 Feb 2028) … · every 151 days · second batch
 
 - `p.100-of-us.work-farming-idn.q` — De 100 personas que trabajan en Indonesia, ¿cuántas trabajan en la agricultura?
 - `p.100-of-us.work-farming-idn.sentence` — Aquí la agricultura incluye también el trabajo en los bosques y la pesca.
-- `p.100-of-us.work-farming-idn.stamp` — personas en Indonesia trabajan en la agricultura
+- `p.100-of-us.work-farming-idn.stamp` — trabajadores de Indonesia se dedican a la agricultura
 
 #### 56/151 · `people-children-bra` · day 56 (27 Nov 2026), 207 (27 Apr 2027), 358 (25 Sep 2027), 509 (23 Feb 2028) … · every 151 days · second batch
 
 - `p.100-of-us.people-children-bra.q` — De 100 personas en Brasil, ¿cuántas son niños menores de 15 años?
-- `p.100-of-us.people-children-bra.sentence` — Eso cuenta a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.
+- `p.100-of-us.people-children-bra.sentence` — Eso incluye a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.
 - `p.100-of-us.people-children-bra.stamp` — personas en Brasil son niños menores de 15 años
 
 #### 57/151 · `home-cooking-ken` · day 57 (28 Nov 2026), 208 (28 Apr 2027), 359 (26 Sep 2027), 510 (24 Feb 2028) … · every 151 days · second batch
@@ -349,7 +349,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 #### 58/151 · `people-parliament-jpn` · day 58 (29 Nov 2026), 209 (29 Apr 2027), 360 (27 Sep 2027), 511 (25 Feb 2028) … · every 151 days · second batch
 
 - `p.100-of-us.people-parliament-jpn.q` — De 100 parlamentarios en Japón, ¿cuántos son mujeres?
-- `p.100-of-us.people-parliament-jpn.sentence` — Así que los hombres ocupan unos 84 de cada 100 escaños en su cámara baja o única.
+- `p.100-of-us.people-parliament-jpn.sentence` — Así que los hombres ocupan unos 84 de cada 100 escaños en su cámara baja.
 - `p.100-of-us.people-parliament-jpn.stamp` — parlamentarios de Japón son mujeres
 
 #### 59/151 · `home-electricity-nga` · day 59 (30 Nov 2026), 210 (30 Apr 2027), 361 (28 Sep 2027), 512 (26 Feb 2028) … · every 151 days · second batch
@@ -384,15 +384,15 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 #### 64/151 · `home-city-bgd` · day 64 (5 Dec 2026), 215 (5 May 2027), 366 (3 Oct 2027), 517 (2 Mar 2028) … · every 151 days · second batch
 
-- `p.100-of-us.home-city-bgd.q` — De 100 personas en Bangladés, ¿cuántas viven en un pueblo o una ciudad?
+- `p.100-of-us.home-city-bgd.q` — De 100 personas en Bangladés, ¿cuántas viven en una ciudad, grande o pequeña?
 - `p.100-of-us.home-city-bgd.sentence` — Las otras 67 viven en el campo.
-- `p.100-of-us.home-city-bgd.stamp` — personas en Bangladés viven en un pueblo o una ciudad
+- `p.100-of-us.home-city-bgd.stamp` — personas en Bangladés viven en una ciudad, grande o pequeña
 
 #### 65/151 · `work-farming-bra` · day 65 (6 Dec 2026), 216 (6 May 2027), 367 (4 Oct 2027), 518 (3 Mar 2028) … · every 151 days · second batch
 
 - `p.100-of-us.work-farming-bra.q` — De 100 personas que trabajan en Brasil, ¿cuántas trabajan en la agricultura?
 - `p.100-of-us.work-farming-bra.sentence` — Aquí la agricultura incluye también el trabajo en los bosques y la pesca.
-- `p.100-of-us.work-farming-bra.stamp` — personas en Brasil trabajan en la agricultura
+- `p.100-of-us.work-farming-bra.stamp` — trabajadores de Brasil se dedican a la agricultura
 
 #### 66/151 · `home-water-pak` · day 66 (7 Dec 2026), 217 (7 May 2027), 368 (5 Oct 2027), 519 (4 Mar 2028) … · every 151 days · second batch
 
@@ -403,7 +403,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 #### 67/151 · `people-parliament-gbr` · day 67 (8 Dec 2026), 218 (8 May 2027), 369 (6 Oct 2027), 520 (5 Mar 2028) … · every 151 days · second batch
 
 - `p.100-of-us.people-parliament-gbr.q` — De 100 parlamentarios en el Reino Unido, ¿cuántos son mujeres?
-- `p.100-of-us.people-parliament-gbr.sentence` — Así que los hombres ocupan unos 60 de cada 100 escaños en su cámara baja o única.
+- `p.100-of-us.people-parliament-gbr.sentence` — Así que los hombres ocupan unos 60 de cada 100 escaños en su cámara baja.
 - `p.100-of-us.people-parliament-gbr.stamp` — parlamentarios del Reino Unido son mujeres
 
 #### 68/151 · `home-cooking-nga` · day 68 (9 Dec 2026), 219 (9 May 2027), 370 (7 Oct 2027), 521 (6 Mar 2028) … · every 151 days · second batch
@@ -415,7 +415,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 #### 69/151 · `people-children-deu` · day 69 (10 Dec 2026), 220 (10 May 2027), 371 (8 Oct 2027), 522 (7 Mar 2028) … · every 151 days · second batch
 
 - `p.100-of-us.people-children-deu.q` — De 100 personas en Alemania, ¿cuántas son niños menores de 15 años?
-- `p.100-of-us.people-children-deu.sentence` — Eso cuenta a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.
+- `p.100-of-us.people-children-deu.sentence` — Eso incluye a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.
 - `p.100-of-us.people-children-deu.stamp` — personas en Alemania son niños menores de 15 años
 
 #### 70/151 · `home-electricity-eth` · day 70 (11 Dec 2026), 221 (11 May 2027), 372 (9 Oct 2027), 523 (8 Mar 2028) … · every 151 days · second batch
@@ -450,20 +450,20 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 #### 75/151 · `home-city-ken` · day 75 (16 Dec 2026), 226 (16 May 2027), 377 (14 Oct 2027), 528 (13 Mar 2028) … · every 151 days · second batch
 
-- `p.100-of-us.home-city-ken.q` — De 100 personas en Kenia, ¿cuántas viven en un pueblo o una ciudad?
+- `p.100-of-us.home-city-ken.q` — De 100 personas en Kenia, ¿cuántas viven en una ciudad, grande o pequeña?
 - `p.100-of-us.home-city-ken.sentence` — Las otras 68 viven en el campo.
-- `p.100-of-us.home-city-ken.stamp` — personas en Kenia viven en un pueblo o una ciudad
+- `p.100-of-us.home-city-ken.stamp` — personas en Kenia viven en una ciudad, grande o pequeña
 
 #### 76/151 · `work-farming-vnm` · day 76 (17 Dec 2026), 227 (17 May 2027), 378 (15 Oct 2027), 529 (14 Mar 2028) … · every 151 days · second batch
 
 - `p.100-of-us.work-farming-vnm.q` — De 100 personas que trabajan en Vietnam, ¿cuántas trabajan en la agricultura?
 - `p.100-of-us.work-farming-vnm.sentence` — Aquí la agricultura incluye también el trabajo en los bosques y la pesca.
-- `p.100-of-us.work-farming-vnm.stamp` — personas en Vietnam trabajan en la agricultura
+- `p.100-of-us.work-farming-vnm.stamp` — trabajadores de Vietnam se dedican a la agricultura
 
 #### 77/151 · `people-parliament-ind` · day 77 (18 Dec 2026), 228 (18 May 2027), 379 (16 Oct 2027), 530 (15 Mar 2028) … · every 151 days · second batch
 
 - `p.100-of-us.people-parliament-ind.q` — De 100 parlamentarios en India, ¿cuántos son mujeres?
-- `p.100-of-us.people-parliament-ind.sentence` — Así que los hombres ocupan unos 86 de cada 100 escaños en su cámara baja o única.
+- `p.100-of-us.people-parliament-ind.sentence` — Así que los hombres ocupan unos 86 de cada 100 escaños en su cámara baja.
 - `p.100-of-us.people-parliament-ind.stamp` — parlamentarios de India son mujeres
 
 #### 78/151 · `health-measles-mdg` · day 78 (19 Dec 2026), 229 (19 May 2027), 380 (17 Oct 2027), 531 (16 Mar 2028) … · every 151 days · second batch
@@ -475,7 +475,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 #### 79/151 · `home-toilet-bra` · day 79 (20 Dec 2026), 230 (20 May 2027), 381 (18 Oct 2027), 532 (17 Mar 2028) … · every 151 days · second batch
 
 - `p.100-of-us.home-toilet-bra.q` — De 100 personas en Brasil, ¿cuántas tienen un baño seguro en casa?
-- `p.100-of-us.home-toilet-bra.sentence` — Seguro quiere decir un baño que no se comparte con otros hogares y cuyos desechos se eliminan o se tratan de forma segura.
+- `p.100-of-us.home-toilet-bra.sentence` — Un baño seguro no se comparte con otros hogares, y sus desechos se eliminan o se tratan de forma segura.
 - `p.100-of-us.home-toilet-bra.stamp` — personas en Brasil tienen un baño seguro en casa
 
 #### 80/151 · `people-65-jpn` · day 80 (21 Dec 2026), 231 (21 May 2027), 382 (19 Oct 2027), 533 (18 Mar 2028) … · every 151 days · second batch
@@ -493,7 +493,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 #### 82/151 · `people-children-ind` · day 82 (23 Dec 2026), 233 (23 May 2027), 384 (21 Oct 2027), 535 (20 Mar 2028) … · every 151 days · second batch
 
 - `p.100-of-us.people-children-ind.q` — De 100 personas en India, ¿cuántas son niños menores de 15 años?
-- `p.100-of-us.people-children-ind.sentence` — Eso cuenta a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.
+- `p.100-of-us.people-children-ind.sentence` — Eso incluye a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.
 - `p.100-of-us.people-children-ind.stamp` — personas en India son niños menores de 15 años
 
 #### 83/151 · `home-internet-idn` · day 83 (24 Dec 2026), 234 (24 May 2027), 385 (22 Oct 2027), 536 (21 Mar 2028) … · every 151 days · second batch
@@ -505,7 +505,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 #### 84/151 · `work-women-egy` · day 84 (25 Dec 2026), 235 (25 May 2027), 386 (23 Oct 2027), 537 (22 Mar 2028) … · every 151 days · second batch
 
 - `p.100-of-us.work-women-egy.q` — De 100 personas de la fuerza laboral de Egipto, ¿cuántas son mujeres?
-- `p.100-of-us.work-women-egy.sentence` — La fuerza laboral cuenta a todas las personas que tienen un empleo o lo buscan.
+- `p.100-of-us.work-women-egy.sentence` — La fuerza laboral incluye a todas las personas que tienen un empleo o lo buscan.
 - `p.100-of-us.work-women-egy.stamp` — personas de la fuerza laboral de Egipto son mujeres
 
 #### 85/151 · `home-electricity-mdg` · day 85 (26 Dec 2026), 236 (26 May 2027), 387 (24 Oct 2027), 538 (23 Mar 2028) … · every 151 days · second batch
@@ -517,20 +517,20 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 #### 86/151 · `people-parliament-can` · day 86 (27 Dec 2026), 237 (27 May 2027), 388 (25 Oct 2027), 539 (24 Mar 2028) … · every 151 days · second batch
 
 - `p.100-of-us.people-parliament-can.q` — De 100 parlamentarios en Canadá, ¿cuántos son mujeres?
-- `p.100-of-us.people-parliament-can.sentence` — Así que los hombres ocupan unos 70 de cada 100 escaños en su cámara baja o única.
+- `p.100-of-us.people-parliament-can.sentence` — Así que los hombres ocupan unos 70 de cada 100 escaños en su cámara baja.
 - `p.100-of-us.people-parliament-can.stamp` — parlamentarios de Canadá son mujeres
 
 #### 87/151 · `home-city-nga` · day 87 (28 Dec 2026), 238 (28 May 2027), 389 (26 Oct 2027), 540 (25 Mar 2028) … · every 151 days · second batch
 
-- `p.100-of-us.home-city-nga.q` — De 100 personas en Nigeria, ¿cuántas viven en un pueblo o una ciudad?
+- `p.100-of-us.home-city-nga.q` — De 100 personas en Nigeria, ¿cuántas viven en una ciudad, grande o pequeña?
 - `p.100-of-us.home-city-nga.sentence` — Las otras 36 viven en el campo.
-- `p.100-of-us.home-city-nga.stamp` — personas en Nigeria viven en un pueblo o una ciudad
+- `p.100-of-us.home-city-nga.stamp` — personas en Nigeria viven en una ciudad, grande o pequeña
 
 #### 88/151 · `work-farming-eth` · day 88 (29 Dec 2026), 239 (29 May 2027), 390 (27 Oct 2027), 541 (26 Mar 2028) … · every 151 days · second batch
 
 - `p.100-of-us.work-farming-eth.q` — De 100 personas que trabajan en Etiopía, ¿cuántas trabajan en la agricultura?
 - `p.100-of-us.work-farming-eth.sentence` — Aquí la agricultura incluye también el trabajo en los bosques y la pesca.
-- `p.100-of-us.work-farming-eth.stamp` — personas en Etiopía trabajan en la agricultura
+- `p.100-of-us.work-farming-eth.stamp` — trabajadores de Etiopía se dedican a la agricultura
 
 #### 89/151 · `home-water-bgd` · day 89 (30 Dec 2026), 240 (30 May 2027), 391 (28 Oct 2027), 542 (27 Mar 2028) … · every 151 days · second batch
 
@@ -559,7 +559,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 #### 93/151 · `people-children-eth` · day 93 (3 Jan 2027), 244 (3 Jun 2027), 395 (1 Nov 2027), 546 (31 Mar 2028) … · every 151 days · second batch
 
 - `p.100-of-us.people-children-eth.q` — De 100 personas en Etiopía, ¿cuántas son niños menores de 15 años?
-- `p.100-of-us.people-children-eth.sentence` — Eso cuenta a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.
+- `p.100-of-us.people-children-eth.sentence` — Eso incluye a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.
 - `p.100-of-us.people-children-eth.stamp` — personas en Etiopía son niños menores de 15 años
 
 #### 94/151 · `home-cooking-bgd` · day 94 (4 Jan 2027), 245 (4 Jun 2027), 396 (2 Nov 2027), 547 (1 Apr 2028) … · every 151 days · second batch
@@ -583,14 +583,14 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 #### 97/151 · `people-parliament-nzl` · day 97 (7 Jan 2027), 248 (7 Jun 2027), 399 (5 Nov 2027), 550 (4 Apr 2028) … · every 151 days · second batch
 
 - `p.100-of-us.people-parliament-nzl.q` — De 100 parlamentarios en Nueva Zelanda, ¿cuántos son mujeres?
-- `p.100-of-us.people-parliament-nzl.sentence` — Así que los hombres ocupan unos 54 de cada 100 escaños en su cámara baja o única.
+- `p.100-of-us.people-parliament-nzl.sentence` — Así que los hombres ocupan unos 54 de cada 100 escaños en su parlamento.
 - `p.100-of-us.people-parliament-nzl.stamp` — parlamentarios de Nueva Zelanda son mujeres
 
 #### 98/151 · `home-city-egy` · day 98 (8 Jan 2027), 249 (8 Jun 2027), 400 (6 Nov 2027), 551 (5 Apr 2028) … · every 151 days · second batch
 
-- `p.100-of-us.home-city-egy.q` — De 100 personas en Egipto, ¿cuántas viven en un pueblo o una ciudad?
+- `p.100-of-us.home-city-egy.q` — De 100 personas en Egipto, ¿cuántas viven en una ciudad, grande o pequeña?
 - `p.100-of-us.home-city-egy.sentence` — Las otras 57 viven en el campo.
-- `p.100-of-us.home-city-egy.stamp` — personas en Egipto viven en un pueblo o una ciudad
+- `p.100-of-us.home-city-egy.stamp` — personas en Egipto viven en una ciudad, grande o pequeña
 
 #### 99/151 · `people-65-ind` · day 99 (9 Jan 2027), 250 (9 Jun 2027), 401 (7 Nov 2027), 552 (6 Apr 2028) … · every 151 days · second batch
 
@@ -602,7 +602,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 - `p.100-of-us.work-farming-ken.q` — De 100 personas que trabajan en Kenia, ¿cuántas trabajan en la agricultura?
 - `p.100-of-us.work-farming-ken.sentence` — Aquí la agricultura incluye también el trabajo en los bosques y la pesca.
-- `p.100-of-us.work-farming-ken.stamp` — personas en Kenia trabajan en la agricultura
+- `p.100-of-us.work-farming-ken.stamp` — trabajadores de Kenia se dedican a la agricultura
 
 #### 101/151 · `school-read-pak` · day 101 (11 Jan 2027), 252 (11 Jun 2027), 403 (9 Nov 2027), 554 (8 Apr 2028) … · every 151 days · second batch
 
@@ -631,7 +631,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 #### 105/151 · `people-children-chn` · day 105 (15 Jan 2027), 256 (15 Jun 2027), 407 (13 Nov 2027), 558 (12 Apr 2028) … · every 151 days · second batch
 
 - `p.100-of-us.people-children-chn.q` — De 100 personas en China, ¿cuántas son niños menores de 15 años?
-- `p.100-of-us.people-children-chn.sentence` — Eso cuenta a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.
+- `p.100-of-us.people-children-chn.sentence` — Eso incluye a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.
 - `p.100-of-us.people-children-chn.stamp` — personas en China son niños menores de 15 años
 
 #### 106/151 · `home-cooking-mmr` · day 106 (16 Jan 2027), 257 (16 Jun 2027), 408 (14 Nov 2027), 559 (13 Apr 2028) … · every 151 days · second batch
@@ -643,26 +643,26 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 #### 107/151 · `people-parliament-esp` · day 107 (17 Jan 2027), 258 (17 Jun 2027), 409 (15 Nov 2027), 560 (14 Apr 2028) … · every 151 days · second batch
 
 - `p.100-of-us.people-parliament-esp.q` — De 100 parlamentarios en España, ¿cuántos son mujeres?
-- `p.100-of-us.people-parliament-esp.sentence` — Así que los hombres ocupan unos 56 de cada 100 escaños en su cámara baja o única.
+- `p.100-of-us.people-parliament-esp.sentence` — Así que los hombres ocupan unos 56 de cada 100 escaños en su cámara baja.
 - `p.100-of-us.people-parliament-esp.stamp` — parlamentarios de España son mujeres
 
 #### 108/151 · `home-toilet-nga` · day 108 (18 Jan 2027), 259 (18 Jun 2027), 410 (16 Nov 2027), 561 (15 Apr 2028) … · every 151 days · second batch
 
 - `p.100-of-us.home-toilet-nga.q` — De 100 personas en Nigeria, ¿cuántas tienen un baño seguro en casa?
-- `p.100-of-us.home-toilet-nga.sentence` — Seguro quiere decir un baño que no se comparte con otros hogares y cuyos desechos se eliminan o se tratan de forma segura.
+- `p.100-of-us.home-toilet-nga.sentence` — Un baño seguro no se comparte con otros hogares, y sus desechos se eliminan o se tratan de forma segura.
 - `p.100-of-us.home-toilet-nga.stamp` — personas en Nigeria tienen un baño seguro en casa
 
 #### 109/151 · `work-farming-pak` · day 109 (19 Jan 2027), 260 (19 Jun 2027), 411 (17 Nov 2027), 562 (16 Apr 2028) … · every 151 days · second batch
 
 - `p.100-of-us.work-farming-pak.q` — De 100 personas que trabajan en Pakistán, ¿cuántas trabajan en la agricultura?
 - `p.100-of-us.work-farming-pak.sentence` — Aquí la agricultura incluye también el trabajo en los bosques y la pesca.
-- `p.100-of-us.work-farming-pak.stamp` — personas en Pakistán trabajan en la agricultura
+- `p.100-of-us.work-farming-pak.stamp` — trabajadores de Pakistán se dedican a la agricultura
 
 #### 110/151 · `home-city-chn` · day 110 (20 Jan 2027), 261 (20 Jun 2027), 412 (18 Nov 2027), 563 (17 Apr 2028) … · every 151 days · second batch
 
-- `p.100-of-us.home-city-chn.q` — De 100 personas en China, ¿cuántas viven en un pueblo o una ciudad?
+- `p.100-of-us.home-city-chn.q` — De 100 personas en China, ¿cuántas viven en una ciudad, grande o pequeña?
 - `p.100-of-us.home-city-chn.sentence` — Las otras 34 viven en el campo.
-- `p.100-of-us.home-city-chn.stamp` — personas en China viven en un pueblo o una ciudad
+- `p.100-of-us.home-city-chn.stamp` — personas en China viven en una ciudad, grande o pequeña
 
 #### 111/151 · `people-65-deu` · day 111 (21 Jan 2027), 262 (21 Jun 2027), 413 (19 Nov 2027), 564 (18 Apr 2028) … · every 151 days · second batch
 
@@ -697,7 +697,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 #### 116/151 · `people-parliament-zaf` · day 116 (26 Jan 2027), 267 (26 Jun 2027), 418 (24 Nov 2027), 569 (23 Apr 2028) … · every 151 days · second batch
 
 - `p.100-of-us.people-parliament-zaf.q` — De 100 parlamentarios en Sudáfrica, ¿cuántos son mujeres?
-- `p.100-of-us.people-parliament-zaf.sentence` — Así que los hombres ocupan unos 55 de cada 100 escaños en su cámara baja o única.
+- `p.100-of-us.people-parliament-zaf.sentence` — Así que los hombres ocupan unos 55 de cada 100 escaños en su cámara baja.
 - `p.100-of-us.people-parliament-zaf.stamp` — parlamentarios de Sudáfrica son mujeres
 
 #### 117/151 · `home-cooking-idn` · day 117 (27 Jan 2027), 268 (27 Jun 2027), 419 (25 Nov 2027), 570 (24 Apr 2028) … · every 151 days · second batch
@@ -709,14 +709,14 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 #### 118/151 · `people-children-pak` · day 118 (28 Jan 2027), 269 (28 Jun 2027), 420 (26 Nov 2027), 571 (25 Apr 2028) … · every 151 days · second batch
 
 - `p.100-of-us.people-children-pak.q` — De 100 personas en Pakistán, ¿cuántas son niños menores de 15 años?
-- `p.100-of-us.people-children-pak.sentence` — Eso cuenta a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.
+- `p.100-of-us.people-children-pak.sentence` — Eso incluye a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.
 - `p.100-of-us.people-children-pak.stamp` — personas en Pakistán son niños menores de 15 años
 
 #### 119/151 · `home-city-deu` · day 119 (29 Jan 2027), 270 (29 Jun 2027), 421 (27 Nov 2027), 572 (26 Apr 2028) … · every 151 days · second batch
 
-- `p.100-of-us.home-city-deu.q` — De 100 personas en Alemania, ¿cuántas viven en un pueblo o una ciudad?
+- `p.100-of-us.home-city-deu.q` — De 100 personas en Alemania, ¿cuántas viven en una ciudad, grande o pequeña?
 - `p.100-of-us.home-city-deu.sentence` — Las otras 18 viven en el campo.
-- `p.100-of-us.home-city-deu.stamp` — personas en Alemania viven en un pueblo o una ciudad
+- `p.100-of-us.home-city-deu.stamp` — personas en Alemania viven en una ciudad, grande o pequeña
 
 #### 120/151 · `people-65-kor` · day 120 (30 Jan 2027), 271 (30 Jun 2027), 422 (28 Nov 2027), 573 (27 Apr 2028) … · every 151 days · second batch
 
@@ -734,7 +734,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 - `p.100-of-us.work-farming-ind.q` — De 100 personas que trabajan en India, ¿cuántas trabajan en la agricultura?
 - `p.100-of-us.work-farming-ind.sentence` — Aquí la agricultura incluye también el trabajo en los bosques y la pesca.
-- `p.100-of-us.work-farming-ind.stamp` — personas en India trabajan en la agricultura
+- `p.100-of-us.work-farming-ind.stamp` — trabajadores de India se dedican a la agricultura
 
 #### 123/151 · `home-electricity-moz` · day 123 (2 Feb 2027), 274 (3 Jul 2027), 425 (1 Dec 2027), 576 (30 Apr 2028) … · every 151 days · second batch
 
@@ -757,13 +757,13 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 #### 126/151 · `work-women-ind` · day 126 (5 Feb 2027), 277 (6 Jul 2027), 428 (4 Dec 2027), 579 (3 May 2028) … · every 151 days · second batch
 
 - `p.100-of-us.work-women-ind.q` — De 100 personas de la fuerza laboral de India, ¿cuántas son mujeres?
-- `p.100-of-us.work-women-ind.sentence` — La fuerza laboral cuenta a todas las personas que tienen un empleo o lo buscan.
+- `p.100-of-us.work-women-ind.sentence` — La fuerza laboral incluye a todas las personas que tienen un empleo o lo buscan.
 - `p.100-of-us.work-women-ind.stamp` — personas de la fuerza laboral de India son mujeres
 
 #### 127/151 · `people-parliament-swe` · day 127 (6 Feb 2027), 278 (7 Jul 2027), 429 (5 Dec 2027), 580 (4 May 2028) … · every 151 days · second batch
 
 - `p.100-of-us.people-parliament-swe.q` — De 100 parlamentarios en Suecia, ¿cuántos son mujeres?
-- `p.100-of-us.people-parliament-swe.sentence` — Así que los hombres ocupan unos 55 de cada 100 escaños en su cámara baja o única.
+- `p.100-of-us.people-parliament-swe.sentence` — Así que los hombres ocupan unos 55 de cada 100 escaños en su parlamento.
 - `p.100-of-us.people-parliament-swe.stamp` — parlamentarios de Suecia son mujeres
 
 #### 128/151 · `school-read-egy` · day 128 (7 Feb 2027), 279 (8 Jul 2027), 430 (6 Dec 2027), 581 (5 May 2028) … · every 151 days · second batch
@@ -774,9 +774,9 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 #### 129/151 · `home-city-eth` · day 129 (8 Feb 2027), 280 (9 Jul 2027), 431 (7 Dec 2027), 582 (6 May 2028) … · every 151 days · second batch
 
-- `p.100-of-us.home-city-eth.q` — De 100 personas en Etiopía, ¿cuántas viven en un pueblo o una ciudad?
+- `p.100-of-us.home-city-eth.q` — De 100 personas en Etiopía, ¿cuántas viven en una ciudad, grande o pequeña?
 - `p.100-of-us.home-city-eth.sentence` — Las otras 76 viven en el campo.
-- `p.100-of-us.home-city-eth.stamp` — personas en Etiopía viven en un pueblo o una ciudad
+- `p.100-of-us.home-city-eth.stamp` — personas en Etiopía viven en una ciudad, grande o pequeña
 
 #### 130/151 · `people-65-gbr` · day 130 (9 Feb 2027), 281 (10 Jul 2027), 432 (8 Dec 2027), 583 (7 May 2028) … · every 151 days · second batch
 
@@ -793,13 +793,13 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 #### 132/151 · `people-children-nga` · day 132 (11 Feb 2027), 283 (12 Jul 2027), 434 (10 Dec 2027), 585 (9 May 2028) … · every 151 days · second batch
 
 - `p.100-of-us.people-children-nga.q` — De 100 personas en Nigeria, ¿cuántas son niños menores de 15 años?
-- `p.100-of-us.people-children-nga.sentence` — Eso cuenta a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.
+- `p.100-of-us.people-children-nga.sentence` — Eso incluye a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.
 - `p.100-of-us.people-children-nga.stamp` — personas en Nigeria son niños menores de 15 años
 
 #### 133/151 · `home-toilet-ind` · day 133 (12 Feb 2027), 284 (13 Jul 2027), 435 (11 Dec 2027), 586 (10 May 2028) … · every 151 days · second batch
 
 - `p.100-of-us.home-toilet-ind.q` — De 100 personas en India, ¿cuántas tienen un baño seguro en casa?
-- `p.100-of-us.home-toilet-ind.sentence` — Seguro quiere decir un baño que no se comparte con otros hogares y cuyos desechos se eliminan o se tratan de forma segura.
+- `p.100-of-us.home-toilet-ind.sentence` — Un baño seguro no se comparte con otros hogares, y sus desechos se eliminan o se tratan de forma segura.
 - `p.100-of-us.home-toilet-ind.stamp` — personas en India tienen un baño seguro en casa
 
 #### 134/151 · `money-account-bgd` · day 134 (13 Feb 2027), 285 (14 Jul 2027), 436 (12 Dec 2027), 587 (11 May 2028) … · every 151 days · second batch
@@ -818,7 +818,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 - `p.100-of-us.work-farming-egy.q` — De 100 personas que trabajan en Egipto, ¿cuántas trabajan en la agricultura?
 - `p.100-of-us.work-farming-egy.sentence` — Aquí la agricultura incluye también el trabajo en los bosques y la pesca.
-- `p.100-of-us.work-farming-egy.stamp` — personas en Egipto trabajan en la agricultura
+- `p.100-of-us.work-farming-egy.stamp` — trabajadores de Egipto se dedican a la agricultura
 
 #### 137/151 · `home-internet-eth` · day 137 (16 Feb 2027), 288 (17 Jul 2027), 439 (15 Dec 2027), 590 (14 May 2028) … · every 151 days · second batch
 
@@ -829,7 +829,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 #### 138/151 · `people-parliament-mex` · day 138 (17 Feb 2027), 289 (18 Jul 2027), 440 (16 Dec 2027), 591 (15 May 2028) … · every 151 days · second batch
 
 - `p.100-of-us.people-parliament-mex.q` — De 100 parlamentarios en México, ¿cuántos son mujeres?
-- `p.100-of-us.people-parliament-mex.sentence` — Así que los hombres ocupan unos 50 de cada 100 escaños en su cámara baja o única.
+- `p.100-of-us.people-parliament-mex.sentence` — Así que los hombres ocupan unos 50 de cada 100 escaños en su cámara baja.
 - `p.100-of-us.people-parliament-mex.stamp` — parlamentarios de México son mujeres
 
 #### 139/151 · `health-measles-nga` · day 139 (18 Feb 2027), 290 (19 Jul 2027), 441 (17 Dec 2027), 592 (16 May 2028) … · every 151 days · second batch
@@ -840,9 +840,9 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 #### 140/151 · `home-city-ind` · day 140 (19 Feb 2027), 291 (20 Jul 2027), 442 (18 Dec 2027), 593 (17 May 2028) … · every 151 days · second batch
 
-- `p.100-of-us.home-city-ind.q` — De 100 personas en India, ¿cuántas viven en un pueblo o una ciudad?
+- `p.100-of-us.home-city-ind.q` — De 100 personas en India, ¿cuántas viven en una ciudad, grande o pequeña?
 - `p.100-of-us.home-city-ind.sentence` — Las otras 64 viven en el campo.
-- `p.100-of-us.home-city-ind.stamp` — personas en India viven en un pueblo o una ciudad
+- `p.100-of-us.home-city-ind.stamp` — personas en India viven en una ciudad, grande o pequeña
 
 #### 141/151 · `people-65-fra` · day 141 (20 Feb 2027), 292 (21 Jul 2027), 443 (19 Dec 2027), 594 (18 May 2028) … · every 151 days · second batch
 
@@ -871,14 +871,14 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 #### 145/151 · `people-children-jpn` · day 145 (24 Feb 2027), 296 (25 Jul 2027), 447 (23 Dec 2027), 598 (22 May 2028) … · every 151 days · second batch
 
 - `p.100-of-us.people-children-jpn.q` — De 100 personas en Japón, ¿cuántas son niños menores de 15 años?
-- `p.100-of-us.people-children-jpn.sentence` — Eso cuenta a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.
+- `p.100-of-us.people-children-jpn.sentence` — Eso incluye a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.
 - `p.100-of-us.people-children-jpn.stamp` — personas en Japón son niños menores de 15 años
 
 #### 146/151 · `work-farming-bgd` · day 146 (25 Feb 2027), 297 (26 Jul 2027), 448 (24 Dec 2027), 599 (23 May 2028) … · every 151 days · second batch
 
 - `p.100-of-us.work-farming-bgd.q` — De 100 personas que trabajan en Bangladés, ¿cuántas trabajan en la agricultura?
 - `p.100-of-us.work-farming-bgd.sentence` — Aquí la agricultura incluye también el trabajo en los bosques y la pesca.
-- `p.100-of-us.work-farming-bgd.stamp` — personas en Bangladés trabajan en la agricultura
+- `p.100-of-us.work-farming-bgd.stamp` — trabajadores de Bangladés se dedican a la agricultura
 
 #### 147/151 · `home-electricity-ken` · day 147 (26 Feb 2027), 298 (27 Jul 2027), 449 (25 Dec 2027), 600 (24 May 2028) … · every 151 days · second batch
 
@@ -889,14 +889,14 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 #### 148/151 · `people-parliament-rwa` · day 148 (27 Feb 2027), 299 (28 Jul 2027), 450 (26 Dec 2027), 601 (25 May 2028) … · every 151 days · second batch
 
 - `p.100-of-us.people-parliament-rwa.q` — De 100 parlamentarios en Ruanda, ¿cuántos son mujeres?
-- `p.100-of-us.people-parliament-rwa.sentence` — Así que los hombres ocupan unos 36 de cada 100 escaños en su cámara baja o única.
+- `p.100-of-us.people-parliament-rwa.sentence` — Así que los hombres ocupan unos 36 de cada 100 escaños en su cámara baja.
 - `p.100-of-us.people-parliament-rwa.stamp` — parlamentarios de Ruanda son mujeres
 
 #### 149/151 · `home-city-pak` · day 149 (28 Feb 2027), 300 (29 Jul 2027), 451 (27 Dec 2027), 602 (26 May 2028) … · every 151 days · second batch
 
-- `p.100-of-us.home-city-pak.q` — De 100 personas en Pakistán, ¿cuántas viven en un pueblo o una ciudad?
+- `p.100-of-us.home-city-pak.q` — De 100 personas en Pakistán, ¿cuántas viven en una ciudad, grande o pequeña?
 - `p.100-of-us.home-city-pak.sentence` — Las otras 60 viven en el campo.
-- `p.100-of-us.home-city-pak.stamp` — personas en Pakistán viven en un pueblo o una ciudad
+- `p.100-of-us.home-city-pak.stamp` — personas en Pakistán viven en una ciudad, grande o pequeña
 
 #### 150/151 · `people-65-ita` · day 150 (1 Mar 2027), 301 (30 Jul 2027), 452 (28 Dec 2027), 603 (27 May 2028) … · every 151 days · second batch
 
@@ -1029,7 +1029,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 #### 171 · `people-parliament-tur`
 
 - `p.100-of-us.people-parliament-tur.q` — De 100 parlamentarios en Turquía, ¿cuántos son mujeres?
-- `p.100-of-us.people-parliament-tur.sentence` — Así que los hombres ocupan unos 80 de cada 100 escaños en su cámara baja o única.
+- `p.100-of-us.people-parliament-tur.sentence` — Así que los hombres ocupan unos 80 de cada 100 escaños en su parlamento.
 - `p.100-of-us.people-parliament-tur.stamp` — parlamentarios de Turquía son mujeres
 
 #### 172 · `teach-secondary-mex`
@@ -1761,7 +1761,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 #### 293 · `people-parliament-usa`
 
 - `p.100-of-us.people-parliament-usa.q` — De 100 parlamentarios en Estados Unidos, ¿cuántos son mujeres?
-- `p.100-of-us.people-parliament-usa.sentence` — Así que los hombres ocupan unos 71 de cada 100 escaños en su cámara baja o única.
+- `p.100-of-us.people-parliament-usa.sentence` — Así que los hombres ocupan unos 71 de cada 100 escaños en su cámara baja.
 - `p.100-of-us.people-parliament-usa.stamp` — parlamentarios de Estados Unidos son mujeres
 
 #### 294 · `home-internet-phl`
@@ -1923,7 +1923,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 #### 320 · `people-parliament-ita`
 
 - `p.100-of-us.people-parliament-ita.q` — De 100 parlamentarios en Italia, ¿cuántos son mujeres?
-- `p.100-of-us.people-parliament-ita.sentence` — Así que los hombres ocupan unos 67 de cada 100 escaños en su cámara baja o única.
+- `p.100-of-us.people-parliament-ita.sentence` — Así que los hombres ocupan unos 67 de cada 100 escaños en su cámara baja.
 - `p.100-of-us.people-parliament-ita.stamp` — parlamentarios de Italia son mujeres
 
 #### 321 · `work-boss-tha`
@@ -2079,7 +2079,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 #### 346 · `people-parliament-sen`
 
 - `p.100-of-us.people-parliament-sen.q` — De 100 parlamentarios en Senegal, ¿cuántos son mujeres?
-- `p.100-of-us.people-parliament-sen.sentence` — Así que los hombres ocupan unos 59 de cada 100 escaños en su cámara baja o única.
+- `p.100-of-us.people-parliament-sen.sentence` — Así que los hombres ocupan unos 59 de cada 100 escaños en su parlamento.
 - `p.100-of-us.people-parliament-sen.stamp` — parlamentarios de Senegal son mujeres
 
 #### 347 · `work-youth-jobless-ind`
@@ -2157,7 +2157,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 #### 359 · `people-parliament-chn`
 
 - `p.100-of-us.people-parliament-chn.q` — De 100 parlamentarios en China, ¿cuántos son mujeres?
-- `p.100-of-us.people-parliament-chn.sentence` — Así que los hombres ocupan unos 73 de cada 100 escaños en su cámara baja o única.
+- `p.100-of-us.people-parliament-chn.sentence` — Así que los hombres ocupan unos 73 de cada 100 escaños en su parlamento.
 - `p.100-of-us.people-parliament-chn.stamp` — parlamentarios de China son mujeres
 
 #### 360 · `work-managers-swe`

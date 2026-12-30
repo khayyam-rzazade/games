@@ -408,7 +408,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.years-apart.event.waterloo.stamp` — Waterloo
 - `p.years-apart.event.columbus.t` — Cristóvão Colombo chega às Américas
 - `p.years-apart.event.columbus.y` — 1492
-- `p.years-apart.event.columbus.stamp` — Colombo chega
+- `p.years-apart.event.columbus.stamp` — Chegada de Colombo
 - `p.years-apart.event.rosetta.t` — A Pedra de Roseta é encontrada
 - `p.years-apart.event.rosetta.y` — 1799
 - `p.years-apart.event.rosetta.stamp` — Pedra de Roseta
@@ -442,7 +442,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.years-apart.event.olympia.t` — Os primeiros Jogos Olímpicos de que se tem registro
 - `p.years-apart.event.olympia.y` — 776 a.C.
 - `p.years-apart.event.olympia.stamp` — Primeiras Olimpíadas
-- `p.years-apart.event.hagia.t` — A Santa Sofia fica pronta
+- `p.years-apart.event.hagia.t` — A Basílica de Santa Sofia fica pronta
 - `p.years-apart.event.hagia.y` — 537 d.C.
 - `p.years-apart.event.hagia.stamp` — Santa Sofia
 - `p.years-apart.event.olympics-1896.t` — Os primeiros Jogos Olímpicos modernos começam em Atenas
@@ -468,13 +468,13 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.years-apart.event.magellan.stamp` — Volta ao mundo
 - `p.years-apart.event.tokugawa.t` — Tokugawa Ieyasu se torna xogum
 - `p.years-apart.event.tokugawa.y` — 1603
-- `p.years-apart.event.tokugawa.stamp` — Tokugawa xogum
+- `p.years-apart.event.tokugawa.stamp` — Xogum Tokugawa
 - `p.years-apart.event.meiji.t` — O imperador do Japão volta ao poder
 - `p.years-apart.event.meiji.y` — 1868
 - `p.years-apart.event.meiji.stamp` — Restauração Meiji
-- `p.years-apart.event.railway.t` — A primeira ferrovia pública de passageiros é inaugurada
+- `p.years-apart.event.railway.t` — A primeira ferrovia pública a vapor é inaugurada
 - `p.years-apart.event.railway.y` — 1825
-- `p.years-apart.event.railway.stamp` — Primeira ferrovia
+- `p.years-apart.event.railway.stamp` — Ferrovia a vapor
 - `p.years-apart.event.rome-falls.t` — O último imperador romano do Ocidente é deposto
 - `p.years-apart.event.rome-falls.y` — 476 d.C.
 - `p.years-apart.event.rome-falls.stamp` — Último imperador de Roma
@@ -498,7 +498,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.years-apart.event.qin.stamp` — Primeiro imperador chinês
 - `p.years-apart.event.gama.t` — Vasco da Gama chega à Índia por mar
 - `p.years-apart.event.gama.y` — 1498
-- `p.years-apart.event.gama.stamp` — Gama na Índia
+- `p.years-apart.event.gama.stamp` — Vasco da Gama na Índia
 - `p.years-apart.event.cortes.t` — Hernán Cortés entra na capital asteca
 - `p.years-apart.event.cortes.y` — 1519
 - `p.years-apart.event.cortes.stamp` — Cortés em Tenochtitlán

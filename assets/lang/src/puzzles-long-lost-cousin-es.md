@@ -18,7 +18,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 #### 4/148 · `hyena` · day 4 (7 Oct 2026), 152 (4 Mar 2027), 300 (30 Jul 2027), 448 (25 Dec 2027) … · every 148 days · second batch
 
-- `p.long-lost-cousin.hyena.fact` — Las hienas parecen perros, pero entre los carnívoros están del lado de los gatos, junto a los gatos, las civetas y las mangostas.
+- `p.long-lost-cousin.hyena.fact` — Las hienas parecen perros, pero entre los carnívoros están del lado de los gatos, igual que las civetas y las mangostas.
 
 #### 5/148 · `shark` · day 5 (8 Oct 2026), 153 (5 Mar 2027), 301 (31 Jul 2027), 449 (26 Dec 2027) … · every 148 days · second batch
 
@@ -34,7 +34,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 #### 8/148 · `mushroom` · day 8 (11 Oct 2026), 156 (8 Mar 2027), 304 (3 Aug 2027), 452 (29 Dec 2027) … · every 148 days · second batch
 
-- `p.long-lost-cousin.mushroom.fact` — Los hongos están más cerca de los animales que de las plantas. Un hongo es un primo lejano tuyo, no del roble.
+- `p.long-lost-cousin.mushroom.fact` — Los hongos están más cerca de los animales que de las plantas. Un hongo es primo más cercano tuyo que de un roble.
 
 #### 9/148 · `bat` · day 9 (12 Oct 2026), 157 (9 Mar 2027), 305 (4 Aug 2027), 453 (30 Dec 2027) … · every 148 days · second batch
 
@@ -58,7 +58,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 #### 14/148 · `anteater` · day 14 (17 Oct 2026), 162 (14 Mar 2027), 310 (9 Aug 2027), 458 (4 Jan 2028) … · every 148 days · second batch
 
-- `p.long-lost-cousin.anteater.fact` — Los osos hormigueros y los perezosos son parientes cercanos. Al pangolín lo llaman «oso hormiguero escamoso» y a la equidna «oso hormiguero espinoso», pero ninguno de los dos es un pariente cercano.
+- `p.long-lost-cousin.anteater.fact` — Los osos hormigueros y los perezosos son parientes cercanos. Al pangolín lo llaman «oso hormiguero escamoso» y al equidna «oso hormiguero espinoso», pero ninguno de los dos es un pariente cercano.
 
 #### 15/148 · `centipede` · day 15 (18 Oct 2026), 163 (15 Mar 2027), 311 (10 Aug 2027), 459 (5 Jan 2028) … · every 148 days · second batch
 
@@ -70,7 +70,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 #### 17/148 · `triceratops` · day 17 (20 Oct 2026), 165 (17 Mar 2027), 313 (12 Aug 2027), 461 (7 Jan 2028) … · every 148 days · second batch
 
-- `p.long-lost-cousin.triceratops.fact` — El Triceratops era un dinosaurio, y las aves son dinosaurios vivos. Las tortugas son reptiles de otra rama, y el cuerno del rinoceronte solo se le parece.
+- `p.long-lost-cousin.triceratops.fact` — El tricerátops era un dinosaurio, y las aves son dinosaurios vivos. Las tortugas son reptiles de otra rama, y el rinoceronte solo se le parece por los cuernos.
 
 #### 18/148 · `seal` · day 18 (21 Oct 2026), 166 (18 Mar 2027), 314 (13 Aug 2027), 462 (8 Jan 2028) … · every 148 days · second batch
 
@@ -86,7 +86,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 #### 21/148 · `meerkat` · day 21 (24 Oct 2026), 169 (21 Mar 2027), 317 (16 Aug 2027), 465 (11 Jan 2028) … · every 148 days · from day 21 of the first batch
 
-- `p.long-lost-cousin.meerkat.fact` — Los suricatos son mangostas, que están del lado de los gatos entre los carnívoros. Los osos están del lado de los perros, y los perros de las praderas, que se ponen de pie igual que ellos, son roedores.
+- `p.long-lost-cousin.meerkat.fact` — Las suricatas son mangostas y, entre los carnívoros, están del lado de los gatos. Los osos están del lado de los perros, y los perros de las praderas, que también se ponen de pie, son roedores.
 
 #### 22/148 · `ant` · day 22 (25 Oct 2026), 170 (22 Mar 2027), 318 (17 Aug 2027), 466 (12 Jan 2028) … · every 148 days · from day 22 of the first batch
 
@@ -126,7 +126,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 #### 31/148 · `velociraptor` · day 31 (3 Nov 2026), 179 (31 Mar 2027), 327 (26 Aug 2027), 475 (21 Jan 2028) … · every 148 days · from day 31 of the first batch
 
-- `p.long-lost-cousin.velociraptor.fact` — El Velociraptor tenía plumas y era un pariente cercano de las aves.
+- `p.long-lost-cousin.velociraptor.fact` — El velocirraptor tenía plumas y era un pariente cercano de las aves.
 
 #### 32/148 · `orca` · day 32 (4 Nov 2026), 180 (1 Apr 2027), 328 (27 Aug 2027), 476 (22 Jan 2028) … · every 148 days · from day 32 of the first batch
 
@@ -166,7 +166,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 #### 41/148 · `stegosaurus` · day 41 (13 Nov 2026), 189 (10 Apr 2027), 337 (5 Sep 2027), 485 (31 Jan 2028) … · every 148 days · second batch
 
-- `p.long-lost-cousin.stegosaurus.fact` — El Stegosaurus y el Triceratops pertenecían a los dinosaurios de cadera de ave. El T. rex venía de la otra gran rama.
+- `p.long-lost-cousin.stegosaurus.fact` — El estegosaurio y el tricerátops pertenecían a los dinosaurios de cadera de ave. El T. rex venía de la otra gran rama.
 
 #### 42/148 · `giant_panda` · day 42 (14 Nov 2026), 190 (11 Apr 2027), 338 (6 Sep 2027), 486 (1 Feb 2028) … · every 148 days · second batch
 
@@ -178,7 +178,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 #### 44/148 · `swallow` · day 44 (16 Nov 2026), 192 (13 Apr 2027), 340 (8 Sep 2027), 488 (3 Feb 2028) … · every 148 days · second batch
 
-- `p.long-lost-cousin.swallow.fact` — Las golondrinas son aves cantoras, igual que los gorriones, y los loros son los parientes más cercanos de las aves cantoras. Los vencejos solo se parecen a las golondrinas.
+- `p.long-lost-cousin.swallow.fact` — Las golondrinas son aves cantoras, igual que los gorriones. Los loros son parientes cercanos de las aves cantoras. Los vencejos solo se parecen a las golondrinas.
 
 #### 45/148 · `tomato` · day 45 (17 Nov 2026), 193 (14 Apr 2027), 341 (9 Sep 2027), 489 (4 Feb 2028) … · every 148 days · second batch
 
@@ -230,7 +230,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 #### 57/148 · `armadillo` · day 57 (29 Nov 2026), 205 (26 Apr 2027), 353 (21 Sep 2027), 501 (16 Feb 2028) … · every 148 days · second batch
 
-- `p.long-lost-cousin.armadillo.fact` — Los armadillos pertenecen al grupo de los perezosos y los osos hormigueros. El pangolín también lleva armadura, pero pertenece al grupo de los gatos y otros carnívoros.
+- `p.long-lost-cousin.armadillo.fact` — Los armadillos pertenecen al grupo de los perezosos y los osos hormigueros. El pangolín también lleva armadura, pero está más cerca de los gatos y otros carnívoros.
 
 #### 58/148 · `woodlouse` · day 58 (30 Nov 2026), 206 (27 Apr 2027), 354 (22 Sep 2027), 502 (17 Feb 2028) … · every 148 days · second batch
 
@@ -246,7 +246,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 #### 61/148 · `duck` · day 61 (3 Dec 2026), 209 (30 Apr 2027), 357 (25 Sep 2027), 505 (20 Feb 2028) … · every 148 days · second batch
 
-- `p.long-lost-cousin.duck.fact` — Los patos y las gallinas van juntos: las aves acuáticas como el pato y las gallináceas forman una misma rama antigua de aves. Las fochas solo se parecen a los patos.
+- `p.long-lost-cousin.duck.fact` — Los patos y las gallinas van juntos: los patos y sus parientes forman con las gallináceas una misma rama antigua de aves. Las fochas solo se parecen a los patos.
 
 #### 62/148 · `dolphin` · day 62 (4 Dec 2026), 210 (1 May 2027), 358 (26 Sep 2027), 506 (21 Feb 2028) … · every 148 days · second batch
 
@@ -290,7 +290,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 #### 72/148 · `echidna` · day 72 (14 Dec 2026), 220 (11 May 2027), 368 (6 Oct 2027), 516 (2 Mar 2028) … · every 148 days · second batch
 
-- `p.long-lost-cousin.echidna.fact` — La equidna y el ornitorrinco son los únicos mamíferos que ponen huevos. Los erizos y los puercoespines desarrollaron sus púas por separado.
+- `p.long-lost-cousin.echidna.fact` — El equidna y el ornitorrinco son los únicos mamíferos que ponen huevos. Los erizos y los puercoespines desarrollaron sus púas por separado.
 
 #### 73/148 · `lungfish` · day 73 (15 Dec 2026), 221 (12 May 2027), 369 (7 Oct 2027), 517 (3 Mar 2028) … · every 148 days · second batch
 
@@ -310,7 +310,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 #### 77/148 · `pterodactyl` · day 77 (19 Dec 2026), 225 (16 May 2027), 373 (11 Oct 2027), 521 (7 Mar 2028) … · every 148 days · second batch
 
-- `p.long-lost-cousin.pterodactyl.fact` — Los pterosaurios eran reptiles voladores y los parientes más cercanos de los dinosaurios, y las aves son dinosaurios. Los murciélagos aprendieron a volar por su cuenta.
+- `p.long-lost-cousin.pterodactyl.fact` — Los pterodáctilos eran reptiles voladores, parientes cercanos de los dinosaurios, y las aves son dinosaurios. Los murciélagos aprendieron a volar por su cuenta.
 
 #### 78/148 · `earthworm` · day 78 (20 Dec 2026), 226 (17 May 2027), 374 (12 Oct 2027), 522 (8 Mar 2028) … · every 148 days · second batch
 
@@ -330,7 +330,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 #### 82/148 · `wolf` · day 82 (24 Dec 2026), 230 (21 May 2027), 378 (16 Oct 2027), 526 (12 Mar 2028) … · every 148 days · second batch
 
-- `p.long-lost-cousin.wolf.fact` — Las focas son carnívoros del lado de los perros, así que un lobo está más cerca de una foca que de una hiena, que es del lado de los gatos. El tigre de Tasmania era un marsupial que solo se parecía a un lobo.
+- `p.long-lost-cousin.wolf.fact` — Las focas son carnívoros del lado de los perros, así que un lobo está más cerca de una foca que de una hiena, que está del lado de los gatos. El tigre de Tasmania era un marsupial que solo se parecía a un lobo.
 
 #### 83/148 · `tuna` · day 83 (25 Dec 2026), 231 (22 May 2027), 379 (17 Oct 2027), 527 (13 Mar 2028) … · every 148 days · second batch
 
@@ -338,7 +338,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 #### 84/148 · `platypus` · day 84 (26 Dec 2026), 232 (23 May 2027), 380 (18 Oct 2027), 528 (14 Mar 2028) … · every 148 days · second batch
 
-- `p.long-lost-cousin.platypus.fact` — El ornitorrinco tiene un pico como el de un pato y una cola como la de un castor, pero es un mamífero. Él y las equidnas son los únicos mamíferos vivos que ponen huevos.
+- `p.long-lost-cousin.platypus.fact` — El ornitorrinco tiene un pico como el de un pato y una cola como la de un castor, pero es un mamífero. Junto con los equidnas, es el único mamífero vivo que pone huevos.
 
 #### 85/148 · `lizard` · day 85 (27 Dec 2026), 233 (24 May 2027), 381 (19 Oct 2027), 529 (15 Mar 2028) … · every 148 days · second batch
 
@@ -426,7 +426,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 #### 106/148 · `parrot` · day 106 (17 Jan 2027), 254 (14 Jun 2027), 402 (9 Nov 2027), 550 (5 Apr 2028) … · every 148 days · second batch
 
-- `p.long-lost-cousin.parrot.fact` — Los loros son los parientes más cercanos de las aves paseriformes, como el gorrión. Los halcones vienen después. Los tucanes solo comparten con ellos el pico de colores vivos.
+- `p.long-lost-cousin.parrot.fact` — Los loros son los parientes más cercanos de las aves cantoras, como el gorrión. Los halcones vienen después. Los tucanes solo comparten con los loros el pico de colores vivos.
 
 #### 107/148 · `oak` · day 107 (18 Jan 2027), 255 (15 Jun 2027), 403 (10 Nov 2027), 551 (6 Apr 2028) … · every 148 days · second batch
 
@@ -438,11 +438,11 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 #### 109/148 · `coral` · day 109 (20 Jan 2027), 257 (17 Jun 2027), 405 (12 Nov 2027), 553 (8 Apr 2028) … · every 148 days · second batch
 
-- `p.long-lost-cousin.coral.fact` — Los corales y las medusas son cnidarios. Sus siguientes parientes más cercanos son animales como nosotros. Las esponjas se separaron antes que ambos.
+- `p.long-lost-cousin.coral.fact` — Los corales y las medusas son cnidarios. Después, sus parientes más cercanos son los animales como nosotros. Las esponjas se separaron antes que ambos.
 
 #### 110/148 · `hedgehog` · day 110 (21 Jan 2027), 258 (18 Jun 2027), 406 (13 Nov 2027), 554 (9 Apr 2028) … · every 148 days · second batch
 
-- `p.long-lost-cousin.hedgehog.fact` — Los erizos y las musarañas forman un grupo natural, junto con los topos. Los puercoespines solo comparten las púas: son roedores. Las equidnas son mamíferos que ponen huevos.
+- `p.long-lost-cousin.hedgehog.fact` — Los erizos y las musarañas forman un grupo natural, junto con los topos. Los puercoespines solo comparten las púas: son roedores. Los equidnas son mamíferos que ponen huevos.
 
 #### 111/148 · `grasshopper` · day 111 (22 Jan 2027), 259 (19 Jun 2027), 407 (14 Nov 2027), 555 (10 Apr 2028) … · every 148 days · second batch
 
@@ -474,7 +474,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 #### 118/148 · `elephant_bird` · day 118 (29 Jan 2027), 266 (26 Jun 2027), 414 (21 Nov 2027), 562 (17 Apr 2028) … · every 148 days · second batch
 
-- `p.long-lost-cousin.elephant_bird.fact` — El ave elefante gigante era la más cercana al pequeño kiwi. El avestruz se separó antes. Las gallinas pertenecen a otra rama de aves.
+- `p.long-lost-cousin.elephant_bird.fact` — El pariente más cercano del ave elefante gigante era el pequeño kiwi. El avestruz se separó antes. Las gallinas pertenecen a otra rama de aves.
 
 #### 119/148 · `rabbit` · day 119 (30 Jan 2027), 267 (27 Jun 2027), 415 (22 Nov 2027), 563 (18 Apr 2028) … · every 148 days · second batch
 
@@ -506,7 +506,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 #### 126/148 · `prairie_dog` · day 126 (6 Feb 2027), 274 (4 Jul 2027), 422 (29 Nov 2027), 570 (25 Apr 2028) … · every 148 days · second batch
 
-- `p.long-lost-cousin.prairie_dog.fact` — El perro de las praderas no es un perro. Es una ardilla terrestre, un roedor igual que el ratón. Los suricatos son carnívoros, y los canguros son marsupiales.
+- `p.long-lost-cousin.prairie_dog.fact` — El perro de las praderas no es un perro. Es una ardilla terrestre, un roedor igual que el ratón. Las suricatas son carnívoras, y los canguros son marsupiales.
 
 #### 127/148 · `sparrow` · day 127 (7 Feb 2027), 275 (5 Jul 2027), 423 (30 Nov 2027), 571 (26 Apr 2028) … · every 148 days · second batch
 
@@ -514,7 +514,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 #### 128/148 · `raccoon` · day 128 (8 Feb 2027), 276 (6 Jul 2027), 424 (1 Dec 2027), 572 (27 Apr 2028) … · every 148 days · second batch
 
-- `p.long-lost-cousin.raccoon.fact` — Los mapaches y las comadrejas son parientes cercanos. El panda rojo pertenece al mismo grupo más amplio. Los osos son carnívoros de otra rama.
+- `p.long-lost-cousin.raccoon.fact` — Los mapaches y las comadrejas son parientes cercanos. El panda rojo pertenece a ese mismo gran grupo. Los osos son carnívoros de otra rama.
 
 #### 129/148 · `chicken` · day 129 (9 Feb 2027), 277 (7 Jul 2027), 425 (2 Dec 2027), 573 (28 Apr 2028) … · every 148 days · second batch
 
@@ -749,8 +749,8 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.long-lost-cousin.thing.anteater.the` — el oso hormiguero
 - `p.long-lost-cousin.thing.anteater.of` — del oso hormiguero
 - `p.long-lost-cousin.thing.echidna.name` — Equidna
-- `p.long-lost-cousin.thing.echidna.the` — la equidna
-- `p.long-lost-cousin.thing.echidna.of` — de la equidna
+- `p.long-lost-cousin.thing.echidna.the` — el equidna
+- `p.long-lost-cousin.thing.echidna.of` — del equidna
 - `p.long-lost-cousin.thing.sloth.name` — Perezoso
 - `p.long-lost-cousin.thing.sloth.the` — el perezoso
 - `p.long-lost-cousin.thing.sloth.of` — del perezoso
@@ -778,9 +778,9 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.long-lost-cousin.thing.elephant.name` — Elefante
 - `p.long-lost-cousin.thing.elephant.the` — el elefante
 - `p.long-lost-cousin.thing.elephant.of` — del elefante
-- `p.long-lost-cousin.thing.triceratops.name` — Triceratops
-- `p.long-lost-cousin.thing.triceratops.the` — el Triceratops
-- `p.long-lost-cousin.thing.triceratops.of` — del Triceratops
+- `p.long-lost-cousin.thing.triceratops.name` — Tricerátops
+- `p.long-lost-cousin.thing.triceratops.the` — el tricerátops
+- `p.long-lost-cousin.thing.triceratops.of` — del tricerátops
 - `p.long-lost-cousin.thing.seal.name` — Foca
 - `p.long-lost-cousin.thing.seal.the` — la foca
 - `p.long-lost-cousin.thing.seal.of` — de la foca
@@ -811,9 +811,9 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.long-lost-cousin.thing.albatross.name` — Albatros
 - `p.long-lost-cousin.thing.albatross.the` — el albatros
 - `p.long-lost-cousin.thing.albatross.of` — del albatros
-- `p.long-lost-cousin.thing.meerkat.name` — Suricato
-- `p.long-lost-cousin.thing.meerkat.the` — el suricato
-- `p.long-lost-cousin.thing.meerkat.of` — del suricato
+- `p.long-lost-cousin.thing.meerkat.name` — Suricata
+- `p.long-lost-cousin.thing.meerkat.the` — la suricata
+- `p.long-lost-cousin.thing.meerkat.of` — de la suricata
 - `p.long-lost-cousin.thing.prairie_dog.name` — Perro de las praderas
 - `p.long-lost-cousin.thing.prairie_dog.the` — el perro de las praderas
 - `p.long-lost-cousin.thing.prairie_dog.of` — del perro de las praderas
@@ -883,9 +883,9 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.long-lost-cousin.thing.beluga.name` — Beluga
 - `p.long-lost-cousin.thing.beluga.the` — la beluga
 - `p.long-lost-cousin.thing.beluga.of` — de la beluga
-- `p.long-lost-cousin.thing.velociraptor.name` — Velociraptor
-- `p.long-lost-cousin.thing.velociraptor.the` — el Velociraptor
-- `p.long-lost-cousin.thing.velociraptor.of` — del Velociraptor
+- `p.long-lost-cousin.thing.velociraptor.name` — Velocirraptor
+- `p.long-lost-cousin.thing.velociraptor.the` — el velocirraptor
+- `p.long-lost-cousin.thing.velociraptor.of` — del velocirraptor
 - `p.long-lost-cousin.thing.orca.name` — Orca
 - `p.long-lost-cousin.thing.orca.the` — la orca
 - `p.long-lost-cousin.thing.orca.of` — de la orca
@@ -940,9 +940,9 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.long-lost-cousin.thing.weasel.name` — Comadreja
 - `p.long-lost-cousin.thing.weasel.the` — la comadreja
 - `p.long-lost-cousin.thing.weasel.of` — de la comadreja
-- `p.long-lost-cousin.thing.stegosaurus.name` — Stegosaurus
-- `p.long-lost-cousin.thing.stegosaurus.the` — el Stegosaurus
-- `p.long-lost-cousin.thing.stegosaurus.of` — del Stegosaurus
+- `p.long-lost-cousin.thing.stegosaurus.name` — Estegosaurio
+- `p.long-lost-cousin.thing.stegosaurus.the` — el estegosaurio
+- `p.long-lost-cousin.thing.stegosaurus.of` — del estegosaurio
 - `p.long-lost-cousin.thing.polar_bear.name` — Oso polar
 - `p.long-lost-cousin.thing.polar_bear.the` — el oso polar
 - `p.long-lost-cousin.thing.polar_bear.of` — del oso polar

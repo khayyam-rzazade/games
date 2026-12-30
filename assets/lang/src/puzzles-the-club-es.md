@@ -210,7 +210,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.the-club.rodents.door3` — Puercoespín
 - `p.the-club.rodents.door4` — Topo
 - `p.the-club.rodents.door5` — Cobaya
-- `p.the-club.rodents.fact` — Son roedores, con los dientes de delante siempre creciendo. El capibara es el más grande; el conejo no es un roedor en absoluto.
+- `p.the-club.rodents.fact` — Son roedores: sus dientes delanteros nunca dejan de crecer. El capibara es el más grande; el conejo no es un roedor.
 
 #### 14/148 · `americas` · day 14 (17 Oct 2026), 162 (14 Mar 2027), 310 (9 Aug 2027), 458 (4 Jan 2028) … · every 148 days · second batch
 
@@ -255,10 +255,10 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.the-club.van-gogh.out2` — El grito
 - `p.the-club.van-gogh.door1` — Los comedores de patatas
 - `p.the-club.van-gogh.door2` — El beso
-- `p.the-club.van-gogh.door3` — La habitación en Arlés
+- `p.the-club.van-gogh.door3` — El dormitorio en Arlés
 - `p.the-club.van-gogh.door4` — Guernica
 - `p.the-club.van-gogh.door5` — Terraza de café por la noche
-- `p.the-club.van-gogh.fact` — Vincent van Gogh pintó todos estos cuadros. Hizo Los comedores de patatas en 1885 y murió solo cinco años después.
+- `p.the-club.van-gogh.fact` — Vincent van Gogh pintó todos estos cuadros. Terminó Los comedores de patatas en 1885 y murió solo cinco años después.
 
 #### 17/148 · `insects` · day 17 (20 Oct 2026), 165 (17 Mar 2027), 313 (12 Aug 2027), 461 (7 Jan 2028) … · every 148 days · second batch
 
@@ -289,7 +289,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.the-club.cabbage.door2` — Espinaca
 - `p.the-club.cabbage.door3` — Brócoli
 - `p.the-club.cabbage.door4` — Col china
-- `p.the-club.cabbage.door5` — Colinabo
+- `p.the-club.cabbage.door5` — Colirrábano
 - `p.the-club.cabbage.fact` — Todos son de una sola especie, la col silvestre, a la que los agricultores han ido dando formas muy distintas. La col china no: es de la misma especie que el nabo.
 
 #### 19/148 · `arctic-circle` · day 19 (22 Oct 2026), 167 (19 Mar 2027), 315 (14 Aug 2027), 463 (9 Jan 2028) … · every 148 days · second batch
@@ -338,7 +338,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.the-club.woodwinds.door3` — Fagot
 - `p.the-club.woodwinds.door4` — Bombardino
 - `p.the-club.woodwinds.door5` — Oboe
-- `p.the-club.woodwinds.fact` — Son instrumentos de viento madera, sea cual sea el material con que se hacen. El saxofón es de metal, pero se toca con una lengüeta, así que cuenta como uno.
+- `p.the-club.woodwinds.fact` — Son instrumentos de viento madera, sea cual sea el material del que estén hechos. El saxofón es de metal, pero se toca con una lengüeta, así que cuenta como uno.
 
 #### 22/148 · `sea-mammals` · day 22 (25 Oct 2026), 170 (22 Mar 2027), 318 (17 Aug 2027), 466 (12 Jan 2028) … · every 148 days · from day 22 of the first batch
 
@@ -358,8 +358,8 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 #### 23/148 · `botanical-fruits` · day 23 (26 Oct 2026), 171 (23 Mar 2027), 319 (18 Aug 2027), 467 (13 Jan 2028) … · every 148 days · from day 23 of the first batch
 
-- `p.the-club.botanical-fruits.sign` — Para un botánico, son frutas
-- `p.the-club.botanical-fruits.stamp` — Frutas botánicas
+- `p.the-club.botanical-fruits.sign` — Para un botánico, son frutos
+- `p.the-club.botanical-fruits.stamp` — Frutos botánicos
 - `p.the-club.botanical-fruits.in1` — Tomate
 - `p.the-club.botanical-fruits.in2` — Pepino
 - `p.the-club.botanical-fruits.in3` — Calabaza
@@ -370,7 +370,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.the-club.botanical-fruits.door3` — Berenjena
 - `p.the-club.botanical-fruits.door4` — Ruibarbo
 - `p.the-club.botanical-fruits.door5` — Pimiento
-- `p.the-club.botanical-fruits.fact` — Para un botánico, todos son frutas: cada uno nace de una flor y guarda las semillas. El ruibarbo es el tallo de una hoja.
+- `p.the-club.botanical-fruits.fact` — Para un botánico, todos son frutos: cada uno nace de una flor y guarda las semillas. El ruibarbo es el tallo de una hoja.
 
 #### 24/148 · `stars` · day 24 (27 Oct 2026), 172 (24 Mar 2027), 320 (19 Aug 2027), 468 (14 Jan 2028) … · every 148 days · from day 24 of the first batch
 
@@ -434,7 +434,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.the-club.legumes.door3` — Soja
 - `p.the-club.legumes.door4` — Pimienta negra
 - `p.the-club.legumes.door5` — Pepino
-- `p.the-club.legumes.fact` — Son legumbres, plantas de la familia de los guisantes cuyas semillas crecen en vainas. El cacahuete es una: para un botánico no es una nuez.
+- `p.the-club.legumes.fact` — Son legumbres, plantas de la familia de los guisantes cuyas semillas crecen en vainas. El cacahuete es una más: para un botánico no es una nuez, aunque se coma igual.
 
 #### 28/148 · `alloys` · day 28 (31 Oct 2026), 176 (28 Mar 2027), 324 (23 Aug 2027), 472 (18 Jan 2028) … · every 148 days · from day 28 of the first batch
 
@@ -466,7 +466,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.the-club.andersen.door3` — La princesa y el guisante
 - `p.the-club.andersen.door4` — Pinocho
 - `p.the-club.andersen.door5` — Hansel y Gretel
-- `p.the-club.andersen.fact` — Hans Christian Andersen inventó cada uno de estos cuentos. La Cenicienta y Blancanieves son cuentos populares antiguos que otros pusieron por escrito.
+- `p.the-club.andersen.fact` — Hans Christian Andersen escribió cada uno de estos cuentos. La Cenicienta y Blancanieves son cuentos populares antiguos que otros pusieron por escrito.
 
 #### 30/148 · `roman-emperors` · day 30 (2 Nov 2026), 178 (30 Mar 2027), 326 (25 Aug 2027), 474 (20 Jan 2028) … · every 148 days · from day 30 of the first batch
 
@@ -530,7 +530,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.the-club.high-capitals.door3` — La Paz
 - `p.the-club.high-capitals.door4` — Nairobi
 - `p.the-club.high-capitals.door5` — Santiago
-- `p.the-club.high-capitals.fact` — Todas están a más de 2000 metros sobre el nivel del mar. La Paz, a unos 3600 metros, es la capital más alta del mundo.
+- `p.the-club.high-capitals.fact` — Todas están a más de 2000 metros sobre el nivel del mar. La Paz, a unos 3600 metros, es la sede de gobierno más alta del mundo.
 
 #### 34/148 · `no-bones` · day 34 (6 Nov 2026), 182 (3 Apr 2027), 330 (29 Aug 2027), 478 (24 Jan 2028) … · every 148 days · from day 34 of the first batch
 
@@ -546,7 +546,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.the-club.no-bones.door3` — Raya
 - `p.the-club.no-bones.door4` — Caballito de mar
 - `p.the-club.no-bones.door5` — Langosta
-- `p.the-club.no-bones.fact` — Ninguno tiene un solo hueso. El esqueleto de un tiburón es de cartílago, el material blando y firme de tus orejas y tu nariz.
+- `p.the-club.no-bones.fact` — Ninguno tiene un solo hueso. El esqueleto de un tiburón es de cartílago, el material firme y flexible de tus orejas y tu nariz.
 
 #### 35/148 · `monarchies` · day 35 (7 Nov 2026), 183 (4 Apr 2027), 331 (30 Aug 2027), 479 (25 Jan 2028) … · every 148 days · second batch
 
@@ -562,7 +562,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.the-club.monarchies.door3` — Marruecos
 - `p.the-club.monarchies.door4` — Francia
 - `p.the-club.monarchies.door5` — Países Bajos
-- `p.the-club.monarchies.fact` — En cada uno, el jefe del Estado es un rey, una reina o un emperador. Los emperadores de Japón forman la línea real más antigua que sigue en el trono.
+- `p.the-club.monarchies.fact` — En cada uno, el jefe del Estado es un rey, una reina o un emperador. Los emperadores de Japón forman la dinastía más antigua que sigue en el trono.
 
 #### 36/148 · `berries` · day 36 (8 Nov 2026), 184 (5 Apr 2027), 332 (31 Aug 2027), 480 (26 Jan 2028) … · every 148 days · second batch
 
@@ -578,7 +578,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.the-club.berries.door3` — Arándano
 - `p.the-club.berries.door4` — Cereza
 - `p.the-club.berries.door5` — Aguacate
-- `p.the-club.berries.fact` — Para un botánico, un plátano es una baya y una fresa no. Una baya de verdad nace de una sola flor y guarda las semillas en la pulpa.
+- `p.the-club.berries.fact` — Para un botánico, un plátano es una baya y una fresa no. Una baya de verdad nace de un solo ovario de una flor y guarda las semillas en la pulpa.
 
 #### 37/148 · `africa` · day 37 (9 Nov 2026), 185 (6 Apr 2027), 333 (1 Sep 2027), 481 (27 Jan 2028) … · every 148 days · second batch
 
@@ -639,7 +639,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.the-club.named-countries.out2` — Ecuador
 - `p.the-club.named-countries.door1` — Arabia Saudita
 - `p.the-club.named-countries.door2` — Costa Rica
-- `p.the-club.named-countries.door3` — Mauricio
+- `p.the-club.named-countries.door3` — Isla Mauricio
 - `p.the-club.named-countries.door4` — Brasil
 - `p.the-club.named-countries.door5` — Islandia
 - `p.the-club.named-countries.fact` — Cada uno lleva el nombre de una persona: Colombia, el de Colón; Bolivia, el de Simón Bolívar; Filipinas, el del rey Felipe II de España.
@@ -647,7 +647,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 #### 41/148 · `penguins` · day 41 (13 Nov 2026), 189 (10 Apr 2027), 337 (5 Sep 2027), 485 (31 Jan 2028) … · every 148 days · second batch
 
 - `p.the-club.penguins.sign` — Allí viven pingüinos salvajes
-- `p.the-club.penguins.stamp` — Dónde viven los pingüinos
+- `p.the-club.penguins.stamp` — Donde viven los pingüinos
 - `p.the-club.penguins.in1` — Antártida
 - `p.the-club.penguins.in2` — Nueva Zelanda
 - `p.the-club.penguins.in3` — Sudáfrica
@@ -706,7 +706,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.the-club.months.door3` — Septiembre
 - `p.the-club.months.door4` — Noviembre
 - `p.the-club.months.door5` — Diciembre
-- `p.the-club.months.fact` — Cada uno tiene 31 días. Julio y agosto los tienen los dos: uno se llama así por Julio César y el siguiente, por Augusto.
+- `p.the-club.months.fact` — Cada uno tiene 31 días. También julio y agosto, que van seguidos: uno se llama así por Julio César y el otro, por Augusto.
 
 #### 45/148 · `former-capitals` · day 45 (17 Nov 2026), 193 (14 Apr 2027), 341 (9 Sep 2027), 489 (4 Feb 2028) … · every 148 days · second batch
 
@@ -744,7 +744,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 - `p.the-club.equator.sign` — El ecuador pasa por ellos
 - `p.the-club.equator.stamp` — En el ecuador
-- `p.the-club.equator.in1` — Ecuador
+- `p.the-club.equator.in1` — Somalia
 - `p.the-club.equator.in2` — Kenia
 - `p.the-club.equator.in3` — Indonesia
 - `p.the-club.equator.out1` — Perú
@@ -754,12 +754,12 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.the-club.equator.door3` — Uganda
 - `p.the-club.equator.door4` — Malasia
 - `p.the-club.equator.door5` — Colombia
-- `p.the-club.equator.fact` — El ecuador cruza todos estos países. Hasta Ecuador se llama así por esa línea.
+- `p.the-club.equator.fact` — El ecuador cruza todos estos países. También cruza Ecuador, que se llama así por esa línea.
 
 #### 48/148 · `climacteric` · day 48 (20 Nov 2026), 196 (17 Apr 2027), 344 (12 Sep 2027), 492 (7 Feb 2028) … · every 148 days · second batch
 
 - `p.the-club.climacteric.sign` — Maduran después de la cosecha
-- `p.the-club.climacteric.stamp` — Maduran después
+- `p.the-club.climacteric.stamp` — Maduran tras la cosecha
 - `p.the-club.climacteric.in1` — Plátano
 - `p.the-club.climacteric.in2` — Aguacate
 - `p.the-club.climacteric.in3` — Mango
@@ -834,18 +834,18 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.the-club.shakespeare.door3` — La tempestad
 - `p.the-club.shakespeare.door4` — Los miserables
 - `p.the-club.shakespeare.door5` — Noche de Reyes
-- `p.the-club.shakespeare.fact` — William Shakespeare escribió todas ellas. En total escribió, o coescribió, unas 39 obras de teatro.
+- `p.the-club.shakespeare.fact` — William Shakespeare las escribió todas. En total escribió, o coescribió, unas 39 obras de teatro.
 
 #### 53/148 · `dinosaurs` · day 53 (25 Nov 2026), 201 (22 Apr 2027), 349 (17 Sep 2027), 497 (12 Feb 2028) … · every 148 days · second batch
 
 - `p.the-club.dinosaurs.sign` — Eran dinosaurios
 - `p.the-club.dinosaurs.stamp` — Dinosaurios
 - `p.the-club.dinosaurs.in1` — T. rex
-- `p.the-club.dinosaurs.in2` — Triceratops
+- `p.the-club.dinosaurs.in2` — Tricerátops
 - `p.the-club.dinosaurs.in3` — Espinosaurio
 - `p.the-club.dinosaurs.out1` — Mosasaurio
 - `p.the-club.dinosaurs.out2` — Pterodáctilo
-- `p.the-club.dinosaurs.door1` — Velociraptor
+- `p.the-club.dinosaurs.door1` — Velocirraptor
 - `p.the-club.dinosaurs.door2` — Plesiosaurio
 - `p.the-club.dinosaurs.door3` — Diplodocus
 - `p.the-club.dinosaurs.door4` — Dimetrodon
@@ -962,7 +962,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.the-club.island-countries.door3` — Nueva Zelanda
 - `p.the-club.island-countries.door4` — Grecia
 - `p.the-club.island-countries.door5` — Cuba
-- `p.the-club.island-countries.fact` — Todos ocupan principalmente islas. Indonesia es el país insular más grande y más poblado de todos.
+- `p.the-club.island-countries.fact` — El territorio de cada uno está sobre todo en islas. Indonesia es el país insular más grande y más poblado de todos.
 
 #### 61/148 · `panthera` · day 61 (3 Dec 2026), 209 (30 Apr 2027), 357 (25 Sep 2027), 505 (20 Feb 2028) … · every 148 days · second batch
 
@@ -1035,7 +1035,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.the-club.michelangelo.in1` — David
 - `p.the-club.michelangelo.in2` — La Piedad
 - `p.the-club.michelangelo.in3` — La creación de Adán
-- `p.the-club.michelangelo.out1` — La Gioconda
+- `p.the-club.michelangelo.out1` — La Mona Lisa
 - `p.the-club.michelangelo.out2` — El pensador
 - `p.the-club.michelangelo.door1` — El Juicio Final
 - `p.the-club.michelangelo.door2` — La escuela de Atenas
@@ -1122,7 +1122,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.the-club.danube.door3` — Rumanía
 - `p.the-club.danube.door4` — Italia
 - `p.the-club.danube.door5` — Eslovaquia
-- `p.the-club.danube.fact` — El Danubio atraviesa o bordea diez países. Partes de la República Checa, Polonia, Suiza e Italia solo desaguan en él.
+- `p.the-club.danube.fact` — El Danubio atraviesa o bordea diez países. De la República Checa, Polonia, Suiza e Italia solo recibe agua de algunas zonas.
 
 #### 71/148 · `japan-martial` · day 71 (13 Dec 2026), 219 (10 May 2027), 367 (5 Oct 2027), 515 (1 Mar 2028) … · every 148 days · second batch
 
@@ -1154,7 +1154,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.the-club.mosquitoes.door3` — Fiebre del Nilo Occidental
 - `p.the-club.mosquitoes.door4` — Enfermedad de Lyme
 - `p.the-club.mosquitoes.door5` — Tuberculosis
-- `p.the-club.mosquitoes.fact` — Los mosquitos transmiten cada una de ellas. A la enfermedad de Lyme la transmiten las garrapatas, y las mordeduras y arañazos de perros causan el 99 % de los casos de rabia en personas.
+- `p.the-club.mosquitoes.fact` — Todas las transmiten los mosquitos. La enfermedad de Lyme la transmiten las garrapatas, y las mordeduras y arañazos de perros causan el 99 % de los casos de rabia en personas.
 
 #### 73/148 · `dog-family` · day 73 (15 Dec 2026), 221 (12 May 2027), 369 (7 Oct 2027), 517 (3 Mar 2028) … · every 148 days · second batch
 
@@ -1202,7 +1202,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.the-club.caffeine.door3` — Guaraná
 - `p.the-club.caffeine.door4` — Algarroba
 - `p.the-club.caffeine.door5` — Nuez de cola
-- `p.the-club.caffeine.fact` — Todos contienen cafeína de forma natural. El té rooibos, de Sudáfrica, no tiene nada: no se hace con hojas de té.
+- `p.the-club.caffeine.fact` — Todos contienen cafeína de forma natural. El té rooibos, de Sudáfrica, no la tiene: no se hace con hojas de té.
 
 #### 76/148 · `southern-capitals` · day 76 (18 Dec 2026), 224 (15 May 2027), 372 (10 Oct 2027), 520 (6 Mar 2028) … · every 148 days · second batch
 
@@ -1250,7 +1250,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.the-club.si-units.door3` — Amperio
 - `p.the-club.si-units.door4` — Vatio
 - `p.the-club.si-units.door5` — Hora
-- `p.the-club.si-units.fact` — Son unidades básicas del SI. Hay siete, y de ellas se definen las unidades derivadas del SI. El kilogramo es una; el gramo no.
+- `p.the-club.si-units.fact` — Son unidades básicas del SI. Hay siete, y con ellas se definen las unidades derivadas del SI. El kilogramo es una; el gramo no.
 
 #### 79/148 · `real-fish` · day 79 (21 Dec 2026), 227 (18 May 2027), 375 (13 Oct 2027), 523 (9 Mar 2028) … · every 148 days · second batch
 
@@ -1522,7 +1522,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.the-club.igneous.door3` — Andesita
 - `p.the-club.igneous.door4` — Pizarra
 - `p.the-club.igneous.door5` — Tiza
-- `p.the-club.igneous.fact` — Las rocas ígneas se forman cuando la roca fundida se enfría y se endurece. El mármol y la pizarra son metamórficas; la arenisca, la caliza y la tiza, sedimentarias.
+- `p.the-club.igneous.fact` — Las rocas ígneas se forman cuando la roca fundida se enfría y se endurece. El mármol y la pizarra son rocas metamórficas; la arenisca, la caliza y la tiza, sedimentarias.
 
 #### 96/148 · `med-islands` · day 96 (7 Jan 2027), 244 (4 Jun 2027), 392 (30 Oct 2027), 540 (26 Mar 2028) … · every 148 days · second batch
 
@@ -1581,12 +1581,12 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.the-club.palms.in3` — Açaí
 - `p.the-club.palms.out1` — Plátano
 - `p.the-club.palms.out2` — Piña
-- `p.the-club.palms.door1` — Aceite de palma
+- `p.the-club.palms.door1` — Ratán
 - `p.the-club.palms.door2` — Mango
 - `p.the-club.palms.door3` — Nuez de betel
 - `p.the-club.palms.door4` — Aceituna
 - `p.the-club.palms.door5` — Papaya
-- `p.the-club.palms.fact` — Los cocos, los dátiles, el açaí, el aceite de palma y la nuez de betel vienen de palmeras. La planta del plátano no es una palmera: es una hierba gigante.
+- `p.the-club.palms.fact` — Los cocos, los dátiles, el açaí, el ratán y la nuez de betel vienen de palmeras. La planta del plátano no es una palmera: es una hierba gigante.
 
 #### 100/148 · `mughals` · day 100 (11 Jan 2027), 248 (8 Jun 2027), 396 (3 Nov 2027), 544 (30 Mar 2028) … · every 148 days · second batch
 
@@ -1608,7 +1608,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 - `p.the-club.energy-units.sign` — Unidades de energía
 - `p.the-club.energy-units.stamp` — Energía
-- `p.the-club.energy-units.in1` — Julio
+- `p.the-club.energy-units.in1` — Julio (joule)
 - `p.the-club.energy-units.in2` — Caloría
 - `p.the-club.energy-units.in3` — Kilovatio hora
 - `p.the-club.energy-units.out1` — Vatio
@@ -1624,17 +1624,17 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 - `p.the-club.bears.sign` — Son osos
 - `p.the-club.bears.stamp` — Osos
-- `p.the-club.bears.in1` — Oso grizzly
+- `p.the-club.bears.in1` — Grizzly
 - `p.the-club.bears.in2` — Oso polar
-- `p.the-club.bears.in3` — Oso malayo
+- `p.the-club.bears.in3` — Panda gigante
 - `p.the-club.bears.out1` — Koala
 - `p.the-club.bears.out2` — Panda rojo
-- `p.the-club.bears.door1` — Panda gigante
+- `p.the-club.bears.door1` — Oso malayo
 - `p.the-club.bears.door2` — Oso de agua
 - `p.the-club.bears.door3` — Oso de anteojos
 - `p.the-club.bears.door4` — Glotón
 - `p.the-club.bears.door5` — Oso bezudo
-- `p.the-club.bears.fact` — Todos son osos, y el panda gigante también. El koala es un marsupial, y ni el panda rojo ni el diminuto oso de agua son osos.
+- `p.the-club.bears.fact` — Todos son osos, incluido el panda gigante. El koala es un marsupial, y ni el panda rojo ni el diminuto oso de agua son osos.
 
 #### 103/148 · `brass` · day 103 (14 Jan 2027), 251 (11 Jun 2027), 399 (6 Nov 2027), 547 (2 Apr 2028) … · every 148 days · second batch
 
@@ -1649,7 +1649,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.the-club.brass.door2` — Clarinete
 - `p.the-club.brass.door3` — Bombardino
 - `p.the-club.brass.door4` — Oboe
-- `p.the-club.brass.door5` — Corneta
+- `p.the-club.brass.door5` — Cornetín
 - `p.the-club.brass.fact` — Son instrumentos de viento metal. El saxofón es de metal, pero se toca con una lengüeta, así que cuenta como instrumento de viento madera.
 
 #### 104/148 · `french-official` · day 104 (15 Jan 2027), 252 (12 Jun 2027), 400 (7 Nov 2027), 548 (3 Apr 2028) … · every 148 days · second batch
@@ -1698,7 +1698,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.the-club.horse-family.door3` — Tapir
 - `p.the-club.horse-family.door4` — Onagro
 - `p.the-club.horse-family.door5` — Antílope
-- `p.the-club.horse-family.fact` — Los caballos, los burros y las cebras forman una sola familia. La cuaga era una especie de cebra, y el onagro es un asno salvaje de Asia.
+- `p.the-club.horse-family.fact` — Los caballos, los burros y las cebras forman una sola familia. La cuaga era un tipo de cebra, y el onagro es un asno salvaje de Asia.
 
 #### 107/148 · `soviet-leaders` · day 107 (18 Jan 2027), 255 (15 Jun 2027), 403 (10 Nov 2027), 551 (6 Apr 2028) … · every 148 days · second batch
 
@@ -1728,7 +1728,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.the-club.decathlon.door1` — Salto con pértiga
 - `p.the-club.decathlon.door2` — Lanzamiento de martillo
 - `p.the-club.decathlon.door3` — Lanzamiento de jabalina
-- `p.the-club.decathlon.door4` — Carrera de obstáculos
+- `p.the-club.decathlon.door4` — 3000 metros obstáculos
 - `p.the-club.decathlon.door5` — Salto de altura
 - `p.the-club.decathlon.fact` — El decatlón tiene diez pruebas repartidas en dos días, desde los 100 metros hasta los 1500 metros.
 
@@ -1794,7 +1794,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.the-club.insect-made.door3` — Propóleo
 - `p.the-club.insect-made.door4` — Ámbar
 - `p.the-club.insect-made.door5` — Jalea real
-- `p.the-club.insect-made.fact` — Los insectos hacen todos ellos: abejas, gusanos de seda y cochinillas de la laca. Las perlas vienen de los moluscos y la lana, de las ovejas.
+- `p.the-club.insect-made.fact` — Todos los hacen insectos: abejas, gusanos de seda y cochinillas de la laca. Las perlas vienen de los moluscos y la lana, de las ovejas.
 
 #### 113/148 · `new-wonders` · day 113 (24 Jan 2027), 261 (21 Jun 2027), 409 (16 Nov 2027), 557 (12 Apr 2028) … · every 148 days · second batch
 
@@ -1897,16 +1897,16 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.the-club.soy.sign` — Hechos con soja
 - `p.the-club.soy.stamp` — Alimentos de soja
 - `p.the-club.soy.in1` — Tofu
-- `p.the-club.soy.in2` — Salsa de soja
+- `p.the-club.soy.in2` — Edamame
 - `p.the-club.soy.in3` — Miso
 - `p.the-club.soy.out1` — Hummus
 - `p.the-club.soy.out2` — Mantequilla de cacahuete
 - `p.the-club.soy.door1` — Tempeh
 - `p.the-club.soy.door2` — Polenta
-- `p.the-club.soy.door3` — Edamame
+- `p.the-club.soy.door3` — Tamari
 - `p.the-club.soy.door4` — Cuscús
 - `p.the-club.soy.door5` — Natto
-- `p.the-club.soy.fact` — El tofu, el tempeh, el miso y el natto empiezan siendo granos de soja. El hummus se hace con garbanzos y la polenta, con harina de maíz.
+- `p.the-club.soy.fact` — El tofu, el tempeh, el miso, el natto y el tamari empiezan siendo granos de soja. El hummus se hace con garbanzos y la polenta, con harina de maíz.
 
 #### 120/148 · `hindi-words` · day 120 (31 Jan 2027), 268 (28 Jun 2027), 416 (23 Nov 2027), 564 (19 Apr 2028) … · every 148 days · second batch
 
@@ -1969,7 +1969,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.the-club.divided-islands.door2` — Sri Lanka
 - `p.the-club.divided-islands.door3` — Tierra del Fuego
 - `p.the-club.divided-islands.door4` — Sicilia
-- `p.the-club.divided-islands.door5` — San Martín
+- `p.the-club.divided-islands.door5` — Isla de San Martín
 - `p.the-club.divided-islands.fact` — Cada isla la comparten dos o más países. Borneo se reparte entre tres: Indonesia, Malasia y Brunéi.
 
 #### 124/148 · `verdi` · day 124 (4 Feb 2027), 272 (2 Jul 2027), 420 (27 Nov 2027), 568 (23 Apr 2028) … · every 148 days · second batch
@@ -1986,7 +1986,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.the-club.verdi.door3` — Nabucco
 - `p.the-club.verdi.door4` — La flauta mágica
 - `p.the-club.verdi.door5` — Falstaff
-- `p.the-club.verdi.fact` — Giuseppe Verdi escribió todas ellas. Tosca y La bohème son de Puccini, y Carmen, de Bizet.
+- `p.the-club.verdi.fact` — Giuseppe Verdi las compuso todas. Tosca y La bohème son de Puccini, y Carmen, de Bizet.
 
 #### 125/148 · `bacteria` · day 125 (5 Feb 2027), 273 (3 Jul 2027), 421 (28 Nov 2027), 569 (24 Apr 2028) … · every 148 days · second batch
 
@@ -2002,7 +2002,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.the-club.bacteria.door3` — Lepra
 - `p.the-club.bacteria.door4` — Rabia
 - `p.the-club.bacteria.door5` — Fiebre tifoidea
-- `p.the-club.bacteria.fact` — Las bacterias causan cada una de ellas. La gripe y el sarampión vienen de virus, y la malaria, de un parásito.
+- `p.the-club.bacteria.fact` — Todas las causan bacterias. La gripe y el sarampión se deben a virus, y la malaria, a un parásito.
 
 #### 126/148 · `camel-family` · day 126 (6 Feb 2027), 274 (4 Jul 2027), 422 (29 Nov 2027), 570 (25 Apr 2028) … · every 148 days · second batch
 
@@ -2082,7 +2082,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.the-club.chinese-dynasties.door3` — Song
 - `p.the-club.chinese-dynasties.door4` — Abasí
 - `p.the-club.chinese-dynasties.door5` — Yuan
-- `p.the-club.chinese-dynasties.fact` — Cada una es una dinastía china: los Ming gobernaron de 1368 a 1644, y después los Qing, la última de China. Joseon gobernó Corea.
+- `p.the-club.chinese-dynasties.fact` — Cada una es una dinastía china: los Ming gobernaron de 1368 a 1644, y después los Qing, los últimos de China. Joseon gobernó Corea.
 
 #### 131/148 · `austen` · day 131 (11 Feb 2027), 279 (9 Jul 2027), 427 (4 Dec 2027), 575 (30 Apr 2028) … · every 148 days · second batch
 
@@ -2098,7 +2098,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.the-club.austen.door3` — Mansfield Park
 - `p.the-club.austen.door4` — Mujercitas
 - `p.the-club.austen.door5` — La abadía de Northanger
-- `p.the-club.austen.fact` — Jane Austen escribió seis novelas, y estas están entre ellas. Jane Eyre y Cumbres borrascosas son de las hermanas Brontë.
+- `p.the-club.austen.fact` — Jane Austen escribió seis novelas, y son estas seis. Jane Eyre y Cumbres borrascosas son de las hermanas Brontë.
 
 #### 132/148 · `simple-machines` · day 132 (12 Feb 2027), 280 (10 Jul 2027), 428 (5 Dec 2027), 576 (1 May 2028) … · every 148 days · second batch
 
@@ -2130,7 +2130,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.the-club.fungi.door3` — Rebozuelo
 - `p.the-club.fungi.door4` — Nori
 - `p.the-club.fungi.door5` — Penicillium
-- `p.the-club.fungi.fact` — Todos son hongos, igual que los mohos. Las algas marinas y el nori son algas, y la espirulina se hace con cianobacterias.
+- `p.the-club.fungi.fact` — Todos son hongos, igual que los mohos. Las algas, como el nori, no son hongos, y la espirulina se hace con cianobacterias.
 
 #### 134/148 · `bones` · day 134 (14 Feb 2027), 282 (12 Jul 2027), 430 (7 Dec 2027), 578 (3 May 2028) … · every 148 days · second batch
 
@@ -2146,7 +2146,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.the-club.bones.door3` — Estribo
 - `p.the-club.bones.door4` — Córnea
 - `p.the-club.bones.door5` — Vértebra
-- `p.the-club.bones.fact` — Todos son huesos, entre los 206 de un esqueleto adulto. El estribo, en lo más hondo del oído, es uno de ellos.
+- `p.the-club.bones.fact` — Todos son huesos, de los 206 que tiene un adulto. El estribo, en lo más hondo del oído, es uno de ellos.
 
 #### 135/148 · `deserts` · day 135 (15 Feb 2027), 283 (13 Jul 2027), 431 (8 Dec 2027), 579 (4 May 2028) … · every 148 days · second batch
 
@@ -2155,7 +2155,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.the-club.deserts.in1` — Sahara
 - `p.the-club.deserts.in2` — Gobi
 - `p.the-club.deserts.in3` — Atacama
-- `p.the-club.deserts.out1` — Amazonas
+- `p.the-club.deserts.out1` — Amazonia
 - `p.the-club.deserts.out2` — Serengueti
 - `p.the-club.deserts.door1` — Namib
 - `p.the-club.deserts.door2` — Borneo
@@ -2178,7 +2178,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.the-club.snakes.door3` — Mamba negra
 - `p.the-club.snakes.door4` — Dragón de Komodo
 - `p.the-club.snakes.door5` — Víbora
-- `p.the-club.snakes.fact` — Todos son serpientes. El lución es un lagarto sin patas, y la cecilia, un anfibio.
+- `p.the-club.snakes.fact` — Todas son serpientes. El lución es un lagarto sin patas, y la cecilia, un anfibio.
 
 #### 137/148 · `grimm` · day 137 (17 Feb 2027), 285 (15 Jul 2027), 433 (10 Dec 2027), 581 (6 May 2028) … · every 148 days · second batch
 
@@ -2194,7 +2194,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.the-club.grimm.door3` — El príncipe rana
 - `p.the-club.grimm.door4` — Aladino
 - `p.the-club.grimm.door5` — Peter Pan
-- `p.the-club.grimm.fact` — Jacob y Wilhelm Grimm recopilaron todos ellos. La Sirenita y El patito feo son de Hans Christian Andersen.
+- `p.the-club.grimm.fact` — Jacob y Wilhelm Grimm recopilaron todos estos cuentos. La Sirenita y El patito feo son de Hans Christian Andersen.
 
 #### 138/148 · `own-right` · day 138 (18 Feb 2027), 286 (16 Jul 2027), 434 (11 Dec 2027), 582 (7 May 2028) … · every 148 days · second batch
 
@@ -2206,7 +2206,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.the-club.own-right.out1` — María Antonieta
 - `p.the-club.own-right.out2` — Ana Bolena
 - `p.the-club.own-right.door1` — Isabel de Castilla
-- `p.the-club.own-right.door2` — Josefina
+- `p.the-club.own-right.door2` — Josefina Bonaparte
 - `p.the-club.own-right.door3` — María I de Inglaterra
 - `p.the-club.own-right.door4` — Catalina de Aragón
 - `p.the-club.own-right.door5` — Cleopatra
@@ -2296,7 +2296,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 - `p.the-club.louvre.sign` — En el Louvre
 - `p.the-club.louvre.stamp` — El Louvre
-- `p.the-club.louvre.in1` — La Gioconda
+- `p.the-club.louvre.in1` — La Mona Lisa
 - `p.the-club.louvre.in2` — Venus de Milo
 - `p.the-club.louvre.in3` — Victoria de Samotracia
 - `p.the-club.louvre.out1` — La noche estrellada

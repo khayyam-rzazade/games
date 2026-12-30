@@ -64,7 +64,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 
 #### 8/148 · `mushroom` · day 8 (11 Oct 2026), 156 (8 Mar 2027), 304 (3 Aug 2027), 452 (29 Dec 2027) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
-- `p.long-lost-cousin.mushroom.fact` — Fungi are closer to animals than to plants. A mushroom is your distant cousin, not the oak's.
+- `p.long-lost-cousin.mushroom.fact` — Fungi are closer to animals than to plants. A mushroom is a closer cousin to you than to an oak.
   ↳ Animals and plants of this puzzle: mushroom, human, moss, oak (their words are listed once, below).
 
 #### 9/148 · `bat` · day 9 (12 Oct 2026), 157 (9 Mar 2027), 305 (4 Aug 2027), 453 (30 Dec 2027) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
@@ -109,7 +109,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 
 #### 17/148 · `triceratops` · day 17 (20 Oct 2026), 165 (17 Mar 2027), 313 (12 Aug 2027), 461 (7 Jan 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
-- `p.long-lost-cousin.triceratops.fact` — Triceratops was a dinosaur, and birds are living dinosaurs. Turtles are reptiles from another branch, and the rhino's horn is a look-alike.
+- `p.long-lost-cousin.triceratops.fact` — Triceratops was a dinosaur, and birds are living dinosaurs. Turtles are reptiles from another branch, and the rhino only looks similar.
   ↳ Animals and plants of this puzzle: triceratops, turtle, chicken, rhino (their words are listed once, below).
 
 #### 18/148 · `seal` · day 18 (21 Oct 2026), 166 (18 Mar 2027), 314 (13 Aug 2027), 462 (8 Jan 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
@@ -189,7 +189,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 
 #### 33/148 · `flea` · day 33 (5 Nov 2026), 181 (2 Apr 2027), 329 (28 Aug 2027), 477 (23 Jan 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
-- `p.long-lost-cousin.flea.fact` — Fleas are closer to flies than to lice. Butterflies are next: like fleas and flies, they go through a pupa. Lice do not.
+- `p.long-lost-cousin.flea.fact` — Fleas are closer to flies than to lice. Butterflies are next: like fleas and flies, they have a pupa stage. Lice do not.
   ↳ Animals and plants of this puzzle: flea, butterfly, louse, housefly (their words are listed once, below).
 
 #### 34/148 · `pangolin` · day 34 (6 Nov 2026), 182 (3 Apr 2027), 330 (29 Aug 2027), 478 (24 Jan 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
@@ -199,7 +199,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 
 #### 35/148 · `barnacle` · day 35 (7 Nov 2026), 183 (4 Apr 2027), 331 (30 Aug 2027), 479 (25 Jan 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
-- `p.long-lost-cousin.barnacle.fact` — Barnacles look like shellfish, but they are crustaceans, relatives of crabs. Spiders are other arthropods, and mussels are molluscs.
+- `p.long-lost-cousin.barnacle.fact` — Barnacles look like shellfish, but they are crustaceans, relatives of crabs. Spiders are more distant relatives, and mussels are molluscs.
   ↳ Animals and plants of this puzzle: barnacle, spider, crab, mussel (their words are listed once, below).
 
 #### 36/148 · `kiwi` · day 36 (8 Nov 2026), 184 (5 Apr 2027), 332 (31 Aug 2027), 480 (26 Jan 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
@@ -209,7 +209,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 
 #### 37/148 · `snake` · day 37 (9 Nov 2026), 185 (6 Apr 2027), 333 (1 Sep 2027), 481 (27 Jan 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
-- `p.long-lost-cousin.snake.fact` — Snakes belong to the same order as lizards. A snake is, in effect, a highly modified lizard.
+- `p.long-lost-cousin.snake.fact` — Snakes belong to the same order as lizards. A snake is really a lizard that has changed a lot.
   ↳ Animals and plants of this puzzle: snake, iguana, eel, earthworm (their words are listed once, below).
 
 #### 38/148 · `deer` · day 38 (10 Nov 2026), 186 (7 Apr 2027), 334 (2 Sep 2027), 482 (28 Jan 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
@@ -224,7 +224,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 
 #### 40/148 · `otter` · day 40 (12 Nov 2026), 188 (9 Apr 2027), 336 (4 Sep 2027), 484 (30 Jan 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
-- `p.long-lost-cousin.otter.fact` — Otters are members of the weasel family. Seals are other carnivores, and beavers are rodents.
+- `p.long-lost-cousin.otter.fact` — Otters are members of the weasel family. Seals are carnivores too, but beavers are rodents.
   ↳ Animals and plants of this puzzle: otter, seal, weasel, beaver (their words are listed once, below).
 
 #### 41/148 · `stegosaurus` · day 41 (13 Nov 2026), 189 (10 Apr 2027), 337 (5 Sep 2027), 485 (31 Jan 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
@@ -244,12 +244,12 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 
 #### 44/148 · `swallow` · day 44 (16 Nov 2026), 192 (13 Apr 2027), 340 (8 Sep 2027), 488 (3 Feb 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
-- `p.long-lost-cousin.swallow.fact` — Swallows are songbirds, like sparrows, and parrots are the songbirds' closest relatives. Swifts only look like swallows.
+- `p.long-lost-cousin.swallow.fact` — Swallows are songbirds, like sparrows. Parrots are close relatives of the songbirds. Swifts only look like swallows.
   ↳ Animals and plants of this puzzle: swallow, sparrow, parrot, swift (their words are listed once, below).
 
 #### 45/148 · `tomato` · day 45 (17 Nov 2026), 193 (14 Apr 2027), 341 (9 Sep 2027), 489 (4 Feb 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
-- `p.long-lost-cousin.tomato.fact` — Tomato and potato belong to the same genus. Chili peppers are in the same family, the nightshades. Mushrooms are not plants at all.
+- `p.long-lost-cousin.tomato.fact` — Tomatoes and potatoes belong to the same genus. Chilli peppers are in the same family, the nightshades. Mushrooms are not plants at all.
   ↳ Animals and plants of this puzzle: tomato, potato, mushroom, chili (their words are listed once, below).
 
 #### 46/148 · `guinea_pig` · day 46 (18 Nov 2026), 194 (15 Apr 2027), 342 (10 Sep 2027), 490 (5 Feb 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
@@ -309,7 +309,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 
 #### 57/148 · `armadillo` · day 57 (29 Nov 2026), 205 (26 Apr 2027), 353 (21 Sep 2027), 501 (16 Feb 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
-- `p.long-lost-cousin.armadillo.fact` — Armadillos belong with sloths and anteaters. The pangolin wears armour too, but it belongs with cats and other carnivores.
+- `p.long-lost-cousin.armadillo.fact` — Armadillos belong with sloths and anteaters. The pangolin wears armour too, but it is closer to cats and other carnivores.
   ↳ Animals and plants of this puzzle: armadillo, cat, sloth, pangolin (their words are listed once, below).
 
 #### 58/148 · `woodlouse` · day 58 (30 Nov 2026), 206 (27 Apr 2027), 354 (22 Sep 2027), 502 (17 Feb 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
@@ -324,7 +324,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 
 #### 60/148 · `eel` · day 60 (2 Dec 2026), 208 (29 Apr 2027), 356 (24 Sep 2027), 504 (19 Feb 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
-- `p.long-lost-cousin.eel.fact` — Eels are bony fish, like salmon. Lampreys look like eels but are jawless fish from a far older branch. Even a frog is closer to an eel.
+- `p.long-lost-cousin.eel.fact` — Eels are bony fish, like salmon. Lampreys look like eels but are jawless fish from a far older branch. Even a frog is a closer relative.
   ↳ Animals and plants of this puzzle: eel, lamprey, salmon, frog (their words are listed once, below).
 
 #### 61/148 · `duck` · day 61 (3 Dec 2026), 209 (30 Apr 2027), 357 (25 Sep 2027), 505 (20 Feb 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
@@ -394,7 +394,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 
 #### 74/148 · `mouse` · day 74 (16 Dec 2026), 222 (13 May 2027), 370 (8 Oct 2027), 518 (4 Mar 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
-- `p.long-lost-cousin.mouse.fact` — Rodents and primates share a branch, so a mouse is closer to you than to a shrew. That shared ancestor lived about 90 million years ago.
+- `p.long-lost-cousin.mouse.fact` — Rodents and primates share a branch, so a mouse is closer to you than to a shrew. Your shared ancestor lived about 90 million years ago.
   ↳ Animals and plants of this puzzle: mouse, shrew, kangaroo, human (their words are listed once, below).
 
 #### 75/148 · `dodo` · day 75 (17 Dec 2026), 223 (14 May 2027), 371 (9 Oct 2027), 519 (5 Mar 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
@@ -404,12 +404,12 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 
 #### 76/148 · `elephant` · day 76 (18 Dec 2026), 224 (15 May 2027), 372 (10 Oct 2027), 520 (6 Mar 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
-- `p.long-lost-cousin.elephant.fact` — Mammoths were elephants, from the same family. Manatees come next: sea cows are close relatives of elephants. Hippos only look the part.
+- `p.long-lost-cousin.elephant.fact` — Mammoths were elephants, from the same family. Manatees come next: sea cows are close relatives of elephants. Hippos only look similar.
   ↳ Animals and plants of this puzzle: elephant, manatee, mammoth, hippo (their words are listed once, below).
 
 #### 77/148 · `pterodactyl` · day 77 (19 Dec 2026), 225 (16 May 2027), 373 (11 Oct 2027), 521 (7 Mar 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
-- `p.long-lost-cousin.pterodactyl.fact` — Pterosaurs were flying reptiles and the closest relatives of the dinosaurs, and birds are dinosaurs. Bats learned to fly separately.
+- `p.long-lost-cousin.pterodactyl.fact` — Pterodactyls were flying reptiles, close relatives of the dinosaurs, and birds are dinosaurs. Bats learned to fly separately.
   ↳ Animals and plants of this puzzle: pterodactyl, eagle, bat, crocodile (their words are listed once, below).
 
 #### 78/148 · `earthworm` · day 78 (20 Dec 2026), 226 (17 May 2027), 374 (12 Oct 2027), 522 (8 Mar 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
@@ -459,7 +459,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 
 #### 87/148 · `housefly` · day 87 (29 Dec 2026), 235 (26 May 2027), 383 (21 Oct 2027), 531 (17 Mar 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
-- `p.long-lost-cousin.housefly.fact` — Flies, butterflies and bees all go through a pupa, and bees branched off first. Despite its name, the dragonfly is not a fly, and it has no pupal stage.
+- `p.long-lost-cousin.housefly.fact` — Flies, butterflies and bees all have a pupa stage, and bees branched off first. Despite its name, the dragonfly is not a fly, and it has no pupa stage.
   ↳ Animals and plants of this puzzle: housefly, dragonfly, bee, butterfly (their words are listed once, below).
 
 #### 88/148 · `lobster` · day 88 (30 Dec 2026), 236 (27 May 2027), 384 (22 Oct 2027), 532 (18 Mar 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
@@ -474,17 +474,17 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 
 #### 90/148 · `pig` · day 90 (1 Jan 2027), 238 (29 May 2027), 386 (24 Oct 2027), 534 (20 Mar 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
-- `p.long-lost-cousin.pig.fact` — Pigs and hippos are both even-toed hoofed mammals. Horses have an odd number of toes, on the same big branch. Rabbits are on another one.
+- `p.long-lost-cousin.pig.fact` — Pigs and hippos are both even-toed hoofed mammals. Horses, with an odd number of toes, are on the same big branch. Rabbits are on another one.
   ↳ Animals and plants of this puzzle: pig, horse, rabbit, hippo (their words are listed once, below).
 
 #### 91/148 · `millipede` · day 91 (2 Jan 2027), 239 (30 May 2027), 387 (25 Oct 2027), 535 (21 Mar 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
-- `p.long-lost-cousin.millipede.fact` — Millipedes and centipedes are both myriapods. Woodlice are crustaceans, other arthropods. Earthworms are not arthropods at all.
+- `p.long-lost-cousin.millipede.fact` — Millipedes and centipedes are both myriapods. Woodlice are arthropods too, but crustaceans. Earthworms are not arthropods at all.
   ↳ Animals and plants of this puzzle: millipede, centipede, earthworm, woodlouse (their words are listed once, below).
 
 #### 92/148 · `mastodon` · day 92 (3 Jan 2027), 240 (31 May 2027), 388 (26 Oct 2027), 536 (22 Mar 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
-- `p.long-lost-cousin.mastodon.fact` — Mastodons and mammoths were both relatives of elephants. Hyraxes are small African cousins of elephants. Rhinos only look the part.
+- `p.long-lost-cousin.mastodon.fact` — Mastodons and mammoths were both relatives of elephants. Hyraxes are small African cousins of elephants. Rhinos only look similar.
   ↳ Animals and plants of this puzzle: mastodon, hyrax, rhino, mammoth (their words are listed once, below).
 
 #### 93/148 · `great_white` · day 93 (4 Jan 2027), 241 (1 Jun 2027), 389 (27 Oct 2027), 537 (23 Mar 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
@@ -499,7 +499,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 
 #### 95/148 · `chili` · day 95 (6 Jan 2027), 243 (3 Jun 2027), 391 (29 Oct 2027), 539 (25 Mar 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
-- `p.long-lost-cousin.chili.fact` — Chilis and tomatoes are both nightshades. Oaks are flowering plants too. Moss has no flowers at all.
+- `p.long-lost-cousin.chili.fact` — Chillies and tomatoes are both nightshades. Oaks are flowering plants too. Moss has no flowers at all.
   ↳ Animals and plants of this puzzle: chili, tomato, moss, oak (their words are listed once, below).
 
 #### 96/148 · `salamander` · day 96 (7 Jan 2027), 244 (4 Jun 2027), 392 (30 Oct 2027), 540 (26 Mar 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
@@ -519,12 +519,12 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 
 #### 99/148 · `moth` · day 99 (10 Jan 2027), 247 (7 Jun 2027), 395 (2 Nov 2027), 543 (29 Mar 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
-- `p.long-lost-cousin.moth.fact` — Moths and butterflies belong to the same order of insects. Flies also grow up through a pupa. Dragonflies are an older branch.
+- `p.long-lost-cousin.moth.fact` — Moths and butterflies belong to the same order of insects. Flies also have a pupa stage. Dragonflies are an older branch.
   ↳ Animals and plants of this puzzle: moth, dragonfly, housefly, butterfly (their words are listed once, below).
 
 #### 100/148 · `orangutan` · day 100 (11 Jan 2027), 248 (8 Jun 2027), 396 (3 Nov 2027), 544 (30 Mar 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
-- `p.long-lost-cousin.orangutan.fact` — Orangutans and humans are both great apes, with gorillas and chimps. Monkeys are primates but not apes. Sloths only share the life in trees.
+- `p.long-lost-cousin.orangutan.fact` — Orangutans and humans are both great apes, with gorillas and chimps. Monkeys are primates but not apes. Sloths just live in trees too.
   ↳ Animals and plants of this puzzle: orangutan, monkey, human, sloth (their words are listed once, below).
 
 #### 101/148 · `eagle` · day 101 (12 Jan 2027), 249 (9 Jun 2027), 397 (4 Nov 2027), 545 (31 Mar 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
@@ -539,7 +539,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 
 #### 103/148 · `dog` · day 103 (14 Jan 2027), 251 (11 Jun 2027), 399 (6 Nov 2027), 547 (2 Apr 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
-- `p.long-lost-cousin.dog.fact` — Seals are dog-like carnivores, so they are closer to the dog than a hyena is. Hyenas sit on the cat side, so the hyena and the cat tie.
+- `p.long-lost-cousin.dog.fact` — Seals are dog-like carnivores, so they are closer to the dog than a hyena is. Hyenas sit on the cat side, so hyenas and cats are equally far off.
   ↳ Animals and plants of this puzzle: dog, hyena, cat, seal (their words are listed once, below).
 
 #### 104/148 · `shrimp` · day 104 (15 Jan 2027), 252 (12 Jun 2027), 400 (7 Nov 2027), 548 (3 Apr 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
@@ -549,7 +549,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 
 #### 105/148 · `whale` · day 105 (16 Jan 2027), 253 (13 Jun 2027), 401 (8 Nov 2027), 549 (4 Apr 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
-- `p.long-lost-cousin.whale.fact` — Whales are even-toed hoofed mammals, like cows. Seals belong to the same big branch of mammals. Rabbits sit on the other one.
+- `p.long-lost-cousin.whale.fact` — Whales belong with the even-toed hoofed mammals, like cows. Seals belong to the same big branch of mammals. Rabbits sit on the other one.
   ↳ Animals and plants of this puzzle: whale, rabbit, cow, seal (their words are listed once, below).
 
 #### 106/148 · `parrot` · day 106 (17 Jan 2027), 254 (14 Jun 2027), 402 (9 Nov 2027), 550 (5 Apr 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
@@ -559,7 +559,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 
 #### 107/148 · `oak` · day 107 (18 Jan 2027), 255 (15 Jun 2027), 403 (10 Nov 2027), 551 (6 Apr 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
-- `p.long-lost-cousin.oak.fact` — Oak and potato are both flowering plants. Moss is a plant without flowers. Mushrooms are not plants at all.
+- `p.long-lost-cousin.oak.fact` — Oaks and potatoes are both flowering plants. Moss is a plant without flowers. Mushrooms are not plants at all.
   ↳ Animals and plants of this puzzle: oak, mushroom, potato, moss (their words are listed once, below).
 
 #### 108/148 · `beetle` · day 108 (19 Jan 2027), 256 (16 Jun 2027), 404 (11 Nov 2027), 552 (7 Apr 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
@@ -579,7 +579,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 
 #### 111/148 · `grasshopper` · day 111 (22 Jan 2027), 259 (19 Jun 2027), 407 (14 Nov 2027), 555 (10 Apr 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
-- `p.long-lost-cousin.grasshopper.fact` — Grasshoppers and cockroaches belong to the same branch of insects. Butterflies can fold their wings back too. Dragonflies cannot.
+- `p.long-lost-cousin.grasshopper.fact` — Grasshoppers and cockroaches belong to the same branch of insects. Like butterflies, they can fold their wings back. Dragonflies cannot.
   ↳ Animals and plants of this puzzle: grasshopper, dragonfly, cockroach, butterfly (their words are listed once, below).
 
 #### 112/148 · `stork` · day 112 (23 Jan 2027), 260 (20 Jun 2027), 408 (15 Nov 2027), 556 (11 Apr 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
@@ -594,12 +594,12 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 
 #### 114/148 · `llama` · day 114 (25 Jan 2027), 262 (22 Jun 2027), 410 (17 Nov 2027), 558 (13 Apr 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
-- `p.long-lost-cousin.llama.fact` — Whales are even-toed hoofed mammals, like llamas, so they are closer kin than horses, which are odd-toed. Kangaroos are marsupials.
+- `p.long-lost-cousin.llama.fact` — Whales belong with the even-toed hoofed mammals, like llamas, so they are closer kin than horses, which are odd-toed. Kangaroos are marsupials.
   ↳ Animals and plants of this puzzle: llama, kangaroo, whale, horse (their words are listed once, below).
 
 #### 115/148 · `spider` · day 115 (26 Jan 2027), 263 (23 Jun 2027), 411 (18 Nov 2027), 559 (14 Apr 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
-- `p.long-lost-cousin.spider.fact` — Spiders and scorpions are both arachnids. Insects such as ants belong inside the crustaceans, so the ant and the crab tie.
+- `p.long-lost-cousin.spider.fact` — Spiders and scorpions are both arachnids. Insects such as ants are a branch of the crustaceans, so ants and crabs are equally close.
   ↳ Animals and plants of this puzzle: spider, crab, ant, scorpion (their words are listed once, below).
 
 #### 116/148 · `starfish` · day 116 (27 Jan 2027), 264 (24 Jun 2027), 412 (19 Nov 2027), 560 (15 Apr 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
@@ -634,7 +634,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 
 #### 122/148 · `walrus` · day 122 (2 Feb 2027), 270 (30 Jun 2027), 418 (25 Nov 2027), 566 (21 Apr 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
-- `p.long-lost-cousin.walrus.fact` — The walrus belongs with seals and sea lions. Bears are dog-like carnivores too, so they are closer than manatees, which only look the part.
+- `p.long-lost-cousin.walrus.fact` — The walrus belongs with seals and sea lions. Bears are dog-like carnivores too, so they are closer than manatees, which only look similar.
   ↳ Animals and plants of this puzzle: walrus, manatee, bear, seal (their words are listed once, below).
 
 #### 123/148 · `lamprey` · day 123 (3 Feb 2027), 271 (1 Jul 2027), 419 (26 Nov 2027), 567 (22 Apr 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
@@ -644,7 +644,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 
 #### 124/148 · `moss` · day 124 (4 Feb 2027), 272 (2 Jul 2027), 420 (27 Nov 2027), 568 (23 Apr 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
-- `p.long-lost-cousin.moss.fact` — Moss and the apple tree are both plants. Mushrooms and humans are closer to each other than to any plant, so they tie.
+- `p.long-lost-cousin.moss.fact` — Moss and the apple tree are both plants. Mushrooms and humans are closer to each other than to any plant, so both are equally far off.
   ↳ Animals and plants of this puzzle: moss, apple, human, mushroom (their words are listed once, below).
 
 #### 125/148 · `dragonfly` · day 125 (5 Feb 2027), 273 (3 Jul 2027), 421 (28 Nov 2027), 569 (24 Apr 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
@@ -714,12 +714,12 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 
 #### 138/148 · `potato` · day 138 (18 Feb 2027), 286 (16 Jul 2027), 434 (11 Dec 2027), 582 (7 May 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
-- `p.long-lost-cousin.potato.fact` — Potatoes and chilis are both nightshades. Apples are flowering plants from another family. Mushrooms are not plants at all.
+- `p.long-lost-cousin.potato.fact` — Potatoes and chillies are both nightshades. Apples are flowering plants from another family. Mushrooms are not plants at all.
   ↳ Animals and plants of this puzzle: potato, apple, mushroom, chili (their words are listed once, below).
 
 #### 139/148 · `cow` · day 139 (19 Feb 2027), 287 (17 Jul 2027), 435 (12 Dec 2027), 583 (8 May 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
-- `p.long-lost-cousin.cow.fact` — Cows and deer belong to the same group of ruminants. Camels have an even number of toes too, but sit on another branch. Horses are odd-toed.
+- `p.long-lost-cousin.cow.fact` — Cows and deer belong to the same group of ruminants. Camels have an even number of toes, like them, but sit on another branch. Horses are odd-toed.
   ↳ Animals and plants of this puzzle: cow, deer, horse, camel (their words are listed once, below).
 
 #### 140/148 · `ray` · day 140 (20 Feb 2027), 288 (18 Jul 2027), 436 (13 Dec 2027), 584 (9 May 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
@@ -729,12 +729,12 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 
 #### 141/148 · `ladybird` · day 141 (21 Feb 2027), 289 (19 Jul 2027), 437 (14 Dec 2027), 585 (10 May 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
-- `p.long-lost-cousin.ladybird.fact` — Ladybirds are beetles. Beetles and butterflies both grow up through a pupa; cockroaches do not. Ticks are not insects at all.
+- `p.long-lost-cousin.ladybird.fact` — Ladybirds are beetles. Beetles and butterflies both have a pupa stage; cockroaches do not. Ticks are not insects at all.
   ↳ Animals and plants of this puzzle: ladybird, cockroach, tick, butterfly (their words are listed once, below).
 
 #### 142/148 · `rhino` · day 142 (22 Feb 2027), 290 (20 Jul 2027), 438 (15 Dec 2027), 586 (11 May 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
-- `p.long-lost-cousin.rhino.fact` — Rhinos and tapirs are each other's closest relatives. Horses are odd-toed hoofed mammals too. Elephants only look the part.
+- `p.long-lost-cousin.rhino.fact` — Rhinos and tapirs are each other's closest relatives. Horses are odd-toed hoofed mammals too. Elephants only look similar.
   ↳ Animals and plants of this puzzle: rhino, tapir, horse, elephant (their words are listed once, below).
 
 #### 143/148 · `coot` · day 143 (23 Feb 2027), 291 (21 Jul 2027), 439 (16 Dec 2027), 587 (12 May 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
@@ -754,7 +754,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 
 #### 146/148 · `wasp` · day 146 (26 Feb 2027), 294 (24 Jul 2027), 442 (19 Dec 2027), 590 (15 May 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
 
-- `p.long-lost-cousin.wasp.fact` — Ants and wasps belong to the same order of insects, with bees. Flies also grow up through a pupa. Grasshoppers do not.
+- `p.long-lost-cousin.wasp.fact` — Ants and wasps belong to the same order of insects, with bees. Flies also have a pupa stage. Grasshoppers do not.
   ↳ Animals and plants of this puzzle: wasp, housefly, grasshopper, ant (their words are listed once, below).
 
 #### 147/148 · `flying_squirrel` · day 147 (27 Feb 2027), 295 (25 Jul 2027), 443 (20 Dec 2027), 591 (16 May 2028) … · every 148 days · done: it, tr, es, pt, fr · to do: nothing
@@ -1259,10 +1259,10 @@ Every thing is listed once with its forms; the note under its first line says wh
   ↳ done: it, tr, es, pt, fr · to do: nothing · used by 3 puzzles.
 - `p.long-lost-cousin.thing.potato.the` — the potato
 - `p.long-lost-cousin.thing.potato.of` — the potato's
-- `p.long-lost-cousin.thing.chili.name` — Chili pepper
+- `p.long-lost-cousin.thing.chili.name` — Chilli pepper
   ↳ done: it, tr, es, pt, fr · to do: nothing · used by 3 puzzles.
-- `p.long-lost-cousin.thing.chili.the` — the chili pepper
-- `p.long-lost-cousin.thing.chili.of` — the chili pepper's
+- `p.long-lost-cousin.thing.chili.the` — the chilli pepper
+- `p.long-lost-cousin.thing.chili.of` — the chilli pepper's
 - `p.long-lost-cousin.thing.capybara.name` — Capybara
   ↳ done: it, tr, es, pt, fr · to do: nothing · used by 2 puzzles.
 - `p.long-lost-cousin.thing.capybara.the` — the capybara

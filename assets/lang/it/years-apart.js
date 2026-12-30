@@ -374,7 +374,7 @@ window.LG_PUZZLES["years-apart.events"] = {
   "stamp": "Muore Cleopatra"
  },
  "moon": {
-  "t": "Apollo 11 sbarca sulla Luna",
+  "t": "L'Apollo 11 sbarca sulla Luna",
   "y": "1969",
   "stamp": "Sbarco sulla Luna"
  },
@@ -394,7 +394,7 @@ window.LG_PUZZLES["years-apart.events"] = {
   "stamp": "Cade Costantinopoli"
  },
  "magna": {
-  "t": "Viene firmata la Magna Carta",
+  "t": "Viene concessa la Magna Carta",
   "y": "1215",
   "stamp": "Magna Carta"
  },
@@ -554,14 +554,14 @@ window.LG_PUZZLES["years-apart.events"] = {
   "stamp": "Restaurazione Meiji"
  },
  "railway": {
-  "t": "Apre la prima ferrovia pubblica per passeggeri",
+  "t": "Apre la prima ferrovia pubblica a vapore",
   "y": "1825",
-  "stamp": "Prima ferrovia"
+  "stamp": "Ferrovia a vapore"
  },
  "rome-falls": {
   "t": "Viene deposto l'ultimo imperatore romano d'Occidente",
   "y": "476 d.C.",
-  "stamp": "L'ultimo imperatore"
+  "stamp": "Ultimo imperatore romano"
  },
  "principia": {
   "t": "Newton pubblica i Principia",
@@ -649,12 +649,12 @@ window.LG_PUZZLES["years-apart.events"] = {
   "stamp": "Indipendenza dell'India"
  },
  "east-india": {
-  "t": "La Compagnia inglese delle Indie Orientali ottiene la sua carta reale",
+  "t": "La Compagnia inglese delle Indie Orientali ottiene la concessione reale",
   "y": "1600",
   "stamp": "Compagnia delle Indie"
  },
  "dna": {
-  "t": "Viene pubblicata la doppia elica del DNA",
+  "t": "Viene descritta la doppia elica del DNA",
   "y": "1953",
   "stamp": "La doppia elica"
  },

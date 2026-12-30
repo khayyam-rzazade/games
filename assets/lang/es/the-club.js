@@ -439,7 +439,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "rodents": {
   "sign": "Son roedores",
   "stamp": "Roedores",
-  "fact": "Son roedores, con los dientes de delante siempre creciendo. El capibara es el más grande; el conejo no es un roedor en absoluto.",
+  "fact": "Son roedores: sus dientes delanteros nunca dejan de crecer. El capibara es el más grande; el conejo no es un roedor.",
   "in": [
    "Ratón",
    "Ardilla",
@@ -547,7 +547,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "van-gogh": {
   "sign": "Los pintó Van Gogh",
   "stamp": "Van Gogh",
-  "fact": "Vincent van Gogh pintó todos estos cuadros. Hizo Los comedores de patatas en 1885 y murió solo cinco años después.",
+  "fact": "Vincent van Gogh pintó todos estos cuadros. Terminó Los comedores de patatas en 1885 y murió solo cinco años después.",
   "in": [
    "La noche estrellada",
    "Los girasoles",
@@ -567,7 +567,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "La habitación en Arlés",
+    "El dormitorio en Arlés",
     1
    ],
    [
@@ -647,7 +647,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "Colinabo",
+    "Colirrábano",
     1
    ]
   ]
@@ -727,7 +727,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "woodwinds": {
   "sign": "Son instrumentos de viento madera",
   "stamp": "Viento madera",
-  "fact": "Son instrumentos de viento madera, sea cual sea el material con que se hacen. El saxofón es de metal, pero se toca con una lengüeta, así que cuenta como uno.",
+  "fact": "Son instrumentos de viento madera, sea cual sea el material del que estén hechos. El saxofón es de metal, pero se toca con una lengüeta, así que cuenta como uno.",
   "in": [
    "Clarinete",
    "Flauta",
@@ -797,9 +797,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   ]
  },
  "botanical-fruits": {
-  "sign": "Para un botánico, son frutas",
-  "stamp": "Frutas botánicas",
-  "fact": "Para un botánico, todos son frutas: cada uno nace de una flor y guarda las semillas. El ruibarbo es el tallo de una hoja.",
+  "sign": "Para un botánico, son frutos",
+  "stamp": "Frutos botánicos",
+  "fact": "Para un botánico, todos son frutos: cada uno nace de una flor y guarda las semillas. El ruibarbo es el tallo de una hoja.",
   "in": [
    "Tomate",
    "Pepino",
@@ -943,7 +943,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "legumes": {
   "sign": "Son legumbres",
   "stamp": "Legumbres",
-  "fact": "Son legumbres, plantas de la familia de los guisantes cuyas semillas crecen en vainas. El cacahuete es una: para un botánico no es una nuez.",
+  "fact": "Son legumbres, plantas de la familia de los guisantes cuyas semillas crecen en vainas. El cacahuete es una más: para un botánico no es una nuez, aunque se coma igual.",
   "in": [
    "Guisante",
    "Lenteja",
@@ -1015,7 +1015,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "andersen": {
   "sign": "Cuentos de H. C. Andersen",
   "stamp": "Cuentos de Andersen",
-  "fact": "Hans Christian Andersen inventó cada uno de estos cuentos. La Cenicienta y Blancanieves son cuentos populares antiguos que otros pusieron por escrito.",
+  "fact": "Hans Christian Andersen escribió cada uno de estos cuentos. La Cenicienta y Blancanieves son cuentos populares antiguos que otros pusieron por escrito.",
   "in": [
    "La Sirenita",
    "El patito feo",
@@ -1159,7 +1159,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "high-capitals": {
   "sign": "A más de 2000 metros de altura",
   "stamp": "Capitales altas",
-  "fact": "Todas están a más de 2000 metros sobre el nivel del mar. La Paz, a unos 3600 metros, es la capital más alta del mundo.",
+  "fact": "Todas están a más de 2000 metros sobre el nivel del mar. La Paz, a unos 3600 metros, es la sede de gobierno más alta del mundo.",
   "in": [
    "Ciudad de México",
    "Bogotá",
@@ -1195,7 +1195,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "no-bones": {
   "sign": "No tienen huesos",
   "stamp": "Sin huesos",
-  "fact": "Ninguno tiene un solo hueso. El esqueleto de un tiburón es de cartílago, el material blando y firme de tus orejas y tu nariz.",
+  "fact": "Ninguno tiene un solo hueso. El esqueleto de un tiburón es de cartílago, el material firme y flexible de tus orejas y tu nariz.",
   "in": [
    "Tiburón",
    "Pulpo",
@@ -1231,7 +1231,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "monarchies": {
   "sign": "Un monarca es el jefe del Estado",
   "stamp": "Monarquías",
-  "fact": "En cada uno, el jefe del Estado es un rey, una reina o un emperador. Los emperadores de Japón forman la línea real más antigua que sigue en el trono.",
+  "fact": "En cada uno, el jefe del Estado es un rey, una reina o un emperador. Los emperadores de Japón forman la dinastía más antigua que sigue en el trono.",
   "in": [
    "España",
    "Tailandia",
@@ -1267,7 +1267,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "berries": {
   "sign": "Para un botánico, son bayas",
   "stamp": "Bayas verdaderas",
-  "fact": "Para un botánico, un plátano es una baya y una fresa no. Una baya de verdad nace de una sola flor y guarda las semillas en la pulpa.",
+  "fact": "Para un botánico, un plátano es una baya y una fresa no. Una baya de verdad nace de un solo ovario de una flor y guarda las semillas en la pulpa.",
   "in": [
    "Plátano",
    "Uva",
@@ -1431,7 +1431,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "Mauricio",
+    "Isla Mauricio",
     1
    ],
    [
@@ -1446,7 +1446,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "penguins": {
   "sign": "Allí viven pingüinos salvajes",
-  "stamp": "Dónde viven los pingüinos",
+  "stamp": "Donde viven los pingüinos",
   "fact": "En todos ellos viven pingüinos salvajes. Ninguno vive en el Polo Norte: los pingüinos que viven más al norte están en las Galápagos, justo en el ecuador.",
   "in": [
    "Antártida",
@@ -1555,7 +1555,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "months": {
   "sign": "Tienen 31 días",
   "stamp": "31 días",
-  "fact": "Cada uno tiene 31 días. Julio y agosto los tienen los dos: uno se llama así por Julio César y el siguiente, por Augusto.",
+  "fact": "Cada uno tiene 31 días. También julio y agosto, que van seguidos: uno se llama así por Julio César y el otro, por Augusto.",
   "in": [
    "Enero",
    "Marzo",
@@ -1663,9 +1663,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "equator": {
   "sign": "El ecuador pasa por ellos",
   "stamp": "En el ecuador",
-  "fact": "El ecuador cruza todos estos países. Hasta Ecuador se llama así por esa línea.",
+  "fact": "El ecuador cruza todos estos países. También cruza Ecuador, que se llama así por esa línea.",
   "in": [
-   "Ecuador",
+   "Somalia",
    "Kenia",
    "Indonesia"
   ],
@@ -1698,7 +1698,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "climacteric": {
   "sign": "Maduran después de la cosecha",
-  "stamp": "Maduran después",
+  "stamp": "Maduran tras la cosecha",
   "fact": "Siguen madurando después de la cosecha. Las uvas, las naranjas y las piñas no.",
   "in": [
    "Plátano",
@@ -1843,7 +1843,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "shakespeare": {
   "sign": "Obras de teatro de Shakespeare",
   "stamp": "Obras de Shakespeare",
-  "fact": "William Shakespeare escribió todas ellas. En total escribió, o coescribió, unas 39 obras de teatro.",
+  "fact": "William Shakespeare las escribió todas. En total escribió, o coescribió, unas 39 obras de teatro.",
   "in": [
    "Hamlet",
    "Macbeth",
@@ -1882,7 +1882,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Eran dinosaurios. Los pterodáctilos, los plesiosaurios y los mosasaurios no lo eran: eran otros reptiles de la misma época.",
   "in": [
    "T. rex",
-   "Triceratops",
+   "Tricerátops",
    "Espinosaurio"
   ],
   "out": [
@@ -1891,7 +1891,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   ],
   "door": [
    [
-    "Velociraptor",
+    "Velocirraptor",
     1
    ],
    [
@@ -2131,7 +2131,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "island-countries": {
   "sign": "Son países insulares",
   "stamp": "Países insulares",
-  "fact": "Todos ocupan principalmente islas. Indonesia es el país insular más grande y más poblado de todos.",
+  "fact": "El territorio de cada uno está sobre todo en islas. Indonesia es el país insular más grande y más poblado de todos.",
   "in": [
    "Japón",
    "Islandia",
@@ -2318,7 +2318,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
    "La creación de Adán"
   ],
   "out": [
-   "La Gioconda",
+   "La Mona Lisa",
    "El pensador"
   ],
   "door": [
@@ -2491,7 +2491,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "danube": {
   "sign": "El Danubio pasa por ellos",
   "stamp": "Junto al Danubio",
-  "fact": "El Danubio atraviesa o bordea diez países. Partes de la República Checa, Polonia, Suiza e Italia solo desaguan en él.",
+  "fact": "El Danubio atraviesa o bordea diez países. De la República Checa, Polonia, Suiza e Italia solo recibe agua de algunas zonas.",
   "in": [
    "Alemania",
    "Austria",
@@ -2563,7 +2563,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "mosquitoes": {
   "sign": "Enfermedades que transmiten los mosquitos",
   "stamp": "Transmitidas por mosquitos",
-  "fact": "Los mosquitos transmiten cada una de ellas. A la enfermedad de Lyme la transmiten las garrapatas, y las mordeduras y arañazos de perros causan el 99 % de los casos de rabia en personas.",
+  "fact": "Todas las transmiten los mosquitos. La enfermedad de Lyme la transmiten las garrapatas, y las mordeduras y arañazos de perros causan el 99 % de los casos de rabia en personas.",
   "in": [
    "Malaria",
    "Dengue",
@@ -2671,7 +2671,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "caffeine": {
   "sign": "Contienen cafeína",
   "stamp": "Cafeína",
-  "fact": "Todos contienen cafeína de forma natural. El té rooibos, de Sudáfrica, no tiene nada: no se hace con hojas de té.",
+  "fact": "Todos contienen cafeína de forma natural. El té rooibos, de Sudáfrica, no la tiene: no se hace con hojas de té.",
   "in": [
    "Café",
    "Té",
@@ -2779,7 +2779,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "si-units": {
   "sign": "Unidades básicas del SI",
   "stamp": "Unidades del SI",
-  "fact": "Son unidades básicas del SI. Hay siete, y de ellas se definen las unidades derivadas del SI. El kilogramo es una; el gramo no.",
+  "fact": "Son unidades básicas del SI. Hay siete, y con ellas se definen las unidades derivadas del SI. El kilogramo es una; el gramo no.",
   "in": [
    "Metro",
    "Segundo",
@@ -3391,7 +3391,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "igneous": {
   "sign": "Rocas ígneas",
   "stamp": "Rocas ígneas",
-  "fact": "Las rocas ígneas se forman cuando la roca fundida se enfría y se endurece. El mármol y la pizarra son metamórficas; la arenisca, la caliza y la tiza, sedimentarias.",
+  "fact": "Las rocas ígneas se forman cuando la roca fundida se enfría y se endurece. El mármol y la pizarra son rocas metamórficas; la arenisca, la caliza y la tiza, sedimentarias.",
   "in": [
    "Piedra pómez",
    "Basalto",
@@ -3535,7 +3535,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "palms": {
   "sign": "Vienen de palmeras",
   "stamp": "De palmeras",
-  "fact": "Los cocos, los dátiles, el açaí, el aceite de palma y la nuez de betel vienen de palmeras. La planta del plátano no es una palmera: es una hierba gigante.",
+  "fact": "Los cocos, los dátiles, el açaí, el ratán y la nuez de betel vienen de palmeras. La planta del plátano no es una palmera: es una hierba gigante.",
   "in": [
    "Coco",
    "Dátiles",
@@ -3547,7 +3547,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   ],
   "door": [
    [
-    "Aceite de palma",
+    "Ratán",
     1
    ],
    [
@@ -3609,7 +3609,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "Energía",
   "fact": "Cada una mide energía. El vatio mide potencia, y el kilovatio hora de la factura de la luz es una unidad de energía.",
   "in": [
-   "Julio",
+   "Julio (joule)",
    "Caloría",
    "Kilovatio hora"
   ],
@@ -3643,11 +3643,11 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "bears": {
   "sign": "Son osos",
   "stamp": "Osos",
-  "fact": "Todos son osos, y el panda gigante también. El koala es un marsupial, y ni el panda rojo ni el diminuto oso de agua son osos.",
+  "fact": "Todos son osos, incluido el panda gigante. El koala es un marsupial, y ni el panda rojo ni el diminuto oso de agua son osos.",
   "in": [
-   "Oso grizzly",
+   "Grizzly",
    "Oso polar",
-   "Oso malayo"
+   "Panda gigante"
   ],
   "out": [
    "Koala",
@@ -3655,7 +3655,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   ],
   "door": [
    [
-    "Panda gigante",
+    "Oso malayo",
     1
    ],
    [
@@ -3707,7 +3707,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "Corneta",
+    "Cornetín",
     1
    ]
   ]
@@ -3787,7 +3787,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "horse-family": {
   "sign": "La familia del caballo",
   "stamp": "Familia del caballo",
-  "fact": "Los caballos, los burros y las cebras forman una sola familia. La cuaga era una especie de cebra, y el onagro es un asno salvaje de Asia.",
+  "fact": "Los caballos, los burros y las cebras forman una sola familia. La cuaga era un tipo de cebra, y el onagro es un asno salvaje de Asia.",
   "in": [
    "Caballo",
    "Cebra",
@@ -3883,7 +3883,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     1
    ],
    [
-    "Carrera de obstáculos",
+    "3000 metros obstáculos",
     0
    ],
    [
@@ -4003,7 +4003,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "insect-made": {
   "sign": "Los hacen insectos",
   "stamp": "Hecho por insectos",
-  "fact": "Los insectos hacen todos ellos: abejas, gusanos de seda y cochinillas de la laca. Las perlas vienen de los moluscos y la lana, de las ovejas.",
+  "fact": "Todos los hacen insectos: abejas, gusanos de seda y cochinillas de la laca. Las perlas vienen de los moluscos y la lana, de las ovejas.",
   "in": [
    "Miel",
    "Seda",
@@ -4255,10 +4255,10 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "soy": {
   "sign": "Hechos con soja",
   "stamp": "Alimentos de soja",
-  "fact": "El tofu, el tempeh, el miso y el natto empiezan siendo granos de soja. El hummus se hace con garbanzos y la polenta, con harina de maíz.",
+  "fact": "El tofu, el tempeh, el miso, el natto y el tamari empiezan siendo granos de soja. El hummus se hace con garbanzos y la polenta, con harina de maíz.",
   "in": [
    "Tofu",
-   "Salsa de soja",
+   "Edamame",
    "Miso"
   ],
   "out": [
@@ -4275,7 +4275,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "Edamame",
+    "Tamari",
     1
    ],
    [
@@ -4427,7 +4427,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "San Martín",
+    "Isla de San Martín",
     1
    ]
   ]
@@ -4435,7 +4435,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "verdi": {
   "sign": "Óperas de Verdi",
   "stamp": "Óperas de Verdi",
-  "fact": "Giuseppe Verdi escribió todas ellas. Tosca y La bohème son de Puccini, y Carmen, de Bizet.",
+  "fact": "Giuseppe Verdi las compuso todas. Tosca y La bohème son de Puccini, y Carmen, de Bizet.",
   "in": [
    "Aida",
    "La traviata",
@@ -4471,7 +4471,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "bacteria": {
   "sign": "Enfermedades causadas por bacterias",
   "stamp": "Causadas por bacterias",
-  "fact": "Las bacterias causan cada una de ellas. La gripe y el sarampión vienen de virus, y la malaria, de un parásito.",
+  "fact": "Todas las causan bacterias. La gripe y el sarampión se deben a virus, y la malaria, a un parásito.",
   "in": [
    "Cólera",
    "Tuberculosis",
@@ -4651,7 +4651,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "chinese-dynasties": {
   "sign": "Dinastías chinas",
   "stamp": "Dinastías chinas",
-  "fact": "Cada una es una dinastía china: los Ming gobernaron de 1368 a 1644, y después los Qing, la última de China. Joseon gobernó Corea.",
+  "fact": "Cada una es una dinastía china: los Ming gobernaron de 1368 a 1644, y después los Qing, los últimos de China. Joseon gobernó Corea.",
   "in": [
    "Han",
    "Tang",
@@ -4687,7 +4687,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "austen": {
   "sign": "Novelas de Jane Austen",
   "stamp": "Jane Austen",
-  "fact": "Jane Austen escribió seis novelas, y estas están entre ellas. Jane Eyre y Cumbres borrascosas son de las hermanas Brontë.",
+  "fact": "Jane Austen escribió seis novelas, y son estas seis. Jane Eyre y Cumbres borrascosas son de las hermanas Brontë.",
   "in": [
    "Orgullo y prejuicio",
    "Emma",
@@ -4759,7 +4759,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "fungi": {
   "sign": "Son hongos",
   "stamp": "Hongos",
-  "fact": "Todos son hongos, igual que los mohos. Las algas marinas y el nori son algas, y la espirulina se hace con cianobacterias.",
+  "fact": "Todos son hongos, igual que los mohos. Las algas, como el nori, no son hongos, y la espirulina se hace con cianobacterias.",
   "in": [
    "Champiñón",
    "Levadura",
@@ -4795,7 +4795,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "bones": {
   "sign": "Son huesos",
   "stamp": "Huesos",
-  "fact": "Todos son huesos, entre los 206 de un esqueleto adulto. El estribo, en lo más hondo del oído, es uno de ellos.",
+  "fact": "Todos son huesos, de los 206 que tiene un adulto. El estribo, en lo más hondo del oído, es uno de ellos.",
   "in": [
    "Fémur",
    "Clavícula",
@@ -4838,7 +4838,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
    "Atacama"
   ],
   "out": [
-   "Amazonas",
+   "Amazonia",
    "Serengueti"
   ],
   "door": [
@@ -4867,7 +4867,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "snakes": {
   "sign": "Son serpientes",
   "stamp": "Serpientes",
-  "fact": "Todos son serpientes. El lución es un lagarto sin patas, y la cecilia, un anfibio.",
+  "fact": "Todas son serpientes. El lución es un lagarto sin patas, y la cecilia, un anfibio.",
   "in": [
    "Cobra",
    "Pitón",
@@ -4903,7 +4903,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "grimm": {
   "sign": "Recopilados por los hermanos Grimm",
   "stamp": "Hermanos Grimm",
-  "fact": "Jacob y Wilhelm Grimm recopilaron todos ellos. La Sirenita y El patito feo son de Hans Christian Andersen.",
+  "fact": "Jacob y Wilhelm Grimm recopilaron todos estos cuentos. La Sirenita y El patito feo son de Hans Christian Andersen.",
   "in": [
    "Blancanieves",
    "Hansel y Gretel",
@@ -4955,7 +4955,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     1
    ],
    [
-    "Josefina",
+    "Josefina Bonaparte",
     0
    ],
    [
@@ -5157,7 +5157,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "El Louvre",
   "fact": "Todas están en el Louvre, en París. La noche estrellada está en Nueva York, y La ronda de noche, en Ámsterdam.",
   "in": [
-   "La Gioconda",
+   "La Mona Lisa",
    "Venus de Milo",
    "Victoria de Samotracia"
   ],

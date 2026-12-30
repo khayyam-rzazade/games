@@ -191,7 +191,7 @@ test("a game page is indexed before and after its claim (Khayyam, 29 Nov 2026; b
   const e = await fresh();
   const [g] = await seeds(e);
   await e.DB.prepare("UPDATE games SET maker = '' WHERE id = ?").bind(g.id).run();           // sent with no maker's name
-  const robots = async () => { const r = await get(e, "/es/g/" + g.slug + "/"); return [r.headers.get("X-Robots-Tag"), (/<meta name="robots" content="([^"]+)">/.exec(r.text) || [])[1] || null]; };
+  const robots = async () => { const r = await get(e, "/es/g/" + g.slug + "/"); return [(r.headers.get("X-Robots-Tag") || "").replace(/^googlebot: noindex, follow$/, "") || null /* Google alone waits for a text: test_google */, (/<meta name="robots" content="([^"]+)">/.exec(r.text) || [])[1] || null]; };
   assert.deepEqual(await robots(), [null, null], "not claimed: indexed");
   const { key } = await claim(e, g);
   assert.deepEqual(await robots(), [null, null], "claimed alone: indexed");

@@ -496,7 +496,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 71/111 · `axolotl-rest` · day 71 (18 Dec 2026), 182 (8 Apr 2027), 293 (28 Jul 2027), 404 (16 Nov 2027) … · every 111 days
 
-- `p.every-beat.axolotl-rest.face` — Aksolot
+- `p.every-beat.axolotl-rest.face` — Aksolotl
 - `p.every-beat.axolotl-rest.label` — dinlenirken
 - `p.every-beat.axolotl-rest.sentence` — 20 °C'lik suda dinlenen bir aksolotun kalbi dakikada yalnızca yaklaşık 25 kez atar; 10 °C'de yaklaşık 13.
 - `p.every-beat.axolotl-rest.note` — Bir hamakta sakinleşmiş, uyuşturulmamış aksolotlar (Dittrich ve ark., Metabolites, 2026): 20 °C'de 24,9, 10 °C'de 13,1. Ortak yazarlı 2022 tarihli bir çalışma: 22, sıcaklık belirtilmemiş.

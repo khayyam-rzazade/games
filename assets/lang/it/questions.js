@@ -98,11 +98,11 @@ window.LG_QUESTIONS = {
   "Constantinople falls to the Ottomans": "Costantinopoli cade in mano agli Ottomani",
   "Guinea pig": "Cavia",
   "The first recorded Olympic Games": "I primi Giochi olimpici documentati",
-  "The double helix of DNA is published": "Viene pubblicata la doppia elica del DNA",
+  "DNA's double helix is revealed": "Viene descritta la doppia elica del DNA",
   "The Colosseum opens": "Apre il Colosseo",
   "Vasco da Gama reaches India by sea": "Vasco da Gama raggiunge l'India via mare",
   "Hedgehog": "Riccio",
-  "The East India Company gets its charter": "La Compagnia inglese delle Indie Orientali ottiene la sua carta reale",
+  "The East India Company gets its charter": "La Compagnia inglese delle Indie Orientali ottiene la concessione reale",
   "The Titanic sinks": "Affonda il Titanic",
   "A first iPad": "Un iPad della prima generazione",
   "Elephant": "Elefante",
@@ -112,7 +112,7 @@ window.LG_QUESTIONS = {
   "Frog": "Rana",
   "Axolotl": "Axolotl",
   "Salamander": "Salamandra",
-  "Magna Carta is sealed": "Viene firmata la Magna Carta",
+  "Magna Carta is sealed": "Viene concessa la Magna Carta",
   "The storming of the Bastille": "La presa della Bastiglia",
   "Koala": "Koala",
   "Farmers find the Terracotta Army": "Dei contadini trovano l'Esercito di terracotta",
@@ -154,7 +154,7 @@ window.LG_QUESTIONS = {
   "The Hagia Sophia is finished": "Viene terminata Santa Sofia",
   "The first voyage around the world ends": "Finisce il primo viaggio intorno al mondo",
   "The Great Fire of London": "Il grande incendio di Londra",
-  "Apollo 11 lands on the Moon": "Apollo 11 sbarca sulla Luna",
+  "Apollo 11 lands on the Moon": "L'Apollo 11 sbarca sulla Luna",
   "The Battle of Marathon": "La battaglia di Maratona",
   "Temüjin becomes Genghis Khan": "Temüjin diventa Gengis Khan",
   "Fleming discovers penicillin": "Fleming scopre la penicillina",
@@ -173,7 +173,7 @@ window.LG_QUESTIONS = {
   "Tokugawa Ieyasu becomes shogun": "Tokugawa Ieyasu diventa shogun",
   "Horse": "Cavallo",
   "Sputnik 1, the first satellite, is launched": "Viene lanciato lo Sputnik 1, il primo satellite",
-  "Horseshoe crab": "Granchio a ferro di cavallo",
+  "Horseshoe crab": "Limulo",
   "Lobster": "Aragosta",
   "Shrimp": "Gambero",
   "Crab": "Granchio",
@@ -419,8 +419,8 @@ window.LG_QUESTIONS = {
    "of": "del cavallo"
   },
   "Horseshoe crab": {
-   "the": "il granchio a ferro di cavallo",
-   "of": "del granchio a ferro di cavallo"
+   "the": "il limulo",
+   "of": "del limulo"
   },
   "Lobster": {
    "the": "l'aragosta",

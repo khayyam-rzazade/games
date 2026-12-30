@@ -11,7 +11,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "live-high-income": {
   "q": "Su 100 persone nel mondo, quante vivono in un Paese ad alto reddito?",
-  "sentence": "Alto reddito è il gruppo dei Paesi più ricchi della Banca mondiale.",
+  "sentence": "Per la Banca mondiale, «ad alto reddito» è il gruppo dei Paesi più ricchi.",
   "stamp": "vivono in un Paese ad alto reddito"
  },
  "live-africa": {
@@ -41,7 +41,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "live-low-income": {
   "q": "Su 100 persone nel mondo, quante vivono in un Paese a basso reddito?",
-  "sentence": "Basso reddito è il gruppo dei Paesi più poveri della Banca mondiale.",
+  "sentence": "Per la Banca mondiale, «a basso reddito» è il gruppo dei Paesi più poveri.",
   "stamp": "vivono in un Paese a basso reddito"
  },
  "live-europe": {
@@ -120,19 +120,19 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "hanno 65 anni o più"
  },
  "work-women": {
-  "q": "Su 100 persone che lavorano nel mondo, quante sono donne?",
+  "q": "Su 100 persone nella forza lavoro mondiale, quante sono donne?",
   "sentence": "La forza lavoro conta tutte le persone che hanno un lavoro o lo cercano.",
-  "stamp": "tra chi lavora sono donne"
+  "stamp": "nella forza lavoro sono donne"
  },
  "home-toilet": {
   "q": "Su 100 persone nel mondo, quante hanno in casa un bagno sicuro?",
-  "sentence": "Sicuro vuol dire un bagno non condiviso con altre case, dove i rifiuti sono smaltiti o trattati in modo sicuro.",
+  "sentence": "Sicuro vuol dire un bagno non condiviso con altre case, dove gli scarichi sono smaltiti o trattati in modo sicuro.",
   "stamp": "hanno un bagno sicuro in casa"
  },
  "money-account": {
-  "q": "Su 100 adulti nel mondo, quanti hanno un conto in banca o un conto di denaro mobile?",
-  "sentence": "Un conto di denaro mobile sta sul telefono, e non serve una filiale di banca.",
-  "stamp": "adulti hanno un conto bancario o mobile"
+  "q": "Su 100 adulti nel mondo, quanti hanno un conto in banca o sul cellulare?",
+  "sentence": "Il conto sul cellulare sta tutto nel telefono: non serve una filiale di banca.",
+  "stamp": "adulti hanno un conto in banca o sul cellulare"
  },
  "health-hunger": {
   "q": "Su 100 persone nel mondo, quante non hanno abbastanza cibo?",
@@ -146,7 +146,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "home-cooking": {
   "q": "Su 100 persone nel mondo, quante cucinano con un combustibile pulito, come gas o elettricità?",
-  "sentence": "Le altre 26 cucinano con combustibili come legna, carbone di legna o carbone.",
+  "sentence": "Le altre 26 cucinano con combustibili come legna, carbonella o carbone.",
   "stamp": "cucinano con combustibile pulito"
  },
  "people-women": {
@@ -181,7 +181,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-fra": {
   "q": "Su 100 parlamentari in Francia, quanti sono donne?",
-  "sentence": "Quindi gli uomini occupano circa 64 seggi su 100 nella sua camera bassa o unica.",
+  "sentence": "Quindi gli uomini occupano circa 64 seggi su 100 nella camera bassa.",
   "stamp": "parlamentari in Francia sono donne"
  },
  "home-internet-bra": {
@@ -200,9 +200,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "in Giappone vivono in città o cittadine"
  },
  "money-account-tur": {
-  "q": "Su 100 adulti in Turchia, quanti hanno un conto in banca o un conto di denaro mobile?",
-  "sentence": "Un conto di denaro mobile sta sul telefono, e non serve una filiale di banca.",
-  "stamp": "adulti in Turchia hanno un conto bancario o mobile"
+  "q": "Su 100 adulti in Turchia, quanti hanno un conto in banca o sul cellulare?",
+  "sentence": "Il conto sul cellulare sta tutto nel telefono: non serve una filiale di banca.",
+  "stamp": "adulti in Turchia hanno un conto in banca o sul cellulare"
  },
  "people-children-ken": {
   "q": "Su 100 persone in Kenya, quante hanno meno di 15 anni?",
@@ -216,7 +216,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "home-cooking-ind": {
   "q": "Su 100 persone in India, quante cucinano con un combustibile pulito, come gas o elettricità?",
-  "sentence": "Le altre 23 cucinano con combustibili come legna, carbone di legna o carbone.",
+  "sentence": "Le altre 23 cucinano con combustibili come legna, carbonella o carbone.",
   "stamp": "in India cucinano con combustibile pulito"
  },
  "health-measles-phl": {
@@ -235,9 +235,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "adulti in Bangladesh sanno leggere e scrivere"
  },
  "work-women-jpn": {
-  "q": "Su 100 persone che lavorano in Giappone, quante sono donne?",
+  "q": "Su 100 persone nella forza lavoro in Giappone, quante sono donne?",
   "sentence": "La forza lavoro conta tutte le persone che hanno un lavoro o lo cercano.",
-  "stamp": "tra chi lavora in Giappone sono donne"
+  "stamp": "nella forza lavoro in Giappone sono donne"
  },
  "home-water-eth": {
   "q": "Su 100 persone in Etiopia, quante hanno acqua potabile sicura in casa?",
@@ -246,18 +246,18 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-bra": {
   "q": "Su 100 parlamentari in Brasile, quanti sono donne?",
-  "sentence": "Quindi gli uomini occupano circa 82 seggi su 100 nella sua camera bassa o unica.",
+  "sentence": "Quindi gli uomini occupano circa 82 seggi su 100 nella camera bassa.",
   "stamp": "parlamentari in Brasile sono donne"
  },
  "home-toilet-chn": {
   "q": "Su 100 persone in Cina, quante hanno in casa un bagno sicuro?",
-  "sentence": "Sicuro vuol dire un bagno non condiviso con altre case, dove i rifiuti sono smaltiti o trattati in modo sicuro.",
+  "sentence": "Sicuro vuol dire un bagno non condiviso con altre case, dove gli scarichi sono smaltiti o trattati in modo sicuro.",
   "stamp": "in Cina hanno un bagno sicuro in casa"
  },
  "money-account-ken": {
-  "q": "Su 100 adulti in Kenya, quanti hanno un conto in banca o un conto di denaro mobile?",
-  "sentence": "Un conto di denaro mobile sta sul telefono, e non serve una filiale di banca.",
-  "stamp": "adulti in Kenya hanno un conto bancario o mobile"
+  "q": "Su 100 adulti in Kenya, quanti hanno un conto in banca o sul cellulare?",
+  "sentence": "Il conto sul cellulare sta tutto nel telefono: non serve una filiale di banca.",
+  "stamp": "adulti in Kenya hanno un conto in banca o sul cellulare"
  },
  "home-internet-egy": {
   "q": "Su 100 persone in Egitto, quante usano internet?",
@@ -286,12 +286,12 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "home-cooking-ken": {
   "q": "Su 100 persone in Kenya, quante cucinano con un combustibile pulito, come gas o elettricità?",
-  "sentence": "Le altre 68 cucinano con combustibili come legna, carbone di legna o carbone.",
+  "sentence": "Le altre 68 cucinano con combustibili come legna, carbonella o carbone.",
   "stamp": "in Kenya cucinano con combustibile pulito"
  },
  "people-parliament-jpn": {
   "q": "Su 100 parlamentari in Giappone, quanti sono donne?",
-  "sentence": "Quindi gli uomini occupano circa 84 seggi su 100 nella sua camera bassa o unica.",
+  "sentence": "Quindi gli uomini occupano circa 84 seggi su 100 nella camera bassa.",
   "stamp": "parlamentari in Giappone sono donne"
  },
  "home-electricity-nga": {
@@ -315,9 +315,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "negli Stati Uniti hanno 65 anni o più"
  },
  "money-account-ind": {
-  "q": "Su 100 adulti in India, quanti hanno un conto in banca o un conto di denaro mobile?",
-  "sentence": "Un conto di denaro mobile sta sul telefono, e non serve una filiale di banca.",
-  "stamp": "adulti in India hanno un conto bancario o mobile"
+  "q": "Su 100 adulti in India, quanti hanno un conto in banca o sul cellulare?",
+  "sentence": "Il conto sul cellulare sta tutto nel telefono: non serve una filiale di banca.",
+  "stamp": "adulti in India hanno un conto in banca o sul cellulare"
  },
  "home-city-bgd": {
   "q": "Su 100 persone in Bangladesh, quante vivono in una città o in una cittadina?",
@@ -336,12 +336,12 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-gbr": {
   "q": "Su 100 parlamentari nel Regno Unito, quanti sono donne?",
-  "sentence": "Quindi gli uomini occupano circa 60 seggi su 100 nella sua camera bassa o unica.",
+  "sentence": "Quindi gli uomini occupano circa 60 seggi su 100 nella camera bassa.",
   "stamp": "parlamentari nel Regno Unito sono donne"
  },
  "home-cooking-nga": {
   "q": "Su 100 persone in Nigeria, quante cucinano con un combustibile pulito, come gas o elettricità?",
-  "sentence": "Le altre 74 cucinano con combustibili come legna, carbone di legna o carbone.",
+  "sentence": "Le altre 74 cucinano con combustibili come legna, carbonella o carbone.",
   "stamp": "in Nigeria cucinano con combustibile pulito"
  },
  "people-children-deu": {
@@ -370,9 +370,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "adulti in India sanno leggere e scrivere"
  },
  "money-account-bra": {
-  "q": "Su 100 adulti in Brasile, quanti hanno un conto in banca o un conto di denaro mobile?",
-  "sentence": "Un conto di denaro mobile sta sul telefono, e non serve una filiale di banca.",
-  "stamp": "adulti in Brasile hanno un conto bancario o mobile"
+  "q": "Su 100 adulti in Brasile, quanti hanno un conto in banca o sul cellulare?",
+  "sentence": "Il conto sul cellulare sta tutto nel telefono: non serve una filiale di banca.",
+  "stamp": "adulti in Brasile hanno un conto in banca o sul cellulare"
  },
  "home-city-ken": {
   "q": "Su 100 persone in Kenya, quante vivono in una città o in una cittadina?",
@@ -386,7 +386,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-ind": {
   "q": "Su 100 parlamentari in India, quanti sono donne?",
-  "sentence": "Quindi gli uomini occupano circa 86 seggi su 100 nella sua camera bassa o unica.",
+  "sentence": "Quindi gli uomini occupano circa 86 seggi su 100 nella camera bassa.",
   "stamp": "parlamentari in India sono donne"
  },
  "health-measles-mdg": {
@@ -396,7 +396,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "home-toilet-bra": {
   "q": "Su 100 persone in Brasile, quante hanno in casa un bagno sicuro?",
-  "sentence": "Sicuro vuol dire un bagno non condiviso con altre case, dove i rifiuti sono smaltiti o trattati in modo sicuro.",
+  "sentence": "Sicuro vuol dire un bagno non condiviso con altre case, dove gli scarichi sono smaltiti o trattati in modo sicuro.",
   "stamp": "in Brasile hanno un bagno sicuro in casa"
  },
  "people-65-jpn": {
@@ -406,7 +406,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "home-cooking-phl": {
   "q": "Su 100 persone nelle Filippine, quante cucinano con un combustibile pulito, come gas o elettricità?",
-  "sentence": "Le altre 40 cucinano con combustibili come legna, carbone di legna o carbone.",
+  "sentence": "Le altre 40 cucinano con combustibili come legna, carbonella o carbone.",
   "stamp": "nelle Filippine cucinano con combustibile pulito"
  },
  "people-children-ind": {
@@ -420,9 +420,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "in Indonesia usano internet"
  },
  "work-women-egy": {
-  "q": "Su 100 persone che lavorano in Egitto, quante sono donne?",
+  "q": "Su 100 persone nella forza lavoro in Egitto, quante sono donne?",
   "sentence": "La forza lavoro conta tutte le persone che hanno un lavoro o lo cercano.",
-  "stamp": "tra chi lavora in Egitto sono donne"
+  "stamp": "nella forza lavoro in Egitto sono donne"
  },
  "home-electricity-mdg": {
   "q": "Su 100 persone in Madagascar, quante hanno la corrente elettrica in casa?",
@@ -431,7 +431,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-can": {
   "q": "Su 100 parlamentari in Canada, quanti sono donne?",
-  "sentence": "Quindi gli uomini occupano circa 70 seggi su 100 nella sua camera bassa o unica.",
+  "sentence": "Quindi gli uomini occupano circa 70 seggi su 100 nella camera bassa.",
   "stamp": "parlamentari in Canada sono donne"
  },
  "home-city-nga": {
@@ -455,9 +455,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "in Brasile hanno 65 anni o più"
  },
  "money-account-pak": {
-  "q": "Su 100 adulti in Pakistan, quanti hanno un conto in banca o un conto di denaro mobile?",
-  "sentence": "Un conto di denaro mobile sta sul telefono, e non serve una filiale di banca.",
-  "stamp": "adulti in Pakistan hanno un conto bancario o mobile"
+  "q": "Su 100 adulti in Pakistan, quanti hanno un conto in banca o sul cellulare?",
+  "sentence": "Il conto sul cellulare sta tutto nel telefono: non serve una filiale di banca.",
+  "stamp": "adulti in Pakistan hanno un conto in banca o sul cellulare"
  },
  "home-internet-ind": {
   "q": "Su 100 persone in India, quante usano internet?",
@@ -471,7 +471,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "home-cooking-bgd": {
   "q": "Su 100 persone in Bangladesh, quante cucinano con un combustibile pulito, come gas o elettricità?",
-  "sentence": "Le altre 72 cucinano con combustibili come legna, carbone di legna o carbone.",
+  "sentence": "Le altre 72 cucinano con combustibili come legna, carbonella o carbone.",
   "stamp": "in Bangladesh cucinano con combustibile pulito"
  },
  "health-measles-pak": {
@@ -486,7 +486,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-nzl": {
   "q": "Su 100 parlamentari in Nuova Zelanda, quanti sono donne?",
-  "sentence": "Quindi gli uomini occupano circa 54 seggi su 100 nella sua camera bassa o unica.",
+  "sentence": "Quindi gli uomini occupano circa 54 seggi su 100 in parlamento.",
   "stamp": "parlamentari in Nuova Zelanda sono donne"
  },
  "home-city-egy": {
@@ -515,9 +515,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "in Vietnam usano internet"
  },
  "money-account-nga": {
-  "q": "Su 100 adulti in Nigeria, quanti hanno un conto in banca o un conto di denaro mobile?",
-  "sentence": "Un conto di denaro mobile sta sul telefono, e non serve una filiale di banca.",
-  "stamp": "adulti in Nigeria hanno un conto bancario o mobile"
+  "q": "Su 100 adulti in Nigeria, quanti hanno un conto in banca o sul cellulare?",
+  "sentence": "Il conto sul cellulare sta tutto nel telefono: non serve una filiale di banca.",
+  "stamp": "adulti in Nigeria hanno un conto in banca o sul cellulare"
  },
  "home-water-mex": {
   "q": "Su 100 persone in Messico, quante hanno acqua potabile sicura in casa?",
@@ -531,17 +531,17 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "home-cooking-mmr": {
   "q": "Su 100 persone in Myanmar, quante cucinano con un combustibile pulito, come gas o elettricità?",
-  "sentence": "Le altre 46 cucinano con combustibili come legna, carbone di legna o carbone.",
+  "sentence": "Le altre 46 cucinano con combustibili come legna, carbonella o carbone.",
   "stamp": "in Myanmar cucinano con combustibile pulito"
  },
  "people-parliament-esp": {
   "q": "Su 100 parlamentari in Spagna, quanti sono donne?",
-  "sentence": "Quindi gli uomini occupano circa 56 seggi su 100 nella sua camera bassa o unica.",
+  "sentence": "Quindi gli uomini occupano circa 56 seggi su 100 nella camera bassa.",
   "stamp": "parlamentari in Spagna sono donne"
  },
  "home-toilet-nga": {
   "q": "Su 100 persone in Nigeria, quante hanno in casa un bagno sicuro?",
-  "sentence": "Sicuro vuol dire un bagno non condiviso con altre case, dove i rifiuti sono smaltiti o trattati in modo sicuro.",
+  "sentence": "Sicuro vuol dire un bagno non condiviso con altre case, dove gli scarichi sono smaltiti o trattati in modo sicuro.",
   "stamp": "in Nigeria hanno un bagno sicuro in casa"
  },
  "work-farming-pak": {
@@ -565,9 +565,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "ad Haiti hanno la corrente in casa"
  },
  "money-account-mex": {
-  "q": "Su 100 adulti in Messico, quanti hanno un conto in banca o un conto di denaro mobile?",
-  "sentence": "Un conto di denaro mobile sta sul telefono, e non serve una filiale di banca.",
-  "stamp": "adulti in Messico hanno un conto bancario o mobile"
+  "q": "Su 100 adulti in Messico, quanti hanno un conto in banca o sul cellulare?",
+  "sentence": "Il conto sul cellulare sta tutto nel telefono: non serve una filiale di banca.",
+  "stamp": "adulti in Messico hanno un conto in banca o sul cellulare"
  },
  "home-internet-nga": {
   "q": "Su 100 persone in Nigeria, quante usano internet?",
@@ -581,12 +581,12 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-zaf": {
   "q": "Su 100 parlamentari in Sudafrica, quanti sono donne?",
-  "sentence": "Quindi gli uomini occupano circa 55 seggi su 100 nella sua camera bassa o unica.",
+  "sentence": "Quindi gli uomini occupano circa 55 seggi su 100 nella camera bassa.",
   "stamp": "parlamentari in Sudafrica sono donne"
  },
  "home-cooking-idn": {
   "q": "Su 100 persone in Indonesia, quante cucinano con un combustibile pulito, come gas o elettricità?",
-  "sentence": "Le altre 9 cucinano con combustibili come legna, carbone di legna o carbone.",
+  "sentence": "Le altre 9 cucinano con combustibili come legna, carbonella o carbone.",
   "stamp": "in Indonesia cucinano con combustibile pulito"
  },
  "people-children-pak": {
@@ -620,9 +620,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "in Mozambico hanno la corrente in casa"
  },
  "money-account-vnm": {
-  "q": "Su 100 adulti in Vietnam, quanti hanno un conto in banca o un conto di denaro mobile?",
-  "sentence": "Un conto di denaro mobile sta sul telefono, e non serve una filiale di banca.",
-  "stamp": "adulti in Vietnam hanno un conto bancario o mobile"
+  "q": "Su 100 adulti in Vietnam, quanti hanno un conto in banca o sul cellulare?",
+  "sentence": "Il conto sul cellulare sta tutto nel telefono: non serve una filiale di banca.",
+  "stamp": "adulti in Vietnam hanno un conto in banca o sul cellulare"
  },
  "home-internet-pak": {
   "q": "Su 100 persone in Pakistan, quante usano internet?",
@@ -630,13 +630,13 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "in Pakistan usano internet"
  },
  "work-women-ind": {
-  "q": "Su 100 persone che lavorano in India, quante sono donne?",
+  "q": "Su 100 persone nella forza lavoro in India, quante sono donne?",
   "sentence": "La forza lavoro conta tutte le persone che hanno un lavoro o lo cercano.",
-  "stamp": "tra chi lavora in India sono donne"
+  "stamp": "nella forza lavoro in India sono donne"
  },
  "people-parliament-swe": {
   "q": "Su 100 parlamentari in Svezia, quanti sono donne?",
-  "sentence": "Quindi gli uomini occupano circa 55 seggi su 100 nella sua camera bassa o unica.",
+  "sentence": "Quindi gli uomini occupano circa 55 seggi su 100 in parlamento.",
   "stamp": "parlamentari in Svezia sono donne"
  },
  "school-read-egy": {
@@ -656,7 +656,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "home-cooking-pak": {
   "q": "Su 100 persone in Pakistan, quante cucinano con un combustibile pulito, come gas o elettricità?",
-  "sentence": "Le altre 45 cucinano con combustibili come legna, carbone di legna o carbone.",
+  "sentence": "Le altre 45 cucinano con combustibili come legna, carbonella o carbone.",
   "stamp": "in Pakistan cucinano con combustibile pulito"
  },
  "people-children-nga": {
@@ -666,13 +666,13 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "home-toilet-ind": {
   "q": "Su 100 persone in India, quante hanno in casa un bagno sicuro?",
-  "sentence": "Sicuro vuol dire un bagno non condiviso con altre case, dove i rifiuti sono smaltiti o trattati in modo sicuro.",
+  "sentence": "Sicuro vuol dire un bagno non condiviso con altre case, dove gli scarichi sono smaltiti o trattati in modo sicuro.",
   "stamp": "in India hanno un bagno sicuro in casa"
  },
  "money-account-bgd": {
-  "q": "Su 100 adulti in Bangladesh, quanti hanno un conto in banca o un conto di denaro mobile?",
-  "sentence": "Un conto di denaro mobile sta sul telefono, e non serve una filiale di banca.",
-  "stamp": "adulti in Bangladesh hanno un conto bancario o mobile"
+  "q": "Su 100 adulti in Bangladesh, quanti hanno un conto in banca o sul cellulare?",
+  "sentence": "Il conto sul cellulare sta tutto nel telefono: non serve una filiale di banca.",
+  "stamp": "adulti in Bangladesh hanno un conto in banca o sul cellulare"
  },
  "home-electricity-tza": {
   "q": "Su 100 persone in Tanzania, quante hanno la corrente elettrica in casa?",
@@ -691,7 +691,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-mex": {
   "q": "Su 100 parlamentari in Messico, quanti sono donne?",
-  "sentence": "Quindi gli uomini occupano circa 50 seggi su 100 nella sua camera bassa o unica.",
+  "sentence": "Quindi gli uomini occupano circa 50 seggi su 100 nella camera bassa.",
   "stamp": "parlamentari in Messico sono donne"
  },
  "health-measles-nga": {
@@ -715,13 +715,13 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "in Brasile hanno acqua potabile sicura in casa"
  },
  "money-account-idn": {
-  "q": "Su 100 adulti in Indonesia, quanti hanno un conto in banca o un conto di denaro mobile?",
-  "sentence": "Un conto di denaro mobile sta sul telefono, e non serve una filiale di banca.",
-  "stamp": "adulti in Indonesia hanno un conto bancario o mobile"
+  "q": "Su 100 adulti in Indonesia, quanti hanno un conto in banca o sul cellulare?",
+  "sentence": "Il conto sul cellulare sta tutto nel telefono: non serve una filiale di banca.",
+  "stamp": "adulti in Indonesia hanno un conto in banca o sul cellulare"
  },
  "home-cooking-eth": {
   "q": "Su 100 persone in Etiopia, quante cucinano con un combustibile pulito, come gas o elettricità?",
-  "sentence": "Le altre 93 cucinano con combustibili come legna, carbone di legna o carbone.",
+  "sentence": "Le altre 93 cucinano con combustibili come legna, carbonella o carbone.",
   "stamp": "in Etiopia cucinano con combustibile pulito"
  },
  "people-children-jpn": {
@@ -741,7 +741,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-rwa": {
   "q": "Su 100 parlamentari in Ruanda, quanti sono donne?",
-  "sentence": "Quindi gli uomini occupano circa 36 seggi su 100 nella sua camera bassa o unica.",
+  "sentence": "Quindi gli uomini occupano circa 36 seggi su 100 nella camera bassa.",
   "stamp": "parlamentari in Ruanda sono donne"
  },
  "home-city-pak": {
@@ -856,7 +856,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-tur": {
   "q": "Su 100 parlamentari in Turchia, quanti sono donne?",
-  "sentence": "Quindi gli uomini occupano circa 80 seggi su 100 nella sua camera bassa o unica.",
+  "sentence": "Quindi gli uomini occupano circa 80 seggi su 100 in parlamento.",
   "stamp": "parlamentari in Turchia sono donne"
  },
  "teach-secondary-mex": {
@@ -1466,7 +1466,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-usa": {
   "q": "Su 100 parlamentari negli Stati Uniti, quanti sono donne?",
-  "sentence": "Quindi gli uomini occupano circa 71 seggi su 100 nella sua camera bassa o unica.",
+  "sentence": "Quindi gli uomini occupano circa 71 seggi su 100 nella camera bassa.",
   "stamp": "parlamentari negli Stati Uniti sono donne"
  },
  "home-internet-phl": {
@@ -1601,7 +1601,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-ita": {
   "q": "Su 100 parlamentari in Italia, quanti sono donne?",
-  "sentence": "Quindi gli uomini occupano circa 67 seggi su 100 nella sua camera bassa o unica.",
+  "sentence": "Quindi gli uomini occupano circa 67 seggi su 100 alla Camera dei deputati.",
   "stamp": "parlamentari in Italia sono donne"
  },
  "work-boss-tha": {
@@ -1731,7 +1731,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-sen": {
   "q": "Su 100 parlamentari in Senegal, quanti sono donne?",
-  "sentence": "Quindi gli uomini occupano circa 59 seggi su 100 nella sua camera bassa o unica.",
+  "sentence": "Quindi gli uomini occupano circa 59 seggi su 100 in parlamento.",
   "stamp": "parlamentari in Senegal sono donne"
  },
  "work-youth-jobless-ind": {
@@ -1796,7 +1796,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-chn": {
   "q": "Su 100 parlamentari in Cina, quanti sono donne?",
-  "sentence": "Quindi gli uomini occupano circa 73 seggi su 100 nella sua camera bassa o unica.",
+  "sentence": "Quindi gli uomini occupano circa 73 seggi su 100 in parlamento.",
   "stamp": "parlamentari in Cina sono donne"
  },
  "work-managers-swe": {

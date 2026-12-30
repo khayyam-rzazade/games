@@ -108,13 +108,13 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 - `p.the-club.apes.in2` — Orang-outan
 - `p.the-club.apes.in3` — Gibbon
 - `p.the-club.apes.out1` — Babouin
-- `p.the-club.apes.out2` — Lémur
+- `p.the-club.apes.out2` — Lémurien
 - `p.the-club.apes.door1` — Chimpanzé
 - `p.the-club.apes.door2` — Macaque
 - `p.the-club.apes.door3` — Humain
 - `p.the-club.apes.door4` — Mandrill
 - `p.the-club.apes.door5` — Bonobo
-- `p.the-club.apes.fact` — Ce sont des singes sans queue, à la différence des autres singes. Les humains en font partie aussi.
+- `p.the-club.apes.fact` — Ce sont des singes sans queue, alors que presque tous les autres singes en ont une. Les humains en font partie aussi.
 
 #### 8/148 · `seven-wonders` · day 8 (11 Oct 2026), 156 (8 Mar 2027), 304 (3 Aug 2027), 452 (29 Dec 2027) … · every 148 days
 
@@ -146,7 +146,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 - `p.the-club.nightshades.door3` — Tabac
 - `p.the-club.nightshades.door4` — Pois
 - `p.the-club.nightshades.door5` — Pomme
-- `p.the-club.nightshades.fact` — Toutes appartiennent à la même famille de plantes, les solanacées. La pomme de terre et le tabac sont cousins ; la patate douce, non.
+- `p.the-club.nightshades.fact` — Tous appartiennent à la même famille de plantes, les solanacées. La pomme de terre et le tabac sont cousins ; la patate douce, non.
 
 #### 10/148 · `moons` · day 10 (13 Oct 2026), 158 (10 Mar 2027), 306 (5 Aug 2027), 454 (31 Dec 2027) … · every 148 days
 
@@ -193,7 +193,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 - `p.the-club.japanese-words.door2` — Kimchi
 - `p.the-club.japanese-words.door3` — Origami
 - `p.the-club.japanese-words.door4` — Ketchup
-- `p.the-club.japanese-words.door5` — Honcho
+- `p.the-club.japanese-words.door5` — Bonsaï
 - `p.the-club.japanese-words.fact` — Chacun de ces mots a été emprunté au japonais. « Tycoon » vient de taikun, un titre qu’on donnait autrefois au shogun.
 
 #### 13/148 · `rodents` · day 13 (16 Oct 2026), 161 (13 Mar 2027), 309 (8 Aug 2027), 457 (3 Jan 2028) … · every 148 days
@@ -282,15 +282,15 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 - `p.the-club.cabbage.stamp` — Chou sauvage
 - `p.the-club.cabbage.in1` — Chou
 - `p.the-club.cabbage.in2` — Choux de Bruxelles
-- `p.the-club.cabbage.in3` — Chou-fleur
+- `p.the-club.cabbage.in3` — Brocoli
 - `p.the-club.cabbage.out1` — Laitue
 - `p.the-club.cabbage.out2` — Carotte
 - `p.the-club.cabbage.door1` — Kale
 - `p.the-club.cabbage.door2` — Épinard
-- `p.the-club.cabbage.door3` — Brocoli
+- `p.the-club.cabbage.door3` — Chou-fleur
 - `p.the-club.cabbage.door4` — Chou chinois
 - `p.the-club.cabbage.door5` — Chou-rave
-- `p.the-club.cabbage.fact` — Tous sont une seule et même espèce, le chou sauvage, que les agriculteurs ont façonnée en de nombreuses formes. Pas le chou chinois : il est de la même espèce que le navet.
+- `p.the-club.cabbage.fact` — Tous sont de la même espèce, le chou sauvage, auquel les agriculteurs ont donné bien des formes. Pas le chou chinois : il est de la même espèce que le navet.
 
 #### 19/148 · `arctic-circle` · day 19 (22 Oct 2026), 167 (19 Mar 2027), 315 (14 Aug 2027), 463 (9 Jan 2028) … · every 148 days
 
@@ -322,7 +322,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 - `p.the-club.viruses.door3` — Rhume
 - `p.the-club.viruses.door4` — Peste
 - `p.the-club.viruses.door5` — Polio
-- `p.the-club.viruses.fact` — Un virus cause chacune d’elles. Le paludisme vient d’un parasite que transportent les moustiques ; le choléra et la peste viennent de bactéries.
+- `p.the-club.viruses.fact` — Toutes sont causées par un virus. Le paludisme vient d’un parasite que transportent les moustiques ; le choléra et la peste viennent de bactéries.
 
 #### 21/148 · `woodwinds` · day 21 (24 Oct 2026), 169 (21 Mar 2027), 317 (16 Aug 2027), 465 (11 Jan 2028) … · every 148 days
 
@@ -434,7 +434,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 - `p.the-club.legumes.door3` — Soja
 - `p.the-club.legumes.door4` — Poivre noir
 - `p.the-club.legumes.door5` — Concombre
-- `p.the-club.legumes.fact` — Ce sont des légumineuses, des plantes de la famille du pois dont les graines poussent dans des gousses. L’arachide en est une : pour les botanistes, ce n’est pas une noix.
+- `p.the-club.legumes.fact` — Ce sont des légumineuses, des plantes de la famille du pois dont les graines poussent dans des gousses. L’arachide en est une : pour les botanistes, ce n’est pas un fruit à coque.
 
 #### 28/148 · `alloys` · day 28 (31 Oct 2026), 176 (28 Mar 2027), 324 (23 Aug 2027), 472 (18 Jan 2028) … · every 148 days · from day 28 of the first batch
 
@@ -466,7 +466,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 - `p.the-club.andersen.door3` — La Princesse au petit pois
 - `p.the-club.andersen.door4` — Pinocchio
 - `p.the-club.andersen.door5` — Hansel et Gretel
-- `p.the-club.andersen.fact` — Hans Christian Andersen a inventé chacun de ces contes. Cendrillon et Blanche-Neige sont de vieux contes populaires que d’autres ont mis par écrit.
+- `p.the-club.andersen.fact` — Hans Christian Andersen a écrit chacun de ces contes. Cendrillon et Blanche-Neige sont de vieux contes populaires que d’autres ont mis par écrit.
 
 #### 30/148 · `roman-emperors` · day 30 (2 Nov 2026), 178 (30 Mar 2027), 326 (25 Aug 2027), 474 (20 Jan 2028) … · every 148 days · from day 30 of the first batch
 
@@ -514,7 +514,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 - `p.the-club.olympics-1896.door3` — Lutte
 - `p.the-club.olympics-1896.door4` — Aviron
 - `p.the-club.olympics-1896.door5` — Tennis
-- `p.the-club.olympics-1896.fact` — Tous faisaient partie des premiers Jeux olympiques modernes, Athènes 1896. L’aviron était prévu aussi, mais le mauvais temps l’a empêché.
+- `p.the-club.olympics-1896.fact` — Tous faisaient partie des premiers Jeux olympiques modernes, Athènes 1896. L’aviron était prévu aussi, mais il a été annulé à cause du mauvais temps.
 
 #### 33/148 · `high-capitals` · day 33 (5 Nov 2026), 181 (2 Apr 2027), 329 (28 Aug 2027), 477 (23 Jan 2028) … · every 148 days · from day 33 of the first batch
 
@@ -530,7 +530,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 - `p.the-club.high-capitals.door3` — La Paz
 - `p.the-club.high-capitals.door4` — Nairobi
 - `p.the-club.high-capitals.door5` — Santiago
-- `p.the-club.high-capitals.fact` — Chacune se trouve à plus de 2 000 mètres au-dessus de la mer. La Paz, à environ 3 600 mètres, est la capitale la plus haute du monde.
+- `p.the-club.high-capitals.fact` — Chacune se trouve à plus de 2 000 mètres au-dessus de la mer. La Paz, à environ 3 600 mètres, est le siège de gouvernement le plus haut du monde.
 
 #### 34/148 · `no-bones` · day 34 (6 Nov 2026), 182 (3 Apr 2027), 330 (29 Aug 2027), 478 (24 Jan 2028) … · every 148 days · from day 34 of the first batch
 
@@ -562,7 +562,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 - `p.the-club.monarchies.door3` — Maroc
 - `p.the-club.monarchies.door4` — France
 - `p.the-club.monarchies.door5` — Pays-Bas
-- `p.the-club.monarchies.fact` — Dans chacun, un roi, une reine ou un empereur est chef de l’État. Les empereurs du Japon forment la plus ancienne dynastie encore sur un trône.
+- `p.the-club.monarchies.fact` — Dans tous ces pays, un roi, une reine ou un empereur est chef de l’État. Les empereurs du Japon forment la plus ancienne dynastie encore sur un trône.
 
 #### 36/148 · `berries` · day 36 (8 Nov 2026), 184 (5 Apr 2027), 332 (31 Aug 2027), 480 (26 Jan 2028) … · every 148 days
 
@@ -578,7 +578,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 - `p.the-club.berries.door3` — Myrtille
 - `p.the-club.berries.door4` — Cerise
 - `p.the-club.berries.door5` — Avocat
-- `p.the-club.berries.fact` — Pour un botaniste, une banane est une baie et une fraise n’en est pas une. Une vraie baie vient d’une seule fleur et garde ses graines dans la chair.
+- `p.the-club.berries.fact` — Pour un botaniste, une banane est une baie et une fraise n’en est pas une. Une vraie baie vient d’un seul ovaire, dans une seule fleur, et garde ses graines dans la chair.
 
 #### 37/148 · `africa` · day 37 (9 Nov 2026), 185 (6 Apr 2027), 333 (1 Sep 2027), 481 (27 Jan 2028) … · every 148 days
 
@@ -639,7 +639,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 - `p.the-club.named-countries.out2` — Équateur
 - `p.the-club.named-countries.door1` — Arabie saoudite
 - `p.the-club.named-countries.door2` — Costa Rica
-- `p.the-club.named-countries.door3` — Maurice
+- `p.the-club.named-countries.door3` — Île Maurice
 - `p.the-club.named-countries.door4` — Brésil
 - `p.the-club.named-countries.door5` — Islande
 - `p.the-club.named-countries.fact` — Chacun porte le nom d’une personne : la Colombie celui de Christophe Colomb, la Bolivie celui de Simón Bolívar, les Philippines celui du roi Philippe II d’Espagne.
@@ -710,7 +710,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 #### 45/148 · `former-capitals` · day 45 (17 Nov 2026), 193 (14 Apr 2027), 341 (9 Sep 2027), 489 (4 Feb 2028) … · every 148 days
 
-- `p.the-club.former-capitals.sign` — Elles ont déjà été la capitale
+- `p.the-club.former-capitals.sign` — Ce sont d’anciennes capitales
 - `p.the-club.former-capitals.stamp` — Anciennes capitales
 - `p.the-club.former-capitals.in1` — Rio de Janeiro
 - `p.the-club.former-capitals.in2` — Istanbul
@@ -744,7 +744,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 - `p.the-club.equator.sign` — L’équateur les traverse
 - `p.the-club.equator.stamp` — Sur l’équateur
-- `p.the-club.equator.in1` — Équateur
+- `p.the-club.equator.in1` — Somalie
 - `p.the-club.equator.in2` — Kenya
 - `p.the-club.equator.in3` — Indonésie
 - `p.the-club.equator.out1` — Pérou
@@ -754,7 +754,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 - `p.the-club.equator.door3` — Ouganda
 - `p.the-club.equator.door4` — Malaisie
 - `p.the-club.equator.door5` — Colombie
-- `p.the-club.equator.fact` — L’équateur passe par chacun d’eux. L’Équateur est même nommé d’après lui : en espagnol, ecuador veut dire équateur.
+- `p.the-club.equator.fact` — L’équateur passe par chacun d’eux. Il traverse aussi l’Équateur, qui lui doit son nom : en espagnol, ecuador veut dire équateur.
 
 #### 48/148 · `climacteric` · day 48 (20 Nov 2026), 196 (17 Apr 2027), 344 (12 Sep 2027), 492 (7 Feb 2028) … · every 148 days
 
@@ -785,7 +785,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 - `p.the-club.below-sea-level.door2` — Miami
 - `p.the-club.below-sea-level.door3` — Amsterdam
 - `p.the-club.below-sea-level.door4` — Maldives
-- `p.the-club.below-sea-level.door5` — Mer de Galilée
+- `p.the-club.below-sea-level.door5` — Lac de Tibériade
 - `p.the-club.below-sea-level.fact` — Tous se trouvent sous le niveau de la mer. Bakou, à 28 mètres en dessous, est la capitale la plus basse du monde.
 
 #### 50/148 · `flightless` · day 50 (22 Nov 2026), 198 (19 Apr 2027), 346 (14 Sep 2027), 494 (9 Feb 2028) … · every 148 days
@@ -818,7 +818,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 - `p.the-club.left-traffic.door3` — Thaïlande
 - `p.the-club.left-traffic.door4` — États-Unis
 - `p.the-club.left-traffic.door5` — Indonésie
-- `p.the-club.left-traffic.fact` — Dans chacun, on roule à gauche. Environ un tiers des habitants de la planète vivent dans des pays où c’est le cas.
+- `p.the-club.left-traffic.fact` — Dans tous ces pays, on roule à gauche. Environ un tiers des habitants de la planète vivent dans des pays où c’est le cas.
 
 #### 52/148 · `shakespeare` · day 52 (24 Nov 2026), 200 (21 Apr 2027), 348 (16 Sep 2027), 496 (11 Feb 2028) … · every 148 days
 
@@ -870,8 +870,8 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 #### 55/148 · `underground` · day 55 (27 Nov 2026), 203 (24 Apr 2027), 351 (19 Sep 2027), 499 (14 Feb 2028) … · every 148 days
 
-- `p.the-club.underground.sign` — Ils poussent sous le sol
-- `p.the-club.underground.stamp` — Sous le sol
+- `p.the-club.underground.sign` — Ils poussent sous terre
+- `p.the-club.underground.stamp` — Sous terre
 - `p.the-club.underground.in1` — Carotte
 - `p.the-club.underground.in2` — Pomme de terre
 - `p.the-club.underground.in3` — Ail
@@ -882,7 +882,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 - `p.the-club.underground.door3` — Gingembre
 - `p.the-club.underground.door4` — Asperge
 - `p.the-club.underground.door5` — Oignon
-- `p.the-club.underground.fact` — Tous poussent sous le sol. L’arachide aussi : après la floraison, une petite tige, le gynophore, s’enfonce dans la terre.
+- `p.the-club.underground.fact` — Tous poussent sous terre. L’arachide aussi : après la floraison, une petite tige, le gynophore, s’enfonce dans le sol.
 
 #### 56/148 · `borders-brazil` · day 56 (28 Nov 2026), 204 (25 Apr 2027), 352 (20 Sep 2027), 500 (15 Feb 2028) … · every 148 days
 
@@ -914,7 +914,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 - `p.the-club.arabic-words.door3` — Sofa
 - `p.the-club.arabic-words.door4` — Shampoing
 - `p.the-club.arabic-words.door5` — Zéro
-- `p.the-club.arabic-words.fact` — Chacun de ces mots est arrivé en français depuis l’arabe, en passant par d’autres langues. « Algèbre » vient de al-jabr, dans le titre d’un livre écrit il y a environ 1 200 ans.
+- `p.the-club.arabic-words.fact` — Chacun de ces mots est arrivé en français depuis l’arabe, en passant par d’autres langues. « Algèbre » vient d’al-jabr, dans le titre d’un livre écrit il y a environ 1 200 ans.
 
 #### 58/148 · `capitals` · day 58 (30 Nov 2026), 206 (27 Apr 2027), 354 (22 Sep 2027), 502 (17 Feb 2028) … · every 148 days
 
@@ -945,8 +945,8 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 - `p.the-club.citrus.door2` — Ananas
 - `p.the-club.citrus.door3` — Mandarine
 - `p.the-club.citrus.door4` — Kiwi
-- `p.the-club.citrus.door5` — Pomélo
-- `p.the-club.citrus.fact` — Ce sont tous des agrumes. Le pamplemousse est un croisement entre un pomélo et une orange douce.
+- `p.the-club.citrus.door5` — Pomélo chinois
+- `p.the-club.citrus.fact` — Ce sont tous des agrumes. Le pamplemousse est un croisement entre le pomélo chinois et l’orange douce.
 
 #### 60/148 · `island-countries` · day 60 (2 Dec 2026), 208 (29 Apr 2027), 356 (24 Sep 2027), 504 (19 Feb 2028) … · every 148 days
 
@@ -1122,7 +1122,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 - `p.the-club.danube.door3` — Roumanie
 - `p.the-club.danube.door4` — Italie
 - `p.the-club.danube.door5` — Slovaquie
-- `p.the-club.danube.fact` — Le Danube traverse ou longe dix pays. Une partie de la République tchèque, de la Pologne, de la Suisse et de l’Italie ne fait que verser ses eaux dans le Danube.
+- `p.the-club.danube.fact` — Le Danube traverse ou longe dix pays. Il ne passe pas en République tchèque, en Pologne, en Suisse ni en Italie, mais une partie de leurs eaux finit dans le fleuve.
 
 #### 71/148 · `japan-martial` · day 71 (13 Dec 2026), 219 (10 May 2027), 367 (5 Oct 2027), 515 (1 Mar 2028) … · every 148 days
 
@@ -1137,7 +1137,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 - `p.the-club.japan-martial.door2` — Taekwondo
 - `p.the-club.japan-martial.door3` — Muay-thaï
 - `p.the-club.japan-martial.door4` — Capoeira
-- `p.the-club.japan-martial.door5` — Jujutsu
+- `p.the-club.japan-martial.door5` — Ju-jitsu
 - `p.the-club.japan-martial.fact` — Chacun est né au Japon. Le taekwondo est coréen, le kung-fu chinois et la capoeira brésilienne.
 
 #### 72/148 · `mosquitoes` · day 72 (14 Dec 2026), 220 (11 May 2027), 368 (6 Oct 2027), 516 (2 Mar 2028) … · every 148 days
@@ -1182,11 +1182,11 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 - `p.the-club.china.out1` — Microscope
 - `p.the-club.china.out2` — Télescope
 - `p.the-club.china.door1` — Papier
-- `p.the-club.china.door2` — Biscuit chinois
+- `p.the-club.china.door2` — Fortune cookie
 - `p.the-club.china.door3` — Soie
 - `p.the-club.china.door4` — Verre
 - `p.the-club.china.door5` — Papier-monnaie
-- `p.the-club.china.fact` — Tous ont été inventés en Chine. Le biscuit chinois, non : il est sans doute né chez des immigrants japonais aux États-Unis.
+- `p.the-club.china.fact` — Tous ont été inventés en Chine. Le fortune cookie, non : il est sans doute né chez des immigrants japonais aux États-Unis.
 
 #### 75/148 · `caffeine` · day 75 (17 Dec 2026), 223 (14 May 2027), 371 (9 Oct 2027), 519 (5 Mar 2028) … · every 148 days
 
@@ -1212,7 +1212,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 - `p.the-club.southern-capitals.in2` — Buenos Aires
 - `p.the-club.southern-capitals.in3` — Pretoria
 - `p.the-club.southern-capitals.out1` — Le Caire
-- `p.the-club.southern-capitals.out2` — Bogotá
+- `p.the-club.southern-capitals.out2` — Bogota
 - `p.the-club.southern-capitals.door1` — Jakarta
 - `p.the-club.southern-capitals.door2` — Kampala
 - `p.the-club.southern-capitals.door3` — Lima
@@ -1581,12 +1581,12 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 - `p.the-club.palms.in3` — Açaï
 - `p.the-club.palms.out1` — Banane
 - `p.the-club.palms.out2` — Ananas
-- `p.the-club.palms.door1` — Huile de palme
+- `p.the-club.palms.door1` — Rotin
 - `p.the-club.palms.door2` — Mangue
 - `p.the-club.palms.door3` — Noix de bétel
 - `p.the-club.palms.door4` — Olive
 - `p.the-club.palms.door5` — Papaye
-- `p.the-club.palms.fact` — Les noix de coco, les dattes, l’açaï, l’huile de palme et les noix de bétel viennent tous de palmiers. Un bananier n’est pas un palmier : c’est une herbe géante.
+- `p.the-club.palms.fact` — Les noix de coco, les dattes, l’açaï, le rotin et les noix de bétel viennent tous de palmiers. Un bananier n’est pas un palmier : c’est une herbe géante.
 
 #### 100/148 · `mughals` · day 100 (11 Jan 2027), 248 (8 Jun 2027), 396 (3 Nov 2027), 544 (30 Mar 2028) … · every 148 days
 
@@ -1626,15 +1626,15 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 - `p.the-club.bears.stamp` — Ours
 - `p.the-club.bears.in1` — Grizzli
 - `p.the-club.bears.in2` — Ours polaire
-- `p.the-club.bears.in3` — Ours malais
+- `p.the-club.bears.in3` — Panda géant
 - `p.the-club.bears.out1` — Koala
 - `p.the-club.bears.out2` — Panda roux
-- `p.the-club.bears.door1` — Panda géant
+- `p.the-club.bears.door1` — Ours malais
 - `p.the-club.bears.door2` — Ourson d’eau
 - `p.the-club.bears.door3` — Ours à lunettes
 - `p.the-club.bears.door4` — Glouton
 - `p.the-club.bears.door5` — Ours lippu
-- `p.the-club.bears.fact` — Ce sont tous des ours, et le panda géant aussi. Le koala est un marsupial, et ni le panda roux ni le minuscule ourson d’eau ne sont des ours.
+- `p.the-club.bears.fact` — Ce sont tous des ours, y compris le panda géant. Le koala est un marsupial, et ni le panda roux ni le minuscule ourson d’eau ne sont des ours.
 
 #### 103/148 · `brass` · day 103 (14 Jan 2027), 251 (11 Jun 2027), 399 (6 Nov 2027), 547 (2 Apr 2028) … · every 148 days
 
@@ -1666,7 +1666,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 - `p.the-club.french-official.door3` — Haïti
 - `p.the-club.french-official.door4` — Égypte
 - `p.the-club.french-official.door5` — Suisse
-- `p.the-club.french-official.fact` — Le français est une langue officielle de chacun, selon la loi. L’Algérie et la Tunisie l’emploient beaucoup, mais ce n’est pas une langue officielle au sens de la loi.
+- `p.the-club.french-official.fact` — Dans tous ces pays, la loi fait du français une langue officielle. L’Algérie et la Tunisie l’emploient beaucoup, mais ce n’est pas une langue officielle au sens de la loi.
 
 #### 105/148 · `onion-family` · day 105 (16 Jan 2027), 253 (13 Jun 2027), 401 (8 Nov 2027), 549 (4 Apr 2028) … · every 148 days
 
@@ -1714,7 +1714,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 - `p.the-club.soviet-leaders.door3` — Gorbatchev
 - `p.the-club.soviet-leaders.door4` — Fidel Castro
 - `p.the-club.soviet-leaders.door5` — Ceaușescu
-- `p.the-club.soviet-leaders.fact` — Chacun a dirigé l’Union soviétique, de Lénine à Gorbatchev. Eltsine a dirigé la Russie après elle, et Trotski ne l’a jamais dirigée.
+- `p.the-club.soviet-leaders.fact` — Chacun a dirigé l’Union soviétique, de Lénine à Gorbatchev. Eltsine a ensuite dirigé la Russie, et Trotski n’a jamais dirigé l’Union soviétique.
 
 #### 108/148 · `decathlon` · day 108 (19 Jan 2027), 256 (16 Jun 2027), 404 (11 Nov 2027), 552 (7 Apr 2028) … · every 148 days
 
@@ -1794,7 +1794,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 - `p.the-club.insect-made.door3` — Propolis
 - `p.the-club.insect-made.door4` — Ambre
 - `p.the-club.insect-made.door5` — Gelée royale
-- `p.the-club.insect-made.fact` — Des insectes fabriquent chacun d’eux : abeilles, vers à soie et cochenilles de la laque. Les perles viennent de mollusques, et la laine de moutons.
+- `p.the-club.insect-made.fact` — Tous sont fabriqués par des insectes : abeilles, vers à soie et cochenilles de la laque. Les perles viennent des mollusques, et la laine des moutons.
 
 #### 113/148 · `new-wonders` · day 113 (24 Jan 2027), 261 (21 Jun 2027), 409 (16 Nov 2027), 557 (12 Apr 2028) … · every 148 days
 
@@ -1897,21 +1897,21 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 - `p.the-club.soy.sign` — Faits à partir de graines de soja
 - `p.the-club.soy.stamp` — Aliments au soja
 - `p.the-club.soy.in1` — Tofu
-- `p.the-club.soy.in2` — Sauce soja
+- `p.the-club.soy.in2` — Edamame
 - `p.the-club.soy.in3` — Miso
 - `p.the-club.soy.out1` — Houmous
 - `p.the-club.soy.out2` — Beurre de cacahuète
 - `p.the-club.soy.door1` — Tempeh
 - `p.the-club.soy.door2` — Polenta
-- `p.the-club.soy.door3` — Edamame
+- `p.the-club.soy.door3` — Tamari
 - `p.the-club.soy.door4` — Couscous
 - `p.the-club.soy.door5` — Natto
-- `p.the-club.soy.fact` — Le tofu, le tempeh, le miso et le natto sont tous faits à partir de graines de soja. Le houmous est fait de pois chiches, et la polenta de farine de maïs.
+- `p.the-club.soy.fact` — Le tofu, le tempeh, le miso, le natto et le tamari sont tous faits à partir de graines de soja. Le houmous est fait de pois chiches, et la polenta de farine de maïs.
 
 #### 120/148 · `hindi-words` · day 120 (31 Jan 2027), 268 (28 Jun 2027), 416 (23 Nov 2027), 564 (19 Apr 2028) … · every 148 days
 
 - `p.the-club.hindi-words.sign` — Des mots anglais venus de l’hindi
-- `p.the-club.hindi-words.stamp` — Mots hindi
+- `p.the-club.hindi-words.stamp` — Mots hindis
 - `p.the-club.hindi-words.in1` — Shampoo
 - `p.the-club.hindi-words.in2` — Pyjamas
 - `p.the-club.hindi-words.in3` — Jungle
@@ -1944,7 +1944,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 - `p.the-club.primates.sign` — Ce sont des primates
 - `p.the-club.primates.stamp` — Primates
-- `p.the-club.primates.in1` — Lémur
+- `p.the-club.primates.in1` — Lémurien
 - `p.the-club.primates.in2` — Babouin
 - `p.the-club.primates.in3` — Humain
 - `p.the-club.primates.out1` — Paresseux
@@ -1970,13 +1970,13 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 - `p.the-club.divided-islands.door3` — Terre de Feu
 - `p.the-club.divided-islands.door4` — Sicile
 - `p.the-club.divided-islands.door5` — Saint-Martin
-- `p.the-club.divided-islands.fact` — Chaque île est partagée entre deux pays ou plus. Bornéo est divisée en trois, entre l’Indonésie, la Malaisie et Brunei.
+- `p.the-club.divided-islands.fact` — Chaque île est partagée entre deux pays ou plus. Bornéo est divisée en trois, entre l’Indonésie, la Malaisie et le Brunei.
 
 #### 124/148 · `verdi` · day 124 (4 Feb 2027), 272 (2 Jul 2027), 420 (27 Nov 2027), 568 (23 Apr 2028) … · every 148 days
 
 - `p.the-club.verdi.sign` — Des opéras de Verdi
 - `p.the-club.verdi.stamp` — Opéras de Verdi
-- `p.the-club.verdi.in1` — Aida
+- `p.the-club.verdi.in1` — Aïda
 - `p.the-club.verdi.in2` — La Traviata
 - `p.the-club.verdi.in3` — Rigoletto
 - `p.the-club.verdi.out1` — Carmen
@@ -2002,7 +2002,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 - `p.the-club.bacteria.door3` — Lèpre
 - `p.the-club.bacteria.door4` — Rage
 - `p.the-club.bacteria.door5` — Typhoïde
-- `p.the-club.bacteria.fact` — Des bactéries causent chacune d’elles. La grippe et la rougeole viennent de virus, et le paludisme d’un parasite.
+- `p.the-club.bacteria.fact` — Toutes sont causées par des bactéries. La grippe et la rougeole viennent de virus, et le paludisme d’un parasite.
 
 #### 126/148 · `camel-family` · day 126 (6 Feb 2027), 274 (4 Jul 2027), 422 (29 Nov 2027), 570 (25 Apr 2028) … · every 148 days
 
@@ -2098,7 +2098,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 - `p.the-club.austen.door3` — Mansfield Park
 - `p.the-club.austen.door4` — Les Quatre Filles du docteur March
 - `p.the-club.austen.door5` — L’Abbaye de Northanger
-- `p.the-club.austen.fact` — Jane Austen a écrit six romans, et ceux-ci en font partie. Jane Eyre et Les Hauts de Hurlevent sont des sœurs Brontë.
+- `p.the-club.austen.fact` — Jane Austen a écrit six romans, et les voici tous les six. Jane Eyre et Les Hauts de Hurlevent sont l’œuvre des sœurs Brontë.
 
 #### 132/148 · `simple-machines` · day 132 (12 Feb 2027), 280 (10 Jul 2027), 428 (5 Dec 2027), 576 (1 May 2028) … · every 148 days
 
@@ -2106,7 +2106,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 - `p.the-club.simple-machines.stamp` — Machines simples
 - `p.the-club.simple-machines.in1` — Levier
 - `p.the-club.simple-machines.in2` — Poulie
-- `p.the-club.simple-machines.in3` — Coin
+- `p.the-club.simple-machines.in3` — Coin à fendre
 - `p.the-club.simple-machines.out1` — Ressort
 - `p.the-club.simple-machines.out2` — Aimant
 - `p.the-club.simple-machines.door1` — Vis
@@ -2192,7 +2192,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 - `p.the-club.grimm.door1` — Le Nain Tracassin
 - `p.the-club.grimm.door2` — Le Vilain Petit Canard
 - `p.the-club.grimm.door3` — Le Roi Grenouille
-- `p.the-club.grimm.door4` — Aladdin
+- `p.the-club.grimm.door4` — Aladin
 - `p.the-club.grimm.door5` — Peter Pan
 - `p.the-club.grimm.fact` — Jacob et Wilhelm Grimm les ont tous recueillis. La Petite Sirène et Le Vilain Petit Canard sont de Hans Christian Andersen.
 
@@ -2256,7 +2256,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 - `p.the-club.only-australia.door1` — Émeu
 - `p.the-club.only-australia.door2` — Kiwi
 - `p.the-club.only-australia.door3` — Diable de Tasmanie
-- `p.the-club.only-australia.door4` — Lémur
+- `p.the-club.only-australia.door4` — Lémurien
 - `p.the-club.only-australia.door5` — Panda
 - `p.the-club.only-australia.fact` — Dans la nature, tous vivent uniquement en Australie. Le kiwi vit seulement en Nouvelle-Zélande, et les opossums dans les Amériques.
 
@@ -2338,7 +2338,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 - `p.the-club.amphibians.door3` — Axolotl
 - `p.the-club.amphibians.door4` — Tortue
 - `p.the-club.amphibians.door5` — Cécilie
-- `p.the-club.amphibians.fact` — Ce sont tous des amphibiens, et les cécilies, qui n’ont pas de pattes, aussi. Les lézards, les geckos et les crocodiles sont des reptiles.
+- `p.the-club.amphibians.fact` — Ce sont tous des amphibiens, comme les cécilies, qui n’ont pas de pattes. Les lézards, les geckos et les crocodiles sont des reptiles.
 
 #### 147/148 · `african-rivers` · day 147 (27 Feb 2027), 295 (25 Jul 2027), 443 (20 Dec 2027), 591 (16 May 2028) … · every 148 days
 

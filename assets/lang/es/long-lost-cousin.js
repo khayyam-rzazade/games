@@ -14,7 +14,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Las termitas no son hormigas. Son cucarachas que se volvieron sociales."
  },
  "hyena": {
-  "fact": "Las hienas parecen perros, pero entre los carnívoros están del lado de los gatos, junto a los gatos, las civetas y las mangostas."
+  "fact": "Las hienas parecen perros, pero entre los carnívoros están del lado de los gatos, igual que las civetas y las mangostas."
  },
  "shark": {
   "fact": "Las rayas son parientes planos de los tiburones. Un atún, que es un pez óseo, está más cerca de un delfín que de un tiburón."
@@ -26,7 +26,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "El panda rojo no es un oso. Pertenece al grupo de los mapaches, las comadrejas y las mofetas. El panda gigante sí es un oso de verdad."
  },
  "mushroom": {
-  "fact": "Los hongos están más cerca de los animales que de las plantas. Un hongo es un primo lejano tuyo, no del roble."
+  "fact": "Los hongos están más cerca de los animales que de las plantas. Un hongo es primo más cercano tuyo que de un roble."
  },
  "bat": {
   "fact": "Los murciélagos no son ratones voladores. Pertenecen al grupo de los caballos, los gatos, los perros y las ballenas. Los ratones están en la otra gran rama, con los monos y con nosotros."
@@ -44,7 +44,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Las luciérnagas no son moscas. Son escarabajos, igual que las mariquitas."
  },
  "anteater": {
-  "fact": "Los osos hormigueros y los perezosos son parientes cercanos. Al pangolín lo llaman «oso hormiguero escamoso» y a la equidna «oso hormiguero espinoso», pero ninguno de los dos es un pariente cercano."
+  "fact": "Los osos hormigueros y los perezosos son parientes cercanos. Al pangolín lo llaman «oso hormiguero escamoso» y al equidna «oso hormiguero espinoso», pero ninguno de los dos es un pariente cercano."
  },
  "centipede": {
   "fact": "Los ciempiés y los milpiés son parientes cercanos. Ambos tienen muchas patas, y ninguno es un insecto."
@@ -53,7 +53,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "El cerdo hormiguero pertenece a un grupo africano que incluye a los elefantes, las vacas marinas y los damanes. No tiene un parentesco cercano con los cerdos."
  },
  "triceratops": {
-  "fact": "El Triceratops era un dinosaurio, y las aves son dinosaurios vivos. Las tortugas son reptiles de otra rama, y el cuerno del rinoceronte solo se le parece."
+  "fact": "El tricerátops era un dinosaurio, y las aves son dinosaurios vivos. Las tortugas son reptiles de otra rama, y el rinoceronte solo se le parece por los cuernos."
  },
  "seal": {
   "fact": "Las focas y las morsas son pinnípedos. Son carnívoros del lado de los perros, así que el perro viene después. Los delfines volvieron al mar por su cuenta."
@@ -65,7 +65,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Los parientes vivos más cercanos del pingüino son los albatros y los petreles. Las dos ramas se separaron hace unos 60 millones de años. Los frailecillos solo se parecen a los pingüinos."
  },
  "meerkat": {
-  "fact": "Los suricatos son mangostas, que están del lado de los gatos entre los carnívoros. Los osos están del lado de los perros, y los perros de las praderas, que se ponen de pie igual que ellos, son roedores."
+  "fact": "Las suricatas son mangostas y, entre los carnívoros, están del lado de los gatos. Los osos están del lado de los perros, y los perros de las praderas, que también se ponen de pie, son roedores."
  },
  "ant": {
   "fact": "Las hormigas evolucionaron a partir de las avispas y pertenecen al grupo de las avispas y las abejas. Las termitas son parientes de las cucarachas."
@@ -95,7 +95,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "El narval y la beluga son los únicos dos miembros vivos de su familia de ballenas."
  },
  "velociraptor": {
-  "fact": "El Velociraptor tenía plumas y era un pariente cercano de las aves."
+  "fact": "El velocirraptor tenía plumas y era un pariente cercano de las aves."
  },
  "orca": {
   "fact": "La orca es el miembro más grande de la familia de los delfines."
@@ -125,7 +125,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Las nutrias pertenecen a la familia de las comadrejas. Las focas son otros carnívoros, y los castores son roedores."
  },
  "stegosaurus": {
-  "fact": "El Stegosaurus y el Triceratops pertenecían a los dinosaurios de cadera de ave. El T. rex venía de la otra gran rama."
+  "fact": "El estegosaurio y el tricerátops pertenecían a los dinosaurios de cadera de ave. El T. rex venía de la otra gran rama."
  },
  "giant_panda": {
   "fact": "El panda gigante es un oso de verdad. El panda rojo no lo es: pertenece al grupo de los mapaches y las comadrejas."
@@ -134,7 +134,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Los erizos de mar y las estrellas de mar pertenecen al mismo grupo. Hasta un erizo está más cerca de un erizo de mar que una medusa."
  },
  "swallow": {
-  "fact": "Las golondrinas son aves cantoras, igual que los gorriones, y los loros son los parientes más cercanos de las aves cantoras. Los vencejos solo se parecen a las golondrinas."
+  "fact": "Las golondrinas son aves cantoras, igual que los gorriones. Los loros son parientes cercanos de las aves cantoras. Los vencejos solo se parecen a las golondrinas."
  },
  "tomato": {
   "fact": "El tomate y la papa pertenecen al mismo género. Los chiles están en la misma familia, la de las solanáceas. Los hongos ni siquiera son plantas."
@@ -173,7 +173,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "El Dimetrodon no era un dinosaurio. Pertenece a la línea que llevó a los mamíferos, así que está más cerca de un perro que del T. rex o de una gallina."
  },
  "armadillo": {
-  "fact": "Los armadillos pertenecen al grupo de los perezosos y los osos hormigueros. El pangolín también lleva armadura, pero pertenece al grupo de los gatos y otros carnívoros."
+  "fact": "Los armadillos pertenecen al grupo de los perezosos y los osos hormigueros. El pangolín también lleva armadura, pero está más cerca de los gatos y otros carnívoros."
  },
  "woodlouse": {
   "fact": "Las cochinillas de la humedad son crustáceos que viven en tierra, parientes de los camarones y los cangrejos."
@@ -185,7 +185,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Las anguilas son peces óseos, igual que los salmones. Las lampreas se parecen a las anguilas, pero son peces sin mandíbulas de una rama mucho más antigua. Incluso una rana está más cerca de una anguila."
  },
  "duck": {
-  "fact": "Los patos y las gallinas van juntos: las aves acuáticas como el pato y las gallináceas forman una misma rama antigua de aves. Las fochas solo se parecen a los patos."
+  "fact": "Los patos y las gallinas van juntos: los patos y sus parientes forman con las gallináceas una misma rama antigua de aves. Las fochas solo se parecen a los patos."
  },
  "dolphin": {
   "fact": "Los delfines y las ballenas descienden de mamíferos ungulados terrestres, el grupo de las vacas, los cerdos y los hipopótamos. Los caballos también son ungulados, pero de otra rama."
@@ -218,7 +218,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Las babosas son caracoles que perdieron su concha. El pulpo también es un molusco, y las lombrices de tierra pertenecen a otro grupo."
  },
  "echidna": {
-  "fact": "La equidna y el ornitorrinco son los únicos mamíferos que ponen huevos. Los erizos y los puercoespines desarrollaron sus púas por separado."
+  "fact": "El equidna y el ornitorrinco son los únicos mamíferos que ponen huevos. Los erizos y los puercoespines desarrollaron sus púas por separado."
  },
  "lungfish": {
   "fact": "Los peces pulmonados son los parientes vivos más cercanos de todos los animales de cuatro extremidades, así que un pez pulmonado está más cerca de una vaca que de un salmón. Su antepasado común vivió hace unos 420 millones de años."
@@ -233,7 +233,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Los mamuts eran elefantes, de la misma familia. Después vienen los manatíes: las vacas marinas son parientes cercanas de los elefantes. Los hipopótamos solo lo parecen."
  },
  "pterodactyl": {
-  "fact": "Los pterosaurios eran reptiles voladores y los parientes más cercanos de los dinosaurios, y las aves son dinosaurios. Los murciélagos aprendieron a volar por su cuenta."
+  "fact": "Los pterodáctilos eran reptiles voladores, parientes cercanos de los dinosaurios, y las aves son dinosaurios. Los murciélagos aprendieron a volar por su cuenta."
  },
  "earthworm": {
   "fact": "Las sanguijuelas son parientes cercanas de las lombrices de tierra."
@@ -248,13 +248,13 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Las grullas pueden parecerse a las garzas, pero pertenecen al mismo grupo que los rascones, como la focha. Las garzas pertenecen a otro grupo de aves."
  },
  "wolf": {
-  "fact": "Las focas son carnívoros del lado de los perros, así que un lobo está más cerca de una foca que de una hiena, que es del lado de los gatos. El tigre de Tasmania era un marsupial que solo se parecía a un lobo."
+  "fact": "Las focas son carnívoros del lado de los perros, así que un lobo está más cerca de una foca que de una hiena, que está del lado de los gatos. El tigre de Tasmania era un marsupial que solo se parecía a un lobo."
  },
  "tuna": {
   "fact": "Los atunes y los caballitos de mar no se parecen en nada, pero pertenecen al mismo grupo de peces óseos. Los salmones están en otra rama, y las anguilas en una más antigua."
  },
  "platypus": {
-  "fact": "El ornitorrinco tiene un pico como el de un pato y una cola como la de un castor, pero es un mamífero. Él y las equidnas son los únicos mamíferos vivos que ponen huevos."
+  "fact": "El ornitorrinco tiene un pico como el de un pato y una cola como la de un castor, pero es un mamífero. Junto con los equidnas, es el único mamífero vivo que pone huevos."
  },
  "lizard": {
   "fact": "Los lagartos y las aves son reptiles, así que un lagarto está más cerca de una gallina que de un perro. Las salamandras son anfibios, igual que las ranas."
@@ -320,7 +320,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Las ballenas son ungulados de dedos pares, igual que las vacas. Las focas pertenecen a la misma gran rama de mamíferos. Los conejos están en la otra."
  },
  "parrot": {
-  "fact": "Los loros son los parientes más cercanos de las aves paseriformes, como el gorrión. Los halcones vienen después. Los tucanes solo comparten con ellos el pico de colores vivos."
+  "fact": "Los loros son los parientes más cercanos de las aves cantoras, como el gorrión. Los halcones vienen después. Los tucanes solo comparten con los loros el pico de colores vivos."
  },
  "oak": {
   "fact": "El roble y la papa son plantas con flores. El musgo es una planta sin flores. Los hongos ni siquiera son plantas."
@@ -329,10 +329,10 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Las luciérnagas son escarabajos. Las cucarachas son insectos que solo se parecen a los escarabajos. Las arañas ni siquiera son insectos."
  },
  "coral": {
-  "fact": "Los corales y las medusas son cnidarios. Sus siguientes parientes más cercanos son animales como nosotros. Las esponjas se separaron antes que ambos."
+  "fact": "Los corales y las medusas son cnidarios. Después, sus parientes más cercanos son los animales como nosotros. Las esponjas se separaron antes que ambos."
  },
  "hedgehog": {
-  "fact": "Los erizos y las musarañas forman un grupo natural, junto con los topos. Los puercoespines solo comparten las púas: son roedores. Las equidnas son mamíferos que ponen huevos."
+  "fact": "Los erizos y las musarañas forman un grupo natural, junto con los topos. Los puercoespines solo comparten las púas: son roedores. Los equidnas son mamíferos que ponen huevos."
  },
  "grasshopper": {
   "fact": "Los saltamontes y las cucarachas pertenecen a la misma rama de insectos. Las mariposas también pueden doblar las alas hacia atrás. Las libélulas no."
@@ -356,7 +356,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Los gatos y los perros son carnívoros. El pangolín, con escamas y todo, pertenece a la misma gran rama de mamíferos. Los conejos pertenecen a otra."
  },
  "elephant_bird": {
-  "fact": "El ave elefante gigante era la más cercana al pequeño kiwi. El avestruz se separó antes. Las gallinas pertenecen a otra rama de aves."
+  "fact": "El pariente más cercano del ave elefante gigante era el pequeño kiwi. El avestruz se separó antes. Las gallinas pertenecen a otra rama de aves."
  },
  "rabbit": {
   "fact": "Los conejos no son roedores, pero los roedores, como la cobaya, son sus parientes más cercanos. Los seres humanos estamos en la misma gran rama. Los canguros son marsupiales."
@@ -380,13 +380,13 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "La libélula es un insecto, igual que la mosca. Los insectos están dentro del grupo de los crustáceos, así que el cangrejo viene después. Las arañas están en otra rama."
  },
  "prairie_dog": {
-  "fact": "El perro de las praderas no es un perro. Es una ardilla terrestre, un roedor igual que el ratón. Los suricatos son carnívoros, y los canguros son marsupiales."
+  "fact": "El perro de las praderas no es un perro. Es una ardilla terrestre, un roedor igual que el ratón. Las suricatas son carnívoras, y los canguros son marsupiales."
  },
  "sparrow": {
   "fact": "Aquí, los gorriones y los loros son los parientes más cercanos entre sí. Las águilas también son aves terrestres. Los colibríes pertenecen al grupo de los vencejos."
  },
  "raccoon": {
-  "fact": "Los mapaches y las comadrejas son parientes cercanos. El panda rojo pertenece al mismo grupo más amplio. Los osos son carnívoros de otra rama."
+  "fact": "Los mapaches y las comadrejas son parientes cercanos. El panda rojo pertenece a ese mismo gran grupo. Los osos son carnívoros de otra rama."
  },
  "chicken": {
   "fact": "Las gallinas y los patos están juntos en una rama temprana de las aves. Las palomas están en la rama principal. El T. rex era un dinosaurio, pero solo un primo lejano."
@@ -757,8 +757,8 @@ window.LG_PUZZLES["long-lost-cousin.things"] = {
  },
  "echidna": {
   "name": "Equidna",
-  "the": "la equidna",
-  "of": "de la equidna",
+  "the": "el equidna",
+  "of": "del equidna",
   "bare": "equidna"
  },
  "sloth": {
@@ -816,10 +816,10 @@ window.LG_PUZZLES["long-lost-cousin.things"] = {
   "bare": "elefante"
  },
  "triceratops": {
-  "name": "Triceratops",
-  "the": "el Triceratops",
-  "of": "del Triceratops",
-  "bare": "Triceratops"
+  "name": "Tricerátops",
+  "the": "el tricerátops",
+  "of": "del tricerátops",
+  "bare": "tricerátops"
  },
  "seal": {
   "name": "Foca",
@@ -882,10 +882,10 @@ window.LG_PUZZLES["long-lost-cousin.things"] = {
   "bare": "albatros"
  },
  "meerkat": {
-  "name": "Suricato",
-  "the": "el suricato",
-  "of": "del suricato",
-  "bare": "suricato"
+  "name": "Suricata",
+  "the": "la suricata",
+  "of": "de la suricata",
+  "bare": "suricata"
  },
  "prairie_dog": {
   "name": "Perro de las praderas",
@@ -1026,10 +1026,10 @@ window.LG_PUZZLES["long-lost-cousin.things"] = {
   "bare": "beluga"
  },
  "velociraptor": {
-  "name": "Velociraptor",
-  "the": "el Velociraptor",
-  "of": "del Velociraptor",
-  "bare": "Velociraptor"
+  "name": "Velocirraptor",
+  "the": "el velocirraptor",
+  "of": "del velocirraptor",
+  "bare": "velocirraptor"
  },
  "orca": {
   "name": "Orca",
@@ -1140,10 +1140,10 @@ window.LG_PUZZLES["long-lost-cousin.things"] = {
   "bare": "comadreja"
  },
  "stegosaurus": {
-  "name": "Stegosaurus",
-  "the": "el Stegosaurus",
-  "of": "del Stegosaurus",
-  "bare": "Stegosaurus"
+  "name": "Estegosaurio",
+  "the": "el estegosaurio",
+  "of": "del estegosaurio",
+  "bare": "estegosaurio"
  },
  "polar_bear": {
   "name": "Oso polar",

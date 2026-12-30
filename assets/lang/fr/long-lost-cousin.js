@@ -26,7 +26,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Le panda roux n’est pas un ours. Il fait partie du groupe des ratons laveurs, des belettes et des mouffettes. Le panda géant est un vrai ours."
  },
  "mushroom": {
-  "fact": "Les champignons sont plus proches des animaux que des plantes. Un champignon est ton lointain cousin, pas celui du chêne."
+  "fact": "Les champignons sont plus proches des animaux que des plantes. Un champignon est plus proche de toi que d’un chêne."
  },
  "bat": {
   "fact": "Les chauves-souris ne sont pas des souris volantes. Elles font partie du groupe des chevaux, des chats, des chiens et des baleines. Les souris sont sur l’autre grande branche, avec les singes et nous."
@@ -53,7 +53,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "L’oryctérope fait partie d’un groupe africain qui compte les éléphants, les vaches marines et les damans. Il n’est pas proche parent des cochons."
  },
  "triceratops": {
-  "fact": "Le tricératops était un dinosaure, et les oiseaux sont des dinosaures vivants. Les tortues sont des reptiles d’une autre branche, et la corne du rhinocéros ne fait que lui ressembler."
+  "fact": "Le tricératops était un dinosaure, et les oiseaux sont des dinosaures vivants. Les tortues sont des reptiles d’une autre branche, et la corne du rhinocéros ressemble seulement à celles du tricératops."
  },
  "seal": {
   "fact": "Les phoques et les morses sont tous deux des pinnipèdes. Ce sont des carnivores proches des chiens, donc le chien vient ensuite. Les dauphins sont retournés à la mer de leur côté."
@@ -68,10 +68,10 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Les suricates sont des mangoustes, du côté des chats parmi les carnivores. Les ours sont du côté des chiens, et les chiens de prairie, qui se tiennent debout de la même façon, sont des rongeurs."
  },
  "ant": {
-  "fact": "Les fourmis descendent des guêpes et font partie de la famille des guêpes et des abeilles. Les termites sont des parents des cafards."
+  "fact": "Les fourmis descendent des guêpes et font partie du même groupe que les guêpes et les abeilles. Les termites sont des parents des cafards."
  },
  "beaver": {
-  "fact": "Le castor est un rongeur, comme la souris. Les lapins ne sont pas des rongeurs, mais ce sont leurs plus proches voisins. Les loutres sont des carnivores."
+  "fact": "Le castor est un rongeur, comme la souris. Les lapins ne sont pas des rongeurs, mais ce sont leurs plus proches parents. Les loutres sont des carnivores."
  },
  "axolotl": {
   "fact": "L’axolotl est une salamandre, et les salamandres sont des amphibiens, comme les grenouilles. Les lézards sont des reptiles."
@@ -101,7 +101,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "L’orque, aussi appelée épaulard, est le plus grand membre de la famille des dauphins."
  },
  "flea": {
-  "fact": "Les puces sont plus proches des mouches que des poux. Les papillons viennent ensuite : comme les puces et les mouches, ils passent par un stade de nymphe. Les poux, eux, n’en ont pas."
+  "fact": "Les puces sont plus proches des mouches que des poux. Les papillons viennent ensuite : comme les puces et les mouches, ils ont une métamorphose complète. Les poux, eux, non."
  },
  "pangolin": {
   "fact": "Les plus proches parents vivants du pangolin sont les carnivores, comme les chats. Les chevaux sont sur une branche voisine. Ses écailles ressemblent seulement à la carapace d’un tatou."
@@ -134,7 +134,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Les oursins et les étoiles de mer font partie du même groupe. Même un hérisson est plus proche d’un oursin qu’une méduse."
  },
  "swallow": {
-  "fact": "Les hirondelles sont des passereaux, comme les moineaux, et les perroquets sont les plus proches parents des passereaux. Les martinets ne font que ressembler aux hirondelles."
+  "fact": "Les hirondelles sont des passereaux, comme les moineaux. Les perroquets sont de proches parents des passereaux. Les martinets ne font que ressembler aux hirondelles."
  },
  "tomato": {
   "fact": "La tomate et la pomme de terre appartiennent au même genre. Les piments sont de la même famille, celle des solanacées. Les champignons ne sont pas des plantes du tout."
@@ -146,13 +146,13 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Les abeilles descendent des guêpes."
  },
  "sugar_glider": {
-  "fact": "Le phalanger volant est un marsupial, du même ordre que le koala. Les écureuils volants ont développé leur peau de planeur de leur côté."
+  "fact": "Le phalanger volant est un marsupial, du même ordre que le koala. Les écureuils volants ont développé de leur côté la peau qui leur sert à planer."
  },
  "ichthyosaur": {
   "fact": "Les ichtyosaures étaient des reptiles marins. Leur forme de dauphin est apparue de façon indépendante : un grand classique des animaux qui se ressemblent sans être parents."
  },
  "thylacine": {
-  "fact": "Le tigre de Tasmanie était un marsupial, comme le kangourou. Il ne ressemblait au loup qu’en apparence. L’ornithorynque est australien lui aussi, mais il pond des œufs."
+  "fact": "Le tigre de Tasmanie était un marsupial, comme le kangourou. Il ne faisait que ressembler au loup. L’ornithorynque est australien lui aussi, mais il pond des œufs."
  },
  "whale_shark": {
   "fact": "Le requin-baleine est un requin. Les baleines sont des mammifères, et une baleine est plus proche d’un thon que de n’importe quel requin."
@@ -161,7 +161,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Les autruches et les émeus sont sur la même vieille branche d’oiseaux, celle qui compte aussi les kiwis et les nandous."
  },
  "tapir": {
-  "fact": "Les tapirs ressemblent un peu à des cochons, mais ils font partie de la famille des chevaux et des rhinocéros."
+  "fact": "Les tapirs ressemblent un peu à des cochons, mais ils font partie du même groupe que les chevaux et les rhinocéros."
  },
  "tick": {
   "fact": "Les tiques sont des arachnides, comme les araignées, et non des insectes."
@@ -173,7 +173,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Le dimétrodon n’était pas un dinosaure. Il appartient à la lignée qui a mené aux mammifères : il est donc plus proche d’un chien que du T. rex ou d’une poule."
  },
  "armadillo": {
-  "fact": "Les tatous font partie de la famille des paresseux et des fourmiliers. Le pangolin porte lui aussi une armure, mais il fait partie de la famille des chats et des autres carnivores."
+  "fact": "Les tatous font partie du même groupe que les paresseux et les fourmiliers. Le pangolin porte lui aussi une armure, mais il est plus proche des chats et des autres carnivores."
  },
  "woodlouse": {
   "fact": "Les cloportes sont des crustacés qui vivent sur terre, parents des crevettes et des crabes."
@@ -230,25 +230,25 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Le dodo était un pigeon géant qui ne savait pas voler. Son plus proche parent vivant est le pigeon de Nicobar."
  },
  "elephant": {
-  "fact": "Les mammouths étaient des éléphants, de la même famille. Les lamantins viennent ensuite : les vaches marines sont de proches parentes des éléphants. Les hippopotames n’en ont que l’air."
+  "fact": "Les mammouths étaient des éléphants, de la même famille. Les lamantins viennent ensuite : les vaches marines sont de proches parentes des éléphants. Les hippopotames ne font que leur ressembler."
  },
  "pterodactyl": {
-  "fact": "Les ptérosaures étaient des reptiles volants, les plus proches parents des dinosaures, et les oiseaux sont des dinosaures. Les chauves-souris ont appris à voler de leur côté."
+  "fact": "Les ptérodactyles étaient des reptiles volants, proches parents des dinosaures, et les oiseaux sont des dinosaures. Les chauves-souris ont appris à voler de leur côté."
  },
  "earthworm": {
   "fact": "Les sangsues sont de proches parentes des vers de terre."
  },
  "shrew": {
-  "fact": "Une musaraigne ressemble à une souris, mais ce n’est pas un rongeur. Elle fait partie de la famille des hérissons et des taupes, et même les chauves-souris lui sont plus proches que les souris."
+  "fact": "Une musaraigne ressemble à une souris, mais ce n’est pas un rongeur. Elle fait partie du même groupe que les hérissons et les taupes, et même les chauves-souris sont plus proches d’elle que les souris."
  },
  "horse": {
-  "fact": "Les chevaux, les rhinocéros et les tapirs sont des ongulés à nombre impair de doigts. Les vaches et les chameaux ont un nombre pair de doigts, une autre branche."
+  "fact": "Les chevaux, les rhinocéros et les tapirs sont des ongulés à nombre impair de doigts. Les vaches et les chameaux ont un nombre pair de doigts : c’est une autre branche."
  },
  "crane": {
   "fact": "Les grues ressemblent peut-être à des hérons, mais elles font partie du même groupe que les râles, comme la foulque. Les hérons appartiennent à un autre groupe d’oiseaux."
  },
  "wolf": {
-  "fact": "Les phoques sont des carnivores proches des chiens : un loup est donc plus proche d’un phoque que d’une hyène, qui est du côté des chats. Le tigre de Tasmanie était un marsupial qui ne ressemblait au loup qu’en apparence."
+  "fact": "Les phoques sont des carnivores proches des chiens : un loup est donc plus proche d’un phoque que d’une hyène, qui est du côté des chats. Le tigre de Tasmanie était un marsupial qui ne faisait que ressembler au loup."
  },
  "tuna": {
   "fact": "Les thons et les hippocampes ne se ressemblent pas du tout, mais ils font partie du même groupe de poissons osseux. Les saumons sont sur une autre branche, et les anguilles sur une plus ancienne."
@@ -263,7 +263,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Les lamantins font partie des afrothériens, un groupe de mammifères qui compte aussi les oryctéropes et les éléphants. Les morses et les dauphins font partie d’un autre groupe, et les vaches marines ont évolué pour leur ressembler de leur côté."
  },
  "housefly": {
-  "fact": "Les mouches, les papillons et les abeilles passent tous par une nymphe, et les abeilles se sont séparées en premier. Malgré son nom, la libellule n’est pas une mouche, et elle n’a pas de stade de nymphe."
+  "fact": "Les mouches, les papillons et les abeilles ont tous une métamorphose complète, et les abeilles se sont séparées en premier. La libellule, elle, n’est pas une mouche et n’a pas de métamorphose complète."
  },
  "lobster": {
   "fact": "Les insectes et les crustacés forment une même branche des arthropodes : un homard est donc plus proche d’un coléoptère que d’un scorpion. Les scorpions sont des arachnides."
@@ -272,13 +272,13 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Le pommier et le chêne font tous deux partie des rosidées, un grand groupe de plantes à fleurs. Les tomates sont aussi des plantes à fleurs. La mousse n’a pas de fleurs."
  },
  "pig": {
-  "fact": "Les cochons et les hippopotames sont tous deux des ongulés à nombre pair de doigts. Les chevaux ont un nombre impair de doigts, sur la même grande branche. Les lapins sont sur une autre."
+  "fact": "Les cochons et les hippopotames sont tous deux des ongulés à nombre pair de doigts. Les chevaux, qui ont un nombre impair de doigts, sont sur la même grande branche. Les lapins sont sur une autre."
  },
  "millipede": {
   "fact": "Les mille-pattes et les scolopendres sont tous deux des myriapodes. Les cloportes sont des crustacés, d’autres arthropodes. Les vers de terre ne sont pas des arthropodes du tout."
  },
  "mastodon": {
-  "fact": "Les mastodontes et les mammouths étaient tous deux des parents des éléphants. Les damans sont de petits cousins africains des éléphants. Les rhinocéros n’en ont que l’air."
+  "fact": "Les mastodontes et les mammouths étaient tous deux des parents des éléphants. Les damans sont de petits cousins africains des éléphants. Les rhinocéros ne font que leur ressembler."
  },
  "great_white": {
   "fact": "Les requins et les raies sont de proches parents, avec un squelette de cartilage. Les dauphins ressemblent à des requins, mais ce sont des mammifères. Le poulpe n’a pas de colonne vertébrale du tout."
@@ -293,22 +293,22 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "L’axolotl est une salamandre. Les grenouilles sont les plus proches parentes des salamandres. Les lézards ressemblent aux salamandres, mais ce sont des reptiles."
  },
  "heron": {
-  "fact": "Les hérons et les cigognes font partie du grand groupe des oiseaux aquatiques. Les grues ne font que ressembler aux hérons : elles font partie des râles. Les autruches sont encore plus loin."
+  "fact": "Les hérons et les cigognes font partie du grand groupe des oiseaux aquatiques. Les grues ne font que ressembler aux hérons : elles font partie du même groupe que les râles. Les autruches sont encore plus loin."
  },
  "sponge": {
   "fact": "Les éponges sont des animaux, comme les coraux. Les champignons forment leur propre règne, plus proche des animaux que celui des plantes. La mousse est une plante."
  },
  "moth": {
-  "fact": "La phalène est un papillon de nuit : les papillons de nuit et les papillons de jour font partie du même ordre d’insectes. Les mouches passent aussi par une nymphe. Les libellules sont une branche plus ancienne."
+  "fact": "La phalène est un papillon de nuit : les papillons de nuit et les papillons de jour font partie du même ordre d’insectes. Les mouches ont aussi une métamorphose complète. Les libellules sont une branche plus ancienne."
  },
  "orangutan": {
-  "fact": "Les orangs-outans et les humains sont tous deux des grands singes, avec les gorilles et les chimpanzés. Les singes sont des primates, mais pas des grands singes. Les paresseux ne partagent avec eux que la vie dans les arbres."
+  "fact": "Les orangs-outans et les humains sont tous deux des grands singes, avec les gorilles et les chimpanzés. Les singes à queue sont des primates, mais pas des grands singes. Les paresseux ne partagent avec eux que la vie dans les arbres."
  },
  "eagle": {
   "fact": "Les aigles et les pics sont tous deux des oiseaux terrestres, une grande branche d’oiseaux. Les hérons font partie des oiseaux aquatiques. Les poules se sont séparées encore plus tôt."
  },
  "leech": {
-  "fact": "Les sangsues sont de proches parentes des vers de terre. Les escargots font partie de la même grande branche d’animaux. Les serpents n’ont que l’air de vers."
+  "fact": "Les sangsues sont de proches parentes des vers de terre. Les escargots font partie de la même grande branche d’animaux. Les serpents ne font que ressembler aux vers."
  },
  "dog": {
   "fact": "Les phoques sont des carnivores proches des chiens : ils sont donc plus proches du chien que la hyène. Les hyènes sont du côté des chats, donc la hyène et le chat sont à égalité."
@@ -326,10 +326,10 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Le chêne et la pomme de terre sont tous deux des plantes à fleurs. La mousse est une plante sans fleurs. Les champignons ne sont pas des plantes du tout."
  },
  "beetle": {
-  "fact": "Les lucioles sont des coléoptères. Les cafards sont des insectes qui n’ont que l’air de coléoptères. Les araignées ne sont pas des insectes du tout."
+  "fact": "Les lucioles sont des coléoptères. Les cafards sont des insectes qui ne font que ressembler aux coléoptères. Les araignées ne sont pas des insectes du tout."
  },
  "coral": {
-  "fact": "Les coraux et les méduses sont tous deux des cnidaires. Les animaux comme nous sont leurs plus proches parents ensuite. Les éponges se sont séparées avant les deux."
+  "fact": "Les coraux et les méduses sont tous deux des cnidaires. Viennent ensuite les animaux comme nous. Les éponges se sont séparées avant les deux."
  },
  "hedgehog": {
   "fact": "Les hérissons et les musaraignes forment un seul groupe naturel, avec les taupes. Les porcs-épics ne partagent que les piquants : ce sont des rongeurs. Les échidnés sont des mammifères qui pondent des œufs."
@@ -338,13 +338,13 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Les sauterelles et les cafards font partie de la même branche d’insectes. Les papillons peuvent eux aussi replier leurs ailes en arrière. Les libellules, non."
  },
  "stork": {
-  "fact": "Les cigognes et les manchots font partie du même groupe d’oiseaux aquatiques. Les flamants roses sont plutôt de la famille des grèbes. Les autruches sont encore plus loin."
+  "fact": "Les cigognes et les manchots font partie du même groupe d’oiseaux aquatiques. Les flamants roses, eux, sont dans le groupe des grèbes. Les autruches sont encore plus loin."
  },
  "frog": {
-  "fact": "Les grenouilles et les salamandres sont les plus proches parentes l’une de l’autre. Les lézards et les humains sont sur une autre branche, donc ils sont tout aussi loin."
+  "fact": "Les grenouilles et les salamandres sont les plus proches parentes l’une de l’autre. Les lézards et les humains sont sur une autre branche, donc ils sont à égalité."
  },
  "llama": {
-  "fact": "Les baleines sont des ongulés à nombre pair de doigts, comme les lamas : ce sont donc de plus proches parentes que les chevaux, qui ont un nombre impair de doigts. Les kangourous sont des marsupiaux."
+  "fact": "Les baleines sont des ongulés à nombre pair de doigts, comme les lamas : elles sont donc plus proches d’eux que les chevaux, qui ont un nombre impair de doigts. Les kangourous sont des marsupiaux."
  },
  "spider": {
   "fact": "Les araignées et les scorpions sont tous deux des arachnides. Les insectes, comme les fourmis, se trouvent à l’intérieur du groupe des crustacés, donc la fourmi et le crabe sont à égalité."
@@ -356,19 +356,19 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Les chats et les chiens sont tous deux des carnivores. Le pangolin, écailles comprises, fait partie de la même grande branche de mammifères. Les lapins font partie d’une autre."
  },
  "elephant_bird": {
-  "fact": "L’oiseau-éléphant géant était le plus proche du petit kiwi. L’autruche s’est séparée plus tôt. Les poules font partie d’une autre branche d’oiseaux."
+  "fact": "Le plus proche parent de l’oiseau-éléphant géant est le petit kiwi. L’autruche s’est séparée plus tôt. Les poules font partie d’une autre branche d’oiseaux."
  },
  "rabbit": {
   "fact": "Les lapins ne sont pas des rongeurs, mais les rongeurs, comme le cochon d’Inde, sont leurs plus proches parents. Les humains sont sur la même grande branche. Les kangourous sont des marsupiaux."
  },
  "crab": {
-  "fact": "Les crabes et les homards sont les décapodes qui marchent. Les crevettes sont aussi des décapodes, mais nageuses. La limule n’est pas un crabe : elle est parente des araignées."
+  "fact": "Les crabes et les homards sont les décapodes qui marchent. Les crevettes sont aussi des décapodes, mais elles nagent. La limule n’est pas un crabe : elle est parente des araignées."
  },
  "albatross": {
   "fact": "Les albatros et les manchots font tous deux partie du grand groupe des oiseaux aquatiques. Les aigles sont des oiseaux terrestres. Les canards sont sur une branche d’oiseaux plus ancienne."
  },
  "walrus": {
-  "fact": "Le morse est de la famille des phoques et des otaries. Les ours sont aussi des carnivores proches des chiens, donc ils sont plus proches que les lamantins, qui n’en ont que l’air."
+  "fact": "Le morse fait partie du même groupe que les phoques et les otaries. Les ours sont aussi des carnivores proches des chiens, donc ils sont plus proches que les lamantins, qui ne font que lui ressembler."
  },
  "lamprey": {
   "fact": "La lamproie est un poisson sans mâchoire, mais c’est un vertébré, comme le saumon. Les sangsues sont des vers sans colonne vertébrale. Les méduses sont encore plus loin."
@@ -383,13 +383,13 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Le chien de prairie n’est pas un chien. C’est un écureuil terrestre, un rongeur comme la souris. Les suricates sont des carnivores, et les kangourous des marsupiaux."
  },
  "sparrow": {
-  "fact": "Les moineaux et les perroquets sont ici les plus proches parents l’un de l’autre. Les aigles sont aussi des oiseaux terrestres. Les colibris sont de la famille des martinets."
+  "fact": "Les moineaux et les perroquets sont ici les plus proches parents l’un de l’autre. Les aigles sont aussi des oiseaux terrestres. Les colibris font partie du même groupe que les martinets."
  },
  "raccoon": {
   "fact": "Les ratons laveurs et les belettes sont de proches parents. Le panda roux fait partie du même groupe plus large. Les ours sont des carnivores d’une autre branche."
  },
  "chicken": {
-  "fact": "Les poules et les canards sont ensemble sur une branche précoce d’oiseaux. Les pigeons sont sur la branche principale. Le T. rex était un dinosaure, mais seulement un lointain cousin."
+  "fact": "Les poules et les canards sont ensemble sur une vieille branche d’oiseaux. Les pigeons sont sur la branche principale. Le T. rex était un dinosaure, mais seulement un lointain cousin."
  },
  "salmon": {
   "fact": "Les saumons et les thons font tous deux partie des poissons à nageoires rayonnées. Les dipneustes sont aussi des poissons osseux, mais à nageoires charnues. Les requins ont un squelette de cartilage."
@@ -401,13 +401,13 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Les poux et les puces sont tous deux des insectes sans ailes. Les tiques piquent aussi, mais ce sont des arachnides. Les vers de terre ne sont pas des arthropodes du tout."
  },
  "iguana": {
-  "fact": "Les iguanes et les dragons de Komodo sont tous deux des lézards. Les crocodiles sont des reptiles d’une autre branche. Les salamandres n’ont que l’air de lézards : ce sont des amphibiens."
+  "fact": "Les iguanes et les dragons de Komodo sont tous deux des lézards. Les crocodiles sont des reptiles d’une autre branche. Les salamandres ne font que ressembler aux lézards : ce sont des amphibiens."
  },
  "capybara": {
   "fact": "Les capybaras et les porcs-épics font partie de la même branche de rongeurs. Les souris sont des rongeurs d’une autre branche. Les cochons ne sont pas des rongeurs du tout."
  },
  "cockroach": {
-  "fact": "Les termites sont une sorte de cafard qui vit en colonies. Les mantes sont leurs proches parentes. Les coléoptères n’ont que l’air de cafards."
+  "fact": "Les termites sont une sorte de cafard qui vit en colonies. Les mantes sont leurs proches parentes. Les coléoptères ne font que ressembler aux cafards."
  },
  "mussel": {
   "fact": "Les moules et les poulpes sont tous deux des mollusques. Les balanes vivent aussi dans des coquilles sur les rochers, mais ce sont des crustacés. Les coraux sont encore plus loin."
@@ -425,25 +425,25 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "fact": "Les raies sont de proches parentes des requins : tous deux ont un squelette de cartilage. Les saumons sont des poissons osseux. Le poulpe n’a pas de colonne vertébrale du tout."
  },
  "ladybird": {
-  "fact": "Les coccinelles sont des coléoptères. Les coléoptères et les papillons passent tous deux par une nymphe ; les cafards, non. Les tiques ne sont pas des insectes du tout."
+  "fact": "Les coccinelles sont des coléoptères. Les coléoptères et les papillons ont tous deux une métamorphose complète ; les cafards, non. Les tiques ne sont pas des insectes du tout."
  },
  "rhino": {
-  "fact": "Les rhinocéros et les tapirs sont les plus proches parents l’un de l’autre. Les chevaux sont aussi des ongulés à nombre impair de doigts. Les éléphants n’en ont que l’air."
+  "fact": "Les rhinocéros et les tapirs sont les plus proches parents l’un de l’autre. Les chevaux sont aussi des ongulés à nombre impair de doigts. Les éléphants ne font que leur ressembler."
  },
  "coot": {
   "fact": "Les foulques et les grues font partie du même ordre d’oiseaux. Les hérons appartiennent à un autre groupe. Les canards sont sur une branche plus ancienne."
  },
  "gorilla": {
-  "fact": "Les gorilles, les chimpanzés et les humains forment un même groupe proche de grands singes. Les orangs-outans se sont séparés plus tôt. Les singes ne sont pas des grands singes du tout."
+  "fact": "Parmi les grands singes, les gorilles, les chimpanzés et les humains sont très proches. Les orangs-outans se sont séparés plus tôt. Les singes à queue ne sont pas des grands singes du tout."
  },
  "squid": {
   "fact": "Les calmars et les poulpes sont tous deux des céphalopodes. Les escargots sont aussi des mollusques, mais d’une autre classe. Les méduses ne sont pas des mollusques du tout."
  },
  "wasp": {
-  "fact": "Les fourmis et les guêpes font partie du même ordre d’insectes, avec les abeilles. Les mouches passent aussi par une nymphe. Les sauterelles, non."
+  "fact": "Les fourmis et les guêpes font partie du même ordre d’insectes, avec les abeilles. Les mouches ont aussi une métamorphose complète. Les sauterelles, non."
  },
  "flying_squirrel": {
-  "fact": "Les écureuils volants et les chiens de prairie sont tous deux des écureuils. Les souris sont aussi des rongeurs. Le phalanger volant ne leur ressemble qu’en apparence : c’est un marsupial."
+  "fact": "Les écureuils volants et les chiens de prairie sont tous deux des écureuils. Les souris sont aussi des rongeurs. Le phalanger volant ne fait que leur ressembler : c’est un marsupial."
  },
  "emu": {
   "fact": "Le kiwi est plus proche de l’émeu que l’autruche : les autruches se sont séparées en premier. Les dindons sont sur une tout autre branche."
@@ -648,10 +648,10 @@ window.LG_PUZZLES["long-lost-cousin.things"] = {
   "bare": "chauve-souris"
  },
  "monkey": {
-  "name": "Singe",
-  "the": "le singe",
-  "of": "du singe",
-  "bare": "singe"
+  "name": "Singe à queue",
+  "the": "le singe à queue",
+  "of": "du singe à queue",
+  "bare": "singe à queue"
  },
  "horse": {
   "name": "Cheval",

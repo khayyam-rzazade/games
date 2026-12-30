@@ -30,11 +30,11 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 
 #### 7/148 · `red_panda` · day 7 (10 Oct 2026), 155 (7 Mar 2027), 303 (2 Aug 2027), 451 (28 Dec 2027) … · every 148 days
 
-- `p.long-lost-cousin.red_panda.fact` — Il panda rosso non è un orso. Appartiene al gruppo di procioni, donnole e puzzole. Il panda gigante è un vero orso.
+- `p.long-lost-cousin.red_panda.fact` — Il panda rosso non è un orso. Appartiene al gruppo di procioni, donnole e moffette. Il panda gigante è un vero orso.
 
 #### 8/148 · `mushroom` · day 8 (11 Oct 2026), 156 (8 Mar 2027), 304 (3 Aug 2027), 452 (29 Dec 2027) … · every 148 days
 
-- `p.long-lost-cousin.mushroom.fact` — I funghi sono più vicini agli animali che alle piante. Un fungo è un tuo lontano cugino, non un cugino della quercia.
+- `p.long-lost-cousin.mushroom.fact` — I funghi sono più vicini agli animali che alle piante. Un fungo è un cugino più vicino a te che a una quercia.
 
 #### 9/148 · `bat` · day 9 (12 Oct 2026), 157 (9 Mar 2027), 305 (4 Aug 2027), 453 (30 Dec 2027) … · every 148 days
 
@@ -66,11 +66,11 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 
 #### 16/148 · `aardvark` · day 16 (19 Oct 2026), 164 (16 Mar 2027), 312 (11 Aug 2027), 460 (6 Jan 2028) … · every 148 days
 
-- `p.long-lost-cousin.aardvark.fact` — L'oritteropo appartiene a un gruppo africano che comprende elefanti, sirenii e procavie. Non è strettamente imparentato con i maiali.
+- `p.long-lost-cousin.aardvark.fact` — L'oritteropo appartiene a un gruppo africano che comprende elefanti, lamantini e procavie. Non è strettamente imparentato con i maiali.
 
 #### 17/148 · `triceratops` · day 17 (20 Oct 2026), 165 (17 Mar 2027), 313 (12 Aug 2027), 461 (7 Jan 2028) … · every 148 days
 
-- `p.long-lost-cousin.triceratops.fact` — Il Triceratops era un dinosauro, e gli uccelli sono dinosauri ancora viventi. Le tartarughe sono rettili di un altro ramo, e il corno del rinoceronte è solo una somiglianza.
+- `p.long-lost-cousin.triceratops.fact` — Il Triceratops era un dinosauro, e gli uccelli sono dinosauri ancora viventi. Le tartarughe sono rettili di un altro ramo, e il rinoceronte gli somiglia solo per il corno.
 
 #### 18/148 · `seal` · day 18 (21 Oct 2026), 166 (18 Mar 2027), 314 (13 Aug 2027), 462 (8 Jan 2028) … · every 148 days
 
@@ -134,7 +134,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 
 #### 33/148 · `flea` · day 33 (5 Nov 2026), 181 (2 Apr 2027), 329 (28 Aug 2027), 477 (23 Jan 2028) … · every 148 days · from day 33 of the first batch
 
-- `p.long-lost-cousin.flea.fact` — Le pulci sono più vicine alle mosche che ai pidocchi. Le farfalle vengono dopo: come le pulci e le mosche, passano per una pupa. I pidocchi no.
+- `p.long-lost-cousin.flea.fact` — Le pulci sono più vicine alle mosche che ai pidocchi. Le farfalle vengono dopo: come le pulci e le mosche, hanno lo stadio di pupa. I pidocchi no.
 
 #### 34/148 · `pangolin` · day 34 (6 Nov 2026), 182 (3 Apr 2027), 330 (29 Aug 2027), 478 (24 Jan 2028) … · every 148 days · from day 34 of the first batch
 
@@ -142,7 +142,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 
 #### 35/148 · `barnacle` · day 35 (7 Nov 2026), 183 (4 Apr 2027), 331 (30 Aug 2027), 479 (25 Jan 2028) … · every 148 days
 
-- `p.long-lost-cousin.barnacle.fact` — I balani sembrano molluschi, ma sono crostacei, parenti dei granchi. I ragni sono altri artropodi, e le cozze sono molluschi.
+- `p.long-lost-cousin.barnacle.fact` — I denti di cane sembrano molluschi, ma sono crostacei, parenti dei granchi. I ragni sono parenti più lontani, e le cozze sono molluschi.
 
 #### 36/148 · `kiwi` · day 36 (8 Nov 2026), 184 (5 Apr 2027), 332 (31 Aug 2027), 480 (26 Jan 2028) … · every 148 days
 
@@ -166,7 +166,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 
 #### 41/148 · `stegosaurus` · day 41 (13 Nov 2026), 189 (10 Apr 2027), 337 (5 Sep 2027), 485 (31 Jan 2028) … · every 148 days
 
-- `p.long-lost-cousin.stegosaurus.fact` — Lo Stegosaurus e il Triceratops appartenevano entrambi agli ornitischi, i dinosauri con il bacino da uccello. Il T. rex veniva dall'altro grande ramo.
+- `p.long-lost-cousin.stegosaurus.fact` — Lo stegosauro e il Triceratops appartenevano entrambi agli ornitischi, i dinosauri con il bacino da uccello. Il T. rex veniva dall'altro grande ramo.
 
 #### 42/148 · `giant_panda` · day 42 (14 Nov 2026), 190 (11 Apr 2027), 338 (6 Sep 2027), 486 (1 Feb 2028) … · every 148 days
 
@@ -178,7 +178,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 
 #### 44/148 · `swallow` · day 44 (16 Nov 2026), 192 (13 Apr 2027), 340 (8 Sep 2027), 488 (3 Feb 2028) … · every 148 days
 
-- `p.long-lost-cousin.swallow.fact` — Le rondini sono uccelli canori, come i passeri, e i pappagalli sono i parenti più stretti degli uccelli canori. I rondoni somigliano alle rondini soltanto all'apparenza.
+- `p.long-lost-cousin.swallow.fact` — Le rondini sono uccelli canori, come i passeri. I pappagalli sono parenti stretti degli uccelli canori. I rondoni somigliano alle rondini soltanto all'apparenza.
 
 #### 45/148 · `tomato` · day 45 (17 Nov 2026), 193 (14 Apr 2027), 341 (9 Sep 2027), 489 (4 Feb 2028) … · every 148 days
 
@@ -230,7 +230,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 
 #### 57/148 · `armadillo` · day 57 (29 Nov 2026), 205 (26 Apr 2027), 353 (21 Sep 2027), 501 (16 Feb 2028) … · every 148 days
 
-- `p.long-lost-cousin.armadillo.fact` — Gli armadilli appartengono al gruppo di bradipi e formichieri. Anche il pangolino porta un'armatura, ma appartiene al gruppo di gatti e altri carnivori.
+- `p.long-lost-cousin.armadillo.fact` — Gli armadilli appartengono al gruppo di bradipi e formichieri. Anche il pangolino porta un'armatura, ma è più vicino ai gatti e agli altri carnivori.
 
 #### 58/148 · `woodlouse` · day 58 (30 Nov 2026), 206 (27 Apr 2027), 354 (22 Sep 2027), 502 (17 Feb 2028) … · every 148 days
 
@@ -278,7 +278,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 
 #### 69/148 · `hyrax` · day 69 (11 Dec 2026), 217 (8 May 2027), 365 (3 Oct 2027), 513 (28 Feb 2028) … · every 148 days
 
-- `p.long-lost-cousin.hyrax.fact` — La procavia assomiglia a una cavia, ma i suoi parenti viventi più stretti sono gli elefanti e i sirenii. L'oritteropo viene dallo stesso gruppo africano.
+- `p.long-lost-cousin.hyrax.fact` — La procavia assomiglia a una cavia, ma i suoi parenti viventi più stretti sono gli elefanti e i lamantini. L'oritteropo viene dallo stesso gruppo africano.
 
 #### 70/148 · `komodo` · day 70 (12 Dec 2026), 218 (9 May 2027), 366 (4 Oct 2027), 514 (29 Feb 2028) … · every 148 days
 
@@ -306,11 +306,11 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 
 #### 76/148 · `elephant` · day 76 (18 Dec 2026), 224 (15 May 2027), 372 (10 Oct 2027), 520 (6 Mar 2028) … · every 148 days
 
-- `p.long-lost-cousin.elephant.fact` — I mammut erano elefanti, della stessa famiglia. Vengono poi i lamantini: i sirenii sono parenti stretti degli elefanti. Gli ippopotami ne hanno solo l'aspetto.
+- `p.long-lost-cousin.elephant.fact` — I mammut erano elefanti, della stessa famiglia. Subito dopo vengono i lamantini, parenti stretti degli elefanti. Gli ippopotami somigliano loro soltanto nell'aspetto.
 
 #### 77/148 · `pterodactyl` · day 77 (19 Dec 2026), 225 (16 May 2027), 373 (11 Oct 2027), 521 (7 Mar 2028) … · every 148 days
 
-- `p.long-lost-cousin.pterodactyl.fact` — Gli pterosauri erano rettili volanti e i parenti più stretti dei dinosauri, e gli uccelli sono dinosauri. I pipistrelli hanno imparato a volare per conto loro.
+- `p.long-lost-cousin.pterodactyl.fact` — Gli pterodattili erano rettili volanti, parenti stretti dei dinosauri, e gli uccelli sono dinosauri. I pipistrelli hanno imparato a volare per conto loro.
 
 #### 78/148 · `earthworm` · day 78 (20 Dec 2026), 226 (17 May 2027), 374 (12 Oct 2027), 522 (8 Mar 2028) … · every 148 days
 
@@ -322,7 +322,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 
 #### 80/148 · `horse` · day 80 (22 Dec 2026), 228 (19 May 2027), 376 (14 Oct 2027), 524 (10 Mar 2028) … · every 148 days
 
-- `p.long-lost-cousin.horse.fact` — Cavalli, rinoceronti e tapiri sono i mammiferi con gli zoccoli e un numero dispari di dita. Mucche e cammelli ne hanno un numero pari, un ramo diverso.
+- `p.long-lost-cousin.horse.fact` — Cavalli, rinoceronti e tapiri sono i mammiferi con gli zoccoli e un numero dispari di dita. Mucche e cammelli ne hanno un numero pari: sono un ramo diverso.
 
 #### 81/148 · `crane` · day 81 (23 Dec 2026), 229 (20 May 2027), 377 (15 Oct 2027), 525 (11 Mar 2028) … · every 148 days
 
@@ -346,11 +346,11 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 
 #### 86/148 · `manatee` · day 86 (28 Dec 2026), 234 (25 May 2027), 382 (20 Oct 2027), 530 (16 Mar 2028) … · every 148 days
 
-- `p.long-lost-cousin.manatee.fact` — I lamantini appartengono agli Afroteri, un gruppo di mammiferi che comprende oritteropi ed elefanti. Trichechi e delfini appartengono a un altro gruppo, e i sirenii hanno sviluppato per conto loro un aspetto simile al loro.
+- `p.long-lost-cousin.manatee.fact` — I lamantini appartengono agli Afroteri, un gruppo di mammiferi che comprende oritteropi ed elefanti. Trichechi e delfini appartengono a un altro gruppo: i lamantini sono diventati simili a loro per conto proprio.
 
 #### 87/148 · `housefly` · day 87 (29 Dec 2026), 235 (26 May 2027), 383 (21 Oct 2027), 531 (17 Mar 2028) … · every 148 days
 
-- `p.long-lost-cousin.housefly.fact` — Mosche, farfalle e api passano tutte per una pupa, e le api si sono separate per prime. La libellula non è una mosca (in inglese si chiama «dragonfly», «mosca drago») e non ha lo stadio di pupa.
+- `p.long-lost-cousin.housefly.fact` — Mosche, farfalle e api hanno tutte lo stadio di pupa, e le api si sono separate per prime. La libellula non è una mosca (in inglese si chiama «dragonfly», «mosca drago») e non ha lo stadio di pupa.
 
 #### 88/148 · `lobster` · day 88 (30 Dec 2026), 236 (27 May 2027), 384 (22 Oct 2027), 532 (18 Mar 2028) … · every 148 days
 
@@ -362,7 +362,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 
 #### 90/148 · `pig` · day 90 (1 Jan 2027), 238 (29 May 2027), 386 (24 Oct 2027), 534 (20 Mar 2028) … · every 148 days
 
-- `p.long-lost-cousin.pig.fact` — Maiali e ippopotami sono entrambi mammiferi con gli zoccoli e un numero pari di dita. I cavalli hanno un numero dispari di dita, sullo stesso grande ramo. I conigli stanno su un altro.
+- `p.long-lost-cousin.pig.fact` — Maiali e ippopotami sono entrambi mammiferi con gli zoccoli e un numero pari di dita. I cavalli ne hanno un numero dispari, ma stanno sullo stesso grande ramo. I conigli stanno su un altro.
 
 #### 91/148 · `millipede` · day 91 (2 Jan 2027), 239 (30 May 2027), 387 (25 Oct 2027), 535 (21 Mar 2028) … · every 148 days
 
@@ -398,11 +398,11 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 
 #### 99/148 · `moth` · day 99 (10 Jan 2027), 247 (7 Jun 2027), 395 (2 Nov 2027), 543 (29 Mar 2028) … · every 148 days
 
-- `p.long-lost-cousin.moth.fact` — Falene e farfalle appartengono allo stesso ordine di insetti. Anche le mosche crescono passando per una pupa. Le libellule sono un ramo più antico.
+- `p.long-lost-cousin.moth.fact` — Falene e farfalle appartengono allo stesso ordine di insetti. Anche le mosche hanno lo stadio di pupa. Le libellule sono un ramo più antico.
 
 #### 100/148 · `orangutan` · day 100 (11 Jan 2027), 248 (8 Jun 2027), 396 (3 Nov 2027), 544 (30 Mar 2028) … · every 148 days
 
-- `p.long-lost-cousin.orangutan.fact` — Oranghi ed esseri umani sono entrambi grandi scimmie antropomorfe, insieme a gorilla e scimpanzé. Le scimmie sono primati ma non antropomorfe. I bradipi condividono soltanto la vita sugli alberi.
+- `p.long-lost-cousin.orangutan.fact` — Oranghi ed esseri umani sono entrambi grandi scimmie antropomorfe, insieme a gorilla e scimpanzé. Le altre scimmie sono primati ma non antropomorfe. I bradipi hanno in comune con loro soltanto la vita sugli alberi.
 
 #### 101/148 · `eagle` · day 101 (12 Jan 2027), 249 (9 Jun 2027), 397 (4 Nov 2027), 545 (31 Mar 2028) … · every 148 days
 
@@ -418,7 +418,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 
 #### 104/148 · `shrimp` · day 104 (15 Jan 2027), 252 (12 Jun 2027), 400 (7 Nov 2027), 548 (3 Apr 2028) … · every 148 days
 
-- `p.long-lost-cousin.shrimp.fact` — Gamberi e aragoste sono entrambi decapodi. Anche i porcellini di terra sono crostacei, ma di un altro ramo. Gli scorpioni sono parenti dei ragni, non dei crostacei.
+- `p.long-lost-cousin.shrimp.fact` — Gamberi e aragoste sono entrambi decapodi. Anche i porcellini di terra sono crostacei, ma di un altro ramo. Gli scorpioni sono parenti dei ragni e non sono crostacei.
 
 #### 105/148 · `whale` · day 105 (16 Jan 2027), 253 (13 Jun 2027), 401 (8 Nov 2027), 549 (4 Apr 2028) … · every 148 days
 
@@ -438,7 +438,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 
 #### 109/148 · `coral` · day 109 (20 Jan 2027), 257 (17 Jun 2027), 405 (12 Nov 2027), 553 (8 Apr 2028) … · every 148 days
 
-- `p.long-lost-cousin.coral.fact` — Coralli e meduse sono entrambi cnidari. Gli animali come noi sono i loro parenti più vicini subito dopo. Le spugne si sono separate prima di entrambi.
+- `p.long-lost-cousin.coral.fact` — Coralli e meduse sono entrambi cnidari. Subito dopo, i loro parenti più vicini sono gli animali come noi. Le spugne si sono separate prima di entrambi.
 
 #### 110/148 · `hedgehog` · day 110 (21 Jan 2027), 258 (18 Jun 2027), 406 (13 Nov 2027), 554 (9 Apr 2028) … · every 148 days
 
@@ -458,7 +458,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 
 #### 114/148 · `llama` · day 114 (25 Jan 2027), 262 (22 Jun 2027), 410 (17 Nov 2027), 558 (13 Apr 2028) … · every 148 days
 
-- `p.long-lost-cousin.llama.fact` — Le balene sono mammiferi con gli zoccoli e un numero pari di dita, come i lama, quindi sono parenti più stretti dei cavalli, che ne hanno un numero dispari. I canguri sono marsupiali.
+- `p.long-lost-cousin.llama.fact` — Le balene appartengono al gruppo dei mammiferi con gli zoccoli e un numero pari di dita, come i lama, quindi sono più vicine ai lama di quanto lo siano i cavalli, che ne hanno un numero dispari. I canguri sono marsupiali.
 
 #### 115/148 · `spider` · day 115 (26 Jan 2027), 263 (23 Jun 2027), 411 (18 Nov 2027), 559 (14 Apr 2028) … · every 148 days
 
@@ -474,7 +474,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 
 #### 118/148 · `elephant_bird` · day 118 (29 Jan 2027), 266 (26 Jun 2027), 414 (21 Nov 2027), 562 (17 Apr 2028) … · every 148 days
 
-- `p.long-lost-cousin.elephant_bird.fact` — Il gigantesco uccello elefante era il più vicino al piccolo kiwi. Lo struzzo si separò prima. I polli appartengono a un altro ramo di uccelli.
+- `p.long-lost-cousin.elephant_bird.fact` — Il parente più stretto del gigantesco uccello elefante era il piccolo kiwi. Lo struzzo si separò prima. I polli appartengono a un altro ramo di uccelli.
 
 #### 119/148 · `rabbit` · day 119 (30 Jan 2027), 267 (27 Jun 2027), 415 (22 Nov 2027), 563 (18 Apr 2028) … · every 148 days
 
@@ -482,7 +482,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 
 #### 120/148 · `crab` · day 120 (31 Jan 2027), 268 (28 Jun 2027), 416 (23 Nov 2027), 564 (19 Apr 2028) … · every 148 days
 
-- `p.long-lost-cousin.crab.fact` — Granchi e aragoste sono i decapodi che camminano. Anche i gamberi sono decapodi, ma nuotano. Il granchio a ferro di cavallo non è un granchio: è parente dei ragni.
+- `p.long-lost-cousin.crab.fact` — Granchi e aragoste sono i decapodi che camminano. Anche i gamberi sono decapodi, ma nuotano. Il limulo, o granchio a ferro di cavallo, non è un granchio: è parente dei ragni.
 
 #### 121/148 · `albatross` · day 121 (1 Feb 2027), 269 (29 Jun 2027), 417 (24 Nov 2027), 565 (20 Apr 2028) … · every 148 days
 
@@ -502,7 +502,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 
 #### 125/148 · `dragonfly` · day 125 (5 Feb 2027), 273 (3 Jul 2027), 421 (28 Nov 2027), 569 (24 Apr 2028) … · every 148 days
 
-- `p.long-lost-cousin.dragonfly.fact` — La libellula è un insetto, come la mosca. Gli insetti appartengono al gruppo dei crostacei, quindi viene poi il granchio. I ragni stanno su un altro ramo.
+- `p.long-lost-cousin.dragonfly.fact` — La libellula è un insetto, come la mosca. Gli insetti appartengono al gruppo dei crostacei, quindi subito dopo viene il granchio. I ragni stanno su un altro ramo.
 
 #### 126/148 · `prairie_dog` · day 126 (6 Feb 2027), 274 (4 Jul 2027), 422 (29 Nov 2027), 570 (25 Apr 2028) … · every 148 days
 
@@ -510,7 +510,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 
 #### 127/148 · `sparrow` · day 127 (7 Feb 2027), 275 (5 Jul 2027), 423 (30 Nov 2027), 571 (26 Apr 2028) … · every 148 days
 
-- `p.long-lost-cousin.sparrow.fact` — Passeri e pappagalli sono i parenti più stretti l'uno dell'altro, qui. Anche le aquile sono uccelli terrestri. I colibrì appartengono al gruppo dei rondoni.
+- `p.long-lost-cousin.sparrow.fact` — Tra questi, passeri e pappagalli sono i parenti più stretti. Anche le aquile sono uccelli terrestri. I colibrì appartengono al gruppo dei rondoni.
 
 #### 128/148 · `raccoon` · day 128 (8 Feb 2027), 276 (6 Jul 2027), 424 (1 Dec 2027), 572 (27 Apr 2028) … · every 148 days
 
@@ -546,11 +546,11 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 
 #### 136/148 · `mussel` · day 136 (16 Feb 2027), 284 (14 Jul 2027), 432 (9 Dec 2027), 580 (5 May 2028) … · every 148 days
 
-- `p.long-lost-cousin.mussel.fact` — Cozze e polpi sono entrambi molluschi. Anche i balani vivono in gusci sugli scogli, ma sono crostacei. I coralli sono ancora più lontani.
+- `p.long-lost-cousin.mussel.fact` — Cozze e polpi sono entrambi molluschi. Anche i denti di cane vivono in gusci sugli scogli, ma sono crostacei. I coralli sono ancora più lontani.
 
 #### 137/148 · `turkey` · day 137 (17 Feb 2027), 285 (15 Jul 2027), 433 (10 Dec 2027), 581 (6 May 2028) … · every 148 days
 
-- `p.long-lost-cousin.turkey.fact` — Tacchini e polli appartengono alla stessa famiglia di galliformi. Le anatre sono gli anseriformi, i loro vicini. Gli struzzi appartengono a un ramo di uccelli più antico.
+- `p.long-lost-cousin.turkey.fact` — Tacchini e polli appartengono alla stessa famiglia di galliformi. Le anatre, che sono anseriformi, sono i loro vicini. Gli struzzi appartengono a un ramo di uccelli più antico.
 
 #### 138/148 · `potato` · day 138 (18 Feb 2027), 286 (16 Jul 2027), 434 (11 Dec 2027), 582 (7 May 2028) … · every 148 days
 
@@ -566,7 +566,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 
 #### 141/148 · `ladybird` · day 141 (21 Feb 2027), 289 (19 Jul 2027), 437 (14 Dec 2027), 585 (10 May 2028) … · every 148 days
 
-- `p.long-lost-cousin.ladybird.fact` — Le coccinelle sono coleotteri. Coleotteri e farfalle crescono passando per una pupa; gli scarafaggi no. Le zecche non sono affatto insetti.
+- `p.long-lost-cousin.ladybird.fact` — Le coccinelle sono coleotteri. Coleotteri e farfalle hanno lo stadio di pupa; gli scarafaggi no. Le zecche non sono affatto insetti.
 
 #### 142/148 · `rhino` · day 142 (22 Feb 2027), 290 (20 Jul 2027), 438 (15 Dec 2027), 586 (11 May 2028) … · every 148 days
 
@@ -578,7 +578,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 
 #### 144/148 · `gorilla` · day 144 (24 Feb 2027), 292 (22 Jul 2027), 440 (17 Dec 2027), 588 (13 May 2028) … · every 148 days
 
-- `p.long-lost-cousin.gorilla.fact` — Gorilla, scimpanzé ed esseri umani formano un unico gruppo ristretto di scimmie antropomorfe. Gli oranghi si sono separati prima. Le scimmie non sono affatto antropomorfe.
+- `p.long-lost-cousin.gorilla.fact` — Gorilla, scimpanzé ed esseri umani formano un unico gruppo ristretto di scimmie antropomorfe. Gli oranghi si sono separati prima. Le altre scimmie non sono affatto antropomorfe.
 
 #### 145/148 · `squid` · day 145 (25 Feb 2027), 293 (23 Jul 2027), 441 (18 Dec 2027), 589 (14 May 2028) … · every 148 days
 
@@ -586,7 +586,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 
 #### 146/148 · `wasp` · day 146 (26 Feb 2027), 294 (24 Jul 2027), 442 (19 Dec 2027), 590 (15 May 2028) … · every 148 days
 
-- `p.long-lost-cousin.wasp.fact` — Formiche e vespe appartengono allo stesso ordine di insetti, insieme alle api. Anche le mosche crescono passando per una pupa. Le cavallette no.
+- `p.long-lost-cousin.wasp.fact` — Formiche e vespe appartengono allo stesso ordine di insetti, insieme alle api. Anche le mosche hanno lo stadio di pupa. Le cavallette no.
 
 #### 147/148 · `flying_squirrel` · day 147 (27 Feb 2027), 295 (25 Jul 2027), 443 (20 Dec 2027), 591 (16 May 2028) … · every 148 days
 
@@ -712,9 +712,9 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.long-lost-cousin.thing.frog.name` — Rana
 - `p.long-lost-cousin.thing.frog.the` — la rana
 - `p.long-lost-cousin.thing.frog.of` — della rana
-- `p.long-lost-cousin.thing.horseshoe_crab.name` — Granchio a ferro di cavallo
-- `p.long-lost-cousin.thing.horseshoe_crab.the` — il granchio a ferro di cavallo
-- `p.long-lost-cousin.thing.horseshoe_crab.of` — del granchio a ferro di cavallo
+- `p.long-lost-cousin.thing.horseshoe_crab.name` — Limulo
+- `p.long-lost-cousin.thing.horseshoe_crab.the` — il limulo
+- `p.long-lost-cousin.thing.horseshoe_crab.of` — del limulo
 - `p.long-lost-cousin.thing.lobster.name` — Aragosta
 - `p.long-lost-cousin.thing.lobster.the` — l'aragosta
 - `p.long-lost-cousin.thing.lobster.of` — dell'aragosta
@@ -907,9 +907,9 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.long-lost-cousin.thing.armadillo.name` — Armadillo
 - `p.long-lost-cousin.thing.armadillo.the` — l'armadillo
 - `p.long-lost-cousin.thing.armadillo.of` — dell'armadillo
-- `p.long-lost-cousin.thing.barnacle.name` — Balano
-- `p.long-lost-cousin.thing.barnacle.the` — il balano
-- `p.long-lost-cousin.thing.barnacle.of` — del balano
+- `p.long-lost-cousin.thing.barnacle.name` — Dente di cane
+- `p.long-lost-cousin.thing.barnacle.the` — il dente di cane
+- `p.long-lost-cousin.thing.barnacle.of` — del dente di cane
 - `p.long-lost-cousin.thing.mussel.name` — Cozza
 - `p.long-lost-cousin.thing.mussel.the` — la cozza
 - `p.long-lost-cousin.thing.mussel.of` — della cozza
@@ -940,9 +940,9 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.long-lost-cousin.thing.weasel.name` — Donnola
 - `p.long-lost-cousin.thing.weasel.the` — la donnola
 - `p.long-lost-cousin.thing.weasel.of` — della donnola
-- `p.long-lost-cousin.thing.stegosaurus.name` — Stegosaurus
-- `p.long-lost-cousin.thing.stegosaurus.the` — lo Stegosaurus
-- `p.long-lost-cousin.thing.stegosaurus.of` — dello Stegosaurus
+- `p.long-lost-cousin.thing.stegosaurus.name` — Stegosauro
+- `p.long-lost-cousin.thing.stegosaurus.the` — lo stegosauro
+- `p.long-lost-cousin.thing.stegosaurus.of` — dello stegosauro
 - `p.long-lost-cousin.thing.polar_bear.name` — Orso polare
 - `p.long-lost-cousin.thing.polar_bear.the` — l'orso polare
 - `p.long-lost-cousin.thing.polar_bear.of` — dell'orso polare

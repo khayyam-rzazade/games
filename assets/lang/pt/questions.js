@@ -98,10 +98,10 @@ window.LG_QUESTIONS = {
   "Constantinople falls to the Ottomans": "Constantinopla cai nas mãos dos otomanos",
   "Guinea pig": "Porquinho-da-índia",
   "The first recorded Olympic Games": "Os primeiros Jogos Olímpicos de que se tem registro",
-  "The double helix of DNA is published": "A dupla hélice do DNA é publicada",
+  "DNA's double helix is revealed": "A dupla hélice do DNA é publicada",
   "The Colosseum opens": "O Coliseu é inaugurado",
   "Vasco da Gama reaches India by sea": "Vasco da Gama chega à Índia por mar",
-  "Hedgehog": "Ouriço",
+  "Hedgehog": "Ouriço-europeu",
   "The East India Company gets its charter": "A Companhia das Índias Orientais recebe sua carta régia",
   "The Titanic sinks": "O Titanic afunda",
   "A first iPad": "Um primeiro iPad",
@@ -151,7 +151,7 @@ window.LG_QUESTIONS = {
   "Porcupine": "Porco-espinho",
   "Capybara": "Capivara",
   "Chicken": "Galinha",
-  "The Hagia Sophia is finished": "A Santa Sofia fica pronta",
+  "The Hagia Sophia is finished": "A Basílica de Santa Sofia fica pronta",
   "The first voyage around the world ends": "A primeira viagem ao redor do mundo termina",
   "The Great Fire of London": "O Grande Incêndio de Londres",
   "Apollo 11 lands on the Moon": "A Apollo 11 pousa na Lua",
@@ -295,8 +295,8 @@ window.LG_QUESTIONS = {
    "of": "do porquinho-da-índia"
   },
   "Hedgehog": {
-   "the": "o ouriço",
-   "of": "do ouriço"
+   "the": "o ouriço-europeu",
+   "of": "do ouriço-europeu"
   },
   "Elephant": {
    "the": "o elefante",

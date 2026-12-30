@@ -48,7 +48,13 @@
   function ask(first) { N.phase("ask"); over.textContent = T("else.q_of", { n: S.i + 1, of: OF }); head.textContent = Q[S.i].q; head.classList.add("long"); line.classList.add("ng-keep"); line.textContent = T("hund.hint_start"); note.textContent = ""; range.disabled = false; count = 0; show(); ready(false); if (!first) { N.keep({ i: S.i, g: S.g, p: S.p }); range.focus({ preventScroll: true }); } if (S.i) N.half(); }
   function lock() {
     if (N.at !== "ask" || lockB.disabled) return; stop(); N.hold(); S.g[S.i] = count; S.p[S.i] = worth(Math.abs(count - Q[S.i].answer), S.i);
-    if (S.i === OF - 1) N.store(result()); else N.keep({ i: S.i, g: S.g, p: S.p }); seen(true);
+    if (S.i === OF - 1) { N.store(result()); tell(); } else N.keep({ i: S.i, g: S.g, p: S.p }); seen(true);
+  }
+  /* the world's average guess of each question, for logicers.com/guesses/ (30 Dec 2026; server/live/src/guess.js): the guesses of today's game, once, with nothing about the player; not from someone who left the world's counts */
+  function tell() {
+    var W = window.LogicersWorld, day = N.day; if (!W || !W.on() || W.off() || N.practice || day !== N.today || N.TO.game("100-of-us").told === day) return;
+    N.TO.update("100-of-us", function (s) { s.told = day; });
+    W.post("/guess/send", { d: W.keyForDay(N.G, day), gs: Q.map(function (q, i) { return [q.id, S.g[i]]; }) }).catch(function () { /* not counted: nothing is lost for the player */ });
   }
   function result() { return { y: Math.min(100, S.p.reduce(function (a, b) { return a + b; }, 0)), q: Q.map(function (x) { return x.id; }), g: S.g.slice(), p: S.p.slice() }; }
   function seen(fresh) {

@@ -516,8 +516,8 @@ window.TURNSOUT_DATA["long-lost-cousin"] = {
    "the": "the apple"
   },
   "chili": {
-   "name": "Chili pepper",
-   "the": "the chili pepper"
+   "name": "Chilli pepper",
+   "the": "the chilli pepper"
   },
   "rabbit": {
    "name": "Rabbit",
@@ -850,7 +850,7 @@ window.TURNSOUT_DATA["long-lost-cousin"] = {
     1
    ],
    "colour": "green",
-   "fact": "Fungi are closer to animals than to plants. A mushroom is your distant cousin, not the oak's.",
+   "fact": "Fungi are closer to animals than to plants. A mushroom is a closer cousin to you than to an oak.",
    "sources": [
     {"name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Fungus"},
     {"name": "East Carolina University", "url": "https://thescholarship.ecu.edu/handle/10342/7740"}
@@ -1031,7 +1031,7 @@ window.TURNSOUT_DATA["long-lost-cousin"] = {
     2
    ],
    "colour": "teal",
-   "fact": "Triceratops was a dinosaur, and birds are living dinosaurs. Turtles are reptiles from another branch, and the rhino's horn is a look-alike.",
+   "fact": "Triceratops was a dinosaur, and birds are living dinosaurs. Turtles are reptiles from another branch, and the rhino only looks similar.",
    "sources": [
     {"name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Dinosaur"},
     {"name": "UC Museum of Paleontology", "url": "https://ucmp.berkeley.edu/taxa/verts/dinosauria/"}
@@ -1352,7 +1352,7 @@ window.TURNSOUT_DATA["long-lost-cousin"] = {
     0
    ],
    "colour": "magenta",
-   "fact": "Fleas are closer to flies than to lice. Butterflies are next: like fleas and flies, they go through a pupa. Lice do not.",
+   "fact": "Fleas are closer to flies than to lice. Butterflies are next: like fleas and flies, they have a pupa stage. Lice do not.",
    "sources": [
     {"name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Holometabola"},
     {"name": "BMC Biology", "url": "https://link.springer.com/article/10.1186/1741-7007-7-34"}
@@ -1392,7 +1392,7 @@ window.TURNSOUT_DATA["long-lost-cousin"] = {
     2
    ],
    "colour": "blue",
-   "fact": "Barnacles look like shellfish, but they are crustaceans, relatives of crabs. Spiders are other arthropods, and mussels are molluscs.",
+   "fact": "Barnacles look like shellfish, but they are crustaceans, relatives of crabs. Spiders are more distant relatives, and mussels are molluscs.",
    "sources": [
     {"name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Barnacle"},
     {"name": "Florida Museum", "url": "https://www.floridamuseum.ufl.edu/science/five-facts-barnacles/"}
@@ -1432,7 +1432,7 @@ window.TURNSOUT_DATA["long-lost-cousin"] = {
     2
    ],
    "colour": "teal",
-   "fact": "Snakes belong to the same order as lizards. A snake is, in effect, a highly modified lizard.",
+   "fact": "Snakes belong to the same order as lizards. A snake is really a lizard that has changed a lot.",
    "sources": [
     {"name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Squamata"},
     {"name": "Britannica", "url": "https://www.britannica.com/animal/snake"}
@@ -1492,7 +1492,7 @@ window.TURNSOUT_DATA["long-lost-cousin"] = {
     2
    ],
    "colour": "red",
-   "fact": "Otters are members of the weasel family. Seals are other carnivores, and beavers are rodents.",
+   "fact": "Otters are members of the weasel family. Seals are carnivores too, but beavers are rodents.",
    "sources": [
     {"name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Otter"},
     {"name": "Britannica", "url": "https://www.britannica.com/animal/otter"}
@@ -1572,7 +1572,7 @@ window.TURNSOUT_DATA["long-lost-cousin"] = {
     2
    ],
    "colour": "violet",
-   "fact": "Swallows are songbirds, like sparrows, and parrots are the songbirds' closest relatives. Swifts only look like swallows.",
+   "fact": "Swallows are songbirds, like sparrows. Parrots are close relatives of the songbirds. Swifts only look like swallows.",
    "sources": [
     {"name": "Britannica", "url": "https://www.britannica.com/animal/passeriform/Annotated-classification"},
     {"name": "Nature Communications", "url": "https://www.nature.com/articles/ncomms1448"}
@@ -1592,7 +1592,7 @@ window.TURNSOUT_DATA["long-lost-cousin"] = {
     1
    ],
    "colour": "green",
-   "fact": "Tomato and potato belong to the same genus. Chili peppers are in the same family, the nightshades. Mushrooms are not plants at all.",
+   "fact": "Tomatoes and potatoes belong to the same genus. Chilli peppers are in the same family, the nightshades. Mushrooms are not plants at all.",
    "sources": [
     {"name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Tomato"},
     {"name": "Nature", "url": "https://www.nature.com/articles/nature11119"}
@@ -1832,7 +1832,7 @@ window.TURNSOUT_DATA["long-lost-cousin"] = {
     1
    ],
    "colour": "red",
-   "fact": "Armadillos belong with sloths and anteaters. The pangolin wears armour too, but it belongs with cats and other carnivores.",
+   "fact": "Armadillos belong with sloths and anteaters. The pangolin wears armour too, but it is closer to cats and other carnivores.",
    "sources": [
     {"name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Xenarthra"},
     {"name": "Britannica", "url": "https://www.britannica.com/animal/xenarthran"}
@@ -1892,7 +1892,7 @@ window.TURNSOUT_DATA["long-lost-cousin"] = {
     1
    ],
    "colour": "blue",
-   "fact": "Eels are bony fish, like salmon. Lampreys look like eels but are jawless fish from a far older branch. Even a frog is closer to an eel.",
+   "fact": "Eels are bony fish, like salmon. Lampreys look like eels but are jawless fish from a far older branch. Even a frog is a closer relative.",
    "sources": [
     {"name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Actinopterygii"},
     {"name": "PLOS Currents", "url": "https://currents.plos.org/treeoflife/article/the-tree-of-life-and-a-new-classification-of-bony-fishes/"}
@@ -2174,7 +2174,7 @@ window.TURNSOUT_DATA["long-lost-cousin"] = {
     0
    ],
    "colour": "red",
-   "fact": "Rodents and primates share a branch, so a mouse is closer to you than to a shrew. That shared ancestor lived about 90 million years ago.",
+   "fact": "Rodents and primates share a branch, so a mouse is closer to you than to a shrew. Your shared ancestor lived about 90 million years ago.",
    "sources": [
     {"name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Euarchontoglires"},
     {"name": "University of Western Australia", "url": "https://www.uwa.edu.au/study/-/media/Faculties/Science/Docs/Mammalian-clades.pdf"}
@@ -2215,7 +2215,7 @@ window.TURNSOUT_DATA["long-lost-cousin"] = {
     2
    ],
    "colour": "red",
-   "fact": "Mammoths were elephants, from the same family. Manatees come next: sea cows are close relatives of elephants. Hippos only look the part.",
+   "fact": "Mammoths were elephants, from the same family. Manatees come next: sea cows are close relatives of elephants. Hippos only look similar.",
    "sources": [
     {"name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Elephantidae"},
     {"name": "Britannica", "url": "https://www.britannica.com/animal/mammoth-extinct-mammal"}
@@ -2235,7 +2235,7 @@ window.TURNSOUT_DATA["long-lost-cousin"] = {
     1
    ],
    "colour": "teal",
-   "fact": "Pterosaurs were flying reptiles and the closest relatives of the dinosaurs, and birds are dinosaurs. Bats learned to fly separately.",
+   "fact": "Pterodactyls were flying reptiles, close relatives of the dinosaurs, and birds are dinosaurs. Bats learned to fly separately.",
    "sources": [
     {"name": "American Museum of Natural History", "url": "https://www.amnh.org/explore/news-blogs/what-is-a-pterosaur"},
     {"name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Archosaur"}
@@ -2435,7 +2435,7 @@ window.TURNSOUT_DATA["long-lost-cousin"] = {
     0
    ],
    "colour": "magenta",
-   "fact": "Flies, butterflies and bees all go through a pupa, and bees branched off first. Despite its name, the dragonfly is not a fly, and it has no pupal stage.",
+   "fact": "Flies, butterflies and bees all have a pupa stage, and bees branched off first. Despite its name, the dragonfly is not a fly, and it has no pupa stage.",
    "sources": [
     {"name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Fly"},
     {"name": "BMC Biology", "url": "https://link.springer.com/article/10.1186/1741-7007-7-34"}
@@ -2495,7 +2495,7 @@ window.TURNSOUT_DATA["long-lost-cousin"] = {
     0
    ],
    "colour": "red",
-   "fact": "Pigs and hippos are both even-toed hoofed mammals. Horses have an odd number of toes, on the same big branch. Rabbits are on another one.",
+   "fact": "Pigs and hippos are both even-toed hoofed mammals. Horses, with an odd number of toes, are on the same big branch. Rabbits are on another one.",
    "sources": [
     {"name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Even-toed_ungulate"},
     {"name": "University of Western Australia", "url": "https://www.uwa.edu.au/study/-/media/Faculties/Science/Docs/Mammalian-clades.pdf"}
@@ -2515,7 +2515,7 @@ window.TURNSOUT_DATA["long-lost-cousin"] = {
     1
    ],
    "colour": "magenta",
-   "fact": "Millipedes and centipedes are both myriapods. Woodlice are crustaceans, other arthropods. Earthworms are not arthropods at all.",
+   "fact": "Millipedes and centipedes are both myriapods. Woodlice are arthropods too, but crustaceans. Earthworms are not arthropods at all.",
    "sources": [
     {"name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Mandibulata"},
     {"name": "Britannica", "url": "https://www.britannica.com/animal/myriapod"}
@@ -2535,7 +2535,7 @@ window.TURNSOUT_DATA["long-lost-cousin"] = {
     0
    ],
    "colour": "red",
-   "fact": "Mastodons and mammoths were both relatives of elephants. Hyraxes are small African cousins of elephants. Rhinos only look the part.",
+   "fact": "Mastodons and mammoths were both relatives of elephants. Hyraxes are small African cousins of elephants. Rhinos only look similar.",
    "sources": [
     {"name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Mastodon"},
     {"name": "UC Museum of Paleontology", "url": "https://ucmp.berkeley.edu/mammal/mesaxonia/proboscidea.html"}
@@ -2595,7 +2595,7 @@ window.TURNSOUT_DATA["long-lost-cousin"] = {
     1
    ],
    "colour": "green",
-   "fact": "Chilis and tomatoes are both nightshades. Oaks are flowering plants too. Moss has no flowers at all.",
+   "fact": "Chillies and tomatoes are both nightshades. Oaks are flowering plants too. Moss has no flowers at all.",
    "sources": [
     {"name": "Britannica", "url": "https://www.britannica.com/plant/Solanaceae"},
     {"name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Solanaceae"}
@@ -2675,7 +2675,7 @@ window.TURNSOUT_DATA["long-lost-cousin"] = {
     0
    ],
    "colour": "magenta",
-   "fact": "Moths and butterflies belong to the same order of insects. Flies also grow up through a pupa. Dragonflies are an older branch.",
+   "fact": "Moths and butterflies belong to the same order of insects. Flies also have a pupa stage. Dragonflies are an older branch.",
    "sources": [
     {"name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Holometabola"},
     {"name": "Australian Museum", "url": "https://australian.museum/learn/animals/insects/moths-butterflies-and-skippers-order-lepidoptera/"}
@@ -2695,7 +2695,7 @@ window.TURNSOUT_DATA["long-lost-cousin"] = {
     2
    ],
    "colour": "red",
-   "fact": "Orangutans and humans are both great apes, with gorillas and chimps. Monkeys are primates but not apes. Sloths only share the life in trees.",
+   "fact": "Orangutans and humans are both great apes, with gorillas and chimps. Monkeys are primates but not apes. Sloths just live in trees too.",
    "sources": [
     {"name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Hominidae"},
     {"name": "Animal Diversity Web", "url": "https://animaldiversity.org/accounts/Hominidae/"}
@@ -2755,7 +2755,7 @@ window.TURNSOUT_DATA["long-lost-cousin"] = {
     0
    ],
    "colour": "red",
-   "fact": "Seals are dog-like carnivores, so they are closer to the dog than a hyena is. Hyenas sit on the cat side, so the hyena and the cat tie.",
+   "fact": "Seals are dog-like carnivores, so they are closer to the dog than a hyena is. Hyenas sit on the cat side, so hyenas and cats are equally far off.",
    "sources": [
     {"name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Caniformia"},
     {"name": "University of Glasgow", "url": "https://www.gla.ac.uk/schools/bohvm/taxonomy/chordata/vertebrata/mammalia/carnivora/"}
@@ -2795,7 +2795,7 @@ window.TURNSOUT_DATA["long-lost-cousin"] = {
     1
    ],
    "colour": "red",
-   "fact": "Whales are even-toed hoofed mammals, like cows. Seals belong to the same big branch of mammals. Rabbits sit on the other one.",
+   "fact": "Whales belong with the even-toed hoofed mammals, like cows. Seals belong to the same big branch of mammals. Rabbits sit on the other one.",
    "sources": [
     {"name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Laurasiatheria"},
     {"name": "University of Western Australia", "url": "https://www.uwa.edu.au/study/-/media/Faculties/Science/Docs/Mammalian-clades.pdf"}
@@ -2835,7 +2835,7 @@ window.TURNSOUT_DATA["long-lost-cousin"] = {
     1
    ],
    "colour": "green",
-   "fact": "Oak and potato are both flowering plants. Moss is a plant without flowers. Mushrooms are not plants at all.",
+   "fact": "Oaks and potatoes are both flowering plants. Moss is a plant without flowers. Mushrooms are not plants at all.",
    "sources": [
     {"name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Fagaceae"},
     {"name": "Britannica", "url": "https://www.britannica.com/plant/Solanaceae"}
@@ -2916,7 +2916,7 @@ window.TURNSOUT_DATA["long-lost-cousin"] = {
     1
    ],
    "colour": "magenta",
-   "fact": "Grasshoppers and cockroaches belong to the same branch of insects. Butterflies can fold their wings back too. Dragonflies cannot.",
+   "fact": "Grasshoppers and cockroaches belong to the same branch of insects. Like butterflies, they can fold their wings back. Dragonflies cannot.",
    "sources": [
     {"name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Neoptera"},
     {"name": "Australian Museum", "url": "https://australian.museum/learn/animals/insects/dragonflies-and-damselflies-order-odonata/"}
@@ -2976,7 +2976,7 @@ window.TURNSOUT_DATA["long-lost-cousin"] = {
     1
    ],
    "colour": "red",
-   "fact": "Whales are even-toed hoofed mammals, like llamas, so they are closer kin than horses, which are odd-toed. Kangaroos are marsupials.",
+   "fact": "Whales belong with the even-toed hoofed mammals, like llamas, so they are closer kin than horses, which are odd-toed. Kangaroos are marsupials.",
    "sources": [
     {"name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Llama"},
     {"name": "University of Western Australia", "url": "https://www.uwa.edu.au/study/-/media/Faculties/Science/Docs/Mammalian-clades.pdf"}
@@ -2996,7 +2996,7 @@ window.TURNSOUT_DATA["long-lost-cousin"] = {
     0
    ],
    "colour": "magenta",
-   "fact": "Spiders and scorpions are both arachnids. Insects such as ants belong inside the crustaceans, so the ant and the crab tie.",
+   "fact": "Spiders and scorpions are both arachnids. Insects such as ants are a branch of the crustaceans, so ants and crabs are equally close.",
    "sources": [
     {"name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Chelicerata"},
     {"name": "Smithsonian Magazine", "url": "https://www.smithsonianmag.com/science-nature/you-might-think-of-shrimp-as-bugs-of-the-sea-but-a-remarkable-discovery-shows-the-opposite-bugs-are-actually-shrimp-of-the-land-180986303/"}
@@ -3136,7 +3136,7 @@ window.TURNSOUT_DATA["long-lost-cousin"] = {
     0
    ],
    "colour": "red",
-   "fact": "The walrus belongs with seals and sea lions. Bears are dog-like carnivores too, so they are closer than manatees, which only look the part.",
+   "fact": "The walrus belongs with seals and sea lions. Bears are dog-like carnivores too, so they are closer than manatees, which only look similar.",
    "sources": [
     {"name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Pinniped"},
     {"name": "Britannica", "url": "https://www.britannica.com/animal/pinniped"}
@@ -3176,7 +3176,7 @@ window.TURNSOUT_DATA["long-lost-cousin"] = {
     1
    ],
    "colour": "green",
-   "fact": "Moss and the apple tree are both plants. Mushrooms and humans are closer to each other than to any plant, so they tie.",
+   "fact": "Moss and the apple tree are both plants. Mushrooms and humans are closer to each other than to any plant, so both are equally far off.",
    "sources": [
     {"name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Opisthokont"},
     {"name": "Tree of Life Web Project", "url": "https://tolweb.org/Fungi/2377"}
@@ -3456,7 +3456,7 @@ window.TURNSOUT_DATA["long-lost-cousin"] = {
     0
    ],
    "colour": "green",
-   "fact": "Potatoes and chilis are both nightshades. Apples are flowering plants from another family. Mushrooms are not plants at all.",
+   "fact": "Potatoes and chillies are both nightshades. Apples are flowering plants from another family. Mushrooms are not plants at all.",
    "sources": [
     {"name": "Britannica", "url": "https://www.britannica.com/plant/Solanaceae"},
     {"name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Solanaceae"}
@@ -3476,7 +3476,7 @@ window.TURNSOUT_DATA["long-lost-cousin"] = {
     1
    ],
    "colour": "red",
-   "fact": "Cows and deer belong to the same group of ruminants. Camels have an even number of toes too, but sit on another branch. Horses are odd-toed.",
+   "fact": "Cows and deer belong to the same group of ruminants. Camels have an even number of toes, like them, but sit on another branch. Horses are odd-toed.",
    "sources": [
     {"name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Pecora"},
     {"name": "UC Museum of Paleontology", "url": "https://ucmp.berkeley.edu/mammal/artio/artiosy.html"}
@@ -3516,7 +3516,7 @@ window.TURNSOUT_DATA["long-lost-cousin"] = {
     0
    ],
    "colour": "magenta",
-   "fact": "Ladybirds are beetles. Beetles and butterflies both grow up through a pupa; cockroaches do not. Ticks are not insects at all.",
+   "fact": "Ladybirds are beetles. Beetles and butterflies both have a pupa stage; cockroaches do not. Ticks are not insects at all.",
    "sources": [
     {"name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Holometabola"},
     {"name": "Britannica", "url": "https://www.britannica.com/animal/ladybug"}
@@ -3536,7 +3536,7 @@ window.TURNSOUT_DATA["long-lost-cousin"] = {
     2
    ],
    "colour": "red",
-   "fact": "Rhinos and tapirs are each other's closest relatives. Horses are odd-toed hoofed mammals too. Elephants only look the part.",
+   "fact": "Rhinos and tapirs are each other's closest relatives. Horses are odd-toed hoofed mammals too. Elephants only look similar.",
    "sources": [
     {"name": "American Museum of Natural History", "url": "https://research.amnh.org/paleontology/perissodactyl/evolution/groups/ceratomorpha"},
     {"name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Perissodactyla"}
@@ -3616,7 +3616,7 @@ window.TURNSOUT_DATA["long-lost-cousin"] = {
     0
    ],
    "colour": "magenta",
-   "fact": "Ants and wasps belong to the same order of insects, with bees. Flies also grow up through a pupa. Grasshoppers do not.",
+   "fact": "Ants and wasps belong to the same order of insects, with bees. Flies also have a pupa stage. Grasshoppers do not.",
    "sources": [
     {"name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Holometabola"},
     {"name": "Britannica", "url": "https://www.britannica.com/animal/hymenopteran"}

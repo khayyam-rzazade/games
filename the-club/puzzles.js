@@ -237,7 +237,7 @@ window.TURNSOUT_DATA["the-club"] = {
      0
     ]
    ],
-   "fact": "Each is named after a real person. Nachos carry the nickname of Ignacio 'Nacho' Anaya, the Mexican restaurant man said to have made them first.",
+   "fact": "Each is named after a real person. Nachos carry the nickname of Ignacio 'Nacho' Anaya, the Mexican head waiter said to have made them first.",
    "sources": [
     {
      "name": "Merriam-Webster",
@@ -286,7 +286,7 @@ window.TURNSOUT_DATA["the-club"] = {
      1
     ]
    ],
-   "fact": "They are all volcanoes. So is Kilimanjaro, the highest mountain in Africa.",
+   "fact": "They are all volcanoes. Kilimanjaro is also the highest mountain in Africa.",
    "sources": [
     {
      "name": "Wikipedia",
@@ -1413,7 +1413,7 @@ window.TURNSOUT_DATA["the-club"] = {
      0
     ]
    ],
-   "fact": "Hans Christian Andersen made up each of these tales. Cinderella and Snow White are old folk tales that others wrote down.",
+   "fact": "Hans Christian Andersen wrote each of these tales. Cinderella and Snow White are old folk tales that others wrote down.",
    "sources": [
     {
      "name": "Wikipedia",
@@ -1609,7 +1609,7 @@ window.TURNSOUT_DATA["the-club"] = {
      0
     ]
    ],
-   "fact": "Each lies more than 2,000 metres above the sea. La Paz, at about 3,600 metres, is the highest capital in the world.",
+   "fact": "Each lies more than 2,000 metres above the sea. La Paz, at about 3,600 metres, is the highest seat of government in the world.",
    "sources": [
     {
      "name": "Wikipedia",
@@ -1756,7 +1756,7 @@ window.TURNSOUT_DATA["the-club"] = {
      1
     ]
    ],
-   "fact": "To a botanist a banana is a berry and a strawberry is not. A true berry grows from a single flower and keeps its seeds in the flesh.",
+   "fact": "To a botanist a banana is a berry and a strawberry is not. A true berry grows from one ovary in one flower and keeps its seeds in the flesh.",
    "sources": [
     {
      "name": "Wikipedia",
@@ -2148,7 +2148,7 @@ window.TURNSOUT_DATA["the-club"] = {
      1
     ]
    ],
-   "fact": "Each has 31 days. July and August both do: one is named after Julius Caesar, the next after Augustus.",
+   "fact": "Each has 31 days. July and August both do: one is named after Julius Caesar, the other after Augustus.",
    "sources": [
     {
      "name": "Wikipedia",
@@ -2265,7 +2265,7 @@ window.TURNSOUT_DATA["the-club"] = {
    "sign": "The equator crosses them",
    "stamp": "On the equator",
    "in": [
-    "Ecuador",
+    "Somalia",
     "Kenya",
     "Indonesia"
    ],
@@ -2295,7 +2295,7 @@ window.TURNSOUT_DATA["the-club"] = {
      1
     ]
    ],
-   "fact": "The equator runs through all of them. Ecuador is even named after it: ecuador is Spanish for equator.",
+   "fact": "The equator runs through all of them. It also crosses Ecuador, which is named after it: ecuador is Spanish for equator.",
    "sources": [
     {
      "name": "Wikipedia",
@@ -3079,7 +3079,7 @@ window.TURNSOUT_DATA["the-club"] = {
      0
     ]
    ],
-   "fact": "All are cheeses from Italy. Parmigiano-Reggiano, the real Parmesan, may only be made in designated regions of Italy.",
+   "fact": "All are cheeses from Italy. Parmigiano-Reggiano, the real Parmesan, may only be made in one part of northern Italy.",
    "sources": [
     {
      "name": "Wikipedia",
@@ -3814,7 +3814,7 @@ window.TURNSOUT_DATA["the-club"] = {
      0
     ]
    ],
-   "fact": "They are SI base units. There are seven, and the SI's derived units are defined from them. The kilogram is one; the gram is not.",
+   "fact": "They are SI base units. There are seven, and all other SI units are built from them. The kilogram is one; the gram is not.",
    "sources": [
     {
      "name": "Wikipedia",
@@ -4823,7 +4823,7 @@ window.TURNSOUT_DATA["the-club"] = {
    ],
    "door": [
     [
-     "Palm oil",
+     "Rattan",
      1
     ],
     [
@@ -4843,7 +4843,7 @@ window.TURNSOUT_DATA["the-club"] = {
      0
     ]
    ],
-   "fact": "Coconuts, dates, açaí, palm oil and betel nuts all come from palms. A banana plant is not a palm: it is a giant herb.",
+   "fact": "Coconuts, dates, açaí, rattan and betel nuts all come from palms. A banana plant is not a palm: it is a giant herb.",
    "sources": [
     {
      "name": "Wikipedia",
@@ -4941,7 +4941,7 @@ window.TURNSOUT_DATA["the-club"] = {
      0
     ]
    ],
-   "fact": "Each measures energy. The watt measures power, and the kilowatt-hour on a power bill is a unit of energy.",
+   "fact": "Each measures energy. The watt measures power, and the kilowatt-hour on an electricity bill is a unit of energy.",
    "sources": [
     {
      "name": "Wikipedia",
@@ -4960,9 +4960,9 @@ window.TURNSOUT_DATA["the-club"] = {
    "sign": "They are bears",
    "stamp": "Bears",
    "in": [
-    "Grizzly bear",
+    "Grizzly",
     "Polar bear",
-    "Sun bear"
+    "Giant panda"
    ],
    "out": [
     "Koala",
@@ -4970,7 +4970,7 @@ window.TURNSOUT_DATA["the-club"] = {
    ],
    "door": [
     [
-     "Giant panda",
+     "Sun bear",
      1
     ],
     [
@@ -4990,7 +4990,7 @@ window.TURNSOUT_DATA["the-club"] = {
      1
     ]
    ],
-   "fact": "They are all bears, and so is the giant panda. The koala is a marsupial; the red panda and the tiny water bear are not bears either.",
+   "fact": "They are all bears, the giant panda included. The koala is a marsupial; the red panda and the tiny water bear are not bears either.",
    "sources": [
     {
      "name": "Wikipedia",
@@ -5088,7 +5088,7 @@ window.TURNSOUT_DATA["the-club"] = {
      1
     ]
    ],
-   "fact": "French is an official language by law in each. Algeria and Tunisia use it widely, but not as a legal official language.",
+   "fact": "French is an official language by law in each. Algeria and Tunisia use it widely, but there it is not official by law.",
    "sources": [
     {
      "name": "Wikipedia",
@@ -5676,7 +5676,7 @@ window.TURNSOUT_DATA["the-club"] = {
      1
     ]
    ],
-   "fact": "All began in Latin America: the tango by the Río de la Plata, the samba in Brazil, merengue in the Dominican Republic.",
+   "fact": "All began in Latin America: the tango by the Río de la Plata, the samba in Brazil and the merengue in the Dominican Republic.",
    "sources": [
     {
      "name": "Wikipedia",
@@ -5741,7 +5741,7 @@ window.TURNSOUT_DATA["the-club"] = {
    "id": "red-white-flags",
    "topic": "countries",
    "colour": "blue",
-   "sign": "Flag only red and white",
+   "sign": "Flags of red and white only",
    "stamp": "Red and white flags",
    "in": [
     "Japan",
@@ -5794,7 +5794,7 @@ window.TURNSOUT_DATA["the-club"] = {
    "stamp": "Soy foods",
    "in": [
     "Tofu",
-    "Soy sauce",
+    "Edamame",
     "Miso"
    ],
    "out": [
@@ -5811,7 +5811,7 @@ window.TURNSOUT_DATA["the-club"] = {
      0
     ],
     [
-     "Edamame",
+     "Tamari",
      1
     ],
     [
@@ -5823,7 +5823,7 @@ window.TURNSOUT_DATA["the-club"] = {
      1
     ]
    ],
-   "fact": "Tofu, tempeh, miso and natto all start as soybeans. Hummus is made from chickpeas, and polenta from cornmeal.",
+   "fact": "Tofu, tempeh, miso, natto and tamari all start as soybeans. Hummus is made from chickpeas, and polenta from cornmeal.",
    "sources": [
     {
      "name": "Wikipedia",
@@ -5970,7 +5970,7 @@ window.TURNSOUT_DATA["the-club"] = {
      1
     ]
    ],
-   "fact": "They are all primates, the order of lemurs, tarsiers, monkeys, apes and humans. The aye-aye is a lemur.",
+   "fact": "They are all primates, the group of lemurs, tarsiers, monkeys, apes and humans. The aye-aye is a lemur.",
    "sources": [
     {
      "name": "Wikipedia",
@@ -6411,7 +6411,7 @@ window.TURNSOUT_DATA["the-club"] = {
      1
     ]
    ],
-   "fact": "Jane Austen wrote six novels, and these are among them. Jane Eyre and Wuthering Heights are by the Brontë sisters.",
+   "fact": "Jane Austen wrote six novels, and these are all six. Jane Eyre and Wuthering Heights are by the Brontë sisters.",
    "sources": [
     {
      "name": "Wikipedia",
@@ -6558,7 +6558,7 @@ window.TURNSOUT_DATA["the-club"] = {
      1
     ]
    ],
-   "fact": "They are all bones, among the 206 of an adult skeleton. The stapes, deep inside the ear, is one of them.",
+   "fact": "They are all bones, among the 206 in an adult skeleton. The stapes, deep inside the ear, is one of them.",
    "sources": [
     {
      "name": "Wikipedia",
@@ -6950,7 +6950,7 @@ window.TURNSOUT_DATA["the-club"] = {
      1
     ]
    ],
-   "fact": "All came into English from Dutch: cookie from koekje, little cake, and boss from baas, a master.",
+   "fact": "All came into English from Dutch: cookie from koekje, 'little cake', and boss from baas, 'master'.",
    "sources": [
     {
      "name": "Wikipedia",

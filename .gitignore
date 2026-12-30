@@ -36,3 +36,9 @@ server/checkin/.dev.vars
 server/me/node_modules/
 server/me/.wrangler/
 server/me/.dev.vars
+# Every server's tools, wherever they are run (29 Dec 2026: server/rooms had no line of its own, and the note wrangler keeps about
+# the Cloudflare account went out with a push).
+.wrangler/
+.dev.vars
+.deploy.toml
+node_modules/

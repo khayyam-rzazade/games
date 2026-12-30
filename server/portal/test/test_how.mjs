@@ -67,7 +67,7 @@ test("3. the page: the text once under the buttons, in the description and the d
   assert.ok(desc(t).startsWith(line) && desc(t).length > line.length && desc(t).length <= HOW.desc); assert.equal(vg(t).description, TEXT);
   assert.doesNotMatch(await page(b), /game-how/);
   const map = (await get(e, "/en/sitemap.xml")).text, day = (s) => new RegExp(`/en/g/${s}/</loc><lastmod>([^<]+)<`).exec(map)[1];
-  assert.equal(day(a), "2027-01-01"); assert.ok(day(b) < "2026-12-24", "the others keep theirs");
+  assert.equal(day(a), "2027-01-01"); assert.equal(day(b), "2026-12-30", "one without a text shows the day it went out of Google (test_google)");
   const urls = await indexNowUrls(e, "https://play.logicers.com", T0 + 8 * DAY); assert.ok(urls.some((u) => u.endsWith(`/en/g/${a}/`)) && !urls.some((u) => u.endsWith(`/en/g/${b}/`)));
   assert.doesNotMatch((await get(e, "/api/en/games")).text, /four short puzzles/, "no list carries it");
   setNow(T0);

@@ -34,7 +34,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 #### 8/148 · `mushroom` · day 8 (11 Oct 2026), 156 (8 Mar 2027), 304 (3 Aug 2027), 452 (29 Dec 2027) … · every 148 days
 
-- `p.long-lost-cousin.mushroom.fact` — Les champignons sont plus proches des animaux que des plantes. Un champignon est ton lointain cousin, pas celui du chêne.
+- `p.long-lost-cousin.mushroom.fact` — Les champignons sont plus proches des animaux que des plantes. Un champignon est plus proche de toi que d’un chêne.
 
 #### 9/148 · `bat` · day 9 (12 Oct 2026), 157 (9 Mar 2027), 305 (4 Aug 2027), 453 (30 Dec 2027) … · every 148 days
 
@@ -70,7 +70,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 #### 17/148 · `triceratops` · day 17 (20 Oct 2026), 165 (17 Mar 2027), 313 (12 Aug 2027), 461 (7 Jan 2028) … · every 148 days
 
-- `p.long-lost-cousin.triceratops.fact` — Le tricératops était un dinosaure, et les oiseaux sont des dinosaures vivants. Les tortues sont des reptiles d’une autre branche, et la corne du rhinocéros ne fait que lui ressembler.
+- `p.long-lost-cousin.triceratops.fact` — Le tricératops était un dinosaure, et les oiseaux sont des dinosaures vivants. Les tortues sont des reptiles d’une autre branche, et la corne du rhinocéros ressemble seulement à celles du tricératops.
 
 #### 18/148 · `seal` · day 18 (21 Oct 2026), 166 (18 Mar 2027), 314 (13 Aug 2027), 462 (8 Jan 2028) … · every 148 days
 
@@ -90,11 +90,11 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 #### 22/148 · `ant` · day 22 (25 Oct 2026), 170 (22 Mar 2027), 318 (17 Aug 2027), 466 (12 Jan 2028) … · every 148 days
 
-- `p.long-lost-cousin.ant.fact` — Les fourmis descendent des guêpes et font partie de la famille des guêpes et des abeilles. Les termites sont des parents des cafards.
+- `p.long-lost-cousin.ant.fact` — Les fourmis descendent des guêpes et font partie du même groupe que les guêpes et les abeilles. Les termites sont des parents des cafards.
 
 #### 23/148 · `beaver` · day 23 (26 Oct 2026), 171 (23 Mar 2027), 319 (18 Aug 2027), 467 (13 Jan 2028) … · every 148 days
 
-- `p.long-lost-cousin.beaver.fact` — Le castor est un rongeur, comme la souris. Les lapins ne sont pas des rongeurs, mais ce sont leurs plus proches voisins. Les loutres sont des carnivores.
+- `p.long-lost-cousin.beaver.fact` — Le castor est un rongeur, comme la souris. Les lapins ne sont pas des rongeurs, mais ce sont leurs plus proches parents. Les loutres sont des carnivores.
 
 #### 24/148 · `axolotl` · day 24 (27 Oct 2026), 172 (24 Mar 2027), 320 (19 Aug 2027), 468 (14 Jan 2028) … · every 148 days
 
@@ -134,7 +134,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 #### 33/148 · `flea` · day 33 (5 Nov 2026), 181 (2 Apr 2027), 329 (28 Aug 2027), 477 (23 Jan 2028) … · every 148 days · from day 33 of the first batch
 
-- `p.long-lost-cousin.flea.fact` — Les puces sont plus proches des mouches que des poux. Les papillons viennent ensuite : comme les puces et les mouches, ils passent par un stade de nymphe. Les poux, eux, n’en ont pas.
+- `p.long-lost-cousin.flea.fact` — Les puces sont plus proches des mouches que des poux. Les papillons viennent ensuite : comme les puces et les mouches, ils ont une métamorphose complète. Les poux, eux, non.
 
 #### 34/148 · `pangolin` · day 34 (6 Nov 2026), 182 (3 Apr 2027), 330 (29 Aug 2027), 478 (24 Jan 2028) … · every 148 days · from day 34 of the first batch
 
@@ -178,7 +178,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 #### 44/148 · `swallow` · day 44 (16 Nov 2026), 192 (13 Apr 2027), 340 (8 Sep 2027), 488 (3 Feb 2028) … · every 148 days
 
-- `p.long-lost-cousin.swallow.fact` — Les hirondelles sont des passereaux, comme les moineaux, et les perroquets sont les plus proches parents des passereaux. Les martinets ne font que ressembler aux hirondelles.
+- `p.long-lost-cousin.swallow.fact` — Les hirondelles sont des passereaux, comme les moineaux. Les perroquets sont de proches parents des passereaux. Les martinets ne font que ressembler aux hirondelles.
 
 #### 45/148 · `tomato` · day 45 (17 Nov 2026), 193 (14 Apr 2027), 341 (9 Sep 2027), 489 (4 Feb 2028) … · every 148 days
 
@@ -194,7 +194,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 #### 48/148 · `sugar_glider` · day 48 (20 Nov 2026), 196 (17 Apr 2027), 344 (12 Sep 2027), 492 (7 Feb 2028) … · every 148 days
 
-- `p.long-lost-cousin.sugar_glider.fact` — Le phalanger volant est un marsupial, du même ordre que le koala. Les écureuils volants ont développé leur peau de planeur de leur côté.
+- `p.long-lost-cousin.sugar_glider.fact` — Le phalanger volant est un marsupial, du même ordre que le koala. Les écureuils volants ont développé de leur côté la peau qui leur sert à planer.
 
 #### 49/148 · `ichthyosaur` · day 49 (21 Nov 2026), 197 (18 Apr 2027), 345 (13 Sep 2027), 493 (8 Feb 2028) … · every 148 days
 
@@ -202,7 +202,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 #### 50/148 · `thylacine` · day 50 (22 Nov 2026), 198 (19 Apr 2027), 346 (14 Sep 2027), 494 (9 Feb 2028) … · every 148 days
 
-- `p.long-lost-cousin.thylacine.fact` — Le tigre de Tasmanie était un marsupial, comme le kangourou. Il ne ressemblait au loup qu’en apparence. L’ornithorynque est australien lui aussi, mais il pond des œufs.
+- `p.long-lost-cousin.thylacine.fact` — Le tigre de Tasmanie était un marsupial, comme le kangourou. Il ne faisait que ressembler au loup. L’ornithorynque est australien lui aussi, mais il pond des œufs.
 
 #### 51/148 · `whale_shark` · day 51 (23 Nov 2026), 199 (20 Apr 2027), 347 (15 Sep 2027), 495 (10 Feb 2028) … · every 148 days
 
@@ -214,7 +214,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 #### 53/148 · `tapir` · day 53 (25 Nov 2026), 201 (22 Apr 2027), 349 (17 Sep 2027), 497 (12 Feb 2028) … · every 148 days
 
-- `p.long-lost-cousin.tapir.fact` — Les tapirs ressemblent un peu à des cochons, mais ils font partie de la famille des chevaux et des rhinocéros.
+- `p.long-lost-cousin.tapir.fact` — Les tapirs ressemblent un peu à des cochons, mais ils font partie du même groupe que les chevaux et les rhinocéros.
 
 #### 54/148 · `tick` · day 54 (26 Nov 2026), 202 (23 Apr 2027), 350 (18 Sep 2027), 498 (13 Feb 2028) … · every 148 days
 
@@ -230,7 +230,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 #### 57/148 · `armadillo` · day 57 (29 Nov 2026), 205 (26 Apr 2027), 353 (21 Sep 2027), 501 (16 Feb 2028) … · every 148 days
 
-- `p.long-lost-cousin.armadillo.fact` — Les tatous font partie de la famille des paresseux et des fourmiliers. Le pangolin porte lui aussi une armure, mais il fait partie de la famille des chats et des autres carnivores.
+- `p.long-lost-cousin.armadillo.fact` — Les tatous font partie du même groupe que les paresseux et les fourmiliers. Le pangolin porte lui aussi une armure, mais il est plus proche des chats et des autres carnivores.
 
 #### 58/148 · `woodlouse` · day 58 (30 Nov 2026), 206 (27 Apr 2027), 354 (22 Sep 2027), 502 (17 Feb 2028) … · every 148 days
 
@@ -306,11 +306,11 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 #### 76/148 · `elephant` · day 76 (18 Dec 2026), 224 (15 May 2027), 372 (10 Oct 2027), 520 (6 Mar 2028) … · every 148 days
 
-- `p.long-lost-cousin.elephant.fact` — Les mammouths étaient des éléphants, de la même famille. Les lamantins viennent ensuite : les vaches marines sont de proches parentes des éléphants. Les hippopotames n’en ont que l’air.
+- `p.long-lost-cousin.elephant.fact` — Les mammouths étaient des éléphants, de la même famille. Les lamantins viennent ensuite : les vaches marines sont de proches parentes des éléphants. Les hippopotames ne font que leur ressembler.
 
 #### 77/148 · `pterodactyl` · day 77 (19 Dec 2026), 225 (16 May 2027), 373 (11 Oct 2027), 521 (7 Mar 2028) … · every 148 days
 
-- `p.long-lost-cousin.pterodactyl.fact` — Les ptérosaures étaient des reptiles volants, les plus proches parents des dinosaures, et les oiseaux sont des dinosaures. Les chauves-souris ont appris à voler de leur côté.
+- `p.long-lost-cousin.pterodactyl.fact` — Les ptérodactyles étaient des reptiles volants, proches parents des dinosaures, et les oiseaux sont des dinosaures. Les chauves-souris ont appris à voler de leur côté.
 
 #### 78/148 · `earthworm` · day 78 (20 Dec 2026), 226 (17 May 2027), 374 (12 Oct 2027), 522 (8 Mar 2028) … · every 148 days
 
@@ -318,11 +318,11 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 #### 79/148 · `shrew` · day 79 (21 Dec 2026), 227 (18 May 2027), 375 (13 Oct 2027), 523 (9 Mar 2028) … · every 148 days
 
-- `p.long-lost-cousin.shrew.fact` — Une musaraigne ressemble à une souris, mais ce n’est pas un rongeur. Elle fait partie de la famille des hérissons et des taupes, et même les chauves-souris lui sont plus proches que les souris.
+- `p.long-lost-cousin.shrew.fact` — Une musaraigne ressemble à une souris, mais ce n’est pas un rongeur. Elle fait partie du même groupe que les hérissons et les taupes, et même les chauves-souris sont plus proches d’elle que les souris.
 
 #### 80/148 · `horse` · day 80 (22 Dec 2026), 228 (19 May 2027), 376 (14 Oct 2027), 524 (10 Mar 2028) … · every 148 days
 
-- `p.long-lost-cousin.horse.fact` — Les chevaux, les rhinocéros et les tapirs sont des ongulés à nombre impair de doigts. Les vaches et les chameaux ont un nombre pair de doigts, une autre branche.
+- `p.long-lost-cousin.horse.fact` — Les chevaux, les rhinocéros et les tapirs sont des ongulés à nombre impair de doigts. Les vaches et les chameaux ont un nombre pair de doigts : c’est une autre branche.
 
 #### 81/148 · `crane` · day 81 (23 Dec 2026), 229 (20 May 2027), 377 (15 Oct 2027), 525 (11 Mar 2028) … · every 148 days
 
@@ -330,7 +330,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 #### 82/148 · `wolf` · day 82 (24 Dec 2026), 230 (21 May 2027), 378 (16 Oct 2027), 526 (12 Mar 2028) … · every 148 days
 
-- `p.long-lost-cousin.wolf.fact` — Les phoques sont des carnivores proches des chiens : un loup est donc plus proche d’un phoque que d’une hyène, qui est du côté des chats. Le tigre de Tasmanie était un marsupial qui ne ressemblait au loup qu’en apparence.
+- `p.long-lost-cousin.wolf.fact` — Les phoques sont des carnivores proches des chiens : un loup est donc plus proche d’un phoque que d’une hyène, qui est du côté des chats. Le tigre de Tasmanie était un marsupial qui ne faisait que ressembler au loup.
 
 #### 83/148 · `tuna` · day 83 (25 Dec 2026), 231 (22 May 2027), 379 (17 Oct 2027), 527 (13 Mar 2028) … · every 148 days
 
@@ -350,7 +350,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 #### 87/148 · `housefly` · day 87 (29 Dec 2026), 235 (26 May 2027), 383 (21 Oct 2027), 531 (17 Mar 2028) … · every 148 days
 
-- `p.long-lost-cousin.housefly.fact` — Les mouches, les papillons et les abeilles passent tous par une nymphe, et les abeilles se sont séparées en premier. Malgré son nom, la libellule n’est pas une mouche, et elle n’a pas de stade de nymphe.
+- `p.long-lost-cousin.housefly.fact` — Les mouches, les papillons et les abeilles ont tous une métamorphose complète, et les abeilles se sont séparées en premier. La libellule, elle, n’est pas une mouche et n’a pas de métamorphose complète.
 
 #### 88/148 · `lobster` · day 88 (30 Dec 2026), 236 (27 May 2027), 384 (22 Oct 2027), 532 (18 Mar 2028) … · every 148 days
 
@@ -362,7 +362,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 #### 90/148 · `pig` · day 90 (1 Jan 2027), 238 (29 May 2027), 386 (24 Oct 2027), 534 (20 Mar 2028) … · every 148 days
 
-- `p.long-lost-cousin.pig.fact` — Les cochons et les hippopotames sont tous deux des ongulés à nombre pair de doigts. Les chevaux ont un nombre impair de doigts, sur la même grande branche. Les lapins sont sur une autre.
+- `p.long-lost-cousin.pig.fact` — Les cochons et les hippopotames sont tous deux des ongulés à nombre pair de doigts. Les chevaux, qui ont un nombre impair de doigts, sont sur la même grande branche. Les lapins sont sur une autre.
 
 #### 91/148 · `millipede` · day 91 (2 Jan 2027), 239 (30 May 2027), 387 (25 Oct 2027), 535 (21 Mar 2028) … · every 148 days
 
@@ -370,7 +370,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 #### 92/148 · `mastodon` · day 92 (3 Jan 2027), 240 (31 May 2027), 388 (26 Oct 2027), 536 (22 Mar 2028) … · every 148 days
 
-- `p.long-lost-cousin.mastodon.fact` — Les mastodontes et les mammouths étaient tous deux des parents des éléphants. Les damans sont de petits cousins africains des éléphants. Les rhinocéros n’en ont que l’air.
+- `p.long-lost-cousin.mastodon.fact` — Les mastodontes et les mammouths étaient tous deux des parents des éléphants. Les damans sont de petits cousins africains des éléphants. Les rhinocéros ne font que leur ressembler.
 
 #### 93/148 · `great_white` · day 93 (4 Jan 2027), 241 (1 Jun 2027), 389 (27 Oct 2027), 537 (23 Mar 2028) … · every 148 days
 
@@ -390,7 +390,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 #### 97/148 · `heron` · day 97 (8 Jan 2027), 245 (5 Jun 2027), 393 (31 Oct 2027), 541 (27 Mar 2028) … · every 148 days
 
-- `p.long-lost-cousin.heron.fact` — Les hérons et les cigognes font partie du grand groupe des oiseaux aquatiques. Les grues ne font que ressembler aux hérons : elles font partie des râles. Les autruches sont encore plus loin.
+- `p.long-lost-cousin.heron.fact` — Les hérons et les cigognes font partie du grand groupe des oiseaux aquatiques. Les grues ne font que ressembler aux hérons : elles font partie du même groupe que les râles. Les autruches sont encore plus loin.
 
 #### 98/148 · `sponge` · day 98 (9 Jan 2027), 246 (6 Jun 2027), 394 (1 Nov 2027), 542 (28 Mar 2028) … · every 148 days
 
@@ -398,11 +398,11 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 #### 99/148 · `moth` · day 99 (10 Jan 2027), 247 (7 Jun 2027), 395 (2 Nov 2027), 543 (29 Mar 2028) … · every 148 days
 
-- `p.long-lost-cousin.moth.fact` — La phalène est un papillon de nuit : les papillons de nuit et les papillons de jour font partie du même ordre d’insectes. Les mouches passent aussi par une nymphe. Les libellules sont une branche plus ancienne.
+- `p.long-lost-cousin.moth.fact` — La phalène est un papillon de nuit : les papillons de nuit et les papillons de jour font partie du même ordre d’insectes. Les mouches ont aussi une métamorphose complète. Les libellules sont une branche plus ancienne.
 
 #### 100/148 · `orangutan` · day 100 (11 Jan 2027), 248 (8 Jun 2027), 396 (3 Nov 2027), 544 (30 Mar 2028) … · every 148 days
 
-- `p.long-lost-cousin.orangutan.fact` — Les orangs-outans et les humains sont tous deux des grands singes, avec les gorilles et les chimpanzés. Les singes sont des primates, mais pas des grands singes. Les paresseux ne partagent avec eux que la vie dans les arbres.
+- `p.long-lost-cousin.orangutan.fact` — Les orangs-outans et les humains sont tous deux des grands singes, avec les gorilles et les chimpanzés. Les singes à queue sont des primates, mais pas des grands singes. Les paresseux ne partagent avec eux que la vie dans les arbres.
 
 #### 101/148 · `eagle` · day 101 (12 Jan 2027), 249 (9 Jun 2027), 397 (4 Nov 2027), 545 (31 Mar 2028) … · every 148 days
 
@@ -410,7 +410,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 #### 102/148 · `leech` · day 102 (13 Jan 2027), 250 (10 Jun 2027), 398 (5 Nov 2027), 546 (1 Apr 2028) … · every 148 days
 
-- `p.long-lost-cousin.leech.fact` — Les sangsues sont de proches parentes des vers de terre. Les escargots font partie de la même grande branche d’animaux. Les serpents n’ont que l’air de vers.
+- `p.long-lost-cousin.leech.fact` — Les sangsues sont de proches parentes des vers de terre. Les escargots font partie de la même grande branche d’animaux. Les serpents ne font que ressembler aux vers.
 
 #### 103/148 · `dog` · day 103 (14 Jan 2027), 251 (11 Jun 2027), 399 (6 Nov 2027), 547 (2 Apr 2028) … · every 148 days
 
@@ -434,11 +434,11 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 #### 108/148 · `beetle` · day 108 (19 Jan 2027), 256 (16 Jun 2027), 404 (11 Nov 2027), 552 (7 Apr 2028) … · every 148 days
 
-- `p.long-lost-cousin.beetle.fact` — Les lucioles sont des coléoptères. Les cafards sont des insectes qui n’ont que l’air de coléoptères. Les araignées ne sont pas des insectes du tout.
+- `p.long-lost-cousin.beetle.fact` — Les lucioles sont des coléoptères. Les cafards sont des insectes qui ne font que ressembler aux coléoptères. Les araignées ne sont pas des insectes du tout.
 
 #### 109/148 · `coral` · day 109 (20 Jan 2027), 257 (17 Jun 2027), 405 (12 Nov 2027), 553 (8 Apr 2028) … · every 148 days
 
-- `p.long-lost-cousin.coral.fact` — Les coraux et les méduses sont tous deux des cnidaires. Les animaux comme nous sont leurs plus proches parents ensuite. Les éponges se sont séparées avant les deux.
+- `p.long-lost-cousin.coral.fact` — Les coraux et les méduses sont tous deux des cnidaires. Viennent ensuite les animaux comme nous. Les éponges se sont séparées avant les deux.
 
 #### 110/148 · `hedgehog` · day 110 (21 Jan 2027), 258 (18 Jun 2027), 406 (13 Nov 2027), 554 (9 Apr 2028) … · every 148 days
 
@@ -450,15 +450,15 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 #### 112/148 · `stork` · day 112 (23 Jan 2027), 260 (20 Jun 2027), 408 (15 Nov 2027), 556 (11 Apr 2028) … · every 148 days
 
-- `p.long-lost-cousin.stork.fact` — Les cigognes et les manchots font partie du même groupe d’oiseaux aquatiques. Les flamants roses sont plutôt de la famille des grèbes. Les autruches sont encore plus loin.
+- `p.long-lost-cousin.stork.fact` — Les cigognes et les manchots font partie du même groupe d’oiseaux aquatiques. Les flamants roses, eux, sont dans le groupe des grèbes. Les autruches sont encore plus loin.
 
 #### 113/148 · `frog` · day 113 (24 Jan 2027), 261 (21 Jun 2027), 409 (16 Nov 2027), 557 (12 Apr 2028) … · every 148 days
 
-- `p.long-lost-cousin.frog.fact` — Les grenouilles et les salamandres sont les plus proches parentes l’une de l’autre. Les lézards et les humains sont sur une autre branche, donc ils sont tout aussi loin.
+- `p.long-lost-cousin.frog.fact` — Les grenouilles et les salamandres sont les plus proches parentes l’une de l’autre. Les lézards et les humains sont sur une autre branche, donc ils sont à égalité.
 
 #### 114/148 · `llama` · day 114 (25 Jan 2027), 262 (22 Jun 2027), 410 (17 Nov 2027), 558 (13 Apr 2028) … · every 148 days
 
-- `p.long-lost-cousin.llama.fact` — Les baleines sont des ongulés à nombre pair de doigts, comme les lamas : ce sont donc de plus proches parentes que les chevaux, qui ont un nombre impair de doigts. Les kangourous sont des marsupiaux.
+- `p.long-lost-cousin.llama.fact` — Les baleines sont des ongulés à nombre pair de doigts, comme les lamas : elles sont donc plus proches d’eux que les chevaux, qui ont un nombre impair de doigts. Les kangourous sont des marsupiaux.
 
 #### 115/148 · `spider` · day 115 (26 Jan 2027), 263 (23 Jun 2027), 411 (18 Nov 2027), 559 (14 Apr 2028) … · every 148 days
 
@@ -474,7 +474,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 #### 118/148 · `elephant_bird` · day 118 (29 Jan 2027), 266 (26 Jun 2027), 414 (21 Nov 2027), 562 (17 Apr 2028) … · every 148 days
 
-- `p.long-lost-cousin.elephant_bird.fact` — L’oiseau-éléphant géant était le plus proche du petit kiwi. L’autruche s’est séparée plus tôt. Les poules font partie d’une autre branche d’oiseaux.
+- `p.long-lost-cousin.elephant_bird.fact` — Le plus proche parent de l’oiseau-éléphant géant est le petit kiwi. L’autruche s’est séparée plus tôt. Les poules font partie d’une autre branche d’oiseaux.
 
 #### 119/148 · `rabbit` · day 119 (30 Jan 2027), 267 (27 Jun 2027), 415 (22 Nov 2027), 563 (18 Apr 2028) … · every 148 days
 
@@ -482,7 +482,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 #### 120/148 · `crab` · day 120 (31 Jan 2027), 268 (28 Jun 2027), 416 (23 Nov 2027), 564 (19 Apr 2028) … · every 148 days
 
-- `p.long-lost-cousin.crab.fact` — Les crabes et les homards sont les décapodes qui marchent. Les crevettes sont aussi des décapodes, mais nageuses. La limule n’est pas un crabe : elle est parente des araignées.
+- `p.long-lost-cousin.crab.fact` — Les crabes et les homards sont les décapodes qui marchent. Les crevettes sont aussi des décapodes, mais elles nagent. La limule n’est pas un crabe : elle est parente des araignées.
 
 #### 121/148 · `albatross` · day 121 (1 Feb 2027), 269 (29 Jun 2027), 417 (24 Nov 2027), 565 (20 Apr 2028) … · every 148 days
 
@@ -490,7 +490,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 #### 122/148 · `walrus` · day 122 (2 Feb 2027), 270 (30 Jun 2027), 418 (25 Nov 2027), 566 (21 Apr 2028) … · every 148 days
 
-- `p.long-lost-cousin.walrus.fact` — Le morse est de la famille des phoques et des otaries. Les ours sont aussi des carnivores proches des chiens, donc ils sont plus proches que les lamantins, qui n’en ont que l’air.
+- `p.long-lost-cousin.walrus.fact` — Le morse fait partie du même groupe que les phoques et les otaries. Les ours sont aussi des carnivores proches des chiens, donc ils sont plus proches que les lamantins, qui ne font que lui ressembler.
 
 #### 123/148 · `lamprey` · day 123 (3 Feb 2027), 271 (1 Jul 2027), 419 (26 Nov 2027), 567 (22 Apr 2028) … · every 148 days
 
@@ -510,7 +510,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 #### 127/148 · `sparrow` · day 127 (7 Feb 2027), 275 (5 Jul 2027), 423 (30 Nov 2027), 571 (26 Apr 2028) … · every 148 days
 
-- `p.long-lost-cousin.sparrow.fact` — Les moineaux et les perroquets sont ici les plus proches parents l’un de l’autre. Les aigles sont aussi des oiseaux terrestres. Les colibris sont de la famille des martinets.
+- `p.long-lost-cousin.sparrow.fact` — Les moineaux et les perroquets sont ici les plus proches parents l’un de l’autre. Les aigles sont aussi des oiseaux terrestres. Les colibris font partie du même groupe que les martinets.
 
 #### 128/148 · `raccoon` · day 128 (8 Feb 2027), 276 (6 Jul 2027), 424 (1 Dec 2027), 572 (27 Apr 2028) … · every 148 days
 
@@ -518,7 +518,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 #### 129/148 · `chicken` · day 129 (9 Feb 2027), 277 (7 Jul 2027), 425 (2 Dec 2027), 573 (28 Apr 2028) … · every 148 days
 
-- `p.long-lost-cousin.chicken.fact` — Les poules et les canards sont ensemble sur une branche précoce d’oiseaux. Les pigeons sont sur la branche principale. Le T. rex était un dinosaure, mais seulement un lointain cousin.
+- `p.long-lost-cousin.chicken.fact` — Les poules et les canards sont ensemble sur une vieille branche d’oiseaux. Les pigeons sont sur la branche principale. Le T. rex était un dinosaure, mais seulement un lointain cousin.
 
 #### 130/148 · `salmon` · day 130 (10 Feb 2027), 278 (8 Jul 2027), 426 (3 Dec 2027), 574 (29 Apr 2028) … · every 148 days
 
@@ -534,7 +534,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 #### 133/148 · `iguana` · day 133 (13 Feb 2027), 281 (11 Jul 2027), 429 (6 Dec 2027), 577 (2 May 2028) … · every 148 days
 
-- `p.long-lost-cousin.iguana.fact` — Les iguanes et les dragons de Komodo sont tous deux des lézards. Les crocodiles sont des reptiles d’une autre branche. Les salamandres n’ont que l’air de lézards : ce sont des amphibiens.
+- `p.long-lost-cousin.iguana.fact` — Les iguanes et les dragons de Komodo sont tous deux des lézards. Les crocodiles sont des reptiles d’une autre branche. Les salamandres ne font que ressembler aux lézards : ce sont des amphibiens.
 
 #### 134/148 · `capybara` · day 134 (14 Feb 2027), 282 (12 Jul 2027), 430 (7 Dec 2027), 578 (3 May 2028) … · every 148 days
 
@@ -542,7 +542,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 #### 135/148 · `cockroach` · day 135 (15 Feb 2027), 283 (13 Jul 2027), 431 (8 Dec 2027), 579 (4 May 2028) … · every 148 days
 
-- `p.long-lost-cousin.cockroach.fact` — Les termites sont une sorte de cafard qui vit en colonies. Les mantes sont leurs proches parentes. Les coléoptères n’ont que l’air de cafards.
+- `p.long-lost-cousin.cockroach.fact` — Les termites sont une sorte de cafard qui vit en colonies. Les mantes sont leurs proches parentes. Les coléoptères ne font que ressembler aux cafards.
 
 #### 136/148 · `mussel` · day 136 (16 Feb 2027), 284 (14 Jul 2027), 432 (9 Dec 2027), 580 (5 May 2028) … · every 148 days
 
@@ -566,11 +566,11 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 #### 141/148 · `ladybird` · day 141 (21 Feb 2027), 289 (19 Jul 2027), 437 (14 Dec 2027), 585 (10 May 2028) … · every 148 days
 
-- `p.long-lost-cousin.ladybird.fact` — Les coccinelles sont des coléoptères. Les coléoptères et les papillons passent tous deux par une nymphe ; les cafards, non. Les tiques ne sont pas des insectes du tout.
+- `p.long-lost-cousin.ladybird.fact` — Les coccinelles sont des coléoptères. Les coléoptères et les papillons ont tous deux une métamorphose complète ; les cafards, non. Les tiques ne sont pas des insectes du tout.
 
 #### 142/148 · `rhino` · day 142 (22 Feb 2027), 290 (20 Jul 2027), 438 (15 Dec 2027), 586 (11 May 2028) … · every 148 days
 
-- `p.long-lost-cousin.rhino.fact` — Les rhinocéros et les tapirs sont les plus proches parents l’un de l’autre. Les chevaux sont aussi des ongulés à nombre impair de doigts. Les éléphants n’en ont que l’air.
+- `p.long-lost-cousin.rhino.fact` — Les rhinocéros et les tapirs sont les plus proches parents l’un de l’autre. Les chevaux sont aussi des ongulés à nombre impair de doigts. Les éléphants ne font que leur ressembler.
 
 #### 143/148 · `coot` · day 143 (23 Feb 2027), 291 (21 Jul 2027), 439 (16 Dec 2027), 587 (12 May 2028) … · every 148 days
 
@@ -578,7 +578,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 #### 144/148 · `gorilla` · day 144 (24 Feb 2027), 292 (22 Jul 2027), 440 (17 Dec 2027), 588 (13 May 2028) … · every 148 days
 
-- `p.long-lost-cousin.gorilla.fact` — Les gorilles, les chimpanzés et les humains forment un même groupe proche de grands singes. Les orangs-outans se sont séparés plus tôt. Les singes ne sont pas des grands singes du tout.
+- `p.long-lost-cousin.gorilla.fact` — Parmi les grands singes, les gorilles, les chimpanzés et les humains sont très proches. Les orangs-outans se sont séparés plus tôt. Les singes à queue ne sont pas des grands singes du tout.
 
 #### 145/148 · `squid` · day 145 (25 Feb 2027), 293 (23 Jul 2027), 441 (18 Dec 2027), 589 (14 May 2028) … · every 148 days
 
@@ -586,11 +586,11 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 #### 146/148 · `wasp` · day 146 (26 Feb 2027), 294 (24 Jul 2027), 442 (19 Dec 2027), 590 (15 May 2028) … · every 148 days
 
-- `p.long-lost-cousin.wasp.fact` — Les fourmis et les guêpes font partie du même ordre d’insectes, avec les abeilles. Les mouches passent aussi par une nymphe. Les sauterelles, non.
+- `p.long-lost-cousin.wasp.fact` — Les fourmis et les guêpes font partie du même ordre d’insectes, avec les abeilles. Les mouches ont aussi une métamorphose complète. Les sauterelles, non.
 
 #### 147/148 · `flying_squirrel` · day 147 (27 Feb 2027), 295 (25 Jul 2027), 443 (20 Dec 2027), 591 (16 May 2028) … · every 148 days
 
-- `p.long-lost-cousin.flying_squirrel.fact` — Les écureuils volants et les chiens de prairie sont tous deux des écureuils. Les souris sont aussi des rongeurs. Le phalanger volant ne leur ressemble qu’en apparence : c’est un marsupial.
+- `p.long-lost-cousin.flying_squirrel.fact` — Les écureuils volants et les chiens de prairie sont tous deux des écureuils. Les souris sont aussi des rongeurs. Le phalanger volant ne fait que leur ressembler : c’est un marsupial.
 
 #### 148/148 · `emu` · day 148 (28 Feb 2027), 296 (26 Jul 2027), 444 (21 Dec 2027), 592 (17 May 2028) … · every 148 days
 
@@ -694,9 +694,9 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 - `p.long-lost-cousin.thing.bat.name` — Chauve-souris
 - `p.long-lost-cousin.thing.bat.the` — la chauve-souris
 - `p.long-lost-cousin.thing.bat.of` — de la chauve-souris
-- `p.long-lost-cousin.thing.monkey.name` — Singe
-- `p.long-lost-cousin.thing.monkey.the` — le singe
-- `p.long-lost-cousin.thing.monkey.of` — du singe
+- `p.long-lost-cousin.thing.monkey.name` — Singe à queue
+- `p.long-lost-cousin.thing.monkey.the` — le singe à queue
+- `p.long-lost-cousin.thing.monkey.of` — du singe à queue
 - `p.long-lost-cousin.thing.horse.name` — Cheval
 - `p.long-lost-cousin.thing.horse.the` — le cheval
 - `p.long-lost-cousin.thing.horse.of` — du cheval

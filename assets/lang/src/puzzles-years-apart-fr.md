@@ -468,13 +468,13 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 - `p.years-apart.event.magellan.stamp` — Tour du monde
 - `p.years-apart.event.tokugawa.t` — Tokugawa Ieyasu devient shogun
 - `p.years-apart.event.tokugawa.y` — 1603
-- `p.years-apart.event.tokugawa.stamp` — Tokugawa shogun
+- `p.years-apart.event.tokugawa.stamp` — Le shogun Tokugawa
 - `p.years-apart.event.meiji.t` — L’empereur du Japon retrouve le pouvoir
 - `p.years-apart.event.meiji.y` — 1868
 - `p.years-apart.event.meiji.stamp` — Restauration de Meiji
-- `p.years-apart.event.railway.t` — Le premier chemin de fer public pour voyageurs est inauguré
+- `p.years-apart.event.railway.t` — Le premier chemin de fer public à vapeur est inauguré
 - `p.years-apart.event.railway.y` — 1825
-- `p.years-apart.event.railway.stamp` — Premier chemin de fer
+- `p.years-apart.event.railway.stamp` — Chemin de fer à vapeur
 - `p.years-apart.event.rome-falls.t` — Le dernier empereur romain d’Occident est déposé
 - `p.years-apart.event.rome-falls.y` — 476 apr. J.-C.
 - `p.years-apart.event.rome-falls.stamp` — Dernier empereur de Rome
@@ -498,7 +498,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 - `p.years-apart.event.qin.stamp` — Premier empereur de Chine
 - `p.years-apart.event.gama.t` — Vasco de Gama atteint l’Inde par la mer
 - `p.years-apart.event.gama.y` — 1498
-- `p.years-apart.event.gama.stamp` — De Gama en Inde
+- `p.years-apart.event.gama.stamp` — Vasco de Gama en Inde
 - `p.years-apart.event.cortes.t` — Cortés entre dans la capitale aztèque
 - `p.years-apart.event.cortes.y` — 1519
 - `p.years-apart.event.cortes.stamp` — Cortés à Tenochtitlan
@@ -532,7 +532,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 - `p.years-apart.event.east-india.t` — La Compagnie anglaise des Indes orientales reçoit sa charte
 - `p.years-apart.event.east-india.y` — 1600
 - `p.years-apart.event.east-india.stamp` — Compagnie des Indes
-- `p.years-apart.event.dna.t` — La double hélice de l’ADN est publiée
+- `p.years-apart.event.dna.t` — La double hélice de l’ADN est décrite
 - `p.years-apart.event.dna.y` — 1953
 - `p.years-apart.event.dna.stamp` — La double hélice
 - `p.years-apart.event.eiffel.t` — La tour Eiffel est achevée

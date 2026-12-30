@@ -36,7 +36,9 @@
                  /api/sp/make edit add delete join leave kick table member result report (spaces.js, chat Lists)
    GET (JSON):   /api/comments?g= (stars.js)  /api/sp/<code>  /api/sp/few?c= (spaces.js)  /api/langs  /api/<lang>/games  /api/<lang>/dice  /api/<lang>/today (the wall's card, chat Look)  /api/<lang>/names (search.js, chat S)  /api/counts
    Kept: see api.js and db.js. Never kept: an IP address, a user agent, the device id itself. Workers Logs stay off. */
-import { json, bad, readJson, brake, isLocal, showNums, showVote } from "./util.js";
+import { json, bad, readJson, brake, isLocal, showNums, showVote, clock } from "./util.js";
+import { onGoogle, NO_GOOGLE, OUT_DAY, OUT_UNTIL } from "./google.js";
+import { GUIDES, GUIDE, guideSlugs } from "./guides.js";
 import { indexNowKey } from "./indexnow.js";
 import { PDL_CHECKED } from "./playdle.js";
 import { rate, comment, commentReport, commentDelete, commentsApi } from "./stars.js";
@@ -48,7 +50,7 @@ import { LANG, isLang, CODES } from "./langs.js";
 import { FULL, bestLang } from "./words.js";
 import { lgRowLang, lgShown, lgOfKind, lgForGame, lgEn, EN_LINE, LG_HOME, LG_GAMES } from "./logicers.js";
 import { todayOf, todayJson, wallFill, WALL_MIN, RACE_TOP } from "./pages.js";
-import { pageWall, pageRace, pageLang, pageKind, pageTopic, pageGame, pageInside, cspInside, setLook, pageAbout, pagePlaydle, pageNotFound, pageAdmin, pageClaim, pageClaimLink, pageMaker, pageMakerPublic, CSP, CSP_PUBLIC, CSP_ADMIN, ASSET, BRIDGE, cspPlay, KIND_MAX } from "./pages.js";
+import { pageWall, pageRace, pageLang, pageKind, pageTopic, pageGame, pageInside, cspInside, setLook, pageAbout, pageGuide, pagePlaydle, pageNotFound, pageAdmin, pageClaim, pageClaimLink, pageMaker, pageMakerPublic, CSP, CSP_PUBLIC, CSP_ADMIN, ASSET, BRIDGE, cspPlay, KIND_MAX } from "./pages.js";
 import { claimCode, claimCheck, claimToken, makerGet, makerEdit, makerPicApi, tokenGame } from "./claim.js";
 import { servePic, PIC_BODY } from "./pics.js";
 import { serveShot, SHOT_FILE } from "./shots.js";
@@ -106,6 +108,7 @@ function html(body, status, o) {
     "Permissions-Policy": "camera=(), microphone=(), geolocation=(), interest-cohort=()",
   };
   if (o.noindex) h["X-Robots-Tag"] = o.noindex === true ? "noindex" : o.noindex;
+  else if (o.noGoogle) h["X-Robots-Tag"] = "googlebot: " + NO_GOOGLE;     // a game's page with nothing of its own yet: Google alone (google.js)
   return new Response(body, { status: status || 200, headers: h });
 }
 function text(body, type, cache) {
@@ -214,8 +217,8 @@ async function sitemapIndex(env, site) {
   return '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + maps.map((m) => "<sitemap><loc>" + xmlEsc(m) + "</loc></sitemap>").join("\n") + "\n</sitemapindex>\n";
 }
-/* a language's sitemap: its page, its kind pages and every listed game's page (Khayyam, 29 Nov 2026: the game pages go to
-   search, db.js indexable; until then only claimed games with a line and a logo). A game's date is its claim, else its listing.
+/* a language's sitemap: its page, its kind pages and the game pages Google may show (google.js, 30 Dec 2026; every listed game's page
+   from 29 Nov until then). A game's date is its text's, its claim's, else its listing's.
    Chat Links, 6 Dec 2026: a kind with more than KIND_MAX games has its pages 2, 3 ... too (/<lang>/<kind>/2/), as many as the
    page serves; a game of no known kind is counted in "other", as the pages count it. */
 async function sitemapLang(env, site, lang) {
@@ -224,8 +227,10 @@ async function sitemapLang(env, site, lang) {
   const last = rows.reduce((m, r) => Math.max(m, r.t || 0), 0);
   const kinds = {};
   for (const r of rows) { const k = KINDS.includes(r.kind) ? r.kind : "other", c = kinds[k] || (kinds[k] = { t: 0, n: 0 }); c.t = Math.max(c.t, r.t || 0); c.n += r.n; }
-  const own = await all(env, `SELECT slug, MAX(COALESCE(claimed_at, listed_at, 0), COALESCE(how_at, 0)) AS t FROM games WHERE lang = ? AND status = 'listed' AND source <> 'logicers'
-     AND slug IS NOT NULL ORDER BY slug`, lang);
+  /* the pages Google may show (google.js); those that went out on OUT_DAY stay until OUT_UNTIL, with that day, so Google comes and reads it */
+  const outT = Date.parse(OUT_DAY), still = clock() < OUT_UNTIL;
+  const own = (await all(env, `SELECT slug, lang, how, listed_at, MAX(COALESCE(claimed_at, listed_at, 0), COALESCE(how_at, 0)) AS t FROM games WHERE lang = ? AND status = 'listed' AND source <> 'logicers'
+     AND slug IS NOT NULL ORDER BY slug`, lang)).filter((g) => onGoogle(g) || (still && (g.listed_at || 0) < outT)).map((g) => (onGoogle(g) ? g : { slug: g.slug, t: outT }));
   const kindUrls = [];
   for (const k of KINDS) {
     const c = kinds[k];
@@ -242,7 +247,8 @@ async function sitemapLang(env, site, lang) {
       for (let n = 1; n <= Math.ceil(r.n / KIND_MAX); n++) topicUrls.push({ loc: site + "/" + lang + "/" + r.tag + "/" + (n > 1 ? n + "/" : ""), lastmod: day(r.t) });
     }
   }
-  return urlset([{ loc: site + "/" + lang + "/", lastmod: day(last) }].concat(kindUrls, topicUrls)
+  const guides = lang === "en" ? GUIDES.map((g) => ({ loc: site + "/en/guide/" + g.id + "/", lastmod: g.day })) : [];
+  return urlset([{ loc: site + "/" + lang + "/", lastmod: day(last) }].concat(kindUrls, topicUrls, guides)
     .concat(own.map((g) => ({ loc: site + "/" + lang + "/g/" + g.slug + "/", lastmod: day(g.t) })), await sitemapSpaces(env, site, lang)));   // featured lists (chat Lists)
 }
 
@@ -336,6 +342,13 @@ async function page(req, env, ctx, url) {
     if (segs.length === 2 && segs[1] === "sitemap.xml") return text(await sitemapLang(env, site, lang), "application/xml; charset=utf-8", "public, max-age=3600");
     const bridge = bridgeOf(env);
     if (segs.length === 1) return play(env, pageLang(Object.assign({ site, nums, bridge, open: [...open], spaces: await featuredOf(env, lang) }, await dayPageData(env, lang))));   // open: for the language button's list; spaces: its featured lists (chat Lists)
+    /* a guide (30 Dec 2026; guides.js): /en/guide/<id>/, its games as they are listed today */
+    if (segs.length === 3 && lang === "en" && segs[1] === "guide" && GUIDE.has(segs[2])) {
+      const guide = GUIDE.get(segs[2]), slugs = guideSlugs(guide);
+      const games = await all(env, `SELECT id, slug, lang, name, kind, line, maker, url, listed_at, new_until, slot, hits, pic, maker_id, daily, status, source, frame, frame_off, rate_n, rate_sum, back, mins FROM games WHERE lang = 'en' AND status = 'listed' AND source <> 'logicers' AND slug IN (${slugs.map(() => "?").join(", ")})`, ...slugs);
+      if (!games.length) return notFound(env, site, lang, open);
+      return pub(pageGuide({ site, nums, guide, games, lgHome: "https://logicers.com/" }));
+    }
     /* a kind's page, and from the second its numbered pages (chat Links, 6 Dec 2026): /<lang>/<kind>/2/ ... as many as the kind has
        KIND_MAX games for; "/1/" goes to the kind's own address, anything past the last page (or not a number) is a 404 */
     if ((segs.length === 2 || segs.length === 3) && KINDS.includes(segs[1])) {
@@ -370,7 +383,7 @@ async function page(req, env, ctx, url) {
         if (g.maker_id) Object.assign(gd, await gameNumbers(env, g));         // a claimed game: its players by day and country
         gd.chart = await chartOf(env, g.id);                                  // today's results in 7 bars, or yesterday's (chat Score, S4)
         return play(env, pageGame(Object.assign({ site, nums, vote: showVote(env), bridge, lang, lgLang, game: g, lgHome: LG_HOME(lang), lgGame: lgForGame(lang, gd.lg, g.kind) }, gd)),
-          200, { noindex: indexable(g) ? null : "noindex, follow" });
+          200, { noindex: indexable(g) ? null : "noindex, follow", noGoogle: !onGoogle(g) });
       }
       if (g && g.source !== "logicers") {                                   // hidden, dead, rejected, left: gone, not indexed
         const d = await langPageData(env, lang);

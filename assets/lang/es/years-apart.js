@@ -484,7 +484,7 @@ window.LG_PUZZLES["years-apart.events"] = {
   "stamp": "Independencia declarada"
  },
  "penny-black": {
-  "t": "Sale a la venta el primer sello adhesivo del mundo",
+  "t": "Sale a la venta el primer sello postal adhesivo del mundo",
   "y": "1840",
   "stamp": "El Penny Black"
  },
@@ -554,9 +554,9 @@ window.LG_PUZZLES["years-apart.events"] = {
   "stamp": "Restauración Meiji"
  },
  "railway": {
-  "t": "Se inaugura el primer ferrocarril público de pasajeros",
+  "t": "Se inaugura el primer ferrocarril público de vapor",
   "y": "1825",
-  "stamp": "Primer ferrocarril"
+  "stamp": "Ferrocarril de vapor"
  },
  "rome-falls": {
   "t": "Es depuesto el último emperador romano de Occidente",
@@ -604,7 +604,7 @@ window.LG_PUZZLES["years-apart.events"] = {
   "stamp": "Cortés en Tenochtitlan"
  },
  "genghis": {
-  "t": "Temüjin se convierte en Gengis Kan",
+  "t": "Temuyín se convierte en Gengis Kan",
   "y": "1206",
   "stamp": "Gengis Kan"
  },
@@ -639,7 +639,7 @@ window.LG_PUZZLES["years-apart.events"] = {
   "stamp": "Primer Mundial"
  },
  "first-fleet": {
-  "t": "La Primera Flota llega a Sydney Cove",
+  "t": "La Primera Flota llega a la cala de Sídney",
   "y": "1788",
   "stamp": "La Primera Flota"
  },

@@ -112,8 +112,14 @@ If it stops half-way, the same command again goes on: what is already there is n
   chat and on X: `portal/a/share.jpg`, 1200 x 630, under 150 KB. Its only words are "Play" and "Logicers", so it serves every language
   (`pages.js SHARE`, `ogPic`; a game's page keeps its own). `scripts/share.py` draws it. A new one: put it in place, then `npm run stamp`
   (`test/test_small.mjs`).
-- **Game pages are indexed** and every listed game's page is in its language's sitemap (`db.js indexable`). Hidden, dead and
-  rejected games answer 410 with `noindex`; the inside page and the maker's page stay `noindex`.
+- **Game pages on Google (30 Dec 2026):** a game's page goes to Google when it has a text of its own (`games.how`) or stands in `KEEP`
+  (`src/google.js`: pages people found there in Nov and Dec). The others stay on Play and tell Google alone `noindex, follow` (a `googlebot`
+  meta and header); other search engines may show them. Write a page's text and it is in again by itself. Until `OUT_UNTIL` the pages that
+  went out stay in the sitemap with `OUT_DAY`, so Google reads them again. Hidden, dead and rejected games answer 410 with `noindex`; the
+  inside page and the maker's page stay `noindex`. Why: `claude/search-console-4dec.md`, "29 Dec: why". Tests: `test/test_google.mjs`.
+- **Guides (30 Dec 2026):** `/en/guide/<id>/` compares games of one kind in a few short lines (`src/guides.js`, `pages.js pageGuide`); only
+  games listed today show; each of them links to it from its page; it is in the English sitemap. To add one: an entry in `GUIDES`. Open each
+  game first, and write short, plain lines. Tests: `test/test_guides.mjs`.
 - **IndexNow:** `vars.INDEXNOW_KEY` in `wrangler.jsonc` (public by design; the Worker answers it at `/<key>.txt`). Every night
   (`cron.js`, after the link check) one message tells Bing, Yandex, Seznam, Naver and the other IndexNow engines what is new,
   changed or gone since the last message they took: the first night every page, then the games listed, claimed or gone, with

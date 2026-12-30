@@ -59,7 +59,7 @@ export const OUR_GAMES = {
   },
   "es": {
    "title": "Tú decides",
-   "desc": "Un momento real de la historia y tres opciones. ¿Qué decidió hacer en realidad?"
+   "desc": "Un momento real de la historia y tres opciones. ¿Qué hizo el líder en realidad?"
   },
   "fr": {
    "title": "À toi de choisir",
@@ -67,7 +67,7 @@ export const OUR_GAMES = {
   },
   "it": {
    "title": "A te la scelta",
-   "desc": "Un momento vero della storia e tre scelte. Cosa hanno fatto davvero?"
+   "desc": "Un momento vero della storia e tre scelte. Cosa ha fatto davvero il leader?"
   },
   "pt": {
    "title": "Sua decisão",
@@ -75,7 +75,7 @@ export const OUR_GAMES = {
   },
   "tr": {
    "title": "Karar Senin",
-   "desc": "Tarihten gerçek bir an ve üç seçenek. Gerçekte ne yaptılar?"
+   "desc": "Tarihten gerçek bir an ve üç seçenek. Lider gerçekte ne yaptı?"
   }
  },
  "long-lost-cousin": {
@@ -93,7 +93,7 @@ export const OUR_GAMES = {
   },
   "it": {
    "title": "Cugino lontano",
-   "desc": "Un animale, altri tre. Quale è il suo parente più stretto?"
+   "desc": "Un animale, altri tre. Qual è il suo parente più stretto?"
   },
   "pt": {
    "title": "O primo distante",

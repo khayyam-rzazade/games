@@ -64,13 +64,13 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.keratin.door1` — Corno di rinoceronte
 - `p.the-club.keratin.door2` — Zanna di elefante
 - `p.the-club.keratin.door3` — Zoccoli
-- `p.the-club.keratin.door4` — Palchi
+- `p.the-club.keratin.door4` — Corna di cervo
 - `p.the-club.keratin.door5` — Lana
 - `p.the-club.keratin.fact` — Sono tutti fatti di cheratina, la sostanza di cui sono fatti i tuoi capelli e le tue unghie. Lo è anche il corno del rinoceronte; la zanna dell'elefante, invece, è un dente.
 
 #### 5/148 · `eponyms` · day 5 (8 Oct 2026), 153 (5 Mar 2027), 301 (31 Jul 2027), 449 (26 Dec 2027) … · every 148 days
 
-- `p.the-club.eponyms.sign` — Prendono il nome da persone reali
+- `p.the-club.eponyms.sign` — Prendono il nome da persone vere
 - `p.the-club.eponyms.stamp` — Eponimi
 - `p.the-club.eponyms.in1` — Sandwich
 - `p.the-club.eponyms.in2` — Diesel
@@ -82,7 +82,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.eponyms.door3` — Nachos
 - `p.the-club.eponyms.door4` — Robot
 - `p.the-club.eponyms.door5` — Ketchup
-- `p.the-club.eponyms.fact` — Ognuno prende il nome da una persona reale. I nachos portano il soprannome di Ignacio «Nacho» Anaya, il ristoratore messicano che si dice li abbia inventati per primo.
+- `p.the-club.eponyms.fact` — Ognuno prende il nome da una persona vera. I nachos portano il soprannome di Ignacio «Nacho» Anaya, il maître messicano che si dice li abbia inventati per primo.
 
 #### 6/148 · `volcanoes` · day 6 (9 Oct 2026), 154 (6 Mar 2027), 302 (1 Aug 2027), 450 (27 Dec 2027) … · every 148 days
 
@@ -306,11 +306,11 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.arctic-circle.door3` — Estonia
 - `p.the-club.arctic-circle.door4` — Svezia
 - `p.the-club.arctic-circle.door5` — Giappone
-- `p.the-club.arctic-circle.fact` — Il Circolo polare artico attraversa ciascuno di loro. A nord di quella linea, a metà estate, il sole resta alto tutta la notte.
+- `p.the-club.arctic-circle.fact` — Il Circolo polare artico attraversa ciascuno di loro. A nord di quella linea, a metà estate, il sole non tramonta nemmeno di notte.
 
 #### 20/148 · `viruses` · day 20 (23 Oct 2026), 168 (20 Mar 2027), 316 (15 Aug 2027), 464 (10 Jan 2028) … · every 148 days
 
-- `p.the-club.viruses.sign` — Le causa un virus
+- `p.the-club.viruses.sign` — Sono causate da un virus
 - `p.the-club.viruses.stamp` — Causate da un virus
 - `p.the-club.viruses.in1` — Influenza
 - `p.the-club.viruses.in2` — Morbillo
@@ -322,12 +322,12 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.viruses.door3` — Raffreddore
 - `p.the-club.viruses.door4` — Peste
 - `p.the-club.viruses.door5` — Poliomielite
-- `p.the-club.viruses.fact` — Un virus causa ciascuna di loro. La malaria viene da un parassita portato dalle zanzare; il colera e la peste vengono da batteri.
+- `p.the-club.viruses.fact` — Ognuna è causata da un virus. La malaria viene da un parassita portato dalle zanzare; il colera e la peste vengono da batteri.
 
 #### 21/148 · `woodwinds` · day 21 (24 Oct 2026), 169 (21 Mar 2027), 317 (16 Aug 2027), 465 (11 Jan 2028) … · every 148 days · from day 21 of the first batch
 
-- `p.the-club.woodwinds.sign` — Sono strumenti a fiato di legno
-- `p.the-club.woodwinds.stamp` — Fiati di legno
+- `p.the-club.woodwinds.sign` — Strumenti della famiglia dei legni
+- `p.the-club.woodwinds.stamp` — I legni
 - `p.the-club.woodwinds.in1` — Clarinetto
 - `p.the-club.woodwinds.in2` — Flauto
 - `p.the-club.woodwinds.in3` — Ottavino
@@ -338,7 +338,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.woodwinds.door3` — Fagotto
 - `p.the-club.woodwinds.door4` — Eufonio
 - `p.the-club.woodwinds.door5` — Oboe
-- `p.the-club.woodwinds.fact` — Sono strumenti a fiato di legno, di qualunque materiale siano fatti. Il sassofono è di ottone ma si suona con un'ancia, quindi ne fa parte.
+- `p.the-club.woodwinds.fact` — Sono «legni», di qualunque materiale siano fatti. Il sassofono è di ottone ma si suona con un'ancia, quindi ne fa parte.
 
 #### 22/148 · `sea-mammals` · day 22 (25 Oct 2026), 170 (22 Mar 2027), 318 (17 Aug 2027), 466 (12 Jan 2028) … · every 148 days · from day 22 of the first batch
 
@@ -415,10 +415,10 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.molluscs.out2` — Stella marina
 - `p.the-club.molluscs.door1` — Calamaro
 - `p.the-club.molluscs.door2` — Gambero
-- `p.the-club.molluscs.door3` — Lumaca
-- `p.the-club.molluscs.door4` — Balano
+- `p.the-club.molluscs.door3` — Limaccia
+- `p.the-club.molluscs.door4` — Dente di cane
 - `p.the-club.molluscs.door5` — Cozza
-- `p.the-club.molluscs.fact` — Sono molluschi. Il polpo è parente della chiocciola del giardino; il balano è un crostaceo, come il granchio.
+- `p.the-club.molluscs.fact` — Sono molluschi. Il polpo è parente della chiocciola di giardino; il dente di cane è un crostaceo, come il granchio.
 
 #### 27/148 · `legumes` · day 27 (30 Oct 2026), 175 (27 Mar 2027), 323 (22 Aug 2027), 471 (17 Jan 2028) … · every 148 days · from day 27 of the first batch
 
@@ -434,7 +434,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.legumes.door3` — Soia
 - `p.the-club.legumes.door4` — Pepe nero
 - `p.the-club.legumes.door5` — Cetriolo
-- `p.the-club.legumes.fact` — Sono legumi, piante della famiglia del pisello con i semi nei baccelli. L'arachide è un legume: per un botanico non è una noce.
+- `p.the-club.legumes.fact` — Sono legumi, piante della famiglia del pisello con i semi nei baccelli. L'arachide è un legume: per un botanico non è frutta a guscio.
 
 #### 28/148 · `alloys` · day 28 (31 Oct 2026), 176 (28 Mar 2027), 324 (23 Aug 2027), 472 (18 Jan 2028) … · every 148 days · from day 28 of the first batch
 
@@ -458,7 +458,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.andersen.stamp` — Fiabe di Andersen
 - `p.the-club.andersen.in1` — La Sirenetta
 - `p.the-club.andersen.in2` — Il brutto anatroccolo
-- `p.the-club.andersen.in3` — Mignolina
+- `p.the-club.andersen.in3` — Pollicina
 - `p.the-club.andersen.out1` — Cenerentola
 - `p.the-club.andersen.out2` — Biancaneve
 - `p.the-club.andersen.door1` — La regina delle nevi
@@ -466,7 +466,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.andersen.door3` — La principessa sul pisello
 - `p.the-club.andersen.door4` — Pinocchio
 - `p.the-club.andersen.door5` — Hansel e Gretel
-- `p.the-club.andersen.fact` — Hans Christian Andersen ha inventato ognuna di queste fiabe. Cenerentola e Biancaneve sono vecchie fiabe popolari che altri hanno messo per iscritto.
+- `p.the-club.andersen.fact` — Hans Christian Andersen ha scritto ognuna di queste fiabe. Cenerentola e Biancaneve sono vecchie fiabe popolari che altri hanno messo per iscritto.
 
 #### 30/148 · `roman-emperors` · day 30 (2 Nov 2026), 178 (30 Mar 2027), 326 (25 Aug 2027), 474 (20 Jan 2028) … · every 148 days · from day 30 of the first batch
 
@@ -514,14 +514,14 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.olympics-1896.door3` — Lotta
 - `p.the-club.olympics-1896.door4` — Canottaggio
 - `p.the-club.olympics-1896.door5` — Tennis
-- `p.the-club.olympics-1896.fact` — Erano tutti nelle prime Olimpiadi moderne, Atene 1896. Era previsto anche il canottaggio, ma il maltempo lo fermò.
+- `p.the-club.olympics-1896.fact` — C'erano tutti alle prime Olimpiadi moderne, Atene 1896. Era previsto anche il canottaggio, ma saltò per il maltempo.
 
 #### 33/148 · `high-capitals` · day 33 (5 Nov 2026), 181 (2 Apr 2027), 329 (28 Aug 2027), 477 (23 Jan 2028) … · every 148 days · from day 33 of the first batch
 
 - `p.the-club.high-capitals.sign` — Stanno a più di 2.000 metri di altezza
-- `p.the-club.high-capitals.stamp` — Capitali in alto
+- `p.the-club.high-capitals.stamp` — Capitali in quota
 - `p.the-club.high-capitals.in1` — Città del Messico
-- `p.the-club.high-capitals.in2` — Bogotá
+- `p.the-club.high-capitals.in2` — Bogotà
 - `p.the-club.high-capitals.in3` — Addis Abeba
 - `p.the-club.high-capitals.out1` — Lima
 - `p.the-club.high-capitals.out2` — Madrid
@@ -530,7 +530,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.high-capitals.door3` — La Paz
 - `p.the-club.high-capitals.door4` — Nairobi
 - `p.the-club.high-capitals.door5` — Santiago
-- `p.the-club.high-capitals.fact` — Ognuna sta a più di 2.000 metri sopra il mare. La Paz, a circa 3.600 metri, è la capitale più alta del mondo.
+- `p.the-club.high-capitals.fact` — Ognuna sta a più di 2.000 metri di quota. La Paz, a circa 3.600 metri, è la sede di governo più alta del mondo.
 
 #### 34/148 · `no-bones` · day 34 (6 Nov 2026), 182 (3 Apr 2027), 330 (29 Aug 2027), 478 (24 Jan 2028) … · every 148 days · from day 34 of the first batch
 
@@ -578,7 +578,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.berries.door3` — Mirtillo
 - `p.the-club.berries.door4` — Ciliegia
 - `p.the-club.berries.door5` — Avocado
-- `p.the-club.berries.fact` — Per un botanico la banana è una bacca e la fragola no. Una vera bacca nasce da un solo fiore e tiene i semi nella polpa.
+- `p.the-club.berries.fact` — Per un botanico la banana è una bacca e la fragola no. Una vera bacca nasce da un solo ovario di un solo fiore e tiene i semi nella polpa.
 
 #### 37/148 · `africa` · day 37 (9 Nov 2026), 185 (6 Apr 2027), 333 (1 Sep 2027), 481 (27 Jan 2028) … · every 148 days
 
@@ -631,7 +631,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 #### 40/148 · `named-countries` · day 40 (12 Nov 2026), 188 (9 Apr 2027), 336 (4 Sep 2027), 484 (30 Jan 2028) … · every 148 days
 
 - `p.the-club.named-countries.sign` — Prendono il nome da una persona
-- `p.the-club.named-countries.stamp` — Nome di persona
+- `p.the-club.named-countries.stamp` — Dal nome di persone
 - `p.the-club.named-countries.in1` — Colombia
 - `p.the-club.named-countries.in2` — Bolivia
 - `p.the-club.named-countries.in3` — Filippine
@@ -658,7 +658,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.penguins.door3` — Australia
 - `p.the-club.penguins.door4` — Islanda
 - `p.the-club.penguins.door5` — Cile
-- `p.the-club.penguins.fact` — Pinguini selvatici vivono in tutti questi posti. Nessuno vive al Polo Nord: i pinguini più a nord vivono alle Galápagos, sull'equatore.
+- `p.the-club.penguins.fact` — Pinguini selvatici vivono in tutti questi posti. Al Polo Nord non ce ne sono: i pinguini più a nord vivono alle Galápagos, sull'equatore.
 
 #### 42/148 · `olympic-hosts` · day 42 (14 Nov 2026), 190 (11 Apr 2027), 338 (6 Sep 2027), 486 (1 Feb 2028) … · every 148 days
 
@@ -706,7 +706,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.months.door3` — Settembre
 - `p.the-club.months.door4` — Novembre
 - `p.the-club.months.door5` — Dicembre
-- `p.the-club.months.fact` — Ciascuno ha 31 giorni. Ce l'hanno entrambi anche luglio e agosto: uno prende il nome da Giulio Cesare, il mese dopo da Augusto.
+- `p.the-club.months.fact` — Ciascuno ha 31 giorni. Li hanno anche luglio e agosto: uno prende il nome da Giulio Cesare, l'altro da Augusto.
 
 #### 45/148 · `former-capitals` · day 45 (17 Nov 2026), 193 (14 Apr 2027), 341 (9 Sep 2027), 489 (4 Feb 2028) … · every 148 days
 
@@ -722,7 +722,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.former-capitals.door3` — Karachi
 - `p.the-club.former-capitals.door4` — Chicago
 - `p.the-club.former-capitals.door5` — Lagos
-- `p.the-club.former-capitals.fact` — Ognuna era un tempo la capitale del suo Paese. Rio de Janeiro lo fu del Brasile finché non subentrò Brasilia, nel 1960.
+- `p.the-club.former-capitals.fact` — Ognuna era un tempo la capitale del suo Paese. Rio de Janeiro fu quella del Brasile finché non subentrò Brasilia, nel 1960.
 
 #### 46/148 · `pharaohs` · day 46 (18 Nov 2026), 194 (15 Apr 2027), 342 (10 Sep 2027), 490 (5 Feb 2028) … · every 148 days
 
@@ -744,7 +744,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 
 - `p.the-club.equator.sign` — L'equatore li attraversa
 - `p.the-club.equator.stamp` — Sull'equatore
-- `p.the-club.equator.in1` — Ecuador
+- `p.the-club.equator.in1` — Somalia
 - `p.the-club.equator.in2` — Kenya
 - `p.the-club.equator.in3` — Indonesia
 - `p.the-club.equator.out1` — Perù
@@ -754,12 +754,12 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.equator.door3` — Uganda
 - `p.the-club.equator.door4` — Malaysia
 - `p.the-club.equator.door5` — Colombia
-- `p.the-club.equator.fact` — L'equatore passa per tutti loro. L'Ecuador prende il nome proprio da lì: «ecuador» in spagnolo significa equatore.
+- `p.the-club.equator.fact` — L'equatore passa per tutti loro. Attraversa anche l'Ecuador, che prende il nome proprio da lì: «ecuador» in spagnolo significa equatore.
 
 #### 48/148 · `climacteric` · day 48 (20 Nov 2026), 196 (17 Apr 2027), 344 (12 Sep 2027), 492 (7 Feb 2028) … · every 148 days
 
 - `p.the-club.climacteric.sign` — Maturano dopo la raccolta
-- `p.the-club.climacteric.stamp` — Maturano dopo
+- `p.the-club.climacteric.stamp` — Maturano dopo la raccolta
 - `p.the-club.climacteric.in1` — Banana
 - `p.the-club.climacteric.in2` — Avocado
 - `p.the-club.climacteric.in3` — Mango
@@ -785,13 +785,13 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.below-sea-level.door2` — Miami
 - `p.the-club.below-sea-level.door3` — Amsterdam
 - `p.the-club.below-sea-level.door4` — Maldive
-- `p.the-club.below-sea-level.door5` — Mare di Galilea
-- `p.the-club.below-sea-level.fact` — Si trovano tutti sotto il livello del mare. Baku, a 28 metri sotto, è la capitale più bassa del mondo.
+- `p.the-club.below-sea-level.door5` — Lago di Tiberiade
+- `p.the-club.below-sea-level.fact` — Si trovano tutti sotto il livello del mare. Baku, 28 metri più in basso del mare, è la capitale più bassa del mondo.
 
 #### 50/148 · `flightless` · day 50 (22 Nov 2026), 198 (19 Apr 2027), 346 (14 Sep 2027), 494 (9 Feb 2028) … · every 148 days
 
 - `p.the-club.flightless.sign` — Uccelli che non volano
-- `p.the-club.flightless.stamp` — Non volatori
+- `p.the-club.flightless.stamp` — Non volano
 - `p.the-club.flightless.in1` — Struzzo
 - `p.the-club.flightless.in2` — Pinguino
 - `p.the-club.flightless.in3` — Kiwi
@@ -914,7 +914,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.arabic-words.door3` — Sofà
 - `p.the-club.arabic-words.door4` — Shampoo
 - `p.the-club.arabic-words.door5` — Zero
-- `p.the-club.arabic-words.fact` — Ognuna è arrivata in italiano dall'arabo, passando per altre lingue. «Algebra» viene da al-jabr, nel titolo di un libro scritto circa 1.200 anni fa.
+- `p.the-club.arabic-words.fact` — Ognuna è arrivata in italiano dall'arabo, a volte passando per altre lingue. «Algebra» viene da al-jabr, nel titolo di un libro scritto circa 1.200 anni fa.
 
 #### 58/148 · `capitals` · day 58 (30 Nov 2026), 206 (27 Apr 2027), 354 (22 Sep 2027), 502 (17 Feb 2028) … · every 148 days
 
@@ -1073,7 +1073,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.crustaceans.door2` — Scorpione
 - `p.the-club.crustaceans.door3` — Krill
 - `p.the-club.crustaceans.door4` — Stella marina
-- `p.the-club.crustaceans.door5` — Balano
+- `p.the-club.crustaceans.door5` — Dente di cane
 - `p.the-club.crustaceans.fact` — Sono crostacei. Lo è anche il porcellino di terra, che vive sulla terraferma: è un isopode, parente di granchi e aragoste.
 
 #### 68/148 · `roman-built` · day 68 (10 Dec 2026), 216 (7 May 2027), 364 (2 Oct 2027), 512 (27 Feb 2028) … · every 148 days
@@ -1090,7 +1090,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.roman-built.door3` — Arco di Costantino
 - `p.the-club.roman-built.door4` — Cappella Sistina
 - `p.the-club.roman-built.door5` — Torre pendente di Pisa
-- `p.the-club.roman-built.fact` — Li hanno costruiti tutti gli antichi Romani. La Fontana di Trevi, a Roma, è molto più recente: fu terminata nel 1762.
+- `p.the-club.roman-built.fact` — Sono stati tutti costruiti dagli antichi Romani. La Fontana di Trevi, a Roma, è molto più recente: fu terminata nel 1762.
 
 #### 69/148 · `grass-family` · day 69 (11 Dec 2026), 217 (8 May 2027), 365 (3 Oct 2027), 513 (28 Feb 2028) … · every 148 days
 
@@ -1137,7 +1137,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.japan-martial.door2` — Taekwondo
 - `p.the-club.japan-martial.door3` — Muay thai
 - `p.the-club.japan-martial.door4` — Capoeira
-- `p.the-club.japan-martial.door5` — Jujutsu
+- `p.the-club.japan-martial.door5` — Ju jitsu
 - `p.the-club.japan-martial.fact` — Ognuno è nato in Giappone. Il taekwondo è coreano, il kung fu è cinese e la capoeira è brasiliana.
 
 #### 72/148 · `mosquitoes` · day 72 (14 Dec 2026), 220 (11 May 2027), 368 (6 Oct 2027), 516 (2 Mar 2028) … · every 148 days
@@ -1202,7 +1202,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.caffeine.door3` — Guaranà
 - `p.the-club.caffeine.door4` — Carruba
 - `p.the-club.caffeine.door5` — Noce di cola
-- `p.the-club.caffeine.fact` — Ciascuno la contiene in natura. Il rooibos, la bevanda del Sudafrica, non ne ha: non è fatto con foglie di tè.
+- `p.the-club.caffeine.fact` — Contengono tutti caffeina per natura. Il rooibos, una bevanda del Sudafrica, non ne ha: non è fatto con foglie di tè.
 
 #### 76/148 · `southern-capitals` · day 76 (18 Dec 2026), 224 (15 May 2027), 372 (10 Oct 2027), 520 (6 Mar 2028) … · every 148 days
 
@@ -1218,7 +1218,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.southern-capitals.door3` — Lima
 - `p.the-club.southern-capitals.door4` — Singapore
 - `p.the-club.southern-capitals.door5` — Nairobi
-- `p.the-club.southern-capitals.fact` — Si trovano tutte a sud dell'equatore. Nairobi è a 1°17′ a sud, mentre Kampala, la capitale dell'Uganda, è a 0°19′ a nord.
+- `p.the-club.southern-capitals.fact` — Si trovano tutte a sud dell'equatore. Nairobi è 1°17′ a sud, mentre Kampala, la capitale dell'Uganda, è 0°19′ a nord.
 
 #### 77/148 · `latin-alphabet` · day 77 (19 Dec 2026), 225 (16 May 2027), 373 (11 Oct 2027), 521 (7 Mar 2028) … · every 148 days
 
@@ -1232,7 +1232,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.latin-alphabet.door1` — Indonesiano
 - `p.the-club.latin-alphabet.door2` — Coreano
 - `p.the-club.latin-alphabet.door3` — Polacco
-- `p.the-club.latin-alphabet.door4` — Tailandese
+- `p.the-club.latin-alphabet.door4` — Thailandese
 - `p.the-club.latin-alphabet.door5` — Hindi
 - `p.the-club.latin-alphabet.fact` — Si scrivono tutte con l'alfabeto latino, le lettere che stai leggendo adesso. Il turco passò a usarlo nel 1928.
 
@@ -1250,7 +1250,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.si-units.door3` — Ampere
 - `p.the-club.si-units.door4` — Watt
 - `p.the-club.si-units.door5` — Ora
-- `p.the-club.si-units.fact` — Sono unità di base del SI. Sono sette, e le unità derivate del SI si definiscono a partire da loro. Il chilogrammo è una di esse; il grammo no.
+- `p.the-club.si-units.fact` — Sono unità di base del SI. Sono sette, e le unità derivate del SI si definiscono a partire da loro. Il chilogrammo è un'unità di base; il grammo no.
 
 #### 79/148 · `real-fish` · day 79 (21 Dec 2026), 227 (18 May 2027), 375 (13 Oct 2027), 523 (9 Mar 2028) … · every 148 days
 
@@ -1266,7 +1266,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.real-fish.door3` — Medusa
 - `p.the-club.real-fish.door4` — Razza
 - `p.the-club.real-fish.door5` — Seppia
-- `p.the-club.real-fish.fact` — Sono pesci. Stella marina, medusa e seppia no: la stella marina è un echinoderma, la seppia un mollusco.
+- `p.the-club.real-fish.fact` — Sono pesci. Stelle marine, meduse e seppie no: la stella marina è un echinoderma, la seppia un mollusco.
 
 #### 80/148 · `ancient-greeks` · day 80 (22 Dec 2026), 228 (19 May 2027), 376 (14 Oct 2027), 524 (10 Mar 2028) … · every 148 days
 
@@ -1314,7 +1314,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.andes.door3` — Colombia
 - `p.the-club.andes.door4` — Messico
 - `p.the-club.andes.door5` — Argentina
-- `p.the-club.andes.fact` — Le Ande attraversano ciascuno di loro. Sono la catena montuosa più lunga di qualsiasi continente e attraversano sette Paesi.
+- `p.the-club.andes.fact` — Le Ande attraversano ciascuno di loro. Sono la catena montuosa più lunga sulla terraferma e attraversano sette Paesi.
 
 #### 83/148 · `winter-olympics` · day 83 (25 Dec 2026), 231 (22 May 2027), 379 (17 Oct 2027), 527 (13 Mar 2028) … · every 148 days
 
@@ -1330,7 +1330,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.winter-olympics.door3` — Salto con gli sci
 - `p.the-club.winter-olympics.door4` — Pallanuoto
 - `p.the-club.winter-olympics.door5` — Bob
-- `p.the-club.winter-olympics.fact` — Sono tutti sport olimpici invernali. L'hockey su ghiaccio fu giocato per la prima volta alle Olimpiadi ad Anversa, nel 1920.
+- `p.the-club.winter-olympics.fact` — Sono tutti sport olimpici invernali. L'hockey su ghiaccio esordì alle Olimpiadi ad Anversa, nel 1920.
 
 #### 84/148 · `gases` · day 84 (26 Dec 2026), 232 (23 May 2027), 380 (18 Oct 2027), 528 (14 Mar 2028) … · every 148 days
 
@@ -1474,7 +1474,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.chess.door3` — Pedone
 - `p.the-club.chess.door4` — Domino
 - `p.the-club.chess.door5` — Regina
-- `p.the-club.chess.fact` — Una scacchiera ha sei tipi di pezzo: re, regina, torre, alfiere, cavallo e pedone.
+- `p.the-club.chess.fact` — Negli scacchi ci sono sei tipi di pezzi: re, regina, torre, alfiere, cavallo e pedone.
 
 #### 93/148 · `egg-layers` · day 93 (4 Jan 2027), 241 (1 Jun 2027), 389 (27 Oct 2027), 537 (23 Mar 2028) … · every 148 days
 
@@ -1510,8 +1510,8 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 
 #### 95/148 · `igneous` · day 95 (6 Jan 2027), 243 (3 Jun 2027), 391 (29 Oct 2027), 539 (25 Mar 2028) … · every 148 days
 
-- `p.the-club.igneous.sign` — Rocce ignee
-- `p.the-club.igneous.stamp` — Rocce ignee
+- `p.the-club.igneous.sign` — Rocce magmatiche
+- `p.the-club.igneous.stamp` — Rocce magmatiche
 - `p.the-club.igneous.in1` — Pomice
 - `p.the-club.igneous.in2` — Basalto
 - `p.the-club.igneous.in3` — Ossidiana
@@ -1521,8 +1521,8 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.igneous.door2` — Marmo
 - `p.the-club.igneous.door3` — Andesite
 - `p.the-club.igneous.door4` — Ardesia
-- `p.the-club.igneous.door5` — Creta
-- `p.the-club.igneous.fact` — Le rocce ignee si formano quando la roccia fusa si raffredda e si indurisce. Marmo e ardesia sono metamorfiche; arenaria, calcare e creta sedimentarie.
+- `p.the-club.igneous.door5` — Gesso
+- `p.the-club.igneous.fact` — Le rocce magmatiche si formano quando la roccia fusa si raffredda e si indurisce. Marmo e ardesia sono rocce metamorfiche; arenaria, calcare e gesso, sedimentarie.
 
 #### 96/148 · `med-islands` · day 96 (7 Jan 2027), 244 (4 Jun 2027), 392 (30 Oct 2027), 540 (26 Mar 2028) … · every 148 days
 
@@ -1554,7 +1554,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.from-wheat.door3` — Spaghetti
 - `p.the-club.from-wheat.door4` — Popcorn
 - `p.the-club.from-wheat.door5` — Noodles di riso
-- `p.the-club.from-wheat.fact` — Il cuscus e la semola vengono dal grano duro, il bulgur dai chicchi di grano spezzati e il seitan dal glutine del grano. La polenta è farina di mais.
+- `p.the-club.from-wheat.fact` — Il cuscus e la semola vengono dal grano duro, il bulgur dai chicchi di grano spezzati e il seitan dal glutine del grano. La polenta si fa con la farina di mais.
 
 #### 98/148 · `black-sea` · day 98 (9 Jan 2027), 246 (6 Jun 2027), 394 (1 Nov 2027), 542 (28 Mar 2028) … · every 148 days
 
@@ -1581,12 +1581,12 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.palms.in3` — Açaí
 - `p.the-club.palms.out1` — Banana
 - `p.the-club.palms.out2` — Ananas
-- `p.the-club.palms.door1` — Olio di palma
+- `p.the-club.palms.door1` — Rattan
 - `p.the-club.palms.door2` — Mango
 - `p.the-club.palms.door3` — Noce di betel
 - `p.the-club.palms.door4` — Oliva
 - `p.the-club.palms.door5` — Papaia
-- `p.the-club.palms.fact` — Noci di cocco, datteri, açaí, olio di palma e noci di betel vengono tutti dalle palme. Il banano non è una palma: è un'erba gigante.
+- `p.the-club.palms.fact` — Noci di cocco, datteri, açaí, rattan e noci di betel vengono tutti dalle palme. Il banano non è una palma: è un'erba gigante.
 
 #### 100/148 · `mughals` · day 100 (11 Jan 2027), 248 (8 Jun 2027), 396 (3 Nov 2027), 544 (30 Mar 2028) … · every 148 days
 
@@ -1624,22 +1624,22 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 
 - `p.the-club.bears.sign` — Sono orsi
 - `p.the-club.bears.stamp` — Orsi
-- `p.the-club.bears.in1` — Orso grizzly
+- `p.the-club.bears.in1` — Grizzly
 - `p.the-club.bears.in2` — Orso polare
-- `p.the-club.bears.in3` — Orso malese
+- `p.the-club.bears.in3` — Panda gigante
 - `p.the-club.bears.out1` — Koala
 - `p.the-club.bears.out2` — Panda rosso
-- `p.the-club.bears.door1` — Panda gigante
+- `p.the-club.bears.door1` — Orso malese
 - `p.the-club.bears.door2` — Orso d'acqua
 - `p.the-club.bears.door3` — Orso dagli occhiali
 - `p.the-club.bears.door4` — Ghiottone
 - `p.the-club.bears.door5` — Orso labiato
-- `p.the-club.bears.fact` — Sono tutti orsi, e lo è anche il panda gigante. Il koala è un marsupiale, e nemmeno il panda rosso e il minuscolo orso d'acqua sono orsi.
+- `p.the-club.bears.fact` — Sono tutti orsi, compreso il panda gigante. Il koala è un marsupiale, e nemmeno il panda rosso e il minuscolo orso d'acqua sono orsi.
 
 #### 103/148 · `brass` · day 103 (14 Jan 2027), 251 (11 Jun 2027), 399 (6 Nov 2027), 547 (2 Apr 2028) … · every 148 days
 
-- `p.the-club.brass.sign` — Strumenti a fiato di ottone
-- `p.the-club.brass.stamp` — Fiati di ottone
+- `p.the-club.brass.sign` — Strumenti della famiglia degli ottoni
+- `p.the-club.brass.stamp` — Gli ottoni
 - `p.the-club.brass.in1` — Tromba
 - `p.the-club.brass.in2` — Trombone
 - `p.the-club.brass.in3` — Corno francese
@@ -1650,7 +1650,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.brass.door3` — Eufonio
 - `p.the-club.brass.door4` — Oboe
 - `p.the-club.brass.door5` — Cornetta
-- `p.the-club.brass.fact` — Sono strumenti a fiato di ottone. Il sassofono è fatto di ottone, ma si suona con un'ancia, quindi conta tra i fiati di legno.
+- `p.the-club.brass.fact` — Sono ottoni. Il sassofono è fatto di ottone, ma si suona con un'ancia, quindi conta tra i legni.
 
 #### 104/148 · `french-official` · day 104 (15 Jan 2027), 252 (12 Jun 2027), 400 (7 Nov 2027), 548 (3 Apr 2028) … · every 148 days
 
@@ -1658,7 +1658,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.french-official.stamp` — Francofoni
 - `p.the-club.french-official.in1` — Francia
 - `p.the-club.french-official.in2` — Canada
-- `p.the-club.french-official.in3` — Monaco
+- `p.the-club.french-official.in3` — Principato di Monaco
 - `p.the-club.french-official.out1` — Algeria
 - `p.the-club.french-official.out2` — Vietnam
 - `p.the-club.french-official.door1` — Belgio
@@ -1666,7 +1666,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.french-official.door3` — Haiti
 - `p.the-club.french-official.door4` — Egitto
 - `p.the-club.french-official.door5` — Svizzera
-- `p.the-club.french-official.fact` — Il francese è lingua ufficiale per legge in ciascuno. Algeria e Tunisia lo usano molto, ma non come lingua ufficiale per legge.
+- `p.the-club.french-official.fact` — Il francese è lingua ufficiale per legge in ciascuno di questi Paesi. Algeria e Tunisia lo usano molto, ma non come lingua ufficiale per legge.
 
 #### 105/148 · `onion-family` · day 105 (16 Jan 2027), 253 (13 Jun 2027), 401 (8 Nov 2027), 549 (4 Apr 2028) … · every 148 days
 
@@ -1714,7 +1714,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.soviet-leaders.door3` — Gorbaciov
 - `p.the-club.soviet-leaders.door4` — Fidel Castro
 - `p.the-club.soviet-leaders.door5` — Ceaușescu
-- `p.the-club.soviet-leaders.fact` — Ognuno guidò l'Unione Sovietica, da Lenin a Gorbaciov. Eltsin guidò la Russia dopo di essa, e Trockij non la guidò mai.
+- `p.the-club.soviet-leaders.fact` — Ognuno guidò l'Unione Sovietica, da Lenin a Gorbaciov. Eltsin guidò poi la Russia, e Trockij non fu mai a capo dell'URSS.
 
 #### 108/148 · `decathlon` · day 108 (19 Jan 2027), 256 (16 Jun 2027), 404 (11 Nov 2027), 552 (7 Apr 2028) … · every 148 days
 
@@ -1794,7 +1794,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.insect-made.door3` — Propoli
 - `p.the-club.insect-made.door4` — Ambra
 - `p.the-club.insect-made.door5` — Pappa reale
-- `p.the-club.insect-made.fact` — Li fanno tutti gli insetti: api, bachi da seta e cocciniglie della lacca. Le perle vengono dai molluschi e la lana dalle pecore.
+- `p.the-club.insect-made.fact` — Sono tutti fatti da insetti: api, bachi da seta e cocciniglie della lacca. Le perle vengono dai molluschi e la lana dalle pecore.
 
 #### 113/148 · `new-wonders` · day 113 (24 Jan 2027), 261 (21 Jun 2027), 409 (16 Nov 2027), 557 (12 Apr 2028) … · every 148 days
 
@@ -1825,7 +1825,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.renewables.door2` — Petrolio
 - `p.the-club.renewables.door3` — Energia mareomotrice
 - `p.the-club.renewables.door4` — Energia nucleare
-- `p.the-club.renewables.door5` — Energia ondosa
+- `p.the-club.renewables.door5` — Energia delle onde
 - `p.the-club.renewables.fact` — Ognuna è una fonte di energia rinnovabile. Carbone, petrolio e gas naturale non lo sono, e nemmeno l'energia nucleare.
 
 #### 115/148 · `assassinated` · day 115 (26 Jan 2027), 263 (23 Jun 2027), 411 (18 Nov 2027), 559 (14 Apr 2028) … · every 148 days
@@ -1842,7 +1842,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.assassinated.door3` — Martin Luther King
 - `p.the-club.assassinated.door4` — Lenin
 - `p.the-club.assassinated.door5` — Indira Gandhi
-- `p.the-club.assassinated.fact` — Furono tutti assassinati. Lenin sopravvisse a uno sparo nel 1918, ma morì dopo una serie di ictus nel 1924.
+- `p.the-club.assassinated.fact` — Furono tutti assassinati. Lenin sopravvisse a un attentato nel 1918, ma morì dopo una serie di ictus nel 1924.
 
 #### 116/148 · `latin-dances` · day 116 (27 Jan 2027), 264 (24 Jun 2027), 412 (19 Nov 2027), 560 (15 Apr 2028) … · every 148 days
 
@@ -1890,23 +1890,23 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.red-white-flags.door3` — Danimarca
 - `p.the-club.red-white-flags.door4` — Spagna
 - `p.the-club.red-white-flags.door5` — Indonesia
-- `p.the-club.red-white-flags.fact` — La bandiera di ognuno usa solo il rosso e il bianco. Quella dell'Italia aggiunge il verde, e quella della Cina ha stelle gialle.
+- `p.the-club.red-white-flags.fact` — La bandiera di ciascun Paese usa solo il rosso e il bianco. Quella dell'Italia ha anche il verde, e quella della Cina ha stelle gialle.
 
 #### 119/148 · `soy` · day 119 (30 Jan 2027), 267 (27 Jun 2027), 415 (22 Nov 2027), 563 (18 Apr 2028) … · every 148 days
 
 - `p.the-club.soy.sign` — Fatti con la soia
 - `p.the-club.soy.stamp` — Cibi di soia
 - `p.the-club.soy.in1` — Tofu
-- `p.the-club.soy.in2` — Salsa di soia
+- `p.the-club.soy.in2` — Edamame
 - `p.the-club.soy.in3` — Miso
 - `p.the-club.soy.out1` — Hummus
 - `p.the-club.soy.out2` — Burro di arachidi
 - `p.the-club.soy.door1` — Tempeh
 - `p.the-club.soy.door2` — Polenta
-- `p.the-club.soy.door3` — Edamame
+- `p.the-club.soy.door3` — Tamari
 - `p.the-club.soy.door4` — Cuscus
 - `p.the-club.soy.door5` — Natto
-- `p.the-club.soy.fact` — Tofu, tempeh, miso e natto partono tutti dalla soia. L'hummus si fa con i ceci, e la polenta con la farina di mais.
+- `p.the-club.soy.fact` — Tofu, tempeh, miso, natto e tamari nascono tutti dalla soia. L'hummus si fa con i ceci, e la polenta con la farina di mais.
 
 #### 120/148 · `hindi-words` · day 120 (31 Jan 2027), 268 (28 Jun 2027), 416 (23 Nov 2027), 564 (19 Apr 2028) … · every 148 days
 
@@ -1954,7 +1954,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.primates.door3` — Uistitì
 - `p.the-club.primates.door4` — Suricato
 - `p.the-club.primates.door5` — Aye-aye
-- `p.the-club.primates.fact` — Sono tutti primati, l'ordine di lemuri, tarsi, scimmie, scimmie antropomorfe ed esseri umani. L'aye-aye è un lemure.
+- `p.the-club.primates.fact` — Sono tutti primati, l'ordine che comprende lemuri, tarsi, scimmie, scimmie antropomorfe ed esseri umani. L'aye-aye è un lemure.
 
 #### 123/148 · `divided-islands` · day 123 (3 Feb 2027), 271 (1 Jul 2027), 419 (26 Nov 2027), 567 (22 Apr 2028) … · every 148 days
 
@@ -2050,7 +2050,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.borders-china.door3` — Kazakistan
 - `p.the-club.borders-china.door4` — Bangladesh
 - `p.the-club.borders-china.door5` — Nepal
-- `p.the-club.borders-china.fact` — La Cina ha un confine terrestre con ognuno di loro. Giappone e Corea del Sud sono suoi vicini solo attraverso il mare.
+- `p.the-club.borders-china.fact` — La Cina ha un confine terrestre con ognuno di loro. Giappone e Corea del Sud sono suoi vicini solo via mare.
 
 #### 129/148 · `carrot-family` · day 129 (9 Feb 2027), 277 (7 Jul 2027), 425 (2 Dec 2027), 573 (28 Apr 2028) … · every 148 days
 
@@ -2098,7 +2098,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.austen.door3` — Mansfield Park
 - `p.the-club.austen.door4` — Piccole donne
 - `p.the-club.austen.door5` — L'abbazia di Northanger
-- `p.the-club.austen.fact` — Jane Austen scrisse sei romanzi, e questi sono tra loro. Jane Eyre e Cime tempestose sono delle sorelle Brontë.
+- `p.the-club.austen.fact` — Jane Austen scrisse sei romanzi: eccoli tutti e sei. Jane Eyre e Cime tempestose sono delle sorelle Brontë.
 
 #### 132/148 · `simple-machines` · day 132 (12 Feb 2027), 280 (10 Jul 2027), 428 (5 Dec 2027), 576 (1 May 2028) … · every 148 days
 
@@ -2113,8 +2113,8 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.simple-machines.door2` — Motore
 - `p.the-club.simple-machines.door3` — Piano inclinato
 - `p.the-club.simple-machines.door4` — Batteria
-- `p.the-club.simple-machines.door5` — Ruota e asse
-- `p.the-club.simple-machines.fact` — Sono le classiche macchine semplici: la leva, la ruota e asse, la carrucola, il piano inclinato, il cuneo e la vite.
+- `p.the-club.simple-machines.door5` — Ruota con asse
+- `p.the-club.simple-machines.fact` — Sono le classiche macchine semplici: la leva, la ruota con asse, la carrucola, il piano inclinato, il cuneo e la vite.
 
 #### 133/148 · `fungi` · day 133 (13 Feb 2027), 281 (11 Jul 2027), 429 (6 Dec 2027), 577 (2 May 2028) … · every 148 days
 
@@ -2127,10 +2127,10 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.fungi.out2` — Muschio
 - `p.the-club.fungi.door1` — Spugnola
 - `p.the-club.fungi.door2` — Spirulina
-- `p.the-club.fungi.door3` — Gallinaccio
+- `p.the-club.fungi.door3` — Finferlo
 - `p.the-club.fungi.door4` — Nori
 - `p.the-club.fungi.door5` — Penicillium
-- `p.the-club.fungi.fact` — Sono tutti funghi, come le muffe. L'alga marina e il nori sono alghe, e la spirulina si ricava dai cianobatteri.
+- `p.the-club.fungi.fact` — Sono tutti funghi, come le muffe. Le alghe marine, come il nori, non lo sono, e la spirulina si ricava dai cianobatteri.
 
 #### 134/148 · `bones` · day 134 (14 Feb 2027), 282 (12 Jul 2027), 430 (7 Dec 2027), 578 (3 May 2028) … · every 148 days
 
@@ -2194,23 +2194,23 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 - `p.the-club.grimm.door3` — Il principe ranocchio
 - `p.the-club.grimm.door4` — Aladino
 - `p.the-club.grimm.door5` — Peter Pan
-- `p.the-club.grimm.fact` — Jacob e Wilhelm Grimm le raccolsero tutte. La Sirenetta e Il brutto anatroccolo sono di Hans Christian Andersen.
+- `p.the-club.grimm.fact` — Jacob e Wilhelm Grimm raccolsero tutte queste fiabe. La Sirenetta e Il brutto anatroccolo sono di Hans Christian Andersen.
 
 #### 138/148 · `own-right` · day 138 (18 Feb 2027), 286 (16 Jul 2027), 434 (11 Dec 2027), 582 (7 May 2028) … · every 148 days
 
-- `p.the-club.own-right.sign` — Regnarono di diritto proprio
-- `p.the-club.own-right.stamp` — Di diritto proprio
+- `p.the-club.own-right.sign` — Regnarono per diritto proprio
+- `p.the-club.own-right.stamp` — Per diritto proprio
 - `p.the-club.own-right.in1` — Elisabetta I
 - `p.the-club.own-right.in2` — Regina Vittoria
 - `p.the-club.own-right.in3` — Caterina la Grande
 - `p.the-club.own-right.out1` — Maria Antonietta
 - `p.the-club.own-right.out2` — Anna Bolena
 - `p.the-club.own-right.door1` — Isabella di Castiglia
-- `p.the-club.own-right.door2` — Giuseppina
+- `p.the-club.own-right.door2` — Giuseppina Bonaparte
 - `p.the-club.own-right.door3` — Maria I
 - `p.the-club.own-right.door4` — Caterina d'Aragona
 - `p.the-club.own-right.door5` — Cleopatra
-- `p.the-club.own-right.fact` — Ognuna regnò di diritto proprio. Maria Antonietta, Anna Bolena e Giuseppina furono regine o imperatrici soltanto come mogli di sovrani.
+- `p.the-club.own-right.fact` — Ognuna regnò per diritto proprio. Maria Antonietta, Anna Bolena e Giuseppina furono regine o imperatrici soltanto come mogli di sovrani.
 
 #### 139/148 · `daisy-family` · day 139 (19 Feb 2027), 287 (17 Jul 2027), 435 (12 Dec 2027), 583 (8 May 2028) … · every 148 days
 
@@ -2294,7 +2294,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 
 #### 144/148 · `louvre` · day 144 (24 Feb 2027), 292 (22 Jul 2027), 440 (17 Dec 2027), 588 (13 May 2028) … · every 148 days
 
-- `p.the-club.louvre.sign` — Nel Louvre
+- `p.the-club.louvre.sign` — Al Louvre
 - `p.the-club.louvre.stamp` — Il Louvre
 - `p.the-club.louvre.in1` — Gioconda
 - `p.the-club.louvre.in2` — Venere di Milo

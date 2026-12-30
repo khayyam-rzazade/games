@@ -150,7 +150,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 #### 21/375 · `home-water` · day 21 (23 Oct 2026), 396 (2 Nov 2027), 771 (11 Nov 2028) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
 
 - `p.100-of-us.home-water.q` — Of 100 people in the world, how many have safe drinking water at home?
-- `p.100-of-us.home-water.sentence` — Safe means: at home, there when needed, and free of contamination.
+- `p.100-of-us.home-water.sentence` — Safe means: at home, there when needed, and clean.
 - `p.100-of-us.home-water.stamp` — have safe drinking water at home
 
 #### 22/375 · `money-poverty` · day 22 (24 Oct 2026), 397 (3 Nov 2027), 772 (12 Nov 2028) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
@@ -209,9 +209,9 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 
 #### 31/375 · `health-births` · day 31 (2 Nov 2026), 406 (12 Nov 2027), 781 (21 Nov 2028) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
 
-- `p.100-of-us.health-births.q` — Of 100 births in the world, how many are attended by a trained health worker?
+- `p.100-of-us.health-births.q` — Of 100 births in the world, how many have a trained health worker to help?
 - `p.100-of-us.health-births.sentence` — Trained means a doctor, a nurse or a midwife.
-- `p.100-of-us.health-births.stamp` — births are attended by a trained health worker
+- `p.100-of-us.health-births.stamp` — births have a trained health worker to help
 
 #### 32/375 · `work-industry` · day 32 (3 Nov 2026), 407 (13 Nov 2027), 782 (22 Nov 2028) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
 
@@ -223,7 +223,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 
 - `p.100-of-us.home-slum.q` — Of 100 people in the world's towns and cities, how many live in a slum?
 - `p.100-of-us.home-slum.sentence` — A slum home lacks at least one basic thing, such as clean water, a toilet, enough space or solid walls.
-- `p.100-of-us.home-slum.stamp` — city dwellers live in a slum
+- `p.100-of-us.home-slum.stamp` — city people live in a slum
 
 #### 34/375 · `health-tobacco` · day 34 (5 Nov 2026), 409 (15 Nov 2027), 784 (24 Nov 2028) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
 
@@ -240,7 +240,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 #### 36/375 · `people-parliament-fra` · day 36 (7 Nov 2026), 411 (17 Nov 2027), 786 (26 Nov 2028) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
 
 - `p.100-of-us.people-parliament-fra.q` — Of 100 members of parliament in France, how many are women?
-- `p.100-of-us.people-parliament-fra.sentence` — So men hold about 64 of every 100 seats in its lower or only house.
+- `p.100-of-us.people-parliament-fra.sentence` — So men hold about 64 of every 100 seats in its lower house.
 - `p.100-of-us.people-parliament-fra.stamp` — members of parliament in France are women
 
 #### 37/375 · `home-internet-bra` · day 37 (8 Nov 2026), 412 (18 Nov 2027), 787 (27 Nov 2028) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
@@ -312,13 +312,13 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 #### 48/375 · `home-water-eth` · day 48 (19 Nov 2026), 423 (29 Nov 2027), 798 (8 Dec 2028) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
 
 - `p.100-of-us.home-water-eth.q` — Of 100 people in Ethiopia, how many have safe drinking water at home?
-- `p.100-of-us.home-water-eth.sentence` — Safe means: at home, there when needed, and free of contamination.
+- `p.100-of-us.home-water-eth.sentence` — Safe means: at home, there when needed, and clean.
 - `p.100-of-us.home-water-eth.stamp` — in Ethiopia have safe drinking water at home
 
 #### 49/375 · `people-parliament-bra` · day 49 (20 Nov 2026), 424 (30 Nov 2027), 799 (9 Dec 2028) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
 
 - `p.100-of-us.people-parliament-bra.q` — Of 100 members of parliament in Brazil, how many are women?
-- `p.100-of-us.people-parliament-bra.sentence` — So men hold about 82 of every 100 seats in its lower or only house.
+- `p.100-of-us.people-parliament-bra.sentence` — So men hold about 82 of every 100 seats in its lower house.
 - `p.100-of-us.people-parliament-bra.stamp` — members of parliament in Brazil are women
 
 #### 50/375 · `home-toilet-chn` · day 50 (21 Nov 2026), 425 (1 Dec 2027), 800 (10 Dec 2028) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
@@ -372,7 +372,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 #### 58/375 · `people-parliament-jpn` · day 58 (29 Nov 2026), 433 (9 Dec 2027), 808 (18 Dec 2028) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
 
 - `p.100-of-us.people-parliament-jpn.q` — Of 100 members of parliament in Japan, how many are women?
-- `p.100-of-us.people-parliament-jpn.sentence` — So men hold about 84 of every 100 seats in its lower or only house.
+- `p.100-of-us.people-parliament-jpn.sentence` — So men hold about 84 of every 100 seats in its lower house.
 - `p.100-of-us.people-parliament-jpn.stamp` — members of parliament in Japan are women
 
 #### 59/375 · `home-electricity-nga` · day 59 (30 Nov 2026), 434 (10 Dec 2027), 809 (19 Dec 2028) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
@@ -420,13 +420,13 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 #### 66/375 · `home-water-pak` · day 66 (7 Dec 2026), 441 (17 Dec 2027), 816 (26 Dec 2028) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
 
 - `p.100-of-us.home-water-pak.q` — Of 100 people in Pakistan, how many have safe drinking water at home?
-- `p.100-of-us.home-water-pak.sentence` — Safe means: at home, there when needed, and free of contamination.
+- `p.100-of-us.home-water-pak.sentence` — Safe means: at home, there when needed, and clean.
 - `p.100-of-us.home-water-pak.stamp` — in Pakistan have safe drinking water at home
 
 #### 67/375 · `people-parliament-gbr` · day 67 (8 Dec 2026), 442 (18 Dec 2027), 817 (27 Dec 2028) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
 
 - `p.100-of-us.people-parliament-gbr.q` — Of 100 members of parliament in the United Kingdom, how many are women?
-- `p.100-of-us.people-parliament-gbr.sentence` — So men hold about 60 of every 100 seats in its lower or only house.
+- `p.100-of-us.people-parliament-gbr.sentence` — So men hold about 60 of every 100 seats in its lower house.
 - `p.100-of-us.people-parliament-gbr.stamp` — members of parliament in the United Kingdom are women
 
 #### 68/375 · `home-cooking-nga` · day 68 (9 Dec 2026), 443 (19 Dec 2027), 818 (28 Dec 2028) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
@@ -486,7 +486,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 #### 77/375 · `people-parliament-ind` · day 77 (18 Dec 2026), 452 (28 Dec 2027), 827 (6 Jan 2029) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
 
 - `p.100-of-us.people-parliament-ind.q` — Of 100 members of parliament in India, how many are women?
-- `p.100-of-us.people-parliament-ind.sentence` — So men hold about 86 of every 100 seats in its lower or only house.
+- `p.100-of-us.people-parliament-ind.sentence` — So men hold about 86 of every 100 seats in its lower house.
 - `p.100-of-us.people-parliament-ind.stamp` — members of parliament in India are women
 
 #### 78/375 · `health-measles-mdg` · day 78 (19 Dec 2026), 453 (29 Dec 2027), 828 (7 Jan 2029) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
@@ -540,7 +540,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 #### 86/375 · `people-parliament-can` · day 86 (27 Dec 2026), 461 (6 Jan 2028), 836 (15 Jan 2029) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
 
 - `p.100-of-us.people-parliament-can.q` — Of 100 members of parliament in Canada, how many are women?
-- `p.100-of-us.people-parliament-can.sentence` — So men hold about 70 of every 100 seats in its lower or only house.
+- `p.100-of-us.people-parliament-can.sentence` — So men hold about 70 of every 100 seats in its lower house.
 - `p.100-of-us.people-parliament-can.stamp` — members of parliament in Canada are women
 
 #### 87/375 · `home-city-nga` · day 87 (28 Dec 2026), 462 (7 Jan 2028), 837 (16 Jan 2029) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
@@ -558,7 +558,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 #### 89/375 · `home-water-bgd` · day 89 (30 Dec 2026), 464 (9 Jan 2028), 839 (18 Jan 2029) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
 
 - `p.100-of-us.home-water-bgd.q` — Of 100 people in Bangladesh, how many have safe drinking water at home?
-- `p.100-of-us.home-water-bgd.sentence` — Safe means: at home, there when needed, and free of contamination.
+- `p.100-of-us.home-water-bgd.sentence` — Safe means: at home, there when needed, and clean.
 - `p.100-of-us.home-water-bgd.stamp` — in Bangladesh have safe drinking water at home
 
 #### 90/375 · `people-65-bra` · day 90 (31 Dec 2026), 465 (10 Jan 2028), 840 (19 Jan 2029) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
@@ -606,7 +606,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 #### 97/375 · `people-parliament-nzl` · day 97 (7 Jan 2027), 472 (17 Jan 2028), 847 (26 Jan 2029) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
 
 - `p.100-of-us.people-parliament-nzl.q` — Of 100 members of parliament in New Zealand, how many are women?
-- `p.100-of-us.people-parliament-nzl.sentence` — So men hold about 54 of every 100 seats in its lower or only house.
+- `p.100-of-us.people-parliament-nzl.sentence` — So men hold about 54 of every 100 seats in its parliament.
 - `p.100-of-us.people-parliament-nzl.stamp` — members of parliament in New Zealand are women
 
 #### 98/375 · `home-city-egy` · day 98 (8 Jan 2027), 473 (18 Jan 2028), 848 (27 Jan 2029) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
@@ -648,7 +648,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 #### 104/375 · `home-water-mex` · day 104 (14 Jan 2027), 479 (24 Jan 2028), 854 (2 Feb 2029) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
 
 - `p.100-of-us.home-water-mex.q` — Of 100 people in Mexico, how many have safe drinking water at home?
-- `p.100-of-us.home-water-mex.sentence` — Safe means: at home, there when needed, and free of contamination.
+- `p.100-of-us.home-water-mex.sentence` — Safe means: at home, there when needed, and clean.
 - `p.100-of-us.home-water-mex.stamp` — in Mexico have safe drinking water at home
 
 #### 105/375 · `people-children-chn` · day 105 (15 Jan 2027), 480 (25 Jan 2028), 855 (3 Feb 2029) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
@@ -666,7 +666,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 #### 107/375 · `people-parliament-esp` · day 107 (17 Jan 2027), 482 (27 Jan 2028), 857 (5 Feb 2029) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
 
 - `p.100-of-us.people-parliament-esp.q` — Of 100 members of parliament in Spain, how many are women?
-- `p.100-of-us.people-parliament-esp.sentence` — So men hold about 56 of every 100 seats in its lower or only house.
+- `p.100-of-us.people-parliament-esp.sentence` — So men hold about 56 of every 100 seats in its lower house.
 - `p.100-of-us.people-parliament-esp.stamp` — members of parliament in Spain are women
 
 #### 108/375 · `home-toilet-nga` · day 108 (18 Jan 2027), 483 (28 Jan 2028), 858 (6 Feb 2029) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
@@ -720,7 +720,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 #### 116/375 · `people-parliament-zaf` · day 116 (26 Jan 2027), 491 (5 Feb 2028), 866 (14 Feb 2029) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
 
 - `p.100-of-us.people-parliament-zaf.q` — Of 100 members of parliament in South Africa, how many are women?
-- `p.100-of-us.people-parliament-zaf.sentence` — So men hold about 55 of every 100 seats in its lower or only house.
+- `p.100-of-us.people-parliament-zaf.sentence` — So men hold about 55 of every 100 seats in its lower house.
 - `p.100-of-us.people-parliament-zaf.stamp` — members of parliament in South Africa are women
 
 #### 117/375 · `home-cooking-idn` · day 117 (27 Jan 2027), 492 (6 Feb 2028), 867 (15 Feb 2029) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
@@ -750,7 +750,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 #### 121/375 · `home-water-nga` · day 121 (31 Jan 2027), 496 (10 Feb 2028), 871 (19 Feb 2029) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
 
 - `p.100-of-us.home-water-nga.q` — Of 100 people in Nigeria, how many have safe drinking water at home?
-- `p.100-of-us.home-water-nga.sentence` — Safe means: at home, there when needed, and free of contamination.
+- `p.100-of-us.home-water-nga.sentence` — Safe means: at home, there when needed, and clean.
 - `p.100-of-us.home-water-nga.stamp` — in Nigeria have safe drinking water at home
 
 #### 122/375 · `work-farming-ind` · day 122 (1 Feb 2027), 497 (11 Feb 2028), 872 (20 Feb 2029) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
@@ -786,7 +786,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 #### 127/375 · `people-parliament-swe` · day 127 (6 Feb 2027), 502 (16 Feb 2028), 877 (25 Feb 2029) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
 
 - `p.100-of-us.people-parliament-swe.q` — Of 100 members of parliament in Sweden, how many are women?
-- `p.100-of-us.people-parliament-swe.sentence` — So men hold about 55 of every 100 seats in its lower or only house.
+- `p.100-of-us.people-parliament-swe.sentence` — So men hold about 55 of every 100 seats in its parliament.
 - `p.100-of-us.people-parliament-swe.stamp` — members of parliament in Sweden are women
 
 #### 128/375 · `school-read-egy` · day 128 (7 Feb 2027), 503 (17 Feb 2028), 878 (26 Feb 2029) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
@@ -852,7 +852,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 #### 138/375 · `people-parliament-mex` · day 138 (17 Feb 2027), 513 (27 Feb 2028), 888 (8 Mar 2029) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
 
 - `p.100-of-us.people-parliament-mex.q` — Of 100 members of parliament in Mexico, how many are women?
-- `p.100-of-us.people-parliament-mex.sentence` — So men hold about 50 of every 100 seats in its lower or only house.
+- `p.100-of-us.people-parliament-mex.sentence` — So men hold about 50 of every 100 seats in its lower house.
 - `p.100-of-us.people-parliament-mex.stamp` — members of parliament in Mexico are women
 
 #### 139/375 · `health-measles-nga` · day 139 (18 Feb 2027), 514 (28 Feb 2028), 889 (9 Mar 2029) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
@@ -876,7 +876,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 #### 142/375 · `home-water-bra` · day 142 (21 Feb 2027), 517 (2 Mar 2028), 892 (12 Mar 2029) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
 
 - `p.100-of-us.home-water-bra.q` — Of 100 people in Brazil, how many have safe drinking water at home?
-- `p.100-of-us.home-water-bra.sentence` — Safe means: at home, there when needed, and free of contamination.
+- `p.100-of-us.home-water-bra.sentence` — Safe means: at home, there when needed, and clean.
 - `p.100-of-us.home-water-bra.stamp` — in Brazil have safe drinking water at home
 
 #### 143/375 · `money-account-idn` · day 143 (22 Feb 2027), 518 (3 Mar 2028), 893 (13 Mar 2029) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
@@ -912,7 +912,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 #### 148/375 · `people-parliament-rwa` · day 148 (27 Feb 2027), 523 (8 Mar 2028), 898 (18 Mar 2029) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
 
 - `p.100-of-us.people-parliament-rwa.q` — Of 100 members of parliament in Rwanda, how many are women?
-- `p.100-of-us.people-parliament-rwa.sentence` — So men hold about 36 of every 100 seats in its lower or only house.
+- `p.100-of-us.people-parliament-rwa.sentence` — So men hold about 36 of every 100 seats in its lower house.
 - `p.100-of-us.people-parliament-rwa.stamp` — members of parliament in Rwanda are women
 
 #### 149/375 · `home-city-pak` · day 149 (28 Feb 2027), 524 (9 Mar 2028), 899 (19 Mar 2029) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
@@ -1050,7 +1050,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 #### 171/375 · `people-parliament-tur` · day 171 (22 Mar 2027), 546 (31 Mar 2028), 921 (10 Apr 2029) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
 
 - `p.100-of-us.people-parliament-tur.q` — Of 100 members of parliament in Turkey, how many are women?
-- `p.100-of-us.people-parliament-tur.sentence` — So men hold about 80 of every 100 seats in its lower or only house.
+- `p.100-of-us.people-parliament-tur.sentence` — So men hold about 80 of every 100 seats in its parliament.
 - `p.100-of-us.people-parliament-tur.stamp` — members of parliament in Turkey are women
 
 #### 172/375 · `teach-secondary-mex` · day 172 (23 Mar 2027), 547 (1 Apr 2028), 922 (11 Apr 2029) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
@@ -1782,7 +1782,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 #### 293/375 · `people-parliament-usa` · day 293 (22 Jul 2027), 668 (31 Jul 2028) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
 
 - `p.100-of-us.people-parliament-usa.q` — Of 100 members of parliament in the United States, how many are women?
-- `p.100-of-us.people-parliament-usa.sentence` — So men hold about 71 of every 100 seats in its lower or only house.
+- `p.100-of-us.people-parliament-usa.sentence` — So men hold about 71 of every 100 seats in its lower house.
 - `p.100-of-us.people-parliament-usa.stamp` — members of parliament in the United States are women
 
 #### 294/375 · `home-internet-phl` · day 294 (23 Jul 2027), 669 (1 Aug 2028) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
@@ -1944,7 +1944,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 #### 320/375 · `people-parliament-ita` · day 320 (18 Aug 2027), 695 (27 Aug 2028) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
 
 - `p.100-of-us.people-parliament-ita.q` — Of 100 members of parliament in Italy, how many are women?
-- `p.100-of-us.people-parliament-ita.sentence` — So men hold about 67 of every 100 seats in its lower or only house.
+- `p.100-of-us.people-parliament-ita.sentence` — So men hold about 67 of every 100 seats in its lower house.
 - `p.100-of-us.people-parliament-ita.stamp` — members of parliament in Italy are women
 
 #### 321/375 · `work-boss-tha` · day 321 (19 Aug 2027), 696 (28 Aug 2028) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
@@ -2100,7 +2100,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 #### 346/375 · `people-parliament-sen` · day 346 (13 Sep 2027), 721 (22 Sep 2028) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
 
 - `p.100-of-us.people-parliament-sen.q` — Of 100 members of parliament in Senegal, how many are women?
-- `p.100-of-us.people-parliament-sen.sentence` — So men hold about 59 of every 100 seats in its lower or only house.
+- `p.100-of-us.people-parliament-sen.sentence` — So men hold about 59 of every 100 seats in its parliament.
 - `p.100-of-us.people-parliament-sen.stamp` — members of parliament in Senegal are women
 
 #### 347/375 · `work-youth-jobless-ind` · day 347 (14 Sep 2027), 722 (23 Sep 2028) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
@@ -2178,7 +2178,7 @@ Each heading: the puzzle's number in the stock, its id (the middle part of its k
 #### 359/375 · `people-parliament-chn` · day 359 (26 Sep 2027), 734 (5 Oct 2028) · every 375 days · done: it, tr, es, pt, fr · to do: nothing
 
 - `p.100-of-us.people-parliament-chn.q` — Of 100 members of parliament in China, how many are women?
-- `p.100-of-us.people-parliament-chn.sentence` — So men hold about 73 of every 100 seats in its lower or only house.
+- `p.100-of-us.people-parliament-chn.sentence` — So men hold about 73 of every 100 seats in its parliament.
 - `p.100-of-us.people-parliament-chn.stamp` — members of parliament in China are women
 
 #### 360/375 · `work-managers-swe` · day 360 (27 Sep 2027), 735 (6 Oct 2028) · every 375 days · done: it, tr, es, pt, fr · to do: nothing

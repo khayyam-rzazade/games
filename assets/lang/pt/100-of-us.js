@@ -11,7 +11,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "live-high-income": {
   "q": "De cada 100 pessoas no mundo, quantas vivem em um país de renda alta?",
-  "sentence": "Renda alta é o grupo dos países mais ricos do Banco Mundial.",
+  "sentence": "Renda alta é o grupo dos países mais ricos, segundo o Banco Mundial.",
   "stamp": "vivem em país de renda alta"
  },
  "live-africa": {
@@ -31,7 +31,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "live-india-china": {
   "q": "De cada 100 pessoas no mundo, quantas vivem na Índia ou na China?",
-  "sentence": "Mais de uma em cada três pessoas vive só nesses dois países.",
+  "sentence": "Só nesses dois países vive mais de uma em cada três pessoas.",
   "stamp": "vivem na Índia ou na China"
  },
  "live-americas": {
@@ -41,7 +41,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "live-low-income": {
   "q": "De cada 100 pessoas no mundo, quantas vivem em um país de renda baixa?",
-  "sentence": "Renda baixa é o grupo dos países mais pobres do Banco Mundial.",
+  "sentence": "Renda baixa é o grupo dos países mais pobres, segundo o Banco Mundial.",
   "stamp": "vivem em país de renda baixa"
  },
  "live-europe": {
@@ -166,7 +166,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "home-slum": {
   "q": "De cada 100 pessoas que moram nas cidades do mundo, quantas vivem em moradias precárias?",
-  "sentence": "Uma moradia precária não tem pelo menos uma coisa básica, como água limpa, banheiro, espaço suficiente ou paredes firmes.",
+  "sentence": "Em uma moradia precária falta pelo menos uma coisa básica, como água limpa, banheiro, espaço suficiente ou paredes firmes.",
   "stamp": "moradores de cidades em moradias precárias"
  },
  "health-tobacco": {
@@ -181,7 +181,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-fra": {
   "q": "De cada 100 parlamentares na França, quantos são mulheres?",
-  "sentence": "Então os homens ocupam cerca de 64 de cada 100 cadeiras na câmara baixa ou única do país.",
+  "sentence": "Então os homens ocupam cerca de 64 de cada 100 cadeiras na câmara baixa do país.",
   "stamp": "parlamentares na França são mulheres"
  },
  "home-internet-bra": {
@@ -291,7 +291,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-jpn": {
   "q": "De cada 100 parlamentares no Japão, quantos são mulheres?",
-  "sentence": "Então os homens ocupam cerca de 84 de cada 100 cadeiras na câmara baixa ou única do país.",
+  "sentence": "Então os homens ocupam cerca de 84 de cada 100 cadeiras na câmara baixa do país.",
   "stamp": "parlamentares no Japão são mulheres"
  },
  "home-electricity-nga": {
@@ -336,7 +336,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-gbr": {
   "q": "De cada 100 parlamentares no Reino Unido, quantos são mulheres?",
-  "sentence": "Então os homens ocupam cerca de 60 de cada 100 cadeiras na câmara baixa ou única do país.",
+  "sentence": "Então os homens ocupam cerca de 60 de cada 100 cadeiras na câmara baixa do país.",
   "stamp": "parlamentares no Reino Unido são mulheres"
  },
  "home-cooking-nga": {
@@ -386,7 +386,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-ind": {
   "q": "De cada 100 parlamentares na Índia, quantos são mulheres?",
-  "sentence": "Então os homens ocupam cerca de 86 de cada 100 cadeiras na câmara baixa ou única do país.",
+  "sentence": "Então os homens ocupam cerca de 86 de cada 100 cadeiras na câmara baixa do país.",
   "stamp": "parlamentares na Índia são mulheres"
  },
  "health-measles-mdg": {
@@ -431,7 +431,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-can": {
   "q": "De cada 100 parlamentares no Canadá, quantos são mulheres?",
-  "sentence": "Então os homens ocupam cerca de 70 de cada 100 cadeiras na câmara baixa ou única do país.",
+  "sentence": "Então os homens ocupam cerca de 70 de cada 100 cadeiras na câmara baixa do país.",
   "stamp": "parlamentares no Canadá são mulheres"
  },
  "home-city-nga": {
@@ -486,7 +486,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-nzl": {
   "q": "De cada 100 parlamentares na Nova Zelândia, quantos são mulheres?",
-  "sentence": "Então os homens ocupam cerca de 54 de cada 100 cadeiras na câmara baixa ou única do país.",
+  "sentence": "Então os homens ocupam cerca de 54 de cada 100 cadeiras no parlamento do país.",
   "stamp": "parlamentares na Nova Zelândia são mulheres"
  },
  "home-city-egy": {
@@ -536,7 +536,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-esp": {
   "q": "De cada 100 parlamentares na Espanha, quantos são mulheres?",
-  "sentence": "Então os homens ocupam cerca de 56 de cada 100 cadeiras na câmara baixa ou única do país.",
+  "sentence": "Então os homens ocupam cerca de 56 de cada 100 cadeiras na câmara baixa do país.",
   "stamp": "parlamentares na Espanha são mulheres"
  },
  "home-toilet-nga": {
@@ -581,7 +581,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-zaf": {
   "q": "De cada 100 parlamentares na África do Sul, quantos são mulheres?",
-  "sentence": "Então os homens ocupam cerca de 55 de cada 100 cadeiras na câmara baixa ou única do país.",
+  "sentence": "Então os homens ocupam cerca de 55 de cada 100 cadeiras na câmara baixa do país.",
   "stamp": "parlamentares na África do Sul são mulheres"
  },
  "home-cooking-idn": {
@@ -636,7 +636,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-swe": {
   "q": "De cada 100 parlamentares na Suécia, quantos são mulheres?",
-  "sentence": "Então os homens ocupam cerca de 55 de cada 100 cadeiras na câmara baixa ou única do país.",
+  "sentence": "Então os homens ocupam cerca de 55 de cada 100 cadeiras no parlamento do país.",
   "stamp": "parlamentares na Suécia são mulheres"
  },
  "school-read-egy": {
@@ -691,7 +691,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-mex": {
   "q": "De cada 100 parlamentares no México, quantos são mulheres?",
-  "sentence": "Então os homens ocupam cerca de 50 de cada 100 cadeiras na câmara baixa ou única do país.",
+  "sentence": "Então os homens ocupam cerca de 50 de cada 100 cadeiras na câmara baixa do país.",
   "stamp": "parlamentares no México são mulheres"
  },
  "health-measles-nga": {
@@ -741,7 +741,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-rwa": {
   "q": "De cada 100 parlamentares em Ruanda, quantos são mulheres?",
-  "sentence": "Então os homens ocupam cerca de 36 de cada 100 cadeiras na câmara baixa ou única do país.",
+  "sentence": "Então os homens ocupam cerca de 36 de cada 100 cadeiras na câmara baixa do país.",
   "stamp": "parlamentares em Ruanda são mulheres"
  },
  "home-city-pak": {
@@ -856,7 +856,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-tur": {
   "q": "De cada 100 parlamentares na Turquia, quantos são mulheres?",
-  "sentence": "Então os homens ocupam cerca de 80 de cada 100 cadeiras na câmara baixa ou única do país.",
+  "sentence": "Então os homens ocupam cerca de 80 de cada 100 cadeiras no parlamento do país.",
   "stamp": "parlamentares na Turquia são mulheres"
  },
  "teach-secondary-mex": {
@@ -1466,7 +1466,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-usa": {
   "q": "De cada 100 parlamentares nos Estados Unidos, quantos são mulheres?",
-  "sentence": "Então os homens ocupam cerca de 71 de cada 100 cadeiras na câmara baixa ou única do país.",
+  "sentence": "Então os homens ocupam cerca de 71 de cada 100 cadeiras na câmara baixa do país.",
   "stamp": "parlamentares nos Estados Unidos são mulheres"
  },
  "home-internet-phl": {
@@ -1601,7 +1601,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-ita": {
   "q": "De cada 100 parlamentares na Itália, quantos são mulheres?",
-  "sentence": "Então os homens ocupam cerca de 67 de cada 100 cadeiras na câmara baixa ou única do país.",
+  "sentence": "Então os homens ocupam cerca de 67 de cada 100 cadeiras na câmara baixa do país.",
   "stamp": "parlamentares na Itália são mulheres"
  },
  "work-boss-tha": {
@@ -1731,7 +1731,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-sen": {
   "q": "De cada 100 parlamentares no Senegal, quantos são mulheres?",
-  "sentence": "Então os homens ocupam cerca de 59 de cada 100 cadeiras na câmara baixa ou única do país.",
+  "sentence": "Então os homens ocupam cerca de 59 de cada 100 cadeiras no parlamento do país.",
   "stamp": "parlamentares no Senegal são mulheres"
  },
  "work-youth-jobless-ind": {
@@ -1796,7 +1796,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-chn": {
   "q": "De cada 100 parlamentares na China, quantos são mulheres?",
-  "sentence": "Então os homens ocupam cerca de 73 de cada 100 cadeiras na câmara baixa ou única do país.",
+  "sentence": "Então os homens ocupam cerca de 73 de cada 100 cadeiras no parlamento do país.",
   "stamp": "parlamentares na China são mulheres"
  },
  "work-managers-swe": {

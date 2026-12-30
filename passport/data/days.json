@@ -36,7 +36,7 @@
   },
   "line": {
    "en": "Czech robota means forced labour; Čapek's 1920 play turned it into robots.",
-   "it": "In ceco robota è il lavoro forzato; Čapek ne fece i robot nel 1920.",
+   "it": "In ceco robota è il lavoro forzato; nel 1920 Čapek ne fece i robot.",
    "es": "En checo, robota es trabajo forzado; Čapek lo convirtió en robot en 1920.",
    "pt": "Em tcheco, robota é trabalho forçado; Čapek criou o robô numa peça de 1920.",
    "fr": "En tchèque, robota, c'est le travail forcé ; Čapek en tira ses robots en 1920.",
@@ -103,7 +103,7 @@
    "en": "In Persian, a kōšk was a palace; now it sells newspapers.",
    "it": "In persiano il kōšk era un palazzo: oggi ci compri il giornale.",
    "es": "En persa, un kōšk era un palacio; hoy vende periódicos.",
-   "pt": "Em persa, kōšk era um palácio; hoje vende jornal na esquina.",
+   "pt": "Em persa, kōšk era um palácio; hoje vende lanche e jornal.",
    "fr": "En persan, un kōšk était un palais ; aujourd'hui, on y achète le journal.",
    "tr": "Farsçada saray demekti; Avrupa'da gazete satılan kulübeye dönüştü."
   },
@@ -216,7 +216,7 @@
    "es": "Quizá «agua amarga» en náhuatl; los aztecas lo tomaban frío.",
    "pt": "Talvez “água amarga” em náuatle; os astecas o bebiam frio.",
    "fr": "Peut-être « eau amère » en nahuatl ; les Aztèques le buvaient froid.",
-   "tr": "Nahuatl dilinde muhtemelen “acı su”; Aztekler soğuk içerdi, bize İtalyancadan geldi."
+   "tr": "Nahuatl dilinde belki “acı su”; Aztekler onu soğuk içerdi. Bize İtalyancadan geldi."
   },
   "year": null,
   "sources": [
@@ -265,11 +265,11 @@
   },
   "line": {
    "en": "Al-jabr meant setting broken bones before it meant equations.",
-   "it": "Prima della matematica, al-jabr indicava la riduzione delle fratture.",
+   "it": "Prima delle equazioni, al-jabr voleva dire rimettere a posto le ossa rotte.",
    "es": "Antes de las ecuaciones, al-jabr significaba recomponer huesos rotos.",
    "pt": "Antes da matemática, al-jabr queria dizer pôr no lugar ossos quebrados.",
    "fr": "Avant les équations, al-jabr, c'était remettre en place les os brisés.",
-   "tr": "Arapça cabr önce kırık kemiği kaynaştırmaktı; matematik anlamı sonra geldi."
+   "tr": "Arapça cabr önce kırık kemiği yerine oturtmak demekti; matematik anlamı sonra geldi."
   },
   "year": null,
   "sources": [
@@ -372,10 +372,10 @@
   "line": {
    "en": "In 1762 'to shampoo' meant to massage; hair-washing came about a century later.",
    "it": "Nel 1762 «shampoo» era un massaggio; per i capelli si dovette aspettare un secolo.",
-   "es": "En hindi era «masaje»; lo de lavarse el pelo llegó casi un siglo después.",
-   "pt": "Em hindi era “massagem”; o sentido de lavar cabelo veio quase um século depois.",
-   "fr": "En hindi, c'était un massage ; le lavage des cheveux n'est venu qu'un siècle après.",
-   "tr": "Hintçede “masaj” demekti; saç yıkama anlamı neredeyse bir asır sonra geldi."
+   "es": "En inglés, en 1762, era «masajear»; lavarse el pelo llegó casi un siglo después.",
+   "pt": "Em 1762, em inglês, era “massagear”; lavar o cabelo veio quase um século depois.",
+   "fr": "En anglais, en 1762, c'était « masser » ; laver les cheveux, un siècle après.",
+   "tr": "1762'de İngilizcede “masaj” demekti; saç yıkama anlamı yaklaşık bir asır sonra geldi."
   },
   "year": 1762,
   "sources": [
@@ -427,12 +427,12 @@
    "tr": "en"
   },
   "line": {
-   "en": "Probably Guugu Yimithirr gangurru, a large black kangaroo, noted by Cook's crew in 1770.",
-   "it": "Nel 1770 la spedizione di Cook sentì probabilmente gangurru: un grande canguro nero.",
-   "es": "En 1770, la expedición de Cook oyó probablemente gangurru: un canguro grande y negro.",
-   "pt": "Em 1770, a expedição de Cook provavelmente ouviu gangurru: um canguru grande e preto.",
-   "fr": "En 1770, l'expédition de Cook entend sans doute gangurru : un grand kangourou noir.",
-   "tr": "Cook'un ekibi 1770'te muhtemelen gangurru sözünü duydu: iri, kara bir kanguru."
+   "en": "Probably from Guugu Yimithirr gangurru, a large black kangaroo, noted by Cook's crew, 1770.",
+   "it": "Forse dal guugu yimithirr gangurru, un grande canguro nero, annotato da Cook nel 1770.",
+   "es": "Quizá del guugu yimithirr gangurru, un gran canguro negro, anotado por Cook en 1770.",
+   "pt": "Provavelmente de gangurru, um grande canguru preto, anotado na viagem de Cook em 1770.",
+   "fr": "Sans doute de gangurru, grand kangourou noir, noté par l'équipage de Cook en 1770.",
+   "tr": "Muhtemelen Cook'un ekibinin 1770'te duyduğu gangurru sözünden: iri, kara bir kanguru."
   },
   "year": 1770,
   "sources": [
@@ -528,12 +528,12 @@
    "tr": "es"
   },
   "line": {
-   "en": "Not the Tibetan lama, the monk: this one is Quechua.",
+   "en": "No link to the lama, a Tibetan monk: this one is Quechua.",
    "it": "Non è il lama tibetano, il monaco: questo viene dal quechua.",
-   "es": "Ojo: no es la llama del fuego, que viene del latín flamma.",
+   "es": "Viene del quechua. No es la llama del fuego, que viene del latín flamma.",
    "pt": "Nome quíchua, registrado pelos espanhóis já em 1535.",
-   "fr": "Rien à voir avec le lama tibétain, le moine : celui-ci vient du quechua.",
-   "tr": "Tibetli rahip lama ile karıştırmayın: bu lama Keçuvacadan gelir."
+   "fr": "Rien à voir avec le lama tibétain, le moine : l'animal vient du quechua.",
+   "tr": "Tibetli rahip lama ile karıştırma: bu lama Keçuvacadan gelir."
   },
   "year": null,
   "sources": [
@@ -582,9 +582,9 @@
   },
   "line": {
    "en": "Not from 'emotion': e means picture, moji means character.",
-   "it": "Niente a che fare con «emozione»: la e significa «immagine», moji «carattere».",
+   "it": "Niente a che fare con «emozione»: la e significa «immagine», moji «carattere scritto».",
    "es": "Nada que ver con «emoción»: e es «imagen» y moji, «carácter».",
-   "pt": "Nada a ver com “emoção”: o e significa “imagem”; moji, “caractere”.",
+   "pt": "Nada a ver com “emoção”: em japonês, “e” é imagem e “moji” é caractere.",
    "fr": "Rien à voir avec « émotion » : e veut dire image, moji caractère.",
    "tr": "İngilizce emotion'la ilgisi yok: Japonca e “resim”, moji “harf” demek."
   },
@@ -810,11 +810,11 @@
   },
   "line": {
    "en": "English first used it in 1881, only for saunas in Finland.",
-   "it": "In finlandese sauna è, propriamente, la «stanza da bagno».",
+   "it": "In finlandese sauna è la stanza del bagno di vapore.",
    "es": "Del finés, sin cambiar ni una letra en seis idiomas.",
    "pt": "Do finlandês, sem mudar uma letra em seis idiomas.",
-   "fr": "Du finnois, sans changer une lettre dans six langues.",
-   "tr": "Fince; altı dilde de tek harfi değişmeden kullanılıyor."
+   "fr": "Du finnois, passé dans six langues sans changer une lettre.",
+   "tr": "Fince; altı dilde de tek harfi bile değişmeden kullanılıyor."
   },
   "year": null,
   "sources": [
@@ -978,7 +978,7 @@
    "es": "En griego, gala es leche: una galaxia es, literalmente, una vía láctea.",
    "pt": "Em grego, gala é leite: galáxia é, ao pé da letra, uma via láctea.",
    "fr": "En grec, gala veut dire lait : une galaxie, c'est littéralement une voie lactée.",
-   "tr": "Yunanca gala “süt” demek; galaksi düpedüz “süt yolu”dur, yani Samanyolu."
+   "tr": "Yunanca gala “süt” demek; galaksi, kelime anlamıyla “süt yolu”dur."
   },
   "year": null,
   "sources": [
@@ -1128,8 +1128,8 @@
    "it": "Prima di essere un locale, il restaurant francese era un cibo che «ristora».",
    "es": "Antes de ser un lugar, el restaurant francés era una comida que «restaura» fuerzas.",
    "pt": "Antes de ser um lugar, o restaurant francês era uma comida que “restaurava”.",
-   "fr": "Avant d'être un lieu, un restaurant était un mets qui vous « restaure ».",
-   "tr": "Önce bir mekân değil, insanı canlandıran, güç veren bir yiyecekti."
+   "fr": "Avant d'être un lieu, un restaurant était un mets qui te « restaure ».",
+   "tr": "Mekân olmadan önce, insanı canlandıran, güç veren bir yiyeceğin adıydı."
   },
   "year": null,
   "sources": [
@@ -1306,7 +1306,7 @@
    "tr": "fa"
   },
   "line": {
-   "en": "It lost its first letter: the l in lazur was mistaken for French l'.",
+   "en": "It lost its l: lazur's l was taken for l', French for 'the'.",
    "it": "Era il nome persiano del lapislazzuli; per strada ha perso la «l» iniziale.",
    "es": "Era el nombre persa del lapislázuli; en el camino perdió la «l» inicial.",
    "pt": "Era o nome persa do lápis-lazúli; no caminho, perdeu o “l” do começo.",
@@ -1364,7 +1364,7 @@
   },
   "line": {
    "en": "A Sámi word that reached the rest of Europe through Russian.",
-   "it": "Una parola sami, arrivata al resto d'Europa attraverso il russo.",
+   "it": "Una parola sami, arrivata nel resto d'Europa attraverso il russo.",
    "es": "Una palabra sami que llegó al resto de Europa a través del ruso.",
    "pt": "Palavra sámi que chegou ao resto da Europa pelo russo.",
    "fr": "Un mot same, parvenu au reste de l'Europe par le russe.",
@@ -1472,7 +1472,7 @@
    "it": "In hawaiano «pulce che salta»; lo strumento però nasce da uno portoghese.",
    "es": "En hawaiano, «pulga saltarina»; el instrumento, en cambio, deriva de uno portugués.",
    "pt": "Em havaiano, “pulga que pula”; o instrumento, porém, deriva de um modelo português.",
-   "fr": "En hawaïen, « puce sauteuse » ; l'instrument, lui, dérive d'une guitare portugaise.",
+   "fr": "En hawaïen, « puce sauteuse » ; l'instrument, lui, dérive d'une petite guitare portugaise.",
    "tr": "Havaice “zıplayan pire”; çalgı ise Portekiz kökenli bir modelden türedi."
   },
   "year": null,
@@ -1589,9 +1589,9 @@
    "en": "Spanish speakers bent aguacate into avocado, their old word for 'lawyer'.",
    "it": "Lo spagnolo aguacate fu storpiato in avocado, che voleva dire «avvocato».",
    "es": "Aguacate se deformó en «avocado», la vieja forma de «abogado».",
-   "pt": "No espanhol antigo, avocado queria dizer “advogado”: por isso o inglês diz avocado.",
+   "pt": "Em espanhol, aguacate virou avocado, que antigamente queria dizer “advogado”.",
    "fr": "Même mot que l'avocat du tribunal : l'espagnol a confondu aguacate et abogado.",
-   "tr": "İspanyolca aguacate, eski dilde “avukat” demek olan avocado'ya dönüştü."
+   "tr": "İspanyolca aguacate, eski İspanyolcada “avukat” demek olan avocado'ya dönüştü."
   },
   "year": null,
   "sources": [
@@ -1705,11 +1705,11 @@
   },
   "line": {
    "en": "Named after Joachimsthal, a Bohemian valley whose silver coins were first struck in 1519.",
-   "it": "Da Joachimsthal, valle boema d'argento: lì nel 1519 si coniarono i primi talleri.",
-   "es": "De Joachimsthal, valle bohemio de plata donde se acuñó la moneda en 1519.",
-   "pt": "De Joachimsthal, vale de prata na Boêmia onde a moeda foi cunhada em 1519.",
-   "fr": "De Joachimsthal, vallée d'argent de Bohême où la pièce fut frappée en 1519.",
-   "tr": "Adını, gümüş paranın ilk kez 1519'da basıldığı Bohemya'daki Joachim Vadisi'nden alır."
+   "it": "Da Joachimsthal, valle boema ricca d'argento: lì nel 1519 si coniarono i primi talleri.",
+   "es": "De Joachimsthal, valle de Bohemia que acuñó monedas de plata desde 1519.",
+   "pt": "De Joachimsthal, vale da Boêmia cujas moedas de prata surgiram em 1519.",
+   "fr": "De Joachimsthal, vallée de Bohême où l'on frappa des pièces d'argent dès 1519.",
+   "tr": "Adını, Bohemya'da 1519'da gümüş para basılmaya başlanan Joachim Vadisi'nden alır."
   },
   "year": 1519,
   "sources": [
@@ -1816,7 +1816,7 @@
    "es": "En baltí, lengua tibetana del valle del Indo, polo significa «pelota».",
    "pt": "Em balti, língua tibetana do vale do Indo, polo quer dizer “bola”.",
    "fr": "En balti, langue tibétaine de la vallée de l'Indus, polo veut dire « balle ».",
-   "tr": "İndus vadisinin Tibet dillerinden Balti dilinde polo, “top” demek."
+   "tr": "İndus Vadisi'nin Tibet dillerinden Balti dilinde polo, “top” demek."
   },
   "year": null,
   "sources": [
@@ -2206,7 +2206,7 @@
    "es": "En las lenguas inuit, iglu es cualquier casa, no solo la de nieve.",
    "pt": "Nas línguas inuítes, iglu é qualquer casa, não só a de neve.",
    "fr": "En inuit, iglu désigne n'importe quelle maison, pas seulement de neige.",
-   "tr": "İnuit dillerinde iglu sadece kardan değil, her türlü ev demek."
+   "tr": "İnuit dillerinde iglu yalnızca kar evi değil, her türlü ev demek."
   },
   "year": null,
   "sources": [
@@ -2313,7 +2313,7 @@
    "es": "En tamil, kari era simplemente «salsa»; el inglés lo convirtió en un plato.",
    "pt": "Em tâmil, kari era só “molho”; o inglês o transformou em nome de prato.",
    "fr": "En tamoul, kari désignait simplement la sauce ; l'anglais en a fait un plat.",
-   "tr": "Tamilce kari sadece “sos” demekti; İngilizce onu bir yemeğin adı yaptı."
+   "tr": "Tamilce kari sadece “sos” demekti; İngilizcede bir yemeğin adı oldu."
   },
   "year": null,
   "sources": [
@@ -2815,8 +2815,8 @@
    "it": "In Siberia si credeva che vivesse sottoterra, scavando come una talpa.",
    "es": "En Siberia se creía que vivía bajo tierra, cavando como un topo.",
    "pt": "Na Sibéria, acreditava-se que vivia debaixo da terra, cavando como toupeira.",
-   "fr": "En Sibérie, on le croyait vivant sous terre, creusant comme une taupe.",
-   "tr": "Sibirya'da bu hayvanın köstebek gibi yeraltında yaşadığına inanılırdı."
+   "fr": "En Sibérie, on croyait qu'il vivait sous terre et creusait comme une taupe.",
+   "tr": "Sibirya'da bu hayvanın köstebek gibi yer altında yaşadığına inanılırdı."
   },
   "year": null,
   "sources": [
@@ -2874,7 +2874,7 @@
   "line": {
    "en": "An Ancient Egyptian word that reached Europe through Greek and Latin.",
    "it": "Una parola dell'antico Egitto, arrivata a noi attraverso il greco e il latino.",
-   "es": "Una palabra del antiguo Egipto que llegó por el griego y el latín.",
+   "es": "Una palabra del antiguo Egipto que nos llegó por el griego y el latín.",
    "pt": "Palavra do antigo Egito que chegou até nós pelo grego e pelo latim.",
    "fr": "Un mot de l'Égypte ancienne, arrivé par le grec puis le latin.",
    "tr": "Eski Mısırca bir sözcük; Avrupa'ya Yunanca, bize ise Arapça vāḥa yoluyla ulaştı."
@@ -2922,7 +2922,7 @@
   },
   "line": {
    "en": "French for 'stoker': the first cars ran on steam.",
-   "it": "In francese era il «fochista»: le prime automobili andavano a vapore.",
+   "it": "In francese era il «fuochista»: le prime automobili andavano a vapore.",
    "es": "En francés era el «fogonero»: los primeros automóviles iban a vapor.",
    "pt": "Em francês era o “foguista”: os primeiros carros andavam a vapor.",
    "fr": "Le chauffeur chauffait d'abord la chaudière : les premières autos marchaient à la vapeur.",
@@ -2981,10 +2981,10 @@
    "tr": "ar"
   },
   "line": {
-   "en": "Arabic ṣifr, 'empty', also gave 'cipher'; Fibonacci latinized it in 1202.",
-   "it": "Fibonacci lo latinizzò nel 1202 come zephirum; da lì zefiro, poi zero.",
+   "en": "Arabic ṣifr, 'empty', also gave 'cipher'; Fibonacci put it into Latin in 1202.",
+   "it": "Dall'arabo ṣifr, «vuoto»: nel 1202 Fibonacci ne fece zephirum, poi diventato zero.",
    "es": "Del árabe ṣifr, «vacío», vienen a la vez cero y cifra.",
-   "pt": "Do árabe ṣifr, “vazio”, vieram ao mesmo tempo zero e cifra.",
+   "pt": "Do árabe ṣifr, “vazio”, vieram tanto zero quanto cifra.",
    "fr": "De l'arabe ṣifr, « vide », viennent à la fois zéro et chiffre.",
    "tr": "Arapça ṣifr “boş” demekti; Avrupa dillerindeki zero ve cifra da ondan türedi."
   },
@@ -3312,7 +3312,7 @@
   "line": {
    "en": "Named after the grove of the hero Akademos, where Plato taught.",
    "it": "Dal boschetto dell'eroe Akademos, ad Atene, dove insegnava Platone.",
-   "es": "Del bosque del héroe Akademos, en Atenas, donde enseñaba Platón.",
+   "es": "Del bosque del héroe Academo, en Atenas, donde enseñaba Platón.",
    "pt": "Hoje se malha na academia; a primeira foi o jardim onde Platão ensinava.",
    "fr": "Du jardin d'Akadêmos, à Athènes, où enseignait Platon.",
    "tr": "Adını, Platon'un ders verdiği, kahraman Akademos'un korusundan alır."

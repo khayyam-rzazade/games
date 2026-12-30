@@ -1,0 +1,6 @@
+[
+{"slug": "futbolle-kariyer-yolu", "how": "Önce yalnızca ilk kulübü görürsün, her yanlış tahminde sıradaki açılır. Tahmin hakkın kulüp sayısı kadar. Açılan kulüpte yılları, maç ve gol sayısını da görürsün. Kolay seviyede gizli kulüplerin baş harfleri de yazar."},
+{"slug": "futbolle-nadir-cevap", "how": "Yedi soru gelir, mesela Premier Lig'den düşmüş bir kulüp istenir. Her soruda 30 saniyen ve tek cevabın var. Cevabın ne kadar az biliniyorsa o kadar çok puan alırsın, en fazla 100."},
+{"slug": "futbol-wordle", "how": "Sekiz tahmin hakkın var. Her tahminde oyuncunun kulübü, ülkesi ve mevkisi yeşil ya da kırmızı olur. Üçünü de bulursan kazanırsın. Süper Lig'den ya da başka bir ligden oynayabilirsin."},
+{"slug": "football-bingo", "how": "Futbolcular tek tek gelir, sen de her birini 4x4 karttaki uygun kulübe, ülkeye, lige ya da mevkiye koyarsın. Uymuyorsa geçersin. 20 canın var, yanlış kare bir can götürür. İster süresiz, ister süreli oyna."}
+]

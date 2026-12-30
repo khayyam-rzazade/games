@@ -13,11 +13,11 @@ Altitude gives a stuck player two free hints and two more for answering two ques
 
 ## Where each language stands
 
-- it (Italian): 64 of 65 lines of this doc done · 154 of 154 reused puzzle strings already translated in its puzzle docs
-- tr (Turkish): 64 of 65 lines of this doc done · 154 of 154 reused puzzle strings already translated in its puzzle docs
-- es (Spanish): 64 of 65 lines of this doc done · 154 of 154 reused puzzle strings already translated in its puzzle docs
-- pt (Brazilian Portuguese): 64 of 65 lines of this doc done · 154 of 154 reused puzzle strings already translated in its puzzle docs
-- fr (French): 64 of 65 lines of this doc done · 154 of 154 reused puzzle strings already translated in its puzzle docs
+- it (Italian): 65 of 65 lines of this doc done · 154 of 154 reused puzzle strings already translated in its puzzle docs
+- tr (Turkish): 65 of 65 lines of this doc done · 154 of 154 reused puzzle strings already translated in its puzzle docs
+- es (Spanish): 65 of 65 lines of this doc done · 154 of 154 reused puzzle strings already translated in its puzzle docs
+- pt (Brazilian Portuguese): 65 of 65 lines of this doc done · 154 of 154 reused puzzle strings already translated in its puzzle docs
+- fr (French): 65 of 65 lines of this doc done · 154 of 154 reused puzzle strings already translated in its puzzle docs
 
 ## The 7 questions (stems) (7)
 
@@ -204,6 +204,7 @@ Altitude gives a stuck player two free hints and two more for answering two ques
 - Constantinople falls to the Ottomans → `p.years-apart.event.constantinople.t`
 - Copernicus publishes his model of the universe → `p.years-apart.event.copernicus.t`
 - Cortés enters the Aztec capital → `p.years-apart.event.cortes.t`
+- DNA's double helix is revealed → `p.years-apart.event.dna.t`
 - Darwin publishes On the Origin of Species → `p.years-apart.event.darwin.t`
 - Farmers find the Terracotta Army → `p.years-apart.event.terracotta.t`
 - Fleming discovers penicillin → `p.years-apart.event.penicillin.t`
@@ -238,7 +239,6 @@ Altitude gives a stuck player two free hints and two more for answering two ques
 - The Titanic sinks → `p.years-apart.event.titanic.t`
 - The US Declaration of Independence → `p.years-apart.event.declaration.t`
 - The Wright brothers' first powered flight → `p.years-apart.event.wright.t`
-- The double helix of DNA is published → `p.years-apart.event.dna.t`
 - The first football World Cup kicks off → `p.years-apart.event.world-cup.t`
 - The first iPhone goes on sale → `p.years-apart.event.iphone.t`
 - The first modern Olympics open in Athens → `p.years-apart.event.olympics-1896.t`
@@ -258,13 +258,13 @@ Altitude gives a stuck player two free hints and two more for answering two ques
 - A 70 cl bottle of spirits → `p.who-gets-what.no-spirits.what`
 - A dollar spent on food → `p.who-gets-what.us-food-21.what`
 - A first iPad → `p.who-gets-what.ipad.what`
-- A gallon of petrol → `p.who-gets-what.us-petrol.what`
+- A gallon of petrol → `p.who-gets-what.us-pump-22.what`
 - A kilo of cocoa beans at the port → `p.who-gets-what.cocoa-cm.what`
-- A litre of diesel → `p.who-gets-what.uk-diesel.what`
-- A litre of petrol → `p.who-gets-what.uk-petrol.what`
-- A pack of 20 cigarettes → `p.who-gets-what.cigs-fr.what`
+- A litre of diesel → `p.who-gets-what.nz-diesel.what`
+- A litre of petrol → `p.who-gets-what.ch-petrol.what`
+- A pack of 20 cigarettes → `p.who-gets-what.cigs-hu.what`
 - A pair of supermarket jeans → `p.who-gets-what.jeans.what`
-- A unit of electricity → `p.who-gets-what.dk-power.what`
+- A unit of electricity → `p.who-gets-what.it-power-26.what`
 - A year of gas and electricity → `p.who-gets-what.gb-energy-22.what`
 - An iPhone 4 → `p.who-gets-what.iphone.what`
 - €100 of medicine, before VAT → `p.who-gets-what.it-medicine.what`
@@ -287,7 +287,7 @@ Altitude gives a stuck player two free hints and two more for answering two ques
 - aq012 · o24_longer_asleep · Gorilla / Frigatebird · a = 0 · out-of-24:gorilla-sleep
 - aq013 · came_first · The Battle of Hastings / Constantinople falls to the Ottomans · a = 0 · years-apart:hastings
 - aq014 · o24_longer_asleep · Little brown bat / Guinea pig · a = 0 · out-of-24:bat-sleep
-- aq015 · came_first · The first recorded Olympic Games / The double helix of DNA is published · a = 0 · years-apart:olympia
+- aq015 · came_first · The first recorded Olympic Games / DNA's double helix is revealed · a = 0 · years-apart:olympia
 - aq016 · came_first · The Colosseum opens / Vasco da Gama reaches India by sea · a = 0 · years-apart:colosseum
 - aq017 · o24_longer_asleep · Hedgehog / Frigatebird · a = 0 · out-of-24:hedgehog-sleep
 - aq018 · beat_faster · Newborn baby / Giant octopus · a = 0 · every-beat:newborn
@@ -352,7 +352,7 @@ Altitude gives a stuck player two free hints and two more for answering two ques
 - aq077 · o24_longer_asleep · Sloth / Donkey · a = 0 · out-of-24:sloth-captive-sleep
 - aq078 · came_first · The first recorded Olympic Games / The Rosetta Stone is found · a = 0 · years-apart:olympia
 - aq079 · came_first · Rome's last western emperor is deposed / The storming of the Bastille · a = 0 · years-apart:rome-falls
-- aq080 · came_first · Julius Caesar is assassinated / The double helix of DNA is published · a = 0 · years-apart:caesar
+- aq080 · came_first · Julius Caesar is assassinated / DNA's double helix is revealed · a = 0 · years-apart:caesar
 - aq081 · beat_faster · Hedgehog / Giant octopus · a = 0 · every-beat:hedgehog-awake
 - aq082 · beat_faster · Dolphin / Grey seal · a = 0 · every-beat:dolphin-dive
 - aq083 · came_first · Constantinople falls to the Ottomans / Bell is granted the telephone patent · a = 0 · years-apart:constantinople
@@ -451,5 +451,5 @@ Altitude gives a stuck player two free hints and two more for answering two ques
 - aq176 · beat_faster · Cat / Elephant · a = 0 · every-beat:cat-rest
 - aq177 · came_first · Temüjin becomes Genghis Khan / The Berlin Wall falls · a = 0 · years-apart:genghis
 - aq178 · came_first · Rome's last western emperor is deposed / The East India Company gets its charter · a = 0 · years-apart:rome-falls
-- aq179 · came_first · Constantinople falls to the Ottomans / The double helix of DNA is published · a = 0 · years-apart:constantinople
+- aq179 · came_first · Constantinople falls to the Ottomans / DNA's double helix is revealed · a = 0 · years-apart:constantinople
 - aq180 · beat_faster · Chick / Burmese python · a = 0 · every-beat:chick-rest

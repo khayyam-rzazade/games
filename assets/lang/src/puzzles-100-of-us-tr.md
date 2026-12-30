@@ -72,7 +72,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 12/151 · `live-ten-biggest` · day 12 (14 Oct 2026), 163 (14 Mar 2027), 314 (12 Aug 2027), 465 (10 Jan 2028) … · every 151 days
 
-- `p.100-of-us.live-ten-biggest.q` — Dünyadaki 100 kişiden kaçı nüfusu en kalabalık on ülkede yaşıyor?
+- `p.100-of-us.live-ten-biggest.q` — Dünyadaki 100 kişiden kaçı en kalabalık on ülkede yaşıyor?
 - `p.100-of-us.live-ten-biggest.sentence` — Diğer 43 kişi, 200'den fazla ülke ve bölgeye dağılmış durumda.
 - `p.100-of-us.live-ten-biggest.stamp` — en kalabalık on ülkede yaşıyor
 
@@ -109,7 +109,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 18/151 · `people-parliament` · day 18 (20 Oct 2026), 169 (20 Mar 2027), 320 (18 Aug 2027), 471 (16 Jan 2028) … · every 151 days
 
 - `p.100-of-us.people-parliament.q` — Dünyadaki 100 milletvekilinden kaçı kadın?
-- `p.100-of-us.people-parliament.sentence` — Yani her 100 sandalyenin yaklaşık 73'ünü erkekler tutuyor.
+- `p.100-of-us.people-parliament.sentence` — Yani her 100 sandalyenin yaklaşık 73'ü erkeklerde.
 - `p.100-of-us.people-parliament.stamp` — milletvekilleri kadın
 
 #### 19/151 · `home-city` · day 19 (21 Oct 2026), 170 (21 Mar 2027), 321 (19 Aug 2027), 472 (17 Jan 2028) … · every 151 days
@@ -133,7 +133,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 22/151 · `money-poverty` · day 22 (24 Oct 2026), 173 (24 Mar 2027), 324 (22 Aug 2027), 475 (20 Jan 2028) … · every 151 days · from day 22 of the first batch
 
 - `p.100-of-us.money-poverty.q` — Dünyadaki 100 kişiden kaçı günde 3 dolardan az parayla yaşıyor?
-- `p.100-of-us.money-poverty.sentence` — Bu 3 dolar, her ülkede paranın satın alabildiği şeye göre ayarlanmıştır.
+- `p.100-of-us.money-poverty.sentence` — Bu 3 dolar, her ülkedeki alım gücüne göre ayarlanmıştır.
 - `p.100-of-us.money-poverty.stamp` — günde 3 dolardan azla yaşıyor
 
 #### 23/151 · `people-65` · day 23 (25 Oct 2026), 174 (25 Mar 2027), 325 (23 Aug 2027), 476 (21 Jan 2028) … · every 151 days · from day 23 of the first batch
@@ -144,8 +144,8 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 24/151 · `work-women` · day 24 (26 Oct 2026), 175 (26 Mar 2027), 326 (24 Aug 2027), 477 (22 Jan 2028) … · every 151 days · from day 24 of the first batch
 
-- `p.100-of-us.work-women.q` — Dünyanın çalışan nüfusundaki 100 kişiden kaçı kadın?
-- `p.100-of-us.work-women.sentence` — Çalışan nüfus, işi olan ya da iş arayan herkesi sayar.
+- `p.100-of-us.work-women.q` — Dünyanın iş gücündeki 100 kişiden kaçı kadın?
+- `p.100-of-us.work-women.sentence` — İş gücü, işi olan ya da iş arayan herkesi kapsar.
 - `p.100-of-us.work-women.stamp` — çalışanlar kadın
 
 #### 25/151 · `home-toilet` · day 25 (27 Oct 2026), 176 (27 Mar 2027), 327 (25 Aug 2027), 478 (23 Jan 2028) … · every 151 days · from day 25 of the first batch
@@ -175,7 +175,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 29/151 · `home-cooking` · day 29 (31 Oct 2026), 180 (31 Mar 2027), 331 (29 Aug 2027), 482 (27 Jan 2028) … · every 151 days · from day 29 of the first batch
 
 - `p.100-of-us.home-cooking.q` — Dünyadaki 100 kişiden kaçı gaz ya da elektrik gibi temiz yakıtla yemek pişiriyor?
-- `p.100-of-us.home-cooking.sentence` — Diğer 26 kişi odun, odun kömürü ya da kömür gibi yakıtlarla pişiriyor.
+- `p.100-of-us.home-cooking.sentence` — Diğer 26 kişi odun, odun kömürü ya da kömür gibi yakıtlarla yemek pişiriyor.
 - `p.100-of-us.home-cooking.stamp` — temiz yakıtla yemek pişiriyor
 
 #### 30/151 · `people-women` · day 30 (1 Nov 2026), 181 (1 Apr 2027), 332 (30 Aug 2027), 483 (28 Jan 2028) … · every 151 days · from day 30 of the first batch
@@ -193,7 +193,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 32/151 · `work-industry` · day 32 (3 Nov 2026), 183 (3 Apr 2027), 334 (1 Sep 2027), 485 (30 Jan 2028) … · every 151 days · from day 32 of the first batch
 
 - `p.100-of-us.work-industry.q` — Dünyadaki 100 çalışandan kaçı fabrika ve inşaat gibi sanayi işlerinde çalışıyor?
-- `p.100-of-us.work-industry.sentence` — Sanayi; madenciliği, fabrikaları, inşaatı, enerji ve su sağlamayı kapsar.
+- `p.100-of-us.work-industry.sentence` — Sanayi; madenciliği, fabrikaları, inşaatı, enerji ve su işlerini kapsar.
 - `p.100-of-us.work-industry.stamp` — sanayide çalışıyor
 
 #### 33/151 · `home-slum` · day 33 (4 Nov 2026), 184 (4 Apr 2027), 335 (2 Sep 2027), 486 (31 Jan 2028) … · every 151 days · from day 33 of the first batch
@@ -205,7 +205,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 34/151 · `health-tobacco` · day 34 (5 Nov 2026), 185 (5 Apr 2027), 336 (3 Sep 2027), 487 (1 Feb 2028) … · every 151 days · from day 34 of the first batch
 
 - `p.100-of-us.health-tobacco.q` — Dünyadaki 100 yetişkinden kaçı tütün kullanıyor?
-- `p.100-of-us.health-tobacco.sentence` — Burada yetişkin, 15 yaşında ya da daha büyük herkes demektir. Tütün, sigaradan fazlasıdır.
+- `p.100-of-us.health-tobacco.sentence` — Burada yetişkin, 15 yaşında ya da daha büyük herkes demektir. Tütün yalnızca sigara değildir.
 - `p.100-of-us.health-tobacco.stamp` — tütün kullanıyor
 
 #### 35/151 · `work-self` · day 35 (6 Nov 2026), 186 (6 Apr 2027), 337 (4 Sep 2027), 488 (2 Feb 2028) … · every 151 days · from day 35 of the first batch
@@ -217,7 +217,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 36/151 · `people-parliament-fra` · day 36 (7 Nov 2026), 187 (7 Apr 2027), 338 (5 Sep 2027), 489 (3 Feb 2028) … · every 151 days
 
 - `p.100-of-us.people-parliament-fra.q` — Fransa'daki 100 milletvekilinden kaçı kadın?
-- `p.100-of-us.people-parliament-fra.sentence` — Yani alt mecliste (tek meclis varsa o mecliste) her 100 sandalyenin yaklaşık 64'ünü erkekler tutuyor.
+- `p.100-of-us.people-parliament-fra.sentence` — Yani alt mecliste her 100 sandalyenin yaklaşık 64'ü erkeklerde.
 - `p.100-of-us.people-parliament-fra.stamp` — Fransa'da milletvekilleri kadın
 
 #### 37/151 · `home-internet-bra` · day 37 (8 Nov 2026), 188 (8 Apr 2027), 339 (6 Sep 2027), 490 (4 Feb 2028) … · every 151 days
@@ -259,7 +259,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 43/151 · `home-cooking-ind` · day 43 (14 Nov 2026), 194 (14 Apr 2027), 345 (12 Sep 2027), 496 (10 Feb 2028) … · every 151 days
 
 - `p.100-of-us.home-cooking-ind.q` — Hindistan'daki 100 kişiden kaçı gaz ya da elektrik gibi temiz yakıtla yemek pişiriyor?
-- `p.100-of-us.home-cooking-ind.sentence` — Diğer 23 kişi odun, odun kömürü ya da kömür gibi yakıtlarla pişiriyor.
+- `p.100-of-us.home-cooking-ind.sentence` — Diğer 23 kişi odun, odun kömürü ya da kömür gibi yakıtlarla yemek pişiriyor.
 - `p.100-of-us.home-cooking-ind.stamp` — Hindistan'da temiz yakıtla yemek pişiriyor
 
 #### 44/151 · `health-measles-phl` · day 44 (15 Nov 2026), 195 (15 Apr 2027), 346 (13 Sep 2027), 497 (11 Feb 2028) … · every 151 days
@@ -282,8 +282,8 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 47/151 · `work-women-jpn` · day 47 (18 Nov 2026), 198 (18 Apr 2027), 349 (16 Sep 2027), 500 (14 Feb 2028) … · every 151 days
 
-- `p.100-of-us.work-women-jpn.q` — Japonya'nın çalışan nüfusundaki 100 kişiden kaçı kadın?
-- `p.100-of-us.work-women-jpn.sentence` — Çalışan nüfus, işi olan ya da iş arayan herkesi sayar.
+- `p.100-of-us.work-women-jpn.q` — Japonya'nın iş gücündeki 100 kişiden kaçı kadın?
+- `p.100-of-us.work-women-jpn.sentence` — İş gücü, işi olan ya da iş arayan herkesi kapsar.
 - `p.100-of-us.work-women-jpn.stamp` — Japonya'da çalışanlar kadın
 
 #### 48/151 · `home-water-eth` · day 48 (19 Nov 2026), 199 (19 Apr 2027), 350 (17 Sep 2027), 501 (15 Feb 2028) … · every 151 days
@@ -295,7 +295,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 49/151 · `people-parliament-bra` · day 49 (20 Nov 2026), 200 (20 Apr 2027), 351 (18 Sep 2027), 502 (16 Feb 2028) … · every 151 days
 
 - `p.100-of-us.people-parliament-bra.q` — Brezilya'daki 100 milletvekilinden kaçı kadın?
-- `p.100-of-us.people-parliament-bra.sentence` — Yani alt mecliste (tek meclis varsa o mecliste) her 100 sandalyenin yaklaşık 82'sini erkekler tutuyor.
+- `p.100-of-us.people-parliament-bra.sentence` — Yani alt mecliste her 100 sandalyenin yaklaşık 82'si erkeklerde.
 - `p.100-of-us.people-parliament-bra.stamp` — Brezilya'da milletvekilleri kadın
 
 #### 50/151 · `home-toilet-chn` · day 50 (21 Nov 2026), 201 (21 Apr 2027), 352 (19 Sep 2027), 503 (17 Feb 2028) … · every 151 days
@@ -343,13 +343,13 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 57/151 · `home-cooking-ken` · day 57 (28 Nov 2026), 208 (28 Apr 2027), 359 (26 Sep 2027), 510 (24 Feb 2028) … · every 151 days
 
 - `p.100-of-us.home-cooking-ken.q` — Kenya'daki 100 kişiden kaçı gaz ya da elektrik gibi temiz yakıtla yemek pişiriyor?
-- `p.100-of-us.home-cooking-ken.sentence` — Diğer 68 kişi odun, odun kömürü ya da kömür gibi yakıtlarla pişiriyor.
+- `p.100-of-us.home-cooking-ken.sentence` — Diğer 68 kişi odun, odun kömürü ya da kömür gibi yakıtlarla yemek pişiriyor.
 - `p.100-of-us.home-cooking-ken.stamp` — Kenya'da temiz yakıtla yemek pişiriyor
 
 #### 58/151 · `people-parliament-jpn` · day 58 (29 Nov 2026), 209 (29 Apr 2027), 360 (27 Sep 2027), 511 (25 Feb 2028) … · every 151 days
 
 - `p.100-of-us.people-parliament-jpn.q` — Japonya'daki 100 milletvekilinden kaçı kadın?
-- `p.100-of-us.people-parliament-jpn.sentence` — Yani alt mecliste (tek meclis varsa o mecliste) her 100 sandalyenin yaklaşık 84'ünü erkekler tutuyor.
+- `p.100-of-us.people-parliament-jpn.sentence` — Yani alt mecliste her 100 sandalyenin yaklaşık 84'ü erkeklerde.
 - `p.100-of-us.people-parliament-jpn.stamp` — Japonya'da milletvekilleri kadın
 
 #### 59/151 · `home-electricity-nga` · day 59 (30 Nov 2026), 210 (30 Apr 2027), 361 (28 Sep 2027), 512 (26 Feb 2028) … · every 151 days
@@ -403,13 +403,13 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 67/151 · `people-parliament-gbr` · day 67 (8 Dec 2026), 218 (8 May 2027), 369 (6 Oct 2027), 520 (5 Mar 2028) … · every 151 days
 
 - `p.100-of-us.people-parliament-gbr.q` — Birleşik Krallık'taki 100 milletvekilinden kaçı kadın?
-- `p.100-of-us.people-parliament-gbr.sentence` — Yani alt mecliste (tek meclis varsa o mecliste) her 100 sandalyenin yaklaşık 60'ını erkekler tutuyor.
+- `p.100-of-us.people-parliament-gbr.sentence` — Yani alt mecliste her 100 sandalyenin yaklaşık 60'ı erkeklerde.
 - `p.100-of-us.people-parliament-gbr.stamp` — Birleşik Krallık'ta milletvekilleri kadın
 
 #### 68/151 · `home-cooking-nga` · day 68 (9 Dec 2026), 219 (9 May 2027), 370 (7 Oct 2027), 521 (6 Mar 2028) … · every 151 days
 
 - `p.100-of-us.home-cooking-nga.q` — Nijerya'daki 100 kişiden kaçı gaz ya da elektrik gibi temiz yakıtla yemek pişiriyor?
-- `p.100-of-us.home-cooking-nga.sentence` — Diğer 74 kişi odun, odun kömürü ya da kömür gibi yakıtlarla pişiriyor.
+- `p.100-of-us.home-cooking-nga.sentence` — Diğer 74 kişi odun, odun kömürü ya da kömür gibi yakıtlarla yemek pişiriyor.
 - `p.100-of-us.home-cooking-nga.stamp` — Nijerya'da temiz yakıtla yemek pişiriyor
 
 #### 69/151 · `people-children-deu` · day 69 (10 Dec 2026), 220 (10 May 2027), 371 (8 Oct 2027), 522 (7 Mar 2028) … · every 151 days
@@ -463,7 +463,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 77/151 · `people-parliament-ind` · day 77 (18 Dec 2026), 228 (18 May 2027), 379 (16 Oct 2027), 530 (15 Mar 2028) … · every 151 days
 
 - `p.100-of-us.people-parliament-ind.q` — Hindistan'daki 100 milletvekilinden kaçı kadın?
-- `p.100-of-us.people-parliament-ind.sentence` — Yani alt mecliste (tek meclis varsa o mecliste) her 100 sandalyenin yaklaşık 86'sını erkekler tutuyor.
+- `p.100-of-us.people-parliament-ind.sentence` — Yani alt mecliste her 100 sandalyenin yaklaşık 86'sı erkeklerde.
 - `p.100-of-us.people-parliament-ind.stamp` — Hindistan'da milletvekilleri kadın
 
 #### 78/151 · `health-measles-mdg` · day 78 (19 Dec 2026), 229 (19 May 2027), 380 (17 Oct 2027), 531 (16 Mar 2028) … · every 151 days
@@ -487,7 +487,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 81/151 · `home-cooking-phl` · day 81 (22 Dec 2026), 232 (22 May 2027), 383 (20 Oct 2027), 534 (19 Mar 2028) … · every 151 days
 
 - `p.100-of-us.home-cooking-phl.q` — Filipinler'deki 100 kişiden kaçı gaz ya da elektrik gibi temiz yakıtla yemek pişiriyor?
-- `p.100-of-us.home-cooking-phl.sentence` — Diğer 40 kişi odun, odun kömürü ya da kömür gibi yakıtlarla pişiriyor.
+- `p.100-of-us.home-cooking-phl.sentence` — Diğer 40 kişi odun, odun kömürü ya da kömür gibi yakıtlarla yemek pişiriyor.
 - `p.100-of-us.home-cooking-phl.stamp` — Filipinler'de temiz yakıtla yemek pişiriyor
 
 #### 82/151 · `people-children-ind` · day 82 (23 Dec 2026), 233 (23 May 2027), 384 (21 Oct 2027), 535 (20 Mar 2028) … · every 151 days
@@ -504,8 +504,8 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 84/151 · `work-women-egy` · day 84 (25 Dec 2026), 235 (25 May 2027), 386 (23 Oct 2027), 537 (22 Mar 2028) … · every 151 days
 
-- `p.100-of-us.work-women-egy.q` — Mısır'ın çalışan nüfusundaki 100 kişiden kaçı kadın?
-- `p.100-of-us.work-women-egy.sentence` — Çalışan nüfus, işi olan ya da iş arayan herkesi sayar.
+- `p.100-of-us.work-women-egy.q` — Mısır'ın iş gücündeki 100 kişiden kaçı kadın?
+- `p.100-of-us.work-women-egy.sentence` — İş gücü, işi olan ya da iş arayan herkesi kapsar.
 - `p.100-of-us.work-women-egy.stamp` — Mısır'da çalışanlar kadın
 
 #### 85/151 · `home-electricity-mdg` · day 85 (26 Dec 2026), 236 (26 May 2027), 387 (24 Oct 2027), 538 (23 Mar 2028) … · every 151 days
@@ -517,7 +517,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 86/151 · `people-parliament-can` · day 86 (27 Dec 2026), 237 (27 May 2027), 388 (25 Oct 2027), 539 (24 Mar 2028) … · every 151 days
 
 - `p.100-of-us.people-parliament-can.q` — Kanada'daki 100 milletvekilinden kaçı kadın?
-- `p.100-of-us.people-parliament-can.sentence` — Yani alt mecliste (tek meclis varsa o mecliste) her 100 sandalyenin yaklaşık 70'ini erkekler tutuyor.
+- `p.100-of-us.people-parliament-can.sentence` — Yani alt mecliste her 100 sandalyenin yaklaşık 70'i erkeklerde.
 - `p.100-of-us.people-parliament-can.stamp` — Kanada'da milletvekilleri kadın
 
 #### 87/151 · `home-city-nga` · day 87 (28 Dec 2026), 238 (28 May 2027), 389 (26 Oct 2027), 540 (25 Mar 2028) … · every 151 days
@@ -565,7 +565,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 94/151 · `home-cooking-bgd` · day 94 (4 Jan 2027), 245 (4 Jun 2027), 396 (2 Nov 2027), 547 (1 Apr 2028) … · every 151 days
 
 - `p.100-of-us.home-cooking-bgd.q` — Bangladeş'teki 100 kişiden kaçı gaz ya da elektrik gibi temiz yakıtla yemek pişiriyor?
-- `p.100-of-us.home-cooking-bgd.sentence` — Diğer 72 kişi odun, odun kömürü ya da kömür gibi yakıtlarla pişiriyor.
+- `p.100-of-us.home-cooking-bgd.sentence` — Diğer 72 kişi odun, odun kömürü ya da kömür gibi yakıtlarla yemek pişiriyor.
 - `p.100-of-us.home-cooking-bgd.stamp` — Bangladeş'te temiz yakıtla yemek pişiriyor
 
 #### 95/151 · `health-measles-pak` · day 95 (5 Jan 2027), 246 (5 Jun 2027), 397 (3 Nov 2027), 548 (2 Apr 2028) … · every 151 days
@@ -583,7 +583,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 97/151 · `people-parliament-nzl` · day 97 (7 Jan 2027), 248 (7 Jun 2027), 399 (5 Nov 2027), 550 (4 Apr 2028) … · every 151 days
 
 - `p.100-of-us.people-parliament-nzl.q` — Yeni Zelanda'daki 100 milletvekilinden kaçı kadın?
-- `p.100-of-us.people-parliament-nzl.sentence` — Yani alt mecliste (tek meclis varsa o mecliste) her 100 sandalyenin yaklaşık 54'ünü erkekler tutuyor.
+- `p.100-of-us.people-parliament-nzl.sentence` — Yani mecliste her 100 sandalyenin yaklaşık 54'ü erkeklerde.
 - `p.100-of-us.people-parliament-nzl.stamp` — Yeni Zelanda'da milletvekilleri kadın
 
 #### 98/151 · `home-city-egy` · day 98 (8 Jan 2027), 249 (8 Jun 2027), 400 (6 Nov 2027), 551 (5 Apr 2028) … · every 151 days
@@ -637,13 +637,13 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 106/151 · `home-cooking-mmr` · day 106 (16 Jan 2027), 257 (16 Jun 2027), 408 (14 Nov 2027), 559 (13 Apr 2028) … · every 151 days
 
 - `p.100-of-us.home-cooking-mmr.q` — Myanmar'daki 100 kişiden kaçı gaz ya da elektrik gibi temiz yakıtla yemek pişiriyor?
-- `p.100-of-us.home-cooking-mmr.sentence` — Diğer 46 kişi odun, odun kömürü ya da kömür gibi yakıtlarla pişiriyor.
+- `p.100-of-us.home-cooking-mmr.sentence` — Diğer 46 kişi odun, odun kömürü ya da kömür gibi yakıtlarla yemek pişiriyor.
 - `p.100-of-us.home-cooking-mmr.stamp` — Myanmar'da temiz yakıtla yemek pişiriyor
 
 #### 107/151 · `people-parliament-esp` · day 107 (17 Jan 2027), 258 (17 Jun 2027), 409 (15 Nov 2027), 560 (14 Apr 2028) … · every 151 days
 
 - `p.100-of-us.people-parliament-esp.q` — İspanya'daki 100 milletvekilinden kaçı kadın?
-- `p.100-of-us.people-parliament-esp.sentence` — Yani alt mecliste (tek meclis varsa o mecliste) her 100 sandalyenin yaklaşık 56'sını erkekler tutuyor.
+- `p.100-of-us.people-parliament-esp.sentence` — Yani alt mecliste her 100 sandalyenin yaklaşık 56'sı erkeklerde.
 - `p.100-of-us.people-parliament-esp.stamp` — İspanya'da milletvekilleri kadın
 
 #### 108/151 · `home-toilet-nga` · day 108 (18 Jan 2027), 259 (18 Jun 2027), 410 (16 Nov 2027), 561 (15 Apr 2028) … · every 151 days
@@ -697,13 +697,13 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 116/151 · `people-parliament-zaf` · day 116 (26 Jan 2027), 267 (26 Jun 2027), 418 (24 Nov 2027), 569 (23 Apr 2028) … · every 151 days
 
 - `p.100-of-us.people-parliament-zaf.q` — Güney Afrika'daki 100 milletvekilinden kaçı kadın?
-- `p.100-of-us.people-parliament-zaf.sentence` — Yani alt mecliste (tek meclis varsa o mecliste) her 100 sandalyenin yaklaşık 55'ini erkekler tutuyor.
+- `p.100-of-us.people-parliament-zaf.sentence` — Yani alt mecliste her 100 sandalyenin yaklaşık 55'i erkeklerde.
 - `p.100-of-us.people-parliament-zaf.stamp` — Güney Afrika'da milletvekilleri kadın
 
 #### 117/151 · `home-cooking-idn` · day 117 (27 Jan 2027), 268 (27 Jun 2027), 419 (25 Nov 2027), 570 (24 Apr 2028) … · every 151 days
 
 - `p.100-of-us.home-cooking-idn.q` — Endonezya'daki 100 kişiden kaçı gaz ya da elektrik gibi temiz yakıtla yemek pişiriyor?
-- `p.100-of-us.home-cooking-idn.sentence` — Diğer 9 kişi odun, odun kömürü ya da kömür gibi yakıtlarla pişiriyor.
+- `p.100-of-us.home-cooking-idn.sentence` — Diğer 9 kişi odun, odun kömürü ya da kömür gibi yakıtlarla yemek pişiriyor.
 - `p.100-of-us.home-cooking-idn.stamp` — Endonezya'da temiz yakıtla yemek pişiriyor
 
 #### 118/151 · `people-children-pak` · day 118 (28 Jan 2027), 269 (28 Jun 2027), 420 (26 Nov 2027), 571 (25 Apr 2028) … · every 151 days
@@ -756,14 +756,14 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 126/151 · `work-women-ind` · day 126 (5 Feb 2027), 277 (6 Jul 2027), 428 (4 Dec 2027), 579 (3 May 2028) … · every 151 days
 
-- `p.100-of-us.work-women-ind.q` — Hindistan'ın çalışan nüfusundaki 100 kişiden kaçı kadın?
-- `p.100-of-us.work-women-ind.sentence` — Çalışan nüfus, işi olan ya da iş arayan herkesi sayar.
+- `p.100-of-us.work-women-ind.q` — Hindistan'ın iş gücündeki 100 kişiden kaçı kadın?
+- `p.100-of-us.work-women-ind.sentence` — İş gücü, işi olan ya da iş arayan herkesi kapsar.
 - `p.100-of-us.work-women-ind.stamp` — Hindistan'da çalışanlar kadın
 
 #### 127/151 · `people-parliament-swe` · day 127 (6 Feb 2027), 278 (7 Jul 2027), 429 (5 Dec 2027), 580 (4 May 2028) … · every 151 days
 
 - `p.100-of-us.people-parliament-swe.q` — İsveç'teki 100 milletvekilinden kaçı kadın?
-- `p.100-of-us.people-parliament-swe.sentence` — Yani alt mecliste (tek meclis varsa o mecliste) her 100 sandalyenin yaklaşık 55'ini erkekler tutuyor.
+- `p.100-of-us.people-parliament-swe.sentence` — Yani mecliste her 100 sandalyenin yaklaşık 55'i erkeklerde.
 - `p.100-of-us.people-parliament-swe.stamp` — İsveç'te milletvekilleri kadın
 
 #### 128/151 · `school-read-egy` · day 128 (7 Feb 2027), 279 (8 Jul 2027), 430 (6 Dec 2027), 581 (5 May 2028) … · every 151 days
@@ -787,7 +787,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 131/151 · `home-cooking-pak` · day 131 (10 Feb 2027), 282 (11 Jul 2027), 433 (9 Dec 2027), 584 (8 May 2028) … · every 151 days
 
 - `p.100-of-us.home-cooking-pak.q` — Pakistan'daki 100 kişiden kaçı gaz ya da elektrik gibi temiz yakıtla yemek pişiriyor?
-- `p.100-of-us.home-cooking-pak.sentence` — Diğer 45 kişi odun, odun kömürü ya da kömür gibi yakıtlarla pişiriyor.
+- `p.100-of-us.home-cooking-pak.sentence` — Diğer 45 kişi odun, odun kömürü ya da kömür gibi yakıtlarla yemek pişiriyor.
 - `p.100-of-us.home-cooking-pak.stamp` — Pakistan'da temiz yakıtla yemek pişiriyor
 
 #### 132/151 · `people-children-nga` · day 132 (11 Feb 2027), 283 (12 Jul 2027), 434 (10 Dec 2027), 585 (9 May 2028) … · every 151 days
@@ -829,7 +829,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 138/151 · `people-parliament-mex` · day 138 (17 Feb 2027), 289 (18 Jul 2027), 440 (16 Dec 2027), 591 (15 May 2028) … · every 151 days
 
 - `p.100-of-us.people-parliament-mex.q` — Meksika'daki 100 milletvekilinden kaçı kadın?
-- `p.100-of-us.people-parliament-mex.sentence` — Yani alt mecliste (tek meclis varsa o mecliste) her 100 sandalyenin yaklaşık 50'sini erkekler tutuyor.
+- `p.100-of-us.people-parliament-mex.sentence` — Yani alt mecliste her 100 sandalyenin yaklaşık 50'si erkeklerde.
 - `p.100-of-us.people-parliament-mex.stamp` — Meksika'da milletvekilleri kadın
 
 #### 139/151 · `health-measles-nga` · day 139 (18 Feb 2027), 290 (19 Jul 2027), 441 (17 Dec 2027), 592 (16 May 2028) … · every 151 days
@@ -865,7 +865,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 144/151 · `home-cooking-eth` · day 144 (23 Feb 2027), 295 (24 Jul 2027), 446 (22 Dec 2027), 597 (21 May 2028) … · every 151 days
 
 - `p.100-of-us.home-cooking-eth.q` — Etiyopya'daki 100 kişiden kaçı gaz ya da elektrik gibi temiz yakıtla yemek pişiriyor?
-- `p.100-of-us.home-cooking-eth.sentence` — Diğer 93 kişi odun, odun kömürü ya da kömür gibi yakıtlarla pişiriyor.
+- `p.100-of-us.home-cooking-eth.sentence` — Diğer 93 kişi odun, odun kömürü ya da kömür gibi yakıtlarla yemek pişiriyor.
 - `p.100-of-us.home-cooking-eth.stamp` — Etiyopya'da temiz yakıtla yemek pişiriyor
 
 #### 145/151 · `people-children-jpn` · day 145 (24 Feb 2027), 296 (25 Jul 2027), 447 (23 Dec 2027), 598 (22 May 2028) … · every 151 days
@@ -889,7 +889,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 148/151 · `people-parliament-rwa` · day 148 (27 Feb 2027), 299 (28 Jul 2027), 450 (26 Dec 2027), 601 (25 May 2028) … · every 151 days
 
 - `p.100-of-us.people-parliament-rwa.q` — Ruanda'daki 100 milletvekilinden kaçı kadın?
-- `p.100-of-us.people-parliament-rwa.sentence` — Yani alt mecliste (tek meclis varsa o mecliste) her 100 sandalyenin yaklaşık 36'sını erkekler tutuyor.
+- `p.100-of-us.people-parliament-rwa.sentence` — Yani alt mecliste her 100 sandalyenin yaklaşık 36'sı erkeklerde.
 - `p.100-of-us.people-parliament-rwa.stamp` — Ruanda'da milletvekilleri kadın
 
 #### 149/151 · `home-city-pak` · day 149 (28 Feb 2027), 300 (29 Jul 2027), 451 (27 Dec 2027), 602 (26 May 2028) … · every 151 days
@@ -963,7 +963,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 160 · `work-industry-vnm`
 
 - `p.100-of-us.work-industry-vnm.q` — Vietnam'daki 100 çalışandan kaçı fabrika ve inşaat gibi sanayi işlerinde çalışıyor?
-- `p.100-of-us.work-industry-vnm.sentence` — Sanayi; madenciliği, fabrikaları, inşaatı, enerji ve su sağlamayı kapsar.
+- `p.100-of-us.work-industry-vnm.sentence` — Sanayi; madenciliği, fabrikaları, inşaatı, enerji ve su işlerini kapsar.
 - `p.100-of-us.work-industry-vnm.stamp` — Vietnam'da sanayide çalışıyor
 
 #### 161 · `home-soap`
@@ -1029,7 +1029,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 171 · `people-parliament-tur`
 
 - `p.100-of-us.people-parliament-tur.q` — Türkiye'deki 100 milletvekilinden kaçı kadın?
-- `p.100-of-us.people-parliament-tur.sentence` — Yani alt mecliste (tek meclis varsa o mecliste) her 100 sandalyenin yaklaşık 80'ini erkekler tutuyor.
+- `p.100-of-us.people-parliament-tur.sentence` — Yani mecliste her 100 sandalyenin yaklaşık 80'i erkeklerde.
 - `p.100-of-us.people-parliament-tur.stamp` — Türkiye'de milletvekilleri kadın
 
 #### 172 · `teach-secondary-mex`
@@ -1040,8 +1040,8 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 173 · `work-women-usa`
 
-- `p.100-of-us.work-women-usa.q` — Amerika Birleşik Devletleri'nin çalışan nüfusundaki 100 kişiden kaçı kadın?
-- `p.100-of-us.work-women-usa.sentence` — Çalışan nüfus, işi olan ya da iş arayan herkesi sayar.
+- `p.100-of-us.work-women-usa.q` — Amerika Birleşik Devletleri'nin iş gücündeki 100 kişiden kaçı kadın?
+- `p.100-of-us.work-women-usa.sentence` — İş gücü, işi olan ya da iş arayan herkesi kapsar.
 - `p.100-of-us.work-women-usa.stamp` — ABD'de çalışanlar kadın
 
 #### 174 · `people-born-abroad-sau`
@@ -1100,8 +1100,8 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 183 · `work-women-tur`
 
-- `p.100-of-us.work-women-tur.q` — Türkiye'nin çalışan nüfusundaki 100 kişiden kaçı kadın?
-- `p.100-of-us.work-women-tur.sentence` — Çalışan nüfus, işi olan ya da iş arayan herkesi sayar.
+- `p.100-of-us.work-women-tur.q` — Türkiye'nin iş gücündeki 100 kişiden kaçı kadın?
+- `p.100-of-us.work-women-tur.sentence` — İş gücü, işi olan ya da iş arayan herkesi kapsar.
 - `p.100-of-us.work-women-tur.stamp` — Türkiye'de çalışanlar kadın
 
 #### 184 · `work-boss-deu`
@@ -1119,7 +1119,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 186 · `home-cooking-lka`
 
 - `p.100-of-us.home-cooking-lka.q` — Sri Lanka'daki 100 kişiden kaçı gaz ya da elektrik gibi temiz yakıtla yemek pişiriyor?
-- `p.100-of-us.home-cooking-lka.sentence` — Diğer 69 kişi odun, odun kömürü ya da kömür gibi yakıtlarla pişiriyor.
+- `p.100-of-us.home-cooking-lka.sentence` — Diğer 69 kişi odun, odun kömürü ya da kömür gibi yakıtlarla yemek pişiriyor.
 - `p.100-of-us.home-cooking-lka.stamp` — Sri Lanka'da temiz yakıtla yemek pişiriyor
 
 #### 187 · `home-largest-city-fra`
@@ -1233,7 +1233,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 205 · `work-industry-tur`
 
 - `p.100-of-us.work-industry-tur.q` — Türkiye'deki 100 çalışandan kaçı fabrika ve inşaat gibi sanayi işlerinde çalışıyor?
-- `p.100-of-us.work-industry-tur.sentence` — Sanayi; madenciliği, fabrikaları, inşaatı, enerji ve su sağlamayı kapsar.
+- `p.100-of-us.work-industry-tur.sentence` — Sanayi; madenciliği, fabrikaları, inşaatı, enerji ve su işlerini kapsar.
 - `p.100-of-us.work-industry-tur.stamp` — Türkiye'de sanayide çalışıyor
 
 #### 206 · `people-65-egy`
@@ -1281,7 +1281,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 213 · `work-industry-gbr`
 
 - `p.100-of-us.work-industry-gbr.q` — Birleşik Krallık'taki 100 çalışandan kaçı fabrika ve inşaat gibi sanayi işlerinde çalışıyor?
-- `p.100-of-us.work-industry-gbr.sentence` — Sanayi; madenciliği, fabrikaları, inşaatı, enerji ve su sağlamayı kapsar.
+- `p.100-of-us.work-industry-gbr.sentence` — Sanayi; madenciliği, fabrikaları, inşaatı, enerji ve su işlerini kapsar.
 - `p.100-of-us.work-industry-gbr.stamp` — Birleşik Krallık'ta sanayide çalışıyor
 
 #### 214 · `home-largest-city-tur`
@@ -1761,7 +1761,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 293 · `people-parliament-usa`
 
 - `p.100-of-us.people-parliament-usa.q` — Amerika Birleşik Devletleri'ndeki 100 milletvekilinden kaçı kadın?
-- `p.100-of-us.people-parliament-usa.sentence` — Yani alt mecliste (tek meclis varsa o mecliste) her 100 sandalyenin yaklaşık 71'ini erkekler tutuyor.
+- `p.100-of-us.people-parliament-usa.sentence` — Yani alt mecliste her 100 sandalyenin yaklaşık 71'i erkeklerde.
 - `p.100-of-us.people-parliament-usa.stamp` — ABD'de milletvekilleri kadın
 
 #### 294 · `home-internet-phl`
@@ -1923,7 +1923,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 320 · `people-parliament-ita`
 
 - `p.100-of-us.people-parliament-ita.q` — İtalya'daki 100 milletvekilinden kaçı kadın?
-- `p.100-of-us.people-parliament-ita.sentence` — Yani alt mecliste (tek meclis varsa o mecliste) her 100 sandalyenin yaklaşık 67'sini erkekler tutuyor.
+- `p.100-of-us.people-parliament-ita.sentence` — Yani alt mecliste her 100 sandalyenin yaklaşık 67'si erkeklerde.
 - `p.100-of-us.people-parliament-ita.stamp` — İtalya'da milletvekilleri kadın
 
 #### 321 · `work-boss-tha`
@@ -1935,7 +1935,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 322 · `home-cooking-mex`
 
 - `p.100-of-us.home-cooking-mex.q` — Meksika'daki 100 kişiden kaçı gaz ya da elektrik gibi temiz yakıtla yemek pişiriyor?
-- `p.100-of-us.home-cooking-mex.sentence` — Diğer 12 kişi odun, odun kömürü ya da kömür gibi yakıtlarla pişiriyor.
+- `p.100-of-us.home-cooking-mex.sentence` — Diğer 12 kişi odun, odun kömürü ya da kömür gibi yakıtlarla yemek pişiriyor.
 - `p.100-of-us.home-cooking-mex.stamp` — Meksika'da temiz yakıtla yemek pişiriyor
 
 #### 323 · `people-65-grc`
@@ -2079,7 +2079,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 346 · `people-parliament-sen`
 
 - `p.100-of-us.people-parliament-sen.q` — Senegal'deki 100 milletvekilinden kaçı kadın?
-- `p.100-of-us.people-parliament-sen.sentence` — Yani alt mecliste (tek meclis varsa o mecliste) her 100 sandalyenin yaklaşık 59'unu erkekler tutuyor.
+- `p.100-of-us.people-parliament-sen.sentence` — Yani mecliste her 100 sandalyenin yaklaşık 59'u erkeklerde.
 - `p.100-of-us.people-parliament-sen.stamp` — Senegal'de milletvekilleri kadın
 
 #### 347 · `work-youth-jobless-ind`
@@ -2114,8 +2114,8 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 352 · `work-women-sau`
 
-- `p.100-of-us.work-women-sau.q` — Suudi Arabistan'ın çalışan nüfusundaki 100 kişiden kaçı kadın?
-- `p.100-of-us.work-women-sau.sentence` — Çalışan nüfus, işi olan ya da iş arayan herkesi sayar.
+- `p.100-of-us.work-women-sau.q` — Suudi Arabistan'ın iş gücündeki 100 kişiden kaçı kadın?
+- `p.100-of-us.work-women-sau.sentence` — İş gücü, işi olan ya da iş arayan herkesi kapsar.
 - `p.100-of-us.work-women-sau.stamp` — Suudi Arabistan'da çalışanlar kadın
 
 #### 353 · `work-self-bra`
@@ -2151,13 +2151,13 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 358 · `home-cooking-gha`
 
 - `p.100-of-us.home-cooking-gha.q` — Gana'daki 100 kişiden kaçı gaz ya da elektrik gibi temiz yakıtla yemek pişiriyor?
-- `p.100-of-us.home-cooking-gha.sentence` — Diğer 65 kişi odun, odun kömürü ya da kömür gibi yakıtlarla pişiriyor.
+- `p.100-of-us.home-cooking-gha.sentence` — Diğer 65 kişi odun, odun kömürü ya da kömür gibi yakıtlarla yemek pişiriyor.
 - `p.100-of-us.home-cooking-gha.stamp` — Gana'da temiz yakıtla yemek pişiriyor
 
 #### 359 · `people-parliament-chn`
 
 - `p.100-of-us.people-parliament-chn.q` — Çin'deki 100 milletvekilinden kaçı kadın?
-- `p.100-of-us.people-parliament-chn.sentence` — Yani alt mecliste (tek meclis varsa o mecliste) her 100 sandalyenin yaklaşık 73'ünü erkekler tutuyor.
+- `p.100-of-us.people-parliament-chn.sentence` — Yani mecliste her 100 sandalyenin yaklaşık 73'ü erkeklerde.
 - `p.100-of-us.people-parliament-chn.stamp` — Çin'de milletvekilleri kadın
 
 #### 360 · `work-managers-swe`

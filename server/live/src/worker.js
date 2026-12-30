@@ -42,6 +42,7 @@
      POST /stats/world      world table of a day or a month (the section "the world's counts" below)
      POST /stats/react      a tap of a reaction on a game, and the taps so far (19 Oct 2026)
      POST /stats/team       one or two countries' day, game by game, the reactions, and the records
+     POST /guess/send       100 of Us (30 Dec 2026): the day's guesses join the world's average of each question; /guess/view reads them
      POST /else/view        Who Else? (26 Dec 2026): the player's country, and how many of its people have played; /else/send
                             adds a day's five answers to its count, /else/admin reads the counts (ADMIN_KEY)
      GET  /ics?h=20         the daily reminder as a calendar event at that hour (a link: an iPhone offers "Add to Calendar")
@@ -76,6 +77,7 @@ import { Way } from "./way.js";
 import { Mail } from "./mail.js";
 import { Tally, TOTALS_FROM, nextKey } from "./tally.js";
 import { readAnswers } from "./else.js";
+import { readGuesses } from "./guess.js";
 import { Push, SHARDS, endpointOk, dateOk, lineOk } from "./push.js";
 import { Said, SAID_MIN, SAID_MAX, NAME_MAX, ROLE_MAX } from "./said.js";
 import "./wayprint.js";               // the browser's own file (live/wayprint.js), byte for byte: globalThis.LogicersWay
@@ -906,6 +908,30 @@ async function elseAdmin(req, env, o) {
   return answer(200, await elseCount(env).elseRead({ q: r.body.q }), o);
 }
 
+/* ---------------- how the world guesses (30 Dec 2026, guess.js) ----------------
+     POST /guess/send   { v, d, gs: [[question, 0 to 100]] } the guesses of a finished 100 of Us of the date d join the world's average of each question -> { took }
+     POST /guess/view   { v } -> { qs: [[question, guesses, average]] }  from 50 guesses on; for logicers.com/guesses/ */
+const guessCount = (env) => env.TALLY.get(env.TALLY.idFromName("guess"));
+async function guessSend(req, env, o) {
+  if (!allowed(counts.sends, req, STATS_SENDS)) return answer(429, { e: "later" }, o);
+  const r = await readJson(req, STATS_BODY);
+  if (r.e) return refused(r, o);
+  const b = r.body;
+  if (b.v !== STATS) return answer(409, { e: "old", v: STATS }, o);
+  if (!dateOn(b.d, Date.now())) return answer(400, { e: "day" }, o);
+  const gs = readGuesses(b.gs);
+  if (!gs) return answer(400, { e: "gs" }, o);
+  const who = (await mac(env, "stats:" + where(req) + ":" + b.d)) || (await sha("stats:" + where(req) + ":" + b.d)).slice(0, 20);
+  return answer(200, await guessCount(env).guessAdd({ who, gs }), o);
+}
+async function guessView(req, env, o) {
+  if (!allowed(counts.reads, req, STATS_READS)) return answer(429, { e: "later" }, o);
+  const r = await readJson(req, STATS_BODY);
+  if (r.e) return refused(r, o);
+  if (r.body.v !== STATS) return answer(409, { e: "old", v: STATS }, o);
+  return answer(200, { qs: await guessCount(env).guessRead() }, o);
+}
+
 async function statsTeam(req, env, o) {
   if (!allowed(counts.reads, req, STATS_READS)) return answer(429, { e: "later" }, o);
   const r = await readJson(req, STATS_BODY);
@@ -1253,6 +1279,8 @@ export default {
       if (url.pathname === "/stats/world" && req.method === "POST") return await statsWorld(req, env, o);
       if (url.pathname === "/stats/react" && req.method === "POST") return await statsReact(req, env, o);
       if (url.pathname === "/stats/team" && req.method === "POST") return await statsTeam(req, env, o);
+      if (url.pathname === "/guess/send" && req.method === "POST") return await guessSend(req, env, o);
+      if (url.pathname === "/guess/view" && req.method === "POST") return await guessView(req, env, o);
       if (url.pathname === "/else/view" && req.method === "POST") return await elseView(req, env, o);
       if (url.pathname === "/else/send" && req.method === "POST") return await elseSend(req, env, o);
       if (url.pathname === "/else/admin" && req.method === "POST") return await elseAdmin(req, env, o);

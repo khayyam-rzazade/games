@@ -34,7 +34,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 
 #### 8/148 · `mushroom` · day 8 (11 Oct 2026), 156 (8 Mar 2027), 304 (3 Aug 2027), 452 (29 Dec 2027) … · every 148 days · pt batch 2 (29 Oct 2026)
 
-- `p.long-lost-cousin.mushroom.fact` — Os fungos são mais próximos dos animais do que das plantas. O cogumelo é um primo distante de você, e não do carvalho.
+- `p.long-lost-cousin.mushroom.fact` — Os fungos são mais próximos dos animais do que das plantas. O cogumelo é um primo mais próximo seu do que do carvalho.
 
 #### 9/148 · `bat` · day 9 (12 Oct 2026), 157 (9 Mar 2027), 305 (4 Aug 2027), 453 (30 Dec 2027) … · every 148 days · pt batch 2 (29 Oct 2026)
 
@@ -58,7 +58,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 
 #### 14/148 · `anteater` · day 14 (17 Oct 2026), 162 (14 Mar 2027), 310 (9 Aug 2027), 458 (4 Jan 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
-- `p.long-lost-cousin.anteater.fact` — Os tamanduás e as preguiças são parentes próximos. Em inglês, o pangolim é chamado de “tamanduá escamoso” e a equidna de “tamanduá espinhoso”, mas nenhum dos dois é parente próximo.
+- `p.long-lost-cousin.anteater.fact` — Os tamanduás e as preguiças são parentes próximos. Em inglês, o pangolim é chamado de “tamanduá escamoso” e a equidna, de “tamanduá espinhoso”, mas nenhum dos dois é parente próximo.
 
 #### 15/148 · `centipede` · day 15 (18 Oct 2026), 163 (15 Mar 2027), 311 (10 Aug 2027), 459 (5 Jan 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
@@ -66,7 +66,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 
 #### 16/148 · `aardvark` · day 16 (19 Oct 2026), 164 (16 Mar 2027), 312 (11 Aug 2027), 460 (6 Jan 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
-- `p.long-lost-cousin.aardvark.fact` — O porco-formigueiro pertence a um grupo africano que inclui os elefantes, as vacas-marinhas e os híraxes. Ele não é parente próximo dos porcos.
+- `p.long-lost-cousin.aardvark.fact` — O porco-formigueiro pertence a um grupo africano que inclui os elefantes, as vacas-marinhas e os hírax. Ele não é parente próximo dos porcos.
 
 #### 17/148 · `triceratops` · day 17 (20 Oct 2026), 165 (17 Mar 2027), 313 (12 Aug 2027), 461 (7 Jan 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
@@ -114,7 +114,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 
 #### 28/148 · `porcupine` · day 28 (31 Oct 2026), 176 (28 Mar 2027), 324 (23 Aug 2027), 472 (18 Jan 2028) … · every 148 days · from day 28 of the first batch
 
-- `p.long-lost-cousin.porcupine.fact` — Os porcos-espinhos são roedores do ramo do porquinho-da-índia. Os camundongos são roedores de outro ramo, e os ouriços, que comem insetos, desenvolveram os espinhos por conta própria.
+- `p.long-lost-cousin.porcupine.fact` — Os porcos-espinhos são roedores do ramo do porquinho-da-índia. Os camundongos são roedores de outro ramo, e os ouriços-europeus, que comem insetos, desenvolveram os espinhos por conta própria.
 
 #### 29/148 · `mantis` · day 29 (1 Nov 2026), 177 (29 Mar 2027), 325 (24 Aug 2027), 473 (19 Jan 2028) … · every 148 days · from day 29 of the first batch
 
@@ -134,7 +134,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 
 #### 33/148 · `flea` · day 33 (5 Nov 2026), 181 (2 Apr 2027), 329 (28 Aug 2027), 477 (23 Jan 2028) … · every 148 days · from day 33 of the first batch
 
-- `p.long-lost-cousin.flea.fact` — As pulgas são mais próximas das moscas do que dos piolhos. As borboletas vêm em seguida: como as pulgas e as moscas, elas passam por uma pupa. Os piolhos, não.
+- `p.long-lost-cousin.flea.fact` — As pulgas são mais próximas das moscas do que dos piolhos. As borboletas vêm em seguida: como as pulgas e as moscas, elas passam pela fase de pupa. Os piolhos, não.
 
 #### 34/148 · `pangolin` · day 34 (6 Nov 2026), 182 (3 Apr 2027), 330 (29 Aug 2027), 478 (24 Jan 2028) … · every 148 days · from day 34 of the first batch
 
@@ -174,11 +174,11 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 
 #### 43/148 · `sea_urchin` · day 43 (15 Nov 2026), 191 (12 Apr 2027), 339 (7 Sep 2027), 487 (2 Feb 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
-- `p.long-lost-cousin.sea_urchin.fact` — Os ouriços-do-mar e as estrelas-do-mar fazem parte do mesmo grupo. Até o ouriço é mais próximo do ouriço-do-mar do que a água-viva.
+- `p.long-lost-cousin.sea_urchin.fact` — Os ouriços-do-mar e as estrelas-do-mar fazem parte do mesmo grupo. Até o ouriço-europeu é mais próximo do ouriço-do-mar do que a água-viva.
 
 #### 44/148 · `swallow` · day 44 (16 Nov 2026), 192 (13 Apr 2027), 340 (8 Sep 2027), 488 (3 Feb 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
-- `p.long-lost-cousin.swallow.fact` — As andorinhas são aves canoras, como os pardais, e os parentes mais próximos das aves canoras são os papagaios. Os andorinhões só se parecem com as andorinhas.
+- `p.long-lost-cousin.swallow.fact` — As andorinhas são aves canoras, como os pardais, e os papagaios são parentes próximos das aves canoras. Os andorinhões só se parecem com as andorinhas.
 
 #### 45/148 · `tomato` · day 45 (17 Nov 2026), 193 (14 Apr 2027), 341 (9 Sep 2027), 489 (4 Feb 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
@@ -194,11 +194,11 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 
 #### 48/148 · `sugar_glider` · day 48 (20 Nov 2026), 196 (17 Apr 2027), 344 (12 Sep 2027), 492 (7 Feb 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
-- `p.long-lost-cousin.sugar_glider.fact` — O petauro-do-açúcar é um marsupial, da mesma ordem do coala. Os esquilos-voadores desenvolveram a membrana de planar por conta própria.
+- `p.long-lost-cousin.sugar_glider.fact` — O petauro-do-açúcar é um marsupial, da mesma ordem do coala. Os esquilos-voadores desenvolveram a membrana para planar por conta própria.
 
 #### 49/148 · `ichthyosaur` · day 49 (21 Nov 2026), 197 (18 Apr 2027), 345 (13 Sep 2027), 493 (8 Feb 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
-- `p.long-lost-cousin.ichthyosaur.fact` — Os ictiossauros eram répteis do mar. O formato de golfinho deles evoluiu por conta própria: um caso clássico de aparências parecidas.
+- `p.long-lost-cousin.ichthyosaur.fact` — Os ictiossauros eram répteis do mar. O formato de golfinho deles evoluiu por conta própria: um caso clássico de bichos que só se parecem por fora.
 
 #### 50/148 · `thylacine` · day 50 (22 Nov 2026), 198 (19 Apr 2027), 346 (14 Sep 2027), 494 (9 Feb 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
@@ -210,7 +210,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 
 #### 52/148 · `ostrich` · day 52 (24 Nov 2026), 200 (21 Apr 2027), 348 (16 Sep 2027), 496 (11 Feb 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
-- `p.long-lost-cousin.ostrich.fact` — Os avestruzes e os emus ficam no mesmo ramo antigo das aves, o que também reúne os kiwis e as emas.
+- `p.long-lost-cousin.ostrich.fact` — Os avestruzes e os emus ficam no mesmo ramo antigo das aves, que também reúne os kiwis e as emas.
 
 #### 53/148 · `tapir` · day 53 (25 Nov 2026), 201 (22 Apr 2027), 349 (17 Sep 2027), 497 (12 Feb 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
@@ -230,7 +230,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 
 #### 57/148 · `armadillo` · day 57 (29 Nov 2026), 205 (26 Apr 2027), 353 (21 Sep 2027), 501 (16 Feb 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
-- `p.long-lost-cousin.armadillo.fact` — Os tatus fazem parte do mesmo grupo das preguiças e dos tamanduás. O pangolim também tem armadura, mas pertence ao grupo dos gatos e de outros carnívoros.
+- `p.long-lost-cousin.armadillo.fact` — Os tatus fazem parte do mesmo grupo das preguiças e dos tamanduás. O pangolim também tem armadura, mas é mais próximo dos gatos e de outros carnívoros.
 
 #### 58/148 · `woodlouse` · day 58 (30 Nov 2026), 206 (27 Apr 2027), 354 (22 Sep 2027), 502 (17 Feb 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
@@ -246,7 +246,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 
 #### 61/148 · `duck` · day 61 (3 Dec 2026), 209 (30 Apr 2027), 357 (25 Sep 2027), 505 (20 Feb 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
-- `p.long-lost-cousin.duck.fact` — Patos e galinhas pertencem ao mesmo ramo antigo das aves: os anseriformes (como o pato) e os galiformes (como a galinha) formam um só grupo. As carquejas só se parecem com patos.
+- `p.long-lost-cousin.duck.fact` — Patos e galinhas são parentes: as aves do grupo do pato e as do grupo da galinha formam um só ramo antigo. Os galeirões só se parecem com patos.
 
 #### 62/148 · `dolphin` · day 62 (4 Dec 2026), 210 (1 May 2027), 358 (26 Sep 2027), 506 (21 Feb 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
@@ -290,7 +290,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 
 #### 72/148 · `echidna` · day 72 (14 Dec 2026), 220 (11 May 2027), 368 (6 Oct 2027), 516 (2 Mar 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
-- `p.long-lost-cousin.echidna.fact` — A equidna e o ornitorrinco são os únicos mamíferos que botam ovos. Os ouriços e os porcos-espinhos desenvolveram os espinhos por conta própria.
+- `p.long-lost-cousin.echidna.fact` — A equidna e o ornitorrinco são os únicos mamíferos que botam ovos. Os ouriços-europeus e os porcos-espinhos desenvolveram os espinhos por conta própria.
 
 #### 73/148 · `lungfish` · day 73 (15 Dec 2026), 221 (12 May 2027), 369 (7 Oct 2027), 517 (3 Mar 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
@@ -310,7 +310,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 
 #### 77/148 · `pterodactyl` · day 77 (19 Dec 2026), 225 (16 May 2027), 373 (11 Oct 2027), 521 (7 Mar 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
-- `p.long-lost-cousin.pterodactyl.fact` — Os pterossauros eram répteis voadores e os parentes mais próximos dos dinossauros, e as aves são dinossauros. Os morcegos aprenderam a voar por conta própria.
+- `p.long-lost-cousin.pterodactyl.fact` — Os pterodátilos eram répteis voadores, parentes próximos dos dinossauros, e as aves são dinossauros. Os morcegos aprenderam a voar por conta própria.
 
 #### 78/148 · `earthworm` · day 78 (20 Dec 2026), 226 (17 May 2027), 374 (12 Oct 2027), 522 (8 Mar 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
@@ -318,15 +318,15 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 
 #### 79/148 · `shrew` · day 79 (21 Dec 2026), 227 (18 May 2027), 375 (13 Oct 2027), 523 (9 Mar 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
-- `p.long-lost-cousin.shrew.fact` — O musaranho parece um camundongo, mas não é roedor. Ele pertence ao grupo dos ouriços e das toupeiras, e até os morcegos são mais próximos dele do que os camundongos.
+- `p.long-lost-cousin.shrew.fact` — O musaranho parece um camundongo, mas não é roedor. Ele pertence ao grupo dos ouriços-europeus e das toupeiras, e até os morcegos são mais próximos dele do que os camundongos.
 
 #### 80/148 · `horse` · day 80 (22 Dec 2026), 228 (19 May 2027), 376 (14 Oct 2027), 524 (10 Mar 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
-- `p.long-lost-cousin.horse.fact` — Cavalos, rinocerontes e antas são os mamíferos de casco com dedos ímpares. As vacas e os camelos têm dedos pares, de outro ramo.
+- `p.long-lost-cousin.horse.fact` — Cavalos, rinocerontes e antas são os mamíferos de casco com dedos ímpares. As vacas e os camelos têm dedos pares e são de outro ramo.
 
 #### 81/148 · `crane` · day 81 (23 Dec 2026), 229 (20 May 2027), 377 (15 Oct 2027), 525 (11 Mar 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
-- `p.long-lost-cousin.crane.fact` — Os grous podem parecer garças, mas pertencem ao mesmo grupo das saracuras, como a carqueja. As garças pertencem a outro grupo de aves.
+- `p.long-lost-cousin.crane.fact` — Os grous podem parecer garças, mas pertencem ao mesmo grupo das saracuras, como o galeirão. As garças pertencem a outro grupo de aves.
 
 #### 82/148 · `wolf` · day 82 (24 Dec 2026), 230 (21 May 2027), 378 (16 Oct 2027), 526 (12 Mar 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
@@ -334,7 +334,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 
 #### 83/148 · `tuna` · day 83 (25 Dec 2026), 231 (22 May 2027), 379 (17 Oct 2027), 527 (13 Mar 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
-- `p.long-lost-cousin.tuna.fact` — Atuns e cavalos-marinhos não se parecem em nada, mas pertencem ao mesmo grupo de peixes ósseos. Os salmões ficam em outro ramo, e as enguias em um ramo mais antigo.
+- `p.long-lost-cousin.tuna.fact` — Atuns e cavalos-marinhos não se parecem em nada, mas pertencem ao mesmo grupo de peixes ósseos. Os salmões ficam em outro ramo, e as enguias, em um ramo mais antigo.
 
 #### 84/148 · `platypus` · day 84 (26 Dec 2026), 232 (23 May 2027), 380 (18 Oct 2027), 528 (14 Mar 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
@@ -346,11 +346,11 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 
 #### 86/148 · `manatee` · day 86 (28 Dec 2026), 234 (25 May 2027), 382 (20 Oct 2027), 530 (16 Mar 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
-- `p.long-lost-cousin.manatee.fact` — Os peixes-boi fazem parte dos Afrotheria, um grupo de mamíferos que também inclui o porco-formigueiro e os elefantes. As morsas e os golfinhos pertencem a outro grupo, e as vacas-marinhas ficaram parecidas com eles por conta própria.
+- `p.long-lost-cousin.manatee.fact` — Os peixes-boi fazem parte dos afrotérios, um grupo de mamíferos que também inclui o porco-formigueiro e os elefantes. As morsas e os golfinhos pertencem a outro grupo, e as vacas-marinhas ficaram parecidas com eles por conta própria.
 
 #### 87/148 · `housefly` · day 87 (29 Dec 2026), 235 (26 May 2027), 383 (21 Oct 2027), 531 (17 Mar 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
-- `p.long-lost-cousin.housefly.fact` — As moscas, as borboletas e as abelhas passam por uma pupa, e as abelhas foram as primeiras a se separar. A libélula não é uma mosca e não tem fase de pupa.
+- `p.long-lost-cousin.housefly.fact` — As moscas, as borboletas e as abelhas passam pela fase de pupa, e as abelhas foram as primeiras a se separar. A libélula não é uma mosca e não tem essa fase.
 
 #### 88/148 · `lobster` · day 88 (30 Dec 2026), 236 (27 May 2027), 384 (22 Oct 2027), 532 (18 Mar 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
@@ -370,7 +370,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 
 #### 92/148 · `mastodon` · day 92 (3 Jan 2027), 240 (31 May 2027), 388 (26 Oct 2027), 536 (22 Mar 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
-- `p.long-lost-cousin.mastodon.fact` — Mastodontes e mamutes eram parentes dos elefantes. Os híraxes são pequenos primos africanos dos elefantes. Os rinocerontes só parecem parentes.
+- `p.long-lost-cousin.mastodon.fact` — Mastodontes e mamutes eram parentes dos elefantes. Os hírax são pequenos primos africanos dos elefantes. Os rinocerontes só parecem parentes.
 
 #### 93/148 · `great_white` · day 93 (4 Jan 2027), 241 (1 Jun 2027), 389 (27 Oct 2027), 537 (23 Mar 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
@@ -398,7 +398,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 
 #### 99/148 · `moth` · day 99 (10 Jan 2027), 247 (7 Jun 2027), 395 (2 Nov 2027), 543 (29 Mar 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
-- `p.long-lost-cousin.moth.fact` — Mariposas e borboletas pertencem à mesma ordem de insetos. As moscas também se desenvolvem passando por uma pupa. As libélulas são um ramo mais antigo.
+- `p.long-lost-cousin.moth.fact` — Mariposas e borboletas pertencem à mesma ordem de insetos. As moscas também passam pela fase de pupa quando crescem. As libélulas são um ramo mais antigo.
 
 #### 100/148 · `orangutan` · day 100 (11 Jan 2027), 248 (8 Jun 2027), 396 (3 Nov 2027), 544 (30 Mar 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
@@ -438,11 +438,11 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 
 #### 109/148 · `coral` · day 109 (20 Jan 2027), 257 (17 Jun 2027), 405 (12 Nov 2027), 553 (8 Apr 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
-- `p.long-lost-cousin.coral.fact` — Corais e águas-vivas são cnidários. Os animais como nós são os parentes mais próximos deles em seguida. As esponjas se separaram antes dos dois.
+- `p.long-lost-cousin.coral.fact` — Corais e águas-vivas são cnidários. Fora do próprio grupo, os parentes mais próximos deles são os animais como nós. As esponjas se separaram antes dos dois.
 
 #### 110/148 · `hedgehog` · day 110 (21 Jan 2027), 258 (18 Jun 2027), 406 (13 Nov 2027), 554 (9 Apr 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
-- `p.long-lost-cousin.hedgehog.fact` — Os ouriços e os musaranhos formam um grupo natural, junto com as toupeiras. Os porcos-espinhos só têm os espinhos em comum: são roedores. As equidnas são mamíferos que botam ovos.
+- `p.long-lost-cousin.hedgehog.fact` — Os ouriços-europeus e os musaranhos formam um grupo natural, junto com as toupeiras. Os porcos-espinhos só têm os espinhos em comum: são roedores. As equidnas são mamíferos que botam ovos.
 
 #### 111/148 · `grasshopper` · day 111 (22 Jan 2027), 259 (19 Jun 2027), 407 (14 Nov 2027), 555 (10 Apr 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
@@ -474,7 +474,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 
 #### 118/148 · `elephant_bird` · day 118 (29 Jan 2027), 266 (26 Jun 2027), 414 (21 Nov 2027), 562 (17 Apr 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
-- `p.long-lost-cousin.elephant_bird.fact` — A gigantesca ave-elefante era a mais próxima do pequeno kiwi. O avestruz se separou antes. As galinhas pertencem a outro ramo das aves.
+- `p.long-lost-cousin.elephant_bird.fact` — O parente mais próximo da gigantesca ave-elefante era o pequeno kiwi. O avestruz se separou antes. As galinhas pertencem a outro ramo das aves.
 
 #### 119/148 · `rabbit` · day 119 (30 Jan 2027), 267 (27 Jun 2027), 415 (22 Nov 2027), 563 (18 Apr 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
@@ -490,7 +490,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 
 #### 122/148 · `walrus` · day 122 (2 Feb 2027), 270 (30 Jun 2027), 418 (25 Nov 2027), 566 (21 Apr 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
-- `p.long-lost-cousin.walrus.fact` — A morsa pertence ao grupo das focas e dos leões-marinhos. Os ursos também são carnívoros do lado dos cães, então estão mais perto do que os peixes-boi, que só parecem parentes.
+- `p.long-lost-cousin.walrus.fact` — A morsa pertence ao grupo das focas e dos leões-marinhos. Os ursos também são carnívoros do lado dos cães, então são mais próximos dela do que os peixes-boi, que só parecem parentes.
 
 #### 123/148 · `lamprey` · day 123 (3 Feb 2027), 271 (1 Jul 2027), 419 (26 Nov 2027), 567 (22 Apr 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
@@ -566,7 +566,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 
 #### 141/148 · `ladybird` · day 141 (21 Feb 2027), 289 (19 Jul 2027), 437 (14 Dec 2027), 585 (10 May 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
-- `p.long-lost-cousin.ladybird.fact` — As joaninhas são besouros. Besouros e borboletas passam por uma pupa quando crescem; as baratas, não. Os carrapatos nem são insetos.
+- `p.long-lost-cousin.ladybird.fact` — As joaninhas são besouros. Besouros e borboletas passam pela fase de pupa quando crescem; as baratas, não. Os carrapatos nem são insetos.
 
 #### 142/148 · `rhino` · day 142 (22 Feb 2027), 290 (20 Jul 2027), 438 (15 Dec 2027), 586 (11 May 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
@@ -574,7 +574,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 
 #### 143/148 · `coot` · day 143 (23 Feb 2027), 291 (21 Jul 2027), 439 (16 Dec 2027), 587 (12 May 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
-- `p.long-lost-cousin.coot.fact` — As carquejas e os grous pertencem à mesma ordem de aves. As garças ficam em outro grupo. Os patos estão em um ramo mais antigo.
+- `p.long-lost-cousin.coot.fact` — Os galeirões e os grous pertencem à mesma ordem de aves. As garças ficam em outro grupo. Os patos estão em um ramo mais antigo.
 
 #### 144/148 · `gorilla` · day 144 (24 Feb 2027), 292 (22 Jul 2027), 440 (17 Dec 2027), 588 (13 May 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
@@ -586,11 +586,11 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 
 #### 146/148 · `wasp` · day 146 (26 Feb 2027), 294 (24 Jul 2027), 442 (19 Dec 2027), 590 (15 May 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
-- `p.long-lost-cousin.wasp.fact` — Formigas e vespas pertencem à mesma ordem de insetos, junto com as abelhas. As moscas também passam por uma pupa quando crescem. Os gafanhotos, não.
+- `p.long-lost-cousin.wasp.fact` — Formigas e vespas pertencem à mesma ordem de insetos, junto com as abelhas. As moscas também passam pela fase de pupa quando crescem. Os gafanhotos, não.
 
 #### 147/148 · `flying_squirrel` · day 147 (27 Feb 2027), 295 (25 Jul 2027), 443 (20 Dec 2027), 591 (16 May 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
-- `p.long-lost-cousin.flying_squirrel.fact` — Os esquilos-voadores e os cães-da-pradaria são ambos da família dos esquilos. Os camundongos também são roedores. O petauro-do-açúcar só se parece com eles: é um marsupial.
+- `p.long-lost-cousin.flying_squirrel.fact` — Os esquilos-voadores e os cães-da-pradaria são ambos da família dos esquilos. Os camundongos também são roedores. O petauro-do-açúcar só se parece com os esquilos-voadores: é um marsupial.
 
 #### 148/148 · `emu` · day 148 (28 Feb 2027), 296 (26 Jul 2027), 444 (21 Dec 2027), 592 (17 May 2028) … · every 148 days · pt batch 2 (29 Oct 2026)
 
@@ -862,9 +862,9 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.long-lost-cousin.thing.porcupine.name` — Porco-espinho
 - `p.long-lost-cousin.thing.porcupine.the` — o porco-espinho
 - `p.long-lost-cousin.thing.porcupine.of` — do porco-espinho
-- `p.long-lost-cousin.thing.hedgehog.name` — Ouriço
-- `p.long-lost-cousin.thing.hedgehog.the` — o ouriço
-- `p.long-lost-cousin.thing.hedgehog.of` — do ouriço
+- `p.long-lost-cousin.thing.hedgehog.name` — Ouriço-europeu
+- `p.long-lost-cousin.thing.hedgehog.the` — o ouriço-europeu
+- `p.long-lost-cousin.thing.hedgehog.of` — do ouriço-europeu
 - `p.long-lost-cousin.thing.guinea_pig.name` — Porquinho-da-índia
 - `p.long-lost-cousin.thing.guinea_pig.the` — o porquinho-da-índia
 - `p.long-lost-cousin.thing.guinea_pig.of` — do porquinho-da-índia
@@ -1042,9 +1042,9 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.long-lost-cousin.thing.salmon.name` — Salmão
 - `p.long-lost-cousin.thing.salmon.the` — o salmão
 - `p.long-lost-cousin.thing.salmon.of` — do salmão
-- `p.long-lost-cousin.thing.coot.name` — Carqueja
-- `p.long-lost-cousin.thing.coot.the` — a carqueja
-- `p.long-lost-cousin.thing.coot.of` — da carqueja
+- `p.long-lost-cousin.thing.coot.name` — Galeirão
+- `p.long-lost-cousin.thing.coot.the` — o galeirão
+- `p.long-lost-cousin.thing.coot.of` — do galeirão
 - `p.long-lost-cousin.thing.salamander.name` — Salamandra
 - `p.long-lost-cousin.thing.salamander.the` — a salamandra
 - `p.long-lost-cousin.thing.salamander.of` — da salamandra
@@ -1090,9 +1090,9 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.long-lost-cousin.thing.manatee.name` — Peixe-boi
 - `p.long-lost-cousin.thing.manatee.the` — o peixe-boi
 - `p.long-lost-cousin.thing.manatee.of` — do peixe-boi
-- `p.long-lost-cousin.thing.pterodactyl.name` — Pterodáctilo
-- `p.long-lost-cousin.thing.pterodactyl.the` — o pterodáctilo
-- `p.long-lost-cousin.thing.pterodactyl.of` — do pterodáctilo
+- `p.long-lost-cousin.thing.pterodactyl.name` — Pterodátilo
+- `p.long-lost-cousin.thing.pterodactyl.the` — o pterodátilo
+- `p.long-lost-cousin.thing.pterodactyl.of` — do pterodátilo
 - `p.long-lost-cousin.thing.leech.name` — Sanguessuga
 - `p.long-lost-cousin.thing.leech.the` — a sanguessuga
 - `p.long-lost-cousin.thing.leech.of` — da sanguessuga

@@ -24,7 +24,7 @@
   {"id": "aq012", "stem": "o24_longer_asleep", "opts": ["Gorilla", "Frigatebird"], "a": 0, "x": null, "src": "out-of-24:gorilla-sleep"},
   {"id": "aq013", "stem": "came_first", "opts": ["The Battle of Hastings", "Constantinople falls to the Ottomans"], "a": 0, "x": null, "src": "years-apart:hastings"},
   {"id": "aq014", "stem": "o24_longer_asleep", "opts": ["Little brown bat", "Guinea pig"], "a": 0, "x": null, "src": "out-of-24:bat-sleep"},
-  {"id": "aq015", "stem": "came_first", "opts": ["The first recorded Olympic Games", "The double helix of DNA is published"], "a": 0, "x": null, "src": "years-apart:olympia"},
+  {"id": "aq015", "stem": "came_first", "opts": ["The first recorded Olympic Games", "DNA's double helix is revealed"], "a": 0, "x": null, "src": "years-apart:olympia"},
   {"id": "aq016", "stem": "came_first", "opts": ["The Colosseum opens", "Vasco da Gama reaches India by sea"], "a": 0, "x": null, "src": "years-apart:colosseum"},
   {"id": "aq017", "stem": "o24_longer_asleep", "opts": ["Hedgehog", "Frigatebird"], "a": 0, "x": null, "src": "out-of-24:hedgehog-sleep"},
   {"id": "aq018", "stem": "beat_faster", "opts": ["Newborn baby", "Giant octopus"], "a": 0, "x": null, "src": "every-beat:newborn"},
@@ -89,7 +89,7 @@
   {"id": "aq077", "stem": "o24_longer_asleep", "opts": ["Sloth", "Donkey"], "a": 0, "x": null, "src": "out-of-24:sloth-captive-sleep"},
   {"id": "aq078", "stem": "came_first", "opts": ["The first recorded Olympic Games", "The Rosetta Stone is found"], "a": 0, "x": null, "src": "years-apart:olympia"},
   {"id": "aq079", "stem": "came_first", "opts": ["Rome's last western emperor is deposed", "The storming of the Bastille"], "a": 0, "x": null, "src": "years-apart:rome-falls"},
-  {"id": "aq080", "stem": "came_first", "opts": ["Julius Caesar is assassinated", "The double helix of DNA is published"], "a": 0, "x": null, "src": "years-apart:caesar"},
+  {"id": "aq080", "stem": "came_first", "opts": ["Julius Caesar is assassinated", "DNA's double helix is revealed"], "a": 0, "x": null, "src": "years-apart:caesar"},
   {"id": "aq081", "stem": "beat_faster", "opts": ["Hedgehog", "Giant octopus"], "a": 0, "x": null, "src": "every-beat:hedgehog-awake"},
   {"id": "aq082", "stem": "beat_faster", "opts": ["Dolphin", "Grey seal"], "a": 0, "x": null, "src": "every-beat:dolphin-dive"},
   {"id": "aq083", "stem": "came_first", "opts": ["Constantinople falls to the Ottomans", "Bell is granted the telephone patent"], "a": 0, "x": null, "src": "years-apart:constantinople"},
@@ -188,7 +188,7 @@
   {"id": "aq176", "stem": "beat_faster", "opts": ["Cat", "Elephant"], "a": 0, "x": null, "src": "every-beat:cat-rest"},
   {"id": "aq177", "stem": "came_first", "opts": ["Temüjin becomes Genghis Khan", "The Berlin Wall falls"], "a": 0, "x": null, "src": "years-apart:genghis"},
   {"id": "aq178", "stem": "came_first", "opts": ["Rome's last western emperor is deposed", "The East India Company gets its charter"], "a": 0, "x": null, "src": "years-apart:rome-falls"},
-  {"id": "aq179", "stem": "came_first", "opts": ["Constantinople falls to the Ottomans", "The double helix of DNA is published"], "a": 0, "x": null, "src": "years-apart:constantinople"},
+  {"id": "aq179", "stem": "came_first", "opts": ["Constantinople falls to the Ottomans", "DNA's double helix is revealed"], "a": 0, "x": null, "src": "years-apart:constantinople"},
   {"id": "aq180", "stem": "beat_faster", "opts": ["Chick", "Burmese python"], "a": 0, "x": null, "src": "every-beat:chick-rest"}
  ]
 }

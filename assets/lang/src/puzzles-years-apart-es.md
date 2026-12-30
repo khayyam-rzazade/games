@@ -430,7 +430,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.years-apart.event.declaration.t` — La Declaración de Independencia de Estados Unidos
 - `p.years-apart.event.declaration.y` — 1776
 - `p.years-apart.event.declaration.stamp` — Independencia declarada
-- `p.years-apart.event.penny-black.t` — Sale a la venta el primer sello adhesivo del mundo
+- `p.years-apart.event.penny-black.t` — Sale a la venta el primer sello postal adhesivo del mundo
 - `p.years-apart.event.penny-black.y` — 1840
 - `p.years-apart.event.penny-black.stamp` — El Penny Black
 - `p.years-apart.event.fire-london.t` — El Gran Incendio de Londres
@@ -472,9 +472,9 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.years-apart.event.meiji.t` — El emperador de Japón recupera el poder
 - `p.years-apart.event.meiji.y` — 1868
 - `p.years-apart.event.meiji.stamp` — Restauración Meiji
-- `p.years-apart.event.railway.t` — Se inaugura el primer ferrocarril público de pasajeros
+- `p.years-apart.event.railway.t` — Se inaugura el primer ferrocarril público de vapor
 - `p.years-apart.event.railway.y` — 1825
-- `p.years-apart.event.railway.stamp` — Primer ferrocarril
+- `p.years-apart.event.railway.stamp` — Ferrocarril de vapor
 - `p.years-apart.event.rome-falls.t` — Es depuesto el último emperador romano de Occidente
 - `p.years-apart.event.rome-falls.y` — 476 d. C.
 - `p.years-apart.event.rome-falls.stamp` — Último emperador de Roma
@@ -502,7 +502,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.years-apart.event.cortes.t` — Cortés entra en la capital azteca
 - `p.years-apart.event.cortes.y` — 1519
 - `p.years-apart.event.cortes.stamp` — Cortés en Tenochtitlan
-- `p.years-apart.event.genghis.t` — Temüjin se convierte en Gengis Kan
+- `p.years-apart.event.genghis.t` — Temuyín se convierte en Gengis Kan
 - `p.years-apart.event.genghis.y` — 1206
 - `p.years-apart.event.genghis.stamp` — Gengis Kan
 - `p.years-apart.event.copernicus.t` — Copérnico publica su modelo del universo
@@ -523,7 +523,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 - `p.years-apart.event.world-cup.t` — Arranca el primer Mundial de fútbol
 - `p.years-apart.event.world-cup.y` — 1930
 - `p.years-apart.event.world-cup.stamp` — Primer Mundial
-- `p.years-apart.event.first-fleet.t` — La Primera Flota llega a Sydney Cove
+- `p.years-apart.event.first-fleet.t` — La Primera Flota llega a la cala de Sídney
 - `p.years-apart.event.first-fleet.y` — 1788
 - `p.years-apart.event.first-fleet.stamp` — La Primera Flota
 - `p.years-apart.event.india.t` — India se independiza

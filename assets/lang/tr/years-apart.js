@@ -414,7 +414,7 @@ window.LG_PUZZLES["years-apart.events"] = {
   "stamp": "Sezar'ın son günü"
  },
  "pompeii": {
-  "t": "Vezüv Pompei'yi gömüyor",
+  "t": "Vezüv Pompei'yi küllere gömüyor",
   "y": "MS 79",
   "stamp": "Pompei gömülüyor"
  },
@@ -424,7 +424,7 @@ window.LG_PUZZLES["years-apart.events"] = {
   "stamp": "Duvar yıkılıyor"
  },
  "google": {
-  "t": "Google şirket haline geliyor",
+  "t": "Google şirket hâline geliyor",
   "y": "1998",
   "stamp": "Google"
  },
@@ -436,7 +436,7 @@ window.LG_PUZZLES["years-apart.events"] = {
  "titanic": {
   "t": "Titanik batıyor",
   "y": "1912",
-  "stamp": "Titanik"
+  "stamp": "Titanik batıyor"
  },
  "waterloo": {
   "t": "Waterloo Savaşı",
@@ -461,7 +461,7 @@ window.LG_PUZZLES["years-apart.events"] = {
  "nintendo": {
   "t": "Nintendo iskambil kâğıdı yapmak için kuruluyor",
   "y": "1889",
-  "stamp": "Nintendo başlıyor"
+  "stamp": "Nintendo kuruluyor"
  },
  "gagarin": {
   "t": "Gagarin uzaya çıkan ilk insan oluyor",
@@ -494,7 +494,7 @@ window.LG_PUZZLES["years-apart.events"] = {
   "stamp": "Büyük Londra Yangını"
  },
  "bastille": {
-  "t": "Bastille'in basılması",
+  "t": "Bastille Baskını",
   "y": "1789",
   "stamp": "Bastille"
  },
@@ -554,9 +554,9 @@ window.LG_PUZZLES["years-apart.events"] = {
   "stamp": "Meiji Restorasyonu"
  },
  "railway": {
-  "t": "İlk halka açık yolcu demiryolu açılıyor",
+  "t": "Halka açık ilk buharlı demiryolu açılıyor",
   "y": "1825",
-  "stamp": "İlk demiryolu"
+  "stamp": "Buharlı demiryolu"
  },
  "rome-falls": {
   "t": "Batı Roma'nın son imparatoru tahttan indiriliyor",
@@ -596,7 +596,7 @@ window.LG_PUZZLES["years-apart.events"] = {
  "gama": {
   "t": "Vasco da Gama denizden Hindistan'a ulaşıyor",
   "y": "1498",
-  "stamp": "Gama Hindistan'da"
+  "stamp": "Da Gama Hindistan'da"
  },
  "cortes": {
   "t": "Cortés Aztek başkentine giriyor",
@@ -639,7 +639,7 @@ window.LG_PUZZLES["years-apart.events"] = {
   "stamp": "İlk Dünya Kupası"
  },
  "first-fleet": {
-  "t": "İlk Filo Sydney Koyu'na varıyor",
+  "t": "İlk Filo Sidney Koyu'na varıyor",
   "y": "1788",
   "stamp": "İlk Filo"
  },
@@ -654,7 +654,7 @@ window.LG_PUZZLES["years-apart.events"] = {
   "stamp": "Doğu Hindistan Şirketi"
  },
  "dna": {
-  "t": "DNA'nın çift sarmalı yayımlanıyor",
+  "t": "DNA'nın çift sarmal yapısı yayımlanıyor",
   "y": "1953",
   "stamp": "Çift sarmal"
  },
@@ -664,9 +664,9 @@ window.LG_PUZZLES["years-apart.events"] = {
   "stamp": "Eyfel Kulesi"
  },
  "everest": {
-  "t": "Hillary ve Tenzing Everest'in tepesine ulaşıyor",
+  "t": "Hillary ve Tenzing Everest'in zirvesine ulaşıyor",
   "y": "1953",
-  "stamp": "Everest'in tepesi"
+  "stamp": "Everest'in zirvesi"
  },
  "amundsen": {
   "t": "Amundsen Güney Kutbu'na ulaşıyor",
@@ -674,14 +674,14 @@ window.LG_PUZZLES["years-apart.events"] = {
   "stamp": "Güney Kutbu"
  },
  "opera-house": {
-  "t": "Sydney Opera Binası resmen açılıyor",
+  "t": "Sidney Opera Binası resmen açılıyor",
   "y": "1973",
-  "stamp": "Sydney Opera Binası"
+  "stamp": "Sidney Opera Binası"
  },
  "terracotta": {
-  "t": "Çiftçiler Terracotta Ordusu'nu buluyor",
+  "t": "Çiftçiler Terakota Ordusu'nu buluyor",
   "y": "1974",
-  "stamp": "Terracotta Ordusu"
+  "stamp": "Terakota Ordusu"
  },
  "vikings": {
   "t": "Vikingler Newfoundland'da odun kesiyor",

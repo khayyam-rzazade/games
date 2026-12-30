@@ -316,7 +316,7 @@
       "es": "dolor",
       "pt": "dor",
       "fr": "douleur",
-      "tr": "acı"
+      "tr": "ağrı"
      }
     },
     "decoy": {
@@ -430,7 +430,7 @@
      "it": {
       "en": "driving licence",
       "it": "patente",
-      "es": "carné de conducir",
+      "es": "licencia de conducir",
       "pt": "carteira de motorista",
       "fr": "permis de conduire",
       "tr": "ehliyet"
@@ -855,7 +855,7 @@
       "it": "ammaccatura",
       "es": "abolladura",
       "pt": "amassado",
-      "fr": "enfoncement",
+      "fr": "creux",
       "tr": "göçük"
      }
     },
@@ -968,7 +968,7 @@
     },
     "meaning": {
      "it": {
-      "en": "corn",
+      "en": "maize",
       "it": "mais",
       "es": "maíz",
       "pt": "milho",
@@ -1265,7 +1265,7 @@
      "fr": {
       "en": "trainers",
       "it": "scarpe da ginnastica",
-      "es": "zapatillas",
+      "es": "zapatillas deportivas",
       "pt": "tênis",
       "fr": "baskets",
       "tr": "spor ayakkabı"
@@ -1432,7 +1432,7 @@
       "it": "parente",
       "es": "pariente",
       "pt": "parente",
-      "fr": "proche",
+      "fr": "membre de la famille",
       "tr": "akraba"
      },
      "en": {
@@ -1440,7 +1440,7 @@
       "it": "genitore",
       "es": "padre o madre",
       "pt": "pai ou mãe",
-      "fr": "parent",
+      "fr": "père ou mère",
       "tr": "ebeveyn"
      }
     },
@@ -1526,7 +1526,7 @@
       "es": "principal",
       "pt": "principal",
       "fr": "principal",
-      "tr": "ana"
+      "tr": "başlıca"
      }
     },
     "decoy": {
@@ -1639,8 +1639,8 @@
     "meaning": {
      "pt": {
       "en": "annoying",
-      "it": "noioso",
-      "es": "pesado",
+      "it": "fastidioso",
+      "es": "fastidioso",
       "pt": "chato",
       "fr": "énervant",
       "tr": "sinir bozucu"
@@ -1933,7 +1933,7 @@
       "es": "sapo",
       "pt": "sapo",
       "fr": "crapaud",
-      "tr": "kurbağa"
+      "tr": "kara kurbağası"
      },
      "fr": {
       "en": "fir tree",
@@ -2063,7 +2063,7 @@
      "en": {
       "en": "fishing net",
       "it": "rete",
-      "es": "red",
+      "es": "red de pesca",
       "pt": "rede",
       "fr": "filet",
       "tr": "ağ"
@@ -2103,7 +2103,7 @@
      "en": {
       "en": "ape",
       "it": "scimmia",
-      "es": "mono",
+      "es": "simio",
       "pt": "macaco",
       "fr": "singe",
       "tr": "maymun"
@@ -2345,7 +2345,7 @@
      "fr": {
       "en": "internship",
       "it": "tirocinio",
-      "es": "prácticas",
+      "es": "prácticas laborales",
       "pt": "estágio",
       "fr": "stage",
       "tr": "staj"
@@ -2728,7 +2728,7 @@
      "pt": {
       "en": "eraser",
       "it": "gomma",
-      "es": "goma",
+      "es": "goma de borrar",
       "pt": "borracha",
       "fr": "gomme",
       "tr": "silgi"
@@ -3268,7 +3268,7 @@
       "es": "papel",
       "pt": "papel",
       "fr": "papier",
-      "tr": "kağıt"
+      "tr": "kâğıt"
      },
      "es": {
       "en": "letter",
@@ -3280,7 +3280,7 @@
      }
     },
     "decoy": {
-     "en": "shopping cart",
+     "en": "cart",
      "it": "carrello",
      "es": "carrito",
      "pt": "carrinho",
@@ -3407,7 +3407,7 @@
     "decoy": {
      "en": "visa",
      "it": "visto",
-     "es": "visado",
+     "es": "visa",
      "pt": "visto",
      "fr": "visa",
      "tr": "vize"
@@ -3487,7 +3487,7 @@
     "decoy": {
      "en": "lullaby",
      "it": "ninna nanna",
-     "es": "nana",
+     "es": "canción de cuna",
      "pt": "canção de ninar",
      "fr": "berceuse",
      "tr": "ninni"
@@ -3643,7 +3643,7 @@
       "es": "manga",
       "pt": "manga",
       "fr": "manche",
-      "tr": "kol"
+      "tr": "giysi kolu"
      },
      "es": {
       "en": "stain",
@@ -3845,7 +3845,7 @@
      "fr": {
       "en": "jumper",
       "it": "maglione",
-      "es": "jersey",
+      "es": "suéter",
       "pt": "suéter",
       "fr": "pull",
       "tr": "kazak"
@@ -3853,7 +3853,7 @@
      "en": {
       "en": "to pull",
       "it": "tirare",
-      "es": "tirar de",
+      "es": "jalar o tirar de",
       "pt": "puxar",
       "fr": "tirer",
       "tr": "çekmek"
@@ -4140,7 +4140,7 @@
      "pt": {
       "en": "lipstick",
       "it": "rossetto",
-      "es": "labial",
+      "es": "lápiz labial",
       "pt": "batom",
       "fr": "rouge à lèvres",
       "tr": "ruj"
@@ -4398,7 +4398,7 @@
      "it": {
       "en": "blade",
       "it": "lama",
-      "es": "hoja",
+      "es": "cuchilla",
       "pt": "lâmina",
       "fr": "lame",
       "tr": "bıçak ağzı"
@@ -4470,7 +4470,7 @@
      "pt": {
       "en": "cake",
       "it": "torta",
-      "es": "tarta",
+      "es": "pastel",
       "pt": "bolo",
       "fr": "gâteau",
       "tr": "pasta"
@@ -4478,10 +4478,10 @@
      "fr": {
       "en": "bowl",
       "it": "ciotola",
-      "es": "cuenco",
+      "es": "tazón",
       "pt": "tigela",
       "fr": "bol",
-      "tr": "kase"
+      "tr": "kâse"
      }
     },
     "decoy": {
@@ -4562,7 +4562,7 @@
      },
      "en": {
       "en": "kale",
-      "it": "cavolo nero",
+      "it": "cavolo riccio",
       "es": "col rizada",
       "pt": "couve",
       "fr": "chou frisé",
@@ -4763,12 +4763,12 @@
     },
     "meaning": {
      "fr": {
-      "en": "braid",
+      "en": "plait",
       "it": "treccia",
       "es": "trenza",
       "pt": "trança",
       "fr": "natte",
-      "tr": "örgü"
+      "tr": "saç örgüsü"
      },
      "es": {
       "en": "cream",
@@ -4938,7 +4938,7 @@
      "pt": {
       "en": "pasture",
       "it": "pascolo",
-      "es": "pasto",
+      "es": "pastizal",
       "pt": "pasto",
       "fr": "pâturage",
       "tr": "otlak"
@@ -5390,7 +5390,7 @@
      "pt": {
       "en": "kite",
       "it": "aquilone",
-      "es": "cometa",
+      "es": "cometa de papel",
       "pt": "pipa",
       "fr": "cerf-volant",
       "tr": "uçurtma"
@@ -5651,7 +5651,7 @@
       "es": "hasta",
       "pt": "até",
       "fr": "jusqu'à",
-      "tr": "kadar"
+      "tr": "-e kadar"
      }
     },
     "decoy": {
@@ -5682,7 +5682,7 @@
       "it": "cena",
       "es": "cena",
       "pt": "jantar",
-      "fr": "dîner",
+      "fr": "repas du soir",
       "tr": "akşam yemeği"
      },
      "pt": {
@@ -5806,7 +5806,7 @@
       "en": "breakdown",
       "it": "guasto",
       "es": "avería",
-      "pt": "pane",
+      "pt": "enguiço",
       "fr": "panne",
       "tr": "arıza"
      },
@@ -5855,7 +5855,7 @@
       "it": "pranzo",
       "es": "almuerzo",
       "pt": "almoço",
-      "fr": "déjeuner",
+      "fr": "repas de midi",
       "tr": "öğle yemeği"
      }
     },
@@ -6148,7 +6148,7 @@
      "it": {
       "en": "alleged",
       "it": "presunto",
-      "es": "presunto",
+      "es": "supuesto",
       "pt": "suposto",
       "fr": "présumé",
       "tr": "iddia edilen"
@@ -6220,7 +6220,7 @@
      "tr": {
       "en": "cake",
       "it": "torta",
-      "es": "tarta",
+      "es": "pastel",
       "pt": "bolo",
       "fr": "gâteau",
       "tr": "pasta"
@@ -6268,7 +6268,7 @@
       "es": "viento",
       "pt": "vento",
       "fr": "vent",
-      "tr": "rüzgar"
+      "tr": "rüzgâr"
      },
      "en": {
       "en": "vent",
@@ -6430,7 +6430,7 @@
      "tr": {
       "en": "bowl",
       "it": "ciotola",
-      "es": "cuenco",
+      "es": "tazón",
       "pt": "tigela",
       "fr": "bol",
       "tr": "tas"
@@ -6901,7 +6901,7 @@
       "es": "abrigo",
       "pt": "casaco",
       "fr": "manteau",
-      "tr": "mont"
+      "tr": "palto"
      }
     },
     "decoy": {
@@ -7430,7 +7430,7 @@
      "fr": {
       "en": "cake",
       "it": "torta",
-      "es": "tarta",
+      "es": "pastel",
       "pt": "bolo",
       "fr": "gâteau",
       "tr": "pasta"

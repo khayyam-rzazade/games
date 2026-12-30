@@ -36,7 +36,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1963-sweden.choice2` — Mudar para a direita mesmo assim
 - `p.your-call.1963-sweden.choice3` — Fazer um segundo referendo
 - `p.your-call.1963-sweden.short` — Erlander
-- `p.your-call.1963-sweden.did` — Erlander propôs a mudança, e o parlamento concordou. Em 3 de setembro de 1967, às 4 h 50 da manhã, todos os carros pararam e trocaram de lado.
+- `p.your-call.1963-sweden.did` — Erlander propôs a mudança, e o parlamento concordou. Em 3 de setembro de 1967, às 4h50 da manhã, todos os carros pararam e trocaram de lado.
 - `p.your-call.1963-sweden.next` — A mudança correu bem, e os acidentes diminuíram por um tempo. Depois, a maioria dos suecos disse que a troca tinha sido uma boa ideia.
 - `p.your-call.1963-sweden.stamp` — A Suécia passa a dirigir pela direita
 
@@ -46,7 +46,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1918-brest-litovsk.pov` — O seu novo governo prometeu acabar com a guerra. O inimigo oferece a paz, mas só se você abrir mão de enormes territórios. O seu próprio partido está dividido. Você é o líder da Rússia Soviética.
 - `p.your-call.1918-brest-litovsk.choice1` — Assinar a paz, por mais dura que seja
 - `p.your-call.1918-brest-litovsk.choice2` — Parar de lutar, mas não assinar nada
-- `p.your-call.1918-brest-litovsk.choice3` — Continuar lutando, em guerra revolucionária
+- `p.your-call.1918-brest-litovsk.choice3` — Continuar lutando em uma guerra revolucionária
 - `p.your-call.1918-brest-litovsk.short` — Lênin
 - `p.your-call.1918-brest-litovsk.did` — Lênin defendeu a assinatura. O partido tentou primeiro parar de lutar sem assinar, os alemães voltaram a avançar, e a Rússia assinou em 3 de março de 1918.
 - `p.your-call.1918-brest-litovsk.next` — A Rússia perdeu a Ucrânia, os seus territórios poloneses e bálticos e a Finlândia. O tratado foi anulado em 11 de novembro de 1918, quando a Alemanha perdeu a guerra.
@@ -61,7 +61,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1936-abdication.choice3` — Abdicar do trono e casar com ela
 - `p.your-call.1936-abdication.short` — Eduardo
 - `p.your-call.1936-abdication.did` — Eduardo assinou a abdicação em 10 de dezembro de 1936. O irmão mais novo dele subiu ao trono como o rei Jorge VI.
-- `p.your-call.1936-abdication.next` — O reinado dele durou 327 dias. Ele recebeu o título de duque de Windsor e se casou com Wallis Simpson, na França, em 3 de junho de 1937.
+- `p.your-call.1936-abdication.next` — O reinado dele durou menos de onze meses. Ele recebeu o título de duque de Windsor e se casou com Wallis Simpson, na França, em 3 de junho de 1937.
 - `p.your-call.1936-abdication.stamp` — Eduardo VIII abdica do trono
 
 #### 6/90 · `1803-louisiana` · day 6 (8 Oct 2026), 96 (6 Jan 2027), 186 (6 Apr 2027), 276 (5 Jul 2027) … · every 90 days · pt batch 2 (29 Oct 2026)
@@ -72,8 +72,8 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1803-louisiana.choice2` — Vender só Nova Orleans
 - `p.your-call.1803-louisiana.choice3` — Vender toda a Louisiana
 - `p.your-call.1803-louisiana.short` — Napoleão
-- `p.your-call.1803-louisiana.did` — Napoleão ofereceu aos enviados, surpresos, toda a Louisiana por 15 milhões de dólares. O tratado foi assinado em 30 de abril de 1803.
-- `p.your-call.1803-louisiana.next` — Os Estados Unidos ganharam 828.000 milhas quadradas e quase dobraram de tamanho. Os enviados só estavam autorizados a gastar até 10 milhões de dólares, e por uma área bem menor.
+- `p.your-call.1803-louisiana.did` — Napoleão ofereceu aos enviados, surpresos, toda a Louisiana, e o negócio foi fechado por 15 milhões de dólares. O tratado foi assinado em 30 de abril de 1803.
+- `p.your-call.1803-louisiana.next` — Os Estados Unidos ganharam 2,1 milhões de km² e quase dobraram de tamanho. Os enviados só estavam autorizados a gastar até 10 milhões de dólares, e por uma área bem menor.
 - `p.your-call.1803-louisiana.stamp` — Napoleão vende a Louisiana
 
 #### 7/90 · `1443-hangul` · day 7 (9 Oct 2026), 97 (7 Jan 2027), 187 (7 Apr 2027), 277 (6 Jul 2027) … · every 90 days · pt batch 2 (29 Oct 2026)
@@ -91,7 +91,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 8/90 · `1975-emergency` · day 8 (10 Oct 2026), 98 (8 Jan 2027), 188 (8 Apr 2027), 278 (7 Jul 2027) … · every 90 days · pt batch 2 (29 Oct 2026)
 
 - `p.your-call.1975-emergency.place` — Nova Délhi
-- `p.your-call.1975-emergency.pov` — Um tribunal decidiu que você violou as regras eleitorais e cancelou a sua vaga no parlamento. Líderes da oposição estão reunindo multidões enormes contra você. Você é o primeiro-ministro da Índia.
+- `p.your-call.1975-emergency.pov` — Um tribunal considerou você culpada de violar as regras eleitorais e cassou o seu mandato no parlamento. Líderes da oposição estão reunindo multidões enormes contra você. Você é a primeira-ministra da Índia.
 - `p.your-call.1975-emergency.choice1` — Renunciar
 - `p.your-call.1975-emergency.choice2` — Continuar no cargo e recorrer da decisão
 - `p.your-call.1975-emergency.choice3` — Declarar estado de emergência
@@ -106,7 +106,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1996-gun-laws.pov` — Um atirador matou 35 pessoas em um ponto turístico da Tasmânia. Cada estado tem as suas próprias leis sobre armas, e grupos a favor das armas são contra regras mais duras. Você é o primeiro-ministro da Austrália.
 - `p.your-call.1996-gun-laws.choice1` — Deixar as leis sobre armas a cargo dos estados
 - `p.your-call.1996-gun-laws.choice2` — Proibir em todo o país as armas de tiro rápido
-- `p.your-call.1996-gun-laws.choice3` — Endurecer as licenças, mas sem proibir armas
+- `p.your-call.1996-gun-laws.choice3` — Dificultar as licenças, mas sem proibir armas
 - `p.your-call.1996-gun-laws.short` — Howard
 - `p.your-call.1996-gun-laws.did` — Howard conseguiu que todos os estados e territórios concordassem em proibir as armas automáticas e semiautomáticas. O acordo foi fechado em 10 de maio de 1996, 12 dias depois do massacre.
 - `p.your-call.1996-gun-laws.next` — Na recompra que veio em seguida, mais de 650.000 armas foram entregues. A proibição passou mesmo com os governos estaduais conservadores contra.
@@ -115,13 +115,13 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 10/90 · `1948-costa-rica-army` · day 10 (12 Oct 2026), 100 (10 Jan 2027), 190 (10 Apr 2027), 280 (9 Jul 2027) … · every 90 days · pt batch 2 (29 Oct 2026)
 
 - `p.your-call.1948-costa-rica-army.place` — San José
-- `p.your-call.1948-costa-rica-army.pov` — Você liderou uma revolta e venceu uma guerra civil de dois meses. Agora chefia a junta que governa o país e precisa decidir o que fazer com o exército. Você é o líder da Costa Rica.
+- `p.your-call.1948-costa-rica-army.pov` — Você liderou uma revolta e venceu uma guerra civil de seis semanas. Agora chefia a junta que governa o país e precisa decidir o que fazer com o exército. Você é o líder da Costa Rica.
 - `p.your-call.1948-costa-rica-army.choice1` — Abolir o exército
 - `p.your-call.1948-costa-rica-army.choice2` — Manter o exército sob oficiais leais
 - `p.your-call.1948-costa-rica-army.choice3` — Reduzir o exército e cortar o orçamento dele
 - `p.your-call.1948-costa-rica-army.short` — Figueres
 - `p.your-call.1948-costa-rica-army.did` — Em 1º de dezembro de 1948, Figueres aboliu o exército. Em uma cerimônia em San José, ele derrubou simbolicamente uma parede com uma marreta.
-- `p.your-call.1948-costa-rica-army.next` — A proibição foi escrita na Constituição em 1949, o ano em que Figueres passou o poder ao presidente eleito. A Costa Rica continua sem exército permanente.
+- `p.your-call.1948-costa-rica-army.next` — A proibição entrou na Constituição em 1949, o ano em que Figueres passou o poder ao presidente eleito. A Costa Rica continua sem exército permanente.
 - `p.your-call.1948-costa-rica-army.stamp` — A Costa Rica abole o exército
 
 #### 11/90 · `1991-india-reforms` · day 11 (13 Oct 2026), 101 (11 Jan 2027), 191 (11 Apr 2027), 281 (10 Jul 2027) … · every 90 days · pt batch 2 (29 Oct 2026)
@@ -133,7 +133,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1991-india-reforms.choice3` — Suspender o pagamento da dívida externa
 - `p.your-call.1991-india-reforms.short` — Rao
 - `p.your-call.1991-india-reforms.did` — Rao nomeou Manmohan Singh ministro das Finanças. Em julho de 1991, os dois desvalorizaram a rupia duas vezes em três dias e acabaram com o licenciamento industrial em todos os setores, exceto 18.
-- `p.your-call.1991-india-reforms.next` — Singh apresentou o primeiro orçamento dele em 24 de julho de 1991. A economia da Índia, que era de 266 bilhões de dólares em 1991, já passou de 4 trilhões.
+- `p.your-call.1991-india-reforms.next` — Singh apresentou o primeiro orçamento dele em 24 de julho de 1991. A economia da Índia, que era de 266 bilhões de dólares em 1991, já chegou a cerca de 4 trilhões.
 - `p.your-call.1991-india-reforms.stamp` — A Índia abre a economia
 
 #### 12/90 · `1965-singapore` · day 12 (14 Oct 2026), 102 (12 Jan 2027), 192 (12 Apr 2027), 282 (11 Jul 2027) … · every 90 days · pt batch 2 (29 Oct 2026)
@@ -144,7 +144,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1965-singapore.choice2` — Prender o líder da ilha
 - `p.your-call.1965-singapore.choice3` — Oferecer à ilha uma união mais flexível
 - `p.your-call.1965-singapore.short` — Tunku Abdul Rahman
-- `p.your-call.1965-singapore.did` — Tunku Abdul Rahman decidiu que Singapura precisava sair. Em 9 de agosto de 1965, o parlamento votou por 126 a 0 pela separação dela da Malásia.
+- `p.your-call.1965-singapore.did` — Tunku Abdul Rahman decidiu que Singapura precisava sair. Em 9 de agosto de 1965, o parlamento aprovou a separação por 126 a 0.
 - `p.your-call.1965-singapore.next` — Singapura se tornou um país independente no mesmo dia. O líder dela, Lee Kuan Yew, enfrentou a imprensa com os olhos cheios de lágrimas.
 - `p.your-call.1965-singapore.stamp` — Singapura deixa a Malásia
 
@@ -204,20 +204,20 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1992-chewing-gum.choice2` — Multar quem jogar lixo no chão
 - `p.your-call.1992-chewing-gum.choice3` — Fazer uma campanha de conscientização
 - `p.your-call.1992-chewing-gum.short` — Goh
-- `p.your-call.1992-chewing-gum.did` — Em janeiro de 1992, Goh decidiu pela proibição. Vender chiclete passou a ser crime, com multas de até 2.000 dólares de Singapura.
+- `p.your-call.1992-chewing-gum.did` — Em janeiro de 1992, Goh pôs a proibição em vigor. Vender chiclete passou a ser ilegal, com multas de até 2.000 dólares de Singapura.
 - `p.your-call.1992-chewing-gum.next` — A proibição da venda continua em vigor. Desde 2004, há uma exceção para os chicletes de uso odontológico e de nicotina, vendidos por farmacêuticos.
 - `p.your-call.1992-chewing-gum.stamp` — Singapura proíbe o chiclete
 
 #### 18/90 · `1956-suez` · day 18 (20 Oct 2026), 108 (18 Jan 2027), 198 (18 Apr 2027), 288 (17 Jul 2027) … · every 90 days · pt batch 2 (29 Oct 2026)
 
 - `p.your-call.1956-suez.place` — Cairo
-- `p.your-call.1956-suez.pov` — Os Estados Unidos acabaram de retirar o dinheiro prometido para a sua grande represa. Uma companhia britânico-francesa é dona do canal que corta o seu país e o administra. Você é o presidente do Egito.
+- `p.your-call.1956-suez.pov` — Os Estados Unidos acabaram de retirar a oferta de ajudar a pagar a sua grande represa. Uma companhia franco-britânica é dona e administradora do canal que corta o seu país. Você é o presidente do Egito.
 - `p.your-call.1956-suez.choice1` — Pedir o dinheiro à União Soviética
 - `p.your-call.1956-suez.choice2` — Nacionalizar a companhia do canal
 - `p.your-call.1956-suez.choice3` — Construir uma represa menor
 - `p.your-call.1956-suez.short` — Nasser
 - `p.your-call.1956-suez.did` — Em 26 de julho de 1956, Nasser anunciou a nacionalização da Companhia do Canal de Suez. Uma semana antes, os Estados Unidos tinham retirado a ajuda para a represa.
-- `p.your-call.1956-suez.next` — Israel, a Grã-Bretanha e a França invadiram o Egito naquele outono, mas recuaram sob forte pressão. O canal continuou egípcio, e a crise fortaleceu a posição de Nasser.
+- `p.your-call.1956-suez.next` — Meses depois, Israel, a Grã-Bretanha e a França invadiram o Egito, mas recuaram sob forte pressão. O canal continuou egípcio, e a crise fortaleceu a posição de Nasser.
 - `p.your-call.1956-suez.stamp` — Nasser nacionaliza o Canal de Suez
 
 #### 19/90 · `1582-calendar` · day 19 (21 Oct 2026), 109 (19 Jan 2027), 199 (19 Apr 2027), 289 (18 Jul 2027) … · every 90 days · pt batch 2 (29 Oct 2026)
@@ -228,7 +228,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1582-calendar.choice2` — Eliminar os dias bissextos por quarenta anos
 - `p.your-call.1582-calendar.choice3` — Pular dez dias de uma só vez
 - `p.your-call.1582-calendar.short` — Gregório XIII
-- `p.your-call.1582-calendar.did` — Gregório XIII mandou eliminar dez dias de uma vez. Onde o calendário dele foi adotado, a quinta-feira, 4 de outubro de 1582, foi seguida pela sexta-feira, 15 de outubro.
+- `p.your-call.1582-calendar.did` — Gregório XIII mandou eliminar dez dias de uma vez. Nas terras que obedeceram logo, a quinta-feira, 4 de outubro de 1582, foi seguida pela sexta-feira, 15 de outubro.
 - `p.your-call.1582-calendar.next` — Espanha, Portugal, Itália e Polônia fizeram a troca em 1582. A Grã-Bretanha esperou até 1752, a Rússia até 1918 e a Grécia até 1923.
 - `p.your-call.1582-calendar.stamp` — Dez dias somem de outubro
 
@@ -241,18 +241,18 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1980-olympics.choice3` — Deixar os atletas competirem sob a bandeira olímpica
 - `p.your-call.1980-olympics.short` — Carter
 - `p.your-call.1980-olympics.did` — Carter fixou o prazo de 20 de fevereiro de 1980 para a retirada soviética. Quando o prazo terminou, ele anunciou em 21 de março que os Estados Unidos boicotariam os Jogos.
-- `p.your-call.1980-olympics.next` — Mais de 60 países aderiram ao boicote, mas a Grã-Bretanha e a França não. A União Soviética e seus aliados, por sua vez, ficaram de fora dos Jogos de 1984, em Los Angeles.
+- `p.your-call.1980-olympics.next` — Mais de 60 países aderiram ao boicote, mas a Grã-Bretanha e a França não. A União Soviética e a maioria dos seus aliados, por sua vez, ficaram de fora dos Jogos de 1984, em Los Angeles.
 - `p.your-call.1980-olympics.stamp` — O boicote às Olimpíadas de Moscou
 
 #### 21/90 · `1990-de-klerk` · day 21 (23 Oct 2026), 111 (21 Jan 2027), 201 (21 Apr 2027), 291 (20 Jul 2027) … · every 90 days · pt batch 2 (29 Oct 2026)
 
 - `p.your-call.1990-de-klerk.place` — Cidade do Cabo
-- `p.your-call.1990-de-klerk.pov` — A violência está crescendo, e o seu país corre o risco de uma guerra civil racial. O principal movimento de libertação está proibido, e o líder dele está preso desde 1963. Você é o presidente da África do Sul.
-- `p.your-call.1990-de-klerk.choice1` — Manter os dois e reforçar a segurança
+- `p.your-call.1990-de-klerk.pov` — A violência está crescendo, e o seu país corre o risco de uma guerra civil racial. O principal movimento de libertação está proibido, e o líder dele está preso desde 1962. Você é o presidente da África do Sul.
+- `p.your-call.1990-de-klerk.choice1` — Manter tudo assim e reforçar a segurança
 - `p.your-call.1990-de-klerk.choice2` — Libertar o líder, mas manter a proibição
 - `p.your-call.1990-de-klerk.choice3` — Libertar o líder e acabar com a proibição
 - `p.your-call.1990-de-klerk.short` — De Klerk
-- `p.your-call.1990-de-klerk.did` — Em 2 de fevereiro de 1990, De Klerk anunciou ao parlamento que o Congresso Nacional Africano (CNA) e outros partidos proibidos seriam legalizados. Nelson Mandela saiu da prisão uma semana depois.
+- `p.your-call.1990-de-klerk.did` — Em 2 de fevereiro de 1990, De Klerk anunciou ao parlamento que o Congresso Nacional Africano (CNA) e outros partidos proibidos seriam legalizados. Nelson Mandela saiu da prisão nove dias depois.
 - `p.your-call.1990-de-klerk.next` — Os dois receberam juntos o Prêmio Nobel da Paz em 1993. Em 1994, o CNA venceu as primeiras eleições abertas a todos, e Mandela se tornou presidente, com De Klerk como um dos vice-presidentes.
 - `p.your-call.1990-de-klerk.stamp` — De Klerk liberta Mandela
 
@@ -266,7 +266,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1905-norway-king.short` — Príncipe Carlos
 - `p.your-call.1905-norway-king.did` — O príncipe Carlos disse que só aceitaria se os noruegueses aprovassem em um referendo. Em novembro de 1905, 79% votaram a favor da monarquia.
 - `p.your-call.1905-norway-king.next` — O parlamento o elegeu rei em 18 de novembro de 1905, e ele adotou o nome nórdico antigo Haakon. Reinou como Haakon VII até morrer, em 1957.
-- `p.your-call.1905-norway-king.stamp` — A Noruega vota por um rei
+- `p.your-call.1905-norway-king.stamp` — A Noruega vota pela monarquia
 
 #### 23/90 · `1948-berlin-airlift` · day 23 (25 Oct 2026), 113 (23 Jan 2027), 203 (23 Apr 2027), 293 (22 Jul 2027) … · every 90 days · pt batch 2 (29 Oct 2026)
 
@@ -295,25 +295,25 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 25/90 · `1957-little-rock` · day 25 (27 Oct 2026), 115 (25 Jan 2027), 205 (25 Apr 2027), 295 (24 Jul 2027) … · every 90 days · pt batch 2 (29 Oct 2026)
 
 - `p.your-call.1957-little-rock.place` — Washington
-- `p.your-call.1957-little-rock.pov` — O governador do Arkansas usou a Guarda Nacional para impedir que nove estudantes negros entrassem em uma escola de ensino médio só de brancos. Agora, uma turba de 400 pessoas ameaça os estudantes na escola. Você é o presidente dos Estados Unidos.
+- `p.your-call.1957-little-rock.pov` — O governador do Arkansas usou a Guarda Nacional para impedir que nove estudantes negros entrassem em uma escola de ensino médio só de brancos. Agora, uma multidão de mais de 1.000 pessoas ameaça os estudantes na escola. Você é o presidente dos Estados Unidos.
 - `p.your-call.1957-little-rock.choice1` — Enviar tropas federais à escola
 - `p.your-call.1957-little-rock.choice2` — Deixar o caso com o estado do Arkansas
 - `p.your-call.1957-little-rock.choice3` — Pedir aos estudantes que esperem um ano
 - `p.your-call.1957-little-rock.short` — Eisenhower
 - `p.your-call.1957-little-rock.did` — Eisenhower colocou a Guarda Nacional do Arkansas sob comando federal e mandou o exército. Em 25 de setembro de 1957, os nove entraram na escola, escoltados pela 101ª Divisão Aerotransportada.
-- `p.your-call.1957-little-rock.next` — As tropas ficaram o ano inteiro, e em maio de 1958 Ernest Green se tornou o primeiro aluno negro a se formar na escola. Em setembro daquele ano, o governador fechou as escolas de ensino médio de Little Rock para não integrá-las.
+- `p.your-call.1957-little-rock.next` — As tropas ficaram o ano inteiro, e em maio de 1958 Ernest Green se tornou o primeiro aluno negro a se formar na escola. Em setembro daquele ano, o governador fechou as escolas de ensino médio de Little Rock para barrar a integração racial.
 - `p.your-call.1957-little-rock.stamp` — Tropas para Little Rock
 
 #### 26/90 · `1977-sadat` · day 26 (28 Oct 2026), 116 (26 Jan 2027), 206 (26 Apr 2027), 296 (25 Jul 2027) … · every 90 days · pt batch 2 (29 Oct 2026)
 
 - `p.your-call.1977-sadat.place` — Cairo
-- `p.your-call.1977-sadat.pov` — Israel ocupa a Península do Sinai, no seu país, desde 1967. Em 1973, você foi à guerra para recuperá-la. Agora você quer a paz e quer a terra de volta. Você é o presidente do Egito.
+- `p.your-call.1977-sadat.pov` — Israel ocupa a Península do Sinai, que é do seu país, desde 1967. Em 1973, você foi à guerra para recuperá-la. Agora você quer a paz e quer a terra de volta. Você é o presidente do Egito.
 - `p.your-call.1977-sadat.choice1` — Ir a Jerusalém e falar a Israel
 - `p.your-call.1977-sadat.choice2` — Se preparar para outra guerra
 - `p.your-call.1977-sadat.choice3` — Esperar por uma conferência de paz
 - `p.your-call.1977-sadat.short` — Sadat
 - `p.your-call.1977-sadat.did` — Sadat voou para Israel, sendo o primeiro líder árabe a fazer uma visita oficial. Em 20 de novembro de 1977, ele discursou no Knesset, em Jerusalém, e propôs a paz.
-- `p.your-call.1977-sadat.next` — O Egito e Israel assinaram um tratado de paz em 1979, e Sadat e Begin ganharam o Prêmio Nobel da Paz. Em 1981, Sadat foi assassinado durante um desfile no Cairo.
+- `p.your-call.1977-sadat.next` — Sadat e o primeiro-ministro de Israel, Begin, ganharam o Prêmio Nobel da Paz de 1978, e em 1979 veio um tratado de paz. Em 1981, Sadat foi assassinado durante um desfile no Cairo.
 - `p.your-call.1977-sadat.stamp` — Sadat vai a Jerusalém
 
 #### 27/90 · `1822-brazil` · day 27 (29 Oct 2026), 117 (27 Jan 2027), 207 (27 Apr 2027), 297 (26 Jul 2027) … · every 90 days · from day 27 of the first batch
@@ -331,7 +331,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 28/90 · `1973-carfree` · day 28 (30 Oct 2026), 118 (28 Jan 2027), 208 (28 Apr 2027), 298 (27 Jul 2027) … · every 90 days · from day 28 of the first batch
 
 - `p.your-call.1973-carfree.place` — Haia
-- `p.your-call.1973-carfree.pov` — Os países produtores de petróleo estão boicotando o seu país porque ele apoiou Israel na Guerra do Yom Kippur. Você precisa reduzir rápido o uso de petróleo. Você é o primeiro-ministro dos Países Baixos.
+- `p.your-call.1973-carfree.pov` — Os países árabes produtores de petróleo estão boicotando o seu país porque ele apoiou Israel na Guerra do Yom Kippur. Você precisa reduzir rápido o uso de petróleo. Você é o primeiro-ministro da Holanda.
 - `p.your-call.1973-carfree.choice1` — Proibir dirigir aos domingos
 - `p.your-call.1973-carfree.choice2` — Aumentar muito o preço da gasolina
 - `p.your-call.1973-carfree.choice3` — Esperar o boicote acabar
@@ -355,7 +355,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 30/90 · `1783-washington` · day 30 (1 Nov 2026), 120 (30 Jan 2027), 210 (30 Apr 2027), 300 (29 Jul 2027) … · every 90 days · from day 30 of the first batch
 
 - `p.your-call.1783-washington.place` — Annapolis
-- `p.your-call.1783-washington.pov` — Você passou oito anos longe de casa comandando o exército e, na primavera passada, acabou com a conspiração de Newburgh. A guerra terminou. Você é o comandante em chefe do Exército Continental.
+- `p.your-call.1783-washington.pov` — Você passou oito anos longe de casa comandando o exército e, em março, acabou com a conspiração de Newburgh. A guerra terminou. Você é o comandante em chefe do Exército Continental.
 - `p.your-call.1783-washington.choice1` — Usar o exército para tomar o poder
 - `p.your-call.1783-washington.choice2` — Continuar como comandante em tempo de paz
 - `p.your-call.1783-washington.choice3` — Renunciar e voltar para casa
@@ -397,18 +397,18 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1950-schuman.choice3` — Buscar uma aliança militar contra a Alemanha
 - `p.your-call.1950-schuman.short` — Schuman
 - `p.your-call.1950-schuman.did` — Em 9 de maio de 1950, Schuman propôs colocar a produção de carvão e aço da França e da Alemanha Ocidental sob uma única autoridade. Ele tinha preparado o plano com Jean Monnet.
-- `p.your-call.1950-schuman.next` — A ideia era que um país sem controle sobre o carvão e o aço não poderia fazer guerra. Em 1951, seis países assinaram o tratado que a colocou em prática.
+- `p.your-call.1950-schuman.next` — A ideia era que um país sem controle sobre o carvão e o aço não poderia fazer guerra. Em 1951, seis países assinaram o tratado que pôs a ideia em prática.
 - `p.your-call.1950-schuman.stamp` — A Europa reúne carvão e aço
 
 #### 34/90 · `1986-marcos` · day 34 (5 Nov 2026), 124 (3 Feb 2027), 214 (4 May 2027), 304 (2 Aug 2027) … · every 90 days · from day 34 of the first batch
 
 - `p.your-call.1986-marcos.place` — Manila
-- `p.your-call.1986-marcos.pov` — Você foi declarado vencedor de uma eleição antecipada marcada por fraude. Dois altos oficiais mudaram de lado, e mais de dois milhões de pessoas protestam em Manila. Você é o presidente das Filipinas.
+- `p.your-call.1986-marcos.pov` — Você foi declarado vencedor de uma eleição antecipada marcada por fraude. Duas altas autoridades mudaram de lado, e mais de dois milhões de pessoas protestam em Manila. Você é o presidente das Filipinas.
 - `p.your-call.1986-marcos.choice1` — Mandar as tropas dispersarem a multidão
 - `p.your-call.1986-marcos.choice2` — Não atacar e deixar o país
 - `p.your-call.1986-marcos.choice3` — Não atacar e ficar no palácio
 - `p.your-call.1986-marcos.short` — Marcos
-- `p.your-call.1986-marcos.did` — “Minha ordem é não atacar”, disse Marcos. Por volta da meia-noite de 25 de fevereiro de 1986, a família dele deixou o palácio em um helicóptero dos EUA.
+- `p.your-call.1986-marcos.did` — “Minha ordem é não atacar”, disse Marcos. Na noite de 25 de fevereiro de 1986, ele e a família deixaram o palácio em um helicóptero dos EUA.
 - `p.your-call.1986-marcos.next` — Um senador americano tinha aconselhado que ele saísse de uma vez e sem confusão. Marcos chegou ao Havaí em 26 de fevereiro.
 - `p.your-call.1986-marcos.stamp` — O poder do povo em Manila
 
@@ -433,13 +433,13 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1861-sumter.choice3` — Enviar comida, mas sem tropas nem armas
 - `p.your-call.1861-sumter.short` — Lincoln
 - `p.your-call.1861-sumter.did` — Em 6 de abril de 1861, Lincoln anunciou que mandaria ao forte apenas mantimentos. Nenhum soldado, arma ou munição seria enviado, a menos que a tentativa encontrasse resistência.
-- `p.your-call.1861-sumter.next` — Os canhões confederados abriram fogo às 4 h 30 da manhã de 12 de abril, e o forte se rendeu no dia seguinte. Lincoln então convocou 75.000 voluntários.
-- `p.your-call.1861-sumter.stamp` — Lincoln abastece o Forte Sumter
+- `p.your-call.1861-sumter.next` — Os canhões confederados abriram fogo às 4h30 da manhã de 12 de abril, e o forte se rendeu no dia seguinte. Lincoln então convocou 75.000 voluntários.
+- `p.your-call.1861-sumter.stamp` — Lincoln manda comida ao Forte Sumter
 
 #### 37/90 · `1922-rome` · day 37 (8 Nov 2026), 127 (6 Feb 2027), 217 (7 May 2027), 307 (5 Aug 2027) … · every 90 days · pt batch 2 (29 Oct 2026)
 
 - `p.your-call.1922-rome.place` — Roma
-- `p.your-call.1922-rome.pov` — Milhares de fascistas armados estão marchando sobre a sua capital e exigem que o líder deles seja nomeado primeiro-ministro. O seu governo pede que você assine o estado de sítio. Você é o rei da Itália.
+- `p.your-call.1922-rome.pov` — Milhares de fascistas armados estão marchando sobre a sua capital e exigem que o líder deles seja nomeado primeiro-ministro. O seu governo pede que você decrete o estado de sítio. Você é o rei da Itália.
 - `p.your-call.1922-rome.choice1` — Assinar e deixar o exército detê-los
 - `p.your-call.1922-rome.choice2` — Convocar novas eleições na hora
 - `p.your-call.1922-rome.choice3` — Recusar e nomear o líder deles
@@ -451,7 +451,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 38/90 · `1998-malaysia` · day 38 (9 Nov 2026), 128 (7 Feb 2027), 218 (8 May 2027), 308 (6 Aug 2027) … · every 90 days · pt batch 2 (29 Oct 2026)
 
 - `p.your-call.1998-malaysia.place` — Kuala Lumpur
-- `p.your-call.1998-malaysia.pov` — Especuladores derrubaram a sua moeda, o dinheiro estrangeiro fugiu e a sua bolsa de valores perdeu mais de três quartos do valor. O FMI tem os próprios conselhos. Você é o primeiro-ministro da Malásia.
+- `p.your-call.1998-malaysia.pov` — Especuladores derrubaram a sua moeda, o dinheiro estrangeiro fugiu e a sua bolsa de valores perdeu mais de três quartos do valor. O FMI tem a própria receita. Você é o primeiro-ministro da Malásia.
 - `p.your-call.1998-malaysia.choice1` — Seguir o conselho do FMI
 - `p.your-call.1998-malaysia.choice2` — Fixar o câmbio e controlar o capital
 - `p.your-call.1998-malaysia.choice3` — Deixar a moeda flutuar e esperar
@@ -468,20 +468,20 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1956-brasilia.choice2` — Manter a capital no Rio
 - `p.your-call.1956-brasilia.choice3` — Transferir alguns ministérios para o interior
 - `p.your-call.1956-brasilia.short` — Juscelino Kubitschek
-- `p.your-call.1956-brasilia.did` — Cumprindo uma promessa de campanha, Juscelino começou a construir Brasília assim que tomou posse, em janeiro de 1956. A cidade ficou pronta em 41 meses e foi inaugurada em 21 de abril de 1960.
+- `p.your-call.1956-brasilia.did` — Cumprindo uma promessa de campanha, Juscelino deu início ao projeto de Brasília quando tomou posse, em 1956. A cidade ficou pronta em 41 meses e foi inaugurada em 21 de abril de 1960.
 - `p.your-call.1956-brasilia.next` — Lúcio Costa fez o plano da cidade, e Oscar Niemeyer projetou a maior parte dos prédios públicos. Brasília foi declarada Patrimônio da Humanidade em 1987.
 - `p.your-call.1956-brasilia.stamp` — O Brasil constrói Brasília
 
 #### 40/90 · `1215-magna-carta` · day 40 (11 Nov 2026), 130 (9 Feb 2027), 220 (10 May 2027), 310 (8 Aug 2027) … · every 90 days · pt batch 2 (29 Oct 2026)
 
-- `p.your-call.1215-magna-carta.place` — Runnymede
+- `p.your-call.1215-magna-carta.place` — Inglaterra
 - `p.your-call.1215-magna-carta.pov` — Um grupo de barões se rebelou contra você. Eles dizem que você governa como bem entende, comete crimes e impõe multas e castigos enormes e injustos, e já apresentaram as suas exigências. Você é o rei da Inglaterra.
 - `p.your-call.1215-magna-carta.choice1` — Esmagar os rebeldes à força
 - `p.your-call.1215-magna-carta.choice2` — Pedir ao papa que condene os rebeldes
 - `p.your-call.1215-magna-carta.choice3` — Selar um acordo com os barões
 - `p.your-call.1215-magna-carta.short` — João Sem Terra
-- `p.your-call.1215-magna-carta.did` — Em 15 de junho de 1215, João Sem Terra se encontrou com os barões em Runnymede, às margens do rio Tâmisa, e selou o acordo deles. O documento ficou conhecido como Magna Carta.
-- `p.your-call.1215-magna-carta.next` — Ele prometia que nenhum homem livre seria preso sem o julgamento legal de seus pares. Depois que João morreu, em 1216, o filho dele, Henrique III, a publicou de novo.
+- `p.your-call.1215-magna-carta.did` — Em 15 de junho de 1215, João Sem Terra se encontrou com os barões em Runnymede, às margens do rio Tâmisa, e selou um acordo com eles. O documento ficou conhecido como Magna Carta.
+- `p.your-call.1215-magna-carta.next` — A Magna Carta prometia que nenhum homem livre seria preso sem o julgamento legal de seus pares. Depois que João morreu, em 1216, o filho dele, Henrique III, a publicou de novo.
 - `p.your-call.1215-magna-carta.stamp` — João Sem Terra sela a Magna Carta
 
 #### 41/90 · `1981-patco` · day 41 (12 Nov 2026), 131 (10 Feb 2027), 221 (11 May 2027), 311 (9 Aug 2027) … · every 90 days · pt batch 2 (29 Oct 2026)
@@ -504,7 +504,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1964-flag.choice2` — Fazer um referendo sobre a bandeira
 - `p.your-call.1964-flag.choice3` — Adotar uma bandeira nova e própria
 - `p.your-call.1964-flag.short` — Pearson
-- `p.your-call.1964-flag.did` — Pearson tinha prometido uma bandeira nova. Uma comissão examinou alguns milhares de projetos, e em dezembro de 1964 o Parlamento aprovou a folha de bordo vermelha.
+- `p.your-call.1964-flag.did` — Pearson tinha prometido uma bandeira nova. Uma comissão examinou alguns milhares de desenhos, e em dezembro de 1964 o Parlamento aprovou a folha de bordo vermelha.
 - `p.your-call.1964-flag.next` — A rainha Elizabeth II a proclamou em janeiro de 1965. Em 15 de fevereiro, ela foi hasteada pela primeira vez na Colina do Parlamento.
 - `p.your-call.1964-flag.stamp` — A bandeira da folha de bordo
 
@@ -524,7 +524,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 44/90 · `1893-nz-vote` · day 44 (15 Nov 2026), 134 (13 Feb 2027), 224 (14 May 2027), 314 (12 Aug 2027) … · every 90 days · pt batch 2 (29 Oct 2026)
 
 - `p.your-call.1893-nz-vote.place` — Wellington
-- `p.your-call.1893-nz-vote.pov` — O Parlamento aprovou um projeto de lei que dá o voto a todas as mulheres, por 20 votos a 18 na câmara alta. Dezoito conselheiros pedem que você negue o seu consentimento. Você é o governador da Nova Zelândia.
+- `p.your-call.1893-nz-vote.pov` — O Parlamento aprovou um projeto de lei que dá o voto a todas as mulheres, por 20 votos a 18 na câmara alta. Dezoito membros dessa câmara pedem que você negue o seu consentimento. Você é o governador da Nova Zelândia.
 - `p.your-call.1893-nz-vote.choice1` — Assinar e transformar em lei
 - `p.your-call.1893-nz-vote.choice2` — Negar o consentimento, como pedido
 - `p.your-call.1893-nz-vote.choice3` — Devolver o projeto ao Parlamento
@@ -536,13 +536,13 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 45/90 · `1951-iran-oil` · day 45 (16 Nov 2026), 135 (14 Feb 2027), 225 (15 May 2027), 315 (13 Aug 2027) … · every 90 days · pt batch 2 (29 Oct 2026)
 
 - `p.your-call.1951-iran-oil.place` — Teerã
-- `p.your-call.1951-iran-oil.pov` — Uma companhia britânica tem o direito exclusivo sobre o petróleo do Irã, e desde 1914 o governo britânico é dono da maior parte dela. Você é um dos principais deputados do parlamento do Irã.
+- `p.your-call.1951-iran-oil.pov` — Uma companhia britânica tem o direito exclusivo sobre o petróleo do Irã, e desde 1914 o governo britânico é dono da maior parte dessa companhia. Você é um dos principais deputados do parlamento do Irã.
 - `p.your-call.1951-iran-oil.choice1` — Nacionalizar a companhia de petróleo
 - `p.your-call.1951-iran-oil.choice2` — Exigir uma parte maior dos lucros
 - `p.your-call.1951-iran-oil.choice3` — Manter o acordo como está
 - `p.your-call.1951-iran-oil.short` — Mossadegh
-- `p.your-call.1951-iran-oil.did` — Em março de 1951, Mossadegh nacionalizou a Companhia de Petróleo Anglo-Iraniana e cancelou a concessão dela. Em abril, o parlamento o nomeou primeiro-ministro.
-- `p.your-call.1951-iran-oil.next` — A Grã-Bretanha bloqueou o petróleo do Irã, e a produção quase parou. Em agosto de 1953, um golpe apoiado pela CIA o derrubou, e ele morreu em prisão domiciliar em 1967.
+- `p.your-call.1951-iran-oil.did` — Em março de 1951, Mossadegh conseguiu que o parlamento nacionalizasse a Companhia de Petróleo Anglo-Iraniana e cancelasse a concessão dela. Em abril, o parlamento o nomeou primeiro-ministro.
+- `p.your-call.1951-iran-oil.next` — A Grã-Bretanha bloqueou o petróleo do Irã, e a produção quase parou. Em agosto de 1953, um golpe apoiado pela CIA derrubou Mossadegh, que morreu em prisão domiciliar em 1967.
 - `p.your-call.1951-iran-oil.stamp` — O Irã nacionaliza o petróleo
 
 #### 46/90 · `1999-mandela` · day 46 (17 Nov 2026), 136 (15 Feb 2027), 226 (16 May 2027), 316 (14 Aug 2027) … · every 90 days · pt batch 2 (29 Oct 2026)
@@ -566,7 +566,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1983-petrov.choice3` — Comunicar que é alarme falso
 - `p.your-call.1983-petrov.short` — Petrov
 - `p.your-call.1983-petrov.did` — Petrov comunicou que o alerta era um alarme falso. Ele havia aprendido no treinamento que um ataque americano envolveria centenas de mísseis, e o radar em terra não mostrava nada.
-- `p.your-call.1983-petrov.next` — Ele tinha razão: a luz do sol refletida em nuvens altas havia enganado os satélites. Petrov não foi recompensado e, em 2013, recebeu o Prêmio da Paz de Dresden.
+- `p.your-call.1983-petrov.next` — Ele tinha razão: a luz do sol refletida em nuvens altas havia enganado os satélites. Petrov não foi recompensado na época, mas em 2013 recebeu o Prêmio da Paz de Dresden.
 - `p.your-call.1983-petrov.stamp` — O alarme falso de Petrov
 
 #### 48/90 · `1999-east-timor` · day 48 (19 Nov 2026), 138 (17 Feb 2027), 228 (18 May 2027), 318 (16 Aug 2027) … · every 90 days · pt batch 2 (29 Oct 2026)
@@ -589,8 +589,8 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1988-chile.choice2` — Usar poderes de emergência para ficar
 - `p.your-call.1988-chile.choice3` — Convocar outra votação no ano que vem
 - `p.your-call.1988-chile.short` — Pinochet
-- `p.your-call.1988-chile.did` — Segundo relatos, Pinochet pensou em ficar, mas o comandante da Força Aérea admitiu que o Não tinha vencido e recusou o decreto de imediato. Sem o apoio da junta, Pinochet aceitou o resultado.
-- `p.your-call.1988-chile.next` — Patricio Aylwin venceu a eleição de dezembro de 1989 e tomou posse em 11 de março de 1990. Pinochet continuou no comando do Exército até 1998, quando foi preso em Londres.
+- `p.your-call.1988-chile.did` — Segundo relatos, Pinochet pensou em ficar, mas o comandante da Força Aérea admitiu que o Não tinha vencido e rejeitou o decreto sem rodeios. Sem o apoio da junta, Pinochet aceitou o resultado.
+- `p.your-call.1988-chile.next` — Patricio Aylwin venceu a eleição de dezembro de 1989 e tomou posse em 11 de março de 1990. Pinochet continuou no comando do Exército até março de 1998; em outubro, foi preso em Londres.
 - `p.your-call.1988-chile.stamp` — O Chile vota Não
 
 #### 50/90 · `1914-belgium` · day 50 (21 Nov 2026), 140 (19 Feb 2027), 230 (20 May 2027), 320 (18 Aug 2027) … · every 90 days · pt batch 2 (29 Oct 2026)
@@ -613,7 +613,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1961-moon.choice2` — Apostar em satélites mais baratos
 - `p.your-call.1961-moon.choice3` — Ter como meta um pouso na Lua
 - `p.your-call.1961-moon.short` — Kennedy
-- `p.your-call.1961-moon.did` — Em 25 de maio de 1961, Kennedy pediu ao Congresso que o país se comprometesse a pousar um homem na Lua e trazê-lo de volta são e salvo antes do fim da década.
+- `p.your-call.1961-moon.did` — Em 25 de maio de 1961, Kennedy pediu ao Congresso que o país se comprometesse a levar um homem à Lua e trazê-lo de volta são e salvo antes do fim da década.
 - `p.your-call.1961-moon.next` — Ele pediu de 7 a 9 bilhões de dólares a mais ao longo de cinco anos. Em 20 de julho de 1969, Neil Armstrong pisou na Lua.
 - `p.your-call.1961-moon.stamp` — Kennedy escolhe a Lua
 
@@ -637,7 +637,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1921-treaty.choice2` — Recusar e voltar à guerra
 - `p.your-call.1921-treaty.choice3` — Pedir tempo para consultar Dublin
 - `p.your-call.1921-treaty.short` — Collins
-- `p.your-call.1921-treaty.did` — Collins assinou o Tratado Anglo-Irlandês às 2 h 20 da madrugada de 6 de dezembro de 1921. Disse que talvez tivesse assinado a própria sentença de morte.
+- `p.your-call.1921-treaty.did` — Collins assinou o Tratado Anglo-Irlandês às 2h20 da madrugada de 6 de dezembro de 1921. Disse que talvez tivesse assinado a própria sentença de morte.
 - `p.your-call.1921-treaty.next` — O parlamento irlandês o aprovou por 64 votos a 57. Collins foi morto em agosto de 1922, em uma emboscada de opositores do tratado.
 - `p.your-call.1921-treaty.stamp` — O Tratado Anglo-Irlandês
 
@@ -661,7 +661,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1861-serfs.choice2` — Amenizar a servidão aos poucos
 - `p.your-call.1861-serfs.choice3` — Manter a servidão para acalmar a nobreza
 - `p.your-call.1861-serfs.short` — Alexandre II
-- `p.your-call.1861-serfs.did` — Em 3 de março de 1861, Alexandre libertou os servos por manifesto. Era melhor que isso viesse de cima, disse ele, do que esperar que viesse de baixo.
+- `p.your-call.1861-serfs.did` — Em 3 de março de 1861, Alexandre libertou os servos por manifesto. Em 1856, já tinha dito que era melhor a servidão acabar de cima para baixo do que esperar que acabasse de baixo para cima.
 - `p.your-call.1861-serfs.next` — Os camponeses tinham de pagar pela terra ao longo de 49 anos, e em muitos lugares houve revoltas. Em 1881, revolucionários assassinaram Alexandre.
 - `p.your-call.1861-serfs.stamp` — A Rússia liberta os servos
 
@@ -675,13 +675,13 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1938-oil.short` — Cárdenas
 - `p.your-call.1938-oil.did` — Em 18 de março de 1938, Cárdenas expropriou quase todas as empresas petrolíferas estrangeiras. Cinco dias depois, 200 mil pessoas fizeram uma manifestação de apoio a ele, segundo a imprensa.
 - `p.your-call.1938-oil.next` — Em junho de 1938, ele criou a empresa estatal de petróleo, a Pemex. Em 1942, o México concordou em pagar cerca de 29 milhões de dólares de indenização a empresas americanas.
-- `p.your-call.1938-oil.stamp` — O México assume o seu petróleo
+- `p.your-call.1938-oil.stamp` — O México nacionaliza o petróleo
 
 #### 57/90 · `1077-canossa` · day 57 (28 Nov 2026), 147 (26 Feb 2027), 237 (27 May 2027), 327 (25 Aug 2027) … · every 90 days · pt batch 2 (29 Oct 2026)
 
-- `p.your-call.1077-canossa.place` — Canossa
-- `p.your-call.1077-canossa.pov` — Você rompeu com o papa. Ele o excomungou, e os seus príncipes juram não reconhecê-lo se a excomunhão não for suspensa dentro de um ano. Você é o rei da Alemanha.
-- `p.your-call.1077-canossa.choice1` — Combater os príncipes que o desafiam
+- `p.your-call.1077-canossa.place` — Alemanha
+- `p.your-call.1077-canossa.pov` — Você rompeu com o papa. Ele excomungou você, e os seus príncipes juram não reconhecer mais você como rei se a excomunhão não for suspensa em um ano. Você é o rei da Alemanha.
+- `p.your-call.1077-canossa.choice1` — Combater os príncipes rebeldes
 - `p.your-call.1077-canossa.choice2` — Ir até o papa e pedir perdão
 - `p.your-call.1077-canossa.choice3` — Substituir o papa por um papa seu
 - `p.your-call.1077-canossa.short` — Henrique
@@ -706,10 +706,10 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1848-denmark.place` — Copenhague
 - `p.your-call.1848-denmark.pov` — Você virou rei há dois meses e já enfrenta pedidos de uma constituição. Agora, uma grande assembleia popular na capital exige um novo governo que inclua os liberais. Você é o rei da Dinamarca.
 - `p.your-call.1848-denmark.choice1` — Recusar e manter o poder absoluto
-- `p.your-call.1848-denmark.choice2` — Prometer reformas daqui a alguns anos
+- `p.your-call.1848-denmark.choice2` — Prometer reformas para daqui a alguns anos
 - `p.your-call.1848-denmark.choice3` — Aceitar e acabar com o poder absoluto
 - `p.your-call.1848-denmark.short` — Frederico
-- `p.your-call.1848-denmark.did` — No dia seguinte, Frederico aceitou a exigência e, com ela, o fim do poder absoluto. Em 5 de junho de 1849, a Dinamarca ganhou a sua primeira constituição livre.
+- `p.your-call.1848-denmark.did` — Em 21 de março de 1848, Frederico aceitou a exigência e, com ela, o fim do poder absoluto. Em 5 de junho de 1849, a Dinamarca ganhou a sua primeira constituição livre.
 - `p.your-call.1848-denmark.next` — A constituição criou um parlamento e fez da Dinamarca uma monarquia constitucional. Frederico se tornou um dos reis mais amados do país.
 - `p.your-call.1848-denmark.stamp` — A Dinamarca acaba com o absolutismo
 
@@ -734,7 +734,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1933-banks.choice3` — Deixar os bancos fracos quebrarem
 - `p.your-call.1933-banks.short` — Roosevelt
 - `p.your-call.1933-banks.did` — Em 6 de março de 1933, Roosevelt mandou todos os bancos suspenderem as atividades. O Congresso aprovou uma lei bancária de emergência em 9 de março, no mesmo dia em que ela foi apresentada.
-- `p.your-call.1933-banks.next` — Em 12 de março, ele explicou a medida na sua primeira conversa ao pé da lareira, pelo rádio. Quando os bancos reabriram, os americanos devolveram 1 bilhão de dólares a eles em uma semana.
+- `p.your-call.1933-banks.next` — Em 12 de março, ele explicou a medida na sua primeira conversa ao pé da lareira, pelo rádio. Quando os bancos reabriram, os americanos depositaram de novo 1 bilhão de dólares em uma semana.
 - `p.your-call.1933-banks.stamp` — Roosevelt fecha os bancos
 
 #### 62/90 · `49bc-rubicon` · day 62 (3 Dec 2026), 152 (3 Mar 2027), 242 (1 Jun 2027), 332 (30 Aug 2027) … · every 90 days · pt batch 2 (29 Oct 2026)
@@ -755,7 +755,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1888-golden-law.place` — Rio de Janeiro
 - `p.your-call.1888-golden-law.pov` — O seu pai, o imperador, está na Europa para tratamento médico, e você governa no lugar dele. Os filhos de mães escravizadas já nascem livres, mas a escravidão continua. Você é a regente do Brasil.
 - `p.your-call.1888-golden-law.choice1` — Abolir a escravidão imediatamente
-- `p.your-call.1888-golden-law.choice2` — Libertar aos poucos, mediante pagamento
+- `p.your-call.1888-golden-law.choice2` — Libertar aos poucos, com indenização
 - `p.your-call.1888-golden-law.choice3` — Deixar para a volta do imperador
 - `p.your-call.1888-golden-law.short` — Princesa Isabel
 - `p.your-call.1888-golden-law.did` — Em 13 de maio de 1888, Isabel assinou a Lei Áurea, que acabou de vez com a escravidão no Brasil. O Brasil foi o último país do Hemisfério Ocidental a aboli-la.
@@ -765,14 +765,14 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 64/90 · `1956-speech` · day 64 (5 Dec 2026), 154 (5 Mar 2027), 244 (3 Jun 2027), 334 (1 Sep 2027) … · every 90 days · pt batch 2 (29 Oct 2026)
 
 - `p.your-call.1956-speech.place` — Moscou
-- `p.your-call.1956-speech.pov` — Na época de Stálin, já falecido, os expurgos levaram à tortura e à execução de membros inocentes do partido, e mesmo assim ainda existe um culto à personalidade em torno dele. O congresso do seu partido termina hoje. Você é o líder do Partido Comunista soviético.
+- `p.your-call.1956-speech.pov` — No governo do falecido Stálin, os expurgos levaram à tortura e à execução de membros inocentes do partido, e mesmo assim ainda existe um culto à personalidade em torno dele. O congresso do seu partido termina hoje. Você é o líder do Partido Comunista soviético.
 - `p.your-call.1956-speech.choice1` — Continuar elogiando Stálin em público
 - `p.your-call.1956-speech.choice2` — Denunciar os crimes de Stálin ao partido
-- `p.your-call.1956-speech.choice3` — Libertar presos em silêncio e não dizer nada
-- `p.your-call.1956-speech.short` — Khrushchov
-- `p.your-call.1956-speech.did` — Em 25 de fevereiro de 1956, em uma sessão fechada, Khrushchov condenou os expurgos de Stálin e o culto à personalidade em torno dele. O discurso devia permanecer secreto.
+- `p.your-call.1956-speech.choice3` — Libertar presos discretamente, sem dizer nada
+- `p.your-call.1956-speech.short` — Kruschev
+- `p.your-call.1956-speech.did` — Em 25 de fevereiro de 1956, em uma sessão fechada, Kruschev condenou os expurgos de Stálin e o culto à personalidade em torno dele. O discurso devia permanecer secreto.
 - `p.your-call.1956-speech.next` — Uma cópia chegou ao Ocidente e foi enviada ao New York Times. Naquele ano, houve protestos na Polônia e na Hungria, e na Hungria tropas soviéticas intervieram.
-- `p.your-call.1956-speech.stamp` — Khrushchov denuncia Stálin
+- `p.your-call.1956-speech.stamp` — Kruschev denuncia Stálin
 
 #### 65/90 · `1854-japan` · day 65 (6 Dec 2026), 155 (6 Mar 2027), 245 (4 Jun 2027), 335 (2 Sep 2027) … · every 90 days · pt batch 2 (29 Oct 2026)
 
@@ -783,7 +783,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1854-japan.choice3` — Abrir dois portos, mas sem comércio
 - `p.your-call.1854-japan.short` — Abe
 - `p.your-call.1854-japan.did` — O enviado de Abe assinou a Convenção de Kanagawa em 31 de março de 1854. O Japão abriu dois portos, Shimoda e Hakodate, mas o tratado não dava direito de comerciar.
-- `p.your-call.1854-japan.next` — Abe foi obrigado a renunciar em 1855. Um tratado comercial de verdade com os Estados Unidos veio em 1858, e em 1868 o imperador assumiu formalmente o controle do Japão.
+- `p.your-call.1854-japan.next` — Abe deixou o cargo mais alto do governo em 1855. Um tratado comercial de verdade com os Estados Unidos veio em 1858, e em 1868 o imperador assumiu formalmente o controle do Japão.
 - `p.your-call.1854-japan.stamp` — O Japão abre dois portos
 
 #### 66/90 · `1973-embargo` · day 66 (7 Dec 2026), 156 (7 Mar 2027), 246 (5 Jun 2027), 336 (3 Sep 2027) … · every 90 days · pt batch 2 (29 Oct 2026)
@@ -794,7 +794,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1973-embargo.choice2` — Cortar a venda de petróleo para punir os EUA
 - `p.your-call.1973-embargo.choice3` — Enviar tropas para ajudar o Egito
 - `p.your-call.1973-embargo.short` — Faisal
-- `p.your-call.1973-embargo.did` — Faisal retirou o petróleo saudita do mercado mundial e foi a principal força por trás do embargo petrolífero árabe contra os Estados Unidos.
+- `p.your-call.1973-embargo.did` — Faisal cortou a produção de petróleo saudita, parou de vender aos Estados Unidos e foi a principal força por trás do embargo petrolífero árabe.
 - `p.your-call.1973-embargo.next` — Quando o embargo acabou, em março de 1974, o preço do petróleo tinha subido de 3 dólares o barril para quase 12. Faisal foi assassinado um ano depois.
 - `p.your-call.1973-embargo.stamp` — O embargo petrolífero árabe
 
@@ -802,12 +802,12 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 
 - `p.your-call.1812-moscow.place` — Fili
 - `p.your-call.1812-moscow.pov` — Napoleão venceu uma batalha sangrenta em Borodino e marcha sobre Moscou. Os seus generais estão divididos: lutar de novo diante da cidade ou recuar. Você é o comandante do exército russo.
-- `p.your-call.1812-moscow.choice1` — Travar mais uma batalha antes de Moscou
+- `p.your-call.1812-moscow.choice1` — Travar mais uma batalha diante de Moscou
 - `p.your-call.1812-moscow.choice2` — Abrir mão de Moscou para salvar o exército
 - `p.your-call.1812-moscow.choice3` — Pedir a Napoleão as condições de paz
 - `p.your-call.1812-moscow.short` — Kutuzov
 - `p.your-call.1812-moscow.did` — Em um conselho na aldeia de Fili, em 13 de setembro de 1812, Kutuzov decidiu abandonar Moscou. Com a perda de Moscou, disse ele, a Rússia não estava perdida.
-- `p.your-call.1812-moscow.next` — O exército francês entrou em Moscou, mas saiu de lá em 19 de outubro. De uns 600 mil homens, apenas algumas dezenas de milhares escaparam da Rússia até dezembro.
+- `p.your-call.1812-moscow.next` — O exército francês entrou em Moscou, mas saiu de lá em 19 de outubro. Dos cerca de 600 mil invasores, apenas algumas dezenas de milhares escaparam da Rússia até dezembro.
 - `p.your-call.1812-moscow.stamp` — Kutuzov abre mão de Moscou
 
 #### 68/90 · `1974-pardon` · day 68 (9 Dec 2026), 158 (9 Mar 2027), 248 (7 Jun 2027), 338 (5 Sep 2027) … · every 90 days · pt batch 2 (29 Oct 2026)
@@ -818,7 +818,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1974-pardon.choice2` — Deixar a Justiça seguir o seu curso
 - `p.your-call.1974-pardon.choice3` — Perdoá-lo por completo
 - `p.your-call.1974-pardon.short` — Ford
-- `p.your-call.1974-pardon.did` — Em 8 de setembro de 1974, Ford concedeu a Richard Nixon um perdão “pleno, livre e absoluto” por quaisquer crimes que ele tivesse cometido no cargo.
+- `p.your-call.1974-pardon.did` — Em 8 de setembro de 1974, Ford concedeu a Richard Nixon um perdão “pleno, livre e absoluto” por quaisquer crimes que ele pudesse ter cometido no cargo.
 - `p.your-call.1974-pardon.next` — A aprovação de Ford caiu de 71% para 50%, e ele perdeu por pouco a eleição de 1976. Em 2001, recebeu o prêmio Profile in Courage pelo perdão.
 - `p.your-call.1974-pardon.stamp` — Ford perdoa Nixon
 
@@ -837,13 +837,13 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 70/90 · `1985-nuclear-free` · day 70 (11 Dec 2026), 160 (11 Mar 2027), 250 (9 Jun 2027), 340 (7 Sep 2027) … · every 90 days · pt batch 2 (29 Oct 2026)
 
 - `p.your-call.1985-nuclear-free.place` — Wellington
-- `p.your-call.1985-nuclear-free.pov` — Você foi eleito com uma política de país livre de armas nucleares. Agora, o seu principal aliado quer enviar um navio de guerra, mas não confirma nem nega que ele tenha capacidade nuclear. Você é o primeiro-ministro da Nova Zelândia.
+- `p.your-call.1985-nuclear-free.pov` — Você foi eleito prometendo um país livre de armas nucleares. Agora, o seu principal aliado quer enviar um navio de guerra, mas não diz se ele leva armas nucleares. Você é o primeiro-ministro da Nova Zelândia.
 - `p.your-call.1985-nuclear-free.choice1` — Permitir a visita do navio de guerra
 - `p.your-call.1985-nuclear-free.choice2` — Recusar a entrada do navio
 - `p.your-call.1985-nuclear-free.choice3` — Aceitar o navio, mas pedir garantias
 - `p.your-call.1985-nuclear-free.short` — Lange
 - `p.your-call.1985-nuclear-free.did` — Em 4 de fevereiro de 1985, o governo disse não. Lange afirmou que a chegada do navio seria vista como uma rendição, fosse qual fosse a verdade sobre o seu armamento.
-- `p.your-call.1985-nuclear-free.next` — Os Estados Unidos encerraram a garantia de segurança que davam à Nova Zelândia. Em 1987, uma lei tornou o território e as águas da Nova Zelândia livres de armas nucleares.
+- `p.your-call.1985-nuclear-free.next` — Os Estados Unidos suspenderam a garantia de segurança que davam à Nova Zelândia. Em 1987, uma lei tornou o território e as águas da Nova Zelândia livres de armas nucleares.
 - `p.your-call.1985-nuclear-free.stamp` — A Nova Zelândia sem armas nucleares
 
 #### 71/90 · `1793-macartney` · day 71 (12 Dec 2026), 161 (12 Mar 2027), 251 (10 Jun 2027), 341 (8 Sep 2027) … · every 90 days · pt batch 2 (29 Oct 2026)
@@ -856,18 +856,18 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1793-macartney.short` — Qianlong
 - `p.your-call.1793-macartney.did` — Qianlong rejeitou todos os pedidos. Em uma carta ao rei Jorge III, escreveu que o seu império possuía todas as coisas e não precisava de produtos manufaturados estrangeiros.
 - `p.your-call.1793-macartney.next` — A embaixada voltou a Londres sem uma única concessão. O episódio antecipava a pressão cada vez maior da Grã-Bretanha para que a China se abrisse ao comércio.
-- `p.your-call.1793-macartney.stamp` — A China recusa os britânicos
+- `p.your-call.1793-macartney.stamp` — A China diz não aos britânicos
 
 #### 72/90 · `1940-visas` · day 72 (13 Dec 2026), 162 (13 Mar 2027), 252 (11 Jun 2027), 342 (9 Sep 2027) … · every 90 days · pt batch 2 (29 Oct 2026)
 
 - `p.your-call.1940-visas.place` — Kaunas
 - `p.your-call.1940-visas.pov` — Refugiados judeus que fogem da perseguição se aglomeram diante do seu consulado, implorando por vistos de trânsito. O seu ministério em Tóquio manda dar visto só a quem tem documentos para um destino final. Você é o vice-cônsul do Japão na Lituânia.
 - `p.your-call.1940-visas.choice1` — Seguir as regras do ministério
-- `p.your-call.1940-visas.choice2` — Escrever vistos para todos que pedirem
+- `p.your-call.1940-visas.choice2` — Dar visto a todos que pedirem
 - `p.your-call.1940-visas.choice3` — Perguntar de novo a Tóquio e esperar
 - `p.your-call.1940-visas.short` — Sugihara
 - `p.your-call.1940-visas.did` — Sugihara escreveu os vistos à mão mesmo assim, durante 18 a 20 horas por dia, segundo relatos. De 18 de julho a 28 de agosto de 1940, ele emitiu mais de 2.100 vistos.
-- `p.your-call.1940-visas.next` — Muitos refugiados atravessaram a União Soviética e foram de navio até Kobe, no Japão. Em 1984, o Yad Vashem declarou Sugihara Justo entre as Nações.
+- `p.your-call.1940-visas.next` — Muitos refugiados atravessaram a União Soviética e foram de navio para o Japão, e muitos ficaram um tempo em Kobe. Em 1984, o Yad Vashem, de Israel, declarou Sugihara Justo entre as Nações.
 - `p.your-call.1940-visas.stamp` — Os vistos de Sugihara
 
 #### 73/90 · `1948-israel` · day 73 (14 Dec 2026), 163 (14 Mar 2027), 253 (12 Jun 2027), 343 (10 Sep 2027) … · every 90 days · pt batch 2 (29 Oct 2026)
@@ -879,7 +879,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1948-israel.choice3` — Declarar a independência com a saída da Grã-Bretanha
 - `p.your-call.1948-israel.short` — Ben-Gurion
 - `p.your-call.1948-israel.did` — Em 12 de maio de 1948, a Administração do Povo votou pela independência, com seis dos dez membros presentes a favor. Em 14 de maio, Ben-Gurion proclamou o Estado de Israel em Tel Aviv.
-- `p.your-call.1948-israel.next` — Os Estados Unidos o reconheceram onze minutos depois da meia-noite. Em 15 de maio, forças do Egito, da Transjordânia, do Iraque e da Síria entraram no antigo mandato.
+- `p.your-call.1948-israel.next` — Os Estados Unidos o reconheceram onze minutos depois da meia-noite. Em 15 de maio, forças do Egito, da Transjordânia, do Iraque e da Síria entraram no território do antigo mandato britânico.
 - `p.your-call.1948-israel.stamp` — Israel declara a independência
 
 #### 74/90 · `1995-bogota-mimes` · day 74 (15 Dec 2026), 164 (15 Mar 2027), 254 (13 Jun 2027), 344 (11 Sep 2027) … · every 90 days · pt batch 2 (29 Oct 2026)
@@ -909,22 +909,22 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 76/90 · `1895-three-chiefs` · day 76 (17 Dec 2026), 166 (17 Mar 2027), 256 (15 Jun 2027), 346 (13 Sep 2027) … · every 90 days · pt batch 2 (29 Oct 2026)
 
 - `p.your-call.1895-three-chiefs.place` — Bechuanalândia
-- `p.your-call.1895-three-chiefs.pov` — A Companhia Britânica da África do Sul, de Cecil Rhodes, tenta assumir o controle de Bechuanalândia, um protetorado britânico no sul da África, e com ela as suas terras. Você é um dos chefes tswana.
+- `p.your-call.1895-three-chiefs.pov` — A Companhia Britânica da África do Sul, de Cecil Rhodes, tenta assumir o controle da Bechuanalândia, um protetorado britânico no sul da África, e com ela as suas terras. Você é um dos chefes tswana.
 - `p.your-call.1895-three-chiefs.choice1` — Aceitar o governo da companhia
 - `p.your-call.1895-three-chiefs.choice2` — Convocar os seus guerreiros para resistir
 - `p.your-call.1895-three-chiefs.choice3` — Ir a Londres defender a sua causa
 - `p.your-call.1895-three-chiefs.short` — Khama
-- `p.your-call.1895-three-chiefs.did` — Em 1895, Khama foi à Grã-Bretanha com outros dois chefes, Sebele e Bathoen, para defender a causa deles diante do secretário colonial, Joseph Chamberlain. Eles também conseguiram uma audiência com a rainha Vitória.
-- `p.your-call.1895-three-chiefs.next` — Em 6 de novembro de 1895, eles aceitaram ceder terras para uma ferrovia e impediram a entrada da companhia. Bechuanalândia se tornou independente, com o nome de Botsuana, em 30 de setembro de 1966.
+- `p.your-call.1895-three-chiefs.did` — Em 1895, Khama foi à Grã-Bretanha com outros dois chefes, Sebele e Bathoen, para defender a causa deles diante do secretário das Colônias, Joseph Chamberlain. Eles também conseguiram uma audiência com a rainha Vitória.
+- `p.your-call.1895-three-chiefs.next` — Em 6 de novembro de 1895, eles aceitaram ceder terras para uma ferrovia e impediram a entrada da companhia. A Bechuanalândia se tornou independente, com o nome de Botsuana, em 30 de setembro de 1966.
 - `p.your-call.1895-three-chiefs.stamp` — Três chefes vão a Londres
 
 #### 77/90 · `1928-alphabet` · day 77 (18 Dec 2026), 167 (18 Mar 2027), 257 (16 Jun 2027), 347 (14 Sep 2027) … · every 90 days · pt batch 2 (29 Oct 2026)
 
 - `p.your-call.1928-alphabet.place` — Ancara
-- `p.your-call.1928-alphabet.pov` — O turco é escrito com letras árabes há mais de 1.000 anos, mas elas não distinguem algumas das suas vogais. A sua comissão propõe passar para as letras latinas em cinco anos. Você é o presidente da Turquia.
+- `p.your-call.1928-alphabet.pov` — O turco é escrito com letras árabes há séculos, mas elas não mostram com clareza todas as vogais. A sua comissão propõe passar para as letras latinas em cinco anos. Você é o presidente da Turquia.
 - `p.your-call.1928-alphabet.choice1` — Fazer a mudança em poucos meses
-- `p.your-call.1928-alphabet.choice2` — Levar os cinco anos, como proposto
-- `p.your-call.1928-alphabet.choice3` — Manter as letras árabes, afinal
+- `p.your-call.1928-alphabet.choice2` — Usar os cinco anos propostos
+- `p.your-call.1928-alphabet.choice3` — Continuar com as letras árabes
 - `p.your-call.1928-alphabet.short` — Atatürk
 - `p.your-call.1928-alphabet.did` — Atatürk achou que cinco anos era tempo demais e reduziu a transição para três meses. O novo alfabeto virou lei em 1º de novembro de 1928.
 - `p.your-call.1928-alphabet.next` — A partir de 1º de janeiro de 1929, ele passou a ser obrigatório em toda a comunicação pública. Atatürk percorreu o país explicando o novo alfabeto, e a alfabetização aumentou muito.
@@ -950,7 +950,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1534-supremacy.choice2` — Continuar casado e fazer as pazes com Roma
 - `p.your-call.1534-supremacy.choice3` — Romper com Roma e chefiar a Igreja
 - `p.your-call.1534-supremacy.short` — Henrique
-- `p.your-call.1534-supremacy.did` — Henrique fez o Parlamento transferir a autoridade religiosa do papa para a Coroa. Em 3 de novembro de 1534, o Parlamento aprovou o Ato de Supremacia, que o tornou chefe supremo da Igreja da Inglaterra.
+- `p.your-call.1534-supremacy.did` — Henrique fez o Parlamento transferir a autoridade religiosa do papa para a Coroa. No fim de 1534, o Parlamento aprovou o Ato de Supremacia, que o tornou chefe supremo da Igreja da Inglaterra.
 - `p.your-call.1534-supremacy.next` — A Coroa passou a controlar as riquezas e os edifícios da antiga Igreja. A filha católica dele, Maria I, revogou o ato em 1554.
 - `p.your-call.1534-supremacy.stamp` — Henrique VIII rompe com Roma
 
@@ -970,12 +970,12 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 
 - `p.your-call.1424-treasure-fleets.place` — Pequim
 - `p.your-call.1424-treasure-fleets.pov` — O seu falecido pai mandou grandes frotas do tesouro ao exterior seis vezes desde 1405. Muita gente abandonou suas casas por causa dos impostos pesados e das exigências do Estado. Você é o novo imperador da China.
-- `p.your-call.1424-treasure-fleets.choice1` — Parar com novas viagens
+- `p.your-call.1424-treasure-fleets.choice1` — Acabar com as viagens
 - `p.your-call.1424-treasure-fleets.choice2` — Mandar as frotas ao mar de novo
 - `p.your-call.1424-treasure-fleets.choice3` — Mandar frotas menores, com menos frequência
 - `p.your-call.1424-treasure-fleets.short` — Hongxi
 - `p.your-call.1424-treasure-fleets.did` — Em 7 de setembro de 1424, dia em que subiu ao trono, Hongxi encerrou oficialmente as longas viagens lideradas por Zheng He.
-- `p.your-call.1424-treasure-fleets.next` — Hongxi morreu em maio de 1425. Mais uma viagem partiu sob o filho dele, o imperador Xuande, e em 1433 as viagens terminaram para sempre.
+- `p.your-call.1424-treasure-fleets.next` — Hongxi morreu em maio de 1425. Mais uma viagem partiu no reinado do filho dele, o imperador Xuande, e em 1433 as viagens terminaram para sempre.
 - `p.your-call.1424-treasure-fleets.stamp` — As frotas do tesouro param
 
 #### 82/90 · `1938-munich` · day 82 (23 Dec 2026), 172 (23 Mar 2027), 262 (21 Jun 2027), 352 (19 Sep 2027) … · every 90 days · pt batch 2 (29 Oct 2026)
@@ -986,15 +986,15 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1938-munich.choice2` — Avisar a Hitler que a Grã-Bretanha lutará
 - `p.your-call.1938-munich.choice3` — Ficar de fora: a briga não é da Grã-Bretanha
 - `p.your-call.1938-munich.short` — Chamberlain
-- `p.your-call.1938-munich.did` — Por volta de 1 h 30 da madrugada de 30 de setembro de 1938, Chamberlain assinou o Acordo de Munique com Hitler, Mussolini e Daladier, da França, entregando os Sudetos a Hitler. Nenhum representante tcheco estava presente.
-- `p.your-call.1938-munich.next` — De volta ao país, ele chamou o acordo de “paz para o nosso tempo”. Em março de 1939, tropas alemãs ocuparam o resto da Tchecoslováquia.
+- `p.your-call.1938-munich.did` — Por volta de 1h30 da madrugada de 30 de setembro de 1938, Chamberlain assinou o Acordo de Munique com Hitler, Mussolini e Daladier, da França, entregando os Sudetos a Hitler. Nenhum representante tcheco participou das negociações.
+- `p.your-call.1938-munich.next` — De volta ao país, ele chamou o acordo de “paz para o nosso tempo”. Em março de 1939, tropas alemãs ocuparam as terras tchecas.
 - `p.your-call.1938-munich.stamp` — O Acordo de Munique
 
 #### 83/90 · `1519-cortes-ships` · day 83 (24 Dec 2026), 173 (24 Mar 2027), 263 (22 Jun 2027), 353 (20 Sep 2027) … · every 90 days · pt batch 2 (29 Oct 2026)
 
 - `p.your-call.1519-cortes-ships.place` — Veracruz
 - `p.your-call.1519-cortes-ships.pov` — Você partiu para o México com cerca de 500 homens, contra as ordens do governador de Cuba. Agora alguns dos seus tripulantes tentam tomar um navio e voltar. Você é o comandante da expedição.
-- `p.your-call.1519-cortes-ships.choice1` — Deixar os que duvidam voltarem para Cuba
+- `p.your-call.1519-cortes-ships.choice1` — Deixar os descontentes voltarem para Cuba
 - `p.your-call.1519-cortes-ships.choice2` — Punir os conspiradores e ficar com os navios
 - `p.your-call.1519-cortes-ships.choice3` — Afundar os navios para ninguém poder sair
 - `p.your-call.1519-cortes-ships.short` — Cortés
@@ -1007,7 +1007,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1952-andhra.place` — Nova Délhi
 - `p.your-call.1952-andhra.pov` — Um ativista morreu no 58º dia de uma greve de fome pela criação de um estado para quem fala telugo. Houve distúrbios, e a polícia abriu fogo. Você é o primeiro-ministro da Índia.
 - `p.your-call.1952-andhra.choice1` — Não ceder: nenhum estado traçado por língua
-- `p.your-call.1952-andhra.choice2` — Aceitar um estado separado para o telugo
+- `p.your-call.1952-andhra.choice2` — Aceitar um estado telugo separado
 - `p.your-call.1952-andhra.choice3` — Pedir antes que uma comissão estude o caso
 - `p.your-call.1952-andhra.short` — Nehru
 - `p.your-call.1952-andhra.did` — Em poucos dias, Nehru anunciou que seria formado o estado separado de Andhra. Ele foi criado para os falantes de telugo em 1º de outubro de 1953, com capital em Kurnool.
@@ -1056,7 +1056,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1972-curitiba.pov` — Um plano para fechar seis quadras da rua principal da sua cidade aos carros está travado há anos por causa dos lojistas. O seu chefe de obras públicas diz que a obra leva quatro meses. Você é o prefeito de Curitiba.
 - `p.your-call.1972-curitiba.choice1` — Esperar os lojistas concordarem
 - `p.your-call.1972-curitiba.choice2` — Fechar a rua aos carros em 48 horas
-- `p.your-call.1972-curitiba.choice3` — Levar os quatro meses que a obra pede
+- `p.your-call.1972-curitiba.choice3` — Usar os quatro meses que a obra pede
 - `p.your-call.1972-curitiba.short` — Lerner
 - `p.your-call.1972-curitiba.did` — Lerner mandou fazer a obra em 48 horas. Em 20 de maio de 1972, parte da rua foi fechada aos carros, e a pavimentação foi feita naquele fim de semana.
 - `p.your-call.1972-curitiba.next` — Quando um clube de carros planejou desfilar com carros antigos pela rua, funcionários da prefeitura estenderam rolos de papel no chão e entregaram tintas às crianças que passavam. Em poucos dias, os lojistas já queriam que a área sem carros fosse ampliada.
@@ -1077,13 +1077,13 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 90/90 · `2005-bhutan` · day 90 (31 Dec 2026), 180 (31 Mar 2027), 270 (29 Jun 2027), 360 (27 Sep 2027) … · every 90 days · pt batch 2 (29 Oct 2026)
 
 - `p.your-call.2005-bhutan.place` — Timbu
-- `p.your-call.2005-bhutan.pov` — O seu país é estável e vive em paz. Um decreto real de 1953 lhe dá poder absoluto, e um projeto de constituição traria a democracia parlamentar. Você é o rei do Butão, de 50 anos de idade.
+- `p.your-call.2005-bhutan.pov` — O seu país é estável e vive em paz. Um decreto real de 1953 lhe dá poder absoluto, e um projeto de constituição traria a democracia parlamentar. Você é o rei do Butão e tem 50 anos.
 - `p.your-call.2005-bhutan.choice1` — Manter os seus poderes e engavetar o projeto
 - `p.your-call.2005-bhutan.choice2` — Instituir a democracia, mas reinar pelo resto da vida
 - `p.your-call.2005-bhutan.choice3` — Instituir a democracia e passar o trono ao filho
 - `p.your-call.2005-bhutan.short` — Jigme Singye
 - `p.your-call.2005-bhutan.did` — Em dezembro de 2005, ele disse a uma multidão de 8.000 pessoas em Trashiyangtse que o príncipe herdeiro assumiria em 2008. “Por que esperar por uma revolução?”, perguntou.
-- `p.your-call.2005-bhutan.next` — No fim, ele abdicou em favor do filho antes, em 9 de dezembro de 2006. As primeiras eleições democráticas do Butão vieram em 2008.
+- `p.your-call.2005-bhutan.next` — No fim, ele abdicou mais cedo, em 9 de dezembro de 2006, em favor do filho. As primeiras eleições democráticas do Butão vieram em 2008.
 - `p.your-call.2005-bhutan.stamp` — O rei do Butão se afasta
 
 #### 91/168 · `1968-dissolution` · day 91 (1 Jan 2027), 259 (18 Jun 2027), 427 (3 Dec 2027), 595 (19 May 2028) … · every 168 days
@@ -1095,18 +1095,18 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1968-dissolution.choice3` — Manter a Assembleia e não ceder
 - `p.your-call.1968-dissolution.short` — De Gaulle
 - `p.your-call.1968-dissolution.did` — Em 30 de maio de 1968, De Gaulle adiou o referendo, dissolveu a Assembleia Nacional e convocou eleições. “A França está ameaçada de ditadura”, disse ele.
-- `p.your-call.1968-dissolution.next` — As greves se transformaram em acordos salariais. Nas eleições de 23 e 30 de junho de 1968, os gaullistas conquistaram a maioria absoluta, algo inédito na história da República Francesa.
+- `p.your-call.1968-dissolution.next` — As greves terminaram em acordos salariais. Nas eleições de 23 e 30 de junho de 1968, os gaullistas conquistaram a maioria absoluta, algo inédito na história da República Francesa.
 - `p.your-call.1968-dissolution.stamp` — De Gaulle dissolve o parlamento
 
 #### 92/168 · `1564-jizya` · day 92 (2 Jan 2027), 260 (19 Jun 2027), 428 (4 Dec 2027), 596 (20 May 2028) … · every 168 days
 
 - `p.your-call.1564-jizya.place` — Agra
-- `p.your-call.1564-jizya.pov` — Desde o século XI, governantes muçulmanos da Índia cobram dos não muçulmanos a jizia, paga no lugar do serviço militar. Em 1562, você se casou com a filha de um rajá. Você é o imperador mogol.
+- `p.your-call.1564-jizya.pov` — Há séculos, governantes muçulmanos da Índia cobram dos não muçulmanos a jizia, paga no lugar do serviço militar. Em 1562, você se casou com a filha de um rajá hindu. Você é o imperador mogol.
 - `p.your-call.1564-jizya.choice1` — Continuar cobrando a jizia
 - `p.your-call.1564-jizya.choice2` — Abolir a jizia para todos
 - `p.your-call.1564-jizya.choice3` — Reduzir a jizia, mas mantê-la
 - `p.your-call.1564-jizya.short` — Akbar
-- `p.your-call.1564-jizya.did` — Em 1564, Akbar aboliu a jizia. Também acabou com o imposto sobre os peregrinos e com a conversão forçada de prisioneiros de guerra ao islã.
+- `p.your-call.1564-jizya.did` — Em 1564, Akbar aboliu a jizia. Ele já tinha acabado com o imposto sobre os peregrinos e também pôs fim à conversão forçada de prisioneiros de guerra ao islã.
 - `p.your-call.1564-jizya.next` — Em 1679, um imperador posterior, Aurangzeb, restabeleceu a jizia, medida duramente criticada por muitos governantes hindus e funcionários da corte mogol.
 - `p.your-call.1564-jizya.stamp` — Akbar acaba com a jizia
 
@@ -1118,20 +1118,20 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1992-czech-split.choice2` — Submeter a questão a um referendo
 - `p.your-call.1992-czech-split.choice3` — Concordar em dividir o país em dois
 - `p.your-call.1992-czech-split.short` — Klaus
-- `p.your-call.1992-czech-split.did` — Klaus e Mečiar concordaram em dissolver o Estado comum sem referendo. Assinaram o acordo na Vila Tugendhat, em Brno, em 26 de agosto de 1992.
-- `p.your-call.1992-czech-split.next` — O presidente Václav Havel, que havia lutado contra a divisão, renunciou. A Tchecoslováquia acabou em 1º de janeiro de 1993, quando nasceu a República Tcheca independente.
+- `p.your-call.1992-czech-split.did` — Klaus e Mečiar concordaram em dissolver o Estado comum sem referendo. Assinaram o acordo na Villa Tugendhat, em Brno, em 26 de agosto de 1992.
+- `p.your-call.1992-czech-split.next` — O presidente Václav Havel, que havia lutado contra a divisão, já tinha renunciado em julho. A Tchecoslováquia acabou em 1º de janeiro de 1993, quando nasceu a República Tcheca independente.
 - `p.your-call.1992-czech-split.stamp` — A divisão da Tchecoslováquia
 
 #### 94/168 · `1953-prisoner-release` · day 94 (4 Jan 2027), 262 (21 Jun 2027), 430 (6 Dec 2027), 598 (22 May 2028) … · every 168 days
 
 - `p.your-call.1953-prisoner-release.place` — Seul
 - `p.your-call.1953-prisoner-release.pov` — O Comando da ONU negocia um armistício com os comunistas, ao qual você se opõe. Milhares de prisioneiros de guerra anticomunistas estão em campos por todo o seu país. Você é o presidente da Coreia do Sul.
-- `p.your-call.1953-prisoner-release.choice1` — Deixar o caso com o processo do armistício
+- `p.your-call.1953-prisoner-release.choice1` — Deixar o armistício decidir o destino deles
 - `p.your-call.1953-prisoner-release.choice2` — Ordenar que a sua polícia militar os liberte
 - `p.your-call.1953-prisoner-release.choice3` — Rejeitar o armistício e lutar sozinho
 - `p.your-call.1953-prisoner-release.short` — Rhee
 - `p.your-call.1953-prisoner-release.did` — Em 18 de junho de 1953, Rhee, por conta própria, ordenou que a polícia militar libertasse os prisioneiros anticomunistas.
-- `p.your-call.1953-prisoner-release.next` — A libertação chocou os Estados Unidos, a ONU e o lado comunista. Rhee se recusou a assinar o armistício, o que levou a um tratado de defesa mútua com os Estados Unidos.
+- `p.your-call.1953-prisoner-release.next` — A libertação chocou os Estados Unidos, a ONU e o lado comunista. Rhee nunca assinou o armistício, mas conseguiu um tratado de defesa mútua com os Estados Unidos.
 - `p.your-call.1953-prisoner-release.stamp` — Rhee liberta os prisioneiros
 
 #### 95/168 · `1981-martial-law` · day 95 (5 Jan 2027), 263 (22 Jun 2027), 431 (7 Dec 2027), 599 (23 May 2028) … · every 168 days
@@ -1142,8 +1142,8 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1981-martial-law.choice2` — Decretar a lei marcial
 - `p.your-call.1981-martial-law.choice3` — Deixar os soviéticos restaurarem a ordem
 - `p.your-call.1981-martial-law.short` — Jaruzelski
-- `p.your-call.1981-martial-law.did` — Em 13 de dezembro de 1981, Jaruzelski anunciou a lei marcial em um discurso na televisão. O Solidariedade foi posto na ilegalidade, e a maioria dos seus líderes foi internada.
-- `p.your-call.1981-martial-law.next` — Mineiros foram mortos na mina de carvão Wujek, e a lei marcial durou até julho de 1983. Jaruzelski acreditava que, sem ela, uma intervenção militar seria inevitável.
+- `p.your-call.1981-martial-law.did` — Em 13 de dezembro de 1981, Jaruzelski anunciou a lei marcial em um discurso na televisão. O Solidariedade foi suspenso, e a maioria dos seus líderes foi presa.
+- `p.your-call.1981-martial-law.next` — Mineiros foram mortos na mina de carvão Wujek, e a lei marcial durou até julho de 1983. Jaruzelski sempre insistiu que ela tinha evitado uma invasão soviética.
 - `p.your-call.1981-martial-law.stamp` — Lei marcial na Polônia
 
 #### 96/168 · `1946-parity` · day 96 (6 Jan 2027), 264 (23 Jun 2027), 432 (8 Dec 2027), 600 (24 May 2028) … · every 168 days
@@ -1155,7 +1155,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1946-parity.choice3` — Insistir em condições melhores
 - `p.your-call.1946-parity.short` — Roxas
 - `p.your-call.1946-parity.did` — Roxas aceitou. Com seis membros da esquerdista Aliança Democrática impedidos de assumir os seus lugares na Câmara, conseguiu a aprovação da emenda pelo Congresso em 18 de setembro.
-- `p.your-call.1946-parity.next` — Em 1947, um plebiscito a aprovou, embora só 40% do eleitorado tenha participado. Os críticos viram na cláusula de paridade uma rendição imperdoável da soberania nacional.
+- `p.your-call.1946-parity.next` — Em 1947, um plebiscito a aprovou, embora só 40% do eleitorado tenha participado. Os críticos viram na cláusula de paridade uma entrega imperdoável da soberania nacional.
 - `p.your-call.1946-parity.stamp` — Roxas aceita a paridade
 
 #### 97/168 · `1981-juan-carlos` · day 97 (7 Jan 2027), 265 (24 Jun 2027), 433 (9 Dec 2027), 601 (25 May 2028) … · every 168 days
@@ -1172,20 +1172,20 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 
 #### 98/168 · `2000-pyongyang` · day 98 (8 Jan 2027), 266 (25 Jun 2027), 434 (10 Dec 2027), 602 (26 May 2028) … · every 168 days
 
-- `p.your-call.2000-pyongyang.place` — Pyongyang
+- `p.your-call.2000-pyongyang.place` — Seul
 - `p.your-call.2000-pyongyang.pov` — A sua Política do Sol busca a aproximação com a Coreia do Norte. As conversas com o Norte abrem caminho para o primeiro encontro dos dois líderes desde a divisão da Coreia. Você é o presidente da Coreia do Sul.
 - `p.your-call.2000-pyongyang.choice1` — Exigir que o líder do Norte venha a Seul
 - `p.your-call.2000-pyongyang.choice2` — Exigir conversas nucleares antes da cúpula
 - `p.your-call.2000-pyongyang.choice3` — Ir a Pyongyang encontrar Kim Jong-il
 - `p.your-call.2000-pyongyang.short` — Kim Dae-jung
 - `p.your-call.2000-pyongyang.did` — Kim Dae-jung foi a Pyongyang para a cúpula de 13 a 15 de junho de 2000 e foi recebido por Kim Jong-il. Os dois concordaram em trabalhar pela reunificação, pelos reencontros de famílias e pela cooperação econômica.
-- `p.your-call.2000-pyongyang.next` — Kim Dae-jung ganhou o Prêmio Nobel da Paz em 13 de outubro de 2000. Três anos depois, soube-se que a Coreia do Sul tinha pago ao Norte, em segredo, para que ele comparecesse à cúpula.
+- `p.your-call.2000-pyongyang.next` — Kim Dae-jung ganhou o Prêmio Nobel da Paz em 13 de outubro de 2000. Três anos depois, soube-se que a Coreia do Sul tinha pago em segredo para a Coreia do Norte realizar a cúpula.
 - `p.your-call.2000-pyongyang.stamp` — A primeira cúpula entre as Coreias
 
 #### 99/168 · `1982-falklands` · day 99 (9 Jan 2027), 267 (26 Jun 2027), 435 (11 Dec 2027), 603 (27 May 2028) … · every 168 days
 
 - `p.your-call.1982-falklands.place` — Londres
-- `p.your-call.1982-falklands.pov` — Em 2 de abril de 1982, forças argentinas ocuparam Port Stanley, a capital das ilhas Malvinas (Falkland), um território britânico a 8.000 milhas de distância, no Atlântico Sul. Você é o primeiro-ministro britânico.
+- `p.your-call.1982-falklands.pov` — Em 2 de abril de 1982, forças argentinas ocuparam Port Stanley, a capital das ilhas Malvinas (Falkland), um território britânico a 13.000 km de distância, no Atlântico Sul. Você é a primeira-ministra britânica.
 - `p.your-call.1982-falklands.choice1` — Confiar na ONU e na diplomacia
 - `p.your-call.1982-falklands.choice2` — Aceitar um acordo mediado pelos EUA
 - `p.your-call.1982-falklands.choice3` — Enviar uma força-tarefa para retomá-las
@@ -1202,9 +1202,9 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1639-sakoku.choice2` — Proibir os navios portugueses no Japão
 - `p.your-call.1639-sakoku.choice3` — Fechar o Japão a todos os europeus
 - `p.your-call.1639-sakoku.short` — Iemitsu
-- `p.your-call.1639-sakoku.did` — Em 1639, o governo de Iemitsu expulsou os portugueses e proibiu os navios deles. Só um pequeno número de comerciantes holandeses pôde ficar, na minúscula ilha de Dejima.
+- `p.your-call.1639-sakoku.did` — Em 1639, o governo de Iemitsu expulsou os portugueses e proibiu os navios deles. Só um pequeno número de comerciantes holandeses pôde ficar e, em 1641, eles foram levados para a minúscula ilha de Dejima.
 - `p.your-call.1639-sakoku.next` — Em 1640, Macau enviou emissários para reabrir o comércio; quatro embaixadores e 57 dos seus acompanhantes e tripulantes foram executados.
-- `p.your-call.1639-sakoku.stamp` — O Japão proíbe os portugueses
+- `p.your-call.1639-sakoku.stamp` — O Japão expulsa os portugueses
 
 #### 101/168 · `2003-iraq-vote` · day 101 (11 Jan 2027), 269 (28 Jun 2027), 437 (13 Dec 2027), 605 (29 May 2028) … · every 168 days
 
@@ -1215,7 +1215,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.2003-iraq-vote.choice3` — Oferecer apoio, mas sem tropas de combate
 - `p.your-call.2003-iraq-vote.short` — Blair
 - `p.your-call.2003-iraq-vote.did` — Blair levou a guerra à votação na Câmara dos Comuns em 18 de março de 2003, dizendo que um voto pela retirada das tropas também o tiraria do cargo. A moção foi aprovada por 412 votos a 149.
-- `p.your-call.2003-iraq-vote.next` — Robin Cook renunciou ao governo em protesto. A campanha britânica no Iraque, a Operação Telic, começou um dia depois da votação.
+- `p.your-call.2003-iraq-vote.next` — Robin Cook tinha deixado o governo em protesto na véspera. A campanha britânica no Iraque, a Operação Telic, começou menos de dois dias depois da votação.
 - `p.your-call.2003-iraq-vote.stamp` — Blair leva a Grã-Bretanha à guerra
 
 #### 102/168 · `261bc-kalinga` · day 102 (12 Jan 2027), 270 (29 Jun 2027), 438 (14 Dec 2027), 606 (30 May 2028) … · every 168 days
@@ -1239,7 +1239,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1985-anti-alcohol.choice2` — Deixar como está: o Estado precisa da receita
 - `p.your-call.1985-anti-alcohol.choice3` — Financiar tratamentos, mas não mexer nas vendas
 - `p.your-call.1985-anti-alcohol.short` — Gorbachev
-- `p.your-call.1985-anti-alcohol.did` — Em maio de 1985, Gorbachev lançou uma campanha contra a bebida. O preço da vodca subiu de 20 a 30%, o horário de venda foi reduzido e vinhedos foram destruídos.
+- `p.your-call.1985-anti-alcohol.did` — Em maio de 1985, Gorbachev lançou uma campanha contra a bebida. O preço da vodca subiu entre 20% e 30%, o horário de venda foi reduzido e vinhedos foram destruídos.
 - `p.your-call.1985-anti-alcohol.next` — A expectativa de vida subiu de 67,7 anos em 1984 para 69,8 em 1987. Mas a produção clandestina de bebida disparou, a receita do Estado caiu e a campanha foi abandonada depois de 1987.
 - `p.your-call.1985-anti-alcohol.stamp` — Gorbachev contra a bebida
 
@@ -1258,7 +1258,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 105/168 · `2003-congestion-charge` · day 105 (15 Jan 2027), 273 (2 Jul 2027), 441 (17 Dec 2027), 609 (2 Jun 2028) … · every 168 days
 
 - `p.your-call.2003-congestion-charge.place` — Londres
-- `p.your-call.2003-congestion-charge.pov` — O trânsito em Londres se arrasta a uma média de 12 milhas por hora, e o transporte da cidade sofre com a falta crônica de dinheiro. Você é o prefeito de Londres.
+- `p.your-call.2003-congestion-charge.pov` — O trânsito no centro de Londres se arrasta a cerca de 16 km/h, e o transporte da cidade vive com falta de dinheiro. Você é o prefeito de Londres.
 - `p.your-call.2003-congestion-charge.choice1` — Gastar mais com ônibus e trens
 - `p.your-call.2003-congestion-charge.choice2` — Cobrar 5 libras de quem dirigir no centro
 - `p.your-call.2003-congestion-charge.choice3` — Deixar as ruas como estão por enquanto
@@ -1270,10 +1270,10 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 106/168 · `1631-taj-mahal` · day 106 (16 Jan 2027), 274 (3 Jul 2027), 442 (18 Dec 2027), 610 (3 Jun 2028) … · every 168 days
 
 - `p.your-call.1631-taj-mahal.place` — Agra
-- `p.your-call.1631-taj-mahal.pov` — A sua esposa favorita o acompanhou na campanha do Decão, mesmo grávida. Em junho de 1631, ela morreu ao dar à luz o seu 14º filho. Ela está enterrada provisoriamente. Você é o imperador mogol.
+- `p.your-call.1631-taj-mahal.pov` — A sua esposa favorita foi com você na campanha do Decã, mesmo grávida. Em junho de 1631, ela morreu ao dar à luz o seu 14º filho. Ela está enterrada provisoriamente. Você é o imperador mogol.
 - `p.your-call.1631-taj-mahal.choice1` — Dar a ela um túmulo modesto e seguir em frente
 - `p.your-call.1631-taj-mahal.choice2` — Homenageá-la com uma mesquita e obras de caridade
-- `p.your-call.1631-taj-mahal.choice3` — Construir para ela o túmulo mais belo de todos
+- `p.your-call.1631-taj-mahal.choice3` — Construir para ela um túmulo enorme e caríssimo
 - `p.your-call.1631-taj-mahal.short` — Shah Jahan
 - `p.your-call.1631-taj-mahal.did` — Shah Jahan mandou construir um mausoléu em memória dela em 1631. As obras começaram em 1632, sob o comando do arquiteto da corte, Ustad Ahmad Lahori.
 - `p.your-call.1631-taj-mahal.next` — Mais de 20.000 operários e artesãos construíram o Taj Mahal. Deposto por Aurangzeb em 1658, Shah Jahan foi sepultado ali, ao lado da esposa, em 1666.
@@ -1288,7 +1288,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1968-prague.choice3` — Aceitar as reformas e esperar
 - `p.your-call.1968-prague.short` — Brejnev
 - `p.your-call.1968-prague.did` — Brejnev levou o plano adiante. Na noite de 20 de agosto de 1968, 250.000 soldados do Pacto de Varsóvia e 2.000 tanques entraram na Tchecoslováquia, e Dubček foi levado a Moscou.
-- `p.your-call.1968-prague.next` — A invasão matou 137 tchecos e eslovacos. Em abril de 1969, Dubček foi forçado a deixar o poder, e Moscou passou a reivindicar o direito de intervir onde quer que o regime comunista fosse ameaçado.
+- `p.your-call.1968-prague.next` — A invasão matou 137 tchecos e eslovacos. Ainda em 1968, Moscou passou a reivindicar o direito de intervir onde quer que o regime comunista fosse ameaçado, e em abril de 1969 Dubček foi forçado a deixar o poder.
 - `p.your-call.1968-prague.stamp` — Os soviéticos invadem a Tchecoslováquia
 
 #### 108/168 · `1994-real-plan` · day 108 (18 Jan 2027), 276 (5 Jul 2027), 444 (20 Dec 2027), 612 (5 Jun 2028) … · every 168 days
@@ -1298,9 +1298,9 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1994-real-plan.choice1` — Congelar de novo os preços e salários
 - `p.your-call.1994-real-plan.choice2` — Criar uma nova moeda em etapas
 - `p.your-call.1994-real-plan.choice3` — Adotar o dólar americano como moeda do Brasil
-- `p.your-call.1994-real-plan.short` — Cardoso
-- `p.your-call.1994-real-plan.did` — A equipe de Cardoso criou uma moeda virtual, a URV, que valia cerca de 1 dólar americano. Os preços fixados em URV foram então convertidos em uma nova moeda, o real, em 1º de julho de 1994.
-- `p.your-call.1994-real-plan.next` — Ao contrário dos planos anteriores, ele não usou nenhum congelamento geral de preços e salários. No fim de 1996, a inflação, por algumas medidas, já caminhava para menos de 20% ao ano.
+- `p.your-call.1994-real-plan.short` — Fernando Henrique
+- `p.your-call.1994-real-plan.did` — A equipe de Fernando Henrique criou a URV, uma unidade só para preços, sem notas nem moedas, que valia cerca de 1 dólar americano. Em 1º de julho de 1994, os preços em URV passaram para uma nova moeda, o real.
+- `p.your-call.1994-real-plan.next` — Ao contrário dos planos anteriores, o Plano Real não usou nenhum congelamento geral de preços e salários. No fim de 1996, a inflação, segundo alguns índices, já tinha caído para menos de 20% ao ano.
 - `p.your-call.1994-real-plan.stamp` — O Plano Real
 
 #### 109/168 · `1593-saint-denis` · day 109 (19 Jan 2027), 277 (6 Jul 2027), 445 (21 Dec 2027), 613 (6 Jun 2028) … · every 168 days
@@ -1312,7 +1312,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1593-saint-denis.choice3` — Renunciar à sua fé protestante
 - `p.your-call.1593-saint-denis.short` — Henrique
 - `p.your-call.1593-saint-denis.did` — Em 25 de julho de 1593, em Saint-Denis, Henrique renunciou formalmente à fé protestante. Em poucas semanas, o apoio à Liga Católica se desfez.
-- `p.your-call.1593-saint-denis.next` — Ele foi coroado em Chartres em 17 de fevereiro de 1594, e Paris se rendeu em 22 de março. Em 1598, o seu Édito de Nantes deu aos protestantes uma tolerância limitada.
+- `p.your-call.1593-saint-denis.next` — Ele foi coroado em Chartres em 27 de fevereiro de 1594, e Paris se rendeu em 22 de março. Em 1598, o seu Édito de Nantes deu aos protestantes alguma liberdade religiosa.
 - `p.your-call.1593-saint-denis.stamp` — Henrique IV se torna católico
 
 #### 110/168 · `1952-bolivia-tin` · day 110 (20 Jan 2027), 278 (7 Jul 2027), 446 (22 Dec 2027), 614 (7 Jun 2028) … · every 168 days
@@ -1330,13 +1330,13 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 111/168 · `1991-yeltsin-tank` · day 111 (21 Jan 2027), 279 (8 Jul 2027), 447 (23 Dec 2027), 615 (8 Jun 2028) … · every 168 days
 
 - `p.your-call.1991-yeltsin-tank.place` — Moscou
-- `p.your-call.1991-yeltsin-tank.pov` — Comunistas da linha dura tentam tomar o poder e mantêm o presidente soviético retido em sua datcha. Tropas estão entrando em Moscou, e você está na lista de prisões da KGB. Você é o presidente da Rússia.
+- `p.your-call.1991-yeltsin-tank.pov` — Comunistas da linha dura tentam tomar o poder e mantêm o presidente soviético retido em sua datcha. Tropas estão entrando em Moscou, e você está na lista de quem a KGB vai prender. Você é o presidente da Rússia.
 - `p.your-call.1991-yeltsin-tank.choice1` — Se esconder na datcha, fora de Moscou
 - `p.your-call.1991-yeltsin-tank.choice2` — Subir em um tanque e denunciar o golpe
 - `p.your-call.1991-yeltsin-tank.choice3` — Negociar com os líderes do golpe
 - `p.your-call.1991-yeltsin-tank.short` — Ieltsin
-- `p.your-call.1991-yeltsin-tank.did` — Ieltsin foi à Casa Branca de Moscou, subiu em um tanque e leu um apelo ao povo. O texto chamava os fatos de tentativa de golpe e pedia uma greve geral.
-- `p.your-call.1991-yeltsin-tank.next` — Multidões ergueram barricadas em volta da Casa Branca, e três homens morreram. O golpe desmoronou em dois dias; em 25 de dezembro, Gorbachev renunciou.
+- `p.your-call.1991-yeltsin-tank.did` — Ieltsin foi à Casa Branca, a sede do parlamento da Rússia, subiu em um tanque e leu um apelo ao povo. O texto chamava os fatos de tentativa de golpe e pedia uma greve geral.
+- `p.your-call.1991-yeltsin-tank.next` — Multidões ergueram barricadas em volta da Casa Branca, e três homens morreram. O golpe desmoronou em três dias; em 25 de dezembro, o presidente soviético, Gorbachev, renunciou.
 - `p.your-call.1991-yeltsin-tank.stamp` — Ieltsin em cima do tanque
 
 #### 112/168 · `1810-cry-of-dolores` · day 112 (22 Jan 2027), 280 (9 Jul 2027), 448 (24 Dec 2027), 616 (9 Jun 2028) … · every 168 days
@@ -1354,21 +1354,21 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 113/168 · `1955-austria-neutral` · day 113 (23 Jan 2027), 281 (10 Jul 2027), 449 (25 Dec 2027), 617 (10 Jun 2028) … · every 168 days
 
 - `p.your-call.1955-austria-neutral.place` — Viena
-- `p.your-call.1955-austria-neutral.pov` — Quatro potências ocupam o seu país desde a guerra. Em Moscou, os soviéticos oferecem retirar as suas tropas se o seu país se declarar permanentemente neutro. Você é o chanceler da Áustria.
+- `p.your-call.1955-austria-neutral.pov` — Quatro potências ocupam o seu país desde a guerra. Em Moscou, os soviéticos oferecem retirar as tropas se o seu país se declarar permanentemente neutro. Você é o chanceler da Áustria.
 - `p.your-call.1955-austria-neutral.choice1` — Recusar e esperar uma oferta melhor
 - `p.your-call.1955-austria-neutral.choice2` — Aceitar a neutralidade para acabar com a ocupação
 - `p.your-call.1955-austria-neutral.choice3` — Buscar um lugar na aliança ocidental
 - `p.your-call.1955-austria-neutral.short` — Raab
-- `p.your-call.1955-austria-neutral.did` — Raab aceitou. Em 15 de abril de 1955, ele leu uma declaração de que a Áustria declararia a neutralidade “como a praticada pela Confederação Suíça”.
+- `p.your-call.1955-austria-neutral.did` — Raab aceitou. Em 15 de abril de 1955, ele leu um texto segundo o qual a Áustria declararia a neutralidade “como a praticada pela Confederação Suíça”.
 - `p.your-call.1955-austria-neutral.next` — O Tratado de Estado foi assinado no Palácio Belvedere, em Viena, em 15 de maio de 1955. Em 26 de outubro, o parlamento austríaco reafirmou a neutralidade permanente do país.
 - `p.your-call.1955-austria-neutral.stamp` — A Áustria escolhe a neutralidade
 
 #### 114/168 · `1971-7-march` · day 114 (24 Jan 2027), 282 (11 Jul 2027), 450 (26 Dec 2027), 618 (11 Jun 2028) … · every 168 days
 
 - `p.your-call.1971-7-march.place` — Daca
-- `p.your-call.1971-7-march.pov` — O seu partido ganhou 167 das 169 cadeiras do Paquistão Oriental, mas o presidente do Paquistão adiou a posse do seu governo. Muita gente pede abertamente que você declare a independência. Você é o líder da Liga Awami.
-- `p.your-call.1971-7-march.choice1` — Declarar já a independência do Paquistão
-- `p.your-call.1971-7-march.choice2` — Chamar o povo à luta, sem declarar
+- `p.your-call.1971-7-march.pov` — O seu partido ganhou 167 das 169 cadeiras do Paquistão Oriental, mas o presidente do Paquistão adiou a primeira reunião do novo parlamento. Muita gente pede abertamente que você declare a independência. Você é o líder da Liga Awami.
+- `p.your-call.1971-7-march.choice1` — Declarar já a independência
+- `p.your-call.1971-7-march.choice2` — Chamar à luta, sem declarar independência
 - `p.your-call.1971-7-march.choice3` — Suspender os protestos e esperar as negociações
 - `p.your-call.1971-7-march.short` — Mujib
 - `p.your-call.1971-7-march.did` — Em 7 de março de 1971, diante de mais de um milhão de pessoas em Daca, Mujib disse que a luta, desta vez, era pela independência. Mas não fez nenhuma declaração direta e impôs condições, como o fim da lei marcial.
@@ -1407,7 +1407,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1940-war-cabinet.choice2` — Recusar qualquer conversa e seguir lutando
 - `p.your-call.1940-war-cabinet.choice3` — Pedir aos Estados Unidos que façam a mediação
 - `p.your-call.1940-war-cabinet.short` — Churchill
-- `p.your-call.1940-war-cabinet.did` — Na reunião do gabinete de guerra de 28 de maio de 1940, Churchill rejeitou buscar mediação por meio de Mussolini. O seu gabinete ampliado, de 25 membros, apoiou então por unanimidade continuar lutando.
+- `p.your-call.1940-war-cabinet.did` — Na reunião do gabinete de guerra de 28 de maio de 1940, Churchill se recusou a buscar a mediação de Mussolini. O seu gabinete ampliado, de 25 membros, apoiou então, por unanimidade, a decisão de continuar lutando.
 - `p.your-call.1940-war-cabinet.next` — Halifax aceitou a rejeição da proposta dele. Segundo estimativas, 338.226 militares foram evacuados, mas quase todo o equipamento se perdeu.
 - `p.your-call.1940-war-cabinet.stamp` — Churchill luta até o fim
 
@@ -1427,7 +1427,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 
 - `p.your-call.1912-qing-abdication.place` — Pequim
 - `p.your-call.1912-qing-abdication.pov` — A revolução estourou em outubro de 1911, e 13 das 18 províncias se separaram. O seu próprio primeiro-ministro agora apoia uma república. Você é a imperatriz-viúva, que governa em nome de um imperador de seis anos.
-- `p.your-call.1912-qing-abdication.choice1` — Continuar lutando, como pedem alguns leais
+- `p.your-call.1912-qing-abdication.choice1` — Continuar lutando, como pedem alguns monarquistas
 - `p.your-call.1912-qing-abdication.choice2` — Abdicar por ele em condições generosas
 - `p.your-call.1912-qing-abdication.choice3` — Insistir em uma monarquia constitucional
 - `p.your-call.1912-qing-abdication.short` — Longyu
@@ -1443,7 +1443,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1492-columbus.choice2` — Apoiar a viagem e aceitar as condições dele
 - `p.your-call.1492-columbus.choice3` — Apoiar, mas recusar as exigências dele
 - `p.your-call.1492-columbus.short` — Isabel
-- `p.your-call.1492-columbus.did` — Convencida por Luis de Santángel, escrivão do rei, Isabel mandou um guarda real trazer Cristóvão Colombo de volta. Em 17 de abril de 1492, os monarcas assinaram as Capitulações de Santa Fé.
+- `p.your-call.1492-columbus.did` — Convencida por Luis de Santángel, que cuidava das finanças reais, Isabel mandou um guarda real trazer Cristóvão Colombo de volta. Em 17 de abril de 1492, os monarcas assinaram as Capitulações de Santa Fé.
 - `p.your-call.1492-columbus.next` — Colombo partiu de Palos de la Frontera em 3 de agosto de 1492 com três navios. Chegou às Américas em 12 de outubro.
 - `p.your-call.1492-columbus.stamp` — Isabel apoia Colombo
 
@@ -1475,7 +1475,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 123/168 · `1979-shah-leaves` · day 123 (2 Feb 2027), 291 (20 Jul 2027), 459 (4 Jan 2028), 627 (20 Jun 2028) … · every 168 days
 
 - `p.your-call.1979-shah-leaves.place` — Teerã
-- `p.your-call.1979-shah-leaves.pov` — Você governa o Irã desde 1941. Depois de meses de manifestações violentas e de um motim no exército, o aiatolá Khomeini, no exílio, declarou um conselho para substituir o governo. Você é o xá do Irã.
+- `p.your-call.1979-shah-leaves.pov` — Você governa o Irã desde 1941. Depois de meses de manifestações violentas e de um motim no exército, o aiatolá Khomeini, no exílio, anunciou a criação de um conselho para substituir o governo. Você é o xá do Irã.
 - `p.your-call.1979-shah-leaves.choice1` — Deixar o Irã, oficialmente de férias
 - `p.your-call.1979-shah-leaves.choice2` — Mandar o exército esmagar a revolta
 - `p.your-call.1979-shah-leaves.choice3` — Ficar e apoiar o seu novo primeiro-ministro
@@ -1505,7 +1505,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1980-reconciliation.choice3` — Nacionalizar as fazendas e empresas dos brancos
 - `p.your-call.1980-reconciliation.short` — Mugabe
 - `p.your-call.1980-reconciliation.did` — Mugabe pediu união: “Vamos transformar espadas em arados”. Ele nomeou dois brancos ministros, David Smith e Denis Norman, no gabinete empossado em 19 de abril de 1980.
-- `p.your-call.1980-reconciliation.next` — Nomeou também Peter Walls, ex-chefe do exército da Rodésia, embora Walls tenha saído antes do fim do ano. Anos depois, Mugabe tomou fazendas de brancos sem indenização.
+- `p.your-call.1980-reconciliation.next` — Ele também pôs Peter Walls, ex-chefe do exército da Rodésia, no comando das novas forças armadas, mas Walls saiu antes do fim do ano. Anos depois, Mugabe tomou fazendas de brancos sem indenização.
 - `p.your-call.1980-reconciliation.stamp` — A reconciliação de Mugabe
 
 #### 126/168 · `1867-maximilian` · day 126 (5 Feb 2027), 294 (23 Jul 2027), 462 (7 Jan 2028), 630 (23 Jun 2028) … · every 168 days
@@ -1524,12 +1524,12 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 
 - `p.your-call.1947-partition.place` — Nova Délhi
 - `p.your-call.1947-partition.pov` — Você deve passar o poder aos indianos até 30 de junho de 1948 e evitar a partição. Distúrbios entre comunidades religiosas tomam conta de Délhi e Bombaim, e a Liga Muçulmana exige o Paquistão. Você é o vice-rei da Índia.
-- `p.your-call.1947-partition.choice1` — Manter junho de 1948 e uma Índia unida
+- `p.your-call.1947-partition.choice1` — Manter o prazo e uma Índia unida
 - `p.your-call.1947-partition.choice2` — Dividir a Índia e passar o poder antes
 - `p.your-call.1947-partition.choice3` — Manter o domínio britânico até a ordem voltar
 - `p.your-call.1947-partition.short` — Mountbatten
-- `p.your-call.1947-partition.did` — Mountbatten concluiu que uma Índia unida não era mais possível. Em 3 de junho de 1947, anunciou que o poder iria para dois governos, Índia e Paquistão, um ano antes do previsto.
-- `p.your-call.1947-partition.next` — A partição entrou em vigor em 15 de agosto de 1947, e as fronteiras foram anunciadas dois dias depois. Acredita-se que mais de 15 milhões de pessoas tenham migrado através delas.
+- `p.your-call.1947-partition.did` — Mountbatten concluiu que uma Índia unida não era mais possível. Em 3 de junho de 1947, anunciou que o poder iria para dois governos, Índia e Paquistão, dez meses antes do previsto.
+- `p.your-call.1947-partition.next` — A partição entrou em vigor em 15 de agosto de 1947, e as fronteiras foram anunciadas dois dias depois. Acredita-se que mais de 15 milhões de pessoas tenham cruzado essas fronteiras.
 - `p.your-call.1947-partition.stamp` — A partição antecipada
 
 #### 128/168 · `1862-emancipation` · day 128 (7 Feb 2027), 296 (25 Jul 2027), 464 (9 Jan 2028), 632 (25 Jun 2028) … · every 168 days
@@ -1559,13 +1559,13 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 130/168 · `1990-batmonkh` · day 130 (9 Feb 2027), 298 (27 Jul 2027), 466 (11 Jan 2028), 634 (27 Jun 2028) … · every 168 days
 
 - `p.your-call.1990-batmonkh.place` — Ulan Bator
-- `p.your-call.1990-batmonkh.pov` — Grevistas de fome na Praça Sukhbaatar exigem que o seu governo renuncie. Pedem a você que assine um decreto de repressão aos manifestantes. Você é o líder da Mongólia comunista.
+- `p.your-call.1990-batmonkh.pov` — Pessoas em greve de fome na Praça Sukhbaatar exigem que o seu governo renuncie. Outros pedem que você assine um decreto de repressão aos manifestantes. Você é o líder da Mongólia comunista.
 - `p.your-call.1990-batmonkh.choice1` — Assinar o decreto e esvaziar a praça
 - `p.your-call.1990-batmonkh.choice2` — Negociar com os grevistas e continuar no cargo
 - `p.your-call.1990-batmonkh.choice3` — Recusar a força; renunciar com o Politburo
 - `p.your-call.1990-batmonkh.short` — Batmönkh
 - `p.your-call.1990-batmonkh.did` — Batmönkh recusou: “Nós, poucos mongóis, ainda não chegamos ao ponto de fazer sangrar o nariz uns dos outros”. Em 9 de março de 1990, o Politburo que ele chefiava renunciou.
-- `p.your-call.1990-batmonkh.next` — Em 10 de maio de 1990, o parlamento declarou que haveria eleições livres e multipartidárias em julho. O antigo partido governante ficou com quase três quartos das cadeiras.
+- `p.your-call.1990-batmonkh.next` — Em 10 de maio de 1990, o parlamento declarou que haveria eleições livres e multipartidárias em julho. O antigo partido governante ficou com uma ampla maioria das cadeiras.
 - `p.your-call.1990-batmonkh.stamp` — Os líderes mongóis deixam o poder
 
 #### 131/168 · `1967-nasser-resigns` · day 131 (10 Feb 2027), 299 (28 Jul 2027), 467 (12 Jan 2028), 635 (28 Jun 2028) … · every 168 days
@@ -1583,38 +1583,38 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 132/168 · `1983-rigueur` · day 132 (11 Feb 2027), 300 (29 Jul 2027), 468 (13 Jan 2028), 636 (29 Jun 2028) … · every 168 days
 
 - `p.your-call.1983-rigueur.place` — Paris
-- `p.your-call.1983-rigueur.pov` — A sua política de estímulo logo agravou o déficit do orçamento e o déficit comercial. O franco foi desvalorizado duas vezes, e a esquerda acaba de perder as eleições locais. Você é o presidente da França.
+- `p.your-call.1983-rigueur.pov` — A sua política de estímulo logo agravou o déficit do orçamento e o déficit comercial. O franco foi desvalorizado duas vezes dentro do Sistema Monetário Europeu (SME), e a esquerda acaba de perder as eleições locais. Você é o presidente da França.
 - `p.your-call.1983-rigueur.choice1` — Sair do SME e seguir gastando
 - `p.your-call.1983-rigueur.choice2` — Proteger a indústria limitando importações
 - `p.your-call.1983-rigueur.choice3` — Ficar no SME e adotar a austeridade
 - `p.your-call.1983-rigueur.short` — Mitterrand
-- `p.your-call.1983-rigueur.did` — Em março de 1983, Mitterrand manteve o franco no Sistema Monetário Europeu (SME) e fez o “tournant de la rigueur”, a virada da austeridade. Os impostos subiram, e os salários deixaram de ser atrelados aos preços.
+- `p.your-call.1983-rigueur.did` — Em março de 1983, Mitterrand manteve o franco no Sistema Monetário Europeu (SME) e adotou a austeridade, com orçamentos apertados. Os impostos subiram, e os salários deixaram de ser atrelados aos preços.
 - `p.your-call.1983-rigueur.next` — O primeiro-ministro Mauroy e o ministro das Finanças Jacques Delors puseram em prática um drástico plano de austeridade. A esquerda nunca assumiu essa virada politicamente, preferindo chamá-la de “parêntese”.
 - `p.your-call.1983-rigueur.stamp` — A virada de austeridade de Mitterrand
 
 #### 133/168 · `1822-san-martin` · day 133 (12 Feb 2027), 301 (30 Jul 2027), 469 (14 Jan 2028), 637 (30 Jun 2028) … · every 168 days
 
 - `p.your-call.1822-san-martin.place` — Lima
-- `p.your-call.1822-san-martin.pov` — Um grande exército realista, bem armado, ainda mantém Cusco. Em Guaiaquil você pediu a Bolívar que enviasse um exército ao Peru; ele ofereceu menos de 2.000 homens. Você é o Protetor do Peru.
+- `p.your-call.1822-san-martin.pov` — Um grande exército leal à Espanha, bem armado, ainda controla Cusco. Em Guaiaquil você pediu a Bolívar que enviasse um exército ao Peru; ele ofereceu menos de 2.000 homens. Você é o Protetor do Peru.
 - `p.your-call.1822-san-martin.choice1` — Seguir lutando com as forças que tem
 - `p.your-call.1822-san-martin.choice2` — Renunciar e deixar o Peru para outros
 - `p.your-call.1822-san-martin.choice3` — Servir sob o comando de Bolívar
 - `p.your-call.1822-san-martin.short` — San Martín
 - `p.your-call.1822-san-martin.did` — Em 20 de setembro de 1822, quando se reuniu o primeiro Congresso Constituinte do Peru, San Martín renunciou e depôs a faixa de Protetor. Na madrugada de 21 de setembro, zarpou para Valparaíso.
-- `p.your-call.1822-san-martin.next` — Mais tarde, deixou a América do Sul de vez e se aposentou na França. Bolívar deu continuidade à guerra de libertação.
+- `p.your-call.1822-san-martin.next` — Mais tarde, ele deixou a América do Sul de vez e foi viver na França. Bolívar deu continuidade à guerra de libertação.
 - `p.your-call.1822-san-martin.stamp` — San Martín se afasta
 
 #### 134/168 · `1990-one-for-one` · day 134 (13 Feb 2027), 302 (31 Jul 2027), 470 (15 Jan 2028), 638 (1 Jul 2028) … · every 168 days
 
 - `p.your-call.1990-one-for-one.place` — Bonn
-- `p.your-call.1990-one-for-one.pov` — A Alemanha Oriental vai adotar o marco alemão. No mercado negro, cinco a dez marcos orientais compravam um marco alemão, mas os alemães orientais exigem a troca de um por um. Você é o chanceler da Alemanha Ocidental.
+- `p.your-call.1990-one-for-one.pov` — A Alemanha Oriental vai adotar o marco da Alemanha Ocidental. No mercado negro, cinco a dez marcos orientais compravam um marco ocidental, mas os alemães orientais exigem a troca de um por um. Você é o chanceler da Alemanha Ocidental.
 - `p.your-call.1990-one-for-one.choice1` — Trocar na razão de dois marcos orientais por um
 - `p.your-call.1990-one-for-one.choice2` — Trocar salários e poupanças de um por um
 - `p.your-call.1990-one-for-one.choice3` — Adiar a união monetária por enquanto
 - `p.your-call.1990-one-for-one.short` — Kohl
-- `p.your-call.1990-one-for-one.did` — Contra o conselho dos principais economistas, o governo de Kohl trocou salários, ordenados, aposentadorias e aluguéis de um por um. As poupanças foram trocadas de um por um até um limite de 2.000 a 6.000 marcos, conforme a idade.
-- `p.your-call.1990-one-for-one.next` — O marco alemão chegou à Alemanha Oriental em 1º de julho de 1990. Muitas empresas orientais deixaram de poder competir, e vieram fechamentos e demissões em massa.
-- `p.your-call.1990-one-for-one.stamp` — Um marco alemão por marco oriental
+- `p.your-call.1990-one-for-one.did` — Contra o conselho dos principais economistas, o governo de Kohl trocou salários, aposentadorias e aluguéis de um por um. As poupanças foram trocadas de um por um até um limite de 2.000 a 6.000 marcos, conforme a idade.
+- `p.your-call.1990-one-for-one.next` — O marco ocidental chegou à Alemanha Oriental em 1º de julho de 1990. Muitas empresas orientais deixaram de poder competir, e vieram fechamentos e demissões em massa.
+- `p.your-call.1990-one-for-one.stamp` — Um marco ocidental por um oriental
 
 #### 135/168 · `1977-hunting-ban` · day 135 (14 Feb 2027), 303 (1 Aug 2027), 471 (16 Jan 2028), 639 (2 Jul 2028) … · every 168 days
 
@@ -1622,22 +1622,22 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1977-hunting-ban.pov` — A fauna do seu país, antes incontável, está diminuindo, e caçadores ilegais matam elefantes e rinocerontes em grande número. Caçadores profissionais licenciados ainda levam clientes pagantes em safáris. Você é o presidente do Quênia.
 - `p.your-call.1977-hunting-ban.choice1` — Proibir já toda a caça esportiva
 - `p.your-call.1977-hunting-ban.choice2` — Manter a caça licenciada, combater a ilegal
-- `p.your-call.1977-hunting-ban.choice3` — Proibir a venda de troféus e produtos da caça
+- `p.your-call.1977-hunting-ban.choice3` — Proibir só a venda de troféus de caça
 - `p.your-call.1977-hunting-ban.short` — Kenyatta
 - `p.your-call.1977-hunting-ban.did` — Em maio de 1977, o governo de Kenyatta proibiu toda a caça esportiva, sem dar tempo para terminar os safáris. Muitos dos 106 caçadores licenciados do Quênia souberam da medida por guardas da vida selvagem, em campo.
-- `p.your-call.1977-hunting-ban.next` — Em dezembro daquele ano, Kenyatta proibiu também a venda de troféus e produtos da caça por lojas de souvenirs. Os caçadores ilegais agiram sem freio, e a população de elefantes do Quênia caiu muito entre 1973 e 2013.
+- `p.your-call.1977-hunting-ban.next` — Em dezembro daquele ano, Kenyatta também proibiu as lojas de lembranças de vender troféus e outros produtos de animais. Os caçadores ilegais agiram sem freio, e o número de elefantes caiu muito nos anos seguintes.
 - `p.your-call.1977-hunting-ban.stamp` — O Quênia proíbe a caça
 
 #### 136/168 · `1840-waitangi` · day 136 (15 Feb 2027), 304 (2 Aug 2027), 472 (17 Jan 2028), 640 (3 Jul 2028) … · every 168 days
 
-- `p.your-call.1840-waitangi.place` — Waitangi
+- `p.your-call.1840-waitangi.place` — Nova Zelândia
 - `p.your-call.1840-waitangi.pov` — Chegam cada vez mais colonos britânicos à Nova Zelândia, alguns deles indisciplinados, e a França parece interessada em anexá-la. Você precisa garantir a soberania britânica. Você é o novo tenente-governador britânico.
 - `p.your-call.1840-waitangi.choice1` — Fazer um tratado com os chefes maoris
 - `p.your-call.1840-waitangi.choice2` — Simplesmente proclamar a soberania britânica
 - `p.your-call.1840-waitangi.choice3` — Reivindicar apenas pequenos trechos de terra
 - `p.your-call.1840-waitangi.short` — Hobson
 - `p.your-call.1840-waitangi.did` — Hobson mandou redigir um tratado em poucos dias. Em 6 de fevereiro de 1840, em Waitangi, cerca de 40 chefes o assinaram; a cada um ele disse “He iwi tahi tātou”, “Somos um só povo”.
-- `p.your-call.1840-waitangi.next` — Cerca de 540 chefes assinaram ao todo, e a soberania britânica foi proclamada em 21 de maio de 1840. O texto em maori traduzia “soberania” como “kawanatanga” (governança).
+- `p.your-call.1840-waitangi.next` — Cerca de 540 chefes assinaram ao todo, e a soberania britânica foi proclamada em 21 de maio de 1840. O texto em maori traduzia “soberania” como “kāwanatanga” (governança).
 - `p.your-call.1840-waitangi.stamp` — O Tratado de Waitangi
 
 #### 137/168 · `1991-gulf-ceasefire` · day 137 (16 Feb 2027), 305 (3 Aug 2027), 473 (18 Jan 2028), 641 (4 Jul 2028) … · every 168 days
@@ -1648,8 +1648,8 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1991-gulf-ceasefire.choice2` — Declarar cessar-fogo, com o Kuwait já livre
 - `p.your-call.1991-gulf-ceasefire.choice3` — Lutar até destruir o exército do Iraque
 - `p.your-call.1991-gulf-ceasefire.short` — Bush
-- `p.your-call.1991-gulf-ceasefire.did` — Em 28 de fevereiro de 1991, Bush anunciou um cessar-fogo, declarando o Kuwait livre e o exército iraquiano derrotado. Ele nunca tivera a intenção de derrubar Saddam Hussein.
-- `p.your-call.1991-gulf-ceasefire.next` — A guerra terrestre durou cerca de 100 horas. A escolha continuou sendo controversa: Saddam só foi removido em 2003, quando o filho de Bush era presidente.
+- `p.your-call.1991-gulf-ceasefire.did` — Em 27 de fevereiro de 1991, Bush anunciou um cessar-fogo, declarando o Kuwait livre e o exército iraquiano derrotado. Ele nunca teve a intenção de derrubar Saddam Hussein.
+- `p.your-call.1991-gulf-ceasefire.next` — A guerra terrestre durou cerca de 100 horas. A escolha continuou sendo controversa: Saddam só foi derrubado em 2003, quando o filho de Bush era presidente.
 - `p.your-call.1991-gulf-ceasefire.stamp` — Bush interrompe a Guerra do Golfo
 
 #### 138/168 · `1987-june-29` · day 138 (17 Feb 2027), 306 (4 Aug 2027), 474 (19 Jan 2028), 642 (5 Jul 2028) … · every 168 days
@@ -1660,20 +1660,20 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1987-june-29.choice2` — Aceitar eleições presidenciais diretas
 - `p.your-call.1987-june-29.choice3` — Apoiar uma repressão para acabar com os protestos
 - `p.your-call.1987-june-29.short` — Roh
-- `p.your-call.1987-june-29.did` — Em 29 de junho de 1987, Roh aceitou a exigência de eleições presidenciais diretas. Prometeu também libertar presos políticos, entre eles o líder da oposição Kim Dae-jung.
+- `p.your-call.1987-june-29.did` — Em 29 de junho de 1987, Roh aceitou a exigência de eleições presidenciais diretas. Prometeu também libertar presos políticos e devolver os direitos do líder da oposição Kim Dae-jung.
 - `p.your-call.1987-june-29.next` — Uma nova constituição foi aprovada por 94,4% dos eleitores em outubro. Com o voto da oposição dividido, Roh foi então eleito presidente com 36,6% dos votos.
 - `p.your-call.1987-june-29.stamp` — A declaração de 29 de junho
 
 #### 139/168 · `2001-argentina-default` · day 139 (18 Feb 2027), 307 (5 Aug 2027), 475 (20 Jan 2028), 643 (6 Jul 2028) … · every 168 days
 
 - `p.your-call.2001-argentina-default.place` — Buenos Aires
-- `p.your-call.2001-argentina-default.pov` — Tumultos forçaram o presidente a renunciar. O Congresso nomeou você presidente interino até as eleições. O FMI recusou uma ajuda de 1,3 bilhão de dólares; a dívida é de 132 bilhões de dólares. Você é o presidente da Argentina.
+- `p.your-call.2001-argentina-default.pov` — Tumultos forçaram o presidente a renunciar. O Congresso nomeou você presidente interino até as eleições. O FMI negou uma ajuda de 1,3 bilhão de dólares; a dívida é de 132 bilhões de dólares. Você é o presidente da Argentina.
 - `p.your-call.2001-argentina-default.choice1` — Parar de pagar a dívida externa
 - `p.your-call.2001-argentina-default.choice2` — Seguir pagando e buscar novo acordo com o FMI
 - `p.your-call.2001-argentina-default.choice3` — Acabar com a paridade de um peso por dólar
 - `p.your-call.2001-argentina-default.short` — Rodríguez Saá
 - `p.your-call.2001-argentina-default.did` — Ao tomar posse, em 23 de dezembro de 2001, Rodríguez Saá anunciou que o Estado suspenderia o pagamento da dívida externa. Disse que manteria o peso atrelado ao dólar na proporção de um para um.
-- `p.your-call.2001-argentina-default.next` — A moratória de 132 bilhões de dólares foi chamada de o maior calote já dado por um país soberano. Sem o apoio do seu partido peronista, ele renunciou depois de uma semana.
+- `p.your-call.2001-argentina-default.next` — A suspensão foi considerada o maior calote já dado por um país soberano. Sem o apoio do seu partido peronista, ele renunciou depois de uma semana.
 - `p.your-call.2001-argentina-default.stamp` — A Argentina para de pagar
 
 #### 140/168 · `1962-slavery` · day 140 (19 Feb 2027), 308 (6 Aug 2027), 476 (21 Jan 2028), 644 (7 Jul 2028) … · every 168 days
@@ -1682,11 +1682,11 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1962-slavery.pov` — Em junho, o rei proibiu a compra e a venda de pessoas, mas ter escravizados ainda é legal. Os Estados Unidos pressionam por reformas. Você é o primeiro-ministro da Arábia Saudita.
 - `p.your-call.1962-slavery.choice1` — Proibir de vez a posse de escravizados
 - `p.your-call.1962-slavery.choice2` — Manter a proibição só das vendas
-- `p.your-call.1962-slavery.choice3` — Libertar os escravizados aos poucos, em anos
+- `p.your-call.1962-slavery.choice3` — Libertar os escravizados aos poucos, ao longo de anos
 - `p.your-call.1962-slavery.short` — Faisal
 - `p.your-call.1962-slavery.did` — Em novembro de 1962, Faisal proibiu a posse de escravizados na Arábia Saudita, como parte do seu programa de reformas em dez pontos.
 - `p.your-call.1962-slavery.next` — Os tradicionalistas se opuseram, e a aplicação foi lenta: segundo alguns relatos, o comércio de escravizados continuou por pelo menos vinte anos. Alguns escravizados libertados continuaram trabalhando para os antigos donos.
-- `p.your-call.1962-slavery.stamp` — Arábia Saudita acaba com a escravidão
+- `p.your-call.1962-slavery.stamp` — A Arábia Saudita acaba com a escravidão
 
 #### 141/168 · `1898-philippines` · day 141 (20 Feb 2027), 309 (7 Aug 2027), 477 (22 Jan 2028), 645 (8 Jul 2028) … · every 168 days
 
@@ -1703,7 +1703,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 142/168 · `1967-referendum` · day 142 (21 Feb 2027), 310 (8 Aug 2027), 478 (23 Jan 2028), 646 (9 Jul 2028) … · every 168 days
 
 - `p.your-call.1967-referendum.place` — Camberra
-- `p.your-call.1967-referendum.pov` — A sua Constituição diz que os aborígenes não devem ser contados na população e impede o Parlamento de fazer leis para eles. Ativistas querem mudar isso. Você é o primeiro-ministro da Austrália.
+- `p.your-call.1967-referendum.pov` — A sua Constituição diz que os aborígenes não devem ser contados na população e impede o Parlamento de fazer leis especiais para eles. Ativistas querem mudar isso. Você é o primeiro-ministro da Austrália.
 - `p.your-call.1967-referendum.choice1` — Acabar só com a proibição de contá-los
 - `p.your-call.1967-referendum.choice2` — Deixar a Constituição como está
 - `p.your-call.1967-referendum.choice3` — Levar as duas mudanças a um referendo
@@ -1721,7 +1721,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1893-mekong.choice3` — Aceitar só uma parte das exigências
 - `p.your-call.1893-mekong.short` — Chulalongkorn
 - `p.your-call.1893-mekong.did` — O Sião se submeteu por completo às condições francesas. Chulalongkorn cedeu à França todos os territórios laosianos a leste do Mekong, e um tratado foi assinado em 3 de outubro de 1893.
-- `p.your-call.1893-mekong.next` — A França ocupou Chanthaburi até 1907. Chulalongkorn continuou fazendo concessões territoriais ao Ocidente, na esperança de que o Sião mantivesse a independência como um todo.
+- `p.your-call.1893-mekong.next` — A França ocupou Chanthaburi até 1905. Chulalongkorn continuou fazendo concessões territoriais ao Ocidente, na esperança de que o Sião, no geral, continuasse independente.
 - `p.your-call.1893-mekong.stamp` — O Sião abre mão do Laos
 
 #### 144/168 · `2000-zedillo-concedes` · day 144 (23 Feb 2027), 312 (10 Aug 2027), 480 (25 Jan 2028), 648 (11 Jul 2028) … · every 168 days
@@ -1730,7 +1730,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.2000-zedillo-concedes.pov` — O seu partido está na presidência há cerca de 70 anos. Na noite da eleição, os resultados preliminares mostram o candidato da oposição vencendo. O candidato do seu partido ainda não reconheceu a derrota. Você é o presidente do México.
 - `p.your-call.2000-zedillo-concedes.choice1` — Esperar a apuração oficial terminar
 - `p.your-call.2000-zedillo-concedes.choice2` — Ir à TV na hora e reconhecer o vencedor
-- `p.your-call.2000-zedillo-concedes.choice3` — Deixar o candidato do partido reconhecer antes
+- `p.your-call.2000-zedillo-concedes.choice3` — Deixar o seu candidato admitir a derrota antes
 - `p.your-call.2000-zedillo-concedes.short` — Zedillo
 - `p.your-call.2000-zedillo-concedes.did` — Naquela noite, Zedillo falou na TV nacional, citando os resultados preliminares do instituto eleitoral. Reconheceu a vitória de Vicente Fox, disse que tinha acabado de telefonar para ele e o parabenizou.
 - `p.your-call.2000-zedillo-concedes.next` — O PRI perdeu a presidência pela primeira vez em cerca de 70 anos. O fato de o reconhecimento ter vindo dele, e não do candidato do PRI, Francisco Labastida, causou depois tensões entre os dois.
@@ -1751,13 +1751,13 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 146/168 · `1970-black-september` · day 146 (25 Feb 2027), 314 (12 Aug 2027), 482 (27 Jan 2028), 650 (13 Jul 2028) … · every 168 days
 
 - `p.your-call.1970-black-september.place` — Amã
-- `p.your-call.1970-black-september.pov` — Grupos armados palestinos tomaram a cidade de Irbid e pedem abertamente a sua derrubada. Aviões de passageiros sequestrados foram explodidos em seu território. Você é o rei da Jordânia.
+- `p.your-call.1970-black-september.pov` — Grupos armados palestinos tomaram a cidade de Irbid e falam abertamente em derrubar você. Aviões de passageiros sequestrados foram explodidos em seu território. Você é o rei da Jordânia.
 - `p.your-call.1970-black-september.choice1` — Mandar o exército atacá-los
 - `p.your-call.1970-black-september.choice2` — Negociar um novo acordo com eles
 - `p.your-call.1970-black-september.choice3` — Pedir mediação a líderes árabes
 - `p.your-call.1970-black-september.short` — Hussein
-- `p.your-call.1970-black-september.did` — Hussein formou um governo de lei marcial e, em setembro de 1970, ordenou que o exército atacasse. Ele atingiu a sede dos fedayin em Amã.
-- `p.your-call.1970-black-september.next` — Tanques sírios entraram na Jordânia em 18 de setembro; em 22 de setembro, a maré tinha virado. Um cessar-fogo foi assinado no Cairo em 27 de setembro, e em julho de 1971 o rei expulsou os últimos combatentes.
+- `p.your-call.1970-black-september.did` — Hussein formou um governo de lei marcial e, em setembro de 1970, ordenou que o exército atacasse. As tropas atingiram a sede dos combatentes palestinos em Amã.
+- `p.your-call.1970-black-september.next` — Tanques sírios entraram na Jordânia em 18 de setembro; em 22 de setembro, a situação tinha virado. Um cessar-fogo foi assinado no Cairo em 27 de setembro, e em julho de 1971 o rei expulsou os últimos combatentes.
 - `p.your-call.1970-black-september.stamp` — Setembro Negro na Jordânia
 
 #### 147/168 · `1967-arusha` · day 147 (26 Feb 2027), 315 (13 Aug 2027), 483 (28 Jan 2028), 651 (14 Jul 2028) … · every 168 days
@@ -1816,7 +1816,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1978-reform-opening.choice2` — Fazer da modernização da economia a tarefa principal
 - `p.your-call.1978-reform-opening.choice3` — Impulsionar o crescimento com planos estatais maiores
 - `p.your-call.1978-reform-opening.short` — Deng
-- `p.your-call.1978-reform-opening.did` — A reunião plenária de 18 a 22 de dezembro de 1978 disse que a luta de classes em massa havia, em geral, chegado ao fim e fez da modernização socialista o foco do partido.
+- `p.your-call.1978-reform-opening.did` — A reunião plenária de 18 a 22 de dezembro de 1978 disse que a luta de classes em massa havia, em grande parte, chegado ao fim e fez da modernização socialista o foco do partido.
 - `p.your-call.1978-reform-opening.next` — Isso marcou o início da política de reforma e abertura. É amplamente visto como o momento em que Deng se tornou o líder supremo da China, no lugar de Hua Guofeng.
 - `p.your-call.1978-reform-opening.stamp` — Reforma e abertura
 
@@ -1847,13 +1847,13 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 154/168 · `2003-rose-revolution` · day 154 (5 Mar 2027), 322 (20 Aug 2027), 490 (4 Feb 2028), 658 (21 Jul 2028) … · every 168 days
 
 - `p.your-call.2003-rose-revolution.place` — Tbilisi
-- `p.your-call.2003-rose-revolution.pov` — Manifestantes que dizem que a eleição parlamentar foi fraudada invadiram o parlamento com rosas nas mãos. Você decretou estado de emergência, mas unidades de elite do exército se recusam a apoiá-lo. Você é o presidente da Geórgia.
+- `p.your-call.2003-rose-revolution.pov` — Manifestantes que dizem que a eleição parlamentar foi fraudada invadiram o parlamento com rosas nas mãos. Você decretou estado de emergência, mas unidades de elite do exército se recusam a apoiar você. Você é o presidente da Geórgia.
 - `p.your-call.2003-rose-revolution.choice1` — Mandar a polícia leal limpar as ruas
 - `p.your-call.2003-rose-revolution.choice2` — Renunciar e passar o poder
 - `p.your-call.2003-rose-revolution.choice3` — Prometer nova eleição, mas ficar
 - `p.your-call.2003-rose-revolution.short` — Shevardnadze
 - `p.your-call.2003-rose-revolution.did` — Na noite de 23 de novembro de 2003, depois de se reunir com os líderes da oposição Saakashvili e Zhvania, Shevardnadze anunciou a sua renúncia.
-- `p.your-call.2003-rose-revolution.next` — A presidente do parlamento, Nino Burjanadze, assumiu a presidência interina. Em 4 de janeiro de 2004, Saakashvili, sem adversários, foi eleito presidente com 96,2% dos votos.
+- `p.your-call.2003-rose-revolution.next` — A presidente do parlamento, Nino Burjanadze, assumiu a presidência interina. Em 4 de janeiro de 2004, Saakashvili, sem adversários de peso, foi eleito presidente com 96,2% dos votos.
 - `p.your-call.2003-rose-revolution.stamp` — A Revolução das Rosas
 
 #### 155/168 · `1988-ceasefire` · day 155 (6 Mar 2027), 323 (21 Aug 2027), 491 (5 Feb 2028), 659 (22 Jul 2028) … · every 168 days
@@ -1885,11 +1885,11 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1945-hiroshima.place` — Washington
 - `p.your-call.1945-hiroshima.pov` — Os seus cientistas acabam de testar um novo tipo de bomba. O Japão continua lutando, e uma invasão do Japão está sendo planejada. Você é o presidente dos Estados Unidos.
 - `p.your-call.1945-hiroshima.choice1` — Usá-la em uma cidade, sem aviso especial
-- `p.your-call.1945-hiroshima.choice2` — Demonstrá-la antes, onde ninguém mora
+- `p.your-call.1945-hiroshima.choice2` — Lançá-la primeiro onde ninguém mora
 - `p.your-call.1945-hiroshima.choice3` — Guardá-la e invadir como planejado
 - `p.your-call.1945-hiroshima.short` — Truman
 - `p.your-call.1945-hiroshima.did` — Truman deixou o plano seguir: o diário dele diz que a arma seria usada contra o Japão antes de 10 de agosto. Em 6 de agosto de 1945, o Enola Gay a lançou sobre Hiroshima.
-- `p.your-call.1945-hiroshima.next` — Ela matou de 90.000 a 166.000 pessoas em Hiroshima, cerca de metade no primeiro dia. Depois que uma segunda bomba atingiu Nagasaki, em 9 de agosto, o Japão anunciou a rendição.
+- `p.your-call.1945-hiroshima.next` — Ela matou de 90.000 a 166.000 pessoas até o fim de 1945, cerca de metade no primeiro dia. Depois que uma segunda bomba atingiu Nagasaki, em 9 de agosto, o Japão anunciou a rendição.
 - `p.your-call.1945-hiroshima.stamp` — Truman e a bomba atômica
 
 #### 158/168 · `1889-pedro-exile` · day 158 (9 Mar 2027), 326 (24 Aug 2027), 494 (8 Feb 2028), 662 (25 Jul 2028) … · every 168 days
@@ -1907,13 +1907,13 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 159/168 · `1984-snap-election` · day 159 (10 Mar 2027), 327 (25 Aug 2027), 495 (9 Feb 2028), 663 (26 Jul 2028) … · every 168 days
 
 - `p.your-call.1984-snap-election.place` — Wellington
-- `p.your-call.1984-snap-election.pov` — É ano de eleição, e a sua maioria é pequena. Um dos seus deputados não vai apoiar você no projeto antinuclear da oposição. Você é o primeiro-ministro da Nova Zelândia.
+- `p.your-call.1984-snap-election.pov` — É ano de eleição, e a sua maioria é pequena. Um dos seus deputados vai votar com a oposição no projeto antinuclear dela. Você é o primeiro-ministro da Nova Zelândia.
 - `p.your-call.1984-snap-election.choice1` — Seguir governando, mesmo perdendo essa votação
 - `p.your-call.1984-snap-election.choice2` — Convocar eleições antecipadas para o mês que vem
 - `p.your-call.1984-snap-election.choice3` — Transformar a votação em questão de confiança
 - `p.your-call.1984-snap-election.short` — Muldoon
 - `p.your-call.1984-snap-election.did` — Na noite de 14 de junho de 1984, Muldoon anunciou eleições antecipadas na televisão nacional. Elas foram realizadas um mês depois, em 14 de julho.
-- `p.your-call.1984-snap-election.next` — Os trabalhistas, liderados por David Lange, ganharam 56 das 95 cadeiras; o Partido Nacional ficou com apenas 37. Muldoon se recusou, a princípio, a desvalorizar o dólar, o que causou uma crise constitucional.
+- `p.your-call.1984-snap-election.next` — Os trabalhistas, liderados por David Lange, ganharam 56 das 95 cadeiras; o Partido Nacional ficou com apenas 37. Muldoon se recusou, a princípio, a desvalorizar o dólar neozelandês, o que causou uma crise constitucional.
 - `p.your-call.1984-snap-election.stamp` — A eleição antecipada de Muldoon
 
 #### 160/168 · `1923-ankara` · day 160 (11 Mar 2027), 328 (26 Aug 2027), 496 (10 Feb 2028), 664 (27 Jul 2028) … · every 168 days
@@ -1960,7 +1960,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1983-juntas-trial.choice2` — Anulá-la e processar os chefes da junta
 - `p.your-call.1983-juntas-trial.choice3` — Processar todos os oficiais acusados de crimes
 - `p.your-call.1983-juntas-trial.short` — Alfonsín
-- `p.your-call.1983-juntas-trial.did` — Em 13 de dezembro de 1983, Alfonsín assinou o Decreto 158, ordenando processos contra os nove oficiais das três primeiras juntas. Em 29 de dezembro, o Congresso anulou a lei de autoanistia.
+- `p.your-call.1983-juntas-trial.did` — Em 13 de dezembro de 1983, Alfonsín assinou o Decreto 158, ordenando processos contra os nove oficiais das três primeiras juntas. Em 22 de dezembro, o Congresso anulou a lei de autoanistia.
 - `p.your-call.1983-juntas-trial.next` — Quando um tribunal militar se recusou a julgá-los, um tribunal civil o fez, a partir de abril de 1985. Videla e Massera foram condenados à prisão perpétua; Carlos Menem perdoou depois os condenados.
 - `p.your-call.1983-juntas-trial.stamp` — O julgamento das juntas
 
@@ -1970,10 +1970,10 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1871-prefectures.pov` — Em 1869, os senhores feudais do Japão entregaram as suas terras ao imperador, mas 261 domínios continuam existindo, ainda administrados pelos antigos senhores, como governadores. Você é um dos principais reformistas do novo governo do Japão.
 - `p.your-call.1871-prefectures.choice1` — Deixar os senhores no cargo, como governadores
 - `p.your-call.1871-prefectures.choice2` — Abolir os domínios e criar províncias
-- `p.your-call.1871-prefectures.choice3` — Eliminar os domínios aos poucos, em muitos anos
+- `p.your-call.1871-prefectures.choice3` — Eliminar os domínios aos poucos, ao longo de anos
 - `p.your-call.1871-prefectures.short` — Ōkubo
 - `p.your-call.1871-prefectures.did` — Em agosto de 1871, Ōkubo, ajudado por Saigō Takamori, fez passar um édito imperial que abolia os domínios. Províncias subordinadas ao governo de Tóquio os substituíram.
-- `p.your-call.1871-prefectures.next` — Os antigos senhores se tornaram uma nobreza pensionada que vivia em Tóquio, e o Estado assumiu as dívidas dos domínios. Em 1874, as pensões deles foram convertidas em títulos do governo.
+- `p.your-call.1871-prefectures.next` — Os antigos senhores viraram uma nobreza que vivia de pensão em Tóquio, e o Estado assumiu as dívidas dos domínios. Em 1876, as pensões deles foram convertidas em títulos do governo.
 - `p.your-call.1871-prefectures.stamp` — Os domínios viram províncias
 
 #### 165/168 · `1999-republic-referendum` · day 165 (16 Mar 2027), 333 (31 Aug 2027), 501 (15 Feb 2028), 669 (1 Aug 2028) … · every 168 days
@@ -1982,7 +1982,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 - `p.your-call.1999-republic-referendum.pov` — Você prometeu um referendo se a sua convenção apoiasse com clareza um modelo republicano. Ela apoiou um presidente escolhido pelo Parlamento, por 73 votos a 57, com 22 abstenções. Você é o primeiro-ministro da Austrália.
 - `p.your-call.1999-republic-referendum.choice1` — Levar esse modelo a um referendo
 - `p.your-call.1999-republic-referendum.choice2` — Desistir: o apoio não foi claro
-- `p.your-call.1999-republic-referendum.choice3` — Buscar um presidente eleito diretamente
+- `p.your-call.1999-republic-referendum.choice3` — Propor um presidente eleito diretamente
 - `p.your-call.1999-republic-referendum.short` — Howard
 - `p.your-call.1999-republic-referendum.did` — Howard levou o modelo a um referendo em 6 de novembro de 1999, com um presidente nomeado por dois terços do Parlamento. Uma segunda pergunta propunha um novo preâmbulo.
 - `p.your-call.1999-republic-referendum.next` — A proposta foi rejeitada: 54,87% votaram Não, e nenhum estado teve maioria pelo Sim. Os pedidos de um novo referendo foram ignorados pelo governo Howard.
@@ -1991,19 +1991,19 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 166/168 · `1972-nixon-china` · day 166 (17 Mar 2027), 334 (1 Sep 2027), 502 (16 Feb 2028), 670 (2 Aug 2028) … · every 168 days
 
 - `p.your-call.1972-nixon-china.place` — Washington
-- `p.your-call.1972-nixon-china.pov` — O seu país não tem relações oficiais com a China comunista, mas Mao diz que teria prazer em conversar com você. A guerra do Vietnã está se intensificando. Você é o presidente dos Estados Unidos.
+- `p.your-call.1972-nixon-china.pov` — O seu país não tem relações oficiais com a China comunista, mas Mao diz que teria prazer em conversar com você. A guerra do Vietnã se arrasta. Você é o presidente dos Estados Unidos.
 - `p.your-call.1972-nixon-china.choice1` — Conversar só em segredo, por meio de enviados
 - `p.your-call.1972-nixon-china.choice2` — Manter a China isolada, como antes
 - `p.your-call.1972-nixon-china.choice3` — Ir à China e se encontrar com Mao pessoalmente
 - `p.your-call.1972-nixon-china.short` — Nixon
-- `p.your-call.1972-nixon-china.did` — Nixon anunciou na televisão, ao vivo, em 15 de julho de 1971, que iria. De 21 a 28 de fevereiro de 1972, visitou a China e se encontrou com Mao, o primeiro presidente americano em exercício a fazer isso.
+- `p.your-call.1972-nixon-china.did` — Nixon anunciou na televisão, ao vivo, em 15 de julho de 1971, que iria. De 21 a 28 de fevereiro de 1972, visitou a China e se encontrou com Mao. Nixon foi o primeiro presidente americano a fazer isso no cargo.
 - `p.your-call.1972-nixon-china.next` — Nixon chamou a viagem de “a semana que mudou o mundo”. Os EUA disseram que retirariam de Taiwan as tropas que ainda tinham lá, e as relações diplomáticas formais vieram em 1979.
 - `p.your-call.1972-nixon-china.stamp` — Nixon vai à China
 
 #### 167/168 · `1990-zambia-multiparty` · day 167 (18 Mar 2027), 335 (2 Sep 2027), 503 (17 Feb 2028), 671 (3 Aug 2028) … · every 168 days
 
 - `p.your-call.1990-zambia-multiparty.place` — Lusaca
-- `p.your-call.1990-zambia-multiparty.pov` — O seu é o único partido legal. Depois de três dias de tumultos em Lusaca e de um golpe fracassado, a oposição exige o multipartidarismo. Está previsto um referendo sobre o tema. Você é o presidente da Zâmbia.
+- `p.your-call.1990-zambia-multiparty.pov` — O seu é o único partido permitido. Depois de três dias de tumultos em Lusaca e de um golpe fracassado, a oposição exige o multipartidarismo. Está previsto um referendo sobre o tema. Você é o presidente da Zâmbia.
 - `p.your-call.1990-zambia-multiparty.choice1` — Fazer o referendo, como planejado
 - `p.your-call.1990-zambia-multiparty.choice2` — Cancelá-lo e legalizar outros partidos
 - `p.your-call.1990-zambia-multiparty.choice3` — Recusar: manter o Estado de partido único
@@ -2015,13 +2015,13 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 168/168 · `1989-hungary-border` · day 168 (19 Mar 2027), 336 (3 Sep 2027), 504 (18 Feb 2028), 672 (4 Aug 2028) … · every 168 days
 
 - `p.your-call.1989-hungary-border.place` — Budapeste
-- `p.your-call.1989-hungary-border.pov` — Milhares de alemães orientais estão no seu país, na esperança de fugir para o Ocidente pela Áustria. Deixá-los ir irritaria a Alemanha Oriental e os linhas-duras de Moscou. Você é o primeiro-ministro da Hungria.
+- `p.your-call.1989-hungary-border.pov` — Milhares de alemães orientais estão no seu país, na esperança de fugir para o Ocidente pela Áustria. Deixá-los ir irritaria a Alemanha Oriental e a linha dura de Moscou. Você é o primeiro-ministro da Hungria.
 - `p.your-call.1989-hungary-border.choice1` — Mandá-los de volta à Alemanha Oriental
 - `p.your-call.1989-hungary-border.choice2` — Manter a fronteira fechada por enquanto
 - `p.your-call.1989-hungary-border.choice3` — Abrir a fronteira e deixá-los partir
 - `p.your-call.1989-hungary-border.short` — Németh
 - `p.your-call.1989-hungary-border.did` — Németh disse em segredo ao chanceler da Alemanha Ocidental, Helmut Kohl, que a Hungria abriria a fronteira. Ela o fez na noite de 10 para 11 de setembro de 1989, sem pedir nada em troca.
-- `p.your-call.1989-hungary-border.next` — Mais de 10.000 alemães orientais saíram pela Áustria nas primeiras 24 horas. Em 9 de novembro, os portões de Berlim Ocidental foram abertos.
+- `p.your-call.1989-hungary-border.next` — Mais de 10.000 alemães orientais saíram pela Áustria nas primeiras 24 horas. Em 9 de novembro, as passagens para Berlim Ocidental foram abertas.
 - `p.your-call.1989-hungary-border.stamp` — A Hungria abre a fronteira
 
 ## U. Doubts for Khayyam

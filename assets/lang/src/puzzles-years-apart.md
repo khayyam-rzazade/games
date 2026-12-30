@@ -623,10 +623,10 @@ Every event is listed once with its forms; the note under its first line says wh
   ↳ done: it, tr, es, pt, fr · to do: nothing · used by 2 puzzles.
 - `p.years-apart.event.meiji.y` — 1868
 - `p.years-apart.event.meiji.stamp` — Meiji Restoration
-- `p.years-apart.event.railway.t` — The first public passenger railway opens
+- `p.years-apart.event.railway.t` — The first public steam railway opens
   ↳ done: it, tr, es, pt, fr · to do: nothing · used by 4 puzzles.
 - `p.years-apart.event.railway.y` — 1825
-- `p.years-apart.event.railway.stamp` — First railway
+- `p.years-apart.event.railway.stamp` — Steam railway
 - `p.years-apart.event.rome-falls.t` — Rome's last western emperor is deposed
   ↳ done: it, tr, es, pt, fr · to do: nothing · used by 6 puzzles.
 - `p.years-apart.event.rome-falls.y` — AD 476
@@ -703,7 +703,7 @@ Every event is listed once with its forms; the note under its first line says wh
   ↳ done: it, tr, es, pt, fr · to do: nothing · used by 1 puzzle.
 - `p.years-apart.event.east-india.y` — 1600
 - `p.years-apart.event.east-india.stamp` — East India Company
-- `p.years-apart.event.dna.t` — The double helix of DNA is published
+- `p.years-apart.event.dna.t` — DNA's double helix is revealed
   ↳ done: it, tr, es, pt, fr · to do: nothing · used by 2 puzzles.
 - `p.years-apart.event.dna.y` — 1953
 - `p.years-apart.event.dna.stamp` — The double helix

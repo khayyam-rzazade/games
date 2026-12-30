@@ -139,7 +139,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     1
    ],
    [
-    "Palchi",
+    "Corna di cervo",
     0
    ],
    [
@@ -149,9 +149,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   ]
  },
  "eponyms": {
-  "sign": "Prendono il nome da persone reali",
+  "sign": "Prendono il nome da persone vere",
   "stamp": "Eponimi",
-  "fact": "Ognuno prende il nome da una persona reale. I nachos portano il soprannome di Ignacio «Nacho» Anaya, il ristoratore messicano che si dice li abbia inventati per primo.",
+  "fact": "Ognuno prende il nome da una persona vera. I nachos portano il soprannome di Ignacio «Nacho» Anaya, il maître messicano che si dice li abbia inventati per primo.",
   "in": [
    "Sandwich",
    "Diesel",
@@ -655,7 +655,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "arctic-circle": {
   "sign": "Il Circolo polare artico li attraversa",
   "stamp": "Circolo polare artico",
-  "fact": "Il Circolo polare artico attraversa ciascuno di loro. A nord di quella linea, a metà estate, il sole resta alto tutta la notte.",
+  "fact": "Il Circolo polare artico attraversa ciascuno di loro. A nord di quella linea, a metà estate, il sole non tramonta nemmeno di notte.",
   "in": [
    "Norvegia",
    "Russia",
@@ -689,9 +689,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   ]
  },
  "viruses": {
-  "sign": "Le causa un virus",
+  "sign": "Sono causate da un virus",
   "stamp": "Causate da un virus",
-  "fact": "Un virus causa ciascuna di loro. La malaria viene da un parassita portato dalle zanzare; il colera e la peste vengono da batteri.",
+  "fact": "Ognuna è causata da un virus. La malaria viene da un parassita portato dalle zanzare; il colera e la peste vengono da batteri.",
   "in": [
    "Influenza",
    "Morbillo",
@@ -725,9 +725,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   ]
  },
  "woodwinds": {
-  "sign": "Sono strumenti a fiato di legno",
-  "stamp": "Fiati di legno",
-  "fact": "Sono strumenti a fiato di legno, di qualunque materiale siano fatti. Il sassofono è di ottone ma si suona con un'ancia, quindi ne fa parte.",
+  "sign": "Strumenti della famiglia dei legni",
+  "stamp": "I legni",
+  "fact": "Sono «legni», di qualunque materiale siano fatti. Il sassofono è di ottone ma si suona con un'ancia, quindi ne fa parte.",
   "in": [
    "Clarinetto",
    "Flauto",
@@ -907,7 +907,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "molluscs": {
   "sign": "Sono molluschi",
   "stamp": "Molluschi",
-  "fact": "Sono molluschi. Il polpo è parente della chiocciola del giardino; il balano è un crostaceo, come il granchio.",
+  "fact": "Sono molluschi. Il polpo è parente della chiocciola di giardino; il dente di cane è un crostaceo, come il granchio.",
   "in": [
    "Polpo",
    "Chiocciola",
@@ -927,11 +927,11 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "Lumaca",
+    "Limaccia",
     1
    ],
    [
-    "Balano",
+    "Dente di cane",
     0
    ],
    [
@@ -943,7 +943,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "legumes": {
   "sign": "Sono legumi",
   "stamp": "Legumi",
-  "fact": "Sono legumi, piante della famiglia del pisello con i semi nei baccelli. L'arachide è un legume: per un botanico non è una noce.",
+  "fact": "Sono legumi, piante della famiglia del pisello con i semi nei baccelli. L'arachide è un legume: per un botanico non è frutta a guscio.",
   "in": [
    "Pisello",
    "Lenticchia",
@@ -1015,11 +1015,11 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "andersen": {
   "sign": "Sono fiabe di H. C. Andersen",
   "stamp": "Fiabe di Andersen",
-  "fact": "Hans Christian Andersen ha inventato ognuna di queste fiabe. Cenerentola e Biancaneve sono vecchie fiabe popolari che altri hanno messo per iscritto.",
+  "fact": "Hans Christian Andersen ha scritto ognuna di queste fiabe. Cenerentola e Biancaneve sono vecchie fiabe popolari che altri hanno messo per iscritto.",
   "in": [
    "La Sirenetta",
    "Il brutto anatroccolo",
-   "Mignolina"
+   "Pollicina"
   ],
   "out": [
    "Cenerentola",
@@ -1123,7 +1123,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "olympics-1896": {
   "sign": "C'erano alle prime Olimpiadi moderne",
   "stamp": "Atene 1896",
-  "fact": "Erano tutti nelle prime Olimpiadi moderne, Atene 1896. Era previsto anche il canottaggio, ma il maltempo lo fermò.",
+  "fact": "C'erano tutti alle prime Olimpiadi moderne, Atene 1896. Era previsto anche il canottaggio, ma saltò per il maltempo.",
   "in": [
    "Atletica",
    "Nuoto",
@@ -1158,11 +1158,11 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "high-capitals": {
   "sign": "Stanno a più di 2.000 metri di altezza",
-  "stamp": "Capitali in alto",
-  "fact": "Ognuna sta a più di 2.000 metri sopra il mare. La Paz, a circa 3.600 metri, è la capitale più alta del mondo.",
+  "stamp": "Capitali in quota",
+  "fact": "Ognuna sta a più di 2.000 metri di quota. La Paz, a circa 3.600 metri, è la sede di governo più alta del mondo.",
   "in": [
    "Città del Messico",
-   "Bogotá",
+   "Bogotà",
    "Addis Abeba"
   ],
   "out": [
@@ -1267,7 +1267,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "berries": {
   "sign": "Per un botanico, bacche",
   "stamp": "Vere bacche",
-  "fact": "Per un botanico la banana è una bacca e la fragola no. Una vera bacca nasce da un solo fiore e tiene i semi nella polpa.",
+  "fact": "Per un botanico la banana è una bacca e la fragola no. Una vera bacca nasce da un solo ovario di un solo fiore e tiene i semi nella polpa.",
   "in": [
    "Banana",
    "Uva",
@@ -1410,7 +1410,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "named-countries": {
   "sign": "Prendono il nome da una persona",
-  "stamp": "Nome di persona",
+  "stamp": "Dal nome di persone",
   "fact": "Ognuno prende il nome da una persona: la Colombia da Colombo, la Bolivia da Simón Bolívar, le Filippine da Filippo II, re di Spagna.",
   "in": [
    "Colombia",
@@ -1447,7 +1447,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "penguins": {
   "sign": "Ci vivono pinguini selvatici",
   "stamp": "Dove vivono i pinguini",
-  "fact": "Pinguini selvatici vivono in tutti questi posti. Nessuno vive al Polo Nord: i pinguini più a nord vivono alle Galápagos, sull'equatore.",
+  "fact": "Pinguini selvatici vivono in tutti questi posti. Al Polo Nord non ce ne sono: i pinguini più a nord vivono alle Galápagos, sull'equatore.",
   "in": [
    "Antartide",
    "Nuova Zelanda",
@@ -1555,7 +1555,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "months": {
   "sign": "Hanno 31 giorni",
   "stamp": "31 giorni",
-  "fact": "Ciascuno ha 31 giorni. Ce l'hanno entrambi anche luglio e agosto: uno prende il nome da Giulio Cesare, il mese dopo da Augusto.",
+  "fact": "Ciascuno ha 31 giorni. Li hanno anche luglio e agosto: uno prende il nome da Giulio Cesare, l'altro da Augusto.",
   "in": [
    "Gennaio",
    "Marzo",
@@ -1591,7 +1591,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "former-capitals": {
   "sign": "Un tempo erano la capitale",
   "stamp": "Ex capitali",
-  "fact": "Ognuna era un tempo la capitale del suo Paese. Rio de Janeiro lo fu del Brasile finché non subentrò Brasilia, nel 1960.",
+  "fact": "Ognuna era un tempo la capitale del suo Paese. Rio de Janeiro fu quella del Brasile finché non subentrò Brasilia, nel 1960.",
   "in": [
    "Rio de Janeiro",
    "Istanbul",
@@ -1663,9 +1663,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "equator": {
   "sign": "L'equatore li attraversa",
   "stamp": "Sull'equatore",
-  "fact": "L'equatore passa per tutti loro. L'Ecuador prende il nome proprio da lì: «ecuador» in spagnolo significa equatore.",
+  "fact": "L'equatore passa per tutti loro. Attraversa anche l'Ecuador, che prende il nome proprio da lì: «ecuador» in spagnolo significa equatore.",
   "in": [
-   "Ecuador",
+   "Somalia",
    "Kenya",
    "Indonesia"
   ],
@@ -1698,7 +1698,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "climacteric": {
   "sign": "Maturano dopo la raccolta",
-  "stamp": "Maturano dopo",
+  "stamp": "Maturano dopo la raccolta",
   "fact": "Continuano a maturare dopo la raccolta. Uva, arance e ananas no.",
   "in": [
    "Banana",
@@ -1735,7 +1735,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "below-sea-level": {
   "sign": "Sotto il livello del mare",
   "stamp": "Sotto quota zero",
-  "fact": "Si trovano tutti sotto il livello del mare. Baku, a 28 metri sotto, è la capitale più bassa del mondo.",
+  "fact": "Si trovano tutti sotto il livello del mare. Baku, 28 metri più in basso del mare, è la capitale più bassa del mondo.",
   "in": [
    "Mar Morto",
    "Valle della Morte",
@@ -1763,14 +1763,14 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "Mare di Galilea",
+    "Lago di Tiberiade",
     1
    ]
   ]
  },
  "flightless": {
   "sign": "Uccelli che non volano",
-  "stamp": "Non volatori",
+  "stamp": "Non volano",
   "fact": "Nessuno di loro sa volare. Il kakapo della Nuova Zelanda è l'unico pappagallo che non vola.",
   "in": [
    "Struzzo",
@@ -2023,7 +2023,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "arabic-words": {
   "sign": "Parole dall'arabo",
   "stamp": "Dall'arabo",
-  "fact": "Ognuna è arrivata in italiano dall'arabo, passando per altre lingue. «Algebra» viene da al-jabr, nel titolo di un libro scritto circa 1.200 anni fa.",
+  "fact": "Ognuna è arrivata in italiano dall'arabo, a volte passando per altre lingue. «Algebra» viene da al-jabr, nel titolo di un libro scritto circa 1.200 anni fa.",
   "in": [
    "Algebra",
    "Caffè",
@@ -2411,7 +2411,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "Balano",
+    "Dente di cane",
     1
    ]
   ]
@@ -2419,7 +2419,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "roman-built": {
   "sign": "Costruiti dagli antichi Romani",
   "stamp": "Costruiti dai Romani",
-  "fact": "Li hanno costruiti tutti gli antichi Romani. La Fontana di Trevi, a Roma, è molto più recente: fu terminata nel 1762.",
+  "fact": "Sono stati tutti costruiti dagli antichi Romani. La Fontana di Trevi, a Roma, è molto più recente: fu terminata nel 1762.",
   "in": [
    "Colosseo",
    "Pantheon",
@@ -2555,7 +2555,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "Jujutsu",
+    "Ju jitsu",
     1
    ]
   ]
@@ -2671,7 +2671,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "caffeine": {
   "sign": "Contengono caffeina",
   "stamp": "Caffeina",
-  "fact": "Ciascuno la contiene in natura. Il rooibos, la bevanda del Sudafrica, non ne ha: non è fatto con foglie di tè.",
+  "fact": "Contengono tutti caffeina per natura. Il rooibos, una bevanda del Sudafrica, non ne ha: non è fatto con foglie di tè.",
   "in": [
    "Caffè",
    "Tè",
@@ -2707,7 +2707,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "southern-capitals": {
   "sign": "A sud dell'equatore",
   "stamp": "A sud dell'equatore",
-  "fact": "Si trovano tutte a sud dell'equatore. Nairobi è a 1°17′ a sud, mentre Kampala, la capitale dell'Uganda, è a 0°19′ a nord.",
+  "fact": "Si trovano tutte a sud dell'equatore. Nairobi è 1°17′ a sud, mentre Kampala, la capitale dell'Uganda, è 0°19′ a nord.",
   "in": [
    "Canberra",
    "Buenos Aires",
@@ -2767,7 +2767,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     1
    ],
    [
-    "Tailandese",
+    "Thailandese",
     0
    ],
    [
@@ -2779,7 +2779,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "si-units": {
   "sign": "Unità di base del SI",
   "stamp": "Unità di base",
-  "fact": "Sono unità di base del SI. Sono sette, e le unità derivate del SI si definiscono a partire da loro. Il chilogrammo è una di esse; il grammo no.",
+  "fact": "Sono unità di base del SI. Sono sette, e le unità derivate del SI si definiscono a partire da loro. Il chilogrammo è un'unità di base; il grammo no.",
   "in": [
    "Metro",
    "Secondo",
@@ -2815,7 +2815,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "real-fish": {
   "sign": "Sono pesci",
   "stamp": "Veri pesci",
-  "fact": "Sono pesci. Stella marina, medusa e seppia no: la stella marina è un echinoderma, la seppia un mollusco.",
+  "fact": "Sono pesci. Stelle marine, meduse e seppie no: la stella marina è un echinoderma, la seppia un mollusco.",
   "in": [
    "Cavalluccio marino",
    "Squalo",
@@ -2923,7 +2923,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "andes": {
   "sign": "Le Ande li attraversano",
   "stamp": "Le Ande",
-  "fact": "Le Ande attraversano ciascuno di loro. Sono la catena montuosa più lunga di qualsiasi continente e attraversano sette Paesi.",
+  "fact": "Le Ande attraversano ciascuno di loro. Sono la catena montuosa più lunga sulla terraferma e attraversano sette Paesi.",
   "in": [
    "Cile",
    "Perù",
@@ -2959,7 +2959,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "winter-olympics": {
   "sign": "Sport olimpici invernali",
   "stamp": "Olimpiadi invernali",
-  "fact": "Sono tutti sport olimpici invernali. L'hockey su ghiaccio fu giocato per la prima volta alle Olimpiadi ad Anversa, nel 1920.",
+  "fact": "Sono tutti sport olimpici invernali. L'hockey su ghiaccio esordì alle Olimpiadi ad Anversa, nel 1920.",
   "in": [
    "Curling",
    "Biathlon",
@@ -3283,7 +3283,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "chess": {
   "sign": "Pezzi degli scacchi",
   "stamp": "Scacchi",
-  "fact": "Una scacchiera ha sei tipi di pezzo: re, regina, torre, alfiere, cavallo e pedone.",
+  "fact": "Negli scacchi ci sono sei tipi di pezzi: re, regina, torre, alfiere, cavallo e pedone.",
   "in": [
    "Re",
    "Alfiere",
@@ -3389,9 +3389,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   ]
  },
  "igneous": {
-  "sign": "Rocce ignee",
-  "stamp": "Rocce ignee",
-  "fact": "Le rocce ignee si formano quando la roccia fusa si raffredda e si indurisce. Marmo e ardesia sono metamorfiche; arenaria, calcare e creta sedimentarie.",
+  "sign": "Rocce magmatiche",
+  "stamp": "Rocce magmatiche",
+  "fact": "Le rocce magmatiche si formano quando la roccia fusa si raffredda e si indurisce. Marmo e ardesia sono rocce metamorfiche; arenaria, calcare e gesso, sedimentarie.",
   "in": [
    "Pomice",
    "Basalto",
@@ -3419,7 +3419,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "Creta",
+    "Gesso",
     0
    ]
   ]
@@ -3463,7 +3463,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "from-wheat": {
   "sign": "Fatti con il grano",
   "stamp": "Dal grano",
-  "fact": "Il cuscus e la semola vengono dal grano duro, il bulgur dai chicchi di grano spezzati e il seitan dal glutine del grano. La polenta è farina di mais.",
+  "fact": "Il cuscus e la semola vengono dal grano duro, il bulgur dai chicchi di grano spezzati e il seitan dal glutine del grano. La polenta si fa con la farina di mais.",
   "in": [
    "Cuscus",
    "Bulgur",
@@ -3535,7 +3535,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "palms": {
   "sign": "Vengono dalle palme",
   "stamp": "Dalle palme",
-  "fact": "Noci di cocco, datteri, açaí, olio di palma e noci di betel vengono tutti dalle palme. Il banano non è una palma: è un'erba gigante.",
+  "fact": "Noci di cocco, datteri, açaí, rattan e noci di betel vengono tutti dalle palme. Il banano non è una palma: è un'erba gigante.",
   "in": [
    "Noce di cocco",
    "Datteri",
@@ -3547,7 +3547,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   ],
   "door": [
    [
-    "Olio di palma",
+    "Rattan",
     1
    ],
    [
@@ -3643,11 +3643,11 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "bears": {
   "sign": "Sono orsi",
   "stamp": "Orsi",
-  "fact": "Sono tutti orsi, e lo è anche il panda gigante. Il koala è un marsupiale, e nemmeno il panda rosso e il minuscolo orso d'acqua sono orsi.",
+  "fact": "Sono tutti orsi, compreso il panda gigante. Il koala è un marsupiale, e nemmeno il panda rosso e il minuscolo orso d'acqua sono orsi.",
   "in": [
-   "Orso grizzly",
+   "Grizzly",
    "Orso polare",
-   "Orso malese"
+   "Panda gigante"
   ],
   "out": [
    "Koala",
@@ -3655,7 +3655,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   ],
   "door": [
    [
-    "Panda gigante",
+    "Orso malese",
     1
    ],
    [
@@ -3677,9 +3677,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   ]
  },
  "brass": {
-  "sign": "Strumenti a fiato di ottone",
-  "stamp": "Fiati di ottone",
-  "fact": "Sono strumenti a fiato di ottone. Il sassofono è fatto di ottone, ma si suona con un'ancia, quindi conta tra i fiati di legno.",
+  "sign": "Strumenti della famiglia degli ottoni",
+  "stamp": "Gli ottoni",
+  "fact": "Sono ottoni. Il sassofono è fatto di ottone, ma si suona con un'ancia, quindi conta tra i legni.",
   "in": [
    "Tromba",
    "Trombone",
@@ -3715,11 +3715,11 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "french-official": {
   "sign": "Il francese è lingua ufficiale",
   "stamp": "Francofoni",
-  "fact": "Il francese è lingua ufficiale per legge in ciascuno. Algeria e Tunisia lo usano molto, ma non come lingua ufficiale per legge.",
+  "fact": "Il francese è lingua ufficiale per legge in ciascuno di questi Paesi. Algeria e Tunisia lo usano molto, ma non come lingua ufficiale per legge.",
   "in": [
    "Francia",
    "Canada",
-   "Monaco"
+   "Principato di Monaco"
   ],
   "out": [
    "Algeria",
@@ -3823,7 +3823,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "soviet-leaders": {
   "sign": "Guidarono l'Unione Sovietica",
   "stamp": "Capi sovietici",
-  "fact": "Ognuno guidò l'Unione Sovietica, da Lenin a Gorbaciov. Eltsin guidò la Russia dopo di essa, e Trockij non la guidò mai.",
+  "fact": "Ognuno guidò l'Unione Sovietica, da Lenin a Gorbaciov. Eltsin guidò poi la Russia, e Trockij non fu mai a capo dell'URSS.",
   "in": [
    "Lenin",
    "Stalin",
@@ -4003,7 +4003,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "insect-made": {
   "sign": "Fatti dagli insetti",
   "stamp": "Opera di insetti",
-  "fact": "Li fanno tutti gli insetti: api, bachi da seta e cocciniglie della lacca. Le perle vengono dai molluschi e la lana dalle pecore.",
+  "fact": "Sono tutti fatti da insetti: api, bachi da seta e cocciniglie della lacca. Le perle vengono dai molluschi e la lana dalle pecore.",
   "in": [
    "Miele",
    "Seta",
@@ -4103,7 +4103,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "Energia ondosa",
+    "Energia delle onde",
     1
    ]
   ]
@@ -4111,7 +4111,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "assassinated": {
   "sign": "Furono assassinati",
   "stamp": "Assassinati",
-  "fact": "Furono tutti assassinati. Lenin sopravvisse a uno sparo nel 1918, ma morì dopo una serie di ictus nel 1924.",
+  "fact": "Furono tutti assassinati. Lenin sopravvisse a un attentato nel 1918, ma morì dopo una serie di ictus nel 1924.",
   "in": [
    "Abraham Lincoln",
    "Mahatma Gandhi",
@@ -4219,7 +4219,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "red-white-flags": {
   "sign": "Bandiera solo rossa e bianca",
   "stamp": "Rosso e bianco",
-  "fact": "La bandiera di ognuno usa solo il rosso e il bianco. Quella dell'Italia aggiunge il verde, e quella della Cina ha stelle gialle.",
+  "fact": "La bandiera di ciascun Paese usa solo il rosso e il bianco. Quella dell'Italia ha anche il verde, e quella della Cina ha stelle gialle.",
   "in": [
    "Giappone",
    "Polonia",
@@ -4255,10 +4255,10 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "soy": {
   "sign": "Fatti con la soia",
   "stamp": "Cibi di soia",
-  "fact": "Tofu, tempeh, miso e natto partono tutti dalla soia. L'hummus si fa con i ceci, e la polenta con la farina di mais.",
+  "fact": "Tofu, tempeh, miso, natto e tamari nascono tutti dalla soia. L'hummus si fa con i ceci, e la polenta con la farina di mais.",
   "in": [
    "Tofu",
-   "Salsa di soia",
+   "Edamame",
    "Miso"
   ],
   "out": [
@@ -4275,7 +4275,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "Edamame",
+    "Tamari",
     1
    ],
    [
@@ -4363,7 +4363,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "primates": {
   "sign": "Sono primati",
   "stamp": "Primati",
-  "fact": "Sono tutti primati, l'ordine di lemuri, tarsi, scimmie, scimmie antropomorfe ed esseri umani. L'aye-aye è un lemure.",
+  "fact": "Sono tutti primati, l'ordine che comprende lemuri, tarsi, scimmie, scimmie antropomorfe ed esseri umani. L'aye-aye è un lemure.",
   "in": [
    "Lemure",
    "Babbuino",
@@ -4579,7 +4579,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "borders-china": {
   "sign": "Confinano con la Cina",
   "stamp": "Vicini della Cina",
-  "fact": "La Cina ha un confine terrestre con ognuno di loro. Giappone e Corea del Sud sono suoi vicini solo attraverso il mare.",
+  "fact": "La Cina ha un confine terrestre con ognuno di loro. Giappone e Corea del Sud sono suoi vicini solo via mare.",
   "in": [
    "India",
    "Russia",
@@ -4687,7 +4687,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "austen": {
   "sign": "Romanzi di Jane Austen",
   "stamp": "Jane Austen",
-  "fact": "Jane Austen scrisse sei romanzi, e questi sono tra loro. Jane Eyre e Cime tempestose sono delle sorelle Brontë.",
+  "fact": "Jane Austen scrisse sei romanzi: eccoli tutti e sei. Jane Eyre e Cime tempestose sono delle sorelle Brontë.",
   "in": [
    "Orgoglio e pregiudizio",
    "Emma",
@@ -4723,7 +4723,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "simple-machines": {
   "sign": "Macchine semplici",
   "stamp": "Macchine semplici",
-  "fact": "Sono le classiche macchine semplici: la leva, la ruota e asse, la carrucola, il piano inclinato, il cuneo e la vite.",
+  "fact": "Sono le classiche macchine semplici: la leva, la ruota con asse, la carrucola, il piano inclinato, il cuneo e la vite.",
   "in": [
    "Leva",
    "Carrucola",
@@ -4751,7 +4751,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "Ruota e asse",
+    "Ruota con asse",
     1
    ]
   ]
@@ -4759,7 +4759,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "fungi": {
   "sign": "Sono funghi",
   "stamp": "Funghi",
-  "fact": "Sono tutti funghi, come le muffe. L'alga marina e il nori sono alghe, e la spirulina si ricava dai cianobatteri.",
+  "fact": "Sono tutti funghi, come le muffe. Le alghe marine, come il nori, non lo sono, e la spirulina si ricava dai cianobatteri.",
   "in": [
    "Champignon",
    "Lievito",
@@ -4779,7 +4779,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "Gallinaccio",
+    "Finferlo",
     1
    ],
    [
@@ -4903,7 +4903,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "grimm": {
   "sign": "Raccolte dai fratelli Grimm",
   "stamp": "Fratelli Grimm",
-  "fact": "Jacob e Wilhelm Grimm le raccolsero tutte. La Sirenetta e Il brutto anatroccolo sono di Hans Christian Andersen.",
+  "fact": "Jacob e Wilhelm Grimm raccolsero tutte queste fiabe. La Sirenetta e Il brutto anatroccolo sono di Hans Christian Andersen.",
   "in": [
    "Biancaneve",
    "Hänsel e Gretel",
@@ -4937,9 +4937,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   ]
  },
  "own-right": {
-  "sign": "Regnarono di diritto proprio",
-  "stamp": "Di diritto proprio",
-  "fact": "Ognuna regnò di diritto proprio. Maria Antonietta, Anna Bolena e Giuseppina furono regine o imperatrici soltanto come mogli di sovrani.",
+  "sign": "Regnarono per diritto proprio",
+  "stamp": "Per diritto proprio",
+  "fact": "Ognuna regnò per diritto proprio. Maria Antonietta, Anna Bolena e Giuseppina furono regine o imperatrici soltanto come mogli di sovrani.",
   "in": [
    "Elisabetta I",
    "Regina Vittoria",
@@ -4955,7 +4955,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     1
    ],
    [
-    "Giuseppina",
+    "Giuseppina Bonaparte",
     0
    ],
    [
@@ -5153,7 +5153,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   ]
  },
  "louvre": {
-  "sign": "Nel Louvre",
+  "sign": "Al Louvre",
   "stamp": "Il Louvre",
   "fact": "Sono tutte al Louvre, a Parigi. La notte stellata è a New York, e La ronda di notte ad Amsterdam.",
   "in": [

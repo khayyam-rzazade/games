@@ -38,8 +38,8 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 3/148 · `rose-family` · day 3 (6 Oct 2026), 151 (3 Mar 2027), 299 (29 Jul 2027), 447 (24 Dec 2027) … · every 148 days
 
-- `p.the-club.rose-family.sign` — Gül ailesindendirler
-- `p.the-club.rose-family.stamp` — Gül ailesi
+- `p.the-club.rose-family.sign` — Gülgillerdendirler
+- `p.the-club.rose-family.stamp` — Gülgiller
 - `p.the-club.rose-family.in1` — Elma
 - `p.the-club.rose-family.in2` — Kiraz
 - `p.the-club.rose-family.in3` — Çilek
@@ -50,7 +50,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.rose-family.door3` — Şeftali
 - `p.the-club.rose-family.door4` — Balkabağı
 - `p.the-club.rose-family.door5` — Ahududu
-- `p.the-club.rose-family.fact` — Hepsi gül ailesindendir. Badem, şeftaliyle yakın akraba bir meyvenin çekirdeğidir.
+- `p.the-club.rose-family.fact` — Hepsi gülgillerdendir. Badem, şeftaliyle yakın akraba bir meyvenin çekirdeğidir.
 
 #### 4/148 · `keratin` · day 4 (7 Oct 2026), 152 (4 Mar 2027), 300 (30 Jul 2027), 448 (25 Dec 2027) … · every 148 days
 
@@ -66,7 +66,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.keratin.door3` — Toynak
 - `p.the-club.keratin.door4` — Geyik boynuzu
 - `p.the-club.keratin.door5` — Yün
-- `p.the-club.keratin.fact` — Hepsi, saçının ve tırnağının maddesi olan keratinden yapılmıştır. Gergedan boynuzu da öyle; fil dişi ise bir diştir.
+- `p.the-club.keratin.fact` — Hepsi, saçını ve tırnağını oluşturan keratinden yapılmıştır. Gergedan boynuzu da öyle; fil dişi ise adı üstünde, diştir.
 
 #### 5/148 · `eponyms` · day 5 (8 Oct 2026), 153 (5 Mar 2027), 301 (31 Jul 2027), 449 (26 Dec 2027) … · every 148 days
 
@@ -114,7 +114,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.apes.door3` — İnsan
 - `p.the-club.apes.door4` — Mandril
 - `p.the-club.apes.door5` — Bonobo
-- `p.the-club.apes.fact` — Hepsi insansı maymundur, maymun değil: insansı maymunların kuyruğu yoktur. İnsanlar da insansı maymundur.
+- `p.the-club.apes.fact` — Hepsi insansı maymundur, sıradan maymun değil: insansı maymunların kuyruğu yoktur. İnsanlar da insansı maymundur.
 
 #### 8/148 · `seven-wonders` · day 8 (11 Oct 2026), 156 (8 Mar 2027), 304 (3 Aug 2027), 452 (29 Dec 2027) … · every 148 days
 
@@ -146,7 +146,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.nightshades.door3` — Tütün
 - `p.the-club.nightshades.door4` — Bezelye
 - `p.the-club.nightshades.door5` — Elma
-- `p.the-club.nightshades.fact` — Hepsi aynı bitki ailesindendir: patlıcangiller. Patates ile tütün kuzendir; tatlı patates değildir.
+- `p.the-club.nightshades.fact` — Hepsi aynı bitki ailesindendir: patlıcangiller. Patates ile tütün kuzendir; tatlı patates ise onlardan değildir.
 
 #### 10/148 · `moons` · day 10 (13 Oct 2026), 158 (10 Mar 2027), 306 (5 Aug 2027), 454 (31 Dec 2027) … · every 148 days
 
@@ -160,7 +160,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.moons.door1` — Ganymede
 - `p.the-club.moons.door2` — Ceres
 - `p.the-club.moons.door3` — Phobos
-- `p.the-club.moons.door4` — Halley Kometi
+- `p.the-club.moons.door4` — Halley Kuyruklu Yıldızı
 - `p.the-club.moons.door5` — Triton
 - `p.the-club.moons.fact` — Her biri başka bir gezegenin uydusudur. Jüpiter'in uydusu Ganymede, Merkür gezegeninden büyüktür.
 
@@ -178,7 +178,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.mediterranean.door3` — Hırvatistan
 - `p.the-club.mediterranean.door4` — Ürdün
 - `p.the-club.mediterranean.door5` — Lübnan
-- `p.the-club.mediterranean.fact` — Her birinin Akdeniz'de kıyısı vardır. İspanya'nın hemen yanındaki Portekiz'in ise hiç yoktur.
+- `p.the-club.mediterranean.fact` — Her birinin Akdeniz'e kıyısı vardır. İspanya'nın hemen yanındaki Portekiz'in ise hiç yoktur.
 
 #### 12/148 · `japanese-words` · day 12 (15 Oct 2026), 160 (12 Mar 2027), 308 (7 Aug 2027), 456 (2 Jan 2028) … · every 148 days
 
@@ -210,7 +210,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.rodents.door3` — Oklu kirpi
 - `p.the-club.rodents.door4` — Köstebek
 - `p.the-club.rodents.door5` — Kobay
-- `p.the-club.rodents.fact` — Hepsi, sürekli uzayan ön dişleri olan kemirgenlerdir. En büyüğü kapibaradır; tavşan ise hiç kemirgen değildir.
+- `p.the-club.rodents.fact` — Hepsi, sürekli uzayan ön dişleri olan kemirgenlerdir. En büyüğü kapibaradır; tavşan ise kemirgen bile değildir.
 
 #### 14/148 · `americas` · day 14 (17 Oct 2026), 162 (14 Mar 2027), 310 (9 Aug 2027), 458 (4 Jan 2028) … · every 148 days
 
@@ -246,7 +246,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 16/148 · `van-gogh` · day 16 (19 Oct 2026), 164 (16 Mar 2027), 312 (11 Aug 2027), 460 (6 Jan 2028) … · every 148 days
 
-- `p.the-club.van-gogh.sign` — Van Gogh çizdi
+- `p.the-club.van-gogh.sign` — Van Gogh'un tablolarıdır
 - `p.the-club.van-gogh.stamp` — Van Gogh
 - `p.the-club.van-gogh.in1` — Yıldızlı Gece
 - `p.the-club.van-gogh.in2` — Ayçiçekleri
@@ -255,7 +255,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.van-gogh.out2` — Çığlık
 - `p.the-club.van-gogh.door1` — Patates Yiyenler
 - `p.the-club.van-gogh.door2` — Öpücük
-- `p.the-club.van-gogh.door3` — Arles'taki Yatak Odası
+- `p.the-club.van-gogh.door3` — Arles'daki Yatak Odası
 - `p.the-club.van-gogh.door4` — Guernica
 - `p.the-club.van-gogh.door5` — Gece Kafe Terası
 - `p.the-club.van-gogh.fact` — Hepsini Vincent van Gogh yaptı. Patates Yiyenler'i 1885'te yaptı ve yalnızca beş yıl sonra öldü.
@@ -269,32 +269,32 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.insects.in3` — Pire
 - `p.the-club.insects.out1` — Örümcek
 - `p.the-club.insects.out2` — Salyangoz
-- `p.the-club.insects.door1` — Uğur böceği
+- `p.the-club.insects.door1` — Çekirge
 - `p.the-club.insects.door2` — Akrep
 - `p.the-club.insects.door3` — Yusufçuk
 - `p.the-club.insects.door4` — Kene
 - `p.the-club.insects.door5` — Çıyan
-- `p.the-club.insects.fact` — Hepsi böcektir ve altı bacağı vardır. Örümcekler, akrepler ve keneler sekiz bacaklıdır ve örümceksidir.
+- `p.the-club.insects.fact` — Hepsi altı bacaklı böceklerdir. Örümcekler, akrepler ve keneler sekiz bacaklıdır ve örümceğimsidir.
 
 #### 18/148 · `cabbage` · day 18 (21 Oct 2026), 166 (18 Mar 2027), 314 (13 Aug 2027), 462 (8 Jan 2028) … · every 148 days
 
 - `p.the-club.cabbage.sign` — Tek bir türdürler: yabani lahana
 - `p.the-club.cabbage.stamp` — Yabani lahana
 - `p.the-club.cabbage.in1` — Lahana
-- `p.the-club.cabbage.in2` — Brüksel lahanası
+- `p.the-club.cabbage.in2` — Brokoli
 - `p.the-club.cabbage.in3` — Karnabahar
 - `p.the-club.cabbage.out1` — Marul
 - `p.the-club.cabbage.out2` — Havuç
 - `p.the-club.cabbage.door1` — Kara lahana
 - `p.the-club.cabbage.door2` — Ispanak
-- `p.the-club.cabbage.door3` — Brokoli
+- `p.the-club.cabbage.door3` — Brüksel lahanası
 - `p.the-club.cabbage.door4` — Çin lahanası
 - `p.the-club.cabbage.door5` — Alabaş
-- `p.the-club.cabbage.fact` — Hepsi tek bir türdür: yabani lahana. Çiftçiler onu yetiştirerek pek çok biçime dönüştürdü. Çin lahanası ise şalgamla aynı türdendir.
+- `p.the-club.cabbage.fact` — Hepsi tek bir türdür: yabani lahana. Çiftçiler onu yetiştirerek pek çok biçime dönüştürdü. Çin lahanası bunlardan değildir; şalgamla aynı türdendir.
 
 #### 19/148 · `arctic-circle` · day 19 (22 Oct 2026), 167 (19 Mar 2027), 315 (14 Aug 2027), 463 (9 Jan 2028) … · every 148 days
 
-- `p.the-club.arctic-circle.sign` — Kuzey Kutup Dairesi'nden geçer
+- `p.the-club.arctic-circle.sign` — Kuzey Kutup Dairesi bunlardan geçer
 - `p.the-club.arctic-circle.stamp` — Kutup Dairesi
 - `p.the-club.arctic-circle.in1` — Norveç
 - `p.the-club.arctic-circle.in2` — Rusya
@@ -370,23 +370,23 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.botanical-fruits.door3` — Patlıcan
 - `p.the-club.botanical-fruits.door4` — Ravent
 - `p.the-club.botanical-fruits.door5` — Dolmalık biber
-- `p.the-club.botanical-fruits.fact` — Bir botanikçiye göre hepsi meyvedir: her biri bir çiçekten büyür ve tohumları taşır. Ravent ise bir yaprak sapıdır.
+- `p.the-club.botanical-fruits.fact` — Bir botanikçiye göre hepsi meyvedir: her biri bir çiçekten oluşur ve tohumları taşır. Ravent ise bir yaprak sapıdır.
 
 #### 24/148 · `stars` · day 24 (27 Oct 2026), 172 (24 Mar 2027), 320 (19 Aug 2027), 468 (14 Jan 2028) … · every 148 days · from day 24 of the first batch
 
 - `p.the-club.stars.sign` — Yıldızdırlar
 - `p.the-club.stars.stamp` — Yıldızlar
 - `p.the-club.stars.in1` — Sirius
-- `p.the-club.stars.in2` — Kutup Yıldızı
+- `p.the-club.stars.in2` — Polaris
 - `p.the-club.stars.in3` — Betelgeuse
 - `p.the-club.stars.out1` — Venüs
 - `p.the-club.stars.out2` — Plüton
 - `p.the-club.stars.door1` — Güneş
 - `p.the-club.stars.door2` — Jüpiter
 - `p.the-club.stars.door3` — Vega
-- `p.the-club.stars.door4` — Halley Kometi
+- `p.the-club.stars.door4` — Halley Kuyruklu Yıldızı
 - `p.the-club.stars.door5` — Proxima Centauri
-- `p.the-club.stars.fact` — Hepsi yıldızdır. Güneş de öyle. Ondan sonra en yakın yıldız, yaklaşık dört ışık yılı uzaktaki Proxima Centauri'dir.
+- `p.the-club.stars.fact` — Hepsi yıldızdır. Güneş de öyle. Güneş'ten sonra bize en yakın yıldız, yaklaşık dört ışık yılı uzaktaki Proxima Centauri'dir.
 
 #### 25/148 · `un-languages` · day 25 (28 Oct 2026), 173 (25 Mar 2027), 321 (20 Aug 2027), 469 (15 Jan 2028) … · every 148 days · from day 25 of the first batch
 
@@ -416,9 +416,9 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.molluscs.door1` — Kalamar
 - `p.the-club.molluscs.door2` — Karides
 - `p.the-club.molluscs.door3` — Sümüklüböcek
-- `p.the-club.molluscs.door4` — Barnakıl
+- `p.the-club.molluscs.door4` — Sülükayaklı
 - `p.the-club.molluscs.door5` — Midye
-- `p.the-club.molluscs.fact` — Hepsi yumuşakçadır. Ahtapot, bahçe salyangozunun akrabasıdır; barnakıl ise yengeç gibi bir kabukludur.
+- `p.the-club.molluscs.fact` — Hepsi yumuşakçadır. Ahtapot, bahçe salyangozunun akrabasıdır; sülükayaklı ise yengeç gibi bir kabukludur.
 
 #### 27/148 · `legumes` · day 27 (30 Oct 2026), 175 (27 Mar 2027), 323 (22 Aug 2027), 471 (17 Jan 2028) … · every 148 days · from day 27 of the first batch
 
@@ -429,12 +429,12 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.legumes.in3` — Nohut
 - `p.the-club.legumes.out1` — Kahve çekirdeği
 - `p.the-club.legumes.out2` — Badem
-- `p.the-club.legumes.door1` — Yerfıstığı
+- `p.the-club.legumes.door1` — Yer fıstığı
 - `p.the-club.legumes.door2` — Patates
 - `p.the-club.legumes.door3` — Soya fasulyesi
 - `p.the-club.legumes.door4` — Karabiber
 - `p.the-club.legumes.door5` — Salatalık
-- `p.the-club.legumes.fact` — Hepsi baklagildir: tohumları bir kılıf içinde büyüyen bezelye ailesinin bitkileri. Yerfıstığı da onlardan biridir: bir botanikçiye göre fındık değildir.
+- `p.the-club.legumes.fact` — Hepsi baklagildir: bezelye ailesinden, tohumları kabuk içinde büyüyen bitkiler. Yer fıstığı da onlardandır: bir botanikçiye göre sert kabuklu yemiş değildir.
 
 #### 28/148 · `alloys` · day 28 (31 Oct 2026), 176 (28 Mar 2027), 324 (23 Aug 2027), 472 (18 Jan 2028) … · every 148 days · from day 28 of the first batch
 
@@ -447,10 +447,10 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.alloys.out2` — Bakır
 - `p.the-club.alloys.door1` — Lehim
 - `p.the-club.alloys.door2` — Alüminyum
-- `p.the-club.alloys.door3` — Ayar gümüşü
+- `p.the-club.alloys.door3` — 925 ayar gümüş
 - `p.the-club.alloys.door4` — Titanyum
 - `p.the-club.alloys.door5` — Kalay
-- `p.the-club.alloys.fact` — Hepsi alaşımdır, yani birlikte eritilmiş metallerdir. Bronz bakır ile kalaydır; pirinç bakır ile çinkodur.
+- `p.the-club.alloys.fact` — Hepsi alaşımdır, yani birlikte eritilmiş metallerdir. Bronzda bakır ile kalay, pirinçte bakır ile çinko vardır.
 
 #### 29/148 · `andersen` · day 29 (1 Nov 2026), 177 (29 Mar 2027), 325 (24 Aug 2027), 473 (19 Jan 2028) … · every 148 days · from day 29 of the first batch
 
@@ -466,7 +466,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.andersen.door3` — Prenses ve Bezelye
 - `p.the-club.andersen.door4` — Pinokyo
 - `p.the-club.andersen.door5` — Hansel ile Gretel
-- `p.the-club.andersen.fact` — Hans Christian Andersen bu masalların her birini kendisi uydurdu. Külkedisi ve Pamuk Prenses, başkalarının yazıya döktüğü eski halk masallarıdır.
+- `p.the-club.andersen.fact` — Hans Christian Andersen bu masalların hepsini kendisi yazdı. Külkedisi ve Pamuk Prenses, başkalarının yazıya döktüğü eski halk masallarıdır.
 
 #### 30/148 · `roman-emperors` · day 30 (2 Nov 2026), 178 (30 Mar 2027), 326 (25 Aug 2027), 474 (20 Jan 2028) … · every 148 days · from day 30 of the first batch
 
@@ -480,7 +480,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.roman-emperors.door1` — Marcus Aurelius
 - `p.the-club.roman-emperors.door2` — Hannibal
 - `p.the-club.roman-emperors.door3` — Konstantin
-- `p.the-club.roman-emperors.door4` — Spartacus
+- `p.the-club.roman-emperors.door4` — Spartaküs
 - `p.the-club.roman-emperors.door5` — Traianus
 - `p.the-club.roman-emperors.fact` — Hepsi Roma imparatoruydu. Jül Sezar hiçbir zaman imparator olmadı: Augustus, MÖ 27'de ilk imparator oldu.
 
@@ -498,11 +498,11 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.landlocked.door3` — Nepal
 - `p.the-club.landlocked.door4` — Şili
 - `p.the-club.landlocked.door5` — Avusturya
-- `p.the-club.landlocked.fact` — Hiçbiri denize kıyısı olan bir ülke değil. 100 milyondan fazla nüfusuyla Etiyopya, kıyısı olmayan en kalabalık ülkedir.
+- `p.the-club.landlocked.fact` — Hiçbirinin denize kıyısı yok. 100 milyondan fazla nüfusuyla Etiyopya, kıyısı olmayan en kalabalık ülkedir.
 
 #### 32/148 · `olympics-1896` · day 32 (4 Nov 2026), 180 (1 Apr 2027), 328 (27 Aug 2027), 476 (22 Jan 2028) … · every 148 days · from day 32 of the first batch
 
-- `p.the-club.olympics-1896.sign` — İlk modern Olimpiyatlar'da vardılar
+- `p.the-club.olympics-1896.sign` — İlk modern Olimpiyatlar'da yer aldılar
 - `p.the-club.olympics-1896.stamp` — Atina 1896
 - `p.the-club.olympics-1896.in1` — Atletizm
 - `p.the-club.olympics-1896.in2` — Yüzme
@@ -514,7 +514,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.olympics-1896.door3` — Güreş
 - `p.the-club.olympics-1896.door4` — Kürek
 - `p.the-club.olympics-1896.door5` — Tenis
-- `p.the-club.olympics-1896.fact` — Hepsi ilk modern Olimpiyatlar'da, Atina 1896'da yer aldı. Kürek de planlanmıştı ama kötü hava onu engelledi.
+- `p.the-club.olympics-1896.fact` — Hepsi ilk modern Olimpiyatlar'da, Atina 1896'da yer aldı. Kürek de planlanmıştı ama kötü hava yüzünden yapılamadı.
 
 #### 33/148 · `high-capitals` · day 33 (5 Nov 2026), 181 (2 Apr 2027), 329 (28 Aug 2027), 477 (23 Jan 2028) … · every 148 days · from day 33 of the first batch
 
@@ -530,7 +530,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.high-capitals.door3` — La Paz
 - `p.the-club.high-capitals.door4` — Nairobi
 - `p.the-club.high-capitals.door5` — Santiago
-- `p.the-club.high-capitals.fact` — Hepsi deniz seviyesinden 2.000 metreden daha yüksekte yer alır. Yaklaşık 3.600 metredeki La Paz, dünyanın en yüksek başkentidir.
+- `p.the-club.high-capitals.fact` — Hepsinin denizden yüksekliği 2.000 metreyi aşar. Yaklaşık 3.600 metredeki La Paz, dünyanın en yüksekteki hükümet merkezidir.
 
 #### 34/148 · `no-bones` · day 34 (6 Nov 2026), 182 (3 Apr 2027), 330 (29 Aug 2027), 478 (24 Jan 2028) … · every 148 days · from day 34 of the first batch
 
@@ -567,7 +567,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 36/148 · `berries` · day 36 (8 Nov 2026), 184 (5 Apr 2027), 332 (31 Aug 2027), 480 (26 Jan 2028) … · every 148 days
 
 - `p.the-club.berries.sign` — Bir botanikçiye göre üzümsü meyvedirler
-- `p.the-club.berries.stamp` — Üzümsü meyveler
+- `p.the-club.berries.stamp` — Gerçek üzümsüler
 - `p.the-club.berries.in1` — Muz
 - `p.the-club.berries.in2` — Üzüm
 - `p.the-club.berries.in3` — Kivi
@@ -578,7 +578,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.berries.door3` — Yaban mersini
 - `p.the-club.berries.door4` — Kiraz
 - `p.the-club.berries.door5` — Avokado
-- `p.the-club.berries.fact` — Bir botanikçiye göre muz bir üzümsü meyvedir, çilek değildir. Gerçek bir üzümsü meyve tek bir çiçekten oluşur ve tohumlarını etinin içinde taşır.
+- `p.the-club.berries.fact` — Bir botanikçiye göre muz bir üzümsü meyvedir, çilek ise değildir. Gerçek bir üzümsü meyve, tek bir çiçeğin tek yumurtalığından oluşur ve tohumlarını etinin içinde taşır.
 
 #### 37/148 · `africa` · day 37 (9 Nov 2026), 185 (6 Apr 2027), 333 (1 Sep 2027), 481 (27 Jan 2028) … · every 148 days
 
@@ -594,12 +594,12 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.africa.door3` — Orangutan
 - `p.the-club.africa.door4` — Şempanze
 - `p.the-club.africa.door5` — Jaguar
-- `p.the-club.africa.fact` — Hepsi Afrika'da doğada yaşar. Kaplanlar yaşamaz: doğadaki kaplanlar Asya'da yaşar.
+- `p.the-club.africa.fact` — Hepsi Afrika'da doğada yaşar. Kaplanlar ise öyle değil: doğadaki kaplanlar Asya'da yaşar.
 
 #### 38/148 · `portuguese` · day 38 (10 Nov 2026), 186 (7 Apr 2027), 334 (2 Sep 2027), 482 (28 Jan 2028) … · every 148 days
 
 - `p.the-club.portuguese.sign` — Resmî dil Portekizcedir
-- `p.the-club.portuguese.stamp` — Portekizce konuşulan
+- `p.the-club.portuguese.stamp` — Portekizce konuşulur
 - `p.the-club.portuguese.in1` — Brezilya
 - `p.the-club.portuguese.in2` — Portekiz
 - `p.the-club.portuguese.in3` — Angola
@@ -607,10 +607,10 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.portuguese.out2` — Arjantin
 - `p.the-club.portuguese.door1` — Mozambik
 - `p.the-club.portuguese.door2` — Meksika
-- `p.the-club.portuguese.door3` — Yeşil Burun
+- `p.the-club.portuguese.door3` — Yeşil Burun Adaları
 - `p.the-club.portuguese.door4` — Şili
 - `p.the-club.portuguese.door5` — İtalya
-- `p.the-club.portuguese.fact` — Her birinde resmî dil Portekizcedir. Yalnızca Brezilya'daki Portekizce konuşanlar, diğer bütün ülkelerdekilerin toplamından fazladır.
+- `p.the-club.portuguese.fact` — Her birinde resmî dil Portekizcedir. Tek başına Brezilya'da, diğer bütün ülkelerin toplamından fazla Portekizce konuşan vardır.
 
 #### 39/148 · `greenhouse` · day 39 (11 Nov 2026), 187 (8 Apr 2027), 335 (3 Sep 2027), 483 (29 Jan 2028) … · every 148 days
 
@@ -646,7 +646,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 41/148 · `penguins` · day 41 (13 Nov 2026), 189 (10 Apr 2027), 337 (5 Sep 2027), 485 (31 Jan 2028) … · every 148 days
 
-- `p.the-club.penguins.sign` — Doğada penguenler yaşar
+- `p.the-club.penguins.sign` — Yabani penguenler buralarda yaşar
 - `p.the-club.penguins.stamp` — Penguenlerin yurdu
 - `p.the-club.penguins.in1` — Antarktika
 - `p.the-club.penguins.in2` — Yeni Zelanda
@@ -674,7 +674,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.olympic-hosts.door3` — Sidney
 - `p.the-club.olympic-hosts.door4` — Chicago
 - `p.the-club.olympic-hosts.door5` — Barselona
-- `p.the-club.olympic-hosts.fact` — Her biri Yaz Olimpiyatları'na ev sahipliği yaptı. Paris ile Londra üçer kez yaptı.
+- `p.the-club.olympic-hosts.fact` — Her biri Yaz Olimpiyatları'na ev sahipliği yaptı. Paris ile Londra bunu üçer kez yaptı.
 
 #### 43/148 · `hundred-million` · day 43 (15 Nov 2026), 191 (12 Apr 2027), 339 (7 Sep 2027), 487 (2 Feb 2028) … · every 148 days
 
@@ -706,7 +706,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.months.door3` — Eylül
 - `p.the-club.months.door4` — Kasım
 - `p.the-club.months.door5` — Aralık
-- `p.the-club.months.fact` — Her birinde 31 gün var. Temmuz ile Ağustos'un ikisinde de var: İngilizcede (July, August) biri Jül Sezar'ın, bir sonraki Augustus'un adını taşır.
+- `p.the-club.months.fact` — Her birinde 31 gün var. Temmuz da ağustos da öyle: İngilizcede (July, August) ilki Jül Sezar'ın, ikincisi Augustus'un adını taşır.
 
 #### 45/148 · `former-capitals` · day 45 (17 Nov 2026), 193 (14 Apr 2027), 341 (9 Sep 2027), 489 (4 Feb 2028) … · every 148 days
 
@@ -744,7 +744,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 - `p.the-club.equator.sign` — Ekvator bunlardan geçer
 - `p.the-club.equator.stamp` — Ekvatorda
-- `p.the-club.equator.in1` — Ekvador
+- `p.the-club.equator.in1` — Somali
 - `p.the-club.equator.in2` — Kenya
 - `p.the-club.equator.in3` — Endonezya
 - `p.the-club.equator.out1` — Peru
@@ -754,7 +754,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.equator.door3` — Uganda
 - `p.the-club.equator.door4` — Malezya
 - `p.the-club.equator.door5` — Kolombiya
-- `p.the-club.equator.fact` — Ekvator bunların hepsinden geçer. Ekvador'un adı bile ondan geliyor: İspanyolcada ecuador, ekvator demek.
+- `p.the-club.equator.fact` — Ekvator bunların hepsinden geçer. Adını ondan alan Ekvador'dan da geçer: İspanyolcada ecuador, ekvator demek.
 
 #### 48/148 · `climacteric` · day 48 (20 Nov 2026), 196 (17 Apr 2027), 344 (12 Sep 2027), 492 (7 Feb 2028) … · every 148 days
 
@@ -776,7 +776,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 - `p.the-club.below-sea-level.sign` — Deniz seviyesinin altındadırlar
 - `p.the-club.below-sea-level.stamp` — Deniz seviyesinin altı
-- `p.the-club.below-sea-level.in1` — Ölü Deniz
+- `p.the-club.below-sea-level.in1` — Lut Gölü
 - `p.the-club.below-sea-level.in2` — Ölüm Vadisi
 - `p.the-club.below-sea-level.in3` — Eriha
 - `p.the-club.below-sea-level.out1` — Venedik
@@ -785,8 +785,8 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.below-sea-level.door2` — Miami
 - `p.the-club.below-sea-level.door3` — Amsterdam
 - `p.the-club.below-sea-level.door4` — Maldivler
-- `p.the-club.below-sea-level.door5` — Celile Gölü
-- `p.the-club.below-sea-level.fact` — Hepsi deniz seviyesinin altındadır. 28 metre aşağıdaki Bakü, dünyanın en alçakta yer alan başkentidir.
+- `p.the-club.below-sea-level.door5` — Taberiye Gölü
+- `p.the-club.below-sea-level.fact` — Hepsi deniz seviyesinin altındadır. Denizden 28 metre alçakta olan Bakü, dünyanın en alçakta yer alan başkentidir.
 
 #### 50/148 · `flightless` · day 50 (22 Nov 2026), 198 (19 Apr 2027), 346 (14 Sep 2027), 494 (9 Feb 2028) … · every 148 days
 
@@ -877,12 +877,12 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.underground.in3` — Sarımsak
 - `p.the-club.underground.out1` — Domates
 - `p.the-club.underground.out2` — Balkabağı
-- `p.the-club.underground.door1` — Yerfıstığı
+- `p.the-club.underground.door1` — Yer fıstığı
 - `p.the-club.underground.door2` — Ananas
 - `p.the-club.underground.door3` — Zencefil
 - `p.the-club.underground.door4` — Kuşkonmaz
 - `p.the-club.underground.door5` — Soğan
-- `p.the-club.underground.fact` — Hepsi toprağın altında büyür. Yerfıstığı da öyle: çiçek açtıktan sonra küçük bir sap toprağın içine doğru uzanır.
+- `p.the-club.underground.fact` — Hepsi toprağın altında büyür. Yer fıstığı da öyle: çiçek açtıktan sonra küçük bir sap toprağın içine doğru uzanır.
 
 #### 56/148 · `borders-brazil` · day 56 (28 Nov 2026), 204 (25 Apr 2027), 352 (20 Sep 2027), 500 (15 Feb 2028) … · every 148 days
 
@@ -918,7 +918,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 58/148 · `capitals` · day 58 (30 Nov 2026), 206 (27 Apr 2027), 354 (22 Sep 2027), 502 (17 Feb 2028) … · every 148 days
 
-- `p.the-club.capitals.sign` — Başkent şehirlerdir
+- `p.the-club.capitals.sign` — Başkenttirler
 - `p.the-club.capitals.stamp` — Başkentler
 - `p.the-club.capitals.in1` — Canberra
 - `p.the-club.capitals.in2` — Ottawa
@@ -930,7 +930,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.capitals.door3` — Wellington
 - `p.the-club.capitals.door4` — Auckland
 - `p.the-club.capitals.door5` — Abuja
-- `p.the-club.capitals.fact` — Her biri bir başkenttir, ama şöhreti daha büyük bir şehir kazanır. Avustralya'nın başkenti Sidney değil, Canberra'dır.
+- `p.the-club.capitals.fact` — Her biri başkenttir, ama daha büyük bir şehir ondan daha ünlüdür. Avustralya'nın başkenti Sidney değil, Canberra'dır.
 
 #### 59/148 · `citrus` · day 59 (1 Dec 2026), 207 (28 Apr 2027), 355 (23 Sep 2027), 503 (18 Feb 2028) … · every 148 days
 
@@ -1003,19 +1003,19 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.italian-cheeses.in1` — Mozzarella
 - `p.the-club.italian-cheeses.in2` — Parmesan
 - `p.the-club.italian-cheeses.in3` — Gorgonzola
-- `p.the-club.italian-cheeses.out1` — Cheddar
+- `p.the-club.italian-cheeses.out1` — Çedar
 - `p.the-club.italian-cheeses.out2` — Brie
 - `p.the-club.italian-cheeses.door1` — Provolone
 - `p.the-club.italian-cheeses.door2` — Feta
 - `p.the-club.italian-cheeses.door3` — Pecorino Romano
 - `p.the-club.italian-cheeses.door4` — Gouda
 - `p.the-club.italian-cheeses.door5` — Camembert
-- `p.the-club.italian-cheeses.fact` — Hepsi İtalya'dan gelen peynirlerdir. Gerçek Parmesan olan Parmigiano-Reggiano, yalnızca İtalya'nın belirlenmiş bölgelerinde yapılabilir.
+- `p.the-club.italian-cheeses.fact` — Hepsi İtalya'dan gelen peynirlerdir. Gerçek Parmesan olan Parmigiano-Reggiano, yalnızca İtalya'nın kuzeyindeki belirli bir bölgede yapılabilir.
 
 #### 64/148 · `eight-thousanders` · day 64 (6 Dec 2026), 212 (3 May 2027), 360 (28 Sep 2027), 508 (23 Feb 2028) … · every 148 days
 
 - `p.the-club.eight-thousanders.sign` — 8.000 metreden yüksektirler
-- `p.the-club.eight-thousanders.stamp` — Sekizbinlik zirveler
+- `p.the-club.eight-thousanders.stamp` — Sekiz binlik zirveler
 - `p.the-club.eight-thousanders.in1` — Everest
 - `p.the-club.eight-thousanders.in2` — K2
 - `p.the-club.eight-thousanders.in3` — Annapurna
@@ -1026,13 +1026,13 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.eight-thousanders.door3` — Denali
 - `p.the-club.eight-thousanders.door4` — Nanga Parbat
 - `p.the-club.eight-thousanders.door5` — Elbruz
-- `p.the-club.eight-thousanders.fact` — Her biri 8.000 metreden fazla yükselir. O yükseklikteki 14 dağın hepsi Asya'dadır: Himalayalar'da ve Karakurum'da.
+- `p.the-club.eight-thousanders.fact` — Her biri 8.000 metreden yüksektir. Bu kadar yüksek 14 dağın hepsi Asya'dadır: Himalayalar'da ve Karakurum'da.
 
 #### 65/148 · `michelangelo` · day 65 (7 Dec 2026), 213 (4 May 2027), 361 (29 Sep 2027), 509 (24 Feb 2028) … · every 148 days
 
 - `p.the-club.michelangelo.sign` — Michelangelo yaptı
 - `p.the-club.michelangelo.stamp` — Michelangelo
-- `p.the-club.michelangelo.in1` — David
+- `p.the-club.michelangelo.in1` — Davut
 - `p.the-club.michelangelo.in2` — Pietà
 - `p.the-club.michelangelo.in3` — Adem'in Yaratılışı
 - `p.the-club.michelangelo.out1` — Mona Lisa
@@ -1073,8 +1073,8 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.crustaceans.door2` — Akrep
 - `p.the-club.crustaceans.door3` — Krill
 - `p.the-club.crustaceans.door4` — Denizyıldızı
-- `p.the-club.crustaceans.door5` — Barnakıl
-- `p.the-club.crustaceans.fact` — Hepsi kabukludur. Karada yaşayan tespih böceği de öyle: bir izopottur, yengeçlerin ve ıstakozların akrabasıdır.
+- `p.the-club.crustaceans.door5` — Sülükayaklı
+- `p.the-club.crustaceans.fact` — Hepsi kabukludur. Karada yaşayan tespih böceği de öyle: bir izopoddur, yengeçlerin ve ıstakozların akrabasıdır.
 
 #### 68/148 · `roman-built` · day 68 (10 Dec 2026), 216 (7 May 2027), 364 (2 Oct 2027), 512 (27 Feb 2028) … · every 148 days
 
@@ -1090,7 +1090,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.roman-built.door3` — Konstantin Takı
 - `p.the-club.roman-built.door4` — Sistina Şapeli
 - `p.the-club.roman-built.door5` — Pisa Kulesi
-- `p.the-club.roman-built.fact` — Hepsini antik Romalılar yaptı. Roma'daki Trevi Çeşmesi çok daha gençtir: 1762'de tamamlandı.
+- `p.the-club.roman-built.fact` — Hepsini antik Romalılar yaptı. Roma'daki Trevi Çeşmesi çok daha yenidir: 1762'de tamamlandı.
 
 #### 69/148 · `grass-family` · day 69 (11 Dec 2026), 217 (8 May 2027), 365 (3 Oct 2027), 513 (28 Feb 2028) … · every 148 days
 
@@ -1122,7 +1122,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.danube.door3` — Romanya
 - `p.the-club.danube.door4` — İtalya
 - `p.the-club.danube.door5` — Slovakya
-- `p.the-club.danube.fact` — Tuna on ülkeden geçer ya da onların sınırı boyunca akar. Çekya, Polonya, İsviçre ve İtalya'nın bazı bölgelerinin suları ise yalnızca Tuna'ya karışır.
+- `p.the-club.danube.fact` — Tuna on ülkeden geçer ya da onların sınırı boyunca akar. Çekya, Polonya, İsviçre ve İtalya'dan geçmez; oralardan yalnızca bazı sular ona karışır.
 
 #### 71/148 · `japan-martial` · day 71 (13 Dec 2026), 219 (10 May 2027), 367 (5 Oct 2027), 515 (1 Mar 2028) … · every 148 days
 
@@ -1134,11 +1134,11 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.japan-martial.out1` — Kung fu
 - `p.the-club.japan-martial.out2` — Boks
 - `p.the-club.japan-martial.door1` — Aikido
-- `p.the-club.japan-martial.door2` — Taekwondo
+- `p.the-club.japan-martial.door2` — Tekvando
 - `p.the-club.japan-martial.door3` — Muay Thai
 - `p.the-club.japan-martial.door4` — Capoeira
 - `p.the-club.japan-martial.door5` — Jujutsu
-- `p.the-club.japan-martial.fact` — Her biri Japonya'da ortaya çıktı. Taekwondo Kore'den, kung fu Çin'den, capoeira da Brezilya'dandır.
+- `p.the-club.japan-martial.fact` — Her biri Japonya'da ortaya çıktı. Tekvando Kore'den, kung fu Çin'den, capoeira da Brezilya'dandır.
 
 #### 72/148 · `mosquitoes` · day 72 (14 Dec 2026), 220 (11 May 2027), 368 (6 Oct 2027), 516 (2 Mar 2028) … · every 148 days
 
@@ -1234,7 +1234,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.latin-alphabet.door3` — Lehçe
 - `p.the-club.latin-alphabet.door4` — Tayca
 - `p.the-club.latin-alphabet.door5` — Hintçe
-- `p.the-club.latin-alphabet.fact` — Hepsi Latin alfabesiyle, yani şu an okuduğun harflerle yazılır. Türkçe ona 1928'de geçti.
+- `p.the-club.latin-alphabet.fact` — Hepsi Latin alfabesiyle, yani şu an okuduğun harflerle yazılır. Türkçe bu alfabeye 1928'de geçti.
 
 #### 78/148 · `si-units` · day 78 (20 Dec 2026), 226 (17 May 2027), 374 (12 Oct 2027), 522 (8 Mar 2028) … · every 148 days
 
@@ -1250,21 +1250,21 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.si-units.door3` — Amper
 - `p.the-club.si-units.door4` — Watt
 - `p.the-club.si-units.door5` — Saat
-- `p.the-club.si-units.fact` — Bunlar SI'nin temel birimleridir. Yedi tane vardır ve SI'nin türetilmiş birimleri bunlardan tanımlanır. Kilogram bunlardan biridir; gram değildir.
+- `p.the-club.si-units.fact` — Bunlar SI'nin temel birimleridir. Yedi tane vardır ve SI'nin türetilmiş birimleri bunlarla tanımlanır. Kilogram bunlardan biridir; gram değildir.
 
 #### 79/148 · `real-fish` · day 79 (21 Dec 2026), 227 (18 May 2027), 375 (13 Oct 2027), 523 (9 Mar 2028) … · every 148 days
 
 - `p.the-club.real-fish.sign` — Balıktırlar
 - `p.the-club.real-fish.stamp` — Gerçek balıklar
 - `p.the-club.real-fish.in1` — Denizatı
-- `p.the-club.real-fish.in2` — Köpekbalığı
-- `p.the-club.real-fish.in3` — Yılan balığı
+- `p.the-club.real-fish.in2` — Vatoz
+- `p.the-club.real-fish.in3` — Somon
 - `p.the-club.real-fish.out1` — Yunus
 - `p.the-club.real-fish.out2` — Ahtapot
 - `p.the-club.real-fish.door1` — Denizyıldızı
-- `p.the-club.real-fish.door2` — Somon
+- `p.the-club.real-fish.door2` — Yılan balığı
 - `p.the-club.real-fish.door3` — Denizanası
-- `p.the-club.real-fish.door4` — Vatoz
+- `p.the-club.real-fish.door4` — Köpekbalığı
 - `p.the-club.real-fish.door5` — Mürekkepbalığı
 - `p.the-club.real-fish.fact` — Bunlar balıktır. Denizyıldızı, denizanası ve mürekkepbalığı değildir: denizyıldızı bir derisidikenli, mürekkepbalığı bir yumuşakçadır.
 
@@ -1298,7 +1298,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.drupes.door3` — Zeytin
 - `p.the-club.drupes.door4` — Üzüm
 - `p.the-club.drupes.door5` — Hindistan cevizi
-- `p.the-club.drupes.fact` — Hepsi sert çekirdeklidir: tohum, sert ve taşsı bir kabuğun içinde durur. Hindistan cevizi de öyledir ve sert kabuğu o taştır.
+- `p.the-club.drupes.fact` — Hepsi sert çekirdeklidir: tohum, taş gibi sert bir kabuğun içindedir. Hindistan cevizi de öyle; sert kabuğu işte o çekirdektir.
 
 #### 82/148 · `andes` · day 82 (24 Dec 2026), 230 (21 May 2027), 378 (16 Oct 2027), 526 (12 Mar 2028) … · every 148 days
 
@@ -1314,7 +1314,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.andes.door3` — Kolombiya
 - `p.the-club.andes.door4` — Meksika
 - `p.the-club.andes.door5` — Arjantin
-- `p.the-club.andes.fact` — And Dağları bunların her birinden geçer. Herhangi bir kıtadaki en uzun dağ silsilesidir ve yedi ülkeden geçer.
+- `p.the-club.andes.fact` — And Dağları bunların her birinden geçer. Karadaki en uzun sıradağlardır ve yedi ülkeden geçer.
 
 #### 83/148 · `winter-olympics` · day 83 (25 Dec 2026), 231 (22 May 2027), 379 (17 Oct 2027), 527 (13 Mar 2028) … · every 148 days
 
@@ -1361,7 +1361,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.reptiles.door2` — Su semenderi
 - `p.the-club.reptiles.door3` — Komodo ejderi
 - `p.the-club.reptiles.door4` — Aksolotl
-- `p.the-club.reptiles.door5` — Gekko
+- `p.the-club.reptiles.door5` — Geko
 - `p.the-club.reptiles.fact` — Hepsi pullu derili sürüngenlerdir. Kurbağalar, su semenderleri, semenderler ve aksolotl iki yaşamlıdır: derilerinde pul yoktur.
 
 #### 86/148 · `us-presidents` · day 86 (28 Dec 2026), 234 (25 May 2027), 382 (20 Oct 2027), 530 (16 Mar 2028) … · every 148 days
@@ -1378,7 +1378,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.us-presidents.door3` — Ulysses S. Grant
 - `p.the-club.us-presidents.door4` — Neil Armstrong
 - `p.the-club.us-presidents.door5` — Theodore Roosevelt
-- `p.the-club.us-presidents.fact` — Her biri Amerika Birleşik Devletleri başkanıydı: Washington 1., Jefferson 3., Lincoln 16. Franklin ve Hamilton ise hiç olmadı.
+- `p.the-club.us-presidents.fact` — Her biri ABD başkanıydı: Washington 1., Jefferson 3., Lincoln 16. başkandı. Franklin ve Hamilton ise hiç başkan olmadı.
 
 #### 87/148 · `mint-family` · day 87 (29 Dec 2026), 235 (26 May 2027), 383 (21 Oct 2027), 531 (17 Mar 2028) … · every 148 days
 
@@ -1458,7 +1458,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.digestive.door3` — Yemek borusu
 - `p.the-club.digestive.door4` — Tiroit
 - `p.the-club.digestive.door5` — Kalp
-- `p.the-club.digestive.fact` — Her biri sindirim sisteminin parçasıdır. Karaciğer safrayı üretir, safra kesesi onu depolar, pankreas da enzimleri ekler.
+- `p.the-club.digestive.fact` — Her biri sindirim sisteminin parçasıdır. Karaciğer safrayı üretir, safra kesesi onu depolar, pankreas da enzim salgılar.
 
 #### 92/148 · `chess` · day 92 (3 Jan 2027), 240 (31 May 2027), 388 (26 Oct 2027), 536 (22 Mar 2028) … · every 148 days
 
@@ -1485,12 +1485,12 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.egg-layers.in3` — Ornitorenk
 - `p.the-club.egg-layers.out1` — Yunus
 - `p.the-club.egg-layers.out2` — Kanguru
-- `p.the-club.egg-layers.door1` — Dikenli karıncayiyen
+- `p.the-club.egg-layers.door1` — Ekidna
 - `p.the-club.egg-layers.door2` — Yarasa
 - `p.the-club.egg-layers.door3` — Kaplumbağa
 - `p.the-club.egg-layers.door4` — Boa yılanı
 - `p.the-club.egg-layers.door5` — At
-- `p.the-club.egg-layers.fact` — Pitonlar yumurtlar, ama boa yılanları canlı yavru doğurur. Ornitorenk ve dikenli karıncayiyen yumurtlayan memelilerdir.
+- `p.the-club.egg-layers.fact` — Pitonlar yumurtlar, ama boa yılanları canlı yavru doğurur. Ornitorenk ve ekidna yumurtlayan memelilerdir.
 
 #### 94/148 · `born-germany` · day 94 (5 Jan 2027), 242 (2 Jun 2027), 390 (28 Oct 2027), 538 (24 Mar 2028) … · every 148 days
 
@@ -1554,7 +1554,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.from-wheat.door3` — Spagetti
 - `p.the-club.from-wheat.door4` — Patlamış mısır
 - `p.the-club.from-wheat.door5` — Pirinç eriştesi
-- `p.the-club.from-wheat.fact` — Kuskus ve irmik makarnalık buğdaydan, bulgur kırılmış buğday tanelerinden, seitan ise buğday glütenden yapılır. Polenta mısır unudur.
+- `p.the-club.from-wheat.fact` — Kuskus ve irmik makarnalık buğdaydan, bulgur kırılmış buğday tanelerinden, seitan ise buğday gluteninden yapılır. Polenta mısır unudur.
 
 #### 98/148 · `black-sea` · day 98 (9 Jan 2027), 246 (6 Jun 2027), 394 (1 Nov 2027), 542 (28 Mar 2028) … · every 148 days
 
@@ -1570,7 +1570,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.black-sea.door3` — Gürcistan
 - `p.the-club.black-sea.door4` — Ermenistan
 - `p.the-club.black-sea.door5` — Rusya
-- `p.the-club.black-sea.fact` — Altı ülkenin Karadeniz'de kıyısı var: Bulgaristan, Gürcistan, Romanya, Rusya, Türkiye ve Ukrayna.
+- `p.the-club.black-sea.fact` — Altı ülkenin Karadeniz'e kıyısı var: Bulgaristan, Gürcistan, Romanya, Rusya, Türkiye ve Ukrayna.
 
 #### 99/148 · `palms` · day 99 (10 Jan 2027), 247 (7 Jun 2027), 395 (2 Nov 2027), 543 (29 Mar 2028) … · every 148 days
 
@@ -1581,25 +1581,25 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.palms.in3` — Açai
 - `p.the-club.palms.out1` — Muz
 - `p.the-club.palms.out2` — Ananas
-- `p.the-club.palms.door1` — Palm yağı
+- `p.the-club.palms.door1` — Rattan
 - `p.the-club.palms.door2` — Mango
 - `p.the-club.palms.door3` — Betel cevizi
 - `p.the-club.palms.door4` — Zeytin
 - `p.the-club.palms.door5` — Papaya
-- `p.the-club.palms.fact` — Hindistan cevizi, hurma, açai, palm yağı ve betel cevizi palmiyelerden gelir. Muz bitkisi palmiye değildir: dev bir ottur.
+- `p.the-club.palms.fact` — Hindistan cevizi, hurma, açai, rattan ve betel cevizi palmiyelerden gelir. Muz bitkisi palmiye değildir: dev bir ottur.
 
 #### 100/148 · `mughals` · day 100 (11 Jan 2027), 248 (8 Jun 2027), 396 (3 Nov 2027), 544 (30 Mar 2028) … · every 148 days
 
 - `p.the-club.mughals.sign` — Babürlü imparatorlardır
 - `p.the-club.mughals.stamp` — Babürlüler
 - `p.the-club.mughals.in1` — Ekber
-- `p.the-club.mughals.in2` — Babür
+- `p.the-club.mughals.in2` — Hümayun
 - `p.the-club.mughals.in3` — Şah Cihan
 - `p.the-club.mughals.out1` — Aşoka
 - `p.the-club.mughals.out2` — Tipu Sultan
 - `p.the-club.mughals.door1` — Evrengzib
 - `p.the-club.mughals.door2` — Çandragupta
-- `p.the-club.mughals.door3` — Hümayun
+- `p.the-club.mughals.door3` — Babür
 - `p.the-club.mughals.door4` — Cengiz Han
 - `p.the-club.mughals.door5` — Cihangir
 - `p.the-club.mughals.fact` — Hepsi, kurucu Babür'den Evrengzib'e kadar gelen ilk altı Babürlü imparatordur. Aşoka, çok daha önce Maurya İmparatorluğu'nu yönetti.
@@ -1610,7 +1610,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.energy-units.stamp` — Enerji birimleri
 - `p.the-club.energy-units.in1` — Joule
 - `p.the-club.energy-units.in2` — Kalori
-- `p.the-club.energy-units.in3` — Kilowatt saat
+- `p.the-club.energy-units.in3` — Kilovatsaat
 - `p.the-club.energy-units.out1` — Watt
 - `p.the-club.energy-units.out2` — Volt
 - `p.the-club.energy-units.door1` — Elektronvolt
@@ -1618,7 +1618,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.energy-units.door3` — BTU
 - `p.the-club.energy-units.door4` — Newton
 - `p.the-club.energy-units.door5` — Ohm
-- `p.the-club.energy-units.fact` — Her biri enerjiyi ölçer. Watt gücü ölçer; elektrik faturasındaki kilowatt saat ise bir enerji birimidir.
+- `p.the-club.energy-units.fact` — Her biri enerjiyi ölçer. Watt gücü ölçer; elektrik faturasındaki kilovatsaat ise bir enerji birimidir.
 
 #### 102/148 · `bears` · day 102 (13 Jan 2027), 250 (10 Jun 2027), 398 (5 Nov 2027), 546 (1 Apr 2028) … · every 148 days
 
@@ -1626,15 +1626,15 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.bears.stamp` — Ayılar
 - `p.the-club.bears.in1` — Boz ayı
 - `p.the-club.bears.in2` — Kutup ayısı
-- `p.the-club.bears.in3` — Güneş ayısı
+- `p.the-club.bears.in3` — Dev panda
 - `p.the-club.bears.out1` — Koala
 - `p.the-club.bears.out2` — Kırmızı panda
-- `p.the-club.bears.door1` — Dev panda
+- `p.the-club.bears.door1` — Güneş ayısı
 - `p.the-club.bears.door2` — Su ayısı
 - `p.the-club.bears.door3` — Gözlüklü ayı
 - `p.the-club.bears.door4` — Kutup porsuğu
 - `p.the-club.bears.door5` — Tembel ayı
-- `p.the-club.bears.fact` — Hepsi ayıdır; dev panda da öyle. Koala keseli bir hayvandır; kırmızı panda ve minicik su ayısı da ayı değildir.
+- `p.the-club.bears.fact` — Dev panda da dahil hepsi ayıdır. Koala keseli bir hayvandır; kırmızı panda ve minicik su ayısı da ayı değildir.
 
 #### 103/148 · `brass` · day 103 (14 Jan 2027), 251 (11 Jun 2027), 399 (6 Nov 2027), 547 (2 Apr 2028) … · every 148 days
 
@@ -1655,7 +1655,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 104/148 · `french-official` · day 104 (15 Jan 2027), 252 (12 Jun 2027), 400 (7 Nov 2027), 548 (3 Apr 2028) … · every 148 days
 
 - `p.the-club.french-official.sign` — Resmî dil Fransızcadır
-- `p.the-club.french-official.stamp` — Fransızca konuşulan
+- `p.the-club.french-official.stamp` — Fransızca konuşulur
 - `p.the-club.french-official.in1` — Fransa
 - `p.the-club.french-official.in2` — Kanada
 - `p.the-club.french-official.in3` — Monako
@@ -1673,21 +1673,21 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.onion-family.sign` — Soğan ailesindendirler
 - `p.the-club.onion-family.stamp` — Soğan ailesi
 - `p.the-club.onion-family.in1` — Soğan
-- `p.the-club.onion-family.in2` — Frenk soğanı
-- `p.the-club.onion-family.in3` — Arpacık soğanı
+- `p.the-club.onion-family.in2` — Pırasa
+- `p.the-club.onion-family.in3` — Şalot
 - `p.the-club.onion-family.out1` — Zencefil
 - `p.the-club.onion-family.out2` — Turp
 - `p.the-club.onion-family.door1` — Sarımsak
 - `p.the-club.onion-family.door2` — Kereviz
-- `p.the-club.onion-family.door3` — Pırasa
+- `p.the-club.onion-family.door3` — Frenk soğanı
 - `p.the-club.onion-family.door4` — Şalgam
 - `p.the-club.onion-family.door5` — Kuşkonmaz
-- `p.the-club.onion-family.fact` — Soğan, sarımsak, pırasa, arpacık soğanı ve frenk soğanı aynı cinse, Allium'a aittir. Zencefil ve turp başka ailelerdendir.
+- `p.the-club.onion-family.fact` — Soğan, sarımsak, pırasa, şalot ve frenk soğanı aynı cinse, Allium'a aittir. Zencefil ve turp başka ailelerdendir.
 
 #### 106/148 · `horse-family` · day 106 (17 Jan 2027), 254 (14 Jun 2027), 402 (9 Nov 2027), 550 (5 Apr 2028) … · every 148 days
 
-- `p.the-club.horse-family.sign` — At ailesindendirler
-- `p.the-club.horse-family.stamp` — At ailesi
+- `p.the-club.horse-family.sign` — Atgillerdendirler
+- `p.the-club.horse-family.stamp` — Atgiller
 - `p.the-club.horse-family.in1` — At
 - `p.the-club.horse-family.in2` — Zebra
 - `p.the-club.horse-family.in3` — Eşek
@@ -1714,7 +1714,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.soviet-leaders.door3` — Gorbaçov
 - `p.the-club.soviet-leaders.door4` — Fidel Castro
 - `p.the-club.soviet-leaders.door5` — Çavuşesku
-- `p.the-club.soviet-leaders.fact` — Her biri Sovyetler Birliği'ni yönetti; Lenin'den Gorbaçov'a kadar. Yeltsin ondan sonra Rusya'yı yönetti, Troçki ise onu hiç yönetmedi.
+- `p.the-club.soviet-leaders.fact` — Her biri Sovyetler Birliği'ni yönetti; Lenin'den Gorbaçov'a kadar. Yeltsin daha sonra Rusya'yı yönetti, Troçki ise Sovyetler'in başına hiç geçmedi.
 
 #### 108/148 · `decathlon` · day 108 (19 Jan 2027), 256 (16 Jun 2027), 404 (11 Nov 2027), 552 (7 Apr 2028) … · every 148 days
 
@@ -1728,7 +1728,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.decathlon.door1` — Sırıkla atlama
 - `p.the-club.decathlon.door2` — Çekiç atma
 - `p.the-club.decathlon.door3` — Cirit atma
-- `p.the-club.decathlon.door4` — Engelli koşu
+- `p.the-club.decathlon.door4` — 3.000 metre engelli
 - `p.the-club.decathlon.door5` — Yüksek atlama
 - `p.the-club.decathlon.fact` — Dekatlon, iki gün içinde 100 metreden 1.500 metreye kadar on branştan oluşur.
 
@@ -1753,7 +1753,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.weasel-family.sign` — Sansargillerdendirler
 - `p.the-club.weasel-family.stamp` — Sansargiller
 - `p.the-club.weasel-family.in1` — Su samuru
-- `p.the-club.weasel-family.in2` — Ermin
+- `p.the-club.weasel-family.in2` — Kakım
 - `p.the-club.weasel-family.in3` — Gelincik
 - `p.the-club.weasel-family.out1` — Rakun
 - `p.the-club.weasel-family.out2` — Kunduz
@@ -1762,7 +1762,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.weasel-family.door3` — Vizon
 - `p.the-club.weasel-family.door4` — Mirket
 - `p.the-club.weasel-family.door5` — Bal porsuğu
-- `p.the-club.weasel-family.fact` — Hepsi sansargillerdendir; kutup porsuğu ve bal porsuğu da öyle. Kokarcalar kendi ailelerine ayrıldı.
+- `p.the-club.weasel-family.fact` — Hepsi sansargillerdendir; kutup porsuğu ve bal porsuğu da öyle. Kokarcalar ise artık ayrı bir aile sayılıyor.
 
 #### 111/148 · `from-milk` · day 111 (22 Jan 2027), 259 (19 Jun 2027), 407 (14 Nov 2027), 555 (10 Apr 2028) … · every 148 days
 
@@ -1841,8 +1841,8 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.assassinated.door2` — Napolyon
 - `p.the-club.assassinated.door3` — Martin Luther King
 - `p.the-club.assassinated.door4` — Lenin
-- `p.the-club.assassinated.door5` — Indira Gandi
-- `p.the-club.assassinated.fact` — Hepsi suikastla öldürüldü. Lenin, 1918'de vurulmaktan sağ kurtuldu ama 1924'te art arda inme geçirdikten sonra öldü.
+- `p.the-club.assassinated.door5` — İndira Gandi
+- `p.the-club.assassinated.fact` — Hepsi suikastla öldürüldü. Lenin 1918'de vuruldu ama sağ kurtuldu; art arda inme geçirdikten sonra 1924'te öldü.
 
 #### 116/148 · `latin-dances` · day 116 (27 Jan 2027), 264 (24 Jun 2027), 412 (19 Nov 2027), 560 (15 Apr 2028) … · every 148 days
 
@@ -1862,8 +1862,8 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 117/148 · `arachnids` · day 117 (28 Jan 2027), 265 (25 Jun 2027), 413 (20 Nov 2027), 561 (16 Apr 2028) … · every 148 days
 
-- `p.the-club.arachnids.sign` — Örümceksidirler
-- `p.the-club.arachnids.stamp` — Örümceksiler
+- `p.the-club.arachnids.sign` — Örümceğimsilerdir
+- `p.the-club.arachnids.stamp` — Örümceğimsiler
 - `p.the-club.arachnids.in1` — Örümcek
 - `p.the-club.arachnids.in2` — Akrep
 - `p.the-club.arachnids.in3` — Kene
@@ -1874,7 +1874,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.arachnids.door3` — Tarantula
 - `p.the-club.arachnids.door4` — Kırkayak
 - `p.the-club.arachnids.door5` — Otbiçen
-- `p.the-club.arachnids.fact` — Hepsi örümceksidir; akarlar ve otbiçenler de öyle. Çıyanlar ve kırkayaklar çok bacaklılardır, karıncalar böcek, yengeçler ise kabuklu.
+- `p.the-club.arachnids.fact` — Hepsi örümceğimsidir; akarlar ve otbiçenler de öyle. Çıyanlar ve kırkayaklar çok bacaklılardır, karıncalar böcek, yengeçler ise kabuklu.
 
 #### 118/148 · `red-white-flags` · day 118 (29 Jan 2027), 266 (26 Jun 2027), 414 (21 Nov 2027), 562 (17 Apr 2028) … · every 148 days
 
@@ -1890,23 +1890,23 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.red-white-flags.door3` — Danimarka
 - `p.the-club.red-white-flags.door4` — İspanya
 - `p.the-club.red-white-flags.door5` — Endonezya
-- `p.the-club.red-white-flags.fact` — Her birinin bayrağında yalnızca kırmızı ve beyaz var. İtalya'nınkine yeşil eklenir, Çin'inkinde ise sarı yıldızlar vardır.
+- `p.the-club.red-white-flags.fact` — Her birinin bayrağında yalnızca kırmızı ve beyaz var. İtalya'nınkinde bir de yeşil, Çin'inkinde ise sarı yıldızlar vardır.
 
 #### 119/148 · `soy` · day 119 (30 Jan 2027), 267 (27 Jun 2027), 415 (22 Nov 2027), 563 (18 Apr 2028) … · every 148 days
 
 - `p.the-club.soy.sign` — Soya fasulyesinden yapılırlar
 - `p.the-club.soy.stamp` — Soya yiyecekleri
 - `p.the-club.soy.in1` — Tofu
-- `p.the-club.soy.in2` — Soya sosu
+- `p.the-club.soy.in2` — Edamame
 - `p.the-club.soy.in3` — Miso
 - `p.the-club.soy.out1` — Humus
 - `p.the-club.soy.out2` — Fıstık ezmesi
 - `p.the-club.soy.door1` — Tempeh
 - `p.the-club.soy.door2` — Polenta
-- `p.the-club.soy.door3` — Edamame
+- `p.the-club.soy.door3` — Tamari
 - `p.the-club.soy.door4` — Kuskus
 - `p.the-club.soy.door5` — Natto
-- `p.the-club.soy.fact` — Tofu, tempeh, miso ve natto soya fasulyesinden başlar. Humus nohuttan, polenta ise mısır unundan yapılır.
+- `p.the-club.soy.fact` — Tofu, tempeh, miso, natto ve tamari soya fasulyesinden yapılır. Humus nohuttan, polenta ise mısır unundan yapılır.
 
 #### 120/148 · `hindi-words` · day 120 (31 Jan 2027), 268 (28 Jun 2027), 416 (23 Nov 2027), 564 (19 Apr 2028) … · every 148 days
 
@@ -1954,14 +1954,14 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.primates.door3` — Marmoset
 - `p.the-club.primates.door4` — Mirket
 - `p.the-club.primates.door5` — Aye-aye
-- `p.the-club.primates.fact` — Hepsi primattır: lemurları, tarsiyerleri, maymunları, insansı maymunları ve insanları kapsayan takım. Aye-aye bir lemurdur.
+- `p.the-club.primates.fact` — Hepsi primattır: lemurlar, tarsiyerler, maymunlar, insansı maymunlar ve insanlar bu gruptadır. Aye-aye bir lemurdur.
 
 #### 123/148 · `divided-islands` · day 123 (3 Feb 2027), 271 (1 Jul 2027), 419 (26 Nov 2027), 567 (22 Apr 2028) … · every 148 days
 
 - `p.the-club.divided-islands.sign` — Sınırla bölünmüş adalardır
 - `p.the-club.divided-islands.stamp` — Bölünmüş adalar
 - `p.the-club.divided-islands.in1` — Borneo
-- `p.the-club.divided-islands.in2` — Hispaniola
+- `p.the-club.divided-islands.in2` — Hispanyola
 - `p.the-club.divided-islands.in3` — Yeni Gine
 - `p.the-club.divided-islands.out1` — Madagaskar
 - `p.the-club.divided-islands.out2` — İzlanda
@@ -2023,7 +2023,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 127/148 · `soviet-space` · day 127 (7 Feb 2027), 275 (5 Jul 2027), 423 (30 Nov 2027), 571 (26 Apr 2028) … · every 148 days
 
 - `p.the-club.soviet-space.sign` — SSCB onları uzaya gönderdi
-- `p.the-club.soviet-space.stamp` — Sovyet uzayı
+- `p.the-club.soviet-space.stamp` — Sovyetler uzayda
 - `p.the-club.soviet-space.in1` — Sputnik 1
 - `p.the-club.soviet-space.in2` — Yuri Gagarin
 - `p.the-club.soviet-space.in3` — Laika
@@ -2054,8 +2054,8 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 129/148 · `carrot-family` · day 129 (9 Feb 2027), 277 (7 Jul 2027), 425 (2 Dec 2027), 573 (28 Apr 2028) … · every 148 days
 
-- `p.the-club.carrot-family.sign` — Havuç ailesindendirler
-- `p.the-club.carrot-family.stamp` — Havuç ailesi
+- `p.the-club.carrot-family.sign` — Maydanozgillerdendirler
+- `p.the-club.carrot-family.stamp` — Maydanozgiller
 - `p.the-club.carrot-family.in1` — Havuç
 - `p.the-club.carrot-family.in2` — Kereviz
 - `p.the-club.carrot-family.in3` — Maydanoz
@@ -2098,7 +2098,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.austen.door3` — Mansfield Park
 - `p.the-club.austen.door4` — Küçük Kadınlar
 - `p.the-club.austen.door5` — Northanger Manastırı
-- `p.the-club.austen.fact` — Jane Austen altı roman yazdı ve bunlar onların arasındadır. Jane Eyre ve Uğultulu Tepeler, Brontë kardeşlerin eseridir.
+- `p.the-club.austen.fact` — Jane Austen altı roman yazdı ve altısı da burada. Jane Eyre ve Uğultulu Tepeler, Brontë kardeşlerin eseridir.
 
 #### 132/148 · `simple-machines` · day 132 (12 Feb 2027), 280 (10 Jul 2027), 428 (5 Dec 2027), 576 (1 May 2028) … · every 148 days
 
@@ -2113,36 +2113,36 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.simple-machines.door2` — Motor
 - `p.the-club.simple-machines.door3` — Eğik düzlem
 - `p.the-club.simple-machines.door4` — Pil
-- `p.the-club.simple-machines.door5` — Tekerlek ve aks
-- `p.the-club.simple-machines.fact` — Bunlar klasik basit makinelerdir: kaldıraç, tekerlek ve aks, makara, eğik düzlem, kama ve vida.
+- `p.the-club.simple-machines.door5` — Çıkrık
+- `p.the-club.simple-machines.fact` — Bunlar klasik basit makinelerdir: kaldıraç, çıkrık, makara, eğik düzlem, kama ve vida.
 
 #### 133/148 · `fungi` · day 133 (13 Feb 2027), 281 (11 Jul 2027), 429 (6 Dec 2027), 577 (2 May 2028) … · every 148 days
 
 - `p.the-club.fungi.sign` — Mantarlardır
 - `p.the-club.fungi.stamp` — Mantarlar
-- `p.the-club.fungi.in1` — Şapkalı mantar
+- `p.the-club.fungi.in1` — Şampinyon
 - `p.the-club.fungi.in2` — Maya
 - `p.the-club.fungi.in3` — Trüf
 - `p.the-club.fungi.out1` — Deniz yosunu
 - `p.the-club.fungi.out2` — Karayosunu
 - `p.the-club.fungi.door1` — Kuzugöbeği
 - `p.the-club.fungi.door2` — Spirulina
-- `p.the-club.fungi.door3` — Horozmantarı
+- `p.the-club.fungi.door3` — Kantarel
 - `p.the-club.fungi.door4` — Nori
 - `p.the-club.fungi.door5` — Penicillium
-- `p.the-club.fungi.fact` — Hepsi mantardır, küfler de öyle. Deniz yosunu ve nori yosundur, spirulina ise siyanobakterilerden yapılır.
+- `p.the-club.fungi.fact` — Hepsi mantardır, küfler de öyle. Deniz yosunu ve nori birer algdir, spirulina ise siyanobakterilerden yapılır.
 
 #### 134/148 · `bones` · day 134 (14 Feb 2027), 282 (12 Jul 2027), 430 (7 Dec 2027), 578 (3 May 2028) … · every 148 days
 
 - `p.the-club.bones.sign` — Kemiklerdir
 - `p.the-club.bones.stamp` — Kemikler
-- `p.the-club.bones.in1` — Uyluk kemiği
-- `p.the-club.bones.in2` — Köprücük kemiği
-- `p.the-club.bones.in3` — Kaval kemiği
+- `p.the-club.bones.in1` — Femur
+- `p.the-club.bones.in2` — Klavikula
+- `p.the-club.bones.in3` — Tibia
 - `p.the-club.bones.out1` — Tendon
 - `p.the-club.bones.out2` — Kıkırdak
 - `p.the-club.bones.door1` — Diz kapağı
-- `p.the-club.bones.door2` — Bağ
+- `p.the-club.bones.door2` — Eklem bağı
 - `p.the-club.bones.door3` — Üzengi
 - `p.the-club.bones.door4` — Kornea
 - `p.the-club.bones.door5` — Omur
@@ -2170,15 +2170,15 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.snakes.stamp` — Yılanlar
 - `p.the-club.snakes.in1` — Kobra
 - `p.the-club.snakes.in2` — Piton
-- `p.the-club.snakes.in3` — Çıngıraklı yılan
+- `p.the-club.snakes.in3` — Engerek
 - `p.the-club.snakes.out1` — Yılan kertenkele
 - `p.the-club.snakes.out2` — Yılan balığı
 - `p.the-club.snakes.door1` — Anakonda
-- `p.the-club.snakes.door2` — Caecilian
+- `p.the-club.snakes.door2` — Sesilyen
 - `p.the-club.snakes.door3` — Kara mamba
 - `p.the-club.snakes.door4` — Komodo ejderi
-- `p.the-club.snakes.door5` — Engerek
-- `p.the-club.snakes.fact` — Hepsi yılandır. Yılan kertenkele bacaksız bir kertenkeledir, caecilian ise bir iki yaşamlıdır.
+- `p.the-club.snakes.door5` — Çıngıraklı yılan
+- `p.the-club.snakes.fact` — Hepsi yılandır. Yılan kertenkele bacaksız bir kertenkeledir, sesilyen ise iki yaşamlıdır.
 
 #### 137/148 · `grimm` · day 137 (17 Feb 2027), 285 (15 Jul 2027), 433 (10 Dec 2027), 581 (6 May 2028) … · every 148 days
 
@@ -2198,8 +2198,8 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 138/148 · `own-right` · day 138 (18 Feb 2027), 286 (16 Jul 2027), 434 (11 Dec 2027), 582 (7 May 2028) … · every 148 days
 
-- `p.the-club.own-right.sign` — Kendi hakkıyla hüküm sürdüler
-- `p.the-club.own-right.stamp` — Kendi hakkıyla
+- `p.the-club.own-right.sign` — Kendi adlarına hüküm sürdüler
+- `p.the-club.own-right.stamp` — Kendi adına
 - `p.the-club.own-right.in1` — I. Elizabeth
 - `p.the-club.own-right.in2` — Kraliçe Victoria
 - `p.the-club.own-right.in3` — Büyük Katerina
@@ -2210,7 +2210,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.own-right.door3` — I. Mary
 - `p.the-club.own-right.door4` — Aragonlu Catherine
 - `p.the-club.own-right.door5` — Kleopatra
-- `p.the-club.own-right.fact` — Her biri kendi hakkıyla hüküm sürdü. Marie Antoinette, Anne Boleyn ve Joséphine yalnızca hükümdarların eşleri olarak kraliçe ya da imparatoriçeydi.
+- `p.the-club.own-right.fact` — Her biri kendi adına hüküm sürdü. Marie Antoinette, Anne Boleyn ve Joséphine yalnızca hükümdarların eşleri olarak kraliçe ya da imparatoriçeydi.
 
 #### 139/148 · `daisy-family` · day 139 (19 Feb 2027), 287 (17 Jul 2027), 435 (12 Dec 2027), 583 (8 May 2028) … · every 148 days
 
@@ -2311,13 +2311,13 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 145/148 · `henry-wives` · day 145 (25 Feb 2027), 293 (23 Jul 2027), 441 (18 Dec 2027), 589 (14 May 2028) … · every 148 days
 
 - `p.the-club.henry-wives.sign` — VIII. Henry'nin eşleriydiler
-- `p.the-club.henry-wives.stamp` — Henry'nin eşleri
+- `p.the-club.henry-wives.stamp` — VIII. Henry'nin eşleri
 - `p.the-club.henry-wives.in1` — Anne Boleyn
 - `p.the-club.henry-wives.in2` — Aragonlu Catherine
 - `p.the-club.henry-wives.in3` — Jane Seymour
 - `p.the-club.henry-wives.out1` — I. Mary
 - `p.the-club.henry-wives.out2` — I. Elizabeth
-- `p.the-club.henry-wives.door1` — Cleveli Anne
+- `p.the-club.henry-wives.door1` — Clevesli Anne
 - `p.the-club.henry-wives.door2` — Büyük Katerina
 - `p.the-club.henry-wives.door3` — Catherine Parr
 - `p.the-club.henry-wives.door4` — Jane Grey
@@ -2334,11 +2334,11 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.amphibians.out1` — Kertenkele
 - `p.the-club.amphibians.out2` — Timsah
 - `p.the-club.amphibians.door1` — Su semenderi
-- `p.the-club.amphibians.door2` — Gekko
+- `p.the-club.amphibians.door2` — Geko
 - `p.the-club.amphibians.door3` — Aksolotl
 - `p.the-club.amphibians.door4` — Kaplumbağa
-- `p.the-club.amphibians.door5` — Caecilian
-- `p.the-club.amphibians.fact` — Hepsi iki yaşamlıdır; bacaksız caecilian'lar da öyle. Kertenkeleler, gekkolar ve timsahlar sürüngendir.
+- `p.the-club.amphibians.door5` — Sesilyen
+- `p.the-club.amphibians.fact` — Hepsi iki yaşamlıdır; bacaksız sesilyenler de öyle. Kertenkeleler, gekolar ve timsahlar sürüngendir.
 
 #### 147/148 · `african-rivers` · day 147 (27 Feb 2027), 295 (25 Jul 2027), 443 (20 Dec 2027), 591 (16 May 2028) … · every 148 days
 
@@ -2368,7 +2368,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.the-club.cashew-family.door1` — Sumak
 - `p.the-club.cashew-family.door2` — Fındık
 - `p.the-club.cashew-family.door3` — Pembe biber
-- `p.the-club.cashew-family.door4` — Yerfıstığı
+- `p.the-club.cashew-family.door4` — Yer fıstığı
 - `p.the-club.cashew-family.door5` — Hindistan cevizi
 - `p.the-club.cashew-family.fact` — Mango ve Antep fıstığı kaju ailesindendir; sumak ve pembe biber de öyle.
 

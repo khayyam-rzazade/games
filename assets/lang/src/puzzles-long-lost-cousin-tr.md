@@ -14,7 +14,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 3/148 · `termite` · day 3 (6 Oct 2026), 151 (3 Mar 2027), 299 (29 Jul 2027), 447 (24 Dec 2027) … · every 148 days
 
-- `p.long-lost-cousin.termite.fact` — Termitler karınca değildir. Sosyal hâle gelmiş hamamböcekleridir.
+- `p.long-lost-cousin.termite.fact` — Termitler karınca değildir. Sosyal hâle gelmiş hamam böcekleridir.
 
 #### 4/148 · `hyena` · day 4 (7 Oct 2026), 152 (4 Mar 2027), 300 (30 Jul 2027), 448 (25 Dec 2027) … · every 148 days
 
@@ -34,11 +34,11 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 8/148 · `mushroom` · day 8 (11 Oct 2026), 156 (8 Mar 2027), 304 (3 Aug 2027), 452 (29 Dec 2027) … · every 148 days
 
-- `p.long-lost-cousin.mushroom.fact` — Mantarlar bitkilerden çok hayvanlara yakındır. Bir mantar senin uzak kuzenindir, meşenin değil.
+- `p.long-lost-cousin.mushroom.fact` — Mantarlar bitkilerden çok hayvanlara yakındır. Bir mantar, meşeden çok sana akrabadır.
 
 #### 9/148 · `bat` · day 9 (12 Oct 2026), 157 (9 Mar 2027), 305 (4 Aug 2027), 453 (30 Dec 2027) … · every 148 days
 
-- `p.long-lost-cousin.bat.fact` — Yarasalar uçan fareler değildir. Atların, kedilerin, köpeklerin ve balinaların grubuna girer. Fareler ise maymunların ve bizim de bulunduğumuz öbür büyük dalda yer alır.
+- `p.long-lost-cousin.bat.fact` — Yarasalar uçan fareler değildir. Atların, kedilerin, köpeklerin ve balinaların grubuna girer. Fareler ise maymunlarla bizim de bulunduğumuz öbür büyük dalda yer alır.
 
 #### 10/148 · `turtle` · day 10 (13 Oct 2026), 158 (10 Mar 2027), 306 (5 Aug 2027), 454 (31 Dec 2027) … · every 148 days
 
@@ -50,15 +50,15 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 12/148 · `falcon` · day 12 (15 Oct 2026), 160 (12 Mar 2027), 308 (7 Aug 2027), 456 (2 Jan 2028) … · every 148 days
 
-- `p.long-lost-cousin.falcon.fact` — Genom çalışmaları doğanları şahinlerden ve kartallardan uzaklaştırdı. En yakın akrabaları papağanlar ve ötücü kuşlardır.
+- `p.long-lost-cousin.falcon.fact` — Genom çalışmaları, doğanların şahin ve kartallardan ayrı bir dalda olduğunu gösterdi. En yakın akrabaları papağanlar ve ötücü kuşlardır.
 
 #### 13/148 · `firefly` · day 13 (16 Oct 2026), 161 (13 Mar 2027), 309 (8 Aug 2027), 457 (3 Jan 2028) … · every 148 days
 
-- `p.long-lost-cousin.firefly.fact` — Ateşböcekleri sinek değildir. Uğurböcekleri gibi kınkanatlı böceklerdir.
+- `p.long-lost-cousin.firefly.fact` — Ateş böcekleri sinek değildir. Uğur böcekleri gibi kınkanatlı böceklerdir.
 
 #### 14/148 · `anteater` · day 14 (17 Oct 2026), 162 (14 Mar 2027), 310 (9 Aug 2027), 458 (4 Jan 2028) … · every 148 days
 
-- `p.long-lost-cousin.anteater.fact` — Karıncayiyenler ve tembel hayvanlar yakın akrabadır. Pangolin pullu karıncayiyen, ekidna da dikenli karıncayiyen diye anılır, ama ikisi de yakın akraba değildir.
+- `p.long-lost-cousin.anteater.fact` — Karıncayiyenler ve tembel hayvanlar yakın akrabadır. Pangolin pullu karıncayiyen, ekidna da dikenli karıncayiyen diye anılır, ama ikisi de onların yakın akrabası değildir.
 
 #### 15/148 · `centipede` · day 15 (18 Oct 2026), 163 (15 Mar 2027), 311 (10 Aug 2027), 459 (5 Jan 2028) … · every 148 days
 
@@ -70,11 +70,11 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 17/148 · `triceratops` · day 17 (20 Oct 2026), 165 (17 Mar 2027), 313 (12 Aug 2027), 461 (7 Jan 2028) … · every 148 days
 
-- `p.long-lost-cousin.triceratops.fact` — Triceratops bir dinozordu ve kuşlar yaşayan dinozorlardır. Kaplumbağalar başka bir daldan gelen sürüngenlerdir; gergedanın boynuzu ise yalnızca bir benzerlik.
+- `p.long-lost-cousin.triceratops.fact` — Triceratops bir dinozordu ve kuşlar yaşayan dinozorlardır. Kaplumbağalar başka bir daldan gelen sürüngenlerdir; gergedanın boynuzu ise yalnızca görünüşte benzer.
 
 #### 18/148 · `seal` · day 18 (21 Oct 2026), 166 (18 Mar 2027), 314 (13 Aug 2027), 462 (8 Jan 2028) … · every 148 days
 
-- `p.long-lost-cousin.seal.fact` — Fokların ve morsların ikisi de yüzgeçayaklıdır. Köpeğimsi etoburlardır, bu yüzden sırada köpek gelir. Yunuslar denize kendi başlarına geri döndü.
+- `p.long-lost-cousin.seal.fact` — Foklar da morslar da yüzgeçayaklıdır. Köpeğimsi etoburlardır, bu yüzden sırada köpek gelir. Yunuslar denize ayrı bir yoldan geri döndü.
 
 #### 19/148 · `octopus` · day 19 (22 Oct 2026), 167 (19 Mar 2027), 315 (14 Aug 2027), 463 (9 Jan 2028) … · every 148 days
 
@@ -82,15 +82,15 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 20/148 · `penguin` · day 20 (23 Oct 2026), 168 (20 Mar 2027), 316 (15 Aug 2027), 464 (10 Jan 2028) … · every 148 days
 
-- `p.long-lost-cousin.penguin.fact` — Penguenin yaşayan en yakın akrabaları albatroslar ve fırtınakuşlarıdır. İki hat yaklaşık 60 milyon yıl önce ayrıldı. Deniz papağanları yalnızca penguenlere benzer.
+- `p.long-lost-cousin.penguin.fact` — Penguenin yaşayan en yakın akrabaları albatroslar ve fırtınakuşlarıdır. İki hat yaklaşık 60 milyon yıl önce ayrıldı. Deniz papağanları penguenlere yalnızca görünüşte benzer.
 
 #### 21/148 · `meerkat` · day 21 (24 Oct 2026), 169 (21 Mar 2027), 317 (16 Aug 2027), 465 (11 Jan 2028) … · every 148 days · from day 21 of the first batch
 
-- `p.long-lost-cousin.meerkat.fact` — Mirketler firavun faresi gibi hayvanlardandır ve etoburların kedi tarafında yer alır. Ayılar köpek tarafındadır; mirketler gibi dik duran çayır köpekleri ise kemirgendir.
+- `p.long-lost-cousin.meerkat.fact` — Mirketler firavun faresi ailesindendir ve etoburların kedi tarafında yer alır. Ayılar köpek tarafındadır; mirketler gibi dik duran çayır köpekleri ise kemirgendir.
 
 #### 22/148 · `ant` · day 22 (25 Oct 2026), 170 (22 Mar 2027), 318 (17 Aug 2027), 466 (12 Jan 2028) … · every 148 days · from day 22 of the first batch
 
-- `p.long-lost-cousin.ant.fact` — Karıncalar yaban arılarından evrildi ve yaban arıları ile arılarla aynı gruba girer. Termitler hamamböceklerinin akrabasıdır.
+- `p.long-lost-cousin.ant.fact` — Karıncalar yaban arılarından evrildi; yaban arıları ve arılarla aynı gruba girer. Termitler hamam böceklerinin akrabasıdır.
 
 #### 23/148 · `beaver` · day 23 (26 Oct 2026), 171 (23 Mar 2027), 319 (18 Aug 2027), 467 (13 Jan 2028) … · every 148 days · from day 23 of the first batch
 
@@ -98,7 +98,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 24/148 · `axolotl` · day 24 (27 Oct 2026), 172 (24 Mar 2027), 320 (19 Aug 2027), 468 (14 Jan 2028) … · every 148 days · from day 24 of the first batch
 
-- `p.long-lost-cousin.axolotl.fact` — Aksolot bir semenderdir ve semenderler, kurbağalar gibi iki yaşamlılardır. Kertenkeleler sürüngendir.
+- `p.long-lost-cousin.axolotl.fact` — Aksolotl bir semenderdir ve semenderler, kurbağalar gibi iki yaşamlılardır. Kertenkeleler sürüngendir.
 
 #### 25/148 · `camel` · day 25 (28 Oct 2026), 173 (25 Mar 2027), 321 (20 Aug 2027), 469 (15 Jan 2028) … · every 148 days · from day 25 of the first batch
 
@@ -114,15 +114,15 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 28/148 · `porcupine` · day 28 (31 Oct 2026), 176 (28 Mar 2027), 324 (23 Aug 2027), 472 (18 Jan 2028) … · every 148 days · from day 28 of the first batch
 
-- `p.long-lost-cousin.porcupine.fact` — Oklu kirpiler, kobayın koluna ait kemirgenlerdir. Fareler başka bir koldan kemirgenlerdir; kirpiler ise dikenlerini ayrı bir yoldan geliştirdi.
+- `p.long-lost-cousin.porcupine.fact` — Oklu kirpiler, kobayla aynı daldan kemirgenlerdir. Fareler başka bir daldan kemirgenlerdir; kirpiler ise dikenlerini ayrı bir yoldan geliştirdi.
 
 #### 29/148 · `mantis` · day 29 (1 Nov 2026), 177 (29 Mar 2027), 325 (24 Aug 2027), 473 (19 Jan 2028) … · every 148 days · from day 29 of the first batch
 
-- `p.long-lost-cousin.mantis.fact` — Peygamber devesinin en yakın akrabaları hamamböcekleri ve termitlerdir.
+- `p.long-lost-cousin.mantis.fact` — Peygamber devesinin en yakın akrabaları hamam böcekleri ve termitlerdir.
 
 #### 30/148 · `narwhal` · day 30 (2 Nov 2026), 178 (30 Mar 2027), 326 (25 Aug 2027), 474 (20 Jan 2028) … · every 148 days · from day 30 of the first batch
 
-- `p.long-lost-cousin.narwhal.fact` — Narval ve beluga, kendi balina ailelerinin yaşayan tek iki üyesidir.
+- `p.long-lost-cousin.narwhal.fact` — Narval ve beluga, kendi balina ailelerinin yaşayan son iki üyesidir.
 
 #### 31/148 · `velociraptor` · day 31 (3 Nov 2026), 179 (31 Mar 2027), 327 (26 Aug 2027), 475 (21 Jan 2028) … · every 148 days · from day 31 of the first batch
 
@@ -130,7 +130,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 32/148 · `orca` · day 32 (4 Nov 2026), 180 (1 Apr 2027), 328 (27 Aug 2027), 476 (22 Jan 2028) … · every 148 days · from day 32 of the first batch
 
-- `p.long-lost-cousin.orca.fact` — Orka, yunus ailesinin en büyük üyesidir.
+- `p.long-lost-cousin.orca.fact` — Orka, yani katil balina, yunus ailesinin en büyük üyesidir.
 
 #### 33/148 · `flea` · day 33 (5 Nov 2026), 181 (2 Apr 2027), 329 (28 Aug 2027), 477 (23 Jan 2028) … · every 148 days · from day 33 of the first batch
 
@@ -138,15 +138,15 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 34/148 · `pangolin` · day 34 (6 Nov 2026), 182 (3 Apr 2027), 330 (29 Aug 2027), 478 (24 Jan 2028) … · every 148 days · from day 34 of the first batch
 
-- `p.long-lost-cousin.pangolin.fact` — Pangolinin yaşayan en yakın akrabaları kedi gibi etoburlardır. Atlar yakındaki bir koldadır. Pulları yalnızca armadillonun zırhına benzer.
+- `p.long-lost-cousin.pangolin.fact` — Pangolinin yaşayan en yakın akrabaları kedi gibi etoburlardır. Atlar yakın bir daldadır. Pangolinin pulları armadillonun zırhına yalnızca görünüşte benzer.
 
 #### 35/148 · `barnacle` · day 35 (7 Nov 2026), 183 (4 Apr 2027), 331 (30 Aug 2027), 479 (25 Jan 2028) … · every 148 days
 
-- `p.long-lost-cousin.barnacle.fact` — Sülükayaklılar midye gibi kabuklu deniz canlılarına benzer, ama yengeçlerin akrabası olan kabuklulardır. Örümcekler başka eklembacaklılardır, midyeler ise yumuşakça.
+- `p.long-lost-cousin.barnacle.fact` — Sülükayaklılar midyeye benzer, ama kabuklulardandır, yani yengeçlerin akrabasıdır. Örümcekler ayrı bir eklembacaklı grubudur, midyeler ise yumuşakçadır.
 
 #### 36/148 · `kiwi` · day 36 (8 Nov 2026), 184 (5 Apr 2027), 332 (31 Aug 2027), 480 (26 Jan 2028) … · every 148 days
 
-- `p.long-lost-cousin.kiwi.fact` — Eski kemiklerden alınan DNA, kivinin en yakın akrabalarının Yeni Zelanda'nın moası değil, Madagaskar'ın dev fil kuşları olduğunu gösterdi.
+- `p.long-lost-cousin.kiwi.fact` — Eski kemiklerden alınan DNA, kivi kuşunun en yakın akrabalarının Yeni Zelanda'nın moası değil, Madagaskar'ın dev fil kuşları olduğunu gösterdi.
 
 #### 37/148 · `snake` · day 37 (9 Nov 2026), 185 (6 Apr 2027), 333 (1 Sep 2027), 481 (27 Jan 2028) … · every 148 days
 
@@ -154,19 +154,19 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 38/148 · `deer` · day 38 (10 Nov 2026), 186 (7 Apr 2027), 334 (2 Sep 2027), 482 (28 Jan 2028) … · every 148 days
 
-- `p.long-lost-cousin.deer.fact` — Geyikler ve inekler ikisi de geviş getiren hayvanlardır. Bir domuz bile geyiğe attan daha yakındır.
+- `p.long-lost-cousin.deer.fact` — Geyikler de inekler de geviş getiren hayvanlardır. Bir domuz bile geyiğe attan daha yakındır.
 
 #### 39/148 · `scorpion` · day 39 (11 Nov 2026), 187 (8 Apr 2027), 335 (3 Sep 2027), 483 (29 Jan 2028) … · every 148 days
 
-- `p.long-lost-cousin.scorpion.fact` — Akrepler örümcekler gibi örümceksilerdir. Istakozlar yalnızca benzer görünür.
+- `p.long-lost-cousin.scorpion.fact` — Akrepler de örümcekler gibi örümceğimsilerdir. Istakozlar yalnızca benzer görünür.
 
 #### 40/148 · `otter` · day 40 (12 Nov 2026), 188 (9 Apr 2027), 336 (4 Sep 2027), 484 (30 Jan 2028) … · every 148 days
 
-- `p.long-lost-cousin.otter.fact` — Su samurları gelincik ailesindendir. Foklar başka etoburlardır, kunduzlar ise kemirgendir.
+- `p.long-lost-cousin.otter.fact` — Su samurları gelincikler gibi sansargillerdendir. Foklar başka bir etobur grubudur, kunduzlar ise kemirgendir.
 
 #### 41/148 · `stegosaurus` · day 41 (13 Nov 2026), 189 (10 Apr 2027), 337 (5 Sep 2027), 485 (31 Jan 2028) … · every 148 days
 
-- `p.long-lost-cousin.stegosaurus.fact` — Stegosaurus ve Triceratops ikisi de kuş kalçalı dinozorlardandı. T. rex öbür büyük daldan geldi.
+- `p.long-lost-cousin.stegosaurus.fact` — Stegosaurus da Triceratops da kuş kalçalı dinozorlardandı. T. rex öbür büyük daldan geldi.
 
 #### 42/148 · `giant_panda` · day 42 (14 Nov 2026), 190 (11 Apr 2027), 338 (6 Sep 2027), 486 (1 Feb 2028) … · every 148 days
 
@@ -178,15 +178,15 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 44/148 · `swallow` · day 44 (16 Nov 2026), 192 (13 Apr 2027), 340 (8 Sep 2027), 488 (3 Feb 2028) … · every 148 days
 
-- `p.long-lost-cousin.swallow.fact` — Kırlangıçlar serçeler gibi ötücü kuşlardır ve papağanlar ötücü kuşların en yakın akrabasıdır. Ebabiller yalnızca kırlangıca benzer.
+- `p.long-lost-cousin.swallow.fact` — Kırlangıçlar serçeler gibi ötücü kuşlardır. Papağanlar ötücü kuşların yakın akrabasıdır. Ebabiller kırlangıca yalnızca görünüşte benzer.
 
 #### 45/148 · `tomato` · day 45 (17 Nov 2026), 193 (14 Apr 2027), 341 (9 Sep 2027), 489 (4 Feb 2028) … · every 148 days
 
-- `p.long-lost-cousin.tomato.fact` — Domates ve patates aynı cinse aittir. Acı biberler de aynı ailededir: patlıcangillerde. Mantarlar ise hiç bitki değildir.
+- `p.long-lost-cousin.tomato.fact` — Domates ve patates aynı cinse aittir. Acı biberler de aynı ailededir: patlıcangillerde. Mantarlar ise bitki bile değildir.
 
 #### 46/148 · `guinea_pig` · day 46 (18 Nov 2026), 194 (15 Apr 2027), 342 (10 Sep 2027), 490 (5 Feb 2028) … · every 148 days
 
-- `p.long-lost-cousin.guinea_pig.fact` — Yaşayan en büyük kemirgen olan kapibara, kobayın ailesindendir. Tavşanlar hiç kemirgen değildir.
+- `p.long-lost-cousin.guinea_pig.fact` — Yaşayan en büyük kemirgen olan kapibara, kobayın ailesindendir. Tavşanlar kemirgen bile değildir.
 
 #### 47/148 · `bee` · day 47 (19 Nov 2026), 195 (16 Apr 2027), 343 (11 Sep 2027), 491 (6 Feb 2028) … · every 148 days
 
@@ -202,7 +202,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 50/148 · `thylacine` · day 50 (22 Nov 2026), 198 (19 Apr 2027), 346 (14 Sep 2027), 494 (9 Feb 2028) … · every 148 days
 
-- `p.long-lost-cousin.thylacine.fact` — Tazmanya kaplanı, kanguru gibi keseli bir hayvandı. Yalnızca bir kurda benziyordu. Ornitorenk de Avustralya'da yaşar, ama yumurtlar.
+- `p.long-lost-cousin.thylacine.fact` — Tazmanya kaplanı, kanguru gibi keseli bir hayvandı. Kurda yalnızca görünüşte benziyordu. Ornitorenk de Avustralya'da yaşar, ama yumurtlar.
 
 #### 51/148 · `whale_shark` · day 51 (23 Nov 2026), 199 (20 Apr 2027), 347 (15 Sep 2027), 495 (10 Feb 2028) … · every 148 days
 
@@ -210,7 +210,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 52/148 · `ostrich` · day 52 (24 Nov 2026), 200 (21 Apr 2027), 348 (16 Sep 2027), 496 (11 Feb 2028) … · every 148 days
 
-- `p.long-lost-cousin.ostrich.fact` — Devekuşları ve emular, kivileri ve nandu kuşlarını da içeren eski bir kuş dalında yer alır.
+- `p.long-lost-cousin.ostrich.fact` — Devekuşları ve emular, kivi kuşlarını ve nanduları da içeren eski bir kuş dalında yer alır.
 
 #### 53/148 · `tapir` · day 53 (25 Nov 2026), 201 (22 Apr 2027), 349 (17 Sep 2027), 497 (12 Feb 2028) … · every 148 days
 
@@ -218,7 +218,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 54/148 · `tick` · day 54 (26 Nov 2026), 202 (23 Apr 2027), 350 (18 Sep 2027), 498 (13 Feb 2028) … · every 148 days
 
-- `p.long-lost-cousin.tick.fact` — Keneler böcek değil, örümcekler gibi örümceksilerdir.
+- `p.long-lost-cousin.tick.fact` — Keneler böcek değil, örümcekler gibi örümceğimsilerdir.
 
 #### 55/148 · `mammoth` · day 55 (27 Nov 2026), 203 (24 Apr 2027), 351 (19 Sep 2027), 499 (14 Feb 2028) … · every 148 days
 
@@ -226,11 +226,11 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 56/148 · `dimetrodon` · day 56 (28 Nov 2026), 204 (25 Apr 2027), 352 (20 Sep 2027), 500 (15 Feb 2028) … · every 148 days
 
-- `p.long-lost-cousin.dimetrodon.fact` — Dimetrodon dinozor değildi. Memelilere uzanan hatta aittir; bu yüzden bir köpeğe T. rex'ten ya da bir tavuktan daha yakındır.
+- `p.long-lost-cousin.dimetrodon.fact` — Dimetrodon dinozor değildi. Memelilere uzanan soydandır; bu yüzden T. rex'ten ya da tavuktan çok köpeğe yakındır.
 
 #### 57/148 · `armadillo` · day 57 (29 Nov 2026), 205 (26 Apr 2027), 353 (21 Sep 2027), 501 (16 Feb 2028) … · every 148 days
 
-- `p.long-lost-cousin.armadillo.fact` — Armadillolar tembel hayvanlar ve karıncayiyenlerle aynı gruptadır. Pangolin de zırh giyer, ama kedilerin ve diğer etoburların grubuna girer.
+- `p.long-lost-cousin.armadillo.fact` — Armadillolar tembel hayvanlar ve karıncayiyenlerle aynı gruptadır. Pangolin de zırh giyer, ama kedilere ve diğer etoburlara daha yakındır.
 
 #### 58/148 · `woodlouse` · day 58 (30 Nov 2026), 206 (27 Apr 2027), 354 (22 Sep 2027), 502 (17 Feb 2028) … · every 148 days
 
@@ -246,7 +246,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 61/148 · `duck` · day 61 (3 Dec 2026), 209 (30 Apr 2027), 357 (25 Sep 2027), 505 (20 Feb 2028) … · every 148 days
 
-- `p.long-lost-cousin.duck.fact` — Ördekler ve tavuklar birbirine yakındır: ördekgiller ile tavukgiller kuşların eski bir dalını oluşturur. Sakarmekeler yalnızca ördeğe benzer.
+- `p.long-lost-cousin.duck.fact` — Ördekler ve tavuklar birbirine yakındır: ördekgiller ile tavukgiller kuşların eski bir dalını oluşturur. Sakarmekeler ördeğe yalnızca görünüşte benzer.
 
 #### 62/148 · `dolphin` · day 62 (4 Dec 2026), 210 (1 May 2027), 358 (26 Sep 2027), 506 (21 Feb 2028) … · every 148 days
 
@@ -298,7 +298,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 74/148 · `mouse` · day 74 (16 Dec 2026), 222 (13 May 2027), 370 (8 Oct 2027), 518 (4 Mar 2028) … · every 148 days
 
-- `p.long-lost-cousin.mouse.fact` — Kemirgenler ve primatlar aynı dalı paylaşır; bu yüzden bir fare sana sivrifareden daha yakındır. Ortak atalarının yaşadığı zamandan bu yana yaklaşık 90 milyon yıl geçti.
+- `p.long-lost-cousin.mouse.fact` — Kemirgenler ve primatlar aynı dalı paylaşır; bu yüzden bir fare sivrifareden çok sana yakındır. Ortak atalarının yaşadığı zamandan bu yana yaklaşık 90 milyon yıl geçti.
 
 #### 75/148 · `dodo` · day 75 (17 Dec 2026), 223 (14 May 2027), 371 (9 Oct 2027), 519 (5 Mar 2028) … · every 148 days
 
@@ -310,7 +310,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 77/148 · `pterodactyl` · day 77 (19 Dec 2026), 225 (16 May 2027), 373 (11 Oct 2027), 521 (7 Mar 2028) … · every 148 days
 
-- `p.long-lost-cousin.pterodactyl.fact` — Pterosaurlar uçan sürüngenlerdi ve dinozorların en yakın akrabasıydı; kuşlar ise dinozordur. Yarasalar uçmayı ayrı bir yoldan öğrendi.
+- `p.long-lost-cousin.pterodactyl.fact` — Pterodaktiller uçan sürüngenlerdi ve dinozorların yakın akrabasıydı; kuşlar ise dinozordur. Yarasalar uçmayı ayrı bir yoldan öğrendi.
 
 #### 78/148 · `earthworm` · day 78 (20 Dec 2026), 226 (17 May 2027), 374 (12 Oct 2027), 522 (8 Mar 2028) … · every 148 days
 
@@ -322,7 +322,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 80/148 · `horse` · day 80 (22 Dec 2026), 228 (19 May 2027), 376 (14 Oct 2027), 524 (10 Mar 2028) … · every 148 days
 
-- `p.long-lost-cousin.horse.fact` — Atlar, gergedanlar ve tapirler tek tırnaklı toynaklı memelilerdir. İnekler ve develer çift tırnaklıdır; onlar başka bir daldadır.
+- `p.long-lost-cousin.horse.fact` — Atlar, gergedanlar ve tapirler tek toynaklı memelilerdir. İnekler ve develer çift toynaklıdır; onlar başka bir daldadır.
 
 #### 81/148 · `crane` · day 81 (23 Dec 2026), 229 (20 May 2027), 377 (15 Oct 2027), 525 (11 Mar 2028) … · every 148 days
 
@@ -330,7 +330,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 82/148 · `wolf` · day 82 (24 Dec 2026), 230 (21 May 2027), 378 (16 Oct 2027), 526 (12 Mar 2028) … · every 148 days
 
-- `p.long-lost-cousin.wolf.fact` — Foklar köpeğimsi etoburlardır; bu yüzden bir kurt, kedi tarafında olan sırtlandan çok foka yakındır. Tazmanya kaplanı yalnızca kurda benzeyen keseli bir hayvandı.
+- `p.long-lost-cousin.wolf.fact` — Foklar köpeğimsi etoburlardır; bu yüzden bir kurt, kedi tarafında olan sırtlandan çok foka yakındır. Tazmanya kaplanı, kurda yalnızca görünüşte benzeyen keseli bir hayvandı.
 
 #### 83/148 · `tuna` · day 83 (25 Dec 2026), 231 (22 May 2027), 379 (17 Oct 2027), 527 (13 Mar 2028) … · every 148 days
 
@@ -342,19 +342,19 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 85/148 · `lizard` · day 85 (27 Dec 2026), 233 (24 May 2027), 381 (19 Oct 2027), 529 (15 Mar 2028) … · every 148 days
 
-- `p.long-lost-cousin.lizard.fact` — Kertenkeleler ve kuşlar ikisi de sürüngendir; bu yüzden bir kertenkele köpekten çok tavuğa yakındır. Semenderler kurbağalar gibi iki yaşamlılardır.
+- `p.long-lost-cousin.lizard.fact` — Kertenkeleler de kuşlar da sürüngendir; bu yüzden bir kertenkele köpekten çok tavuğa yakındır. Semenderler kurbağalar gibi iki yaşamlılardır.
 
 #### 86/148 · `manatee` · day 86 (28 Dec 2026), 234 (25 May 2027), 382 (20 Oct 2027), 530 (16 Mar 2028) … · every 148 days
 
-- `p.long-lost-cousin.manatee.fact` — Manatiler, yerdomuzları ve fillerle birlikte Afrotheria denen bir memeli grubuna aittir. Morslar ve yunuslar başka bir gruptadır; deniz inekleri onlara benzemeyi ayrı bir yoldan geliştirdi.
+- `p.long-lost-cousin.manatee.fact` — Manatiler, yerdomuzları ve fillerle birlikte Afrotheria denen bir memeli grubuna aittir. Morslar ve yunuslar başka bir gruptadır; deniz inekleri onlara ayrı bir yoldan benzer hâle geldi.
 
 #### 87/148 · `housefly` · day 87 (29 Dec 2026), 235 (26 May 2027), 383 (21 Oct 2027), 531 (17 Mar 2028) … · every 148 days
 
-- `p.long-lost-cousin.housefly.fact` — Sinekler, kelebekler ve arıların hepsi pupa evresinden geçer; arılar ilk ayrılandır. Yusufçuk sinek değildir ve pupa evresi de yoktur.
+- `p.long-lost-cousin.housefly.fact` — Sinekler, kelebekler ve arıların hepsi pupa evresinden geçer; ilk ayrılan arılar oldu. Yusufçuk sinek değildir ve pupa evresi de yoktur.
 
 #### 88/148 · `lobster` · day 88 (30 Dec 2026), 236 (27 May 2027), 384 (22 Oct 2027), 532 (18 Mar 2028) … · every 148 days
 
-- `p.long-lost-cousin.lobster.fact` — Böcekler ve kabuklular eklembacaklıların aynı dalını oluşturur; bu yüzden bir ıstakoz, akrepten çok bir kınkanatlı böceğe yakındır. Akrepler örümceksilerdir.
+- `p.long-lost-cousin.lobster.fact` — Böcekler ve kabuklular eklembacaklıların aynı dalını oluşturur; bu yüzden bir ıstakoz, akrepten çok bir kınkanatlı böceğe yakındır. Akrepler örümceğimsilerdir.
 
 #### 89/148 · `apple` · day 89 (31 Dec 2026), 237 (28 May 2027), 385 (23 Oct 2027), 533 (19 Mar 2028) … · every 148 days
 
@@ -362,15 +362,15 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 90/148 · `pig` · day 90 (1 Jan 2027), 238 (29 May 2027), 386 (24 Oct 2027), 534 (20 Mar 2028) … · every 148 days
 
-- `p.long-lost-cousin.pig.fact` — Domuzlar ve su aygırları çift tırnaklı toynaklılardır. Atların parmak sayısı tektir, ama aynı büyük daldadırlar. Tavşanlar başka bir daldadır.
+- `p.long-lost-cousin.pig.fact` — Domuzlar ve su aygırları çift toynaklı memelilerdir. Atlar tek toynaklıdır, ama aynı büyük daldadır. Tavşanlar başka bir daldadır.
 
 #### 91/148 · `millipede` · day 91 (2 Jan 2027), 239 (30 May 2027), 387 (25 Oct 2027), 535 (21 Mar 2028) … · every 148 days
 
-- `p.long-lost-cousin.millipede.fact` — Kırkayaklar ve çıyanlar çok bacaklıdır. Tespih böcekleri kabuklu, yani başka eklembacaklılardır. Yer solucanları ise hiç eklembacaklı değildir.
+- `p.long-lost-cousin.millipede.fact` — Kırkayaklar ve çıyanlar çok bacaklılardandır. Tespih böcekleri de eklembacaklıdır, ama kabuklulardandır. Yer solucanları ise eklembacaklı bile değildir.
 
 #### 92/148 · `mastodon` · day 92 (3 Jan 2027), 240 (31 May 2027), 388 (26 Oct 2027), 536 (22 Mar 2028) … · every 148 days
 
-- `p.long-lost-cousin.mastodon.fact` — Mastodonlar ve mamutlar ikisi de fillerin akrabasıydı. Damanlar fillerin küçük Afrikalı kuzenleridir. Gergedanlar yalnızca akraba gibi görünür.
+- `p.long-lost-cousin.mastodon.fact` — Mastodonlar da mamutlar da fillerin akrabasıydı. Damanlar fillerin küçük Afrikalı kuzenleridir. Gergedanlar yalnızca akraba gibi görünür.
 
 #### 93/148 · `great_white` · day 93 (4 Jan 2027), 241 (1 Jun 2027), 389 (27 Oct 2027), 537 (23 Mar 2028) … · every 148 days
 
@@ -382,19 +382,19 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 95/148 · `chili` · day 95 (6 Jan 2027), 243 (3 Jun 2027), 391 (29 Oct 2027), 539 (25 Mar 2028) … · every 148 days
 
-- `p.long-lost-cousin.chili.fact` — Acı biberler ve domatesler ikisi de patlıcangillerdir. Meşeler de çiçekli bitkilerdir. Karayosununun hiç çiçeği yoktur.
+- `p.long-lost-cousin.chili.fact` — Acı biber de domates de patlıcangillerdendir. Meşeler de çiçekli bitkilerdir. Karayosununun hiç çiçeği yoktur.
 
 #### 96/148 · `salamander` · day 96 (7 Jan 2027), 244 (4 Jun 2027), 392 (30 Oct 2027), 540 (26 Mar 2028) … · every 148 days
 
-- `p.long-lost-cousin.salamander.fact` — Aksolot bir semenderdir. Kurbağalar semenderlerin en yakın akrabalarıdır. Kertenkeleler semendere benzer, ama sürüngendir.
+- `p.long-lost-cousin.salamander.fact` — Aksolotl bir semenderdir. Kurbağalar semenderlerin en yakın akrabalarıdır. Kertenkeleler semendere benzer, ama sürüngendir.
 
 #### 97/148 · `heron` · day 97 (8 Jan 2027), 245 (5 Jun 2027), 393 (31 Oct 2027), 541 (27 Mar 2028) … · every 148 days
 
-- `p.long-lost-cousin.heron.fact` — Balıkçıllar ve leylekler su kuşlarının büyük grubunda yer alır. Turnalar yalnızca balıkçıla benzer: su tavuklarıyla aynı gruptandır. Devekuşları daha da uzaktadır.
+- `p.long-lost-cousin.heron.fact` — Balıkçıllar ve leylekler su kuşlarının büyük grubunda yer alır. Turnalar balıkçıla yalnızca görünüşte benzer: su tavuklarıyla aynı gruptandır. Devekuşları daha da uzaktadır.
 
 #### 98/148 · `sponge` · day 98 (9 Jan 2027), 246 (6 Jun 2027), 394 (1 Nov 2027), 542 (28 Mar 2028) … · every 148 days
 
-- `p.long-lost-cousin.sponge.fact` — Süngerler mercanlar gibi hayvandır. Mantarlar, bitkilerden çok hayvanlara yakın olan mantar grubundandır. Karayosunu bir bitkidir.
+- `p.long-lost-cousin.sponge.fact` — Süngerler mercanlar gibi hayvandır. Mantarlar ise bitkilerden çok hayvanlara yakındır. Karayosunu bir bitkidir.
 
 #### 99/148 · `moth` · day 99 (10 Jan 2027), 247 (7 Jun 2027), 395 (2 Nov 2027), 543 (29 Mar 2028) … · every 148 days
 
@@ -402,15 +402,15 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 100/148 · `orangutan` · day 100 (11 Jan 2027), 248 (8 Jun 2027), 396 (3 Nov 2027), 544 (30 Mar 2028) … · every 148 days
 
-- `p.long-lost-cousin.orangutan.fact` — Orangutanlar ve insanlar, goriller ve şempanzelerle birlikte büyük insansı maymunlardır. Maymunlar primattır ama insansı maymun değildir. Tembel hayvanlar yalnızca ağaçlardaki yaşamı paylaşır.
+- `p.long-lost-cousin.orangutan.fact` — Orangutanlar ve insanlar, goriller ve şempanzelerle birlikte büyük insansı maymunlardır. Öteki maymunlar primattır ama insansı maymun değildir. Tembel hayvanın orangutana tek benzerliği ağaçta yaşamasıdır.
 
 #### 101/148 · `eagle` · day 101 (12 Jan 2027), 249 (9 Jun 2027), 397 (4 Nov 2027), 545 (31 Mar 2028) … · every 148 days
 
-- `p.long-lost-cousin.eagle.fact` — Kartallar ve ağaçkakanlar ikisi de kara kuşudur; kuşların büyük bir dalıdır. Balıkçıllar su kuşlarındandır. Tavuklar daha da önce ayrıldı.
+- `p.long-lost-cousin.eagle.fact` — Kartallar da ağaçkakanlar da kuşların büyük bir dalı olan kara kuşlarındandır. Balıkçıllar su kuşlarındandır. Tavuklar daha da önce ayrıldı.
 
 #### 102/148 · `leech` · day 102 (13 Jan 2027), 250 (10 Jun 2027), 398 (5 Nov 2027), 546 (1 Apr 2028) … · every 148 days
 
-- `p.long-lost-cousin.leech.fact` — Sülükler yer solucanlarının yakın akrabasıdır. Salyangozlar hayvanların aynı büyük dalına girer. Yılanlar yalnızca solucana benzer.
+- `p.long-lost-cousin.leech.fact` — Sülükler yer solucanlarının yakın akrabasıdır. Salyangozlar hayvanların aynı büyük dalına girer. Yılanlar solucana yalnızca görünüşte benzer.
 
 #### 103/148 · `dog` · day 103 (14 Jan 2027), 251 (11 Jun 2027), 399 (6 Nov 2027), 547 (2 Apr 2028) … · every 148 days
 
@@ -418,39 +418,39 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 104/148 · `shrimp` · day 104 (15 Jan 2027), 252 (12 Jun 2027), 400 (7 Nov 2027), 548 (3 Apr 2028) … · every 148 days
 
-- `p.long-lost-cousin.shrimp.fact` — Karidesler ve ıstakozlar ikisi de on ayaklı kabuklulardır. Tespih böcekleri de kabuklulardır, ama başka bir daldan. Akrepler örümceklerin akrabasıdır, kabuklu değil.
+- `p.long-lost-cousin.shrimp.fact` — Karidesler de ıstakozlar da on ayaklı kabuklulardır. Tespih böcekleri de kabuklulardır, ama başka bir daldan. Akrepler örümceklerin akrabasıdır, kabuklu değil.
 
 #### 105/148 · `whale` · day 105 (16 Jan 2027), 253 (13 Jun 2027), 401 (8 Nov 2027), 549 (4 Apr 2028) … · every 148 days
 
-- `p.long-lost-cousin.whale.fact` — Balinalar inekler gibi çift tırnaklı toynaklı memelilerdir. Foklar memelilerin aynı büyük dalındadır. Tavşanlar öbüründe yer alır.
+- `p.long-lost-cousin.whale.fact` — Balinalar inekler gibi çift toynaklı memelilerdir. Foklar memelilerin aynı büyük dalındadır. Tavşanlar öbüründe yer alır.
 
 #### 106/148 · `parrot` · day 106 (17 Jan 2027), 254 (14 Jun 2027), 402 (9 Nov 2027), 550 (5 Apr 2028) … · every 148 days
 
-- `p.long-lost-cousin.parrot.fact` — Papağanlar, serçe gibi ötücü kuşların en yakın akrabasıdır. Sırada doğanlar gelir. Tukanlar yalnızca parlak gagayı paylaşır.
+- `p.long-lost-cousin.parrot.fact` — Papağanlar, serçe gibi ötücü kuşların en yakın akrabasıdır. Sırada doğan kuşları gelir. Tukanlarla tek ortak yanları parlak gagalarıdır.
 
 #### 107/148 · `oak` · day 107 (18 Jan 2027), 255 (15 Jun 2027), 403 (10 Nov 2027), 551 (6 Apr 2028) … · every 148 days
 
-- `p.long-lost-cousin.oak.fact` — Meşe ve patates ikisi de çiçekli bitkidir. Karayosunu çiçeksiz bir bitkidir. Mantarlar hiç bitki değildir.
+- `p.long-lost-cousin.oak.fact` — Meşe de patates de çiçekli bitkidir. Karayosunu çiçeksiz bir bitkidir. Mantarlar bitki bile değildir.
 
 #### 108/148 · `beetle` · day 108 (19 Jan 2027), 256 (16 Jun 2027), 404 (11 Nov 2027), 552 (7 Apr 2028) … · every 148 days
 
-- `p.long-lost-cousin.beetle.fact` — Ateşböcekleri kınkanatlı böceklerdir. Hamamböcekleri yalnızca kınkanatlı böceklere benzeyen böceklerdir. Örümcekler hiç böcek değildir.
+- `p.long-lost-cousin.beetle.fact` — Ateş böcekleri kınkanatlı böceklerdir. Hamam böcekleri ise kınkanatlılara yalnızca görünüşte benzer. Örümcekler böcek bile değildir.
 
 #### 109/148 · `coral` · day 109 (20 Jan 2027), 257 (17 Jun 2027), 405 (12 Nov 2027), 553 (8 Apr 2028) … · every 148 days
 
-- `p.long-lost-cousin.coral.fact` — Mercanlar ve denizanaları ikisi de knidlidir. Bizim gibi hayvanlar onların bir sonraki en yakın akrabasıdır. Süngerler ikisinden de önce ayrıldı.
+- `p.long-lost-cousin.coral.fact` — Mercanlar da denizanaları da sölenterdir. Onlardan sonra en yakın akraba, bizim gibi hayvanlardır. Süngerler ikisinden de önce ayrıldı.
 
 #### 110/148 · `hedgehog` · day 110 (21 Jan 2027), 258 (18 Jun 2027), 406 (13 Nov 2027), 554 (9 Apr 2028) … · every 148 days
 
-- `p.long-lost-cousin.hedgehog.fact` — Kirpiler ve sivrifareler köstebeklerle birlikte doğal bir grup oluşturur. Oklu kirpiler yalnızca dikenleri paylaşır: onlar kemirgendir. Ekidnalar yumurtlayan memelilerdir.
+- `p.long-lost-cousin.hedgehog.fact` — Kirpiler ve sivrifareler köstebeklerle birlikte doğal bir grup oluşturur. Oklu kirpilerle tek ortak yanları dikenleridir: onlar kemirgendir. Ekidnalar yumurtlayan memelilerdir.
 
 #### 111/148 · `grasshopper` · day 111 (22 Jan 2027), 259 (19 Jun 2027), 407 (14 Nov 2027), 555 (10 Apr 2028) … · every 148 days
 
-- `p.long-lost-cousin.grasshopper.fact` — Çekirgeler ve hamamböcekleri böceklerin aynı dalındandır. Kelebekler de kanatlarını geriye katlayabilir. Yusufçuklar katlayamaz.
+- `p.long-lost-cousin.grasshopper.fact` — Çekirgeler ve hamam böcekleri böceklerin aynı dalındandır. Kelebekler de kanatlarını geriye katlayabilir. Yusufçuklar katlayamaz.
 
 #### 112/148 · `stork` · day 112 (23 Jan 2027), 260 (20 Jun 2027), 408 (15 Nov 2027), 556 (11 Apr 2028) … · every 148 days
 
-- `p.long-lost-cousin.stork.fact` — Leylekler ve penguenler su kuşlarının aynı grubundandır. Flamingolar ise batağanlarla birlikte anılır. Devekuşları daha da uzaktır.
+- `p.long-lost-cousin.stork.fact` — Leylekler ve penguenler su kuşlarının aynı grubundandır. Flamingolar ise batağanlarla aynı gruptadır. Devekuşları daha da uzaktır.
 
 #### 113/148 · `frog` · day 113 (24 Jan 2027), 261 (21 Jun 2027), 409 (16 Nov 2027), 557 (12 Apr 2028) … · every 148 days
 
@@ -458,11 +458,11 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 114/148 · `llama` · day 114 (25 Jan 2027), 262 (22 Jun 2027), 410 (17 Nov 2027), 558 (13 Apr 2028) … · every 148 days
 
-- `p.long-lost-cousin.llama.fact` — Balinalar lamalar gibi çift tırnaklı toynaklı memelilerdir; bu yüzden tek tırnaklı atlardan daha yakın akrabadır. Kangurular keselidir.
+- `p.long-lost-cousin.llama.fact` — Balinalar lamalar gibi çift toynaklı memelilerdir; bu yüzden lamaya tek toynaklı atlardan daha yakındır. Kangurular keselidir.
 
 #### 115/148 · `spider` · day 115 (26 Jan 2027), 263 (23 Jun 2027), 411 (18 Nov 2027), 559 (14 Apr 2028) … · every 148 days
 
-- `p.long-lost-cousin.spider.fact` — Örümcekler ve akrepler ikisi de örümceksidir. Karıncalar gibi böcekler kabukluların içinde yer alır, bu yüzden karınca ve yengeç berabere.
+- `p.long-lost-cousin.spider.fact` — Örümcekler de akrepler de örümceğimsidir. Karıncalar gibi böcekler kabukluların içinde yer alır, bu yüzden karınca ve yengeç berabere.
 
 #### 116/148 · `starfish` · day 116 (27 Jan 2027), 264 (24 Jun 2027), 412 (19 Nov 2027), 560 (15 Apr 2028) … · every 148 days
 
@@ -470,11 +470,11 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 117/148 · `cat` · day 117 (28 Jan 2027), 265 (25 Jun 2027), 413 (20 Nov 2027), 561 (16 Apr 2028) … · every 148 days
 
-- `p.long-lost-cousin.cat.fact` — Kediler ve köpekler ikisi de etoburdur. Pullarıyla birlikte pangolin, memelilerin aynı büyük dalına girer. Tavşanlar bir başkasındadır.
+- `p.long-lost-cousin.cat.fact` — Kediler de köpekler de etoburdur. Pullu pangolin de memelilerin aynı büyük dalına girer. Tavşanlar başka bir daldadır.
 
 #### 118/148 · `elephant_bird` · day 118 (29 Jan 2027), 266 (26 Jun 2027), 414 (21 Nov 2027), 562 (17 Apr 2028) … · every 148 days
 
-- `p.long-lost-cousin.elephant_bird.fact` — Dev fil kuşu küçük kiviye en yakındı. Devekuşu daha önce ayrıldı. Tavuklar kuşların başka bir dalındandır.
+- `p.long-lost-cousin.elephant_bird.fact` — Dev fil kuşu küçük kivi kuşuna en yakındı. Devekuşu daha önce ayrıldı. Tavuklar kuşların başka bir dalındandır.
 
 #### 119/148 · `rabbit` · day 119 (30 Jan 2027), 267 (27 Jun 2027), 415 (22 Nov 2027), 563 (18 Apr 2028) … · every 148 days
 
@@ -490,7 +490,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 122/148 · `walrus` · day 122 (2 Feb 2027), 270 (30 Jun 2027), 418 (25 Nov 2027), 566 (21 Apr 2028) … · every 148 days
 
-- `p.long-lost-cousin.walrus.fact` — Mors, foklar ve deniz aslanlarıyla birlikte anılır. Ayılar da köpeğimsi etoburdur, bu yüzden yalnızca benzer görünen manatilerden daha yakındır.
+- `p.long-lost-cousin.walrus.fact` — Morslar, foklar ve deniz aslanları aynı gruptadır. Ayılar da köpeğimsi etoburdur, bu yüzden yalnızca benzer görünen manatilerden daha yakındır.
 
 #### 123/148 · `lamprey` · day 123 (3 Feb 2027), 271 (1 Jul 2027), 419 (26 Nov 2027), 567 (22 Apr 2028) … · every 148 days
 
@@ -498,7 +498,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 124/148 · `moss` · day 124 (4 Feb 2027), 272 (2 Jul 2027), 420 (27 Nov 2027), 568 (23 Apr 2028) … · every 148 days
 
-- `p.long-lost-cousin.moss.fact` — Karayosunu ve elma ağacı ikisi de bitkidir. Mantarlar ve insanlar birbirine herhangi bir bitkiden daha yakındır, bu yüzden berabere.
+- `p.long-lost-cousin.moss.fact` — Karayosunu da elma ağacı da bitkidir. Mantarlar ve insanlar birbirine herhangi bir bitkiden daha yakındır, bu yüzden berabere.
 
 #### 125/148 · `dragonfly` · day 125 (5 Feb 2027), 273 (3 Jul 2027), 421 (28 Nov 2027), 569 (24 Apr 2028) … · every 148 days
 
@@ -510,7 +510,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 127/148 · `sparrow` · day 127 (7 Feb 2027), 275 (5 Jul 2027), 423 (30 Nov 2027), 571 (26 Apr 2028) … · every 148 days
 
-- `p.long-lost-cousin.sparrow.fact` — Burada serçeler ve papağanlar birbirinin en yakın akrabasıdır. Kartallar da kara kuşudur. Sinekkuşları ebabillerle birlikte anılır.
+- `p.long-lost-cousin.sparrow.fact` — Burada serçeler ve papağanlar birbirinin en yakın akrabasıdır. Kartallar da kara kuşudur. Sinekkuşları ebabillerle aynı gruptadır.
 
 #### 128/148 · `raccoon` · day 128 (8 Feb 2027), 276 (6 Jul 2027), 424 (1 Dec 2027), 572 (27 Apr 2028) … · every 148 days
 
@@ -518,11 +518,11 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 129/148 · `chicken` · day 129 (9 Feb 2027), 277 (7 Jul 2027), 425 (2 Dec 2027), 573 (28 Apr 2028) … · every 148 days
 
-- `p.long-lost-cousin.chicken.fact` — Tavuklar ve ördekler kuşların erken bir dalında birlikte durur. Güvercinler ana daldadır. T. rex bir dinozordu, ama yalnızca uzak bir kuzen.
+- `p.long-lost-cousin.chicken.fact` — Tavuklar ve ördekler kuşların eski bir dalında birlikte yer alır. Güvercinler ana daldadır. T. rex bir dinozordu, ama yalnızca uzak bir kuzen.
 
 #### 130/148 · `salmon` · day 130 (10 Feb 2027), 278 (8 Jul 2027), 426 (3 Dec 2027), 574 (29 Apr 2028) … · every 148 days
 
-- `p.long-lost-cousin.salmon.fact` — Somon ve ton balığı ikisi de ışın yüzgeçli balıktır. Akciğerli balıklar da kemikli balıktır, ama etli yüzgeçlidir. Köpekbalıklarının iskeleti kıkırdaktandır.
+- `p.long-lost-cousin.salmon.fact` — Somon da ton balığı da ışın yüzgeçli balıktır. Akciğerli balıklar da kemikli balıktır, ama etli yüzgeçlidir. Köpekbalıklarının iskeleti kıkırdaktandır.
 
 #### 131/148 · `kangaroo` · day 131 (11 Feb 2027), 279 (9 Jul 2027), 427 (4 Dec 2027), 575 (30 Apr 2028) … · every 148 days
 
@@ -530,35 +530,35 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 132/148 · `louse` · day 132 (12 Feb 2027), 280 (10 Jul 2027), 428 (5 Dec 2027), 576 (1 May 2028) … · every 148 days
 
-- `p.long-lost-cousin.louse.fact` — Bitler ve pireler ikisi de kanatsız böcektir. Keneler de ısırır, ama örümceksilerdir. Yer solucanları hiç eklembacaklı değildir.
+- `p.long-lost-cousin.louse.fact` — Bitler de pireler de kanatsız böcektir. Keneler de ısırır, ama örümceğimsilerdir. Yer solucanları eklembacaklı bile değildir.
 
 #### 133/148 · `iguana` · day 133 (13 Feb 2027), 281 (11 Jul 2027), 429 (6 Dec 2027), 577 (2 May 2028) … · every 148 days
 
-- `p.long-lost-cousin.iguana.fact` — İguanalar ve Komodo ejderleri ikisi de kertenkeledir. Timsahlar başka bir daldan sürüngenlerdir. Semenderler yalnızca kertenkeleye benzer: iki yaşamlıdırlar.
+- `p.long-lost-cousin.iguana.fact` — İguanalar da Komodo ejderleri de kertenkeledir. Timsahlar başka bir daldan sürüngenlerdir. Semenderler kertenkeleye yalnızca görünüşte benzer: iki yaşamlıdırlar.
 
 #### 134/148 · `capybara` · day 134 (14 Feb 2027), 282 (12 Jul 2027), 430 (7 Dec 2027), 578 (3 May 2028) … · every 148 days
 
-- `p.long-lost-cousin.capybara.fact` — Kapibaralar ve oklu kirpiler kemirgenlerin aynı dalındandır. Fareler başka bir daldan kemirgenlerdir. Domuzlar hiç kemirgen değildir.
+- `p.long-lost-cousin.capybara.fact` — Kapibaralar ve oklu kirpiler kemirgenlerin aynı dalındandır. Fareler başka bir daldan kemirgenlerdir. Domuzlar kemirgen bile değildir.
 
 #### 135/148 · `cockroach` · day 135 (15 Feb 2027), 283 (13 Jul 2027), 431 (8 Dec 2027), 579 (4 May 2028) … · every 148 days
 
-- `p.long-lost-cousin.cockroach.fact` — Termitler, koloniler hâlinde yaşayan bir tür hamamböceğidir. Peygamber develeri onların yakın akrabasıdır. Kınkanatlı böcekler yalnızca hamamböceğine benzer.
+- `p.long-lost-cousin.cockroach.fact` — Termitler, koloniler hâlinde yaşayan bir tür hamam böceğidir. Peygamber develeri onların yakın akrabasıdır. Kınkanatlı böcekler hamam böceğine yalnızca görünüşte benzer.
 
 #### 136/148 · `mussel` · day 136 (16 Feb 2027), 284 (14 Jul 2027), 432 (9 Dec 2027), 580 (5 May 2028) … · every 148 days
 
-- `p.long-lost-cousin.mussel.fact` — Midyeler ve ahtapotlar ikisi de yumuşakçadır. Sülükayaklılar da kayalarda kabuk içinde yaşar, ama onlar kabuklulardır. Mercanlar daha da uzaktadır.
+- `p.long-lost-cousin.mussel.fact` — Midyeler de ahtapotlar da yumuşakçadır. Sülükayaklılar da kayalarda kabuk içinde yaşar, ama yengeçlerin akrabasıdır. Mercanlar daha da uzaktadır.
 
 #### 137/148 · `turkey` · day 137 (17 Feb 2027), 285 (15 Jul 2027), 433 (10 Dec 2027), 581 (6 May 2028) … · every 148 days
 
-- `p.long-lost-cousin.turkey.fact` — Hindiler ve tavuklar tavukgillerin aynı ailesindendir. Ördekler yanlarındaki ördekgillerdir. Devekuşları kuşların daha eski bir dalındandır.
+- `p.long-lost-cousin.turkey.fact` — Hindiler ve tavuklar aynı aileden, tavukgillerdendir. Ördekler ise komşu dal olan ördekgillerdendir. Devekuşları kuşların daha eski bir dalındandır.
 
 #### 138/148 · `potato` · day 138 (18 Feb 2027), 286 (16 Jul 2027), 434 (11 Dec 2027), 582 (7 May 2028) … · every 148 days
 
-- `p.long-lost-cousin.potato.fact` — Patates ve acı biber ikisi de patlıcangildir. Elmalar başka bir aileden çiçekli bitkilerdir. Mantarlar hiç bitki değildir.
+- `p.long-lost-cousin.potato.fact` — Patates de acı biber de patlıcangillerdendir. Elmalar başka bir aileden çiçekli bitkilerdir. Mantarlar bitki bile değildir.
 
 #### 139/148 · `cow` · day 139 (19 Feb 2027), 287 (17 Jul 2027), 435 (12 Dec 2027), 583 (8 May 2028) … · every 148 days
 
-- `p.long-lost-cousin.cow.fact` — İnekler ve geyikler geviş getiren hayvanların aynı grubundandır. Develer de çift tırnaklıdır ama başka bir daldadır. Atlar tek tırnaklıdır.
+- `p.long-lost-cousin.cow.fact` — İnekler ve geyikler geviş getiren hayvanların aynı grubundandır. Develer de çift toynaklıdır ama başka bir daldadır. Atlar tek toynaklıdır.
 
 #### 140/148 · `ray` · day 140 (20 Feb 2027), 288 (18 Jul 2027), 436 (13 Dec 2027), 584 (9 May 2028) … · every 148 days
 
@@ -566,11 +566,11 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 141/148 · `ladybird` · day 141 (21 Feb 2027), 289 (19 Jul 2027), 437 (14 Dec 2027), 585 (10 May 2028) … · every 148 days
 
-- `p.long-lost-cousin.ladybird.fact` — Uğurböcekleri kınkanatlı böceklerdir. Kınkanatlı böcekler ve kelebekler pupa evresinden geçerek büyür; hamamböcekleri geçmez. Keneler hiç böcek değildir.
+- `p.long-lost-cousin.ladybird.fact` — Uğur böcekleri kınkanatlı böceklerdir. Kınkanatlı böcekler ve kelebekler pupa evresinden geçerek büyür; hamam böcekleri geçmez. Keneler böcek bile değildir.
 
 #### 142/148 · `rhino` · day 142 (22 Feb 2027), 290 (20 Jul 2027), 438 (15 Dec 2027), 586 (11 May 2028) … · every 148 days
 
-- `p.long-lost-cousin.rhino.fact` — Gergedanlar ve tapirler birbirinin en yakın akrabasıdır. Atlar da tek tırnaklı toynaklı memelidir. Filler yalnızca akraba gibi görünür.
+- `p.long-lost-cousin.rhino.fact` — Gergedanlar ve tapirler birbirinin en yakın akrabasıdır. Atlar da tek toynaklı memelidir. Filler yalnızca akraba gibi görünür.
 
 #### 143/148 · `coot` · day 143 (23 Feb 2027), 291 (21 Jul 2027), 439 (16 Dec 2027), 587 (12 May 2028) … · every 148 days
 
@@ -578,11 +578,11 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 144/148 · `gorilla` · day 144 (24 Feb 2027), 292 (22 Jul 2027), 440 (17 Dec 2027), 588 (13 May 2028) … · every 148 days
 
-- `p.long-lost-cousin.gorilla.fact` — Goriller, şempanzeler ve insanlar insansı maymunların yakın bir grubunu oluşturur. Orangutanlar daha önce ayrıldı. Maymunlar hiç insansı maymun değildir.
+- `p.long-lost-cousin.gorilla.fact` — Goriller, şempanzeler ve insanlar insansı maymunların yakın bir grubunu oluşturur. Orangutanlar daha önce ayrıldı. Öteki maymunlar ise insansı maymun değildir.
 
 #### 145/148 · `squid` · day 145 (25 Feb 2027), 293 (23 Jul 2027), 441 (18 Dec 2027), 589 (14 May 2028) … · every 148 days
 
-- `p.long-lost-cousin.squid.fact` — Kalamarlar ve ahtapotlar ikisi de kafadan bacaklıdır. Salyangozlar da yumuşakçadır, ama başka bir sınıftandır. Denizanaları hiç yumuşakça değildir.
+- `p.long-lost-cousin.squid.fact` — Kalamarlar da ahtapotlar da kafadan bacaklıdır. Salyangozlar da yumuşakçadır, ama başka bir sınıftandır. Denizanaları yumuşakça bile değildir.
 
 #### 146/148 · `wasp` · day 146 (26 Feb 2027), 294 (24 Jul 2027), 442 (19 Dec 2027), 590 (15 May 2028) … · every 148 days
 
@@ -590,11 +590,11 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 
 #### 147/148 · `flying_squirrel` · day 147 (27 Feb 2027), 295 (25 Jul 2027), 443 (20 Dec 2027), 591 (16 May 2028) … · every 148 days
 
-- `p.long-lost-cousin.flying_squirrel.fact` — Uçan sincaplar ve çayır köpekleri ikisi de sincap ailesindendir. Fareler de kemirgendir. Şeker planörü yalnızca benzer görünür: keselidir.
+- `p.long-lost-cousin.flying_squirrel.fact` — Uçan sincaplar da çayır köpekleri de sincap ailesindendir. Fareler de kemirgendir. Şeker planörü yalnızca benzer görünür: keselidir.
 
 #### 148/148 · `emu` · day 148 (28 Feb 2027), 296 (26 Jul 2027), 444 (21 Dec 2027), 592 (17 May 2028) … · every 148 days
 
-- `p.long-lost-cousin.emu.fact` — Kivi, emuya devekuşundan daha yakındır: devekuşları önce ayrıldı. Hindiler tamamen farklı bir daldadır.
+- `p.long-lost-cousin.emu.fact` — Kivi kuşu, emuya devekuşundan daha yakındır: devekuşları önce ayrıldı. Hindiler tamamen farklı bir daldadır.
 
 ## The animals and plants of Long Lost Cousin, each once (167)
 
@@ -631,9 +631,9 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.long-lost-cousin.thing.wasp.name` — Yaban arısı
 - `p.long-lost-cousin.thing.wasp.the` — yaban arısı
 - `p.long-lost-cousin.thing.wasp.of` — yaban arısının
-- `p.long-lost-cousin.thing.cockroach.name` — Hamamböceği
-- `p.long-lost-cousin.thing.cockroach.the` — hamamböceği
-- `p.long-lost-cousin.thing.cockroach.of` — hamamböceğinin
+- `p.long-lost-cousin.thing.cockroach.name` — Hamam böceği
+- `p.long-lost-cousin.thing.cockroach.the` — hamam böceği
+- `p.long-lost-cousin.thing.cockroach.of` — hamam böceğinin
 - `p.long-lost-cousin.thing.hyena.name` — Sırtlan
 - `p.long-lost-cousin.thing.hyena.the` — sırtlan
 - `p.long-lost-cousin.thing.hyena.of` — sırtlanın
@@ -726,25 +726,25 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.long-lost-cousin.thing.crab.of` — yengecin
 - `p.long-lost-cousin.thing.falcon.name` — Doğan
 - `p.long-lost-cousin.thing.falcon.the` — doğan
-- `p.long-lost-cousin.thing.falcon.of` — doğanın
+- `p.long-lost-cousin.thing.falcon.of` — doğan kuşunun
 - `p.long-lost-cousin.thing.eagle.name` — Kartal
 - `p.long-lost-cousin.thing.eagle.the` — kartal
 - `p.long-lost-cousin.thing.eagle.of` — kartalın
 - `p.long-lost-cousin.thing.parrot.name` — Papağan
 - `p.long-lost-cousin.thing.parrot.the` — papağan
 - `p.long-lost-cousin.thing.parrot.of` — papağanın
-- `p.long-lost-cousin.thing.firefly.name` — Ateşböceği
-- `p.long-lost-cousin.thing.firefly.the` — ateşböceği
-- `p.long-lost-cousin.thing.firefly.of` — ateşböceğinin
+- `p.long-lost-cousin.thing.firefly.name` — Ateş böceği
+- `p.long-lost-cousin.thing.firefly.the` — ateş böceği
+- `p.long-lost-cousin.thing.firefly.of` — ateş böceğinin
 - `p.long-lost-cousin.thing.dragonfly.name` — Yusufçuk
 - `p.long-lost-cousin.thing.dragonfly.the` — yusufçuk
 - `p.long-lost-cousin.thing.dragonfly.of` — yusufçuğun
 - `p.long-lost-cousin.thing.housefly.name` — Sinek
 - `p.long-lost-cousin.thing.housefly.the` — sinek
 - `p.long-lost-cousin.thing.housefly.of` — sineğin
-- `p.long-lost-cousin.thing.ladybird.name` — Uğurböceği
-- `p.long-lost-cousin.thing.ladybird.the` — uğurböceği
-- `p.long-lost-cousin.thing.ladybird.of` — uğurböceğinin
+- `p.long-lost-cousin.thing.ladybird.name` — Uğur böceği
+- `p.long-lost-cousin.thing.ladybird.the` — uğur böceği
+- `p.long-lost-cousin.thing.ladybird.of` — uğur böceğinin
 - `p.long-lost-cousin.thing.anteater.name` — Karıncayiyen
 - `p.long-lost-cousin.thing.anteater.the` — karıncayiyen
 - `p.long-lost-cousin.thing.anteater.of` — karıncayiyenin
@@ -829,9 +829,9 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.long-lost-cousin.thing.rabbit.name` — Tavşan
 - `p.long-lost-cousin.thing.rabbit.the` — tavşan
 - `p.long-lost-cousin.thing.rabbit.of` — tavşanın
-- `p.long-lost-cousin.thing.axolotl.name` — Aksolot
-- `p.long-lost-cousin.thing.axolotl.the` — aksolot
-- `p.long-lost-cousin.thing.axolotl.of` — aksolotun
+- `p.long-lost-cousin.thing.axolotl.name` — Aksolotl
+- `p.long-lost-cousin.thing.axolotl.the` — aksolotl
+- `p.long-lost-cousin.thing.axolotl.of` — aksolotlun
 - `p.long-lost-cousin.thing.eel.name` — Yılan balığı
 - `p.long-lost-cousin.thing.eel.the` — yılan balığı
 - `p.long-lost-cousin.thing.eel.of` — yılan balığının
@@ -913,9 +913,9 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 - `p.long-lost-cousin.thing.mussel.name` — Midye
 - `p.long-lost-cousin.thing.mussel.the` — midye
 - `p.long-lost-cousin.thing.mussel.of` — midyenin
-- `p.long-lost-cousin.thing.kiwi.name` — Kivi
-- `p.long-lost-cousin.thing.kiwi.the` — kivi
-- `p.long-lost-cousin.thing.kiwi.of` — kivinin
+- `p.long-lost-cousin.thing.kiwi.name` — Kivi kuşu
+- `p.long-lost-cousin.thing.kiwi.the` — kivi kuşu
+- `p.long-lost-cousin.thing.kiwi.of` — kivi kuşunun
 - `p.long-lost-cousin.thing.elephant_bird.name` — Fil kuşu
 - `p.long-lost-cousin.thing.elephant_bird.the` — fil kuşu
 - `p.long-lost-cousin.thing.elephant_bird.of` — fil kuşunun

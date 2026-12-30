@@ -223,7 +223,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "apes": {
   "sign": "Ce sont des singes sans queue",
   "stamp": "Singes sans queue",
-  "fact": "Ce sont des singes sans queue, à la différence des autres singes. Les humains en font partie aussi.",
+  "fact": "Ce sont des singes sans queue, alors que presque tous les autres singes en ont une. Les humains en font partie aussi.",
   "in": [
    "Gorille",
    "Orang-outan",
@@ -231,7 +231,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   ],
   "out": [
    "Babouin",
-   "Lémur"
+   "Lémurien"
   ],
   "door": [
    [
@@ -295,7 +295,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "nightshades": {
   "sign": "La famille des solanacées",
   "stamp": "Solanacées",
-  "fact": "Toutes appartiennent à la même famille de plantes, les solanacées. La pomme de terre et le tabac sont cousins ; la patate douce, non.",
+  "fact": "Tous appartiennent à la même famille de plantes, les solanacées. La pomme de terre et le tabac sont cousins ; la patate douce, non.",
   "in": [
    "Tomate",
    "Pomme de terre",
@@ -431,7 +431,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "Honcho",
+    "Bonsaï",
     1
    ]
   ]
@@ -619,11 +619,11 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "cabbage": {
   "sign": "Une seule espèce : le chou sauvage",
   "stamp": "Chou sauvage",
-  "fact": "Tous sont une seule et même espèce, le chou sauvage, que les agriculteurs ont façonnée en de nombreuses formes. Pas le chou chinois : il est de la même espèce que le navet.",
+  "fact": "Tous sont de la même espèce, le chou sauvage, auquel les agriculteurs ont donné bien des formes. Pas le chou chinois : il est de la même espèce que le navet.",
   "in": [
    "Chou",
    "Choux de Bruxelles",
-   "Chou-fleur"
+   "Brocoli"
   ],
   "out": [
    "Laitue",
@@ -639,7 +639,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "Brocoli",
+    "Chou-fleur",
     1
    ],
    [
@@ -691,7 +691,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "viruses": {
   "sign": "Elles sont causées par un virus",
   "stamp": "Causées par un virus",
-  "fact": "Un virus cause chacune d’elles. Le paludisme vient d’un parasite que transportent les moustiques ; le choléra et la peste viennent de bactéries.",
+  "fact": "Toutes sont causées par un virus. Le paludisme vient d’un parasite que transportent les moustiques ; le choléra et la peste viennent de bactéries.",
   "in": [
    "Grippe",
    "Rougeole",
@@ -943,7 +943,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "legumes": {
   "sign": "Ce sont des légumineuses",
   "stamp": "Légumineuses",
-  "fact": "Ce sont des légumineuses, des plantes de la famille du pois dont les graines poussent dans des gousses. L’arachide en est une : pour les botanistes, ce n’est pas une noix.",
+  "fact": "Ce sont des légumineuses, des plantes de la famille du pois dont les graines poussent dans des gousses. L’arachide en est une : pour les botanistes, ce n’est pas un fruit à coque.",
   "in": [
    "Pois",
    "Lentille",
@@ -1015,7 +1015,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "andersen": {
   "sign": "Des contes de H. C. Andersen",
   "stamp": "Contes d’Andersen",
-  "fact": "Hans Christian Andersen a inventé chacun de ces contes. Cendrillon et Blanche-Neige sont de vieux contes populaires que d’autres ont mis par écrit.",
+  "fact": "Hans Christian Andersen a écrit chacun de ces contes. Cendrillon et Blanche-Neige sont de vieux contes populaires que d’autres ont mis par écrit.",
   "in": [
    "La Petite Sirène",
    "Le Vilain Petit Canard",
@@ -1123,7 +1123,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "olympics-1896": {
   "sign": "Aux premiers Jeux olympiques modernes",
   "stamp": "Athènes 1896",
-  "fact": "Tous faisaient partie des premiers Jeux olympiques modernes, Athènes 1896. L’aviron était prévu aussi, mais le mauvais temps l’a empêché.",
+  "fact": "Tous faisaient partie des premiers Jeux olympiques modernes, Athènes 1896. L’aviron était prévu aussi, mais il a été annulé à cause du mauvais temps.",
   "in": [
    "Athlétisme",
    "Natation",
@@ -1159,7 +1159,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "high-capitals": {
   "sign": "À plus de 2 000 mètres d’altitude",
   "stamp": "Capitales d’altitude",
-  "fact": "Chacune se trouve à plus de 2 000 mètres au-dessus de la mer. La Paz, à environ 3 600 mètres, est la capitale la plus haute du monde.",
+  "fact": "Chacune se trouve à plus de 2 000 mètres au-dessus de la mer. La Paz, à environ 3 600 mètres, est le siège de gouvernement le plus haut du monde.",
   "in": [
    "Mexico",
    "Bogota",
@@ -1231,7 +1231,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "monarchies": {
   "sign": "Un monarque est chef de l’État",
   "stamp": "Monarchies",
-  "fact": "Dans chacun, un roi, une reine ou un empereur est chef de l’État. Les empereurs du Japon forment la plus ancienne dynastie encore sur un trône.",
+  "fact": "Dans tous ces pays, un roi, une reine ou un empereur est chef de l’État. Les empereurs du Japon forment la plus ancienne dynastie encore sur un trône.",
   "in": [
    "Espagne",
    "Thaïlande",
@@ -1267,7 +1267,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "berries": {
   "sign": "Pour un botaniste, ce sont des baies",
   "stamp": "Vraies baies",
-  "fact": "Pour un botaniste, une banane est une baie et une fraise n’en est pas une. Une vraie baie vient d’une seule fleur et garde ses graines dans la chair.",
+  "fact": "Pour un botaniste, une banane est une baie et une fraise n’en est pas une. Une vraie baie vient d’un seul ovaire, dans une seule fleur, et garde ses graines dans la chair.",
   "in": [
    "Banane",
    "Raisin",
@@ -1431,7 +1431,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "Maurice",
+    "Île Maurice",
     1
    ],
    [
@@ -1589,7 +1589,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   ]
  },
  "former-capitals": {
-  "sign": "Elles ont déjà été la capitale",
+  "sign": "Ce sont d’anciennes capitales",
   "stamp": "Anciennes capitales",
   "fact": "Chacune a été la capitale de son pays. Rio de Janeiro l’a été pour le Brésil jusqu’à ce que Brasília prenne le relais en 1960.",
   "in": [
@@ -1663,9 +1663,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "equator": {
   "sign": "L’équateur les traverse",
   "stamp": "Sur l’équateur",
-  "fact": "L’équateur passe par chacun d’eux. L’Équateur est même nommé d’après lui : en espagnol, ecuador veut dire équateur.",
+  "fact": "L’équateur passe par chacun d’eux. Il traverse aussi l’Équateur, qui lui doit son nom : en espagnol, ecuador veut dire équateur.",
   "in": [
-   "Équateur",
+   "Somalie",
    "Kenya",
    "Indonésie"
   ],
@@ -1763,7 +1763,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "Mer de Galilée",
+    "Lac de Tibériade",
     1
    ]
   ]
@@ -1807,7 +1807,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "left-traffic": {
   "sign": "On y roule à gauche",
   "stamp": "Conduite à gauche",
-  "fact": "Dans chacun, on roule à gauche. Environ un tiers des habitants de la planète vivent dans des pays où c’est le cas.",
+  "fact": "Dans tous ces pays, on roule à gauche. Environ un tiers des habitants de la planète vivent dans des pays où c’est le cas.",
   "in": [
    "Japon",
    "Inde",
@@ -1949,9 +1949,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   ]
  },
  "underground": {
-  "sign": "Ils poussent sous le sol",
-  "stamp": "Sous le sol",
-  "fact": "Tous poussent sous le sol. L’arachide aussi : après la floraison, une petite tige, le gynophore, s’enfonce dans la terre.",
+  "sign": "Ils poussent sous terre",
+  "stamp": "Sous terre",
+  "fact": "Tous poussent sous terre. L’arachide aussi : après la floraison, une petite tige, le gynophore, s’enfonce dans le sol.",
   "in": [
    "Carotte",
    "Pomme de terre",
@@ -2023,7 +2023,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "arabic-words": {
   "sign": "Des mots venus de l’arabe",
   "stamp": "Mots arabes",
-  "fact": "Chacun de ces mots est arrivé en français depuis l’arabe, en passant par d’autres langues. « Algèbre » vient de al-jabr, dans le titre d’un livre écrit il y a environ 1 200 ans.",
+  "fact": "Chacun de ces mots est arrivé en français depuis l’arabe, en passant par d’autres langues. « Algèbre » vient d’al-jabr, dans le titre d’un livre écrit il y a environ 1 200 ans.",
   "in": [
    "Algèbre",
    "Café",
@@ -2095,7 +2095,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "citrus": {
   "sign": "Ce sont des agrumes",
   "stamp": "Agrumes",
-  "fact": "Ce sont tous des agrumes. Le pamplemousse est un croisement entre un pomélo et une orange douce.",
+  "fact": "Ce sont tous des agrumes. Le pamplemousse est un croisement entre le pomélo chinois et l’orange douce.",
   "in": [
    "Citron",
    "Citron vert",
@@ -2123,7 +2123,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "Pomélo",
+    "Pomélo chinois",
     1
    ]
   ]
@@ -2491,7 +2491,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "danube": {
   "sign": "Le Danube les traverse",
   "stamp": "Sur le Danube",
-  "fact": "Le Danube traverse ou longe dix pays. Une partie de la République tchèque, de la Pologne, de la Suisse et de l’Italie ne fait que verser ses eaux dans le Danube.",
+  "fact": "Le Danube traverse ou longe dix pays. Il ne passe pas en République tchèque, en Pologne, en Suisse ni en Italie, mais une partie de leurs eaux finit dans le fleuve.",
   "in": [
    "Allemagne",
    "Autriche",
@@ -2555,7 +2555,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "Jujutsu",
+    "Ju-jitsu",
     1
    ]
   ]
@@ -2635,7 +2635,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "china": {
   "sign": "Inventés en Chine",
   "stamp": "Inventé en Chine",
-  "fact": "Tous ont été inventés en Chine. Le biscuit chinois, non : il est sans doute né chez des immigrants japonais aux États-Unis.",
+  "fact": "Tous ont été inventés en Chine. Le fortune cookie, non : il est sans doute né chez des immigrants japonais aux États-Unis.",
   "in": [
    "Porcelaine",
    "Poudre à canon",
@@ -2651,7 +2651,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     1
    ],
    [
-    "Biscuit chinois",
+    "Fortune cookie",
     0
    ],
    [
@@ -2715,7 +2715,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   ],
   "out": [
    "Le Caire",
-   "Bogotá"
+   "Bogota"
   ],
   "door": [
    [
@@ -3535,7 +3535,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "palms": {
   "sign": "Ils viennent de palmiers",
   "stamp": "Des palmiers",
-  "fact": "Les noix de coco, les dattes, l’açaï, l’huile de palme et les noix de bétel viennent tous de palmiers. Un bananier n’est pas un palmier : c’est une herbe géante.",
+  "fact": "Les noix de coco, les dattes, l’açaï, le rotin et les noix de bétel viennent tous de palmiers. Un bananier n’est pas un palmier : c’est une herbe géante.",
   "in": [
    "Noix de coco",
    "Dattes",
@@ -3547,7 +3547,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   ],
   "door": [
    [
-    "Huile de palme",
+    "Rotin",
     1
    ],
    [
@@ -3643,11 +3643,11 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "bears": {
   "sign": "Ce sont des ours",
   "stamp": "Ours",
-  "fact": "Ce sont tous des ours, et le panda géant aussi. Le koala est un marsupial, et ni le panda roux ni le minuscule ourson d’eau ne sont des ours.",
+  "fact": "Ce sont tous des ours, y compris le panda géant. Le koala est un marsupial, et ni le panda roux ni le minuscule ourson d’eau ne sont des ours.",
   "in": [
    "Grizzli",
    "Ours polaire",
-   "Ours malais"
+   "Panda géant"
   ],
   "out": [
    "Koala",
@@ -3655,7 +3655,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   ],
   "door": [
    [
-    "Panda géant",
+    "Ours malais",
     1
    ],
    [
@@ -3715,7 +3715,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "french-official": {
   "sign": "Le français y est langue officielle",
   "stamp": "On y parle français",
-  "fact": "Le français est une langue officielle de chacun, selon la loi. L’Algérie et la Tunisie l’emploient beaucoup, mais ce n’est pas une langue officielle au sens de la loi.",
+  "fact": "Dans tous ces pays, la loi fait du français une langue officielle. L’Algérie et la Tunisie l’emploient beaucoup, mais ce n’est pas une langue officielle au sens de la loi.",
   "in": [
    "France",
    "Canada",
@@ -3823,7 +3823,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "soviet-leaders": {
   "sign": "Ils ont dirigé l’Union soviétique",
   "stamp": "Chefs soviétiques",
-  "fact": "Chacun a dirigé l’Union soviétique, de Lénine à Gorbatchev. Eltsine a dirigé la Russie après elle, et Trotski ne l’a jamais dirigée.",
+  "fact": "Chacun a dirigé l’Union soviétique, de Lénine à Gorbatchev. Eltsine a ensuite dirigé la Russie, et Trotski n’a jamais dirigé l’Union soviétique.",
   "in": [
    "Lénine",
    "Staline",
@@ -4003,7 +4003,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "insect-made": {
   "sign": "Fabriqués par des insectes",
   "stamp": "Faits par des insectes",
-  "fact": "Des insectes fabriquent chacun d’eux : abeilles, vers à soie et cochenilles de la laque. Les perles viennent de mollusques, et la laine de moutons.",
+  "fact": "Tous sont fabriqués par des insectes : abeilles, vers à soie et cochenilles de la laque. Les perles viennent des mollusques, et la laine des moutons.",
   "in": [
    "Miel",
    "Soie",
@@ -4255,10 +4255,10 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "soy": {
   "sign": "Faits à partir de graines de soja",
   "stamp": "Aliments au soja",
-  "fact": "Le tofu, le tempeh, le miso et le natto sont tous faits à partir de graines de soja. Le houmous est fait de pois chiches, et la polenta de farine de maïs.",
+  "fact": "Le tofu, le tempeh, le miso, le natto et le tamari sont tous faits à partir de graines de soja. Le houmous est fait de pois chiches, et la polenta de farine de maïs.",
   "in": [
    "Tofu",
-   "Sauce soja",
+   "Edamame",
    "Miso"
   ],
   "out": [
@@ -4275,7 +4275,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     0
    ],
    [
-    "Edamame",
+    "Tamari",
     1
    ],
    [
@@ -4290,7 +4290,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "hindi-words": {
   "sign": "Des mots anglais venus de l’hindi",
-  "stamp": "Mots hindi",
+  "stamp": "Mots hindis",
   "fact": "Tous sont entrés dans la langue anglaise à partir de l’hindi : shampoo vient d’un mot hindi qui veut dire presser ou masser.",
   "in": [
    "Shampoo",
@@ -4365,7 +4365,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "Primates",
   "fact": "Ce sont tous des primates, l’ordre des lémuriens, des tarsiers, des singes, des grands singes et des humains. L’aye-aye est un lémurien.",
   "in": [
-   "Lémur",
+   "Lémurien",
    "Babouin",
    "Humain"
   ],
@@ -4399,7 +4399,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "divided-islands": {
   "sign": "Des îles partagées par une frontière",
   "stamp": "Îles partagées",
-  "fact": "Chaque île est partagée entre deux pays ou plus. Bornéo est divisée en trois, entre l’Indonésie, la Malaisie et Brunei.",
+  "fact": "Chaque île est partagée entre deux pays ou plus. Bornéo est divisée en trois, entre l’Indonésie, la Malaisie et le Brunei.",
   "in": [
    "Bornéo",
    "Hispaniola",
@@ -4437,7 +4437,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "Opéras de Verdi",
   "fact": "Giuseppe Verdi les a tous écrits. Tosca et La Bohème sont de Puccini, et Carmen de Bizet.",
   "in": [
-   "Aida",
+   "Aïda",
    "La Traviata",
    "Rigoletto"
   ],
@@ -4471,7 +4471,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "bacteria": {
   "sign": "Elles sont causées par des bactéries",
   "stamp": "Maladies bactériennes",
-  "fact": "Des bactéries causent chacune d’elles. La grippe et la rougeole viennent de virus, et le paludisme d’un parasite.",
+  "fact": "Toutes sont causées par des bactéries. La grippe et la rougeole viennent de virus, et le paludisme d’un parasite.",
   "in": [
    "Choléra",
    "Tuberculose",
@@ -4687,7 +4687,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "austen": {
   "sign": "Des romans de Jane Austen",
   "stamp": "Jane Austen",
-  "fact": "Jane Austen a écrit six romans, et ceux-ci en font partie. Jane Eyre et Les Hauts de Hurlevent sont des sœurs Brontë.",
+  "fact": "Jane Austen a écrit six romans, et les voici tous les six. Jane Eyre et Les Hauts de Hurlevent sont l’œuvre des sœurs Brontë.",
   "in": [
    "Orgueil et Préjugés",
    "Emma",
@@ -4727,7 +4727,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "in": [
    "Levier",
    "Poulie",
-   "Coin"
+   "Coin à fendre"
   ],
   "out": [
    "Ressort",
@@ -4927,7 +4927,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     1
    ],
    [
-    "Aladdin",
+    "Aladin",
     0
    ],
    [
@@ -5071,7 +5071,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
     1
    ],
    [
-    "Lémur",
+    "Lémurien",
     0
    ],
    [
@@ -5227,7 +5227,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "amphibians": {
   "sign": "Ce sont des amphibiens",
   "stamp": "Amphibiens",
-  "fact": "Ce sont tous des amphibiens, et les cécilies, qui n’ont pas de pattes, aussi. Les lézards, les geckos et les crocodiles sont des reptiles.",
+  "fact": "Ce sont tous des amphibiens, comme les cécilies, qui n’ont pas de pattes. Les lézards, les geckos et les crocodiles sont des reptiles.",
   "in": [
    "Grenouille",
    "Crapaud",

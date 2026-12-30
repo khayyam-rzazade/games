@@ -60,7 +60,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "orta gelirli bir ülkede yaşıyor"
  },
  "live-ten-biggest": {
-  "q": "Dünyadaki 100 kişiden kaçı nüfusu en kalabalık on ülkede yaşıyor?",
+  "q": "Dünyadaki 100 kişiden kaçı en kalabalık on ülkede yaşıyor?",
   "sentence": "Diğer 43 kişi, 200'den fazla ülke ve bölgeye dağılmış durumda.",
   "stamp": "en kalabalık on ülkede yaşıyor"
  },
@@ -91,7 +91,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament": {
   "q": "Dünyadaki 100 milletvekilinden kaçı kadın?",
-  "sentence": "Yani her 100 sandalyenin yaklaşık 73'ünü erkekler tutuyor.",
+  "sentence": "Yani her 100 sandalyenin yaklaşık 73'ü erkeklerde.",
   "stamp": "milletvekilleri kadın"
  },
  "home-city": {
@@ -111,7 +111,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "money-poverty": {
   "q": "Dünyadaki 100 kişiden kaçı günde 3 dolardan az parayla yaşıyor?",
-  "sentence": "Bu 3 dolar, her ülkede paranın satın alabildiği şeye göre ayarlanmıştır.",
+  "sentence": "Bu 3 dolar, her ülkedeki alım gücüne göre ayarlanmıştır.",
   "stamp": "günde 3 dolardan azla yaşıyor"
  },
  "people-65": {
@@ -120,8 +120,8 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "65 yaş ve üzeri"
  },
  "work-women": {
-  "q": "Dünyanın çalışan nüfusundaki 100 kişiden kaçı kadın?",
-  "sentence": "Çalışan nüfus, işi olan ya da iş arayan herkesi sayar.",
+  "q": "Dünyanın iş gücündeki 100 kişiden kaçı kadın?",
+  "sentence": "İş gücü, işi olan ya da iş arayan herkesi kapsar.",
   "stamp": "çalışanlar kadın"
  },
  "home-toilet": {
@@ -146,7 +146,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "home-cooking": {
   "q": "Dünyadaki 100 kişiden kaçı gaz ya da elektrik gibi temiz yakıtla yemek pişiriyor?",
-  "sentence": "Diğer 26 kişi odun, odun kömürü ya da kömür gibi yakıtlarla pişiriyor.",
+  "sentence": "Diğer 26 kişi odun, odun kömürü ya da kömür gibi yakıtlarla yemek pişiriyor.",
   "stamp": "temiz yakıtla yemek pişiriyor"
  },
  "people-women": {
@@ -161,7 +161,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "work-industry": {
   "q": "Dünyadaki 100 çalışandan kaçı fabrika ve inşaat gibi sanayi işlerinde çalışıyor?",
-  "sentence": "Sanayi; madenciliği, fabrikaları, inşaatı, enerji ve su sağlamayı kapsar.",
+  "sentence": "Sanayi; madenciliği, fabrikaları, inşaatı, enerji ve su işlerini kapsar.",
   "stamp": "sanayide çalışıyor"
  },
  "home-slum": {
@@ -171,7 +171,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "health-tobacco": {
   "q": "Dünyadaki 100 yetişkinden kaçı tütün kullanıyor?",
-  "sentence": "Burada yetişkin, 15 yaşında ya da daha büyük herkes demektir. Tütün, sigaradan fazlasıdır.",
+  "sentence": "Burada yetişkin, 15 yaşında ya da daha büyük herkes demektir. Tütün yalnızca sigara değildir.",
   "stamp": "tütün kullanıyor"
  },
  "work-self": {
@@ -181,7 +181,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-fra": {
   "q": "Fransa'daki 100 milletvekilinden kaçı kadın?",
-  "sentence": "Yani alt mecliste (tek meclis varsa o mecliste) her 100 sandalyenin yaklaşık 64'ünü erkekler tutuyor.",
+  "sentence": "Yani alt mecliste her 100 sandalyenin yaklaşık 64'ü erkeklerde.",
   "stamp": "Fransa'da milletvekilleri kadın"
  },
  "home-internet-bra": {
@@ -216,7 +216,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "home-cooking-ind": {
   "q": "Hindistan'daki 100 kişiden kaçı gaz ya da elektrik gibi temiz yakıtla yemek pişiriyor?",
-  "sentence": "Diğer 23 kişi odun, odun kömürü ya da kömür gibi yakıtlarla pişiriyor.",
+  "sentence": "Diğer 23 kişi odun, odun kömürü ya da kömür gibi yakıtlarla yemek pişiriyor.",
   "stamp": "Hindistan'da temiz yakıtla yemek pişiriyor"
  },
  "health-measles-phl": {
@@ -235,8 +235,8 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "Bangladeş'te yetişkinler okuyup yazabiliyor"
  },
  "work-women-jpn": {
-  "q": "Japonya'nın çalışan nüfusundaki 100 kişiden kaçı kadın?",
-  "sentence": "Çalışan nüfus, işi olan ya da iş arayan herkesi sayar.",
+  "q": "Japonya'nın iş gücündeki 100 kişiden kaçı kadın?",
+  "sentence": "İş gücü, işi olan ya da iş arayan herkesi kapsar.",
   "stamp": "Japonya'da çalışanlar kadın"
  },
  "home-water-eth": {
@@ -246,7 +246,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-bra": {
   "q": "Brezilya'daki 100 milletvekilinden kaçı kadın?",
-  "sentence": "Yani alt mecliste (tek meclis varsa o mecliste) her 100 sandalyenin yaklaşık 82'sini erkekler tutuyor.",
+  "sentence": "Yani alt mecliste her 100 sandalyenin yaklaşık 82'si erkeklerde.",
   "stamp": "Brezilya'da milletvekilleri kadın"
  },
  "home-toilet-chn": {
@@ -286,12 +286,12 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "home-cooking-ken": {
   "q": "Kenya'daki 100 kişiden kaçı gaz ya da elektrik gibi temiz yakıtla yemek pişiriyor?",
-  "sentence": "Diğer 68 kişi odun, odun kömürü ya da kömür gibi yakıtlarla pişiriyor.",
+  "sentence": "Diğer 68 kişi odun, odun kömürü ya da kömür gibi yakıtlarla yemek pişiriyor.",
   "stamp": "Kenya'da temiz yakıtla yemek pişiriyor"
  },
  "people-parliament-jpn": {
   "q": "Japonya'daki 100 milletvekilinden kaçı kadın?",
-  "sentence": "Yani alt mecliste (tek meclis varsa o mecliste) her 100 sandalyenin yaklaşık 84'ünü erkekler tutuyor.",
+  "sentence": "Yani alt mecliste her 100 sandalyenin yaklaşık 84'ü erkeklerde.",
   "stamp": "Japonya'da milletvekilleri kadın"
  },
  "home-electricity-nga": {
@@ -336,12 +336,12 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-gbr": {
   "q": "Birleşik Krallık'taki 100 milletvekilinden kaçı kadın?",
-  "sentence": "Yani alt mecliste (tek meclis varsa o mecliste) her 100 sandalyenin yaklaşık 60'ını erkekler tutuyor.",
+  "sentence": "Yani alt mecliste her 100 sandalyenin yaklaşık 60'ı erkeklerde.",
   "stamp": "Birleşik Krallık'ta milletvekilleri kadın"
  },
  "home-cooking-nga": {
   "q": "Nijerya'daki 100 kişiden kaçı gaz ya da elektrik gibi temiz yakıtla yemek pişiriyor?",
-  "sentence": "Diğer 74 kişi odun, odun kömürü ya da kömür gibi yakıtlarla pişiriyor.",
+  "sentence": "Diğer 74 kişi odun, odun kömürü ya da kömür gibi yakıtlarla yemek pişiriyor.",
   "stamp": "Nijerya'da temiz yakıtla yemek pişiriyor"
  },
  "people-children-deu": {
@@ -386,7 +386,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-ind": {
   "q": "Hindistan'daki 100 milletvekilinden kaçı kadın?",
-  "sentence": "Yani alt mecliste (tek meclis varsa o mecliste) her 100 sandalyenin yaklaşık 86'sını erkekler tutuyor.",
+  "sentence": "Yani alt mecliste her 100 sandalyenin yaklaşık 86'sı erkeklerde.",
   "stamp": "Hindistan'da milletvekilleri kadın"
  },
  "health-measles-mdg": {
@@ -406,7 +406,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "home-cooking-phl": {
   "q": "Filipinler'deki 100 kişiden kaçı gaz ya da elektrik gibi temiz yakıtla yemek pişiriyor?",
-  "sentence": "Diğer 40 kişi odun, odun kömürü ya da kömür gibi yakıtlarla pişiriyor.",
+  "sentence": "Diğer 40 kişi odun, odun kömürü ya da kömür gibi yakıtlarla yemek pişiriyor.",
   "stamp": "Filipinler'de temiz yakıtla yemek pişiriyor"
  },
  "people-children-ind": {
@@ -420,8 +420,8 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "Endonezya'da internet kullanıyor"
  },
  "work-women-egy": {
-  "q": "Mısır'ın çalışan nüfusundaki 100 kişiden kaçı kadın?",
-  "sentence": "Çalışan nüfus, işi olan ya da iş arayan herkesi sayar.",
+  "q": "Mısır'ın iş gücündeki 100 kişiden kaçı kadın?",
+  "sentence": "İş gücü, işi olan ya da iş arayan herkesi kapsar.",
   "stamp": "Mısır'da çalışanlar kadın"
  },
  "home-electricity-mdg": {
@@ -431,7 +431,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-can": {
   "q": "Kanada'daki 100 milletvekilinden kaçı kadın?",
-  "sentence": "Yani alt mecliste (tek meclis varsa o mecliste) her 100 sandalyenin yaklaşık 70'ini erkekler tutuyor.",
+  "sentence": "Yani alt mecliste her 100 sandalyenin yaklaşık 70'i erkeklerde.",
   "stamp": "Kanada'da milletvekilleri kadın"
  },
  "home-city-nga": {
@@ -471,7 +471,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "home-cooking-bgd": {
   "q": "Bangladeş'teki 100 kişiden kaçı gaz ya da elektrik gibi temiz yakıtla yemek pişiriyor?",
-  "sentence": "Diğer 72 kişi odun, odun kömürü ya da kömür gibi yakıtlarla pişiriyor.",
+  "sentence": "Diğer 72 kişi odun, odun kömürü ya da kömür gibi yakıtlarla yemek pişiriyor.",
   "stamp": "Bangladeş'te temiz yakıtla yemek pişiriyor"
  },
  "health-measles-pak": {
@@ -486,7 +486,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-nzl": {
   "q": "Yeni Zelanda'daki 100 milletvekilinden kaçı kadın?",
-  "sentence": "Yani alt mecliste (tek meclis varsa o mecliste) her 100 sandalyenin yaklaşık 54'ünü erkekler tutuyor.",
+  "sentence": "Yani mecliste her 100 sandalyenin yaklaşık 54'ü erkeklerde.",
   "stamp": "Yeni Zelanda'da milletvekilleri kadın"
  },
  "home-city-egy": {
@@ -531,12 +531,12 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "home-cooking-mmr": {
   "q": "Myanmar'daki 100 kişiden kaçı gaz ya da elektrik gibi temiz yakıtla yemek pişiriyor?",
-  "sentence": "Diğer 46 kişi odun, odun kömürü ya da kömür gibi yakıtlarla pişiriyor.",
+  "sentence": "Diğer 46 kişi odun, odun kömürü ya da kömür gibi yakıtlarla yemek pişiriyor.",
   "stamp": "Myanmar'da temiz yakıtla yemek pişiriyor"
  },
  "people-parliament-esp": {
   "q": "İspanya'daki 100 milletvekilinden kaçı kadın?",
-  "sentence": "Yani alt mecliste (tek meclis varsa o mecliste) her 100 sandalyenin yaklaşık 56'sını erkekler tutuyor.",
+  "sentence": "Yani alt mecliste her 100 sandalyenin yaklaşık 56'sı erkeklerde.",
   "stamp": "İspanya'da milletvekilleri kadın"
  },
  "home-toilet-nga": {
@@ -581,12 +581,12 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-zaf": {
   "q": "Güney Afrika'daki 100 milletvekilinden kaçı kadın?",
-  "sentence": "Yani alt mecliste (tek meclis varsa o mecliste) her 100 sandalyenin yaklaşık 55'ini erkekler tutuyor.",
+  "sentence": "Yani alt mecliste her 100 sandalyenin yaklaşık 55'i erkeklerde.",
   "stamp": "Güney Afrika'da milletvekilleri kadın"
  },
  "home-cooking-idn": {
   "q": "Endonezya'daki 100 kişiden kaçı gaz ya da elektrik gibi temiz yakıtla yemek pişiriyor?",
-  "sentence": "Diğer 9 kişi odun, odun kömürü ya da kömür gibi yakıtlarla pişiriyor.",
+  "sentence": "Diğer 9 kişi odun, odun kömürü ya da kömür gibi yakıtlarla yemek pişiriyor.",
   "stamp": "Endonezya'da temiz yakıtla yemek pişiriyor"
  },
  "people-children-pak": {
@@ -630,13 +630,13 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "Pakistan'da internet kullanıyor"
  },
  "work-women-ind": {
-  "q": "Hindistan'ın çalışan nüfusundaki 100 kişiden kaçı kadın?",
-  "sentence": "Çalışan nüfus, işi olan ya da iş arayan herkesi sayar.",
+  "q": "Hindistan'ın iş gücündeki 100 kişiden kaçı kadın?",
+  "sentence": "İş gücü, işi olan ya da iş arayan herkesi kapsar.",
   "stamp": "Hindistan'da çalışanlar kadın"
  },
  "people-parliament-swe": {
   "q": "İsveç'teki 100 milletvekilinden kaçı kadın?",
-  "sentence": "Yani alt mecliste (tek meclis varsa o mecliste) her 100 sandalyenin yaklaşık 55'ini erkekler tutuyor.",
+  "sentence": "Yani mecliste her 100 sandalyenin yaklaşık 55'i erkeklerde.",
   "stamp": "İsveç'te milletvekilleri kadın"
  },
  "school-read-egy": {
@@ -656,7 +656,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "home-cooking-pak": {
   "q": "Pakistan'daki 100 kişiden kaçı gaz ya da elektrik gibi temiz yakıtla yemek pişiriyor?",
-  "sentence": "Diğer 45 kişi odun, odun kömürü ya da kömür gibi yakıtlarla pişiriyor.",
+  "sentence": "Diğer 45 kişi odun, odun kömürü ya da kömür gibi yakıtlarla yemek pişiriyor.",
   "stamp": "Pakistan'da temiz yakıtla yemek pişiriyor"
  },
  "people-children-nga": {
@@ -691,7 +691,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-mex": {
   "q": "Meksika'daki 100 milletvekilinden kaçı kadın?",
-  "sentence": "Yani alt mecliste (tek meclis varsa o mecliste) her 100 sandalyenin yaklaşık 50'sini erkekler tutuyor.",
+  "sentence": "Yani alt mecliste her 100 sandalyenin yaklaşık 50'si erkeklerde.",
   "stamp": "Meksika'da milletvekilleri kadın"
  },
  "health-measles-nga": {
@@ -721,7 +721,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "home-cooking-eth": {
   "q": "Etiyopya'daki 100 kişiden kaçı gaz ya da elektrik gibi temiz yakıtla yemek pişiriyor?",
-  "sentence": "Diğer 93 kişi odun, odun kömürü ya da kömür gibi yakıtlarla pişiriyor.",
+  "sentence": "Diğer 93 kişi odun, odun kömürü ya da kömür gibi yakıtlarla yemek pişiriyor.",
   "stamp": "Etiyopya'da temiz yakıtla yemek pişiriyor"
  },
  "people-children-jpn": {
@@ -741,7 +741,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-rwa": {
   "q": "Ruanda'daki 100 milletvekilinden kaçı kadın?",
-  "sentence": "Yani alt mecliste (tek meclis varsa o mecliste) her 100 sandalyenin yaklaşık 36'sını erkekler tutuyor.",
+  "sentence": "Yani alt mecliste her 100 sandalyenin yaklaşık 36'sı erkeklerde.",
   "stamp": "Ruanda'da milletvekilleri kadın"
  },
  "home-city-pak": {
@@ -801,7 +801,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "work-industry-vnm": {
   "q": "Vietnam'daki 100 çalışandan kaçı fabrika ve inşaat gibi sanayi işlerinde çalışıyor?",
-  "sentence": "Sanayi; madenciliği, fabrikaları, inşaatı, enerji ve su sağlamayı kapsar.",
+  "sentence": "Sanayi; madenciliği, fabrikaları, inşaatı, enerji ve su işlerini kapsar.",
   "stamp": "Vietnam'da sanayide çalışıyor"
  },
  "home-soap": {
@@ -856,7 +856,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-tur": {
   "q": "Türkiye'deki 100 milletvekilinden kaçı kadın?",
-  "sentence": "Yani alt mecliste (tek meclis varsa o mecliste) her 100 sandalyenin yaklaşık 80'ini erkekler tutuyor.",
+  "sentence": "Yani mecliste her 100 sandalyenin yaklaşık 80'i erkeklerde.",
   "stamp": "Türkiye'de milletvekilleri kadın"
  },
  "teach-secondary-mex": {
@@ -865,8 +865,8 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "Meksika'da ortaokul ve lise öğretmenleri kadın"
  },
  "work-women-usa": {
-  "q": "Amerika Birleşik Devletleri'nin çalışan nüfusundaki 100 kişiden kaçı kadın?",
-  "sentence": "Çalışan nüfus, işi olan ya da iş arayan herkesi sayar.",
+  "q": "Amerika Birleşik Devletleri'nin iş gücündeki 100 kişiden kaçı kadın?",
+  "sentence": "İş gücü, işi olan ya da iş arayan herkesi kapsar.",
   "stamp": "ABD'de çalışanlar kadın"
  },
  "people-born-abroad-sau": {
@@ -915,8 +915,8 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "Güney Kore'de 15 yaşından küçük çocuk"
  },
  "work-women-tur": {
-  "q": "Türkiye'nin çalışan nüfusundaki 100 kişiden kaçı kadın?",
-  "sentence": "Çalışan nüfus, işi olan ya da iş arayan herkesi sayar.",
+  "q": "Türkiye'nin iş gücündeki 100 kişiden kaçı kadın?",
+  "sentence": "İş gücü, işi olan ya da iş arayan herkesi kapsar.",
   "stamp": "Türkiye'de çalışanlar kadın"
  },
  "work-boss-deu": {
@@ -931,7 +931,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "home-cooking-lka": {
   "q": "Sri Lanka'daki 100 kişiden kaçı gaz ya da elektrik gibi temiz yakıtla yemek pişiriyor?",
-  "sentence": "Diğer 69 kişi odun, odun kömürü ya da kömür gibi yakıtlarla pişiriyor.",
+  "sentence": "Diğer 69 kişi odun, odun kömürü ya da kömür gibi yakıtlarla yemek pişiriyor.",
   "stamp": "Sri Lanka'da temiz yakıtla yemek pişiriyor"
  },
  "home-largest-city-fra": {
@@ -1026,7 +1026,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "work-industry-tur": {
   "q": "Türkiye'deki 100 çalışandan kaçı fabrika ve inşaat gibi sanayi işlerinde çalışıyor?",
-  "sentence": "Sanayi; madenciliği, fabrikaları, inşaatı, enerji ve su sağlamayı kapsar.",
+  "sentence": "Sanayi; madenciliği, fabrikaları, inşaatı, enerji ve su işlerini kapsar.",
   "stamp": "Türkiye'de sanayide çalışıyor"
  },
  "people-65-egy": {
@@ -1066,7 +1066,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "work-industry-gbr": {
   "q": "Birleşik Krallık'taki 100 çalışandan kaçı fabrika ve inşaat gibi sanayi işlerinde çalışıyor?",
-  "sentence": "Sanayi; madenciliği, fabrikaları, inşaatı, enerji ve su sağlamayı kapsar.",
+  "sentence": "Sanayi; madenciliği, fabrikaları, inşaatı, enerji ve su işlerini kapsar.",
   "stamp": "Birleşik Krallık'ta sanayide çalışıyor"
  },
  "home-largest-city-tur": {
@@ -1466,7 +1466,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-usa": {
   "q": "Amerika Birleşik Devletleri'ndeki 100 milletvekilinden kaçı kadın?",
-  "sentence": "Yani alt mecliste (tek meclis varsa o mecliste) her 100 sandalyenin yaklaşık 71'ini erkekler tutuyor.",
+  "sentence": "Yani alt mecliste her 100 sandalyenin yaklaşık 71'i erkeklerde.",
   "stamp": "ABD'de milletvekilleri kadın"
  },
  "home-internet-phl": {
@@ -1601,7 +1601,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-ita": {
   "q": "İtalya'daki 100 milletvekilinden kaçı kadın?",
-  "sentence": "Yani alt mecliste (tek meclis varsa o mecliste) her 100 sandalyenin yaklaşık 67'sini erkekler tutuyor.",
+  "sentence": "Yani alt mecliste her 100 sandalyenin yaklaşık 67'si erkeklerde.",
   "stamp": "İtalya'da milletvekilleri kadın"
  },
  "work-boss-tha": {
@@ -1611,7 +1611,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "home-cooking-mex": {
   "q": "Meksika'daki 100 kişiden kaçı gaz ya da elektrik gibi temiz yakıtla yemek pişiriyor?",
-  "sentence": "Diğer 12 kişi odun, odun kömürü ya da kömür gibi yakıtlarla pişiriyor.",
+  "sentence": "Diğer 12 kişi odun, odun kömürü ya da kömür gibi yakıtlarla yemek pişiriyor.",
   "stamp": "Meksika'da temiz yakıtla yemek pişiriyor"
  },
  "people-65-grc": {
@@ -1731,7 +1731,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-sen": {
   "q": "Senegal'deki 100 milletvekilinden kaçı kadın?",
-  "sentence": "Yani alt mecliste (tek meclis varsa o mecliste) her 100 sandalyenin yaklaşık 59'unu erkekler tutuyor.",
+  "sentence": "Yani mecliste her 100 sandalyenin yaklaşık 59'u erkeklerde.",
   "stamp": "Senegal'de milletvekilleri kadın"
  },
  "work-youth-jobless-ind": {
@@ -1760,8 +1760,8 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "Portekiz'de 25 yaş ve üzerindekiler liseyi bitirmiş"
  },
  "work-women-sau": {
-  "q": "Suudi Arabistan'ın çalışan nüfusundaki 100 kişiden kaçı kadın?",
-  "sentence": "Çalışan nüfus, işi olan ya da iş arayan herkesi sayar.",
+  "q": "Suudi Arabistan'ın iş gücündeki 100 kişiden kaçı kadın?",
+  "sentence": "İş gücü, işi olan ya da iş arayan herkesi kapsar.",
   "stamp": "Suudi Arabistan'da çalışanlar kadın"
  },
  "work-self-bra": {
@@ -1791,12 +1791,12 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "home-cooking-gha": {
   "q": "Gana'daki 100 kişiden kaçı gaz ya da elektrik gibi temiz yakıtla yemek pişiriyor?",
-  "sentence": "Diğer 65 kişi odun, odun kömürü ya da kömür gibi yakıtlarla pişiriyor.",
+  "sentence": "Diğer 65 kişi odun, odun kömürü ya da kömür gibi yakıtlarla yemek pişiriyor.",
   "stamp": "Gana'da temiz yakıtla yemek pişiriyor"
  },
  "people-parliament-chn": {
   "q": "Çin'deki 100 milletvekilinden kaçı kadın?",
-  "sentence": "Yani alt mecliste (tek meclis varsa o mecliste) her 100 sandalyenin yaklaşık 73'ünü erkekler tutuyor.",
+  "sentence": "Yani mecliste her 100 sandalyenin yaklaşık 73'ü erkeklerde.",
   "stamp": "Çin'de milletvekilleri kadın"
  },
  "work-managers-swe": {

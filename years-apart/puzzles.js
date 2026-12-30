@@ -233,7 +233,7 @@ window.TURNSOUT_DATA["years-apart"] = {
    ]
   },
   "dna": {
-   "t": "The double helix of DNA is published",
+   "t": "DNA's double helix is revealed",
    "y": "1953",
    "stamp": "The double helix",
    "src": [
@@ -713,9 +713,9 @@ window.TURNSOUT_DATA["years-apart"] = {
    ]
   },
   "railway": {
-   "t": "The first public passenger railway opens",
+   "t": "The first public steam railway opens",
    "y": "1825",
-   "stamp": "First railway",
+   "stamp": "Steam railway",
    "src": [
     {
      "name": "Wikipedia",
