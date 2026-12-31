@@ -41,7 +41,7 @@ test("3. from a game's page to its guide", async () => {
 });
 test("4. About: who makes this", async () => {
   const t = (await get(env(), "/about/")).text;
-  assert.match(t, /I'm Khayyam Rzazade/); assert.match(t, /<img src="\/a\/khayyam\.v1\.jpg" alt="Khayyam Rzazade"/); assert.match(t, /href="https:\/\/thekhayyam\.com"/);
-  assert.match(t, /Claude opens the game and writes them/); assert.match(t, /"@type":"Person","name":"Khayyam Rzazade"/);
-  assert.ok(fs.existsSync(new URL("../../../portal/a/khayyam.v1.jpg", import.meta.url)));
+  assert.match(t, /I'm Khayyam Rzazade/); assert.match(t, /<img src="\/a\/khayyam\.v2\.jpg" alt="Khayyam Rzazade"/); assert.match(t, /href="\/khayyam\/"/);
+  assert.match(t, /we open the game first, then we write/); assert.match(t, /"@type":"Person","@id":"[^"]+","name":"Khayyam Rzazade"/);
+  assert.ok(fs.existsSync(new URL("../../../portal/a/khayyam.v2.jpg", import.meta.url)));
 });

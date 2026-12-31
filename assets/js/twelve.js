@@ -238,7 +238,20 @@
       go.setAttribute("data-g", g.key); go.href = TO.chainHref(g);
       goB.textContent = T(g.done ? "site.see_again" : "site.play"); goN.textContent = g.name;
       pitch.textContent = g.done ? says(g, i) : g.pitch;
+      skipping(i);
     }
+    /* Skip beside Play (30 Dec 2026): only for the next game, once it was opened today and left (turnsout.js, "Leaving a game") */
+    var skip = document.createElement("button");
+    skip.type = "button"; skip.id = "today-skip"; skip.className = "hw-share"; skip.hidden = true; skip.textContent = T("intro.skip");
+    go.parentNode.insertBefore(skip, go.nextSibling);
+    function skipping(i) { var on = i >= 0 && i === next && !!TO.canSkip && TO.canSkip(list, list[i].id); skip.hidden = !on; act.classList.toggle("has-skip", on); }
+    skip.addEventListener("click", function () {
+      if (next < 0) return;
+      TO.skip(list[next].id); TO.count("skip/home/" + list[next].id);
+      list = TO.chain(); first = TO.chainNext(list); next = first ? list.indexOf(first) : -1;
+      S.marks(list, next); names(); if (S.live) S.wall.set(lights(list, next, -1), true);
+      S.choose(next); go.focus({ preventScroll: true });
+    });
     var S = new Stage({
       root: hw, stage: $("hw-stage"), slot: slot, chosen: chosen,
       shape: function (w, h, box) { return open_(w, h, box, slot, words, act, head); },
@@ -293,8 +306,8 @@
     if (mine && window.MutationObserver) new MutationObserver(function () { headline(true); }).observe(mine, { childList: true, attributes: true, attributeFilter: ["hidden"] });
     /* back from a game to this same page (the browser kept it): the box just played fills, the next one comes forward */
     function again() {
-      var now = TO.chain(), news = now.some(function (g, i) { return g.done !== list[i].done; });
-      if (!news) return;
+      var now = TO.chain(), news = now.some(function (g, i) { return g.done !== list[i].done || g.skip !== list[i].skip; });
+      if (!news) { list = now; skipping(S.sel); return; }
       list = now; first = TO.chainNext(list); next = first ? list.indexOf(first) : -1;
       S.marks(list, next); names(); finished(true); calm();
       if (S.live) { S.wall.set(lights(list, next, -1), true); if (all()) { S.choose(-1); S.wall.walkBack(); return; } }

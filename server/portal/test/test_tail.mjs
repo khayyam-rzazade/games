@@ -280,7 +280,7 @@ test("4. the wall: the claim, then the two numbers (games, languages), both live
   const big = seedGames("es", 1400, "words", "Big");
   for (let i = 0; i < big.length; i += 400) await importGames(e, big.slice(i, i + 400));
   const w1 = (await get(e, "/")).text;
-  assert.deepEqual(nums(w1), ["1,404", "games", "3", "languages"], "Spanish (1,400), Icelandic (3), Guarani (1); English grouping; Logicers' other five have none of the makers' here");
+  assert.deepEqual(nums(w1), [(1404 + (await one(e, "SELECT COUNT(*) AS n FROM games WHERE source = 'logicers' AND status = 'listed'")).n).toLocaleString("en-US"), "games", "3", "languages"], "Spanish (1,400), Icelandic (3), Guarani (1); English grouping; Logicers' other five have none of the makers' here");
   assert.ok(w1.includes(`href="/langs/"`), "a link to the race");
   assert.match(w1, /<h1 class="claim">One of the world&#39;s biggest lists of daily games<\/h1>\n<div class="wall-nums"/, "the claim, then the numbers");
   assert.match(flat(w1), /<p class="brand"><a class="brand-a" href="\/" aria-current="page"><span class="brand-play">Play<\/span> <span class="brand-lang">Logicers<\/span><\/a><\/p>/, "Play in its look, small in the head");
@@ -357,5 +357,5 @@ test("6. a language page shows its place beside \"by Logicers\": \"#2\", a link 
   assert.match((await get(e, "/es/words/")).text, /<span class="kind-n"><b class="kind-n-n">6<\/b><span class="kind-n-w">en total<\/span><\/span>/, "Spanish: the makers' 6, as its place counts them (Logicers' three word games aside, 8 Dec 2026)");
   /* one query for every language's place, kept as the page is */
   const db = fs.readFileSync(path.join(ROOT, "src", "db.js"), "utf8");
-  assert.match(db, /raceStmt\(env\),\n  \]\)\)\.map\(rowsOf\);/, "the race is one statement of the language page's one batch");
+  assert.match(db, /raceStmt\(env\), ownStmt\(env\),\n  \]\)\)\.map\(rowsOf\);/, "the race is one statement of the language page's one batch");
 });

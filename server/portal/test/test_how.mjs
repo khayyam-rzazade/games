@@ -62,7 +62,7 @@ test("3. the page: the text once under the buttons, in the description and the d
   setNow(T0 + 9 * DAY); await how(e, [{ slug: a, how: TEXT }]);
   const t = await page(a);
   assert.equal(t.split('<p class="game-how">').length, 2);
-  assert.ok(t.includes(`<p class="game-how">${TEXT.replace("&", "&amp;")}</p>\n<p class="game-at">`), "under the facts, above the address");
+  assert.ok(t.includes(`<p class="game-how">${TEXT.replace("&", "&amp;")}</p>\n<p class="by">`) && t.indexOf('class="by"') < t.indexOf('class="game-at"'), "under the facts, his name under it, above the address");
   assert.ok(t.indexOf('class="btn btn-play"') < t.indexOf("game-how"), "Play comes first");
   assert.ok(desc(t).startsWith(line) && desc(t).length > line.length && desc(t).length <= HOW.desc); assert.equal(vg(t).description, TEXT);
   assert.doesNotMatch(await page(b), /game-how/);

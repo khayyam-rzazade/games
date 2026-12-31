@@ -120,7 +120,7 @@
    data-cm-del, data-cms-more, data-of. Icon i-rate (a star) since chat Hooks. */
 import { LANGS, LANG, htmlLang, numTag, nameParts, pageName, byEndonym } from "./langs.js";
 import { WORDS, wordsOf, word, num, aroundN, withN, fill, OWN_WORDS, isEnglish, pluralTag } from "./words.js";
-import { KINDS, picUrl, lgLogo, NUM_DAYS, indexable, SEARCH_MIN, insideOf, RACE_MIN, isDaily, isStudio, frameSrc, studioMaker, rateOf, RATE_SHOW, rowApart } from "./db.js";
+import { KINDS, gamesTotal, picUrl, lgLogo, NUM_DAYS, indexable, SEARCH_MIN, insideOf, RACE_MIN, isDaily, isStudio, frameSrc, studioMaker, rateOf, RATE_SHOW, rowApart } from "./db.js";
 import { ring, dayAdd, utcDay, LOOKS, LOOK_DEFAULT, setLook, getLook } from "./util.js";
 import { lgEn, lgInside } from "./logicers.js";
 import { HUBS, PDL_CHECKED, PDL_CHECKED_TEXT } from "./playdle.js";
@@ -131,9 +131,10 @@ import { SHOT, shotUrl } from "./shots.js";
 import { descOf } from "./how.js";
 import { onGoogle, NO_GOOGLE } from "./google.js";
 import { guideOf } from "./guides.js";
+import { ME, personOf, personFull } from "./khayyam.js";
 
 /* the static files under /a/, with the start of their SHA-256 as a stamp (npm run stamp writes this line; a test checks it) */
-export const ASSET = { css: "/a/portal.css?v=886d0f0d19", js: "/a/portal.js?v=1405353181", admin: "/a/admin.js?v=45a9d4ecc1", icons: "/a/icons.svg?v=a78e021479", icon: "/a/icon.svg?v=adb3f8129b", maker: "/a/maker.js?v=4461855858", space: "/a/space.js?v=f712eb6dc1", spaceCss: "/a/space.css?v=303febdbe5", day: "/a/day.js?v=9ef5412101", intro: "/a/intro.js?v=b0f92122fa", introCss: "/a/intro.css?v=7c14d999f1", share: "/a/share.jpg?v=4b46e4f478", wall: "/a/wall.js?v=c05eb99692" };
+export const ASSET = { css: "/a/portal.css?v=2bc48d293a", js: "/a/portal.js?v=1405353181", admin: "/a/admin.js?v=45a9d4ecc1", icons: "/a/icons.svg?v=a78e021479", icon: "/a/icon.svg?v=adb3f8129b", maker: "/a/maker.js?v=4461855858", space: "/a/space.js?v=f712eb6dc1", spaceCss: "/a/space.css?v=303febdbe5", day: "/a/day.js?v=9ef5412101", intro: "/a/intro.js?v=b0f92122fa", introCss: "/a/intro.css?v=7c14d999f1", share: "/a/share.jpg?v=4b46e4f478", wall: "/a/wall.js?v=c05eb99692" };
 /* how many tiles a row shows before More (the rest is on the kind page) */
 export const ROW_MAX = 12;
 /* how many tiles a kind page shows before its More button (portal.js asks /api/<lang>/games for the rest): full lines at
@@ -393,9 +394,10 @@ ${addTop("en")}
 }
 /* the number of games on the wall (chat Inside, 27 Nov 2026), and since chat Tail (30 Nov 2026; claude/play-big-29nov.md, Decided 6)
    with the number of languages: "1,016 games in 51 languages", the sum of the wall's tiles and how many there are (the open
-   languages), in English, from 1 (a 0 is never written); not the number of players. On the wall, and as the race's heading. */
-export function wallLine(langs, tag, href) {
-  const L = (langs || []).filter((l) => (l.games || 0) > 0), total = L.reduce((n, l) => n + l.games, 0);
+   languages), in English, from 1 (a 0 is never written); not the number of players. On the wall, and as the race's heading. Since
+   30 Dec 2026 Logicers' own games are in the sum (own: db.js wallData, gamesTotal), as in the panel's Numbers. */
+export function wallLine(langs, tag, href, own) {
+  const L = (langs || []).filter((l) => (l.games || 0) > 0), total = gamesTotal(L, own);
   if (!total) return "";
   const t = tag || "p";
   const inner = `<b class="brand-n-n" data-games>${esc(num("en", total))}</b> <span class="brand-n-w" lang="en">${total === 1 ? "game" : "games"} in</span> <b class="brand-n-n" data-langs>${esc(num("en", L.length))}</b> <span class="brand-n-w" lang="en">${L.length === 1 ? "language" : "languages"}</span>`;
@@ -1114,7 +1116,7 @@ export const wallFill = (wall, more) => wall.concat(more.map(wallRow)).slice(0, 
 export function pageWall(d) {
   d = quiet(d);
   d = Object.assign({}, d, { lang: "en", wall: true, page: "wall" });
-  const langs = d.langs.map((x) => Object.assign({}, x, LANG.get(x.code))), L = langs.filter((l) => (l.games || 0) > 0), total = L.reduce((n, l) => n + l.games, 0);
+  const langs = d.langs.map((x) => Object.assign({}, x, LANG.get(x.code))), L = langs.filter((l) => (l.games || 0) > 0), total = gamesTotal(L, d.own);
   const claim = claimOf(L.length), t = d.card, l = t && LANG.get(t.code);
   const body = `<section class="stage stage-home lit on-night" id="stage">
 <canvas class="stage-c" aria-hidden="true"></canvas>
@@ -1349,7 +1351,7 @@ ${inside ? `<button class="game-star game-sp" type="button" data-sp-add="${esc(g
 <div class="game-more ${ring(g.id)}" data-game="${esc(g.id)}" data-kind="${esc(g.kind)}">
 ${shot ? `<a class="game-shot" href="${esc(inside || g.url)}"${out} data-hit tabindex="-1" aria-hidden="true"><img src="${esc(shot)}" alt="" width="${SHOT.w}" height="${SHOT.h}" decoding="async"><span class="game-shot-go">${icon(inside ? "i-play" : "i-out")}</span></a>\n` : "" /* the game's picture, 16:10, a tap is Play (chat Passport, P4) */}${isDaily(g) ? "" : `<p class="game-any"${enOf(L, "anytime")}>${T(L, "anytime")}</p>\n`}<p class="game-nums"${d.today || d.all ? "" : " hidden"}>${numBlock(L, "today_n", d.today, "today")} ${numBlock(L, "total_n", d.all, "all")}</p>
 ${gameFacts(L, g)}
-${g.how ? `<p class="game-how">${esc(g.how)}</p>\n` : "" /* how it plays, in a few sentences (how.js) */}${guide ? `<p class="game-guide"><a class="btn game-guide-a" href="/en/guide/${guide.id}/">${esc(guide.link)}</a></p>\n` : "" /* the guide that has this game (guides.js) */}<p class="game-at"><a class="game-site" href="${esc(g.url)}" target="_blank" rel="noopener" data-hit>${icon("i-globe")}<span class="game-site-t" dir="ltr">${esc(siteText(g.url))}</span></a></p>
+${g.how ? `<p class="game-how">${esc(g.how)}</p>\n${byline()}\n` : "" /* how it plays, in a few sentences (how.js) */}${guide ? `<p class="game-guide"><a class="btn game-guide-a" href="/en/guide/${guide.id}/">${esc(guide.link)}</a></p>\n` : "" /* the guide that has this game (guides.js) */}<p class="game-at"><a class="game-site" href="${esc(g.url)}" target="_blank" rel="noopener" data-hit>${icon("i-globe")}<span class="game-site-t" dir="ltr">${esc(siteText(g.url))}</span></a></p>
 </div>
 ${chartCard(d)}
 ${rateCard(d)}
@@ -1670,9 +1672,9 @@ export function pageAbout(d) {
 ${local}<h1 class="about-h">About Play Logicers</h1>
 ${p("Play Logicers is a shelf of the world's daily games, one page for each language. Each page shows the daily games that exist in that language, sorted by kind: words, numbers, maps, knowledge, music, screen, sport and other, and with them games of the same kind to play any time. Logicers' own games are in the first row. Games that can be played here come first, and a maker's site allows it by letting play.logicers.com show it in a frame. Play Logicers is part of Logicers.")}
 ${h("Who makes this")}
-<figure class="about-me"><img src="/a/khayyam.v1.jpg" alt="Khayyam Rzazade" width="96" height="96" loading="lazy" decoding="async"><figcaption class="about-p">Hi, I'm Khayyam Rzazade. I'm a scientist, the kind who studies politics. I make Logicers and Play Logicers on my own, and Claude, an AI, helps me. <a class="about-a" href="https://thekhayyam.com" target="_blank" rel="noopener">More about me</a></figcaption></figure>
+<figure class="about-me"><img src="${ME.small}" alt="${ME.name}" width="96" height="96" loading="lazy" decoding="async"><figcaption class="about-p">Hi, I'm Khayyam Rzazade. I'm a scientist, the kind who studies politics. I make Logicers and Play Logicers on my own. <a class="about-a" href="/khayyam/">More about me</a></figcaption></figure>
 ${h("How games get here")}
-${p("Anyone can add a game with its link. A machine looks at the page first. Every week, Claude (an AI made by Anthropic) opens the new games, plays a little and decides: on the list, not on the list, or left for Khayyam, who makes Logicers. " + RULE + " A game without a new puzzle each day says \u201cPlay any time\u201d on its page. The words under a game are ours, never copied from its site: Claude opens the game and writes them. Part of the starting list comes from Wordles of the World, which is in the public domain (CC0).")}
+${p("Anyone can add a game with its link. A machine looks at the page first. Then we open the new games, play a little and decide: on the list or not. " + RULE + " A game without a new puzzle each day says \u201cPlay any time\u201d on its page. The words under a game are ours, never copied from its site: we open the game first, then we write. Part of the starting list comes from Wordles of the World, which is in the public domain (CC0).")}
 ${h("What the numbers count")}
 ${p((d.nums === false ? "We count how many people go to play each game from Play Logicers and how many people open each page. The numbers are not shown yet; the maker of a game can see its own." : "Each game shows how many people went to play it from Play Logicers today and in all, and each page shows how many people opened it today.") + " A day is the world's day, from midnight to midnight UTC. Each device counts once a day for each game and each page.")}
 ${h("What we keep")}
@@ -1701,7 +1703,45 @@ ${footer(d)}
 ${sheetAdd(d)}`;
   return doc({ lang: "en", cls: "pl-about", title: "About · Play Logicers", canonical: d.site + "/about/",
     desc: "Who makes Play Logicers, how games get on it, what the numbers count and what it keeps.", body, data: pageData(d),
-    jsonld: graph([{ "@type": "Person", name: "Khayyam Rzazade", jobTitle: "Political scientist", url: "https://thekhayyam.com", image: d.site + "/a/khayyam.v1.jpg" }]) });
+    jsonld: graph([personOf(d.site)]) });
+}
+
+/* his name and small photo under a text or a guide (30 Dec 2026); a name needs no translation, so it is the same on every language's page */
+const byline = () => `<p class="by"><a class="by-a" href="/khayyam/" dir="ltr"><img src="${ME.small}" alt="" width="28" height="28" loading="lazy" decoding="async"><span>${esc(ME.name)}</span></a></p>`;
+
+/* Khayyam's own page "/khayyam/" (30 Dec 2026; khayyam.js has every word) */
+export function pageKhayyam(d) {
+  d = quiet(d);
+  d = Object.assign({}, d, { page: "khayyam", wall: true, lang: "en" });
+  const to = (url) => ` href="${esc(url)}"${/^https:\/\/(?!logicers\.com)/.test(url) ? ' target="_blank" rel="noopener"' : ""}`;
+  const item = (x) => `<li>${x.b ? `<h3 class="kh-b">${x.url ? `<a class="kh-a"${to(x.url)}>${esc(x.b)}</a>` : esc(x.b)}</h3>` : ""}<p class="kh-t">${esc(x.t)}</p></li>`;
+  const body = `${headerSub(d)}
+<main class="main main-kh">
+<article class="kh">
+<header class="kh-top">
+<img class="kh-pic" src="${ME.photo}" alt="${ME.name}" width="720" height="900" decoding="async" fetchpriority="high">
+<div class="kh-who">
+<p class="kh-role">${esc(ME.role)}</p>
+<h1 class="kh-h">${esc(ME.name)}</h1>
+<p class="kh-lede">${esc(ME.lede)}</p>
+<ul class="kh-links" role="list">
+${ME.links.map(([t, u]) => `<li><a class="btn"${to(u)}>${esc(t)}</a></li>`).join("\n")}
+</ul>
+</div>
+</header>
+${ME.rows.map((r) => `<section class="kh-row"><h2 class="kh-l">${esc(r.h)}</h2><ul class="kh-ul" role="list">
+${r.items.map(item).join("\n")}
+</ul></section>`).join("\n")}
+<section class="kh-row"><h2 class="kh-l">Made by me</h2><ul class="kh-ul" role="list">
+${ME.made.map(([b, url, t]) => item({ b, url, t })).join("\n")}
+</ul></section>
+</article>
+</main>
+${footer(d)}
+${sheetAdd(d)}`;
+  return doc({ lang: "en", cls: "pl-kh", title: ME.name + ", " + ME.role.toLowerCase() + " · Play Logicers", canonical: d.site + "/khayyam/", desc: ME.desc, body, data: pageData(d),
+    jsonld: graph([{ "@type": "ProfilePage", url: d.site + "/khayyam/", mainEntity: { "@id": ME.id } }, personFull(d.site),
+      breadcrumb([{ name: "Play Logicers", url: d.site + "/" }, { name: ME.name }])]) });
 }
 /* ---- a guide (30 Dec 2026; src/guides.js): the games of one kind compared, a short line each, on Play's own cards ---- */
 export function pageGuide(d) {
@@ -1726,14 +1766,15 @@ ${x.rows.map(item).join("\n")}
 <p class="pdl-meta">Looked at on <time datetime="${G.day}">${esc(G.dayText)}</time></p>
 </header>
 ${list}
-<p class="pdl-foot">Claude, an AI, opened the games and wrote this for us. <a class="about-a" href="/about/">Who we are</a>. Something wrong? Write to <span class="mail" dir="ltr">${esc(CONTACT)}</span>.</p>
+${byline()}
+<p class="pdl-foot">Something wrong? Write to <span class="mail" dir="ltr">${esc(CONTACT)}</span>.</p>
 </main>
 ${footer(d)}
 ${sheetAdd(d)}`;
   const url = `${d.site}/en/guide/${G.id}/`;
   return doc({ lang: "en", cls: "pl-pdl pl-gd", title: G.title + " · Play English", canonical: url, desc: G.desc, body, data: pageData(d),
     jsonld: graph([itemList(G.name, rows.map((g) => ({ url: `${d.site}/en/g/${g.slug}/`, name: g.name }))),
-      { "@type": "Article", headline: G.title, datePublished: G.day, dateModified: G.day, mainEntityOfPage: url, author: { "@type": "Organization", name: "Logicers", url: "https://logicers.com/" } },
+      { "@type": "Article", headline: G.title, datePublished: G.day, dateModified: G.day, mainEntityOfPage: url, author: personOf(d.site), publisher: { "@type": "Organization", name: "Logicers", url: "https://logicers.com/" } },
       breadcrumb([{ name: "Play Logicers", url: d.site + "/" }, { name: pageName("en"), url: d.site + "/en/" }, { name: G.name }])]) });
 }
 
@@ -1800,7 +1841,7 @@ export function pageRace(d) {
   const coin = raceCoin;
   const body = `${headerSub(d)}
 <main class="main main-race">
-${wallLine(d.langs, "h1").replace('class="brand-n"', 'class="brand-n race-h"')}<ol class="race" role="list">
+${wallLine(d.langs, "h1", null, d.own).replace('class="brand-n"', 'class="brand-n race-h"')}<ol class="race" role="list">
 ${d.race.map(coin).join("\n")}
 </ol>
 </main>

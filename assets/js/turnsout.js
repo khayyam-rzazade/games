@@ -1044,7 +1044,7 @@
   /* the versions of the files this script asks for by itself: r/site-workshop/stamp.py writes them, never by hand */
   var FILES = {
     "assets/js/wall.js": "649c23b04e",
-    "assets/js/twelve.js": "fe26c9de0c",
+    "assets/js/twelve.js": "5aea0f07b5",
     "assets/js/points.js": "e398b6306e",
     "assets/js/world.js": "0234cc52d6",
     "assets/js/said.js": "5d6cde48e4"
@@ -1070,22 +1070,42 @@
   }
   function chain() {
     return GAMES.map(function (G) {
-      return { id: G.id, key: G.key, name: G.name, pitch: G.pitch, href: G.href, word: false, done: playedToday(G) };
+      return { id: G.id, key: G.key, name: G.name, pitch: G.pitch, href: G.href, word: false, done: playedToday(G), skip: skips(G.id) };
     }).concat(WORDS.map(function (w) {
-      return { id: w.id, key: w.key, name: T("game." + w.key + ".name") || w.name, pitch: T("game." + w.key + ".pitch"), href: w.href, word: true, done: wordDone(w), mins: w.mins };
+      return { id: w.id, key: w.key, name: T("game." + w.key + ".name") || w.name, pitch: T("game." + w.key + ".pitch"), href: w.href, word: true, done: wordDone(w), mins: w.mins, skip: skips(w.id) };
     }));
   }
   /* The first of the twelve not played yet; `not` = the id of a game that is not to be it. While nothing is played it is the wall's first. Once one is, the quick games come
      first (29 Dec 2026): most people arrive at 100 of Us from a list of games, and with a long game after it 49 in 100 went on, before the new games 79. */
   var AFTER = ["hundred", "club", "cousin", "call", "owls", "else", "apart", "paint", "local"];
   function chainNext(list, not) {
-    var left = list.filter(function (g) { return !g.done && g.id !== not; });
+    var all = list.filter(function (g) { return !g.done && g.id !== not; }), left = all.filter(function (g) { return !g.skip; });
+    if (!left.length) return all.sort(function (a, b) { return a.skip - b.skip; })[0] || null;          // what was skipped comes once more, after all the others
     if (!not && left.length === list.length) return list[0];
     for (var i = 0; i < AFTER.length; i++) for (var j = 0; j < left.length; j++) if (left[j].key === AFTER[i]) return left[j];
     return left[0] || null;
   }
+  /* ---- skipping a game (30 Dec 2026, Khayyam: "sometimes i feel like i do not want to play a certain game, but without this it doesn't let me go to the next one").
+     Kept for the day only, on this device: o = the games opened today, s = the ones skipped, in that order. A skipped game is not played: its box stays dark and it can be
+     played any time; it only stops being the next one until all the others are played. ---- */
+  var SKIP = "lg.skip", skipDay = null;
+  function skipRead() {
+    var d = new Date().toDateString(), v = null;
+    try { v = obj(JSON.parse(window.localStorage.getItem(SKIP) || "null")); } catch (e) { v = skipDay; }
+    return v && v.d === d && Array.isArray(v.o) && Array.isArray(v.s) ? v : { d: d, o: [], s: [] };
+  }
+  function skipWrite(v) { skipDay = v; try { window.localStorage.setItem(SKIP, JSON.stringify(v)); } catch (e) { /* for this page only */ } }
+  function skips(id) { return skipRead().s.indexOf(id) + 1; }             // 0: not skipped; else its place among the skipped
+  function skipGame(id) { var v = skipRead(); v.s = v.s.filter(function (x) { return x !== id; }).concat(id); skipWrite(v); }
+  function opened(id) { var v = skipRead(); if (v.o.indexOf(id) < 0) { v.o.push(id); skipWrite(v); } }
+  /* the game to play in place of this one, or null: one that is neither played nor skipped */
+  function skipTo(list, id) { var n = chainNext(list, id); return n && !n.skip ? n : null; }
+  /* on the home: a game that was opened today and left can be skipped there too */
+  function canSkip(list, id) { return skipRead().o.indexOf(id) >= 0 && list.some(function (g) { return g.id === id && !g.done && !g.skip; }) && !!skipTo(list, id); }
+
   /* how long a game takes, as the button says it: a promise, so change it with the game (29 Dec 2026: until then it said 15 seconds for all) */
   var TAKES = { cousin: "fin.about_15s", hundred: "fin.about_30s", club: "fin.about_30s", call: "fin.about_30s", owls: "site.one_min", apart: "site.one_min", "else": "site.two_min", paint: "site.two_min", local: "site.two_min" };
+  function takes(g) { return T(g.word ? (g.mins === 2 ? "site.two_min" : "site.one_min") : TAKES[g.key] || "site.one_min"); }
   function placeOf(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return i; return -1; }
   var before = null, fell = {};                       // what was played already when this page opened; the boxes that fell on this page
   function noteBefore() { try { before = {}; chain().forEach(function (g) { before[g.id] = g.done; }); } catch (e) { before = {}; } dayMark(); }
@@ -1172,7 +1192,7 @@
     a.setAttribute("data-g", next.key);
     a.insertAdjacentHTML("beforeend", PLAY);
     t.appendChild(el("span", "", label || T("end.next_game")));
-    t.appendChild(el("small", "", T(next.word ? (next.mins === 2 ? "site.two_min" : "site.one_min") : TAKES[next.key] || "site.one_min")));
+    t.appendChild(el("small", "", takes(next)));
     a.appendChild(t);
     a.addEventListener("click", function () { count_("onward-sheet/" + (next.word ? "word-" : "") + next.id); });
     return a;
@@ -3024,6 +3044,50 @@
   }
   noteBefore();                                      // what was played already when this page opened
 
+  /* ------------------------------------------------------------------
+     Leaving a game that is not finished (30 Dec 2026, Khayyam: "this should show when someone tries to leave the game as 'you want to leave the game or skip this and play the
+     next one?' this will keep them in the game"). A tap on Logicers, at the top of today's game, asks: Next game, Keep playing or Leave. Nothing is asked when the game is
+     finished, on another day's game, inside someone else's page, or when no other game is left.
+     The browser's Back button is left alone, always: Google counts a page that changes it as spam since 15 June 2026 ("back button hijacking"). Who goes back finds
+     Skip beside Play on the home page (twelve.js).
+     ------------------------------------------------------------------ */
+  function leaving() {
+    var key = document.body && document.body.getAttribute("data-g"), me = null, mark = document.querySelector(".bar a.wordmark"), q = new URLSearchParams(window.location.search), box = null;
+    if (EMBED || !mark || !key) return;
+    chain().forEach(function (g) { if (g.key === key) me = g; });
+    if (!me) return;
+    var G = GAMES.filter(function (x) { return x.id === me.id; })[0];
+    if (q.has("p") || (q.has("d") && !(G && Number(q.get("d")) === todayOf(G)))) return;                 // yesterday's game, a friend's older link
+    if (!me.done) opened(me.id);
+    mark.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var list = chain(), next = list.some(function (g) { return g.id === me.id && g.done; }) ? null : skipTo(list, me.id);
+      if (!next) return;
+      e.preventDefault();
+      var up = false, show = function () { if (up) return; up = true; ask_(next); };
+      /* a word game is played in a language of its own: the question speaks it too */
+      if (me.word && LG && LG.speak && LG.lang !== embedLang()) { LG.speak(embedLang()).then(show, show); window.setTimeout(show, 1200); } else show();
+    });
+    function ask_(next) {
+      if (box) { closeDialog(box); box.remove(); }
+      box = el("dialog", "leave"); box.id = "dlg-leave"; box.setAttribute("aria-labelledby", "leave-title");
+      var sheet = el("div", "sheet"), h = el("h2", "", T("leave.h")), go = el("a", "hw-go"), row = el("div", "leave-row"), stay = el("button", "hw-share", T("leave.stay")), out = el("a", "hw-share", T("leave.go"));
+      h.id = "leave-title";
+      go.href = chainHref(next); go.setAttribute("data-g", next.key);
+      go.insertAdjacentHTML("beforeend", PLAY);
+      var words = el("span", "fin-next-words"); words.appendChild(el("b", "", T("end.next_game"))); words.appendChild(el("small", "", takes(next))); go.appendChild(words);
+      go.addEventListener("click", function () { skipGame(me.id); count_("skip/" + me.id); });
+      stay.type = "button"; stay.addEventListener("click", function () { count_("leave/stay"); closeDialog(box); });
+      out.href = mark.href; out.addEventListener("click", function () { count_("leave/" + me.id); });
+      row.appendChild(stay); row.appendChild(out);
+      sheet.appendChild(h); sheet.appendChild(go); sheet.appendChild(row); box.appendChild(sheet);
+      box.addEventListener("click", function (e) { if (e.target === box) closeDialog(box); });
+      document.body.appendChild(box);
+      openDialog(box);
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", leaving); else leaving();
+
   window.TurnsOut = {
     relabel: relabel,
     game: game,
@@ -3058,6 +3122,8 @@
     chain: chain,                      // the twelve games of the day in their order, with what is played (23 Dec 2026)
     chainNext: chainNext,
     chainHref: chainHref,
+    skip: skipGame,                    // skipping a game for today (30 Dec 2026)
+    canSkip: canSkip,
     dayMark: dayMark,
     strip: dayStrip,                   // the calm strip of a day whose nine daily games are played
     allDay: { head: allHead, clock: allClock, play: playMore, share: shareButton, number: myNumber },

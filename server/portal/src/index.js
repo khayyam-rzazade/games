@@ -10,6 +10,7 @@
      /<lang>/<topic>/       one topic in that language (chat Topics, 6 Dec 2026; topics.js: English only; fewer than TOPIC_MIN
                             listed games: 404), paged as the kinds
      /<lang>/g/<slug>/      one game (a hidden, dead or rejected one: 410)
+     /khayyam/              Khayyam's own page (khayyam.js)
      /about/                About (English; ?l=<code> adds one line in that language)
      /admin/                the queue (English, never indexed, never cached)
      /claim/?g=<id>         claim a game with a line on its page (the game's language, never indexed, never cached; chat J,
@@ -44,13 +45,13 @@ import { PDL_CHECKED } from "./playdle.js";
 import { rate, comment, commentReport, commentDelete, commentsApi } from "./stars.js";
 import { time } from "./back.js";
 import { result, chartOf } from "./results.js";
-import { ensure, one, all, openSet, langData, wallData, wallMore, raceData, gameBySlug, gameById, gameData, gameNumbers, makerData, indexable, insideOf, railData, KINDS } from "./db.js";
+import { ensure, one, all, openSet, langData, wallData, gamesTotal, wallMore, raceData, gameBySlug, gameById, gameData, gameNumbers, makerData, indexable, insideOf, railData, KINDS } from "./db.js";
 import { originOf } from "./check.js";
 import { LANG, isLang, CODES } from "./langs.js";
 import { FULL, bestLang } from "./words.js";
 import { lgRowLang, lgShown, lgOfKind, lgForGame, lgEn, EN_LINE, LG_HOME, LG_GAMES } from "./logicers.js";
 import { todayOf, todayJson, wallFill, WALL_MIN, RACE_TOP } from "./pages.js";
-import { pageWall, pageRace, pageLang, pageKind, pageTopic, pageGame, pageInside, cspInside, setLook, pageAbout, pageGuide, pagePlaydle, pageNotFound, pageAdmin, pageClaim, pageClaimLink, pageMaker, pageMakerPublic, CSP, CSP_PUBLIC, CSP_ADMIN, ASSET, BRIDGE, cspPlay, KIND_MAX } from "./pages.js";
+import { pageWall, pageRace, pageLang, pageKind, pageTopic, pageGame, pageInside, cspInside, setLook, pageAbout, pageKhayyam, pageGuide, pagePlaydle, pageNotFound, pageAdmin, pageClaim, pageClaimLink, pageMaker, pageMakerPublic, CSP, CSP_PUBLIC, CSP_ADMIN, ASSET, BRIDGE, cspPlay, KIND_MAX } from "./pages.js";
 import { claimCode, claimCheck, claimToken, makerGet, makerEdit, makerPicApi, tokenGame } from "./claim.js";
 import { servePic, PIC_BODY } from "./pics.js";
 import { serveShot, SHOT_FILE } from "./shots.js";
@@ -263,7 +264,7 @@ async function page(req, env, ctx, url) {
   const ink = indexNowKey(env);                                              // IndexNow's key, public by design (indexnow.js)
   if (ink && path === "/" + ink + ".txt") return text(ink, "text/plain; charset=utf-8", "public, max-age=86400");
   if (path === "/sitemap.xml") return text(await sitemapIndex(env, site), "application/xml; charset=utf-8", "public, max-age=3600");
-  if (path === "/sitemap-root.xml") return text(urlset([{ loc: site + "/" }, { loc: site + "/langs/" }, { loc: site + "/about/" }, { loc: site + "/playdle/", lastmod: PDL_CHECKED }]), "application/xml; charset=utf-8", "public, max-age=3600");
+  if (path === "/sitemap-root.xml") return text(urlset([{ loc: site + "/" }, { loc: site + "/langs/" }, { loc: site + "/about/" }, { loc: site + "/khayyam/" }, { loc: site + "/playdle/", lastmod: PDL_CHECKED }]), "application/xml; charset=utf-8", "public, max-age=3600");
   if (segs[0] === "admin" && segs.length === 1) return html(pageAdmin({ site }), 200, { noindex: true, cache: "no-store", csp: CSP_ADMIN });
   /* the claim and the maker's form (chat J): personal, so never kept by the edge and never indexed. In the game's language
      (chat N, 22 Nov 2026); the form, and a claim link that works no more, in ?l= (one of the languages with words) or the
@@ -316,7 +317,7 @@ async function page(req, env, ctx, url) {
       const top = race.slice(0, RACE_TOP).map((r) => r.code), codes = [...new Set((open.has("en") ? ["en"] : []).concat(top))];
       const first = codes[0], at3 = Object.fromEntries(await Promise.all(codes.map(async (c) => [c, c === first ? await todayFor(env, c) : todayOf(await dayPageData(env, c))])));
       const tops = Object.fromEntries(top.map((c) => [c, at3[c].gotd]));
-      return pub(pageWall({ site, nums, race, tops, langs: w.langs.filter((l) => LANG.has(l.code)), today: w.today, lgHome: "https://logicers.com/", card: at3[first] || null }));
+      return pub(pageWall({ site, nums, race, tops, langs: w.langs.filter((l) => LANG.has(l.code)), own: w.own, today: w.today, lgHome: "https://logicers.com/", card: at3[first] || null }));
     }
     if (segs[0] === "m" && segs.length === 2) {                             // a maker's page (chat J, plan 2.20)
       const d = await makerData(env, segs[1], url.searchParams.get("l"), open);
@@ -325,13 +326,14 @@ async function page(req, env, ctx, url) {
     }
     if (segs[0] === "langs" && segs.length === 1) {                         // the language race (chat Tail, 30 Nov 2026)
       const [w, race] = await Promise.all([wallData(env), raceData(env)]);
-      return pub(pageRace({ site, nums, race, langs: w.langs.filter((l) => LANG.has(l.code)), lgHome: "https://logicers.com/" }));
+      return pub(pageRace({ site, nums, race, langs: w.langs.filter((l) => LANG.has(l.code)), own: w.own, lgHome: "https://logicers.com/" }));
     }
     if (segs[0] === "playdle" && segs.length === 1) {                       // Playdle, the directory of directories (29 Nov 2026)
       const w = await wallData(env);                                         // our own row's numbers, as the wall counts them (8 Dec 2026)
       const L = w.langs.filter((l) => LANG.has(l.code) && (l.games || 0) > 0);
-      return pub(pagePlaydle({ site, nums, lgHome: "https://logicers.com/", own: { games: L.reduce((n, l) => n + l.games, 0), langs: L.length } }));
+      return pub(pagePlaydle({ site, nums, lgHome: "https://logicers.com/", own: { games: gamesTotal(L, w.own), langs: L.length } }));
     }
+    if (segs[0] === "khayyam" && segs.length === 1) return pub(pageKhayyam({ site, nums, lgHome: "https://logicers.com/" }));   // his own page (30 Dec 2026)
     if (segs[0] === "about" && segs.length === 1) {
       const l = url.searchParams.get("l");
       return pub(pageAbout({ site, nums, local: isLang(l) && open.has(l) ? l : null, lgHome: "https://logicers.com/" }));

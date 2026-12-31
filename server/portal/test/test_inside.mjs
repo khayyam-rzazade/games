@@ -381,22 +381,22 @@ test("5. the number of games on the wall: the sum of the languages' games, in En
   const num = (t) => { const m = /<div class="wall-nums" id="brand-n"><p class="wall-num"><b class="wall-num-n" data-games>([^<]*)<\/b><span class="wall-num-w">games?<\/span><\/p><span class="wall-sep" aria-hidden="true"><\/span><p class="wall-num"><b class="wall-num-n" data-langs>([^<]*)<\/b><span class="wall-num-w">languages?<\/span><\/p><\/div>/.exec(t); return m ? m[1] : null; };
   const langs = (t) => (/<b class="wall-num-n" data-langs>([^<]*)<\/b>/.exec(t) || [])[1];
   const w0 = (await get(e, "/")).text;
-  /* 8 Dec 2026: the wall counts the makers' games, as the race and each language's place do (Logicers' own rows aside), so a wall
-     with Logicers' own games alone has no numbers (never a 0) */
-  assert.equal(num(w0), null, "from 1, never a 0: Logicers' own games are not counted");
+  /* a wall with Logicers' own games alone has no numbers; once the makers have one, Logicers' own are in the total too (30 Dec 2026) */
+  assert.equal(num(w0), null, "from 1, never a 0: not with Logicers' own games alone");
+  const own = (await one(e, "SELECT COUNT(*) AS n FROM games WHERE source = 'logicers' AND status = 'listed'")).n; assert.ok(own > 0);
   await importGames(e, seedGames("es", 3).concat(seedGames("fr", 2), seedGames("pl", 1)));
   const w1 = (await get(e, "/")).text;
-  assert.equal(num(w1), "6", "live: the six new games");
+  assert.equal(num(w1), String(6 + own), "live: the six new games, and Logicers' own");
   assert.equal(langs(w1), "3", "in three languages");
   assert.ok(w1.indexOf('<h1 class="claim">') < w1.indexOf('class="wall-nums"'), "under the claim");
   const bigGames = seedGames("es", 1400, "words", "Big");                                 // the English grouping of a thousand
   for (let i = 0; i < bigGames.length; i += 400) await importGames(e, bigGames.slice(i, i + 400));
   const w2 = (await get(e, "/")).text;
-  assert.equal(num(w2), (1406).toLocaleString("en-US"));
+  assert.equal(num(w2), (1406 + own).toLocaleString("en-US"));
   /* hidden numbers hide players, not games */
   const quiet = env({ SHOW_NUMBERS: "0" });
   quiet.DB = e.DB;
-  assert.equal(num((await get(quiet, "/")).text), (1406).toLocaleString("en-US"), "games are not players");
+  assert.equal(num((await get(quiet, "/")).text), (1406 + own).toLocaleString("en-US"), "games are not players");
   assert.equal(num((await get(e, "/es/")).text), null, "only on the wall");
 });
 

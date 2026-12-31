@@ -120,7 +120,9 @@ test("2. one count: the wall's race and numbers count the makers' games as /lang
     assert.equal(tiles[c][0], raceN[c], c + ": the wall and the race agree");
     assert.equal(api[c], raceN[c], c + ": and /api/langs");
   }
-  assert.match(wall, /<b class="wall-num-n" data-games>20<\/b><span class="wall-num-w">games<\/span><\/p><span class="wall-sep" aria-hidden="true"><\/span><p class="wall-num"><b class="wall-num-n" data-langs>3<\/b>/, "the numbers: 20 games, 3 languages");
+  const own = (await one(e, "SELECT COUNT(*) AS n FROM games WHERE source = 'logicers' AND status = 'listed'")).n, n20 = /<b class="wall-num-n" data-games>([\d,]+)<\/b>/.exec(wall)[1];
+  assert.equal(n20, String(20 + own), "the makers' 20 games and Logicers' own (30 Dec 2026)");
+  assert.match(wall, /<b class="wall-num-n" data-games>[\d,]+<\/b><span class="wall-num-w">games<\/span><\/p><span class="wall-sep" aria-hidden="true"><\/span><p class="wall-num"><b class="wall-num-n" data-langs>3<\/b>/, "the numbers: the games, 3 languages");
   /* nobody played today: the plays of 7 days, then the games decide (db.js raceRank) */
   const order = [...wall.split('class="race race-top"')[1].matchAll(/data-lang="([a-z-]+)"/g)].map((m) => m[1]);
   assert.deepEqual(order.slice(0, 3), ["es", "fr", "is"], "with no plays, the most games first");
@@ -141,7 +143,7 @@ test("3. Playdle: our own row says what the wall says today (games and languages
   const e = await fresh(seedGames("es", 4).concat(seedGames("fr", 2), seedGames("is", 1)));
   const t = (await get(e, "/playdle/")).text;
   const ours = /<li class="pdl-item pdl-ours" id="play-logicers">([\s\S]*?)<\/li>\n(?=<li class="pdl-item|<\/ol>)/.exec(t)[1];
-  assert.match(ours, /<p class="pdl-n"><b>7<\/b> <span>games in 3 languages<\/span><\/p>/);
+  assert.match(ours, new RegExp(`<p class="pdl-n"><b>${7 + (await one(e, "SELECT COUNT(*) AS n FROM games WHERE source = 'logicers' AND status = 'listed'")).n}</b> <span>games in 3 languages</span></p>`));
   assert.match(ours, /a page for each of 3 languages, written in that language\./);
   assert.match(ours, /<li>3 languages<\/li>/);
   assert.ok(!/51 languages|1,028/.test(ours), "not the numbers of 29 November");

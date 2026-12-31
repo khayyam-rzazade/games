@@ -120,6 +120,9 @@ If it stops half-way, the same command again goes on: what is already there is n
 - **Guides (30 Dec 2026):** `/en/guide/<id>/` compares games of one kind in a few short lines (`src/guides.js`, `pages.js pageGuide`); only
   games listed today show; each of them links to it from its page; it is in the English sitemap. To add one: an entry in `GUIDES`. Open each
   game first, and write short, plain lines. Tests: `test/test_guides.mjs`.
+- **Khayyam's page (30 Dec 2026):** `/khayyam/` (`src/khayyam.js`, `pages.js pageKhayyam`): photo, who he is, his work. A game page with
+  a text and each guide carry his name and small photo with a link to it (`byline()`). No page of Play names an AI helper; his name
+  stands there with his yes. No text says that he played each game himself. Tests: `test/test_khayyam.mjs`.
 - **IndexNow:** `vars.INDEXNOW_KEY` in `wrangler.jsonc` (public by design; the Worker answers it at `/<key>.txt`). Every night
   (`cron.js`, after the link check) one message tells Bing, Yandex, Seznam, Naver and the other IndexNow engines what is new,
   changed or gone since the last message they took: the first night every page, then the games listed, claimed or gone, with

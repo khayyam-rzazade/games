@@ -45,34 +45,34 @@ const WORD_NAMES = { altitude: "Altitude", lookalike: "Lookalike", passport: "Pa
    reads them from the homes. */
 export const LG_LINES = {
   en: {
-    owls: "Some windows are lit. Remember who is awake.", hundred: "Of 100 people in the world, how many…?", call: "A real moment from history. What did they do?",
+    owls: "Some windows are lit. Remember who is awake.", hundred: "Of 100 people in the world, how many…?", call: "A real moment from history. What did the leader do?",
     cousin: "Which one is the closest relative?", club: "Work out the secret rule. Who gets in?", apart: "Five events on one line. When was each one?",
     else: "Give a right answer that few people would say.", local: "Say what people there would say first.", paint: "Four colours. Neighbours never match.",
     altitude: "A word a letter longer each time. How high can you get?", lookalike: "Same look, different meaning. Spot the trap.", passport: "Where did today's word come from?" },
   it: {
     owls: "Alcune finestre sono accese. Ricorda chi è sveglio.", hundred: "Su 100 persone nel mondo, quante…?",
-    call: "Un momento vero della storia. Cosa hanno fatto?", cousin: "Chi è il parente più stretto?", club: "Scopri la regola segreta. Chi entra?",
+    call: "Un momento vero della storia. Cosa ha fatto il leader?", cousin: "Chi è il parente più stretto?", club: "Scopri la regola segreta. Chi entra?",
     apart: "Cinque eventi su una linea. Quando è successo ognuno?", else: "Dai una risposta giusta che pochi direbbero.", local: "Di’ la prima cosa che direbbero lì.",
     paint: "Quattro colori. I vicini non sono mai uguali.", altitude: "Una parola con una lettera in più ogni volta. Fin dove arrivi?",
     lookalike: "Si somigliano, ma vogliono dire altro. Evita la trappola.", passport: "Da dove viene la parola di oggi?" },
   tr: {
     owls: "Bazı pencerelerde ışık var. Kim uyanık, aklında tut.", hundred: "Dünyadaki 100 kişiden kaçı…?",
-    call: "Tarihten gerçek bir an. Gerçekte ne yaptılar?", cousin: "Hangisi en yakın akraba?", club: "Gizli kuralı bul. Kim içeri girer?",
+    call: "Tarihten gerçek bir an. Lider gerçekte ne yaptı?", cousin: "Hangisi en yakın akraba?", club: "Gizli kuralı bul. Kim içeri girer?",
     apart: "Bir çizgide beş olay. Her biri ne zaman oldu?", else: "Az kişinin söyleyeceği doğru bir cevap ver.", local: "Oradakilerin ilk söyleyeceği şeyi söyle.",
     paint: "Dört renk. Komşular aynı renk olamaz.", altitude: "Her seferinde bir harf daha uzun bir kelime. Ne kadar yükselebilirsin?",
     lookalike: "Birbirine benziyor ama anlamı başka. Tuzağa düşme.", passport: "Bugünün kelimesi nereden gelmiş?" },
   es: {
     owls: "Hay ventanas con luz. Recuerda quién está despierto.", hundred: "De 100 personas en el mundo, ¿cuántas…?",
-    call: "Un momento real de la historia. ¿Qué decidió hacer?", cousin: "¿Cuál es el pariente más cercano?", club: "Descubre la regla secreta. ¿Quién entra?",
+    call: "Un momento real de la historia. ¿Qué hizo el líder?", cousin: "¿Cuál es el pariente más cercano?", club: "Descubre la regla secreta. ¿Quién entra?",
     apart: "Cinco hechos en una línea. ¿Cuándo pasó cada uno?", else: "Da una respuesta correcta que poca gente diría.", local: "Di lo primero que diría la gente de allí.",
     paint: "Cuatro colores. Dos vecinos nunca llevan el mismo.", altitude: "Una palabra con una letra más cada vez. ¿Hasta dónde llegas?",
     lookalike: "Se parecen, pero significan otra cosa. Evita la trampa.", passport: "¿De dónde viene la palabra de hoy?" },
   pt: {
-    owls: "Algumas janelas têm luz. Memorize quem está acordado.", hundred: "De cada 100 pessoas no mundo, quantas…?",
+    owls: "Algumas janelas estão acesas. Memorize quem está acordado.", hundred: "De cada 100 pessoas no mundo, quantas…?",
     call: "Um momento real da história. O que a pessoa decidiu fazer?", cousin: "Qual deles é o parente mais próximo?", club: "Descubra a regra secreta. Quem entra?",
     apart: "Cinco acontecimentos numa linha. Quando foi cada um?", else: "Dê uma resposta certa que pouca gente daria.",
     local: "Diga o que as pessoas de lá diriam primeiro.", paint: "Quatro cores. Vizinhos nunca têm a mesma.",
-    altitude: "Uma palavra com uma letra a mais a cada vez. Até onde você chega?", lookalike: "Parecidas, mas com outro sentido. Fuja da pegadinha.",
+    altitude: "Uma palavra com uma letra a mais a cada vez. Até onde você chega?", lookalike: "Palavras parecidas, sentidos diferentes. Fuja da pegadinha.",
     passport: "De onde vem a palavra de hoje?" },
   fr: {
     owls: "Des fenêtres sont allumées. Retiens qui est réveillé.", hundred: "Sur 100 personnes dans le monde, combien… ?",

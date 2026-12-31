@@ -1716,6 +1716,15 @@ html.embed .lc-subject .lc-pic { height: clamp(5.5rem, calc(var(--embed-h) - var
 .hw-share { appearance: none; border: 0; background: rgba(255, 255, 255, .08); color: #E4E7FA; min-height: 48px; padding: 0 22px; border-radius: 99px; font: inherit; font-weight: 700; font-size: 1rem; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .13); -webkit-tap-highlight-color: transparent; }
 .hw-share[aria-busy="true"] { opacity: .6; }
 .hw-go:active, .hw-share:active { transform: scale(.985); }
+/* skipping a game (30 Dec 2026): Skip beside Play on the home, and the question when one leaves a game (turnsout.js) */
+.hw-act.has-skip { grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; }
+.hw-act.has-skip .hw-share { min-height: 62px; border-radius: 22px; }
+@media (min-width: 900px), (min-width: 640px) and (max-height: 500px) { .hw-act.has-skip { grid-template-columns: auto auto; justify-content: start; } }
+.leave .hw-go { margin-top: 18px; }
+.leave .sheet h2 { padding-right: 0; text-wrap: balance; }
+.leave-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+.leave-row .hw-share { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 52px; padding: 6px 12px; line-height: 1.15; border-radius: 18px; text-decoration: none; }
+.leave :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .hw :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .tw-swap { animation: tw-swap .32s cubic-bezier(.2, .8, .2, 1) both; }
 @keyframes tw-swap { from { opacity: 0; transform: translateY(8px); } }

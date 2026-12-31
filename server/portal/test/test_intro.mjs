@@ -84,7 +84,7 @@ test("every scene has its line in every language, and the page says which are st
 
 test("the numbers of languages and games are the home page's, on every page that has the ?", async () => {
   const e = await all(), t = (await get(e, "/")).text, n = (s) => +new RegExp(`data-${s}>([\\d,]+)<`).exec(t)[1].replace(/,/g, "");
-  const wall = data(t).intro; assert.equal(wall.langs, n("langs")); assert.equal(wall.games, n("games")); assert.equal(wall.games, OPEN.length + 6);
+  const wall = data(t).intro; assert.equal(wall.langs, n("langs")); assert.equal(wall.games, n("games")); assert.equal(wall.games, OPEN.length + 6 + (await one(e, "SELECT COUNT(*) AS n FROM games WHERE source = 'logicers' AND status = 'listed'")).n, "the makers' games and Logicers' own");
   for (const c of ["en", "az", "ta"]) { const i = data((await get(e, `/${c}/`)).text).intro; assert.deepEqual([i.langs, i.games], [wall.langs, wall.games], c); }
   /* a game taken off is gone from both */
   const g = await one(e, "SELECT id FROM games WHERE lang = 'en' AND source <> 'logicers' LIMIT 1");

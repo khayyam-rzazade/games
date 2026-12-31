@@ -417,9 +417,9 @@ export async function langData(env, lang, lgLang, topic) {
     crownStmt(env, lang),
     st(env, `SELECT COUNT(*) AS n FROM games WHERE ${DICE_WHERE}`, lang, lgLang === lang ? 1 : 0),
     ...(tl ? [topicCountStmt(env, lang)] : []), ...(tp ? [topicIdsStmt(env, lang, topic)] : []),
-    raceStmt(env),
+    raceStmt(env), ownStmt(env),
   ])).map(rowsOf);
-  const [games, today, week, lg, views, crown, dice] = res, race = res[res.length - 1];
+  const [games, today, week, lg, views, crown, dice] = res, race = res[res.length - 2], own = res[res.length - 1];
   const crowned = crownSet(crown);
   const ranked = raceRank(race), place = ranked.find((r) => r.code === lang) || null;     // its place in the race, or null with no game of the makers
   const t = Object.fromEntries(today.map((r) => [r.game, r.n]));
@@ -433,7 +433,7 @@ export async function langData(env, lang, lgLang, topic) {
   for (const k of KINDS) byKind[k] = rowOrder(byKind[k], w);
   const news = newRow(games, now);
   const out = { byKind, lg: lgMap(lg), page: views[0] ? views[0].n : 0, count: games.length, dice: dice[0] ? dice[0].n : 0, place,
-    play: { langs: ranked.length, games: ranked.reduce((n, r) => n + r.n, 0) },      // all of Play, as the wall counts it (the intro, 22 Dec 2026)
+    play: { langs: ranked.length, games: gamesTotal(ranked.map((r) => ({ games: r.n })), own[0] ? own[0].n : 0) },      // all of Play, as the wall counts it (the intro, 22 Dec 2026)
     newRow: news, topRow: topRow(games, w, news) };
   if (tl) out.topics = topicList(res[7]);
   if (tp) { const ids = new Set(res[8].map((r) => r.game)); out.topicGames = rowOrder(games.filter((g) => ids.has(g.id)), w); }
@@ -529,15 +529,19 @@ export async function keepPlaces(env, today) {
 
 /* the wall: every open language with its number of listed games and its players today, and the day's total. The games are counted
    as the race and each language's page count them, Logicers' own rows aside (8 Dec 2026: the wall's tiles said English 2,973 under a
-   race that said 2,961, and the two lists were in different orders) */
+   race that said 2,961, and the two lists were in different orders). own: Logicers' own rows in the open languages; only the one big
+   total adds them (gamesTotal; Khayyam, 30 Dec 2026: "we have more than 5k games, but the main page says 4900 something") */
+export const gamesTotal = (langs, own) => { const n = (langs || []).reduce((a, l) => a + (l.games || 0), 0); return n ? n + (own || 0) : 0; };
+const ownStmt = (env) => st(env, "SELECT COUNT(*) AS n FROM games g JOIN langs l ON l.code = g.lang AND l.open = 1 WHERE g.status = 'listed' AND g.source = 'logicers'");
 export async function wallData(env) {
   const day = utcDay();
-  const [langs, totals] = (await env.DB.batch([
+  const [langs, totals, own] = (await env.DB.batch([
     st(env, `SELECT l.code, (SELECT COUNT(*) FROM games g WHERE g.lang = l.code AND g.status = 'listed' AND g.source <> 'logicers') AS games,
        COALESCE((SELECT v.n FROM views v WHERE v.lang = l.code AND v.day = ?), 0) AS today FROM langs l WHERE l.open = 1`, day),
     st(env, "SELECT COALESCE(SUM(n), 0) AS n FROM views WHERE day = ?", day),
+    ownStmt(env),
   ])).map(rowsOf);
-  return { langs, today: totals[0] ? totals[0].n : 0 };
+  return { langs, today: totals[0] ? totals[0].n : 0, own: own[0] ? own[0].n : 0 };
 }
 
 /* a game plays inside Play Logicers' own page (/<lang>/g/<slug>/play/) where its site allows a frame (games.frame = 1) and
