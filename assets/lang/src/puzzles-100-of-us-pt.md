@@ -956,7 +956,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 
 #### 159 · `youth-neither-deu`
 
-- `p.100-of-us.youth-neither-deu.q` — De cada 100 jovens na Alemanha, quantos não estudam, não trabalham nem fazem um curso profissional?
+- `p.100-of-us.youth-neither-deu.q` — De cada 100 jovens na Alemanha, quantos não estudam, não trabalham nem fazem um curso profissionalizante?
 - `p.100-of-us.youth-neither-deu.sentence` — Jovem aqui é quem tem de 15 a 24 anos.
 - `p.100-of-us.youth-neither-deu.stamp` — jovens na Alemanha não estudam, não trabalham nem fazem curso
 
@@ -1244,9 +1244,9 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 
 #### 207 · `health-food-per`
 
-- `p.100-of-us.health-food-per.q` — De cada 100 pessoas no Peru, quantas nem sempre têm garantida comida boa e suficiente?
+- `p.100-of-us.health-food-per.q` — De cada 100 pessoas no Peru, quantas nem sempre têm comida boa e suficiente?
 - `p.100-of-us.health-food-per.sentence` — Em algum momento do ano, faltou dinheiro para isso.
-- `p.100-of-us.health-food-per.stamp` — no Peru nem sempre têm garantida comida boa e suficiente
+- `p.100-of-us.health-food-per.stamp` — no Peru nem sempre têm comida boa e suficiente
 
 #### 208 · `work-managers-phl`
 
@@ -1478,7 +1478,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 
 #### 246 · `youth-neither-bra`
 
-- `p.100-of-us.youth-neither-bra.q` — De cada 100 jovens no Brasil, quantos não estudam, não trabalham nem fazem um curso profissional?
+- `p.100-of-us.youth-neither-bra.q` — De cada 100 jovens no Brasil, quantos não estudam, não trabalham nem fazem um curso profissionalizante?
 - `p.100-of-us.youth-neither-bra.sentence` — Jovem aqui é quem tem de 15 a 24 anos.
 - `p.100-of-us.youth-neither-bra.stamp` — jovens no Brasil não estudam, não trabalham nem fazem curso
 
@@ -1586,9 +1586,9 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 
 #### 264 · `health-food-ken`
 
-- `p.100-of-us.health-food-ken.q` — De cada 100 pessoas no Quênia, quantas nem sempre têm garantida comida boa e suficiente?
+- `p.100-of-us.health-food-ken.q` — De cada 100 pessoas no Quênia, quantas nem sempre têm comida boa e suficiente?
 - `p.100-of-us.health-food-ken.sentence` — Em algum momento do ano, faltou dinheiro para isso.
-- `p.100-of-us.health-food-ken.stamp` — no Quênia nem sempre têm garantida comida boa e suficiente
+- `p.100-of-us.health-food-ken.stamp` — no Quênia nem sempre têm comida boa e suficiente
 
 #### 265 · `work-farming-tur`
 
@@ -1634,9 +1634,9 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 
 #### 272 · `health-food-usa`
 
-- `p.100-of-us.health-food-usa.q` — De cada 100 pessoas nos Estados Unidos, quantas nem sempre têm garantida comida boa e suficiente?
+- `p.100-of-us.health-food-usa.q` — De cada 100 pessoas nos Estados Unidos, quantas nem sempre têm comida boa e suficiente?
 - `p.100-of-us.health-food-usa.sentence` — Em algum momento do ano, faltou dinheiro para isso.
-- `p.100-of-us.health-food-usa.stamp` — nos Estados Unidos nem sempre têm garantida comida boa e suficiente
+- `p.100-of-us.health-food-usa.stamp` — nos Estados Unidos nem sempre têm comida boa e suficiente
 
 #### 273 · `home-city-ita`
 
@@ -1658,7 +1658,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 
 #### 276 · `youth-neither-ind`
 
-- `p.100-of-us.youth-neither-ind.q` — De cada 100 jovens na Índia, quantos não estudam, não trabalham nem fazem um curso profissional?
+- `p.100-of-us.youth-neither-ind.q` — De cada 100 jovens na Índia, quantos não estudam, não trabalham nem fazem um curso profissionalizante?
 - `p.100-of-us.youth-neither-ind.sentence` — Jovem aqui é quem tem de 15 a 24 anos.
 - `p.100-of-us.youth-neither-ind.stamp` — jovens na Índia não estudam, não trabalham nem fazem curso
 
@@ -1796,9 +1796,9 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 
 #### 299 · `death-injury-tur`
 
-- `p.100-of-us.death-injury-tur.q` — De cada 100 mortes na Turquia, quantas são por um ferimento, como num acidente de trânsito ou numa queda?
+- `p.100-of-us.death-injury-tur.q` — De cada 100 mortes na Turquia, quantas são por ferimentos, como num acidente de trânsito ou numa queda?
 - `p.100-of-us.death-injury-tur.sentence` — No mundo todo, são cerca de 8 em cada 100.
-- `p.100-of-us.death-injury-tur.stamp` — mortes na Turquia são por um ferimento
+- `p.100-of-us.death-injury-tur.stamp` — mortes na Turquia são por ferimentos
 
 #### 300 · `school-read-tza`
 
@@ -1845,7 +1845,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 307 · `live-commonwealth`
 
 - `p.100-of-us.live-commonwealth.q` — De cada 100 pessoas no mundo, quantas vivem em um país da Commonwealth?
-- `p.100-of-us.live-commonwealth.sentence` — São 56 países, a maioria já governada pelo Reino Unido. A Índia é o maior.
+- `p.100-of-us.live-commonwealth.sentence` — São 56 países, e a maioria já foi governada pelo Reino Unido. A Índia é o maior.
 - `p.100-of-us.live-commonwealth.stamp` — vivem na Commonwealth
 
 #### 308 · `work-self-grc`
@@ -1988,9 +1988,9 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 
 #### 331 · `death-injury-mex`
 
-- `p.100-of-us.death-injury-mex.q` — De cada 100 mortes no México, quantas são por um ferimento, como num acidente de trânsito ou numa queda?
+- `p.100-of-us.death-injury-mex.q` — De cada 100 mortes no México, quantas são por ferimentos, como num acidente de trânsito ou numa queda?
 - `p.100-of-us.death-injury-mex.sentence` — No mundo todo, são cerca de 8 em cada 100.
-- `p.100-of-us.death-injury-mex.stamp` — mortes no México são por um ferimento
+- `p.100-of-us.death-injury-mex.stamp` — mortes no México são por ferimentos
 
 #### 332 · `money-account-egy`
 
@@ -2012,7 +2012,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 
 #### 335 · `youth-neither-ita`
 
-- `p.100-of-us.youth-neither-ita.q` — De cada 100 jovens na Itália, quantos não estudam, não trabalham nem fazem um curso profissional?
+- `p.100-of-us.youth-neither-ita.q` — De cada 100 jovens na Itália, quantos não estudam, não trabalham nem fazem um curso profissionalizante?
 - `p.100-of-us.youth-neither-ita.sentence` — Jovem aqui é quem tem de 15 a 24 anos.
 - `p.100-of-us.youth-neither-ita.stamp` — jovens na Itália não estudam, não trabalham nem fazem curso
 
@@ -2090,9 +2090,9 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 
 #### 348 · `health-food`
 
-- `p.100-of-us.health-food.q` — De cada 100 pessoas no mundo, quantas nem sempre têm garantida comida boa e suficiente?
+- `p.100-of-us.health-food.q` — De cada 100 pessoas no mundo, quantas nem sempre têm comida boa e suficiente?
 - `p.100-of-us.health-food.sentence` — Em algum momento do ano, faltou dinheiro para isso.
-- `p.100-of-us.health-food.stamp` — no mundo nem sempre têm garantida comida boa e suficiente
+- `p.100-of-us.health-food.stamp` — no mundo nem sempre têm comida boa e suficiente
 
 #### 349 · `long-boys-ita`
 
@@ -2132,7 +2132,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 
 #### 355 · `youth-neither-zaf`
 
-- `p.100-of-us.youth-neither-zaf.q` — De cada 100 jovens na África do Sul, quantos não estudam, não trabalham nem fazem um curso profissional?
+- `p.100-of-us.youth-neither-zaf.q` — De cada 100 jovens na África do Sul, quantos não estudam, não trabalham nem fazem um curso profissionalizante?
 - `p.100-of-us.youth-neither-zaf.sentence` — Jovem aqui é quem tem de 15 a 24 anos.
 - `p.100-of-us.youth-neither-zaf.stamp` — jovens na África do Sul não estudam, não trabalham nem fazem curso
 
@@ -2240,15 +2240,15 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 
 #### 373 · `youth-neither-tur`
 
-- `p.100-of-us.youth-neither-tur.q` — De cada 100 jovens na Turquia, quantos não estudam, não trabalham nem fazem um curso profissional?
+- `p.100-of-us.youth-neither-tur.q` — De cada 100 jovens na Turquia, quantos não estudam, não trabalham nem fazem um curso profissionalizante?
 - `p.100-of-us.youth-neither-tur.sentence` — Jovem aqui é quem tem de 15 a 24 anos.
 - `p.100-of-us.youth-neither-tur.stamp` — jovens na Turquia não estudam, não trabalham nem fazem curso
 
 #### 374 · `death-injury`
 
-- `p.100-of-us.death-injury.q` — De cada 100 mortes no mundo, quantas são por um ferimento, como num acidente de trânsito ou numa queda?
+- `p.100-of-us.death-injury.q` — De cada 100 mortes no mundo, quantas são por ferimentos, como num acidente de trânsito ou numa queda?
 - `p.100-of-us.death-injury.sentence` — A violência também entra na conta.
-- `p.100-of-us.death-injury.stamp` — mortes no mundo são por um ferimento
+- `p.100-of-us.death-injury.stamp` — mortes no mundo são por ferimentos
 
 #### 375 · `people-born-abroad-ita`
 

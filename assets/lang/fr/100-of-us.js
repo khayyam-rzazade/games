@@ -802,7 +802,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "work-industry-vnm": {
   "q": "Sur 100 personnes qui travaillent au Vietnam, combien sont dans l’industrie, comme les usines et la construction ?",
   "sentence": "L’industrie, c’est les mines, les usines, la construction, ainsi que la production d’énergie et d’eau.",
-  "stamp": "sont dans l’industrie au Vietnam"
+  "stamp": "personnes qui travaillent au Vietnam sont dans l’industrie"
  },
  "home-soap": {
   "q": "Sur 100 personnes dans le monde, combien ont du savon et de l’eau à la maison pour se laver les mains ?",
@@ -827,7 +827,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "work-short-week-nld": {
   "q": "Sur 100 personnes qui travaillent aux Pays-Bas, combien travaillent moins de 35 heures par semaine ?",
   "sentence": "Les 38 autres travaillent 35 heures ou plus.",
-  "stamp": "travaillent moins de 35 heures par semaine aux Pays-Bas"
+  "stamp": "personnes qui travaillent aux Pays-Bas font moins de 35 heures par semaine"
  },
  "work-women-active-irn": {
   "q": "Sur 100 femmes en Iran, combien ont un emploi ou en cherchent un ?",
@@ -886,13 +886,13 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "money-account-ita": {
   "q": "Sur 100 adultes en Italie, combien ont un compte en banque ou un compte d’argent mobile ?",
-  "sentence": "Un compte d’argent mobile se trouve sur un téléphone, sans besoin d’agence bancaire.",
+  "sentence": "Un compte d’argent mobile se trouve sur un téléphone, pas besoin d’agence bancaire.",
   "stamp": "adultes en Italie ont un compte en banque ou d’argent mobile"
  },
  "work-self-usa": {
   "q": "Sur 100 personnes qui travaillent aux États-Unis, combien travaillent à leur compte ?",
   "sentence": "Cela comprend les personnes qui aident dans un commerce ou une ferme de famille sans être payées.",
-  "stamp": "travaillent à leur compte aux États-Unis"
+  "stamp": "personnes qui travaillent aux États-Unis sont à leur compte"
  },
  "health-tobacco-men-chn": {
   "q": "Sur 100 hommes en Chine, combien consomment du tabac ?",
@@ -947,7 +947,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "work-services-chn": {
   "q": "Sur 100 personnes qui travaillent en Chine, combien sont dans les services, comme les magasins, les écoles et les bureaux ?",
   "sentence": "Les services couvrent le commerce, les transports, les hôtels, l’enseignement, la santé et le travail de bureau.",
-  "stamp": "sont dans les services en Chine"
+  "stamp": "personnes qui travaillent en Chine sont dans les services"
  },
  "money-830-ind": {
   "q": "Sur 100 personnes en Inde, combien vivent avec moins de 8,30 dollars par jour ?",
@@ -972,7 +972,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "work-self-ind": {
   "q": "Sur 100 personnes qui travaillent en Inde, combien travaillent à leur compte ?",
   "sentence": "Cela comprend les personnes qui aident dans un commerce ou une ferme de famille sans être payées.",
-  "stamp": "travaillent à leur compte en Inde"
+  "stamp": "personnes qui travaillent en Inde sont à leur compte"
  },
  "live-monarchy": {
   "q": "Sur 100 personnes dans le monde, combien vivent dans un pays avec un roi, une reine ou un autre monarque ?",
@@ -982,7 +982,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "work-short-week-gbr": {
   "q": "Sur 100 personnes qui travaillent au Royaume-Uni, combien travaillent moins de 35 heures par semaine ?",
   "sentence": "Les 58 autres travaillent 35 heures ou plus.",
-  "stamp": "travaillent moins de 35 heures par semaine au Royaume-Uni"
+  "stamp": "personnes qui travaillent au Royaume-Uni font moins de 35 heures par semaine"
  },
  "health-tobacco-women": {
   "q": "Sur 100 femmes dans le monde, combien consomment du tabac ?",
@@ -1027,7 +1027,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "work-industry-tur": {
   "q": "Sur 100 personnes qui travaillent en Turquie, combien sont dans l’industrie, comme les usines et la construction ?",
   "sentence": "L’industrie, c’est les mines, les usines, la construction, ainsi que la production d’énergie et d’eau.",
-  "stamp": "sont dans l’industrie en Turquie"
+  "stamp": "personnes qui travaillent en Turquie sont dans l’industrie"
  },
  "people-65-egy": {
   "q": "Sur 100 personnes en Égypte, combien ont 65 ans ou plus ?",
@@ -1047,7 +1047,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "work-short-week-usa": {
   "q": "Sur 100 personnes qui travaillent aux États-Unis, combien travaillent moins de 35 heures par semaine ?",
   "sentence": "Les 73 autres travaillent 35 heures ou plus.",
-  "stamp": "travaillent moins de 35 heures par semaine aux États-Unis"
+  "stamp": "personnes qui travaillent aux États-Unis font moins de 35 heures par semaine"
  },
  "teach-primary-chn": {
   "q": "Sur 100 enseignants à l’école primaire en Chine, combien sont des femmes ?",
@@ -1067,7 +1067,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "work-industry-gbr": {
   "q": "Sur 100 personnes qui travaillent au Royaume-Uni, combien sont dans l’industrie, comme les usines et la construction ?",
   "sentence": "L’industrie, c’est les mines, les usines, la construction, ainsi que la production d’énergie et d’eau.",
-  "stamp": "sont dans l’industrie au Royaume-Uni"
+  "stamp": "personnes qui travaillent au Royaume-Uni sont dans l’industrie"
  },
  "home-largest-city-tur": {
   "q": "Sur 100 personnes qui vivent en ville en Turquie, combien vivent à Istanbul ?",
@@ -1102,7 +1102,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "work-self-ita": {
   "q": "Sur 100 personnes qui travaillent en Italie, combien travaillent à leur compte ?",
   "sentence": "Cela comprend les personnes qui aident dans un commerce ou une ferme de famille sans être payées.",
-  "stamp": "travaillent à leur compte en Italie"
+  "stamp": "personnes qui travaillent en Italie sont à leur compte"
  },
  "home-big-city": {
   "q": "Sur 100 personnes dans le monde, combien vivent dans une ville de plus d’un million d’habitants ?",
@@ -1171,7 +1171,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "money-account-phl": {
   "q": "Sur 100 adultes aux Philippines, combien ont un compte en banque ou un compte d’argent mobile ?",
-  "sentence": "Un compte d’argent mobile se trouve sur un téléphone, sans besoin d’agence bancaire.",
+  "sentence": "Un compte d’argent mobile se trouve sur un téléphone, pas besoin d’agence bancaire.",
   "stamp": "adultes aux Philippines ont un compte en banque ou d’argent mobile"
  },
  "work-youth-jobless": {
@@ -1252,12 +1252,12 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "work-services-ind": {
   "q": "Sur 100 personnes qui travaillent en Inde, combien sont dans les services, comme les magasins, les écoles et les bureaux ?",
   "sentence": "Les services couvrent le commerce, les transports, les hôtels, l’enseignement, la santé et le travail de bureau.",
-  "stamp": "sont dans les services en Inde"
+  "stamp": "personnes qui travaillent en Inde sont dans les services"
  },
  "work-farming-tha": {
   "q": "Sur 100 personnes qui travaillent en Thaïlande, combien travaillent dans l’agriculture ?",
   "sentence": "Ici, l’agriculture comprend aussi le travail en forêt et la pêche.",
-  "stamp": "travaillent dans l’agriculture en Thaïlande"
+  "stamp": "personnes qui travaillent en Thaïlande sont dans l’agriculture"
  },
  "work-managers-ita": {
   "q": "Sur 100 managers en Italie, combien sont des femmes ?",
@@ -1267,7 +1267,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "work-short-week-deu": {
   "q": "Sur 100 personnes qui travaillent en Allemagne, combien travaillent moins de 35 heures par semaine ?",
   "sentence": "Les 56 autres travaillent 35 heures ou plus.",
-  "stamp": "travaillent moins de 35 heures par semaine en Allemagne"
+  "stamp": "personnes qui travaillent en Allemagne font moins de 35 heures par semaine"
  },
  "home-city-usa": {
   "q": "Sur 100 personnes aux États-Unis, combien vivent en ville ?",
@@ -1327,7 +1327,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "work-farming-tur": {
   "q": "Sur 100 personnes qui travaillent en Turquie, combien travaillent dans l’agriculture ?",
   "sentence": "Ici, l’agriculture comprend aussi le travail en forêt et la pêche.",
-  "stamp": "travaillent dans l’agriculture en Turquie"
+  "stamp": "personnes qui travaillent en Turquie sont dans l’agriculture"
  },
  "health-tobacco-women-fra": {
   "q": "Sur 100 femmes en France, combien consomment du tabac ?",
@@ -1342,7 +1342,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "work-short-week-tur": {
   "q": "Sur 100 personnes qui travaillent en Turquie, combien travaillent moins de 35 heures par semaine ?",
   "sentence": "Les 76 autres travaillent 35 heures ou plus.",
-  "stamp": "travaillent moins de 35 heures par semaine en Turquie"
+  "stamp": "personnes qui travaillent en Turquie font moins de 35 heures par semaine"
  },
  "home-largest-city-gbr": {
   "q": "Sur 100 personnes qui vivent en ville au Royaume-Uni, combien vivent à Londres ?",
@@ -1482,7 +1482,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "work-farming-pol": {
   "q": "Sur 100 personnes qui travaillent en Pologne, combien travaillent dans l’agriculture ?",
   "sentence": "Ici, l’agriculture comprend aussi le travail en forêt et la pêche.",
-  "stamp": "travaillent dans l’agriculture en Pologne"
+  "stamp": "personnes qui travaillent en Pologne sont dans l’agriculture"
  },
  "old-europe": {
   "q": "Sur 100 personnes de 65 ans ou plus dans le monde, combien vivent en Europe ?",
@@ -1517,7 +1517,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "work-services-usa": {
   "q": "Sur 100 personnes qui travaillent aux États-Unis, combien sont dans les services, comme les magasins, les écoles et les bureaux ?",
   "sentence": "Les services couvrent le commerce, les transports, les hôtels, l’enseignement, la santé et le travail de bureau.",
-  "stamp": "sont dans les services aux États-Unis"
+  "stamp": "personnes qui travaillent aux États-Unis sont dans les services"
  },
  "city-china": {
   "q": "Sur 100 personnes qui vivent en ville dans le monde, combien vivent en Chine ?",
@@ -1542,7 +1542,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "work-self-grc": {
   "q": "Sur 100 personnes qui travaillent en Grèce, combien travaillent à leur compte ?",
   "sentence": "Cela comprend les personnes qui aident dans un commerce ou une ferme de famille sans être payées.",
-  "stamp": "travaillent à leur compte en Grèce"
+  "stamp": "personnes qui travaillent en Grèce sont à leur compte"
  },
  "teach-university-ita": {
   "q": "Sur 100 profs d’université en Italie, combien sont des femmes ?",
@@ -1661,7 +1661,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "money-account-egy": {
   "q": "Sur 100 adultes en Égypte, combien ont un compte en banque ou un compte d’argent mobile ?",
-  "sentence": "Un compte d’argent mobile se trouve sur un téléphone, sans besoin d’agence bancaire.",
+  "sentence": "Un compte d’argent mobile se trouve sur un téléphone, pas besoin d’agence bancaire.",
   "stamp": "adultes en Égypte ont un compte en banque ou d’argent mobile"
  },
  "home-largest-city-arg": {
@@ -1767,7 +1767,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "work-self-bra": {
   "q": "Sur 100 personnes qui travaillent au Brésil, combien travaillent à leur compte ?",
   "sentence": "Cela comprend les personnes qui aident dans un commerce ou une ferme de famille sans être payées.",
-  "stamp": "travaillent à leur compte au Brésil"
+  "stamp": "personnes qui travaillent au Brésil sont à leur compte"
  },
  "home-city-tur": {
   "q": "Sur 100 personnes en Turquie, combien vivent en ville ?",
@@ -1812,7 +1812,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "work-farming-mdg": {
   "q": "Sur 100 personnes qui travaillent à Madagascar, combien travaillent dans l’agriculture ?",
   "sentence": "Ici, l’agriculture comprend aussi le travail en forêt et la pêche.",
-  "stamp": "travaillent dans l’agriculture à Madagascar"
+  "stamp": "personnes qui travaillent à Madagascar sont dans l’agriculture"
  },
  "long-girls-ind": {
   "q": "Sur 100 filles nées aujourd’hui en Inde, combien vivront jusqu’à 65 ans ?",
@@ -1862,7 +1862,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "work-self-nga": {
   "q": "Sur 100 personnes qui travaillent au Nigeria, combien travaillent à leur compte ?",
   "sentence": "Cela comprend les personnes qui aident dans un commerce ou une ferme de famille sans être payées.",
-  "stamp": "travaillent à leur compte au Nigeria"
+  "stamp": "personnes qui travaillent au Nigeria sont à leur compte"
  },
  "youth-neither-tur": {
   "q": "Sur 100 jeunes en Turquie, combien ne sont ni à l’école, ni au travail, ni en formation ?",

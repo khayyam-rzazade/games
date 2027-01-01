@@ -265,6 +265,13 @@ test("F8. who comes back: a counted play begins a row or adds a day; the night s
   const gp = (await get(e, `/es/g/${g.slug}/`)).text;
   assert.match(gp, /<span class="game-fact game-fact-back"><svg[^>]*><use href="[^"]*#i-again"><\/use><\/svg><span>El 64\u00A0% vuelve<\/span><\/span>/);
   assert.doesNotMatch(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(gp)[1], /64|back/i);
+  /* 1 Jan 2027: a share under 20 in 100 is not said, on a card or a page (BACK_SHOW); from 20 on it is */
+  await e.DB.prepare("UPDATE games SET back = 12 WHERE id = ?").bind(g.id).run();
+  assert.doesNotMatch(cardOf((await get(e, "/es/")).text, g.id), /gc-back/, "12 in 100: no number on the card");
+  assert.doesNotMatch((await get(e, `/es/g/${g.slug}/`)).text, /game-fact-back/, "nor on its page");
+  await e.DB.prepare("UPDATE games SET back = 20 WHERE id = ?").bind(g.id).run();
+  assert.match(cardOf((await get(e, "/es/")).text, g.id), /<span class="gc-back-v">20\u00A0%<\/span>/, "20 in 100: said");
+  await e.DB.prepare("UPDATE games SET back = 64 WHERE id = ?").bind(g.id).run();
   const api = (await get(e, "/api/es/games?kind=words")).json.games;
   assert.deepEqual([api.find((x) => x.id === g.id).back, api.find((x) => x.id === h.id).back], [64, null]);
   await importGames(e, seedGames("es", 40, "maps", "Map"));

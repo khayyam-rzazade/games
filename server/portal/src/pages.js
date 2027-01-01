@@ -134,7 +134,7 @@ import { guideOf } from "./guides.js";
 import { ME, personOf, personFull } from "./khayyam.js";
 
 /* the static files under /a/, with the start of their SHA-256 as a stamp (npm run stamp writes this line; a test checks it) */
-export const ASSET = { css: "/a/portal.css?v=2bc48d293a", js: "/a/portal.js?v=986746f3bf", admin: "/a/admin.js?v=45a9d4ecc1", icons: "/a/icons.svg?v=a78e021479", icon: "/a/icon.svg?v=adb3f8129b", maker: "/a/maker.js?v=4461855858", space: "/a/space.js?v=f712eb6dc1", spaceCss: "/a/space.css?v=303febdbe5", day: "/a/day.js?v=9ef5412101", intro: "/a/intro.js?v=b0f92122fa", introCss: "/a/intro.css?v=7c14d999f1", share: "/a/share.jpg?v=4b46e4f478", wall: "/a/wall.js?v=c05eb99692" };
+export const ASSET = { css: "/a/portal.css?v=2bc48d293a", js: "/a/portal.js?v=087d4e705a", admin: "/a/admin.js?v=45a9d4ecc1", icons: "/a/icons.svg?v=a78e021479", icon: "/a/icon.svg?v=adb3f8129b", maker: "/a/maker.js?v=4461855858", space: "/a/space.js?v=f712eb6dc1", spaceCss: "/a/space.css?v=303febdbe5", day: "/a/day.js?v=9ef5412101", intro: "/a/intro.js?v=b0f92122fa", introCss: "/a/intro.css?v=7c14d999f1", share: "/a/share.jpg?v=4b46e4f478", wall: "/a/wall.js?v=c05eb99692" };
 /* how many tiles a row shows before More (the rest is on the kind page) */
 export const ROW_MAX = 12;
 /* how many tiles a kind page shows before its More button (portal.js asks /api/<lang>/games for the rest): full lines at
@@ -566,8 +566,10 @@ export function minsText(L, n) {
 }
 const backOf = (g) => (typeof g.back === "number" ? g.back : null);
 /* what a page shows: a game where nobody came back shows no number (31 Dec 2026: "0% come back" stood on games of the first guide and of Top;
-   the order of Top still goes by backOf) */
-const backShown = (g) => (backOf(g) > 0 ? g.back : null);
+   the order of Top still goes by backOf). 1 Jan 2027: nor does a small share ("3% come back" reads as a warning, and with few visitors
+   most games stand there): a card and a page say it from BACK_SHOW in 100 on; portal.js has the same floor for the rows it fills. */
+export const BACK_SHOW = 20;
+const backShown = (g) => (backOf(g) >= BACK_SHOW ? g.back : null);
 export const backText = (L, n) => word(L, "back").replace("{p}", pctText(L, n));
 const backTag = (L, n) => `<span class="gc-back" role="img"${enOf(L, "back")} aria-label="${esc(backText(L, n))}" title="${esc(backText(L, n))}" dir="ltr">${icon("i-again")}<span class="gc-back-v">${esc(pctText(L, n))}</span></span>`;
 const minsTag = (L, n) => `<span class="gc-mins" data-mins="${n}" dir="auto">${esc(minsText(L, n))}</span>`;

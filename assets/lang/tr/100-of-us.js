@@ -816,7 +816,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-ministers-zaf": {
   "q": "Güney Afrika'daki 100 bakandan kaçı kadın?",
-  "sentence": "2025 yılında sayıldı. Dünyanın tamamında bu sayı yaklaşık 22.",
+  "sentence": "2025 verisi. Dünyanın tamamında bu sayı yaklaşık 22.",
   "stamp": "Güney Afrika'da bakanlar kadın"
  },
  "work-boss-ita": {
@@ -901,7 +901,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-ministers-mex": {
   "q": "Meksika'daki 100 bakandan kaçı kadın?",
-  "sentence": "2025 yılında sayıldı. Dünyanın tamamında bu sayı yaklaşık 22.",
+  "sentence": "2025 verisi. Dünyanın tamamında bu sayı yaklaşık 22.",
   "stamp": "Meksika'da bakanlar kadın"
  },
  "live-south-of-sahara": {
@@ -951,7 +951,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "money-830-ind": {
   "q": "Hindistan'daki 100 kişiden kaçı günde 8,30 dolardan az parayla yaşıyor?",
-  "sentence": "Dolar tutarı, o ülkede paranın satın alabildiği şeye göre ayarlanmıştır.",
+  "sentence": "Dolar, o ülkedeki alım gücüne göre hesaplandı.",
   "stamp": "Hindistan'da günde 8,30 dolardan azla yaşıyor"
  },
  "home-soap-nga": {
@@ -1131,7 +1131,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "money-830-col": {
   "q": "Kolombiya'daki 100 kişiden kaçı günde 8,30 dolardan az parayla yaşıyor?",
-  "sentence": "Dolar tutarı, o ülkede paranın satın alabildiği şeye göre ayarlanmıştır.",
+  "sentence": "Dolar, o ülkedeki alım gücüne göre hesaplandı.",
   "stamp": "Kolombiya'da günde 8,30 dolardan azla yaşıyor"
  },
  "health-tobacco-men-tur": {
@@ -1156,7 +1156,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-ministers-fin": {
   "q": "Finlandiya'daki 100 bakandan kaçı kadın?",
-  "sentence": "2025 yılında sayıldı. Dünyanın tamamında bu sayı yaklaşık 22.",
+  "sentence": "2025 verisi. Dünyanın tamamında bu sayı yaklaşık 22.",
   "stamp": "Finlandiya'da bakanlar kadın"
  },
  "live-spanish": {
@@ -1226,7 +1226,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-ministers-tur": {
   "q": "Türkiye'deki 100 bakandan kaçı kadın?",
-  "sentence": "2025 yılında sayıldı. Dünyanın tamamında bu sayı yaklaşık 22.",
+  "sentence": "2025 verisi. Dünyanın tamamında bu sayı yaklaşık 22.",
   "stamp": "Türkiye'de bakanlar kadın"
  },
  "youth-neither-bra": {
@@ -1241,7 +1241,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "money-830-bra": {
   "q": "Brezilya'daki 100 kişiden kaçı günde 8,30 dolardan az parayla yaşıyor?",
-  "sentence": "Dolar tutarı, o ülkede paranın satın alabildiği şeye göre ayarlanmıştır.",
+  "sentence": "Dolar, o ülkedeki alım gücüne göre hesaplandı.",
   "stamp": "Brezilya'da günde 8,30 dolardan azla yaşıyor"
  },
  "long-boys-usa": {
@@ -1286,7 +1286,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "poor-south-of-sahara": {
   "q": "Dünyada günde 3 dolardan az parayla yaşayan 100 kişiden kaçı Sahra'nın güneyindeki Afrika'da yaşıyor?",
-  "sentence": "Dolar tutarı, her ülkede paranın satın alabildiği şeye göre ayarlanmıştır.",
+  "sentence": "Dolar, her ülkedeki alım gücüne göre hesaplandı.",
   "stamp": "günde 3 dolardan azla yaşayanlar Sahra'nın güneyindeki Afrika'da yaşıyor"
  },
  "teach-university-gbr": {
@@ -1311,7 +1311,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "countryside-india": {
   "q": "Dünyada kırsal bölgelerde yaşayan 100 kişiden kaçı Hindistan'da yaşıyor?",
-  "sentence": "Hindistan'ın kendisinde her 100 kişiden yaklaşık 64'ü kırsal bölgelerde yaşıyor.",
+  "sentence": "Hindistan'da ise her 100 kişiden yaklaşık 64'ü kırsalda yaşıyor.",
   "stamp": "kırsalda yaşayanlar Hindistan'da yaşıyor"
  },
  "home-soap-eth": {
@@ -1441,7 +1441,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "money-830": {
   "q": "Dünyadaki 100 kişiden kaçı günde 8,30 dolardan az parayla yaşıyor?",
-  "sentence": "Dolar tutarı, her ülkede paranın satın alabildiği şeye göre ayarlanmıştır.",
+  "sentence": "Dolar, her ülkedeki alım gücüne göre hesaplandı.",
   "stamp": "dünyada günde 8,30 dolardan azla yaşıyor"
  },
  "school-degree-ita": {
@@ -1646,7 +1646,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-ministers-jpn": {
   "q": "Japonya'daki 100 bakandan kaçı kadın?",
-  "sentence": "2025 yılında sayıldı. Dünyanın tamamında bu sayı yaklaşık 22.",
+  "sentence": "2025 verisi. Dünyanın tamamında bu sayı yaklaşık 22.",
   "stamp": "Japonya'da bakanlar kadın"
  },
  "home-soap-ind": {
@@ -1681,7 +1681,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "money-830-chn": {
   "q": "Çin'deki 100 kişiden kaçı günde 8,30 dolardan az parayla yaşıyor?",
-  "sentence": "Dolar tutarı, o ülkede paranın satın alabildiği şeye göre ayarlanmıştır.",
+  "sentence": "Dolar, o ülkedeki alım gücüne göre hesaplandı.",
   "stamp": "Çin'de günde 8,30 dolardan azla yaşıyor"
  },
  "people-65-tur": {
@@ -1716,7 +1716,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-ministers-ita": {
   "q": "İtalya'daki 100 bakandan kaçı kadın?",
-  "sentence": "2025 yılında sayıldı. Dünyanın tamamında bu sayı yaklaşık 22.",
+  "sentence": "2025 verisi. Dünyanın tamamında bu sayı yaklaşık 22.",
   "stamp": "İtalya'da bakanlar kadın"
  },
  "health-diabetes-usa": {
@@ -1841,12 +1841,12 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-ministers": {
   "q": "Dünyadaki 100 bakandan kaçı kadın?",
-  "sentence": "2025 yılında sayıldı.",
+  "sentence": "2025 verisi.",
   "stamp": "dünyada bakanlar kadın"
  },
  "money-420": {
   "q": "Dünyadaki 100 kişiden kaçı günde 4,20 dolardan az parayla yaşıyor?",
-  "sentence": "Dolar tutarı, her ülkede paranın satın alabildiği şeye göre ayarlanmıştır.",
+  "sentence": "Dolar, her ülkedeki alım gücüne göre hesaplandı.",
   "stamp": "dünyada günde 4,20 dolardan azla yaşıyor"
  },
  "home-big-city-gbr": {
@@ -1856,7 +1856,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "money-830-phl": {
   "q": "Filipinler'deki 100 kişiden kaçı günde 8,30 dolardan az parayla yaşıyor?",
-  "sentence": "Dolar tutarı, o ülkede paranın satın alabildiği şeye göre ayarlanmıştır.",
+  "sentence": "Dolar, o ülkedeki alım gücüne göre hesaplandı.",
   "stamp": "Filipinler'de günde 8,30 dolardan azla yaşıyor"
  },
  "work-self-nga": {

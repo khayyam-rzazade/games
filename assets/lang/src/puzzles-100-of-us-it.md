@@ -963,7 +963,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 #### 160 · `work-industry-vnm`
 
 - `p.100-of-us.work-industry-vnm.q` — Su 100 persone che lavorano in Vietnam, quante lavorano nell'industria, come fabbriche e cantieri?
-- `p.100-of-us.work-industry-vnm.sentence` — Industria vuol dire miniere, fabbriche, edilizia, e fornitura di energia e acqua.
+- `p.100-of-us.work-industry-vnm.sentence` — Industria vuol dire miniere, fabbriche, edilizia e fornitura di energia e acqua.
 - `p.100-of-us.work-industry-vnm.stamp` — in Vietnam lavorano nell'industria
 
 #### 161 · `home-soap`
@@ -1040,7 +1040,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 
 #### 173 · `work-women-usa`
 
-- `p.100-of-us.work-women-usa.q` — Su 100 persone che lavorano negli Stati Uniti, quante sono donne?
+- `p.100-of-us.work-women-usa.q` — Su 100 persone che lavorano o cercano lavoro negli Stati Uniti, quante sono donne?
 - `p.100-of-us.work-women-usa.sentence` — La forza lavoro conta tutte le persone che hanno un lavoro o lo cercano.
 - `p.100-of-us.work-women-usa.stamp` — tra chi lavora negli Stati Uniti sono donne
 
@@ -1064,9 +1064,9 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 
 #### 177 · `money-account-ita`
 
-- `p.100-of-us.money-account-ita.q` — Su 100 adulti in Italia, quanti hanno un conto in banca o un conto di denaro mobile?
-- `p.100-of-us.money-account-ita.sentence` — Un conto di denaro mobile sta sul telefono, e non serve una filiale di banca.
-- `p.100-of-us.money-account-ita.stamp` — adulti in Italia hanno un conto bancario o mobile
+- `p.100-of-us.money-account-ita.q` — Su 100 adulti in Italia, quanti hanno un conto in banca o un conto di mobile money?
+- `p.100-of-us.money-account-ita.sentence` — Un conto di mobile money sta sul telefono, e non serve una filiale di banca.
+- `p.100-of-us.money-account-ita.stamp` — adulti in Italia hanno un conto in banca o di mobile money
 
 #### 178 · `work-self-usa`
 
@@ -1100,7 +1100,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 
 #### 183 · `work-women-tur`
 
-- `p.100-of-us.work-women-tur.q` — Su 100 persone che lavorano in Turchia, quante sono donne?
+- `p.100-of-us.work-women-tur.q` — Su 100 persone che lavorano o cercano lavoro in Turchia, quante sono donne?
 - `p.100-of-us.work-women-tur.sentence` — La forza lavoro conta tutte le persone che hanno un lavoro o lo cercano.
 - `p.100-of-us.work-women-tur.stamp` — tra chi lavora in Turchia sono donne
 
@@ -1119,7 +1119,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 #### 186 · `home-cooking-lka`
 
 - `p.100-of-us.home-cooking-lka.q` — Su 100 persone in Sri Lanka, quante cucinano con un combustibile pulito, come gas o elettricità?
-- `p.100-of-us.home-cooking-lka.sentence` — Le altre 69 cucinano con combustibili come legna, carbone di legna o carbone.
+- `p.100-of-us.home-cooking-lka.sentence` — Le altre 69 cucinano con combustibili come legna, carbonella o carbone.
 - `p.100-of-us.home-cooking-lka.stamp` — in Sri Lanka cucinano con combustibile pulito
 
 #### 187 · `home-largest-city-fra`
@@ -1143,7 +1143,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 #### 190 · `money-830-ind`
 
 - `p.100-of-us.money-830-ind.q` — Su 100 persone in India, quante vivono con meno di 8,30 dollari al giorno?
-- `p.100-of-us.money-830-ind.sentence` — I dollari sono adattati a ciò che il denaro permette di comprare lì.
+- `p.100-of-us.money-830-ind.sentence` — Si tiene conto di quanto costa la vita lì.
 - `p.100-of-us.money-830-ind.stamp` — in India vivono con meno di 8,30 dollari al giorno
 
 #### 191 · `home-soap-nga`
@@ -1233,7 +1233,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 #### 205 · `work-industry-tur`
 
 - `p.100-of-us.work-industry-tur.q` — Su 100 persone che lavorano in Turchia, quante lavorano nell'industria, come fabbriche e cantieri?
-- `p.100-of-us.work-industry-tur.sentence` — Industria vuol dire miniere, fabbriche, edilizia, e fornitura di energia e acqua.
+- `p.100-of-us.work-industry-tur.sentence` — Industria vuol dire miniere, fabbriche, edilizia e fornitura di energia e acqua.
 - `p.100-of-us.work-industry-tur.stamp` — in Turchia lavorano nell'industria
 
 #### 206 · `people-65-egy`
@@ -1244,9 +1244,9 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 
 #### 207 · `health-food-per`
 
-- `p.100-of-us.health-food-per.q` — Su 100 persone in Perù, quante non sono sicure di avere sempre abbastanza cibo buono?
+- `p.100-of-us.health-food-per.q` — Su 100 persone in Perù, quante non sono sicure di avere sempre abbastanza cibo sano?
 - `p.100-of-us.health-food-per.sentence` — In qualche momento dell'anno i soldi non sono bastati per averlo.
-- `p.100-of-us.health-food-per.stamp` — in Perù non sono sicure di avere sempre abbastanza cibo buono
+- `p.100-of-us.health-food-per.stamp` — in Perù non sono sicure di avere sempre abbastanza cibo sano
 
 #### 208 · `work-managers-phl`
 
@@ -1281,7 +1281,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 #### 213 · `work-industry-gbr`
 
 - `p.100-of-us.work-industry-gbr.q` — Su 100 persone che lavorano nel Regno Unito, quante lavorano nell'industria, come fabbriche e cantieri?
-- `p.100-of-us.work-industry-gbr.sentence` — Industria vuol dire miniere, fabbriche, edilizia, e fornitura di energia e acqua.
+- `p.100-of-us.work-industry-gbr.sentence` — Industria vuol dire miniere, fabbriche, edilizia e fornitura di energia e acqua.
 - `p.100-of-us.work-industry-gbr.stamp` — nel Regno Unito lavorano nell'industria
 
 #### 214 · `home-largest-city-tur`
@@ -1359,7 +1359,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 #### 226 · `money-830-col`
 
 - `p.100-of-us.money-830-col.q` — Su 100 persone in Colombia, quante vivono con meno di 8,30 dollari al giorno?
-- `p.100-of-us.money-830-col.sentence` — I dollari sono adattati a ciò che il denaro permette di comprare lì.
+- `p.100-of-us.money-830-col.sentence` — Si tiene conto di quanto costa la vita lì.
 - `p.100-of-us.money-830-col.stamp` — in Colombia vivono con meno di 8,30 dollari al giorno
 
 #### 227 · `health-tobacco-men-tur`
@@ -1406,9 +1406,9 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 
 #### 234 · `money-account-phl`
 
-- `p.100-of-us.money-account-phl.q` — Su 100 adulti nelle Filippine, quanti hanno un conto in banca o un conto di denaro mobile?
-- `p.100-of-us.money-account-phl.sentence` — Un conto di denaro mobile sta sul telefono, e non serve una filiale di banca.
-- `p.100-of-us.money-account-phl.stamp` — adulti nelle Filippine hanno un conto bancario o mobile
+- `p.100-of-us.money-account-phl.q` — Su 100 adulti nelle Filippine, quanti hanno un conto in banca o un conto di mobile money?
+- `p.100-of-us.money-account-phl.sentence` — Un conto di mobile money sta sul telefono, e non serve una filiale di banca.
+- `p.100-of-us.money-account-phl.stamp` — adulti nelle Filippine hanno un conto in banca o di mobile money
 
 #### 235 · `work-youth-jobless`
 
@@ -1491,7 +1491,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 #### 248 · `money-830-bra`
 
 - `p.100-of-us.money-830-bra.q` — Su 100 persone in Brasile, quante vivono con meno di 8,30 dollari al giorno?
-- `p.100-of-us.money-830-bra.sentence` — I dollari sono adattati a ciò che il denaro permette di comprare lì.
+- `p.100-of-us.money-830-bra.sentence` — Si tiene conto di quanto costa la vita lì.
 - `p.100-of-us.money-830-bra.stamp` — in Brasile vivono con meno di 8,30 dollari al giorno
 
 #### 249 · `long-boys-usa`
@@ -1508,9 +1508,9 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 
 #### 251 · `work-farming-tha`
 
-- `p.100-of-us.work-farming-tha.q` — Su 100 persone che lavorano in Thailandia, quante lavorano nell'agricoltura?
-- `p.100-of-us.work-farming-tha.sentence` — Qui l'agricoltura comprende anche la silvicoltura e la pesca.
-- `p.100-of-us.work-farming-tha.stamp` — in Thailandia lavorano nell'agricoltura
+- `p.100-of-us.work-farming-tha.q` — Su 100 persone che lavorano in Thailandia, quante lavorano in agricoltura?
+- `p.100-of-us.work-farming-tha.sentence` — Qui contano anche la pesca e il lavoro nei boschi.
+- `p.100-of-us.work-farming-tha.stamp` — in Thailandia lavorano in agricoltura
 
 #### 252 · `work-managers-ita`
 
@@ -1545,7 +1545,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 #### 257 · `poor-south-of-sahara`
 
 - `p.100-of-us.poor-south-of-sahara.q` — Su 100 persone nel mondo che vivono con meno di 3 dollari al giorno, quante vivono in Africa a sud del Sahara?
-- `p.100-of-us.poor-south-of-sahara.sentence` — I dollari sono adattati a ciò che il denaro permette di comprare in ogni Paese.
+- `p.100-of-us.poor-south-of-sahara.sentence` — Si tiene conto di quanto costa la vita in ogni Paese.
 - `p.100-of-us.poor-south-of-sahara.stamp` — persone con meno di 3 dollari al giorno vivono in Africa a sud del Sahara
 
 #### 258 · `teach-university-gbr`
@@ -1575,7 +1575,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 #### 262 · `countryside-india`
 
 - `p.100-of-us.countryside-india.q` — Su 100 persone nel mondo che vivono in campagna, quante vivono in India?
-- `p.100-of-us.countryside-india.sentence` — In India stessa, circa 64 persone su 100 vivono in campagna.
+- `p.100-of-us.countryside-india.sentence` — E in India circa 64 persone su 100 vivono in campagna.
 - `p.100-of-us.countryside-india.stamp` — persone che vivono in campagna sono in India
 
 #### 263 · `home-soap-eth`
@@ -1586,15 +1586,15 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 
 #### 264 · `health-food-ken`
 
-- `p.100-of-us.health-food-ken.q` — Su 100 persone in Kenya, quante non sono sicure di avere sempre abbastanza cibo buono?
+- `p.100-of-us.health-food-ken.q` — Su 100 persone in Kenya, quante non sono sicure di avere sempre abbastanza cibo sano?
 - `p.100-of-us.health-food-ken.sentence` — In qualche momento dell'anno i soldi non sono bastati per averlo.
-- `p.100-of-us.health-food-ken.stamp` — in Kenya non sono sicure di avere sempre abbastanza cibo buono
+- `p.100-of-us.health-food-ken.stamp` — in Kenya non sono sicure di avere sempre abbastanza cibo sano
 
 #### 265 · `work-farming-tur`
 
-- `p.100-of-us.work-farming-tur.q` — Su 100 persone che lavorano in Turchia, quante lavorano nell'agricoltura?
-- `p.100-of-us.work-farming-tur.sentence` — Qui l'agricoltura comprende anche la silvicoltura e la pesca.
-- `p.100-of-us.work-farming-tur.stamp` — in Turchia lavorano nell'agricoltura
+- `p.100-of-us.work-farming-tur.q` — Su 100 persone che lavorano in Turchia, quante lavorano in agricoltura?
+- `p.100-of-us.work-farming-tur.sentence` — Qui contano anche la pesca e il lavoro nei boschi.
+- `p.100-of-us.work-farming-tur.stamp` — in Turchia lavorano in agricoltura
 
 #### 266 · `health-tobacco-women-fra`
 
@@ -1634,9 +1634,9 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 
 #### 272 · `health-food-usa`
 
-- `p.100-of-us.health-food-usa.q` — Su 100 persone negli Stati Uniti, quante non sono sicure di avere sempre abbastanza cibo buono?
+- `p.100-of-us.health-food-usa.q` — Su 100 persone negli Stati Uniti, quante non sono sicure di avere sempre abbastanza cibo sano?
 - `p.100-of-us.health-food-usa.sentence` — In qualche momento dell'anno i soldi non sono bastati per averlo.
-- `p.100-of-us.health-food-usa.stamp` — negli Stati Uniti non sono sicure di avere sempre abbastanza cibo buono
+- `p.100-of-us.health-food-usa.stamp` — negli Stati Uniti non sono sicure di avere sempre abbastanza cibo sano
 
 #### 273 · `home-city-ita`
 
@@ -1731,7 +1731,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 #### 288 · `money-830`
 
 - `p.100-of-us.money-830.q` — Su 100 persone nel mondo, quante vivono con meno di 8,30 dollari al giorno?
-- `p.100-of-us.money-830.sentence` — I dollari sono adattati a ciò che il denaro permette di comprare in ogni Paese.
+- `p.100-of-us.money-830.sentence` — Si tiene conto di quanto costa la vita in ogni Paese.
 - `p.100-of-us.money-830.stamp` — nel mondo vivono con meno di 8,30 dollari al giorno
 
 #### 289 · `school-degree-ita`
@@ -1761,7 +1761,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 #### 293 · `people-parliament-usa`
 
 - `p.100-of-us.people-parliament-usa.q` — Su 100 parlamentari negli Stati Uniti, quanti sono donne?
-- `p.100-of-us.people-parliament-usa.sentence` — Quindi gli uomini occupano circa 71 seggi su 100 nella camera bassa.
+- `p.100-of-us.people-parliament-usa.sentence` — Quindi gli uomini occupano circa 71 seggi su 100 alla Camera dei rappresentanti.
 - `p.100-of-us.people-parliament-usa.stamp` — parlamentari negli Stati Uniti sono donne
 
 #### 294 · `home-internet-phl`
@@ -1778,9 +1778,9 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 
 #### 296 · `work-farming-pol`
 
-- `p.100-of-us.work-farming-pol.q` — Su 100 persone che lavorano in Polonia, quante lavorano nell'agricoltura?
-- `p.100-of-us.work-farming-pol.sentence` — Qui l'agricoltura comprende anche la silvicoltura e la pesca.
-- `p.100-of-us.work-farming-pol.stamp` — in Polonia lavorano nell'agricoltura
+- `p.100-of-us.work-farming-pol.q` — Su 100 persone che lavorano in Polonia, quante lavorano in agricoltura?
+- `p.100-of-us.work-farming-pol.sentence` — Qui contano anche la pesca e il lavoro nei boschi.
+- `p.100-of-us.work-farming-pol.stamp` — in Polonia lavorano in agricoltura
 
 #### 297 · `old-europe`
 
@@ -1845,7 +1845,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 #### 307 · `live-commonwealth`
 
 - `p.100-of-us.live-commonwealth.q` — Su 100 persone nel mondo, quante vivono in un Paese del Commonwealth?
-- `p.100-of-us.live-commonwealth.sentence` — Sono 56 Paesi, in maggior parte un tempo governati dal Regno Unito. L'India è il più grande.
+- `p.100-of-us.live-commonwealth.sentence` — Sono 56 Paesi, per la maggior parte un tempo governati dal Regno Unito. L'India è quello con più abitanti.
 - `p.100-of-us.live-commonwealth.stamp` — vivono nel Commonwealth
 
 #### 308 · `work-self-grc`
@@ -1935,7 +1935,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 #### 322 · `home-cooking-mex`
 
 - `p.100-of-us.home-cooking-mex.q` — Su 100 persone in Messico, quante cucinano con un combustibile pulito, come gas o elettricità?
-- `p.100-of-us.home-cooking-mex.sentence` — Le altre 12 cucinano con combustibili come legna, carbone di legna o carbone.
+- `p.100-of-us.home-cooking-mex.sentence` — Le altre 12 cucinano con combustibili come legna, carbonella o carbone.
 - `p.100-of-us.home-cooking-mex.stamp` — in Messico cucinano con combustibile pulito
 
 #### 323 · `people-65-grc`
@@ -1994,9 +1994,9 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 
 #### 332 · `money-account-egy`
 
-- `p.100-of-us.money-account-egy.q` — Su 100 adulti in Egitto, quanti hanno un conto in banca o un conto di denaro mobile?
-- `p.100-of-us.money-account-egy.sentence` — Un conto di denaro mobile sta sul telefono, e non serve una filiale di banca.
-- `p.100-of-us.money-account-egy.stamp` — adulti in Egitto hanno un conto bancario o mobile
+- `p.100-of-us.money-account-egy.q` — Su 100 adulti in Egitto, quanti hanno un conto in banca o un conto di mobile money?
+- `p.100-of-us.money-account-egy.sentence` — Un conto di mobile money sta sul telefono, e non serve una filiale di banca.
+- `p.100-of-us.money-account-egy.stamp` — adulti in Egitto hanno un conto in banca o di mobile money
 
 #### 333 · `home-largest-city-arg`
 
@@ -2019,7 +2019,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 #### 336 · `money-830-chn`
 
 - `p.100-of-us.money-830-chn.q` — Su 100 persone in Cina, quante vivono con meno di 8,30 dollari al giorno?
-- `p.100-of-us.money-830-chn.sentence` — I dollari sono adattati a ciò che il denaro permette di comprare lì.
+- `p.100-of-us.money-830-chn.sentence` — Si tiene conto di quanto costa la vita lì.
 - `p.100-of-us.money-830-chn.stamp` — in Cina vivono con meno di 8,30 dollari al giorno
 
 #### 337 · `people-65-tur`
@@ -2043,7 +2043,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 #### 340 · `live-drive-left`
 
 - `p.100-of-us.live-drive-left.q` — Su 100 persone nel mondo, quante vivono in un Paese dove si guida a sinistra?
-- `p.100-of-us.live-drive-left.sentence` — Tra questi ci sono l'India, l'Indonesia, il Pakistan e il Giappone.
+- `p.100-of-us.live-drive-left.sentence` — Tra questi Paesi ci sono l'India, l'Indonesia, il Pakistan e il Giappone.
 - `p.100-of-us.live-drive-left.stamp` — vivono dove si guida a sinistra
 
 #### 341 · `teach-primary-bra`
@@ -2090,9 +2090,9 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 
 #### 348 · `health-food`
 
-- `p.100-of-us.health-food.q` — Su 100 persone nel mondo, quante non sono sicure di avere sempre abbastanza cibo buono?
+- `p.100-of-us.health-food.q` — Su 100 persone nel mondo, quante non sono sicure di avere sempre abbastanza cibo sano?
 - `p.100-of-us.health-food.sentence` — In qualche momento dell'anno i soldi non sono bastati per averlo.
-- `p.100-of-us.health-food.stamp` — nel mondo non sono sicure di avere sempre abbastanza cibo buono
+- `p.100-of-us.health-food.stamp` — nel mondo non sono sicure di avere sempre abbastanza cibo sano
 
 #### 349 · `long-boys-ita`
 
@@ -2114,7 +2114,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 
 #### 352 · `work-women-sau`
 
-- `p.100-of-us.work-women-sau.q` — Su 100 persone che lavorano in Arabia Saudita, quante sono donne?
+- `p.100-of-us.work-women-sau.q` — Su 100 persone che lavorano o cercano lavoro in Arabia Saudita, quante sono donne?
 - `p.100-of-us.work-women-sau.sentence` — La forza lavoro conta tutte le persone che hanno un lavoro o lo cercano.
 - `p.100-of-us.work-women-sau.stamp` — tra chi lavora in Arabia Saudita sono donne
 
@@ -2151,7 +2151,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 #### 358 · `home-cooking-gha`
 
 - `p.100-of-us.home-cooking-gha.q` — Su 100 persone in Ghana, quante cucinano con un combustibile pulito, come gas o elettricità?
-- `p.100-of-us.home-cooking-gha.sentence` — Le altre 65 cucinano con combustibili come legna, carbone di legna o carbone.
+- `p.100-of-us.home-cooking-gha.sentence` — Le altre 65 cucinano con combustibili come legna, carbonella o carbone.
 - `p.100-of-us.home-cooking-gha.stamp` — in Ghana cucinano con combustibile pulito
 
 #### 359 · `people-parliament-chn`
@@ -2174,9 +2174,9 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 
 #### 362 · `work-farming-mdg`
 
-- `p.100-of-us.work-farming-mdg.q` — Su 100 persone che lavorano in Madagascar, quante lavorano nell'agricoltura?
-- `p.100-of-us.work-farming-mdg.sentence` — Qui l'agricoltura comprende anche la silvicoltura e la pesca.
-- `p.100-of-us.work-farming-mdg.stamp` — in Madagascar lavorano nell'agricoltura
+- `p.100-of-us.work-farming-mdg.q` — Su 100 persone che lavorano in Madagascar, quante lavorano in agricoltura?
+- `p.100-of-us.work-farming-mdg.sentence` — Qui contano anche la pesca e il lavoro nei boschi.
+- `p.100-of-us.work-farming-mdg.stamp` — in Madagascar lavorano in agricoltura
 
 #### 363 · `long-girls-ind`
 
@@ -2217,7 +2217,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 #### 369 · `money-420`
 
 - `p.100-of-us.money-420.q` — Su 100 persone nel mondo, quante vivono con meno di 4,20 dollari al giorno?
-- `p.100-of-us.money-420.sentence` — I dollari sono adattati a ciò che il denaro permette di comprare in ogni Paese.
+- `p.100-of-us.money-420.sentence` — Si tiene conto di quanto costa la vita in ogni Paese.
 - `p.100-of-us.money-420.stamp` — nel mondo vivono con meno di 4,20 dollari al giorno
 
 #### 370 · `home-big-city-gbr`
@@ -2229,7 +2229,7 @@ The lines of the first batch (claude/logicers-strings-it.md, section T, keyed by
 #### 371 · `money-830-phl`
 
 - `p.100-of-us.money-830-phl.q` — Su 100 persone nelle Filippine, quante vivono con meno di 8,30 dollari al giorno?
-- `p.100-of-us.money-830-phl.sentence` — I dollari sono adattati a ciò che il denaro permette di comprare lì.
+- `p.100-of-us.money-830-phl.sentence` — Si tiene conto di quanto costa la vita lì.
 - `p.100-of-us.money-830-phl.stamp` — nelle Filippine vivono con meno di 8,30 dollari al giorno
 
 #### 372 · `work-self-nga`

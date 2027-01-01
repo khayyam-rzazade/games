@@ -981,7 +981,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 163 · `people-ministers-zaf`
 
 - `p.100-of-us.people-ministers-zaf.q` — Güney Afrika'daki 100 bakandan kaçı kadın?
-- `p.100-of-us.people-ministers-zaf.sentence` — 2025 yılında sayıldı. Dünyanın tamamında bu sayı yaklaşık 22.
+- `p.100-of-us.people-ministers-zaf.sentence` — 2025 verisi. Dünyanın tamamında bu sayı yaklaşık 22.
 - `p.100-of-us.people-ministers-zaf.stamp` — Güney Afrika'da bakanlar kadın
 
 #### 164 · `work-boss-ita`
@@ -1083,7 +1083,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 180 · `people-ministers-mex`
 
 - `p.100-of-us.people-ministers-mex.q` — Meksika'daki 100 bakandan kaçı kadın?
-- `p.100-of-us.people-ministers-mex.sentence` — 2025 yılında sayıldı. Dünyanın tamamında bu sayı yaklaşık 22.
+- `p.100-of-us.people-ministers-mex.sentence` — 2025 verisi. Dünyanın tamamında bu sayı yaklaşık 22.
 - `p.100-of-us.people-ministers-mex.stamp` — Meksika'da bakanlar kadın
 
 #### 181 · `live-south-of-sahara`
@@ -1143,7 +1143,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 190 · `money-830-ind`
 
 - `p.100-of-us.money-830-ind.q` — Hindistan'daki 100 kişiden kaçı günde 8,30 dolardan az parayla yaşıyor?
-- `p.100-of-us.money-830-ind.sentence` — Dolar tutarı, o ülkede paranın satın alabildiği şeye göre ayarlanmıştır.
+- `p.100-of-us.money-830-ind.sentence` — Dolar, o ülkedeki alım gücüne göre hesaplandı.
 - `p.100-of-us.money-830-ind.stamp` — Hindistan'da günde 8,30 dolardan azla yaşıyor
 
 #### 191 · `home-soap-nga`
@@ -1359,7 +1359,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 226 · `money-830-col`
 
 - `p.100-of-us.money-830-col.q` — Kolombiya'daki 100 kişiden kaçı günde 8,30 dolardan az parayla yaşıyor?
-- `p.100-of-us.money-830-col.sentence` — Dolar tutarı, o ülkede paranın satın alabildiği şeye göre ayarlanmıştır.
+- `p.100-of-us.money-830-col.sentence` — Dolar, o ülkedeki alım gücüne göre hesaplandı.
 - `p.100-of-us.money-830-col.stamp` — Kolombiya'da günde 8,30 dolardan azla yaşıyor
 
 #### 227 · `health-tobacco-men-tur`
@@ -1389,7 +1389,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 231 · `people-ministers-fin`
 
 - `p.100-of-us.people-ministers-fin.q` — Finlandiya'daki 100 bakandan kaçı kadın?
-- `p.100-of-us.people-ministers-fin.sentence` — 2025 yılında sayıldı. Dünyanın tamamında bu sayı yaklaşık 22.
+- `p.100-of-us.people-ministers-fin.sentence` — 2025 verisi. Dünyanın tamamında bu sayı yaklaşık 22.
 - `p.100-of-us.people-ministers-fin.stamp` — Finlandiya'da bakanlar kadın
 
 #### 232 · `live-spanish`
@@ -1473,7 +1473,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 245 · `people-ministers-tur`
 
 - `p.100-of-us.people-ministers-tur.q` — Türkiye'deki 100 bakandan kaçı kadın?
-- `p.100-of-us.people-ministers-tur.sentence` — 2025 yılında sayıldı. Dünyanın tamamında bu sayı yaklaşık 22.
+- `p.100-of-us.people-ministers-tur.sentence` — 2025 verisi. Dünyanın tamamında bu sayı yaklaşık 22.
 - `p.100-of-us.people-ministers-tur.stamp` — Türkiye'de bakanlar kadın
 
 #### 246 · `youth-neither-bra`
@@ -1491,7 +1491,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 248 · `money-830-bra`
 
 - `p.100-of-us.money-830-bra.q` — Brezilya'daki 100 kişiden kaçı günde 8,30 dolardan az parayla yaşıyor?
-- `p.100-of-us.money-830-bra.sentence` — Dolar tutarı, o ülkede paranın satın alabildiği şeye göre ayarlanmıştır.
+- `p.100-of-us.money-830-bra.sentence` — Dolar, o ülkedeki alım gücüne göre hesaplandı.
 - `p.100-of-us.money-830-bra.stamp` — Brezilya'da günde 8,30 dolardan azla yaşıyor
 
 #### 249 · `long-boys-usa`
@@ -1545,7 +1545,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 257 · `poor-south-of-sahara`
 
 - `p.100-of-us.poor-south-of-sahara.q` — Dünyada günde 3 dolardan az parayla yaşayan 100 kişiden kaçı Sahra'nın güneyindeki Afrika'da yaşıyor?
-- `p.100-of-us.poor-south-of-sahara.sentence` — Dolar tutarı, her ülkede paranın satın alabildiği şeye göre ayarlanmıştır.
+- `p.100-of-us.poor-south-of-sahara.sentence` — Dolar, her ülkedeki alım gücüne göre hesaplandı.
 - `p.100-of-us.poor-south-of-sahara.stamp` — günde 3 dolardan azla yaşayanlar Sahra'nın güneyindeki Afrika'da yaşıyor
 
 #### 258 · `teach-university-gbr`
@@ -1575,7 +1575,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 262 · `countryside-india`
 
 - `p.100-of-us.countryside-india.q` — Dünyada kırsal bölgelerde yaşayan 100 kişiden kaçı Hindistan'da yaşıyor?
-- `p.100-of-us.countryside-india.sentence` — Hindistan'ın kendisinde her 100 kişiden yaklaşık 64'ü kırsal bölgelerde yaşıyor.
+- `p.100-of-us.countryside-india.sentence` — Hindistan'da ise her 100 kişiden yaklaşık 64'ü kırsalda yaşıyor.
 - `p.100-of-us.countryside-india.stamp` — kırsalda yaşayanlar Hindistan'da yaşıyor
 
 #### 263 · `home-soap-eth`
@@ -1731,7 +1731,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 288 · `money-830`
 
 - `p.100-of-us.money-830.q` — Dünyadaki 100 kişiden kaçı günde 8,30 dolardan az parayla yaşıyor?
-- `p.100-of-us.money-830.sentence` — Dolar tutarı, her ülkede paranın satın alabildiği şeye göre ayarlanmıştır.
+- `p.100-of-us.money-830.sentence` — Dolar, her ülkedeki alım gücüne göre hesaplandı.
 - `p.100-of-us.money-830.stamp` — dünyada günde 8,30 dolardan azla yaşıyor
 
 #### 289 · `school-degree-ita`
@@ -1977,7 +1977,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 329 · `people-ministers-jpn`
 
 - `p.100-of-us.people-ministers-jpn.q` — Japonya'daki 100 bakandan kaçı kadın?
-- `p.100-of-us.people-ministers-jpn.sentence` — 2025 yılında sayıldı. Dünyanın tamamında bu sayı yaklaşık 22.
+- `p.100-of-us.people-ministers-jpn.sentence` — 2025 verisi. Dünyanın tamamında bu sayı yaklaşık 22.
 - `p.100-of-us.people-ministers-jpn.stamp` — Japonya'da bakanlar kadın
 
 #### 330 · `home-soap-ind`
@@ -2019,7 +2019,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 336 · `money-830-chn`
 
 - `p.100-of-us.money-830-chn.q` — Çin'deki 100 kişiden kaçı günde 8,30 dolardan az parayla yaşıyor?
-- `p.100-of-us.money-830-chn.sentence` — Dolar tutarı, o ülkede paranın satın alabildiği şeye göre ayarlanmıştır.
+- `p.100-of-us.money-830-chn.sentence` — Dolar, o ülkedeki alım gücüne göre hesaplandı.
 - `p.100-of-us.money-830-chn.stamp` — Çin'de günde 8,30 dolardan azla yaşıyor
 
 #### 337 · `people-65-tur`
@@ -2061,7 +2061,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 343 · `people-ministers-ita`
 
 - `p.100-of-us.people-ministers-ita.q` — İtalya'daki 100 bakandan kaçı kadın?
-- `p.100-of-us.people-ministers-ita.sentence` — 2025 yılında sayıldı. Dünyanın tamamında bu sayı yaklaşık 22.
+- `p.100-of-us.people-ministers-ita.sentence` — 2025 verisi. Dünyanın tamamında bu sayı yaklaşık 22.
 - `p.100-of-us.people-ministers-ita.stamp` — İtalya'da bakanlar kadın
 
 #### 344 · `health-diabetes-usa`
@@ -2211,13 +2211,13 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 368 · `people-ministers`
 
 - `p.100-of-us.people-ministers.q` — Dünyadaki 100 bakandan kaçı kadın?
-- `p.100-of-us.people-ministers.sentence` — 2025 yılında sayıldı.
+- `p.100-of-us.people-ministers.sentence` — 2025 verisi.
 - `p.100-of-us.people-ministers.stamp` — dünyada bakanlar kadın
 
 #### 369 · `money-420`
 
 - `p.100-of-us.money-420.q` — Dünyadaki 100 kişiden kaçı günde 4,20 dolardan az parayla yaşıyor?
-- `p.100-of-us.money-420.sentence` — Dolar tutarı, her ülkede paranın satın alabildiği şeye göre ayarlanmıştır.
+- `p.100-of-us.money-420.sentence` — Dolar, her ülkedeki alım gücüne göre hesaplandı.
 - `p.100-of-us.money-420.stamp` — dünyada günde 4,20 dolardan azla yaşıyor
 
 #### 370 · `home-big-city-gbr`
@@ -2229,7 +2229,7 @@ The lines of the first batch (claude/logicers-strings-tr.md, section T, keyed by
 #### 371 · `money-830-phl`
 
 - `p.100-of-us.money-830-phl.q` — Filipinler'deki 100 kişiden kaçı günde 8,30 dolardan az parayla yaşıyor?
-- `p.100-of-us.money-830-phl.sentence` — Dolar tutarı, o ülkede paranın satın alabildiği şeye göre ayarlanmıştır.
+- `p.100-of-us.money-830-phl.sentence` — Dolar, o ülkedeki alım gücüne göre hesaplandı.
 - `p.100-of-us.money-830-phl.stamp` — Filipinler'de günde 8,30 dolardan azla yaşıyor
 
 #### 372 · `work-self-nga`

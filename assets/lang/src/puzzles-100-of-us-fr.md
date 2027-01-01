@@ -964,7 +964,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 - `p.100-of-us.work-industry-vnm.q` — Sur 100 personnes qui travaillent au Vietnam, combien sont dans l’industrie, comme les usines et la construction ?
 - `p.100-of-us.work-industry-vnm.sentence` — L’industrie, c’est les mines, les usines, la construction, ainsi que la production d’énergie et d’eau.
-- `p.100-of-us.work-industry-vnm.stamp` — sont dans l’industrie au Vietnam
+- `p.100-of-us.work-industry-vnm.stamp` — personnes qui travaillent au Vietnam sont dans l’industrie
 
 #### 161 · `home-soap`
 
@@ -994,7 +994,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 - `p.100-of-us.work-short-week-nld.q` — Sur 100 personnes qui travaillent aux Pays-Bas, combien travaillent moins de 35 heures par semaine ?
 - `p.100-of-us.work-short-week-nld.sentence` — Les 38 autres travaillent 35 heures ou plus.
-- `p.100-of-us.work-short-week-nld.stamp` — travaillent moins de 35 heures par semaine aux Pays-Bas
+- `p.100-of-us.work-short-week-nld.stamp` — personnes qui travaillent aux Pays-Bas font moins de 35 heures par semaine
 
 #### 166 · `work-women-active-irn`
 
@@ -1065,14 +1065,14 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 #### 177 · `money-account-ita`
 
 - `p.100-of-us.money-account-ita.q` — Sur 100 adultes en Italie, combien ont un compte en banque ou un compte d’argent mobile ?
-- `p.100-of-us.money-account-ita.sentence` — Un compte d’argent mobile se trouve sur un téléphone, sans besoin d’agence bancaire.
+- `p.100-of-us.money-account-ita.sentence` — Un compte d’argent mobile se trouve sur un téléphone, pas besoin d’agence bancaire.
 - `p.100-of-us.money-account-ita.stamp` — adultes en Italie ont un compte en banque ou d’argent mobile
 
 #### 178 · `work-self-usa`
 
 - `p.100-of-us.work-self-usa.q` — Sur 100 personnes qui travaillent aux États-Unis, combien travaillent à leur compte ?
 - `p.100-of-us.work-self-usa.sentence` — Cela comprend les personnes qui aident dans un commerce ou une ferme de famille sans être payées.
-- `p.100-of-us.work-self-usa.stamp` — travaillent à leur compte aux États-Unis
+- `p.100-of-us.work-self-usa.stamp` — personnes qui travaillent aux États-Unis sont à leur compte
 
 #### 179 · `health-tobacco-men-chn`
 
@@ -1138,7 +1138,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 - `p.100-of-us.work-services-chn.q` — Sur 100 personnes qui travaillent en Chine, combien sont dans les services, comme les magasins, les écoles et les bureaux ?
 - `p.100-of-us.work-services-chn.sentence` — Les services couvrent le commerce, les transports, les hôtels, l’enseignement, la santé et le travail de bureau.
-- `p.100-of-us.work-services-chn.stamp` — sont dans les services en Chine
+- `p.100-of-us.work-services-chn.stamp` — personnes qui travaillent en Chine sont dans les services
 
 #### 190 · `money-830-ind`
 
@@ -1168,7 +1168,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 - `p.100-of-us.work-self-ind.q` — Sur 100 personnes qui travaillent en Inde, combien travaillent à leur compte ?
 - `p.100-of-us.work-self-ind.sentence` — Cela comprend les personnes qui aident dans un commerce ou une ferme de famille sans être payées.
-- `p.100-of-us.work-self-ind.stamp` — travaillent à leur compte en Inde
+- `p.100-of-us.work-self-ind.stamp` — personnes qui travaillent en Inde sont à leur compte
 
 #### 195 · `live-monarchy`
 
@@ -1180,7 +1180,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 - `p.100-of-us.work-short-week-gbr.q` — Sur 100 personnes qui travaillent au Royaume-Uni, combien travaillent moins de 35 heures par semaine ?
 - `p.100-of-us.work-short-week-gbr.sentence` — Les 58 autres travaillent 35 heures ou plus.
-- `p.100-of-us.work-short-week-gbr.stamp` — travaillent moins de 35 heures par semaine au Royaume-Uni
+- `p.100-of-us.work-short-week-gbr.stamp` — personnes qui travaillent au Royaume-Uni font moins de 35 heures par semaine
 
 #### 197 · `health-tobacco-women`
 
@@ -1234,7 +1234,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 - `p.100-of-us.work-industry-tur.q` — Sur 100 personnes qui travaillent en Turquie, combien sont dans l’industrie, comme les usines et la construction ?
 - `p.100-of-us.work-industry-tur.sentence` — L’industrie, c’est les mines, les usines, la construction, ainsi que la production d’énergie et d’eau.
-- `p.100-of-us.work-industry-tur.stamp` — sont dans l’industrie en Turquie
+- `p.100-of-us.work-industry-tur.stamp` — personnes qui travaillent en Turquie sont dans l’industrie
 
 #### 206 · `people-65-egy`
 
@@ -1258,7 +1258,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 - `p.100-of-us.work-short-week-usa.q` — Sur 100 personnes qui travaillent aux États-Unis, combien travaillent moins de 35 heures par semaine ?
 - `p.100-of-us.work-short-week-usa.sentence` — Les 73 autres travaillent 35 heures ou plus.
-- `p.100-of-us.work-short-week-usa.stamp` — travaillent moins de 35 heures par semaine aux États-Unis
+- `p.100-of-us.work-short-week-usa.stamp` — personnes qui travaillent aux États-Unis font moins de 35 heures par semaine
 
 #### 210 · `teach-primary-chn`
 
@@ -1282,7 +1282,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 - `p.100-of-us.work-industry-gbr.q` — Sur 100 personnes qui travaillent au Royaume-Uni, combien sont dans l’industrie, comme les usines et la construction ?
 - `p.100-of-us.work-industry-gbr.sentence` — L’industrie, c’est les mines, les usines, la construction, ainsi que la production d’énergie et d’eau.
-- `p.100-of-us.work-industry-gbr.stamp` — sont dans l’industrie au Royaume-Uni
+- `p.100-of-us.work-industry-gbr.stamp` — personnes qui travaillent au Royaume-Uni sont dans l’industrie
 
 #### 214 · `home-largest-city-tur`
 
@@ -1324,7 +1324,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 - `p.100-of-us.work-self-ita.q` — Sur 100 personnes qui travaillent en Italie, combien travaillent à leur compte ?
 - `p.100-of-us.work-self-ita.sentence` — Cela comprend les personnes qui aident dans un commerce ou une ferme de famille sans être payées.
-- `p.100-of-us.work-self-ita.stamp` — travaillent à leur compte en Italie
+- `p.100-of-us.work-self-ita.stamp` — personnes qui travaillent en Italie sont à leur compte
 
 #### 221 · `home-big-city`
 
@@ -1407,7 +1407,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 #### 234 · `money-account-phl`
 
 - `p.100-of-us.money-account-phl.q` — Sur 100 adultes aux Philippines, combien ont un compte en banque ou un compte d’argent mobile ?
-- `p.100-of-us.money-account-phl.sentence` — Un compte d’argent mobile se trouve sur un téléphone, sans besoin d’agence bancaire.
+- `p.100-of-us.money-account-phl.sentence` — Un compte d’argent mobile se trouve sur un téléphone, pas besoin d’agence bancaire.
 - `p.100-of-us.money-account-phl.stamp` — adultes aux Philippines ont un compte en banque ou d’argent mobile
 
 #### 235 · `work-youth-jobless`
@@ -1504,13 +1504,13 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 - `p.100-of-us.work-services-ind.q` — Sur 100 personnes qui travaillent en Inde, combien sont dans les services, comme les magasins, les écoles et les bureaux ?
 - `p.100-of-us.work-services-ind.sentence` — Les services couvrent le commerce, les transports, les hôtels, l’enseignement, la santé et le travail de bureau.
-- `p.100-of-us.work-services-ind.stamp` — sont dans les services en Inde
+- `p.100-of-us.work-services-ind.stamp` — personnes qui travaillent en Inde sont dans les services
 
 #### 251 · `work-farming-tha`
 
 - `p.100-of-us.work-farming-tha.q` — Sur 100 personnes qui travaillent en Thaïlande, combien travaillent dans l’agriculture ?
 - `p.100-of-us.work-farming-tha.sentence` — Ici, l’agriculture comprend aussi le travail en forêt et la pêche.
-- `p.100-of-us.work-farming-tha.stamp` — travaillent dans l’agriculture en Thaïlande
+- `p.100-of-us.work-farming-tha.stamp` — personnes qui travaillent en Thaïlande sont dans l’agriculture
 
 #### 252 · `work-managers-ita`
 
@@ -1522,7 +1522,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 - `p.100-of-us.work-short-week-deu.q` — Sur 100 personnes qui travaillent en Allemagne, combien travaillent moins de 35 heures par semaine ?
 - `p.100-of-us.work-short-week-deu.sentence` — Les 56 autres travaillent 35 heures ou plus.
-- `p.100-of-us.work-short-week-deu.stamp` — travaillent moins de 35 heures par semaine en Allemagne
+- `p.100-of-us.work-short-week-deu.stamp` — personnes qui travaillent en Allemagne font moins de 35 heures par semaine
 
 #### 254 · `home-city-usa`
 
@@ -1594,7 +1594,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 - `p.100-of-us.work-farming-tur.q` — Sur 100 personnes qui travaillent en Turquie, combien travaillent dans l’agriculture ?
 - `p.100-of-us.work-farming-tur.sentence` — Ici, l’agriculture comprend aussi le travail en forêt et la pêche.
-- `p.100-of-us.work-farming-tur.stamp` — travaillent dans l’agriculture en Turquie
+- `p.100-of-us.work-farming-tur.stamp` — personnes qui travaillent en Turquie sont dans l’agriculture
 
 #### 266 · `health-tobacco-women-fra`
 
@@ -1612,7 +1612,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 - `p.100-of-us.work-short-week-tur.q` — Sur 100 personnes qui travaillent en Turquie, combien travaillent moins de 35 heures par semaine ?
 - `p.100-of-us.work-short-week-tur.sentence` — Les 76 autres travaillent 35 heures ou plus.
-- `p.100-of-us.work-short-week-tur.stamp` — travaillent moins de 35 heures par semaine en Turquie
+- `p.100-of-us.work-short-week-tur.stamp` — personnes qui travaillent en Turquie font moins de 35 heures par semaine
 
 #### 269 · `home-largest-city-gbr`
 
@@ -1780,7 +1780,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 - `p.100-of-us.work-farming-pol.q` — Sur 100 personnes qui travaillent en Pologne, combien travaillent dans l’agriculture ?
 - `p.100-of-us.work-farming-pol.sentence` — Ici, l’agriculture comprend aussi le travail en forêt et la pêche.
-- `p.100-of-us.work-farming-pol.stamp` — travaillent dans l’agriculture en Pologne
+- `p.100-of-us.work-farming-pol.stamp` — personnes qui travaillent en Pologne sont dans l’agriculture
 
 #### 297 · `old-europe`
 
@@ -1822,7 +1822,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 - `p.100-of-us.work-services-usa.q` — Sur 100 personnes qui travaillent aux États-Unis, combien sont dans les services, comme les magasins, les écoles et les bureaux ?
 - `p.100-of-us.work-services-usa.sentence` — Les services couvrent le commerce, les transports, les hôtels, l’enseignement, la santé et le travail de bureau.
-- `p.100-of-us.work-services-usa.stamp` — sont dans les services aux États-Unis
+- `p.100-of-us.work-services-usa.stamp` — personnes qui travaillent aux États-Unis sont dans les services
 
 #### 304 · `city-china`
 
@@ -1852,7 +1852,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 - `p.100-of-us.work-self-grc.q` — Sur 100 personnes qui travaillent en Grèce, combien travaillent à leur compte ?
 - `p.100-of-us.work-self-grc.sentence` — Cela comprend les personnes qui aident dans un commerce ou une ferme de famille sans être payées.
-- `p.100-of-us.work-self-grc.stamp` — travaillent à leur compte en Grèce
+- `p.100-of-us.work-self-grc.stamp` — personnes qui travaillent en Grèce sont à leur compte
 
 #### 309 · `teach-university-ita`
 
@@ -1995,7 +1995,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 #### 332 · `money-account-egy`
 
 - `p.100-of-us.money-account-egy.q` — Sur 100 adultes en Égypte, combien ont un compte en banque ou un compte d’argent mobile ?
-- `p.100-of-us.money-account-egy.sentence` — Un compte d’argent mobile se trouve sur un téléphone, sans besoin d’agence bancaire.
+- `p.100-of-us.money-account-egy.sentence` — Un compte d’argent mobile se trouve sur un téléphone, pas besoin d’agence bancaire.
 - `p.100-of-us.money-account-egy.stamp` — adultes en Égypte ont un compte en banque ou d’argent mobile
 
 #### 333 · `home-largest-city-arg`
@@ -2122,7 +2122,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 - `p.100-of-us.work-self-bra.q` — Sur 100 personnes qui travaillent au Brésil, combien travaillent à leur compte ?
 - `p.100-of-us.work-self-bra.sentence` — Cela comprend les personnes qui aident dans un commerce ou une ferme de famille sans être payées.
-- `p.100-of-us.work-self-bra.stamp` — travaillent à leur compte au Brésil
+- `p.100-of-us.work-self-bra.stamp` — personnes qui travaillent au Brésil sont à leur compte
 
 #### 354 · `home-city-tur`
 
@@ -2176,7 +2176,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 - `p.100-of-us.work-farming-mdg.q` — Sur 100 personnes qui travaillent à Madagascar, combien travaillent dans l’agriculture ?
 - `p.100-of-us.work-farming-mdg.sentence` — Ici, l’agriculture comprend aussi le travail en forêt et la pêche.
-- `p.100-of-us.work-farming-mdg.stamp` — travaillent dans l’agriculture à Madagascar
+- `p.100-of-us.work-farming-mdg.stamp` — personnes qui travaillent à Madagascar sont dans l’agriculture
 
 #### 363 · `long-girls-ind`
 
@@ -2236,7 +2236,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 - `p.100-of-us.work-self-nga.q` — Sur 100 personnes qui travaillent au Nigeria, combien travaillent à leur compte ?
 - `p.100-of-us.work-self-nga.sentence` — Cela comprend les personnes qui aident dans un commerce ou une ferme de famille sans être payées.
-- `p.100-of-us.work-self-nga.stamp` — travaillent à leur compte au Nigeria
+- `p.100-of-us.work-self-nga.stamp` — personnes qui travaillent au Nigeria sont à leur compte
 
 #### 373 · `youth-neither-tur`
 

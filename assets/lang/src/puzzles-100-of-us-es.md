@@ -1005,7 +1005,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 #### 167 · `people-children-cod`
 
 - `p.100-of-us.people-children-cod.q` — De 100 personas en la República Democrática del Congo, ¿cuántas son niños menores de 15 años?
-- `p.100-of-us.people-children-cod.sentence` — Eso cuenta a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.
+- `p.100-of-us.people-children-cod.sentence` — Eso incluye a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.
 - `p.100-of-us.people-children-cod.stamp` — personas en la República Democrática del Congo son niños menores de 15 años
 
 #### 168 · `teach-university-gha`
@@ -1041,7 +1041,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 #### 173 · `work-women-usa`
 
 - `p.100-of-us.work-women-usa.q` — De 100 personas de la fuerza laboral de Estados Unidos, ¿cuántas son mujeres?
-- `p.100-of-us.work-women-usa.sentence` — La fuerza laboral cuenta a todas las personas que tienen un empleo o lo buscan.
+- `p.100-of-us.work-women-usa.sentence` — La fuerza laboral incluye a todas las personas que tienen un empleo o lo buscan.
 - `p.100-of-us.work-women-usa.stamp` — personas de la fuerza laboral de Estados Unidos son mujeres
 
 #### 174 · `people-born-abroad-sau`
@@ -1084,7 +1084,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 - `p.100-of-us.people-ministers-mex.q` — De 100 ministros de gobierno en México, ¿cuántos son mujeres?
 - `p.100-of-us.people-ministers-mex.sentence` — Dato de 2025. En todo el mundo son unos 22 de cada 100.
-- `p.100-of-us.people-ministers-mex.stamp` — ministros de México son mujeres
+- `p.100-of-us.people-ministers-mex.stamp` — ministros de gobierno en México son mujeres
 
 #### 181 · `live-south-of-sahara`
 
@@ -1095,13 +1095,13 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 #### 182 · `people-children-kor`
 
 - `p.100-of-us.people-children-kor.q` — De 100 personas en Corea del Sur, ¿cuántas son niños menores de 15 años?
-- `p.100-of-us.people-children-kor.sentence` — Eso cuenta a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.
+- `p.100-of-us.people-children-kor.sentence` — Eso incluye a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.
 - `p.100-of-us.people-children-kor.stamp` — personas en Corea del Sur son niños menores de 15 años
 
 #### 183 · `work-women-tur`
 
 - `p.100-of-us.work-women-tur.q` — De 100 personas de la fuerza laboral de Turquía, ¿cuántas son mujeres?
-- `p.100-of-us.work-women-tur.sentence` — La fuerza laboral cuenta a todas las personas que tienen un empleo o lo buscan.
+- `p.100-of-us.work-women-tur.sentence` — La fuerza laboral incluye a todas las personas que tienen un empleo o lo buscan.
 - `p.100-of-us.work-women-tur.stamp` — personas de la fuerza laboral de Turquía son mujeres
 
 #### 184 · `work-boss-deu`
@@ -1269,7 +1269,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 #### 211 · `people-children-tur`
 
 - `p.100-of-us.people-children-tur.q` — De 100 personas en Turquía, ¿cuántas son niños menores de 15 años?
-- `p.100-of-us.people-children-tur.sentence` — Eso cuenta a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.
+- `p.100-of-us.people-children-tur.sentence` — Eso incluye a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.
 - `p.100-of-us.people-children-tur.stamp` — personas en Turquía son niños menores de 15 años
 
 #### 212 · `live-three-biggest`
@@ -1533,7 +1533,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 #### 255 · `people-children-fra`
 
 - `p.100-of-us.people-children-fra.q` — De 100 personas en Francia, ¿cuántas son niños menores de 15 años?
-- `p.100-of-us.people-children-fra.sentence` — Eso cuenta a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.
+- `p.100-of-us.people-children-fra.sentence` — Eso incluye a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.
 - `p.100-of-us.people-children-fra.stamp` — personas en Francia son niños menores de 15 años
 
 #### 256 · `work-youth-jobless-zaf`
@@ -1683,7 +1683,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 #### 280 · `people-children-ita`
 
 - `p.100-of-us.people-children-ita.q` — De 100 personas en Italia, ¿cuántas son niños menores de 15 años?
-- `p.100-of-us.people-children-ita.sentence` — Eso cuenta a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.
+- `p.100-of-us.people-children-ita.sentence` — Eso incluye a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.
 - `p.100-of-us.people-children-ita.stamp` — personas en Italia son niños menores de 15 años
 
 #### 281 · `work-women-active-mdg`
@@ -2115,7 +2115,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 #### 352 · `work-women-sau`
 
 - `p.100-of-us.work-women-sau.q` — De 100 personas de la fuerza laboral de Arabia Saudita, ¿cuántas son mujeres?
-- `p.100-of-us.work-women-sau.sentence` — La fuerza laboral cuenta a todas las personas que tienen un empleo o lo buscan.
+- `p.100-of-us.work-women-sau.sentence` — La fuerza laboral incluye a todas las personas que tienen un empleo o lo buscan.
 - `p.100-of-us.work-women-sau.stamp` — personas de la fuerza laboral de Arabia Saudita son mujeres
 
 #### 353 · `work-self-bra`

@@ -288,8 +288,13 @@ dialog.mk-dlg-wide { width: min(100% - 24px, 36rem); }
 .mk-btnrow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .mk-btnrow .chip, .mk-btnrow .btn { gap: 8px; }
 .mk-btnrow .btn { min-height: 46px; font-size: 1rem; padding: 0 18px; }
-.mk-del { appearance: none; border: 0; background: none; margin-top: 14px; padding: 8px 0; font: inherit; font-weight: 700; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.mk-del.mk-armed { color: var(--ink); text-decoration-thickness: 2px; }
+/* 1 Jan 2027: "Delete this game" is a real button, the Studio's danger button (an important action never looks like a text link);
+   armed by the first tap, it fills until the second tap or the four seconds are over */
+.mk-del { appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; margin-top: 14px; padding: 0 20px; border: 0; border-radius: 999px; background: transparent; font: inherit; font-weight: 700; color: #FF9C8F; text-decoration: none; box-shadow: inset 0 0 0 1.5px rgba(255, 156, 143, .38); cursor: pointer; transition: background-color .15s, color .15s, box-shadow .15s; }
+.mk-del:hover, .mk-del:focus-visible { background: rgba(255, 156, 143, .1); box-shadow: inset 0 0 0 1.5px rgba(255, 156, 143, .62); }
+.mk-del.mk-armed { background: #FF9C8F; color: #2A0B07; box-shadow: none; }
+.mk-btnrow .mk-del { margin-top: 0; }
+@media (prefers-reduced-motion: reduce) { .mk-del { transition: none; } }
 .mk-sheet .mk-small { margin-top: 6px; }
 .mk-sheet ol.mk-colstrip { margin: 0; padding: 0; }      /* the site's .sheet ol and li are for numbered text */
 .mk-sheet li { margin-top: 0; }

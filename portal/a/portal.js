@@ -1069,7 +1069,7 @@
     var gr = $(".gc-rate", li);                               // the average where it shows (chat Hooks), never the number of ratings
     if (gr) { if (typeof g.rate === "number" && g.rate >= 1 && g.rate <= 5 && !g.logicers) { $(".gc-rate-v", gr).textContent = rateFmt(g.rate); gr.hidden = false; } else gr.parentNode.removeChild(gr); }
     var bk = $(".gc-back", li), mi = $(".gc-mins", li), nums = $(".gc-nums", li);   // who comes back (%) and its minutes, once known (chat Fix)
-    if (bk) { if (typeof g.back === "number" && g.back > 0 && g.back <= 100) { var bt = (W.back || "{p}").replace("{p}", pct(g.back)); $(".gc-back-v", bk).textContent = pct(g.back); bk.setAttribute("aria-label", bt); bk.setAttribute("title", bt); bk.hidden = false; } else bk.parentNode.removeChild(bk); }
+    if (bk) { if (typeof g.back === "number" && g.back >= 20 && g.back <= 100) { var bt = (W.back || "{p}").replace("{p}", pct(g.back)); $(".gc-back-v", bk).textContent = pct(g.back); bk.setAttribute("aria-label", bt); bk.setAttribute("title", bt); bk.hidden = false; } else bk.parentNode.removeChild(bk); }
     if (mi) { if (g.mins >= 1) { mi.textContent = minsText(g.mins); mi.hidden = false; } else mi.parentNode.removeChild(mi); }
     if (nums && !nums.firstElementChild) nums.parentNode.removeChild(nums);
     $(".gc-en", li).hidden = !g.en;

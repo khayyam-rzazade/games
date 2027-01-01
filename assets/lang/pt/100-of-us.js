@@ -795,7 +795,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "na Tailândia têm 65 anos ou mais"
  },
  "youth-neither-deu": {
-  "q": "De cada 100 jovens na Alemanha, quantos não estudam, não trabalham nem fazem um curso profissional?",
+  "q": "De cada 100 jovens na Alemanha, quantos não estudam, não trabalham nem fazem um curso profissionalizante?",
   "sentence": "Jovem aqui é quem tem de 15 a 24 anos.",
   "stamp": "jovens na Alemanha não estudam, não trabalham nem fazem curso"
  },
@@ -1035,9 +1035,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "no Egito têm 65 anos ou mais"
  },
  "health-food-per": {
-  "q": "De cada 100 pessoas no Peru, quantas nem sempre têm garantida comida boa e suficiente?",
+  "q": "De cada 100 pessoas no Peru, quantas nem sempre têm comida boa e suficiente?",
   "sentence": "Em algum momento do ano, faltou dinheiro para isso.",
-  "stamp": "no Peru nem sempre têm garantida comida boa e suficiente"
+  "stamp": "no Peru nem sempre têm comida boa e suficiente"
  },
  "work-managers-phl": {
   "q": "De cada 100 gerentes nas Filipinas, quantos são mulheres?",
@@ -1230,7 +1230,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "ministros na Turquia são mulheres"
  },
  "youth-neither-bra": {
-  "q": "De cada 100 jovens no Brasil, quantos não estudam, não trabalham nem fazem um curso profissional?",
+  "q": "De cada 100 jovens no Brasil, quantos não estudam, não trabalham nem fazem um curso profissionalizante?",
   "sentence": "Jovem aqui é quem tem de 15 a 24 anos.",
   "stamp": "jovens no Brasil não estudam, não trabalham nem fazem curso"
  },
@@ -1320,9 +1320,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "na Etiópia têm água e sabão em casa"
  },
  "health-food-ken": {
-  "q": "De cada 100 pessoas no Quênia, quantas nem sempre têm garantida comida boa e suficiente?",
+  "q": "De cada 100 pessoas no Quênia, quantas nem sempre têm comida boa e suficiente?",
   "sentence": "Em algum momento do ano, faltou dinheiro para isso.",
-  "stamp": "no Quênia nem sempre têm garantida comida boa e suficiente"
+  "stamp": "no Quênia nem sempre têm comida boa e suficiente"
  },
  "work-farming-tur": {
   "q": "De cada 100 trabalhadores na Turquia, quantos trabalham na agricultura?",
@@ -1360,9 +1360,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "gerentes na Índia são mulheres"
  },
  "health-food-usa": {
-  "q": "De cada 100 pessoas nos Estados Unidos, quantas nem sempre têm garantida comida boa e suficiente?",
+  "q": "De cada 100 pessoas nos Estados Unidos, quantas nem sempre têm comida boa e suficiente?",
   "sentence": "Em algum momento do ano, faltou dinheiro para isso.",
-  "stamp": "nos Estados Unidos nem sempre têm garantida comida boa e suficiente"
+  "stamp": "nos Estados Unidos nem sempre têm comida boa e suficiente"
  },
  "home-city-ita": {
   "q": "De cada 100 pessoas na Itália, quantas vivem em uma cidade, grande ou pequena?",
@@ -1380,7 +1380,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "no Reino Unido com 25 anos ou mais terminaram o ensino médio"
  },
  "youth-neither-ind": {
-  "q": "De cada 100 jovens na Índia, quantos não estudam, não trabalham nem fazem um curso profissional?",
+  "q": "De cada 100 jovens na Índia, quantos não estudam, não trabalham nem fazem um curso profissionalizante?",
   "sentence": "Jovem aqui é quem tem de 15 a 24 anos.",
   "stamp": "jovens na Índia não estudam, não trabalham nem fazem curso"
  },
@@ -1495,9 +1495,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "na Suécia nasceram em outro país"
  },
  "death-injury-tur": {
-  "q": "De cada 100 mortes na Turquia, quantas são por um ferimento, como num acidente de trânsito ou numa queda?",
+  "q": "De cada 100 mortes na Turquia, quantas são por ferimentos, como num acidente de trânsito ou numa queda?",
   "sentence": "No mundo todo, são cerca de 8 em cada 100.",
-  "stamp": "mortes na Turquia são por um ferimento"
+  "stamp": "mortes na Turquia são por ferimentos"
  },
  "school-read-tza": {
   "q": "De cada 100 adultos na Tanzânia, quantos sabem ler e escrever?",
@@ -1536,7 +1536,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "live-commonwealth": {
   "q": "De cada 100 pessoas no mundo, quantas vivem em um país da Commonwealth?",
-  "sentence": "São 56 países, a maioria já governada pelo Reino Unido. A Índia é o maior.",
+  "sentence": "São 56 países, e a maioria já foi governada pelo Reino Unido. A Índia é o maior.",
   "stamp": "vivem na Commonwealth"
  },
  "work-self-grc": {
@@ -1655,9 +1655,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "na Índia têm água e sabão em casa"
  },
  "death-injury-mex": {
-  "q": "De cada 100 mortes no México, quantas são por um ferimento, como num acidente de trânsito ou numa queda?",
+  "q": "De cada 100 mortes no México, quantas são por ferimentos, como num acidente de trânsito ou numa queda?",
   "sentence": "No mundo todo, são cerca de 8 em cada 100.",
-  "stamp": "mortes no México são por um ferimento"
+  "stamp": "mortes no México são por ferimentos"
  },
  "money-account-egy": {
   "q": "De cada 100 adultos no Egito, quantos têm conta bancária ou carteira digital?",
@@ -1675,7 +1675,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "professores universitários na Rússia são mulheres"
  },
  "youth-neither-ita": {
-  "q": "De cada 100 jovens na Itália, quantos não estudam, não trabalham nem fazem um curso profissional?",
+  "q": "De cada 100 jovens na Itália, quantos não estudam, não trabalham nem fazem um curso profissionalizante?",
   "sentence": "Jovem aqui é quem tem de 15 a 24 anos.",
   "stamp": "jovens na Itália não estudam, não trabalham nem fazem curso"
  },
@@ -1740,9 +1740,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "jovens na Índia que querem trabalhar estão sem emprego"
  },
  "health-food": {
-  "q": "De cada 100 pessoas no mundo, quantas nem sempre têm garantida comida boa e suficiente?",
+  "q": "De cada 100 pessoas no mundo, quantas nem sempre têm comida boa e suficiente?",
   "sentence": "Em algum momento do ano, faltou dinheiro para isso.",
-  "stamp": "no mundo nem sempre têm garantida comida boa e suficiente"
+  "stamp": "no mundo nem sempre têm comida boa e suficiente"
  },
  "long-boys-ita": {
   "q": "De cada 100 meninos que nascem hoje na Itália, quantos vão chegar aos 65 anos?",
@@ -1775,7 +1775,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "na Turquia vivem em cidades"
  },
  "youth-neither-zaf": {
-  "q": "De cada 100 jovens na África do Sul, quantos não estudam, não trabalham nem fazem um curso profissional?",
+  "q": "De cada 100 jovens na África do Sul, quantos não estudam, não trabalham nem fazem um curso profissionalizante?",
   "sentence": "Jovem aqui é quem tem de 15 a 24 anos.",
   "stamp": "jovens na África do Sul não estudam, não trabalham nem fazem curso"
  },
@@ -1865,14 +1865,14 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "trabalhadores por conta própria na Nigéria"
  },
  "youth-neither-tur": {
-  "q": "De cada 100 jovens na Turquia, quantos não estudam, não trabalham nem fazem um curso profissional?",
+  "q": "De cada 100 jovens na Turquia, quantos não estudam, não trabalham nem fazem um curso profissionalizante?",
   "sentence": "Jovem aqui é quem tem de 15 a 24 anos.",
   "stamp": "jovens na Turquia não estudam, não trabalham nem fazem curso"
  },
  "death-injury": {
-  "q": "De cada 100 mortes no mundo, quantas são por um ferimento, como num acidente de trânsito ou numa queda?",
+  "q": "De cada 100 mortes no mundo, quantas são por ferimentos, como num acidente de trânsito ou numa queda?",
   "sentence": "A violência também entra na conta.",
-  "stamp": "mortes no mundo são por um ferimento"
+  "stamp": "mortes no mundo são por ferimentos"
  },
  "people-born-abroad-ita": {
   "q": "De cada 100 pessoas na Itália, quantas nasceram em outro país?",

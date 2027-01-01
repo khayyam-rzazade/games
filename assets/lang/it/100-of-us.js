@@ -801,7 +801,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "work-industry-vnm": {
   "q": "Su 100 persone che lavorano in Vietnam, quante lavorano nell'industria, come fabbriche e cantieri?",
-  "sentence": "Industria vuol dire miniere, fabbriche, edilizia, e fornitura di energia e acqua.",
+  "sentence": "Industria vuol dire miniere, fabbriche, edilizia e fornitura di energia e acqua.",
   "stamp": "in Vietnam lavorano nell'industria"
  },
  "home-soap": {
@@ -865,7 +865,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "professori di medie e superiori in Messico sono donne"
  },
  "work-women-usa": {
-  "q": "Su 100 persone che lavorano negli Stati Uniti, quante sono donne?",
+  "q": "Su 100 persone che lavorano o cercano lavoro negli Stati Uniti, quante sono donne?",
   "sentence": "La forza lavoro conta tutte le persone che hanno un lavoro o lo cercano.",
   "stamp": "tra chi lavora negli Stati Uniti sono donne"
  },
@@ -885,9 +885,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "maestri delle elementari nel mondo sono donne"
  },
  "money-account-ita": {
-  "q": "Su 100 adulti in Italia, quanti hanno un conto in banca o un conto di denaro mobile?",
-  "sentence": "Un conto di denaro mobile sta sul telefono, e non serve una filiale di banca.",
-  "stamp": "adulti in Italia hanno un conto bancario o mobile"
+  "q": "Su 100 adulti in Italia, quanti hanno un conto in banca o un conto di mobile money?",
+  "sentence": "Un conto di mobile money sta sul telefono, e non serve una filiale di banca.",
+  "stamp": "adulti in Italia hanno un conto in banca o di mobile money"
  },
  "work-self-usa": {
   "q": "Su 100 persone che lavorano negli Stati Uniti, quante lavorano per conto proprio?",
@@ -915,7 +915,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "in Corea del Sud hanno meno di 15 anni"
  },
  "work-women-tur": {
-  "q": "Su 100 persone che lavorano in Turchia, quante sono donne?",
+  "q": "Su 100 persone che lavorano o cercano lavoro in Turchia, quante sono donne?",
   "sentence": "La forza lavoro conta tutte le persone che hanno un lavoro o lo cercano.",
   "stamp": "tra chi lavora in Turchia sono donne"
  },
@@ -931,7 +931,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "home-cooking-lka": {
   "q": "Su 100 persone in Sri Lanka, quante cucinano con un combustibile pulito, come gas o elettricità?",
-  "sentence": "Le altre 69 cucinano con combustibili come legna, carbone di legna o carbone.",
+  "sentence": "Le altre 69 cucinano con combustibili come legna, carbonella o carbone.",
   "stamp": "in Sri Lanka cucinano con combustibile pulito"
  },
  "home-largest-city-fra": {
@@ -951,7 +951,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "money-830-ind": {
   "q": "Su 100 persone in India, quante vivono con meno di 8,30 dollari al giorno?",
-  "sentence": "I dollari sono adattati a ciò che il denaro permette di comprare lì.",
+  "sentence": "Si tiene conto di quanto costa la vita lì.",
   "stamp": "in India vivono con meno di 8,30 dollari al giorno"
  },
  "home-soap-nga": {
@@ -1026,7 +1026,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "work-industry-tur": {
   "q": "Su 100 persone che lavorano in Turchia, quante lavorano nell'industria, come fabbriche e cantieri?",
-  "sentence": "Industria vuol dire miniere, fabbriche, edilizia, e fornitura di energia e acqua.",
+  "sentence": "Industria vuol dire miniere, fabbriche, edilizia e fornitura di energia e acqua.",
   "stamp": "in Turchia lavorano nell'industria"
  },
  "people-65-egy": {
@@ -1035,9 +1035,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "in Egitto hanno 65 anni o più"
  },
  "health-food-per": {
-  "q": "Su 100 persone in Perù, quante non sono sicure di avere sempre abbastanza cibo buono?",
+  "q": "Su 100 persone in Perù, quante non sono sicure di avere sempre abbastanza cibo sano?",
   "sentence": "In qualche momento dell'anno i soldi non sono bastati per averlo.",
-  "stamp": "in Perù non sono sicure di avere sempre abbastanza cibo buono"
+  "stamp": "in Perù non sono sicure di avere sempre abbastanza cibo sano"
  },
  "work-managers-phl": {
   "q": "Su 100 dirigenti nelle Filippine, quanti sono donne?",
@@ -1066,7 +1066,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "work-industry-gbr": {
   "q": "Su 100 persone che lavorano nel Regno Unito, quante lavorano nell'industria, come fabbriche e cantieri?",
-  "sentence": "Industria vuol dire miniere, fabbriche, edilizia, e fornitura di energia e acqua.",
+  "sentence": "Industria vuol dire miniere, fabbriche, edilizia e fornitura di energia e acqua.",
   "stamp": "nel Regno Unito lavorano nell'industria"
  },
  "home-largest-city-tur": {
@@ -1131,7 +1131,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "money-830-col": {
   "q": "Su 100 persone in Colombia, quante vivono con meno di 8,30 dollari al giorno?",
-  "sentence": "I dollari sono adattati a ciò che il denaro permette di comprare lì.",
+  "sentence": "Si tiene conto di quanto costa la vita lì.",
   "stamp": "in Colombia vivono con meno di 8,30 dollari al giorno"
  },
  "health-tobacco-men-tur": {
@@ -1170,9 +1170,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "donne in Turchia hanno un lavoro o lo cercano"
  },
  "money-account-phl": {
-  "q": "Su 100 adulti nelle Filippine, quanti hanno un conto in banca o un conto di denaro mobile?",
-  "sentence": "Un conto di denaro mobile sta sul telefono, e non serve una filiale di banca.",
-  "stamp": "adulti nelle Filippine hanno un conto bancario o mobile"
+  "q": "Su 100 adulti nelle Filippine, quanti hanno un conto in banca o un conto di mobile money?",
+  "sentence": "Un conto di mobile money sta sul telefono, e non serve una filiale di banca.",
+  "stamp": "adulti nelle Filippine hanno un conto in banca o di mobile money"
  },
  "work-youth-jobless": {
   "q": "Su 100 giovani nel mondo che vogliono lavorare, quanti non hanno un lavoro?",
@@ -1241,7 +1241,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "money-830-bra": {
   "q": "Su 100 persone in Brasile, quante vivono con meno di 8,30 dollari al giorno?",
-  "sentence": "I dollari sono adattati a ciò che il denaro permette di comprare lì.",
+  "sentence": "Si tiene conto di quanto costa la vita lì.",
   "stamp": "in Brasile vivono con meno di 8,30 dollari al giorno"
  },
  "long-boys-usa": {
@@ -1255,9 +1255,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "in India lavorano nei servizi"
  },
  "work-farming-tha": {
-  "q": "Su 100 persone che lavorano in Thailandia, quante lavorano nell'agricoltura?",
-  "sentence": "Qui l'agricoltura comprende anche la silvicoltura e la pesca.",
-  "stamp": "in Thailandia lavorano nell'agricoltura"
+  "q": "Su 100 persone che lavorano in Thailandia, quante lavorano in agricoltura?",
+  "sentence": "Qui contano anche la pesca e il lavoro nei boschi.",
+  "stamp": "in Thailandia lavorano in agricoltura"
  },
  "work-managers-ita": {
   "q": "Su 100 dirigenti in Italia, quanti sono donne?",
@@ -1286,7 +1286,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "poor-south-of-sahara": {
   "q": "Su 100 persone nel mondo che vivono con meno di 3 dollari al giorno, quante vivono in Africa a sud del Sahara?",
-  "sentence": "I dollari sono adattati a ciò che il denaro permette di comprare in ogni Paese.",
+  "sentence": "Si tiene conto di quanto costa la vita in ogni Paese.",
   "stamp": "persone con meno di 3 dollari al giorno vivono in Africa a sud del Sahara"
  },
  "teach-university-gbr": {
@@ -1311,7 +1311,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "countryside-india": {
   "q": "Su 100 persone nel mondo che vivono in campagna, quante vivono in India?",
-  "sentence": "In India stessa, circa 64 persone su 100 vivono in campagna.",
+  "sentence": "E in India circa 64 persone su 100 vivono in campagna.",
   "stamp": "persone che vivono in campagna sono in India"
  },
  "home-soap-eth": {
@@ -1320,14 +1320,14 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "in Etiopia hanno acqua e sapone in casa"
  },
  "health-food-ken": {
-  "q": "Su 100 persone in Kenya, quante non sono sicure di avere sempre abbastanza cibo buono?",
+  "q": "Su 100 persone in Kenya, quante non sono sicure di avere sempre abbastanza cibo sano?",
   "sentence": "In qualche momento dell'anno i soldi non sono bastati per averlo.",
-  "stamp": "in Kenya non sono sicure di avere sempre abbastanza cibo buono"
+  "stamp": "in Kenya non sono sicure di avere sempre abbastanza cibo sano"
  },
  "work-farming-tur": {
-  "q": "Su 100 persone che lavorano in Turchia, quante lavorano nell'agricoltura?",
-  "sentence": "Qui l'agricoltura comprende anche la silvicoltura e la pesca.",
-  "stamp": "in Turchia lavorano nell'agricoltura"
+  "q": "Su 100 persone che lavorano in Turchia, quante lavorano in agricoltura?",
+  "sentence": "Qui contano anche la pesca e il lavoro nei boschi.",
+  "stamp": "in Turchia lavorano in agricoltura"
  },
  "health-tobacco-women-fra": {
   "q": "Su 100 donne in Francia, quante usano tabacco?",
@@ -1360,9 +1360,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "dirigenti in India sono donne"
  },
  "health-food-usa": {
-  "q": "Su 100 persone negli Stati Uniti, quante non sono sicure di avere sempre abbastanza cibo buono?",
+  "q": "Su 100 persone negli Stati Uniti, quante non sono sicure di avere sempre abbastanza cibo sano?",
   "sentence": "In qualche momento dell'anno i soldi non sono bastati per averlo.",
-  "stamp": "negli Stati Uniti non sono sicure di avere sempre abbastanza cibo buono"
+  "stamp": "negli Stati Uniti non sono sicure di avere sempre abbastanza cibo sano"
  },
  "home-city-ita": {
   "q": "Su 100 persone in Italia, quante vivono in una città o in una cittadina?",
@@ -1441,7 +1441,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "money-830": {
   "q": "Su 100 persone nel mondo, quante vivono con meno di 8,30 dollari al giorno?",
-  "sentence": "I dollari sono adattati a ciò che il denaro permette di comprare in ogni Paese.",
+  "sentence": "Si tiene conto di quanto costa la vita in ogni Paese.",
   "stamp": "nel mondo vivono con meno di 8,30 dollari al giorno"
  },
  "school-degree-ita": {
@@ -1466,7 +1466,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-parliament-usa": {
   "q": "Su 100 parlamentari negli Stati Uniti, quanti sono donne?",
-  "sentence": "Quindi gli uomini occupano circa 71 seggi su 100 nella camera bassa.",
+  "sentence": "Quindi gli uomini occupano circa 71 seggi su 100 alla Camera dei rappresentanti.",
   "stamp": "parlamentari negli Stati Uniti sono donne"
  },
  "home-internet-phl": {
@@ -1480,9 +1480,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "giovani in Spagna che vogliono lavorare non hanno un lavoro"
  },
  "work-farming-pol": {
-  "q": "Su 100 persone che lavorano in Polonia, quante lavorano nell'agricoltura?",
-  "sentence": "Qui l'agricoltura comprende anche la silvicoltura e la pesca.",
-  "stamp": "in Polonia lavorano nell'agricoltura"
+  "q": "Su 100 persone che lavorano in Polonia, quante lavorano in agricoltura?",
+  "sentence": "Qui contano anche la pesca e il lavoro nei boschi.",
+  "stamp": "in Polonia lavorano in agricoltura"
  },
  "old-europe": {
   "q": "Su 100 persone nel mondo che hanno 65 anni o più, quante vivono in Europa?",
@@ -1536,7 +1536,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "live-commonwealth": {
   "q": "Su 100 persone nel mondo, quante vivono in un Paese del Commonwealth?",
-  "sentence": "Sono 56 Paesi, in maggior parte un tempo governati dal Regno Unito. L'India è il più grande.",
+  "sentence": "Sono 56 Paesi, per la maggior parte un tempo governati dal Regno Unito. L'India è quello con più abitanti.",
   "stamp": "vivono nel Commonwealth"
  },
  "work-self-grc": {
@@ -1611,7 +1611,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "home-cooking-mex": {
   "q": "Su 100 persone in Messico, quante cucinano con un combustibile pulito, come gas o elettricità?",
-  "sentence": "Le altre 12 cucinano con combustibili come legna, carbone di legna o carbone.",
+  "sentence": "Le altre 12 cucinano con combustibili come legna, carbonella o carbone.",
   "stamp": "in Messico cucinano con combustibile pulito"
  },
  "people-65-grc": {
@@ -1660,9 +1660,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "in Messico muoiono per un incidente o una violenza"
  },
  "money-account-egy": {
-  "q": "Su 100 adulti in Egitto, quanti hanno un conto in banca o un conto di denaro mobile?",
-  "sentence": "Un conto di denaro mobile sta sul telefono, e non serve una filiale di banca.",
-  "stamp": "adulti in Egitto hanno un conto bancario o mobile"
+  "q": "Su 100 adulti in Egitto, quanti hanno un conto in banca o un conto di mobile money?",
+  "sentence": "Un conto di mobile money sta sul telefono, e non serve una filiale di banca.",
+  "stamp": "adulti in Egitto hanno un conto in banca o di mobile money"
  },
  "home-largest-city-arg": {
   "q": "Su 100 persone che vivono nelle città dell'Argentina, quante vivono a Buenos Aires?",
@@ -1681,7 +1681,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "money-830-chn": {
   "q": "Su 100 persone in Cina, quante vivono con meno di 8,30 dollari al giorno?",
-  "sentence": "I dollari sono adattati a ciò che il denaro permette di comprare lì.",
+  "sentence": "Si tiene conto di quanto costa la vita lì.",
   "stamp": "in Cina vivono con meno di 8,30 dollari al giorno"
  },
  "people-65-tur": {
@@ -1701,7 +1701,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "live-drive-left": {
   "q": "Su 100 persone nel mondo, quante vivono in un Paese dove si guida a sinistra?",
-  "sentence": "Tra questi ci sono l'India, l'Indonesia, il Pakistan e il Giappone.",
+  "sentence": "Tra questi Paesi ci sono l'India, l'Indonesia, il Pakistan e il Giappone.",
   "stamp": "vivono dove si guida a sinistra"
  },
  "teach-primary-bra": {
@@ -1740,9 +1740,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "giovani in India che vogliono lavorare non hanno un lavoro"
  },
  "health-food": {
-  "q": "Su 100 persone nel mondo, quante non sono sicure di avere sempre abbastanza cibo buono?",
+  "q": "Su 100 persone nel mondo, quante non sono sicure di avere sempre abbastanza cibo sano?",
   "sentence": "In qualche momento dell'anno i soldi non sono bastati per averlo.",
-  "stamp": "nel mondo non sono sicure di avere sempre abbastanza cibo buono"
+  "stamp": "nel mondo non sono sicure di avere sempre abbastanza cibo sano"
  },
  "long-boys-ita": {
   "q": "Su 100 bambini maschi che nascono oggi in Italia, quanti arriveranno a 65 anni?",
@@ -1760,7 +1760,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "in Portogallo dai 25 anni in su hanno finito le superiori"
  },
  "work-women-sau": {
-  "q": "Su 100 persone che lavorano in Arabia Saudita, quante sono donne?",
+  "q": "Su 100 persone che lavorano o cercano lavoro in Arabia Saudita, quante sono donne?",
   "sentence": "La forza lavoro conta tutte le persone che hanno un lavoro o lo cercano.",
   "stamp": "tra chi lavora in Arabia Saudita sono donne"
  },
@@ -1791,7 +1791,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "home-cooking-gha": {
   "q": "Su 100 persone in Ghana, quante cucinano con un combustibile pulito, come gas o elettricità?",
-  "sentence": "Le altre 65 cucinano con combustibili come legna, carbone di legna o carbone.",
+  "sentence": "Le altre 65 cucinano con combustibili come legna, carbonella o carbone.",
   "stamp": "in Ghana cucinano con combustibile pulito"
  },
  "people-parliament-chn": {
@@ -1810,9 +1810,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "professori di medie e superiori in Marocco sono donne"
  },
  "work-farming-mdg": {
-  "q": "Su 100 persone che lavorano in Madagascar, quante lavorano nell'agricoltura?",
-  "sentence": "Qui l'agricoltura comprende anche la silvicoltura e la pesca.",
-  "stamp": "in Madagascar lavorano nell'agricoltura"
+  "q": "Su 100 persone che lavorano in Madagascar, quante lavorano in agricoltura?",
+  "sentence": "Qui contano anche la pesca e il lavoro nei boschi.",
+  "stamp": "in Madagascar lavorano in agricoltura"
  },
  "long-girls-ind": {
   "q": "Su 100 bambine che nascono oggi in India, quante arriveranno a 65 anni?",
@@ -1846,7 +1846,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "money-420": {
   "q": "Su 100 persone nel mondo, quante vivono con meno di 4,20 dollari al giorno?",
-  "sentence": "I dollari sono adattati a ciò che il denaro permette di comprare in ogni Paese.",
+  "sentence": "Si tiene conto di quanto costa la vita in ogni Paese.",
   "stamp": "nel mondo vivono con meno di 4,20 dollari al giorno"
  },
  "home-big-city-gbr": {
@@ -1856,7 +1856,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "money-830-phl": {
   "q": "Su 100 persone nelle Filippine, quante vivono con meno di 8,30 dollari al giorno?",
-  "sentence": "I dollari sono adattati a ciò che il denaro permette di comprare lì.",
+  "sentence": "Si tiene conto di quanto costa la vita lì.",
   "stamp": "nelle Filippine vivono con meno di 8,30 dollari al giorno"
  },
  "work-self-nga": {

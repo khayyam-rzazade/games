@@ -836,7 +836,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-children-cod": {
   "q": "De 100 personas en la República Democrática del Congo, ¿cuántas son niños menores de 15 años?",
-  "sentence": "Eso cuenta a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.",
+  "sentence": "Eso incluye a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.",
   "stamp": "personas en la República Democrática del Congo son niños menores de 15 años"
  },
  "teach-university-gha": {
@@ -866,7 +866,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "work-women-usa": {
   "q": "De 100 personas de la fuerza laboral de Estados Unidos, ¿cuántas son mujeres?",
-  "sentence": "La fuerza laboral cuenta a todas las personas que tienen un empleo o lo buscan.",
+  "sentence": "La fuerza laboral incluye a todas las personas que tienen un empleo o lo buscan.",
   "stamp": "personas de la fuerza laboral de Estados Unidos son mujeres"
  },
  "people-born-abroad-sau": {
@@ -902,7 +902,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "people-ministers-mex": {
   "q": "De 100 ministros de gobierno en México, ¿cuántos son mujeres?",
   "sentence": "Dato de 2025. En todo el mundo son unos 22 de cada 100.",
-  "stamp": "ministros de México son mujeres"
+  "stamp": "ministros de gobierno en México son mujeres"
  },
  "live-south-of-sahara": {
   "q": "De 100 personas en el mundo, ¿cuántas viven en África al sur del Sahara?",
@@ -911,12 +911,12 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-children-kor": {
   "q": "De 100 personas en Corea del Sur, ¿cuántas son niños menores de 15 años?",
-  "sentence": "Eso cuenta a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.",
+  "sentence": "Eso incluye a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.",
   "stamp": "personas en Corea del Sur son niños menores de 15 años"
  },
  "work-women-tur": {
   "q": "De 100 personas de la fuerza laboral de Turquía, ¿cuántas son mujeres?",
-  "sentence": "La fuerza laboral cuenta a todas las personas que tienen un empleo o lo buscan.",
+  "sentence": "La fuerza laboral incluye a todas las personas que tienen un empleo o lo buscan.",
   "stamp": "personas de la fuerza laboral de Turquía son mujeres"
  },
  "work-boss-deu": {
@@ -1056,7 +1056,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-children-tur": {
   "q": "De 100 personas en Turquía, ¿cuántas son niños menores de 15 años?",
-  "sentence": "Eso cuenta a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.",
+  "sentence": "Eso incluye a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.",
   "stamp": "personas en Turquía son niños menores de 15 años"
  },
  "live-three-biggest": {
@@ -1276,7 +1276,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-children-fra": {
   "q": "De 100 personas en Francia, ¿cuántas son niños menores de 15 años?",
-  "sentence": "Eso cuenta a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.",
+  "sentence": "Eso incluye a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.",
   "stamp": "personas en Francia son niños menores de 15 años"
  },
  "work-youth-jobless-zaf": {
@@ -1401,7 +1401,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "people-children-ita": {
   "q": "De 100 personas en Italia, ¿cuántas son niños menores de 15 años?",
-  "sentence": "Eso cuenta a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.",
+  "sentence": "Eso incluye a todos, desde los bebés recién nacidos hasta quienes tienen 14 años.",
   "stamp": "personas en Italia son niños menores de 15 años"
  },
  "work-women-active-mdg": {
@@ -1761,7 +1761,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "work-women-sau": {
   "q": "De 100 personas de la fuerza laboral de Arabia Saudita, ¿cuántas son mujeres?",
-  "sentence": "La fuerza laboral cuenta a todas las personas que tienen un empleo o lo buscan.",
+  "sentence": "La fuerza laboral incluye a todas las personas que tienen un empleo o lo buscan.",
   "stamp": "personas de la fuerza laboral de Arabia Saudita son mujeres"
  },
  "work-self-bra": {
