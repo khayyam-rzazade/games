@@ -182,6 +182,20 @@ test("upload: Turnstile is required once the secret is set", async () => {
   assert.equal(await count(e, "SELECT COUNT(*) FROM players"), 0);
 });
 
+/* 31 Dec 2026: a room takes 100 phones and a campus Wi-Fi is often one address: every yes of a class is taken,
+   and its counters, pools and chips too (until then the 41st yes of an hour from one address was refused) */
+test("the brakes: a class of 100 behind one address is not refused", async () => {
+  const e = env();
+  const ip = "20.0.0.1";
+  for (let i = 0; i < 100; i++) {
+    const id = hex(0x5000 + i);
+    assert.equal((await call(e, "POST", "/upload", batch(id), { ip })).status, 200, "the yes of phone " + (i + 1));
+    assert.equal((await call(e, "POST", "/demographics", { id, demographics: { age: "25-34" } }, { ip })).status, 200, "the chips of phone " + (i + 1));
+    for (let k = 0; k < 14; k++) assert.equal((await call(e, "POST", "/counter", { event: "game_1" }, { ip })).status, 200, "a counter of phone " + (i + 1));
+    for (let k = 0; k < 20; k++) assert.equal((await call(e, "POST", "/pool", { id, m: "g2", pool: { country: "IT" } }, { ip })).status, 200, "a pool of phone " + (i + 1));
+  }
+});
+
 test("the brakes: too many uploads from one ID", async () => {
   const e = env();
   let last;
@@ -486,13 +500,13 @@ test("rare: the rarest pair of the player's own bands, as a whole percent, only 
   assert.equal((await call(e, "POST", "/rare", { id: 12 }, { ip: "14.9.0.4" })).status, 400);
 });
 
-test("twin and rare: braked at 60 an hour per address, each", async () => {
+test("twin and rare: braked at 300 an hour per address, each", async () => {
   const e = env();
   const id = hex(0xd000);
   await up(e, id, "IT", fullAnswers(), "15.0.0.1");
   for (const path of ["/twin", "/rare"]) {
     let last;
-    for (let i = 0; i < 60; i++) { last = await call(e, "POST", path, { id }, { ip: "15.9.9.9" }); assert.equal(last.status, 200, path + " " + i); }
+    for (let i = 0; i < 300; i++) { last = await call(e, "POST", path, { id }, { ip: "15.9.9.9" }); assert.equal(last.status, 200, path + " " + i); }
     last = await call(e, "POST", path, { id }, { ip: "15.9.9.9" });
     assert.equal(last.status, 429, path);
     assert.equal((await call(e, "POST", path, { id }, { ip: "15.9.9.8" })).status, 200, "another address is not braked");

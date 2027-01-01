@@ -144,7 +144,9 @@ async function readJson(req) {
   try { const b = JSON.parse(text); return b && typeof b === "object" && !Array.isArray(b) ? b : null; } catch (e) { return null; }
 }
 
-/* ---- the brakes: in memory only, never stored. One copy of the Worker forgets them when it is recycled. ---- */
+/* ---- the brakes: in memory only, never stored. One copy of the Worker forgets them when it is recycled.
+   31 Dec 2026: per address they are sized for a class behind one address (a room takes 100 phones, and a campus
+   Wi-Fi is often one address): until then the 41st yes of an hour from one address was refused. ---- */
 const brakes = new Map();
 function brake(key, limit, windowMs) {
   const now = Date.now(); let b = brakes.get(key);
@@ -232,7 +234,7 @@ function cleanGame(g) {
 }
 async function upload(env, req, b) {
   if (!idOk(b.id)) return bad("id");
-  if (!brake("up:" + ipOf(req), 40, 36e5) || !brake("id:" + b.id, 30, 36e5)) return bad("too many", 429);
+  if (!brake("up:" + ipOf(req), 600, 36e5) || !brake("id:" + b.id, 30, 36e5)) return bad("too many", 429);
   if (!b.consent || b.consent.status !== "yes" || !CONSENT_VERSIONS.includes(b.consent.version)) return bad("consent");
   if (!(await turnstileOk(env, b.token, req))) return bad("turnstile", 403);
   const p = cleanPlayer(b.player);
@@ -275,7 +277,7 @@ async function upload(env, req, b) {
 /* ---- demographics ---- */
 async function demographics(env, req, b) {
   if (!idOk(b.id)) return bad("id");
-  if (!brake("dm:" + ipOf(req), 60, 36e5)) return bad("too many", 429);
+  if (!brake("dm:" + ipOf(req), 600, 36e5)) return bad("too many", 429);
   const have = await env.DB.prepare("SELECT id FROM players WHERE id = ? AND consent_status = 'yes'").bind(b.id).first();
   if (!have) return bad("unknown", 404);
   const d = b.demographics && typeof b.demographics === "object" ? b.demographics : {};
@@ -393,7 +395,7 @@ const SCORED_2_8 = `FROM games_done g JOIN players p ON p.id = g.player
    WHERE p.consent_status = 'yes' AND g.wave = 1 AND g.scored = 1 AND g.game BETWEEN 2 AND 8`;
 async function twin(env, req, b) {
   if (!idOk(b.id)) return bad("id");
-  if (!brake("tw:" + ipOf(req), 60, 36e5)) return bad("too many", 429);
+  if (!brake("tw:" + ipOf(req), 300, 36e5)) return bad("too many", 429);
   if (!(await consented(env, b.id))) return bad("unknown", 404);
   const rows = (await env.DB.prepare(`SELECT g.player AS p, g.game AS k, g.score AS s ${SCORED_2_8} AND g.score IS NOT NULL`).all()).results || [];
   const by = new Map();
@@ -428,7 +430,7 @@ async function twin(env, req, b) {
 }
 async function rare(env, req, b) {
   if (!idOk(b.id)) return bad("id");
-  if (!brake("ra:" + ipOf(req), 60, 36e5)) return bad("too many", 429);
+  if (!brake("ra:" + ipOf(req), 300, 36e5)) return bad("too many", 429);
   if (!(await consented(env, b.id))) return bad("unknown", 404);
   const rows = (await env.DB.prepare(`SELECT g.player AS p, g.game AS k, json_extract(g.sub, '$.band') AS band ${SCORED_2_8}`).all()).results || [];
   const by = new Map();
@@ -521,12 +523,12 @@ async function handle(req, env, ctx) {
     if (req.method !== "POST") return withCors(bad("not found", 404));
     const b = await readJson(req);
     if (!b) return withCors(bad("body"));
-    if (path === "/counter") { if (!brake("ct:" + ipOf(req), 200, 36e5)) return withCors(bad("too many", 429)); return withCors(await count(env, b.event, !!b.trial)); }
+    if (path === "/counter") { if (!brake("ct:" + ipOf(req), 3000, 36e5)) return withCors(bad("too many", 429)); return withCors(await count(env, b.event, !!b.trial)); }
     if (path === "/upload") return withCors(await upload(env, req, b));
     if (path === "/demographics") return withCors(await demographics(env, req, b));
     if (path === "/pool") {
       if (!idOk(b.id) || !METRICS[b.m]) return withCors(bad("pool"));
-      if (!brake("pl:" + ipOf(req), 300, 36e5)) return withCors(bad("too many", 429));
+      if (!brake("pl:" + ipOf(req), 3000, 36e5)) return withCors(bad("too many", 429));
       const have = await env.DB.prepare("SELECT id, room FROM players WHERE id = ? AND consent_status = 'yes'").bind(b.id).first();
       if (!have) return withCors(bad("unknown", 404));
       const pool = poolKey(b.pool);

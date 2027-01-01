@@ -9,7 +9,9 @@ CREATE TABLE IF NOT EXISTS rooms (
   code  TEXT PRIMARY KEY,   -- letters and digits, the permission that rides in the link:
                             -- 10 of them since the second round, 20 in rooms made before it
   made  TEXT NOT NULL,      -- "YYYYMMDD", for the 60-day tidy-up
-  maker TEXT NOT NULL       -- the maker's token: only this browser can delete the whole room
+  maker TEXT NOT NULL,      -- the maker's token: only this browser can delete the whole room
+  last  TEXT                -- "YYYYMMDD": the day the room was last played, written by the nightly tidy-up
+                            -- before it deletes old results, so the 60 days are counted from it (31 Dec 2026)
 );
 
 CREATE TABLE IF NOT EXISTS members (

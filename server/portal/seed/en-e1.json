@@ -1233,9 +1233,9 @@
     "url": "https://bingedle.com/binding-of-isaac/",
     "lang": "en",
     "kind": "screen",
-    "line": "Guess the Binding of Isaac character of the day",
+    "line": "Guess the Binding of Isaac item of the day",
     "maker": "Bingedle",
-    "checked": "2026-12-04"
+    "checked": "2026-12-31"
   },
   {
     "name": "Bingewatcher",

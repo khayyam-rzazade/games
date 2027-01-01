@@ -1089,7 +1089,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 #### 181 · `live-south-of-sahara`
 
 - `p.100-of-us.live-south-of-sahara.q` — Sur 100 personnes dans le monde, combien vivent en Afrique au sud du Sahara ?
-- `p.100-of-us.live-south-of-sahara.sentence` — Le Nigeria est le pays le plus peuplé là-bas.
+- `p.100-of-us.live-south-of-sahara.sentence` — Le Nigeria y est le pays le plus peuplé.
 - `p.100-of-us.live-south-of-sahara.stamp` — vivent en Afrique au sud du Sahara
 
 #### 182 · `people-children-kor`
@@ -1346,14 +1346,14 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 #### 224 · `death-illness-nga`
 
-- `p.100-of-us.death-illness-nga.q` — Sur 100 décès au Nigeria, combien viennent de maladies qui ne s’attrapent pas, comme les maladies du cœur ?
+- `p.100-of-us.death-illness-nga.q` — Sur 100 décès au Nigeria, combien sont dus à des maladies qui ne s’attrapent pas, comme les maladies du cœur ?
 - `p.100-of-us.death-illness-nga.sentence` — Dans le monde entier, c’est environ 74.
-- `p.100-of-us.death-illness-nga.stamp` — décès au Nigeria viennent de maladies qui ne s’attrapent pas
+- `p.100-of-us.death-illness-nga.stamp` — décès au Nigeria sont dus à des maladies qui ne s’attrapent pas
 
 #### 225 · `live-latin-america`
 
 - `p.100-of-us.live-latin-america.q` — Sur 100 personnes dans le monde, combien vivent en Amérique latine ou dans les Caraïbes ?
-- `p.100-of-us.live-latin-america.sentence` — Le Brésil est le plus peuplé là-bas, puis le Mexique.
+- `p.100-of-us.live-latin-america.sentence` — Le Brésil y est le pays le plus peuplé, puis le Mexique.
 - `p.100-of-us.live-latin-america.stamp` — vivent en Amérique latine ou dans les Caraïbes
 
 #### 226 · `money-830-col`
@@ -1509,7 +1509,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 #### 251 · `work-farming-tha`
 
 - `p.100-of-us.work-farming-tha.q` — Sur 100 personnes qui travaillent en Thaïlande, combien travaillent dans l’agriculture ?
-- `p.100-of-us.work-farming-tha.sentence` — Ici, l’agriculture comprend aussi la sylviculture et la pêche.
+- `p.100-of-us.work-farming-tha.sentence` — Ici, l’agriculture comprend aussi le travail en forêt et la pêche.
 - `p.100-of-us.work-farming-tha.stamp` — travaillent dans l’agriculture en Thaïlande
 
 #### 252 · `work-managers-ita`
@@ -1593,7 +1593,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 #### 265 · `work-farming-tur`
 
 - `p.100-of-us.work-farming-tur.q` — Sur 100 personnes qui travaillent en Turquie, combien travaillent dans l’agriculture ?
-- `p.100-of-us.work-farming-tur.sentence` — Ici, l’agriculture comprend aussi la sylviculture et la pêche.
+- `p.100-of-us.work-farming-tur.sentence` — Ici, l’agriculture comprend aussi le travail en forêt et la pêche.
 - `p.100-of-us.work-farming-tur.stamp` — travaillent dans l’agriculture en Turquie
 
 #### 266 · `health-tobacco-women-fra`
@@ -1779,7 +1779,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 #### 296 · `work-farming-pol`
 
 - `p.100-of-us.work-farming-pol.q` — Sur 100 personnes qui travaillent en Pologne, combien travaillent dans l’agriculture ?
-- `p.100-of-us.work-farming-pol.sentence` — Ici, l’agriculture comprend aussi la sylviculture et la pêche.
+- `p.100-of-us.work-farming-pol.sentence` — Ici, l’agriculture comprend aussi le travail en forêt et la pêche.
 - `p.100-of-us.work-farming-pol.stamp` — travaillent dans l’agriculture en Pologne
 
 #### 297 · `old-europe`
@@ -1796,9 +1796,9 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 #### 299 · `death-injury-tur`
 
-- `p.100-of-us.death-injury-tur.q` — Sur 100 décès en Turquie, combien viennent d’une blessure, comme un accident de la route ou une chute ?
+- `p.100-of-us.death-injury-tur.q` — Sur 100 décès en Turquie, combien sont dus à une blessure, comme un accident de la route ou une chute ?
 - `p.100-of-us.death-injury-tur.sentence` — Dans le monde entier, c’est environ 8.
-- `p.100-of-us.death-injury-tur.stamp` — décès en Turquie viennent d’une blessure
+- `p.100-of-us.death-injury-tur.stamp` — décès en Turquie sont dus à une blessure
 
 #### 300 · `school-read-tza`
 
@@ -1886,9 +1886,9 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 #### 314 · `death-illness-egy`
 
-- `p.100-of-us.death-illness-egy.q` — Sur 100 décès en Égypte, combien viennent de maladies qui ne s’attrapent pas, comme les maladies du cœur ?
+- `p.100-of-us.death-illness-egy.q` — Sur 100 décès en Égypte, combien sont dus à des maladies qui ne s’attrapent pas, comme les maladies du cœur ?
 - `p.100-of-us.death-illness-egy.sentence` — Dans le monde entier, c’est environ 74.
-- `p.100-of-us.death-illness-egy.stamp` — décès en Égypte viennent de maladies qui ne s’attrapent pas
+- `p.100-of-us.death-illness-egy.stamp` — décès en Égypte sont dus à des maladies qui ne s’attrapent pas
 
 #### 315 · `home-internet-cod`
 
@@ -1988,9 +1988,9 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 #### 331 · `death-injury-mex`
 
-- `p.100-of-us.death-injury-mex.q` — Sur 100 décès au Mexique, combien viennent d’une blessure, comme un accident de la route ou une chute ?
+- `p.100-of-us.death-injury-mex.q` — Sur 100 décès au Mexique, combien sont dus à une blessure, comme un accident de la route ou une chute ?
 - `p.100-of-us.death-injury-mex.sentence` — Dans le monde entier, c’est environ 8.
-- `p.100-of-us.death-injury-mex.stamp` — décès au Mexique viennent d’une blessure
+- `p.100-of-us.death-injury-mex.stamp` — décès au Mexique sont dus à une blessure
 
 #### 332 · `money-account-egy`
 
@@ -2036,9 +2036,9 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 #### 339 · `death-illness`
 
-- `p.100-of-us.death-illness.q` — Sur 100 décès dans le monde, combien viennent de maladies qui ne s’attrapent pas, comme les maladies du cœur ?
+- `p.100-of-us.death-illness.q` — Sur 100 décès dans le monde, combien sont dus à des maladies qui ne s’attrapent pas, comme les maladies du cœur ?
 - `p.100-of-us.death-illness.sentence` — Les maladies du cœur arrivent en tête, puis le cancer.
-- `p.100-of-us.death-illness.stamp` — décès dans le monde viennent de maladies qui ne s’attrapent pas
+- `p.100-of-us.death-illness.stamp` — décès dans le monde sont dus à des maladies qui ne s’attrapent pas
 
 #### 340 · `live-drive-left`
 
@@ -2175,7 +2175,7 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 #### 362 · `work-farming-mdg`
 
 - `p.100-of-us.work-farming-mdg.q` — Sur 100 personnes qui travaillent à Madagascar, combien travaillent dans l’agriculture ?
-- `p.100-of-us.work-farming-mdg.sentence` — Ici, l’agriculture comprend aussi la sylviculture et la pêche.
+- `p.100-of-us.work-farming-mdg.sentence` — Ici, l’agriculture comprend aussi le travail en forêt et la pêche.
 - `p.100-of-us.work-farming-mdg.stamp` — travaillent dans l’agriculture à Madagascar
 
 #### 363 · `long-girls-ind`
@@ -2246,9 +2246,9 @@ The lines of the first batch (claude/logicers-strings-fr.md, section T, keyed by
 
 #### 374 · `death-injury`
 
-- `p.100-of-us.death-injury.q` — Sur 100 décès dans le monde, combien viennent d’une blessure, comme un accident de la route ou une chute ?
+- `p.100-of-us.death-injury.q` — Sur 100 décès dans le monde, combien sont dus à une blessure, comme un accident de la route ou une chute ?
 - `p.100-of-us.death-injury.sentence` — La violence est aussi comptée ici.
-- `p.100-of-us.death-injury.stamp` — décès dans le monde viennent d’une blessure
+- `p.100-of-us.death-injury.stamp` — décès dans le monde sont dus à une blessure
 
 #### 375 · `people-born-abroad-ita`
 

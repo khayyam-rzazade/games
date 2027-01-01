@@ -357,7 +357,9 @@ test("S4. a game's page shows the last 7 days' bars under their dates, or none w
   setNow(T0 + 7 * DAY); assert.equal(await page(), null, "a week later: none");
   setNow(T0);
   /* a language Intl lacks has the two dates in digits */
-  assert.equal(daysText("jbo", "2026-12-10", "2026-12-16"), "10/12 – 16/12"); assert.equal(dayText("jbo", "2026-12-10T12:00:00Z"), "10/12");
+  assert.equal(daysText("jbo", "2026-12-10", "2026-12-16"), "10/12 – 16/12");
+  /* over the turn of the year: the two days, without the years Intl would add (31 Dec 2026) */
+  assert.equal(daysText("en", "2026-12-26", "2027-01-01"), "Dec 26 – Jan 1"); assert.equal(daysText("es", "2026-12-28", "2027-01-03"), "28 dic – 3 ene"); assert.match(daysText("en", "2027-01-01", "2027-01-07"), /^Jan 1\s?–\s?7$/); assert.equal(dayText("jbo", "2026-12-10T12:00:00Z"), "10/12");
   /* Arabic writes its own digits; the bars run left to right in every script */
   await importGames(e, seedGames("ar", 1)); const a = await one(e, "SELECT * FROM games WHERE lang = 'ar' AND source = 'seed'");
   for (const x of day10.concat("3/6")) await paste(e, a.id, a.name + " #7 " + x);

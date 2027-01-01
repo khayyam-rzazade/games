@@ -6,7 +6,8 @@
    that stands for their browser, and their scores with the day each was for. No address of any
    kind is kept: the rate caps use a counter and a short-lived in-memory brake, never a stored IP.
    What it keeps: this month and the last; the nightly tidy-up deletes older results, and deletes
-   a room whole once nobody has played in it for 60 days. Leaving a room deletes everything of
+   a room whole once nobody has played in it for 60 days (counted from the day it was last played,
+   which is kept on the room's row: a date, nothing else). Leaving a room deletes everything of
    that member at once; the room's maker can delete the whole room.
 
    Every call is a POST with a JSON body, so a code or a token never stands in a URL or a log.
@@ -120,7 +121,9 @@ function viewable(k) {
   if (!dayOk(k) || dayDiff(k) > 1) return false;
   const now = monthOf(utcKey());
   const m = monthOf(k);
-  return m === now || m === prevMonth(now);
+  /* UTC tomorrow is today for a clock east of UTC: on the 1st of a month too, when its month has not begun in UTC yet
+     (31 Dec 2026: Rome from 00:00 to 01:00, Tokyo to 09:00 on the 1st got "day" for the day they had just sent) */
+  return m === now || m === prevMonth(now) || dayDiff(k) === 1;
 }
 
 /* ---- the room code: 20 letters and digits, about 99 bits, drawn from crypto randomness.
@@ -173,6 +176,9 @@ async function ensure(db) {
   /* a database from the first round has results without the guess column: add it once, here,
      so the deploy stays nothing but the dashboard paste (the same thought as the CREATEs above) */
   try { await db.prepare("ALTER TABLE results ADD COLUMN guess REAL").run(); }
+  catch (e) { /* already there */ }
+  /* the day a room was last played, for the 60-day tidy-up (31 Dec 2026, tidy below): added once, the same way */
+  try { await db.prepare("ALTER TABLE rooms ADD COLUMN last TEXT").run(); }
   catch (e) { /* already there */ }
   readied.add(db);
 }
@@ -479,10 +485,18 @@ async function tidy(db, now) {
   const today = utcKey(now);
   const keepFrom = prevMonth(monthOf(today)) + "01";          // this month and the last are kept
   const idleEdge = utcKey(new Date((now ? now.getTime() : Date.now()) - KEEP_IDLE_DAYS * 86400000));
+  /* The day each room was last played is written on the room BEFORE any result is deleted (31 Dec 2026). The results
+     go after one to two months, and the 60 days were counted from the results still there: so on the 1st of a month a
+     room last played the month before last was deleted whole, after as little as 29 days (a room last played on 30 Nov
+     went on 1 Jan). Only a date is kept, on the room's own row, and it goes with the room. */
+  await db.prepare(
+    "UPDATE rooms SET last = (SELECT MAX(day) FROM results WHERE results.room = rooms.code)" +
+    " WHERE EXISTS (SELECT 1 FROM results WHERE results.room = rooms.code AND (rooms.last IS NULL OR results.day > rooms.last))").run();
   await db.prepare("DELETE FROM results WHERE day < ?").bind(keepFrom).run();
   await db.prepare("DELETE FROM reactions WHERE day < ?").bind(keepFrom).run();
   const idle = (await db.prepare(
-    "SELECT code FROM rooms WHERE made < ?1 AND NOT EXISTS (SELECT 1 FROM results WHERE results.room = rooms.code AND results.day >= ?1)")
+    "SELECT code FROM rooms WHERE made < ?1 AND (last IS NULL OR last < ?1)" +
+    " AND NOT EXISTS (SELECT 1 FROM results WHERE results.room = rooms.code AND results.day >= ?1)")
     .bind(idleEdge).all()).results || [];
   for (const r of idle) {
     await db.batch([

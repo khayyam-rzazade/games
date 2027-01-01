@@ -1494,8 +1494,8 @@
     "url": "https://vocalstim.app/",
     "lang": "en",
     "kind": "music",
-    "line": "Name three familiar song intros before they fade out",
-    "checked": "2026-12-04"
+    "line": "Stop the clock when you think the singing starts",
+    "checked": "2026-12-31"
   },
   {
     "name": "Voidle",

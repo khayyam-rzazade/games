@@ -964,7 +964,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 - `p.100-of-us.work-industry-vnm.q` — De 100 personas que trabajan en Vietnam, ¿cuántas trabajan en la industria, como fábricas y construcción?
 - `p.100-of-us.work-industry-vnm.sentence` — La industria incluye la minería, las fábricas, la construcción y el suministro de energía y agua.
-- `p.100-of-us.work-industry-vnm.stamp` — personas en Vietnam trabajan en la industria
+- `p.100-of-us.work-industry-vnm.stamp` — trabajadores en Vietnam trabajan en la industria
 
 #### 161 · `home-soap`
 
@@ -994,7 +994,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 - `p.100-of-us.work-short-week-nld.q` — De 100 personas que trabajan en los Países Bajos, ¿cuántas trabajan menos de 35 horas a la semana?
 - `p.100-of-us.work-short-week-nld.sentence` — Las otras 38 trabajan 35 horas o más.
-- `p.100-of-us.work-short-week-nld.stamp` — personas en los Países Bajos trabajan menos de 35 horas a la semana
+- `p.100-of-us.work-short-week-nld.stamp` — trabajadores en los Países Bajos trabajan menos de 35 horas a la semana
 
 #### 166 · `work-women-active-irn`
 
@@ -1072,7 +1072,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 - `p.100-of-us.work-self-usa.q` — De 100 personas que trabajan en Estados Unidos, ¿cuántas trabajan por cuenta propia?
 - `p.100-of-us.work-self-usa.sentence` — Eso incluye a quienes ayudan en un negocio o una granja de la familia sin cobrar un sueldo.
-- `p.100-of-us.work-self-usa.stamp` — personas en Estados Unidos trabajan por cuenta propia
+- `p.100-of-us.work-self-usa.stamp` — trabajadores en Estados Unidos trabajan por cuenta propia
 
 #### 179 · `health-tobacco-men-chn`
 
@@ -1138,7 +1138,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 - `p.100-of-us.work-services-chn.q` — De 100 personas que trabajan en China, ¿cuántas trabajan en servicios, como tiendas, escuelas y oficinas?
 - `p.100-of-us.work-services-chn.sentence` — Los servicios incluyen el comercio, el transporte, los hoteles, la enseñanza, la atención de la salud y el trabajo de oficina.
-- `p.100-of-us.work-services-chn.stamp` — personas en China trabajan en servicios
+- `p.100-of-us.work-services-chn.stamp` — trabajadores en China trabajan en servicios
 
 #### 190 · `money-830-ind`
 
@@ -1168,7 +1168,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 - `p.100-of-us.work-self-ind.q` — De 100 personas que trabajan en India, ¿cuántas trabajan por cuenta propia?
 - `p.100-of-us.work-self-ind.sentence` — Eso incluye a quienes ayudan en un negocio o una granja de la familia sin cobrar un sueldo.
-- `p.100-of-us.work-self-ind.stamp` — personas en India trabajan por cuenta propia
+- `p.100-of-us.work-self-ind.stamp` — trabajadores en India trabajan por cuenta propia
 
 #### 195 · `live-monarchy`
 
@@ -1180,7 +1180,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 - `p.100-of-us.work-short-week-gbr.q` — De 100 personas que trabajan en el Reino Unido, ¿cuántas trabajan menos de 35 horas a la semana?
 - `p.100-of-us.work-short-week-gbr.sentence` — Las otras 58 trabajan 35 horas o más.
-- `p.100-of-us.work-short-week-gbr.stamp` — personas en el Reino Unido trabajan menos de 35 horas a la semana
+- `p.100-of-us.work-short-week-gbr.stamp` — trabajadores en el Reino Unido trabajan menos de 35 horas a la semana
 
 #### 197 · `health-tobacco-women`
 
@@ -1234,7 +1234,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 - `p.100-of-us.work-industry-tur.q` — De 100 personas que trabajan en Turquía, ¿cuántas trabajan en la industria, como fábricas y construcción?
 - `p.100-of-us.work-industry-tur.sentence` — La industria incluye la minería, las fábricas, la construcción y el suministro de energía y agua.
-- `p.100-of-us.work-industry-tur.stamp` — personas en Turquía trabajan en la industria
+- `p.100-of-us.work-industry-tur.stamp` — trabajadores en Turquía trabajan en la industria
 
 #### 206 · `people-65-egy`
 
@@ -1258,7 +1258,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 - `p.100-of-us.work-short-week-usa.q` — De 100 personas que trabajan en Estados Unidos, ¿cuántas trabajan menos de 35 horas a la semana?
 - `p.100-of-us.work-short-week-usa.sentence` — Las otras 73 trabajan 35 horas o más.
-- `p.100-of-us.work-short-week-usa.stamp` — personas en Estados Unidos trabajan menos de 35 horas a la semana
+- `p.100-of-us.work-short-week-usa.stamp` — trabajadores en Estados Unidos trabajan menos de 35 horas a la semana
 
 #### 210 · `teach-primary-chn`
 
@@ -1282,7 +1282,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 - `p.100-of-us.work-industry-gbr.q` — De 100 personas que trabajan en el Reino Unido, ¿cuántas trabajan en la industria, como fábricas y construcción?
 - `p.100-of-us.work-industry-gbr.sentence` — La industria incluye la minería, las fábricas, la construcción y el suministro de energía y agua.
-- `p.100-of-us.work-industry-gbr.stamp` — personas en el Reino Unido trabajan en la industria
+- `p.100-of-us.work-industry-gbr.stamp` — trabajadores en el Reino Unido trabajan en la industria
 
 #### 214 · `home-largest-city-tur`
 
@@ -1324,7 +1324,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 - `p.100-of-us.work-self-ita.q` — De 100 personas que trabajan en Italia, ¿cuántas trabajan por cuenta propia?
 - `p.100-of-us.work-self-ita.sentence` — Eso incluye a quienes ayudan en un negocio o una granja de la familia sin cobrar un sueldo.
-- `p.100-of-us.work-self-ita.stamp` — personas en Italia trabajan por cuenta propia
+- `p.100-of-us.work-self-ita.stamp` — trabajadores en Italia trabajan por cuenta propia
 
 #### 221 · `home-big-city`
 
@@ -1504,13 +1504,13 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 - `p.100-of-us.work-services-ind.q` — De 100 personas que trabajan en India, ¿cuántas trabajan en servicios, como tiendas, escuelas y oficinas?
 - `p.100-of-us.work-services-ind.sentence` — Los servicios incluyen el comercio, el transporte, los hoteles, la enseñanza, la atención de la salud y el trabajo de oficina.
-- `p.100-of-us.work-services-ind.stamp` — personas en India trabajan en servicios
+- `p.100-of-us.work-services-ind.stamp` — trabajadores en India trabajan en servicios
 
 #### 251 · `work-farming-tha`
 
 - `p.100-of-us.work-farming-tha.q` — De 100 personas que trabajan en Tailandia, ¿cuántas trabajan en la agricultura?
 - `p.100-of-us.work-farming-tha.sentence` — Aquí la agricultura incluye también el trabajo en los bosques y la pesca.
-- `p.100-of-us.work-farming-tha.stamp` — personas en Tailandia trabajan en la agricultura
+- `p.100-of-us.work-farming-tha.stamp` — trabajadores en Tailandia trabajan en la agricultura
 
 #### 252 · `work-managers-ita`
 
@@ -1522,7 +1522,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 - `p.100-of-us.work-short-week-deu.q` — De 100 personas que trabajan en Alemania, ¿cuántas trabajan menos de 35 horas a la semana?
 - `p.100-of-us.work-short-week-deu.sentence` — Las otras 56 trabajan 35 horas o más.
-- `p.100-of-us.work-short-week-deu.stamp` — personas en Alemania trabajan menos de 35 horas a la semana
+- `p.100-of-us.work-short-week-deu.stamp` — trabajadores en Alemania trabajan menos de 35 horas a la semana
 
 #### 254 · `home-city-usa`
 
@@ -1594,7 +1594,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 - `p.100-of-us.work-farming-tur.q` — De 100 personas que trabajan en Turquía, ¿cuántas trabajan en la agricultura?
 - `p.100-of-us.work-farming-tur.sentence` — Aquí la agricultura incluye también el trabajo en los bosques y la pesca.
-- `p.100-of-us.work-farming-tur.stamp` — personas en Turquía trabajan en la agricultura
+- `p.100-of-us.work-farming-tur.stamp` — trabajadores en Turquía trabajan en la agricultura
 
 #### 266 · `health-tobacco-women-fra`
 
@@ -1612,7 +1612,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 - `p.100-of-us.work-short-week-tur.q` — De 100 personas que trabajan en Turquía, ¿cuántas trabajan menos de 35 horas a la semana?
 - `p.100-of-us.work-short-week-tur.sentence` — Las otras 76 trabajan 35 horas o más.
-- `p.100-of-us.work-short-week-tur.stamp` — personas en Turquía trabajan menos de 35 horas a la semana
+- `p.100-of-us.work-short-week-tur.stamp` — trabajadores en Turquía trabajan menos de 35 horas a la semana
 
 #### 269 · `home-largest-city-gbr`
 
@@ -1780,7 +1780,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 - `p.100-of-us.work-farming-pol.q` — De 100 personas que trabajan en Polonia, ¿cuántas trabajan en la agricultura?
 - `p.100-of-us.work-farming-pol.sentence` — Aquí la agricultura incluye también el trabajo en los bosques y la pesca.
-- `p.100-of-us.work-farming-pol.stamp` — personas en Polonia trabajan en la agricultura
+- `p.100-of-us.work-farming-pol.stamp` — trabajadores en Polonia trabajan en la agricultura
 
 #### 297 · `old-europe`
 
@@ -1822,7 +1822,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 - `p.100-of-us.work-services-usa.q` — De 100 personas que trabajan en Estados Unidos, ¿cuántas trabajan en servicios, como tiendas, escuelas y oficinas?
 - `p.100-of-us.work-services-usa.sentence` — Los servicios incluyen el comercio, el transporte, los hoteles, la enseñanza, la atención de la salud y el trabajo de oficina.
-- `p.100-of-us.work-services-usa.stamp` — personas en Estados Unidos trabajan en servicios
+- `p.100-of-us.work-services-usa.stamp` — trabajadores en Estados Unidos trabajan en servicios
 
 #### 304 · `city-china`
 
@@ -1852,7 +1852,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 - `p.100-of-us.work-self-grc.q` — De 100 personas que trabajan en Grecia, ¿cuántas trabajan por cuenta propia?
 - `p.100-of-us.work-self-grc.sentence` — Eso incluye a quienes ayudan en un negocio o una granja de la familia sin cobrar un sueldo.
-- `p.100-of-us.work-self-grc.stamp` — personas en Grecia trabajan por cuenta propia
+- `p.100-of-us.work-self-grc.stamp` — trabajadores en Grecia trabajan por cuenta propia
 
 #### 309 · `teach-university-ita`
 
@@ -2042,9 +2042,9 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 #### 340 · `live-drive-left`
 
-- `p.100-of-us.live-drive-left.q` — De 100 personas en el mundo, ¿cuántas viven en un país donde se maneja por la izquierda?
+- `p.100-of-us.live-drive-left.q` — De 100 personas en el mundo, ¿cuántas viven en un país donde se conduce por la izquierda?
 - `p.100-of-us.live-drive-left.sentence` — Entre ellos están India, Indonesia, Pakistán y Japón.
-- `p.100-of-us.live-drive-left.stamp` — viven donde se maneja por la izquierda
+- `p.100-of-us.live-drive-left.stamp` — viven donde se conduce por la izquierda
 
 #### 341 · `teach-primary-bra`
 
@@ -2122,7 +2122,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 - `p.100-of-us.work-self-bra.q` — De 100 personas que trabajan en Brasil, ¿cuántas trabajan por cuenta propia?
 - `p.100-of-us.work-self-bra.sentence` — Eso incluye a quienes ayudan en un negocio o una granja de la familia sin cobrar un sueldo.
-- `p.100-of-us.work-self-bra.stamp` — personas en Brasil trabajan por cuenta propia
+- `p.100-of-us.work-self-bra.stamp` — trabajadores en Brasil trabajan por cuenta propia
 
 #### 354 · `home-city-tur`
 
@@ -2176,7 +2176,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 - `p.100-of-us.work-farming-mdg.q` — De 100 personas que trabajan en Madagascar, ¿cuántas trabajan en la agricultura?
 - `p.100-of-us.work-farming-mdg.sentence` — Aquí la agricultura incluye también el trabajo en los bosques y la pesca.
-- `p.100-of-us.work-farming-mdg.stamp` — personas en Madagascar trabajan en la agricultura
+- `p.100-of-us.work-farming-mdg.stamp` — trabajadores en Madagascar trabajan en la agricultura
 
 #### 363 · `long-girls-ind`
 
@@ -2236,7 +2236,7 @@ The lines of the first batch (claude/logicers-strings-es.md, section T, keyed by
 
 - `p.100-of-us.work-self-nga.q` — De 100 personas que trabajan en Nigeria, ¿cuántas trabajan por cuenta propia?
 - `p.100-of-us.work-self-nga.sentence` — Eso incluye a quienes ayudan en un negocio o una granja de la familia sin cobrar un sueldo.
-- `p.100-of-us.work-self-nga.stamp` — personas en Nigeria trabajan por cuenta propia
+- `p.100-of-us.work-self-nga.stamp` — trabajadores en Nigeria trabajan por cuenta propia
 
 #### 373 · `youth-neither-tur`
 

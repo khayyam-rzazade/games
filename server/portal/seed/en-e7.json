@@ -2114,8 +2114,8 @@
   "url": "https://www.scalargame.com/whenabouts",
   "lang": "en",
   "kind": "knowledge",
-  "line": "Place five historical events on a timeline by year",
-  "checked": "2026-12-04"
+  "line": "Guess the years of five themed historical events",
+  "checked": "2026-12-31"
  },
  {
   "name": "Scentle",

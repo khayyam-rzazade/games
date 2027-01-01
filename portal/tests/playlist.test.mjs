@@ -270,8 +270,8 @@ try {
   const y = await queue(Y.page);
   const yNames = y.items.map((x) => x.name);
   check("Yours' run: headed Yours, back to the language's page", y.head === "Yours" && y.headHref === "/en/", [y.head, y.headHref]);
-  const want = [gotd, "Same Energy"].concat(["Flag Hunt", "Number Ladder", "Six Letters", "City Guess"].filter((n) => n !== gotd)).slice(0, 5);
-  check("Yours' run: the game of the day, Logicers' first game (Same Energy), then Yours inside, then the others; five", yNames.join(" | ") === want.join(" | "), [yNames, want]);
+  const want = [gotd, "Who Else?"].concat(["Flag Hunt", "Number Ladder", "Six Letters", "City Guess"].filter((n) => n !== gotd)).slice(0, 5);
+  check("Yours' run: the game of the day, Logicers' first game (Who Else?), then Yours inside, then the others; five", yNames.join(" | ") === want.join(" | "), [yNames, want]);
   void today;
   await Y.page.screenshot({ path: path.join(SHOTS, "computer-1280-yours.png") });
   check("Yours: no error", Y.errors.length === 0, Y.errors);

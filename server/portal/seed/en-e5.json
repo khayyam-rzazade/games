@@ -270,8 +270,8 @@
     "url": "https://www.minecraftle.net/",
     "lang": "en",
     "kind": "screen",
-    "line": "Guess the Minecraft crafting recipe",
-    "checked": "2026-12-04"
+    "line": "Find the hidden recipe on a crafting grid in ten tries",
+    "checked": "2026-12-31"
   },
   {
     "name": "Minedle",

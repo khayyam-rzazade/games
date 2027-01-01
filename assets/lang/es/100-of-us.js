@@ -802,7 +802,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "work-industry-vnm": {
   "q": "De 100 personas que trabajan en Vietnam, ¿cuántas trabajan en la industria, como fábricas y construcción?",
   "sentence": "La industria incluye la minería, las fábricas, la construcción y el suministro de energía y agua.",
-  "stamp": "personas en Vietnam trabajan en la industria"
+  "stamp": "trabajadores en Vietnam trabajan en la industria"
  },
  "home-soap": {
   "q": "De 100 personas en el mundo, ¿cuántas tienen en casa agua y jabón para lavarse las manos?",
@@ -827,7 +827,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "work-short-week-nld": {
   "q": "De 100 personas que trabajan en los Países Bajos, ¿cuántas trabajan menos de 35 horas a la semana?",
   "sentence": "Las otras 38 trabajan 35 horas o más.",
-  "stamp": "personas en los Países Bajos trabajan menos de 35 horas a la semana"
+  "stamp": "trabajadores en los Países Bajos trabajan menos de 35 horas a la semana"
  },
  "work-women-active-irn": {
   "q": "De 100 mujeres en Irán, ¿cuántas tienen un empleo o lo buscan?",
@@ -892,7 +892,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "work-self-usa": {
   "q": "De 100 personas que trabajan en Estados Unidos, ¿cuántas trabajan por cuenta propia?",
   "sentence": "Eso incluye a quienes ayudan en un negocio o una granja de la familia sin cobrar un sueldo.",
-  "stamp": "personas en Estados Unidos trabajan por cuenta propia"
+  "stamp": "trabajadores en Estados Unidos trabajan por cuenta propia"
  },
  "health-tobacco-men-chn": {
   "q": "De 100 hombres en China, ¿cuántos consumen tabaco?",
@@ -947,7 +947,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "work-services-chn": {
   "q": "De 100 personas que trabajan en China, ¿cuántas trabajan en servicios, como tiendas, escuelas y oficinas?",
   "sentence": "Los servicios incluyen el comercio, el transporte, los hoteles, la enseñanza, la atención de la salud y el trabajo de oficina.",
-  "stamp": "personas en China trabajan en servicios"
+  "stamp": "trabajadores en China trabajan en servicios"
  },
  "money-830-ind": {
   "q": "De 100 personas en India, ¿cuántas viven con menos de 8.30 dólares al día?",
@@ -972,7 +972,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "work-self-ind": {
   "q": "De 100 personas que trabajan en India, ¿cuántas trabajan por cuenta propia?",
   "sentence": "Eso incluye a quienes ayudan en un negocio o una granja de la familia sin cobrar un sueldo.",
-  "stamp": "personas en India trabajan por cuenta propia"
+  "stamp": "trabajadores en India trabajan por cuenta propia"
  },
  "live-monarchy": {
   "q": "De 100 personas en el mundo, ¿cuántas viven en un país con un rey, una reina u otro monarca?",
@@ -982,7 +982,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "work-short-week-gbr": {
   "q": "De 100 personas que trabajan en el Reino Unido, ¿cuántas trabajan menos de 35 horas a la semana?",
   "sentence": "Las otras 58 trabajan 35 horas o más.",
-  "stamp": "personas en el Reino Unido trabajan menos de 35 horas a la semana"
+  "stamp": "trabajadores en el Reino Unido trabajan menos de 35 horas a la semana"
  },
  "health-tobacco-women": {
   "q": "De 100 mujeres en el mundo, ¿cuántas consumen tabaco?",
@@ -1027,7 +1027,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "work-industry-tur": {
   "q": "De 100 personas que trabajan en Turquía, ¿cuántas trabajan en la industria, como fábricas y construcción?",
   "sentence": "La industria incluye la minería, las fábricas, la construcción y el suministro de energía y agua.",
-  "stamp": "personas en Turquía trabajan en la industria"
+  "stamp": "trabajadores en Turquía trabajan en la industria"
  },
  "people-65-egy": {
   "q": "De 100 personas en Egipto, ¿cuántas tienen 65 años o más?",
@@ -1047,7 +1047,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "work-short-week-usa": {
   "q": "De 100 personas que trabajan en Estados Unidos, ¿cuántas trabajan menos de 35 horas a la semana?",
   "sentence": "Las otras 73 trabajan 35 horas o más.",
-  "stamp": "personas en Estados Unidos trabajan menos de 35 horas a la semana"
+  "stamp": "trabajadores en Estados Unidos trabajan menos de 35 horas a la semana"
  },
  "teach-primary-chn": {
   "q": "De 100 maestros de primaria en China, ¿cuántos son mujeres?",
@@ -1067,7 +1067,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "work-industry-gbr": {
   "q": "De 100 personas que trabajan en el Reino Unido, ¿cuántas trabajan en la industria, como fábricas y construcción?",
   "sentence": "La industria incluye la minería, las fábricas, la construcción y el suministro de energía y agua.",
-  "stamp": "personas en el Reino Unido trabajan en la industria"
+  "stamp": "trabajadores en el Reino Unido trabajan en la industria"
  },
  "home-largest-city-tur": {
   "q": "De 100 personas que viven en pueblos y ciudades de Turquía, ¿cuántas viven en Estambul?",
@@ -1102,7 +1102,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "work-self-ita": {
   "q": "De 100 personas que trabajan en Italia, ¿cuántas trabajan por cuenta propia?",
   "sentence": "Eso incluye a quienes ayudan en un negocio o una granja de la familia sin cobrar un sueldo.",
-  "stamp": "personas en Italia trabajan por cuenta propia"
+  "stamp": "trabajadores en Italia trabajan por cuenta propia"
  },
  "home-big-city": {
   "q": "De 100 personas en el mundo, ¿cuántas viven en una ciudad de más de un millón de habitantes?",
@@ -1252,12 +1252,12 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "work-services-ind": {
   "q": "De 100 personas que trabajan en India, ¿cuántas trabajan en servicios, como tiendas, escuelas y oficinas?",
   "sentence": "Los servicios incluyen el comercio, el transporte, los hoteles, la enseñanza, la atención de la salud y el trabajo de oficina.",
-  "stamp": "personas en India trabajan en servicios"
+  "stamp": "trabajadores en India trabajan en servicios"
  },
  "work-farming-tha": {
   "q": "De 100 personas que trabajan en Tailandia, ¿cuántas trabajan en la agricultura?",
   "sentence": "Aquí la agricultura incluye también el trabajo en los bosques y la pesca.",
-  "stamp": "personas en Tailandia trabajan en la agricultura"
+  "stamp": "trabajadores en Tailandia trabajan en la agricultura"
  },
  "work-managers-ita": {
   "q": "De 100 gerentes en Italia, ¿cuántos son mujeres?",
@@ -1267,7 +1267,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "work-short-week-deu": {
   "q": "De 100 personas que trabajan en Alemania, ¿cuántas trabajan menos de 35 horas a la semana?",
   "sentence": "Las otras 56 trabajan 35 horas o más.",
-  "stamp": "personas en Alemania trabajan menos de 35 horas a la semana"
+  "stamp": "trabajadores en Alemania trabajan menos de 35 horas a la semana"
  },
  "home-city-usa": {
   "q": "De 100 personas en Estados Unidos, ¿cuántas viven en un pueblo o una ciudad?",
@@ -1327,7 +1327,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "work-farming-tur": {
   "q": "De 100 personas que trabajan en Turquía, ¿cuántas trabajan en la agricultura?",
   "sentence": "Aquí la agricultura incluye también el trabajo en los bosques y la pesca.",
-  "stamp": "personas en Turquía trabajan en la agricultura"
+  "stamp": "trabajadores en Turquía trabajan en la agricultura"
  },
  "health-tobacco-women-fra": {
   "q": "De 100 mujeres en Francia, ¿cuántas consumen tabaco?",
@@ -1342,7 +1342,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "work-short-week-tur": {
   "q": "De 100 personas que trabajan en Turquía, ¿cuántas trabajan menos de 35 horas a la semana?",
   "sentence": "Las otras 76 trabajan 35 horas o más.",
-  "stamp": "personas en Turquía trabajan menos de 35 horas a la semana"
+  "stamp": "trabajadores en Turquía trabajan menos de 35 horas a la semana"
  },
  "home-largest-city-gbr": {
   "q": "De 100 personas que viven en pueblos y ciudades del Reino Unido, ¿cuántas viven en Londres?",
@@ -1482,7 +1482,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "work-farming-pol": {
   "q": "De 100 personas que trabajan en Polonia, ¿cuántas trabajan en la agricultura?",
   "sentence": "Aquí la agricultura incluye también el trabajo en los bosques y la pesca.",
-  "stamp": "personas en Polonia trabajan en la agricultura"
+  "stamp": "trabajadores en Polonia trabajan en la agricultura"
  },
  "old-europe": {
   "q": "De 100 personas de 65 años o más en el mundo, ¿cuántas viven en Europa?",
@@ -1517,7 +1517,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "work-services-usa": {
   "q": "De 100 personas que trabajan en Estados Unidos, ¿cuántas trabajan en servicios, como tiendas, escuelas y oficinas?",
   "sentence": "Los servicios incluyen el comercio, el transporte, los hoteles, la enseñanza, la atención de la salud y el trabajo de oficina.",
-  "stamp": "personas en Estados Unidos trabajan en servicios"
+  "stamp": "trabajadores en Estados Unidos trabajan en servicios"
  },
  "city-china": {
   "q": "De 100 personas en el mundo que viven en pueblos y ciudades, ¿cuántas viven en China?",
@@ -1542,7 +1542,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "work-self-grc": {
   "q": "De 100 personas que trabajan en Grecia, ¿cuántas trabajan por cuenta propia?",
   "sentence": "Eso incluye a quienes ayudan en un negocio o una granja de la familia sin cobrar un sueldo.",
-  "stamp": "personas en Grecia trabajan por cuenta propia"
+  "stamp": "trabajadores en Grecia trabajan por cuenta propia"
  },
  "teach-university-ita": {
   "q": "De 100 profesores universitarios en Italia, ¿cuántos son mujeres?",
@@ -1700,9 +1700,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "muertes en el mundo son por enfermedades que no se contagian"
  },
  "live-drive-left": {
-  "q": "De 100 personas en el mundo, ¿cuántas viven en un país donde se maneja por la izquierda?",
+  "q": "De 100 personas en el mundo, ¿cuántas viven en un país donde se conduce por la izquierda?",
   "sentence": "Entre ellos están India, Indonesia, Pakistán y Japón.",
-  "stamp": "viven donde se maneja por la izquierda"
+  "stamp": "viven donde se conduce por la izquierda"
  },
  "teach-primary-bra": {
   "q": "De 100 maestros de primaria en Brasil, ¿cuántos son mujeres?",
@@ -1767,7 +1767,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "work-self-bra": {
   "q": "De 100 personas que trabajan en Brasil, ¿cuántas trabajan por cuenta propia?",
   "sentence": "Eso incluye a quienes ayudan en un negocio o una granja de la familia sin cobrar un sueldo.",
-  "stamp": "personas en Brasil trabajan por cuenta propia"
+  "stamp": "trabajadores en Brasil trabajan por cuenta propia"
  },
  "home-city-tur": {
   "q": "De 100 personas en Turquía, ¿cuántas viven en un pueblo o una ciudad?",
@@ -1812,7 +1812,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "work-farming-mdg": {
   "q": "De 100 personas que trabajan en Madagascar, ¿cuántas trabajan en la agricultura?",
   "sentence": "Aquí la agricultura incluye también el trabajo en los bosques y la pesca.",
-  "stamp": "personas en Madagascar trabajan en la agricultura"
+  "stamp": "trabajadores en Madagascar trabajan en la agricultura"
  },
  "long-girls-ind": {
   "q": "De 100 niñas que nacen hoy en India, ¿cuántas llegarán a los 65 años?",
@@ -1862,7 +1862,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  "work-self-nga": {
   "q": "De 100 personas que trabajan en Nigeria, ¿cuántas trabajan por cuenta propia?",
   "sentence": "Eso incluye a quienes ayudan en un negocio o una granja de la familia sin cobrar un sueldo.",
-  "stamp": "personas en Nigeria trabajan por cuenta propia"
+  "stamp": "trabajadores en Nigeria trabajan por cuenta propia"
  },
  "youth-neither-tur": {
   "q": "De 100 jóvenes en Turquía, ¿cuántos no estudian, no trabajan ni toman un curso de capacitación?",

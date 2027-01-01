@@ -1126,7 +1126,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "live-latin-america": {
   "q": "De cada 100 pessoas no mundo, quantas vivem na América Latina ou no Caribe?",
-  "sentence": "O Brasil é o país com mais gente por lá, depois vem o México.",
+  "sentence": "O Brasil é o país com mais gente na região, depois vem o México.",
   "stamp": "vivem na América Latina ou no Caribe"
  },
  "money-830-col": {
@@ -1241,7 +1241,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "money-830-bra": {
   "q": "De cada 100 pessoas no Brasil, quantas vivem com menos de 8,30 dólares por dia?",
-  "sentence": "Os dólares são ajustados ao que o dinheiro compra lá.",
+  "sentence": "Os dólares são ajustados ao que o dinheiro compra no país.",
   "stamp": "no Brasil vivem com menos de 8,30 dólares por dia"
  },
  "long-boys-usa": {

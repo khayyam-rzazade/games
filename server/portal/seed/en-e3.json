@@ -3294,8 +3294,8 @@
     "url": "https://flightq.app/headcount",
     "lang": "en",
     "kind": "maps",
-    "line": "Guess how many people live in each country",
-    "checked": "2026-12-04"
+    "line": "Draw around a part of the map with that many people",
+    "checked": "2026-12-31"
   },
   {
     "name": "Elementle IO",

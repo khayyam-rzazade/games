@@ -1353,7 +1353,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 225 · `live-latin-america`
 
 - `p.100-of-us.live-latin-america.q` — De cada 100 pessoas no mundo, quantas vivem na América Latina ou no Caribe?
-- `p.100-of-us.live-latin-america.sentence` — O Brasil é o país com mais gente por lá, depois vem o México.
+- `p.100-of-us.live-latin-america.sentence` — O Brasil é o país com mais gente na região, depois vem o México.
 - `p.100-of-us.live-latin-america.stamp` — vivem na América Latina ou no Caribe
 
 #### 226 · `money-830-col`
@@ -1491,7 +1491,7 @@ The lines of the first batch (claude/logicers-strings-pt.md, section T, keyed by
 #### 248 · `money-830-bra`
 
 - `p.100-of-us.money-830-bra.q` — De cada 100 pessoas no Brasil, quantas vivem com menos de 8,30 dólares por dia?
-- `p.100-of-us.money-830-bra.sentence` — Os dólares são ajustados ao que o dinheiro compra lá.
+- `p.100-of-us.money-830-bra.sentence` — Os dólares são ajustados ao que o dinheiro compra no país.
 - `p.100-of-us.money-830-bra.stamp` — no Brasil vivem com menos de 8,30 dólares por dia
 
 #### 249 · `long-boys-usa`

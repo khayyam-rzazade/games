@@ -134,7 +134,7 @@ import { guideOf } from "./guides.js";
 import { ME, personOf, personFull } from "./khayyam.js";
 
 /* the static files under /a/, with the start of their SHA-256 as a stamp (npm run stamp writes this line; a test checks it) */
-export const ASSET = { css: "/a/portal.css?v=2bc48d293a", js: "/a/portal.js?v=1405353181", admin: "/a/admin.js?v=45a9d4ecc1", icons: "/a/icons.svg?v=a78e021479", icon: "/a/icon.svg?v=adb3f8129b", maker: "/a/maker.js?v=4461855858", space: "/a/space.js?v=f712eb6dc1", spaceCss: "/a/space.css?v=303febdbe5", day: "/a/day.js?v=9ef5412101", intro: "/a/intro.js?v=b0f92122fa", introCss: "/a/intro.css?v=7c14d999f1", share: "/a/share.jpg?v=4b46e4f478", wall: "/a/wall.js?v=c05eb99692" };
+export const ASSET = { css: "/a/portal.css?v=2bc48d293a", js: "/a/portal.js?v=986746f3bf", admin: "/a/admin.js?v=45a9d4ecc1", icons: "/a/icons.svg?v=a78e021479", icon: "/a/icon.svg?v=adb3f8129b", maker: "/a/maker.js?v=4461855858", space: "/a/space.js?v=f712eb6dc1", spaceCss: "/a/space.css?v=303febdbe5", day: "/a/day.js?v=9ef5412101", intro: "/a/intro.js?v=b0f92122fa", introCss: "/a/intro.css?v=7c14d999f1", share: "/a/share.jpg?v=4b46e4f478", wall: "/a/wall.js?v=c05eb99692" };
 /* how many tiles a row shows before More (the rest is on the kind page) */
 export const ROW_MAX = 12;
 /* how many tiles a kind page shows before its More button (portal.js asks /api/<lang>/games for the rest): full lines at
@@ -565,11 +565,14 @@ export function minsText(L, n) {
   return "~" + num(L, n) + " min";
 }
 const backOf = (g) => (typeof g.back === "number" ? g.back : null);
+/* what a page shows: a game where nobody came back shows no number (31 Dec 2026: "0% come back" stood on games of the first guide and of Top;
+   the order of Top still goes by backOf) */
+const backShown = (g) => (backOf(g) > 0 ? g.back : null);
 export const backText = (L, n) => word(L, "back").replace("{p}", pctText(L, n));
 const backTag = (L, n) => `<span class="gc-back" role="img"${enOf(L, "back")} aria-label="${esc(backText(L, n))}" title="${esc(backText(L, n))}" dir="ltr">${icon("i-again")}<span class="gc-back-v">${esc(pctText(L, n))}</span></span>`;
 const minsTag = (L, n) => `<span class="gc-mins" data-mins="${n}" dir="auto">${esc(minsText(L, n))}</span>`;
-const numTags = (L, avg, g) => (avg === null && backOf(g) === null && !g.mins ? ""
-  : `<span class="gc-nums">${rateTag(L, avg)}${backOf(g) === null ? "" : backTag(L, g.back)}${g.mins ? minsTag(L, g.mins) : ""}</span>`);
+const numTags = (L, avg, g) => (avg === null && backShown(g) === null && !g.mins ? ""
+  : `<span class="gc-nums">${rateTag(L, avg)}${backShown(g) === null ? "" : backTag(L, g.back)}${g.mins ? minsTag(L, g.mins) : ""}</span>`);
 /* the card's button: ▶ where it plays inside Play, ↗ where it opens on its own site; both count a play */
 function cardGo(L, g, ins, lgIn) {
   if (ins) return `<a class="gc-go" href="${esc(ins)}" data-hit aria-label="${T(L, "play")} ${esc(g.name)}" title="${T(L, "play")}">${icon("i-play")}</a>`;
@@ -638,7 +641,7 @@ function runFix(L) {
    In Yours' line the card shows as its icon alone, a 44 px coin (portal.css .row-mine); portal.js makes the icon its link there. */
 function tplTile(d) {
   const L = d.lang;
-  return `<template id="tpl-tile"><li class="tile" data-game="" data-kind=""><a class="tile-a gc-i" href="" tabindex="-1" aria-hidden="true"><span class="tile-l" aria-hidden="true" dir="auto"></span><img class="tile-logo ov" alt="" width="52" height="52" decoding="async" hidden><svg class="tile-logo tile-logo-lg" aria-hidden="true" focusable="false" hidden><use href=""></use></svg></a><div class="gc-b"><p class="gc-h"><a class="tile-name" href="" dir="auto"></a><span class="gc-pill gc-en" lang="en" hidden>${T(L, "en_chip")}</span><span class="gc-pill gc-new" hidden>${T(L, "new")}</span><span class="gc-crown" role="img" aria-label="${T(L, "gotw")}" title="${T(L, "gotw")}" hidden>${icon("i-crown")}</span><span class="gc-nums"><span class="gc-rate" dir="ltr" hidden>${icon("i-rate")}<span class="gc-rate-v"></span></span><span class="gc-back" role="img"${enOf(L, "back")} dir="ltr" hidden>${icon("i-again")}<span class="gc-back-v"></span></span><span class="gc-mins" dir="auto" hidden></span></span></p><p class="gc-l" dir="auto" hidden></p></div><a class="gc-go" href="" data-hit data-play="${T(L, "play")}" data-out="${T(L, "open_site")}">${icon("i-play", "card-go-p")}${icon("i-out", "card-go-o")}</a></li></template>`;
+  return `<template id="tpl-tile"><li class="tile" data-game="" data-kind=""><a class="tile-a gc-i" href="" tabindex="-1" aria-hidden="true"><span class="tile-l" aria-hidden="true" dir="auto"></span><img class="tile-logo ov" alt="" width="52" height="52" decoding="async" hidden><svg class="tile-logo tile-logo-lg" aria-hidden="true" focusable="false" hidden><use href=""></use></svg></a><div class="gc-b"><p class="gc-h"><a class="tile-name" href="" dir="auto"></a><span class="gc-pill gc-en" lang="en" hidden>${T(L, "en_chip")}</span><span class="gc-pill gc-new" hidden>${T(L, "new")}</span><span class="gc-crown" role="img" aria-label="${T(L, "gotw")}" title="${T(L, "gotw")}" hidden>${icon("i-crown")}</span><span class="gc-nums"><span class="gc-rate" dir="ltr" hidden>${icon("i-rate")}<span class="gc-rate-v"></span></span><span class="gc-back" role="img"${enOf(L, "back")} dir="ltr" hidden>${icon("i-again")}<span class="gc-back-v"></span></span><span class="gc-mins" dir="auto" hidden></span></span></p><p class="gc-l" dir="auto" hidden></p></div><a class="gc-go" href="" data-hit data-play="${T(L, "play")}" data-out="${T(L, "open_site")}">${icon("i-play", "gc-go-p")}${icon("i-out", "gc-go-o")}</a></li></template>`;
 }
 /* a row's head: its name, and More at the end. href: the name is a link to that page (a kind's row: its kind page, chat X,
    23 Nov 2026), so every kind page is reached from its language's page even when the row is short and has no More, and a
@@ -829,7 +832,8 @@ export function dayText(L, t) {
 /* the days from a to b, "16–22 Dec", over a chart of the last days (22 Dec 2026): dates need no words. a, b: UTC days */
 export function daysText(L, a, b) {
   const x = new Date(a + "T12:00:00Z"), y = new Date(b + "T12:00:00Z");
-  if (intlKnows(L).day) { try { return new Intl.DateTimeFormat(ownTag(L), DAY_O).formatRange(x, y); } catch (e) { /* the two days */ } }
+  /* over the turn of the year Intl writes both years ("Dec 26, 2026 – Jan 1, 2027", too long for a phone): the two days, as below (31 Dec 2026) */
+  if (intlKnows(L).day && String(a).slice(0, 4) === String(b).slice(0, 4)) { try { return new Intl.DateTimeFormat(ownTag(L), DAY_O).formatRange(x, y); } catch (e) { /* the two days */ } }
   return dayText(L, x) + " – " + dayText(L, y);
 }
 export function todayWords(L, day) {
@@ -1309,7 +1313,7 @@ export const yoursQ = (L) => { const s = word(L, "yours_q"), m = QMARK.exec(s); 
 /* a game's page, under its buttons (chat Fix, 14 Dec 2026, F10): one line of what is known of it, each part only once it is: the stars'
    average, how many in 100 come back (the word back), its minutes; then its address, as people write it */
 function gameFacts(L, g) {
-  const avg = rateOf(g), b = backOf(g);
+  const avg = rateOf(g), b = backShown(g);
   const part = (cls, hidden, inner) => `<span class="game-fact ${cls}"${hidden ? " hidden" : ""}>${inner}</span>`;
   return `<p class="game-facts"${avg === null && b === null && !g.mins ? " hidden" : ""}>`
     + part("game-fact-rate", avg === null, `${icon("i-rate")}<b class="game-fact-v">${esc(rateText(L, avg))}</b>`)

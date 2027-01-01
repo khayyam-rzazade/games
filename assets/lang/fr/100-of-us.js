@@ -906,7 +906,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "live-south-of-sahara": {
   "q": "Sur 100 personnes dans le monde, combien vivent en Afrique au sud du Sahara ?",
-  "sentence": "Le Nigeria est le pays le plus peuplé là-bas.",
+  "sentence": "Le Nigeria y est le pays le plus peuplé.",
   "stamp": "vivent en Afrique au sud du Sahara"
  },
  "people-children-kor": {
@@ -1120,13 +1120,13 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "personnes de 25 ans ou plus en France ont un diplôme universitaire"
  },
  "death-illness-nga": {
-  "q": "Sur 100 décès au Nigeria, combien viennent de maladies qui ne s’attrapent pas, comme les maladies du cœur ?",
+  "q": "Sur 100 décès au Nigeria, combien sont dus à des maladies qui ne s’attrapent pas, comme les maladies du cœur ?",
   "sentence": "Dans le monde entier, c’est environ 74.",
-  "stamp": "décès au Nigeria viennent de maladies qui ne s’attrapent pas"
+  "stamp": "décès au Nigeria sont dus à des maladies qui ne s’attrapent pas"
  },
  "live-latin-america": {
   "q": "Sur 100 personnes dans le monde, combien vivent en Amérique latine ou dans les Caraïbes ?",
-  "sentence": "Le Brésil est le plus peuplé là-bas, puis le Mexique.",
+  "sentence": "Le Brésil y est le pays le plus peuplé, puis le Mexique.",
   "stamp": "vivent en Amérique latine ou dans les Caraïbes"
  },
  "money-830-col": {
@@ -1256,7 +1256,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "work-farming-tha": {
   "q": "Sur 100 personnes qui travaillent en Thaïlande, combien travaillent dans l’agriculture ?",
-  "sentence": "Ici, l’agriculture comprend aussi la sylviculture et la pêche.",
+  "sentence": "Ici, l’agriculture comprend aussi le travail en forêt et la pêche.",
   "stamp": "travaillent dans l’agriculture en Thaïlande"
  },
  "work-managers-ita": {
@@ -1326,7 +1326,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "work-farming-tur": {
   "q": "Sur 100 personnes qui travaillent en Turquie, combien travaillent dans l’agriculture ?",
-  "sentence": "Ici, l’agriculture comprend aussi la sylviculture et la pêche.",
+  "sentence": "Ici, l’agriculture comprend aussi le travail en forêt et la pêche.",
   "stamp": "travaillent dans l’agriculture en Turquie"
  },
  "health-tobacco-women-fra": {
@@ -1481,7 +1481,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "work-farming-pol": {
   "q": "Sur 100 personnes qui travaillent en Pologne, combien travaillent dans l’agriculture ?",
-  "sentence": "Ici, l’agriculture comprend aussi la sylviculture et la pêche.",
+  "sentence": "Ici, l’agriculture comprend aussi le travail en forêt et la pêche.",
   "stamp": "travaillent dans l’agriculture en Pologne"
  },
  "old-europe": {
@@ -1495,9 +1495,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "en Suède sont nées dans un autre pays"
  },
  "death-injury-tur": {
-  "q": "Sur 100 décès en Turquie, combien viennent d’une blessure, comme un accident de la route ou une chute ?",
+  "q": "Sur 100 décès en Turquie, combien sont dus à une blessure, comme un accident de la route ou une chute ?",
   "sentence": "Dans le monde entier, c’est environ 8.",
-  "stamp": "décès en Turquie viennent d’une blessure"
+  "stamp": "décès en Turquie sont dus à une blessure"
  },
  "school-read-tza": {
   "q": "Sur 100 adultes en Tanzanie, combien savent lire et écrire ?",
@@ -1570,9 +1570,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "adultes au Sénégal savent lire et écrire"
  },
  "death-illness-egy": {
-  "q": "Sur 100 décès en Égypte, combien viennent de maladies qui ne s’attrapent pas, comme les maladies du cœur ?",
+  "q": "Sur 100 décès en Égypte, combien sont dus à des maladies qui ne s’attrapent pas, comme les maladies du cœur ?",
   "sentence": "Dans le monde entier, c’est environ 74.",
-  "stamp": "décès en Égypte viennent de maladies qui ne s’attrapent pas"
+  "stamp": "décès en Égypte sont dus à des maladies qui ne s’attrapent pas"
  },
  "home-internet-cod": {
   "q": "Sur 100 personnes en République démocratique du Congo, combien utilisent Internet ?",
@@ -1655,9 +1655,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "en Inde ont du savon et de l’eau à la maison"
  },
  "death-injury-mex": {
-  "q": "Sur 100 décès au Mexique, combien viennent d’une blessure, comme un accident de la route ou une chute ?",
+  "q": "Sur 100 décès au Mexique, combien sont dus à une blessure, comme un accident de la route ou une chute ?",
   "sentence": "Dans le monde entier, c’est environ 8.",
-  "stamp": "décès au Mexique viennent d’une blessure"
+  "stamp": "décès au Mexique sont dus à une blessure"
  },
  "money-account-egy": {
   "q": "Sur 100 adultes en Égypte, combien ont un compte en banque ou un compte d’argent mobile ?",
@@ -1695,9 +1695,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "au Japon vivent dans une ville de plus d’un million d’habitants"
  },
  "death-illness": {
-  "q": "Sur 100 décès dans le monde, combien viennent de maladies qui ne s’attrapent pas, comme les maladies du cœur ?",
+  "q": "Sur 100 décès dans le monde, combien sont dus à des maladies qui ne s’attrapent pas, comme les maladies du cœur ?",
   "sentence": "Les maladies du cœur arrivent en tête, puis le cancer.",
-  "stamp": "décès dans le monde viennent de maladies qui ne s’attrapent pas"
+  "stamp": "décès dans le monde sont dus à des maladies qui ne s’attrapent pas"
  },
  "live-drive-left": {
   "q": "Sur 100 personnes dans le monde, combien vivent dans un pays où l’on roule à gauche ?",
@@ -1811,7 +1811,7 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
  },
  "work-farming-mdg": {
   "q": "Sur 100 personnes qui travaillent à Madagascar, combien travaillent dans l’agriculture ?",
-  "sentence": "Ici, l’agriculture comprend aussi la sylviculture et la pêche.",
+  "sentence": "Ici, l’agriculture comprend aussi le travail en forêt et la pêche.",
   "stamp": "travaillent dans l’agriculture à Madagascar"
  },
  "long-girls-ind": {
@@ -1870,9 +1870,9 @@ window.LG_PUZZLES = window.LG_PUZZLES || {};
   "stamp": "jeunes en Turquie ne sont ni à l’école, ni au travail, ni en formation"
  },
  "death-injury": {
-  "q": "Sur 100 décès dans le monde, combien viennent d’une blessure, comme un accident de la route ou une chute ?",
+  "q": "Sur 100 décès dans le monde, combien sont dus à une blessure, comme un accident de la route ou une chute ?",
   "sentence": "La violence est aussi comptée ici.",
-  "stamp": "décès dans le monde viennent d’une blessure"
+  "stamp": "décès dans le monde sont dus à une blessure"
  },
  "people-born-abroad-ita": {
   "q": "Sur 100 personnes en Italie, combien sont nées dans un autre pays ?",

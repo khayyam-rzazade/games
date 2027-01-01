@@ -91,11 +91,12 @@
  },
  {
   "name": "Cardle F1 Quiz",
-  "url": "https://cardledaily.com/f1-quiz",
+  "url": "https://cardledaily.com/formula-1-quiz",
   "lang": "en",
   "kind": "sport",
-  "line": "Race an F1 Grand Prix by answering trivia",
-  "checked": "2026-12-04"
+  "line": "Ten quick questions on Formula 1 history and circuits",
+  "daily": 0,
+  "checked": "2026-12-31"
  },
  {
   "name": "Cartfishing",
@@ -792,8 +793,8 @@
   "url": "https://www.scalargame.com/continuum",
   "lang": "en",
   "kind": "knowledge",
-  "line": "Place countries by population, GDP or area",
-  "checked": "2026-12-04"
+  "line": "Place countries by population, GDP per capita or area",
+  "checked": "2026-12-31"
  },
  {
   "name": "Cosmeredle",
@@ -1147,8 +1148,8 @@
   "url": "https://cyberpunkdle.com/",
   "lang": "en",
   "kind": "screen",
-  "line": "Guess the Cyberpunk 2077 character in six modes",
-  "checked": "2026-12-04"
+  "line": "Guess the Cyberpunk 2077 character in seven modes",
+  "checked": "2026-12-31"
  },
  {
   "name": "Cyphr",
